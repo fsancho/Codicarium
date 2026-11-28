@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado del libro</title>
+<style>
+  /* MAQUETA (PLAN_PANEL.md): el estado del libro como una cadena de piezas. El estilo del panel (el del libro). */
+  :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --gris: #777; --borde: #e1e3e8;
+          --ok: #2e7d32; --ok-fondo: #eaf5eb; --ambar: #b7791f; --ambar-fondo: #fdf3e0; --revisar: #5b4b9a; --revisar-fondo: #efecf8;
+          --rojo: #c0392b; --rojo-fondo: #fbe9e7; --neutro: #5c6670; --neutro-fondo: #f3f5f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; padding-bottom: 12em; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  main { padding: 1em 1.2em; max-width: 1400px; }
+  button { font-family: inherit; font-size: .85em; padding: .25em .75em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button:disabled { opacity: .45; cursor: default; }
+  .barra { display: flex; gap: .8em; align-items: center; flex-wrap: wrap; margin-bottom: .8em; }
+  .resumen { display: flex; gap: .4em; flex-wrap: wrap; }
+  .nota { font-size: .85em; color: var(--gris); }
+  label.interruptor { font-size: .85em; color: var(--acento); cursor: pointer; user-select: none; }
+
+  /* estados: un solo vocabulario en todo el panel */
+  .est { display: inline-flex; align-items: center; gap: .3em; font-size: .72em; padding: .05em .55em; border-radius: 9px; white-space: nowrap; }
+  .est::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: currentColor; }
+  .est.aldia { color: var(--ok); background: var(--ok-fondo); }
+  .est.desfasada { color: var(--ambar); background: var(--ambar-fondo); }
+  .est.revisar { color: var(--revisar); background: var(--revisar-fondo); }
+  .est.error { color: var(--rojo); background: var(--rojo-fondo); }
+  .est.fuente { color: var(--neutro); background: var(--neutro-fondo); }
+  .est.sincomprobar { color: #999; background: #fff; border: 1px dashed #ccc; }
+  .est.sincomprobar::before { background: transparent; border: 1px solid #bbb; }
+
+  .est.quiza { color: #8a6d3b; background: #faf6ee; border: 1px dashed #e0cfa8; }
+
+  /* recorrer los problemas */
+  .navprob { display: flex; align-items: center; gap: .4em; padding: .15em .5em; border: 1px solid var(--borde); border-radius: 6px; max-width: 100%; }
+  .navprob button { padding: .05em .6em; font-size: 1em; line-height: 1.2; }
+  .navprob .cuenta { font-size: .85em; color: var(--acento); white-space: nowrap; }
+  .navprob .actual { max-width: 46em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* los problemas de una pieza, en su ficha */
+  #ficha ol.problemas { padding-left: 1.4em; margin: .3em 0; font-size: .88em; }
+  #ficha ol.problemas li { margin: .3em 0; padding: .2em .3em; border-radius: 4px; }
+  #ficha ol.problemas li.marcado { background: #fff7dd; outline: 1px solid #ecd9a0; }
+  #ficha ol.problemas li .texto { word-break: break-word; }
+  #ficha ol.problemas button { font-size: .8em; padding: .05em .5em; margin-left: .3em; }
+  #ficha ol.problemas a { font-size: .9em; color: var(--enlace); margin-left: .3em; }
+  #ficha details.posibles summary { cursor: pointer; font-size: .85em; color: #8a6d3b; margin-top: .6em; }
+
+  /* el esquema: una columna por capa y flechas entre piezas */
+  #esquema { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 3.2em; }
+  #flechas { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  #flechas path { fill: none; stroke: #c9d1dc; stroke-width: 1.2; transition: stroke .15s, opacity .15s; }
+  #flechas path.viva { stroke: var(--acento); stroke-width: 2; }
+  #flechas path.apagada { opacity: .15; }
+  /* las que se saltan una columna cruzan las tarjetas del medio: solo se ven al realzar una cadena */
+  #flechas path.salto { opacity: 0; }
+  #flechas path.salto.viva { opacity: 1; }
+  .capa { position: relative; z-index: 1; }
+  .capa h2 { font-size: .95em; font-variant: small-caps; letter-spacing: .04em; color: var(--acento); margin: 0 0 .2em;
+             border-bottom: 2px solid var(--capa-color, var(--acento-suave)); padding-bottom: .2em; }
+  .capa .desc-capa { font-size: .8em; color: var(--gris); margin: 0 0 .7em; min-height: 2.6em; }
+  .capa[data-capa=fuente] { --capa-color: #9aa5b1; }
+  .capa[data-capa=derivada] { --capa-color: #7fa7c9; }
+  .capa[data-capa=llm] { --capa-color: #a593d6; }
+  .capa[data-capa=publicacion] { --capa-color: #7cb88a; }
+  .pieza { background: #fff; border: 1px solid var(--borde); border-left: 4px solid var(--capa-color); border-radius: 6px;
+           padding: .45em .6em; margin-bottom: .55em; cursor: pointer; transition: opacity .15s, box-shadow .15s, transform .15s; }
+  .pieza:hover, .pieza.elegida { box-shadow: 0 2px 8px rgba(29,58,95,.15); }
+  .pieza.elegida { outline: 2px solid var(--acento); }
+  .pieza.apagada { opacity: .28; }
+  .pieza.realzada { transform: translateX(2px); box-shadow: 0 0 0 2px var(--acento-suave); }
+  .pieza .cab { display: flex; justify-content: space-between; gap: .4em; align-items: baseline; }
+  .pieza .nombre { font-weight: bold; font-size: .92em; color: #222; }
+  .pieza .detalle { font-size: .78em; color: var(--gris); margin-top: .15em; }
+  .pieza .llm { font-size: .68em; color: var(--revisar); border: 1px solid #d6cff0; border-radius: 3px; padding: 0 .3em; margin-left: .3em; }
+  .pieza .porque { display: none; font-size: .78em; color: #555; margin-top: .3em; border-top: 1px dashed var(--borde); padding-top: .3em; }
+  body.explicar .pieza .porque { display: block; }
+  body:not(.explicar) .capa .desc-capa { display: none; }
+
+  /* la ficha de una pieza */
+  #ficha { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); background: #fff; border-left: 1px solid #ddd;
+           box-shadow: -4px 0 16px rgba(0,0,0,.08); padding: 1em 1.2em 12em; overflow-y: auto; transform: translateX(105%);
+           transition: transform .2s; z-index: 20; }
+  #ficha.abierta { transform: none; }
+  #ficha h3 { margin: .2em 0 .1em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.3em; }
+  #ficha h4 { font-size: .8em; font-variant: small-caps; letter-spacing: .04em; color: var(--acento); margin: 1em 0 .25em; }
+  #ficha p { margin: .3em 0; font-size: .92em; }
+  #ficha code { font-size: .82em; background: #f3f5f8; padding: .05em .3em; border-radius: 3px; word-break: break-all; }
+  #ficha .relacion { display: flex; flex-wrap: wrap; gap: .3em; }
+  #ficha .relacion a { font-size: .85em; color: var(--enlace); cursor: pointer; border: 1px solid var(--borde); border-radius: 4px; padding: .05em .4em; }
+  #ficha .cerrar { float: right; }
+
+  /* el recorrido guiado */
+  /* «Poner al día»: el plan, paso a paso */
+  #aldia { position: fixed; left: 50%; top: 4.5em; transform: translateX(-50%); width: min(760px, 95vw); max-height: calc(100vh - 17em);
+           overflow-y: auto; background: #fff; border: 1px solid #ccd; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.25);
+           padding: .9em 1.2em 1em; z-index: 28; display: none; }
+  #aldia.abierta { display: block; }
+  #aldia h3 { margin: 0 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); }
+  #aldia ol { padding-left: 1.4em; margin: .5em 0; }
+  #aldia li { margin: .35em 0; padding: .3em .4em; border-radius: 4px; font-size: .9em; }
+  #aldia li .que { font-weight: bold; }
+  #aldia li .por { font-size: .85em; color: var(--gris); display: block; margin-left: 1.6em; }
+  #aldia li.en-marcha { background: #fff7dd; }
+  #aldia li.hecho { color: var(--ok); }
+  #aldia li.fallo { color: var(--rojo); background: var(--rojo-fondo); }
+  #aldia .llm { font-size: .72em; color: var(--revisar); border: 1px solid #d6cff0; border-radius: 3px; padding: 0 .3em; }
+  #aldia .botones { display: flex; gap: .5em; align-items: center; margin-top: .6em; flex-wrap: wrap; }
+  #guia { position: fixed; left: 50%; bottom: 13em; transform: translateX(-50%); width: min(640px, 94vw); background: var(--acento);
+          color: #fff; border-radius: 8px; padding: .9em 1.1em; box-shadow: 0 6px 24px rgba(0,0,0,.25); z-index: 30; display: none; }
+  #guia.abierta { display: block; }
+  #guia h4 { margin: 0 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.15em; }
+  #guia p { margin: .2em 0 .6em; font-size: .93em; line-height: 1.45; }
+  #guia .pasos { display: flex; gap: .5em; align-items: center; }
+  #guia button { background: #fff; color: var(--acento); }
+  #guia .cuenta { font-size: .8em; opacity: .8; margin-left: auto; }
+
+  #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
+  #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
+  #consola pre { margin: 0; padding: .5em .9em; height: 9em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
+
+  @media (max-width: 900px) { #esquema { grid-template-columns: 1fr 1fr; gap: 1em 1.5em; } #flechas { display: none; } }
+  @media print { #consola, #guia, .barra button, header a { display: none; } body { padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Estado del libro</h1>
+  <span id="ahora" class="nota"></span>
+  <script src="/nav.js"></script>
+  <script src="/guia.js"></script>
+</header>
+<main>
+  <div class="barra">
+    <div class="resumen" id="resumen"></div>
+    <div class="navprob" id="navprob"></div>
+    <label class="interruptor"><input type="checkbox" id="explicar"> Explicar cada pieza</label>
+    <button id="poner-al-dia" title="Rehace, en orden de dependencias, lo que está desfasado (lo que usa un LLM, solo si lo marcas)">⟳ Poner al día</button>
+    <button class="sec" id="empezar-guia">▶ Cómo funciona</button>
+  </div>
+  <div id="esquema"><svg id="flechas"></svg></div>
+</main>
+
+<aside id="ficha" aria-live="polite"></aside>
+<div id="guia"></div>
+<div id="aldia" role="dialog" aria-label="Poner al día"></div>
+
+<div id="consola">
+  <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la salida de las tareas</span>
+    <button class="sec" id="detener" disabled onclick="api('detener', {})">■ Detener</button></div>
+  <pre id="salida"></pre>
+</div>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const $ = id => document.getElementById(id);
+
+let P = null, E = null, TAREAS = {}, porId = {}, hijos = {}, estados = {}, elegida = null;
+let PROBLEMAS = [], navActual = -1;
+
+// ── Recorrer los problemas: «‹ 3 de 9 ›» (también con las teclas [ y ]) ──
+function pintarNavegador() {
+  const n = PROBLEMAS.length;
+  if (!n) { $('navprob').innerHTML = '<span class="est aldia">ningún problema</span>'; return; }
+  const x = navActual >= 0 ? PROBLEMAS[navActual] : null;
+  $('navprob').innerHTML = `<button class="sec" onclick="irProblema(-1)" title="Problema anterior ( [ )">‹</button>
+    <span class="cuenta">${x ? `Problema ${navActual + 1} de ${n}` : `${n} problema${n > 1 ? 's' : ''}`}</span>
+    <button class="sec" onclick="irProblema(1)" title="Problema siguiente ( ] )">›</button>
+    ${x ? `<span class="nota actual"><b>${esc(porId[x.pieza].nombre)}</b> · ${esc(x.texto)}</span>` : '<span class="nota">pulsa › para recorrerlos</span>'}`;
+}
+function irProblema(paso) {
+  if (!PROBLEMAS.length) return;
+  navActual = navActual < 0 ? (paso > 0 ? 0 : PROBLEMAS.length - 1) : (navActual + paso + PROBLEMAS.length) % PROBLEMAS.length;
+  const x = PROBLEMAS[navActual];
+  abrirFicha(x.pieza, x.indice);
+  const tarjeta = document.querySelector(`.pieza[data-id="${x.pieza}"]`);
+  if (tarjeta) tarjeta.scrollIntoView({block: 'nearest'});
+  pintarNavegador();
+}
+
+// ── El estado de cada pieza lo calcula el SERVIDOR (herramientas/panel/reglas.jl), con las reglas que declara cada
+// pieza en piezas.json (PLAN_PANEL.md, fase 3); la página solo lo dibuja. Cada problema trae lo que lo arregla:
+// {tarea, parametros, rotulo} | {enlace, rotulo} | {confirmar, rotulo} | una lista de varias.
+const NOMBRES_ESTADO = {aldia: 'al día', desfasada: 'desfasada', revisar: 'por revisar', error: 'error', fuente: 'fuente', sincomprobar: 'sin comprobar', quiza: 'quizá'};
+
+// ── Dibujar ──
+function pintar() {
+  const esquema = $('esquema');
+  esquema.querySelectorAll('.capa').forEach(c => c.remove());
+  P.capas.forEach(capa => {
+    const col = document.createElement('section');
+    col.className = 'capa'; col.dataset.capa = capa.id;
+    col.innerHTML = `<h2>${esc(capa.nombre)}</h2><p class="desc-capa">${esc(capa.descripcion)}</p>` +
+      P.piezas.filter(p => p.capa === capa.id).map(p => {
+        const [est, detalle] = estados[p.id];
+        return `<div class="pieza" data-id="${p.id}" tabindex="0">
+          <div class="cab"><span class="nombre">${esc(p.nombre)}${p.capa === 'llm' ? '<span class="llm" title="La propone un modelo de lenguaje: se revisa antes de publicarla">LLM</span>' : ''}</span>
+            <span class="est ${est}">${NOMBRES_ESTADO[est]}</span></div>
+          <div class="detalle">${esc(detalle)}</div>
+          <div class="porque">${esc(p.por_que)}</div></div>`;
+      }).join('');
+    esquema.appendChild(col);
+  });
+  esquema.querySelectorAll('.pieza').forEach(el => {
+    el.addEventListener('mouseenter', () => realzar(el.dataset.id));
+    el.addEventListener('mouseleave', () => realzar(elegida));
+    el.addEventListener('click', () => abrirFicha(el.dataset.id));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') abrirFicha(el.dataset.id); });
+  });
+  // resumen
+  const cuenta = {};
+  Object.values(estados).forEach(([e]) => { cuenta[e] = (cuenta[e] || 0) + 1; });
+  $('resumen').innerHTML = ['desfasada', 'revisar', 'error', 'aldia', 'sincomprobar', 'fuente'].filter(e => cuenta[e])
+    .map(e => `<span class="est ${e}">${cuenta[e]} ${NOMBRES_ESTADO[e]}</span>`).join('');
+  requestAnimationFrame(flechas);
+}
+
+// Las flechas: de cada requisito a la pieza que depende de él (solo entre columnas distintas)
+function flechas() {
+  const svg = $('flechas'), caja = $('esquema').getBoundingClientRect();
+  svg.setAttribute('width', caja.width); svg.setAttribute('height', caja.height);
+  let h = '';
+  P.piezas.forEach(p => p.depende_de.forEach(d => {
+    const a = document.querySelector(`.pieza[data-id="${d}"]`), b = document.querySelector(`.pieza[data-id="${p.id}"]`);
+    if (!a || !b || porId[d].capa === p.capa) return;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const x1 = ra.right - caja.left, y1 = ra.top + ra.height / 2 - caja.top, x2 = rb.left - caja.left - 3, y2 = rb.top + rb.height / 2 - caja.top;
+    const dx = Math.max(30, (x2 - x1) / 2);
+    // (las que se saltan una columna o van hacia atrás, p. ej. el índice del asistente, que recoge lo del LLM: ocultas salvo al realzar)
+    const orden = P.capas.map(c => c.id), dif = orden.indexOf(p.capa) - orden.indexOf(porId[d].capa), salto = dif > 1 || dif < 0;
+    h += `<path data-de="${d}" data-a="${p.id}"${salto ? ' class="salto"' : ''} d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}" marker-end="url(#punta)"/>`;
+  }));
+  svg.innerHTML = '<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">' +
+    '<path d="M0,0 L10,5 L0,10 z" fill="#9aa8b8"/></marker></defs>' + h;
+  realzar(elegida);
+}
+
+// Todo lo que necesita una pieza (hacia atrás) o lo que depende de ella (hacia delante)
+function cierre(id, siguiente) {
+  const vistos = new Set([id]), pila = [id];
+  while (pila.length) siguiente(pila.pop()).forEach(x => { if (!vistos.has(x)) { vistos.add(x); pila.push(x); } });
+  return vistos;
+}
+const antes = id => cierre(id, x => porId[x].depende_de);
+const despues = id => cierre(id, x => hijos[x] || []);
+
+function realzar(id, soloDespues) {
+  const todas = document.querySelectorAll('.pieza'), caminos = document.querySelectorAll('#flechas path[data-de]');
+  if (!id) {
+    todas.forEach(el => el.classList.remove('apagada', 'realzada'));
+    caminos.forEach(c => c.classList.remove('viva', 'apagada'));
+    return;
+  }
+  const vivos = soloDespues ? despues(id) : new Set([...antes(id), ...despues(id)]);
+  todas.forEach(el => { el.classList.toggle('apagada', !vivos.has(el.dataset.id)); el.classList.toggle('realzada', el.dataset.id === id); });
+  caminos.forEach(c => {
+    // (en una cadena hacia delante, solo las flechas que salen de ella; en ambas direcciones, las que unen dos piezas vivas)
+    const viva = vivos.has(c.dataset.de) && vivos.has(c.dataset.a);
+    c.classList.toggle('viva', viva); c.classList.toggle('apagada', !viva);
+  });
+}
+
+// ── La ficha ──
+function enlacePieza(id) { return `<a onclick="abrirFicha('${id}')">${esc(porId[id].nombre)}</a>`; }
+// Lo que arregla un problema: una tarea (con sus parámetros) o una página de revisión
+let ACCIONES = [];
+function accionHTML(a) {
+  if (!a) return '';
+  if (Array.isArray(a)) return a.map(accionHTML).join(' ');          // (un problema puede tener varias: ver y arreglar)
+  ACCIONES.push(a);
+  const k = ACCIONES.length - 1;
+  if (a.confirmar) return `<button class="sec" onclick="lanzar(${k})" title="Has comprobado que no hace falta rehacerlo: el panel apunta la huella actual del código y deja de avisar">${esc(a.rotulo)}</button>`;
+  return a.tarea ? `<button onclick="lanzar(${k})" title="${esc((TAREAS[a.tarea] || {}).titulo || a.tarea)}">▶ ${esc(a.rotulo || 'Arreglar')}</button>`
+                 : `<a href="${esc(a.enlace)}">${esc(a.rotulo)}</a>`;
+}
+function lanzar(k) {
+  const a = ACCIONES[k];
+  if (a.tarea) ejecutar(a.tarea, a.parametros);
+  else if (a.confirmar) api('huella', {clave: a.confirmar}).then(r => { if (r.error) alert(r.error); else cargar(); });
+  else location.href = a.enlace;
+}
+function listaProblemas(lista, marcado) {
+  return '<ol class="problemas">' + lista.map((x, i) => `<li class="${i === marcado ? 'marcado' : ''}" id="prob-${i}">
+    <span class="est ${x.estado}">${NOMBRES_ESTADO[x.estado]}</span> <span class="texto">${esc(x.texto)}</span> ${accionHTML(x.accion)}</li>`).join('') + '</ol>';
+}
+
+function abrirFicha(id, marcado) {
+  elegida = id;
+  document.querySelectorAll('.pieza').forEach(el => el.classList.toggle('elegida', el.dataset.id === id));
+  realzar(id);
+  const p = porId[id], [est, detalle, problemas, posibles] = estados[id], capa = P.capas.find(c => c.id === p.capa);
+  ACCIONES = [];
+  // (una pieza puede rehacerse con una tarea o con varias: «Modelos entrenados» tiene una por modelo)
+  const ts = (p.tareas || (p.tarea ? [p.tarea] : [])).map(x => TAREAS[x]).filter(Boolean);
+  const t = ts.length > 0;
+  const botonTarea = t => `<p>Tarea del panel: <b>${esc(t.titulo)}</b> <span class="nota">(${esc(t.duracion)})</span></p>` +
+    (t.parametros.length ? '<p class="nota">Necesita datos (' + t.parametros.map(x => esc(x.etiqueta)).join('; ') + '): lánzala desde <a href="/herramientas">Herramientas</a>.</p>'
+      : `<p><button onclick="ejecutar('${t.id}')">▶ Ejecutar ahora</button></p>`);
+  const requisitosMal = p.depende_de.filter(d => ['desfasada', 'error'].includes(estados[d][0]));
+  $('ficha').innerHTML = `<button class="sec cerrar" onclick="cerrarFicha()">✕</button>
+    <div class="nota">${esc(capa.nombre)}</div>
+    <h3>${esc(p.nombre)}</h3>
+    <span class="est ${est}">${NOMBRES_ESTADO[est]}</span> <span class="nota">${esc(detalle)}</span>
+    ${requisitosMal.length ? `<p class="nota">⚠ Depende de ${requisitosMal.map(enlacePieza).join(', ')}, que no está al día: puede quedar desfasada.</p>` : ''}
+    ${problemas.length ? `<h4>Problemas (${problemas.length})</h4>${listaProblemas(problemas, marcado)}` : ''}
+    ${posibles.length ? `<details class="posibles"><summary>${posibles.length} avisos dudosos (por fecha: quizá solo cambiaron comentarios)</summary>${listaProblemas(posibles)}</details>` : ''}
+    <h4>Qué es</h4><p>${esc(p.que)}</p>
+    <h4>Por qué existe</h4><p>${esc(p.por_que)}</p>
+    <h4>Dónde está</h4><p><code>${esc(p.ficheros)}</code> · ${p.se_publica ? 'se publica' : 'no se publica (es interno)'}</p>
+    ${p.depende_de.length ? `<h4>Necesita</h4><div class="relacion">${p.depende_de.map(enlacePieza).join('')}</div>` : ''}
+    ${(hijos[id] || []).length ? `<h4>La necesitan</h4><div class="relacion">${hijos[id].map(enlacePieza).join('')}</div>` : ''}
+    ${p.capa === 'fuente' ? '<h4>Cómo se cambia</h4><p>La escribe el autor' + (p.tarea || p.revision ? '; el panel la comprueba y ayuda a revisarla.' : '.') + '</p>' : ''}
+    ${t || p.comando ? `<h4>Cómo se rehace</h4>
+      ${ts.map(botonTarea).join('')}
+      ${p.comando ? `<p class="nota">Desde la consola: <code>${esc(p.comando)}</code></p>` : ''}` : ''}
+    ${p.revision ? `<h4>Revisión</h4><p><a href="/revisar">En la bandeja de revisión →</a></p>` : ''}
+    ${p.capa === 'llm' ? '<p class="nota">La redacta un modelo de lenguaje: nada de esta pieza se publica sin la revisión del autor.</p>' : ''}`;
+  $('ficha').classList.add('abierta');
+  const m = marcado !== undefined && $('prob-' + marcado);
+  if (m) m.scrollIntoView({block: 'nearest'});
+}
+function cerrarFicha() {
+  elegida = null; $('ficha').classList.remove('abierta');
+  document.querySelectorAll('.pieza').forEach(el => el.classList.remove('elegida'));
+  realzar(null);
+}
+
+// ── Ejecutar una tarea (la misma API que el panel actual) ──
+let desde = 0, sondeo = null;
+function ejecutar(id, parametros) {
+  api('ejecutar', {id, parametros: parametros || {}}).then(r => {
+    if (r.error) { alert(r.error); return; }
+    desde = 0; $('salida').textContent = ''; seguir();
+  });
+}
+function seguir() {
+  clearTimeout(sondeo);
+  api('salida?desde=' + desde).then(r => {
+    if (!r.tarea) return;
+    $('salida').textContent += r.texto; $('salida').scrollTop = $('salida').scrollHeight; desde = r.desde;
+    $('consola-titulo').textContent = (r.activa ? '⏳ ' : r.codigo === 0 ? '✓ ' : '✗ ') + r.titulo + ' · ' + r.segundos + ' s';
+    $('detener').disabled = !r.activa;
+    if (r.activa) sondeo = setTimeout(seguir, 1000);
+    else {
+      cargar();
+      if (alTerminar) { const f = alTerminar; alTerminar = null; f(r.codigo); }
+    }
+  });
+}
+let alTerminar = null;            // (lo que hay que hacer cuando acabe la tarea en marcha: el paso siguiente de «Poner al día»)
+
+// ── «Poner al día» (PLAN_PANEL.md, fase 4): el plan lo hace el servidor (/api/plan_al_dia: las tareas que arreglan lo
+// desfasado, en orden de dependencias); aquí se eligen los pasos y se ejecutan uno tras otro. Tras cada paso se vuelve
+// a pedir el plan: rehacer algo puede desfasar lo que depende de ello, y entonces aparece como paso nuevo.
+const AL_DIA = {plan: null, elegidos: {}, hechos: [], activo: false, parar: false};
+const clavePaso = x => x.tarea + ' ' + JSON.stringify(x.parametros);
+function abrirAlDia() {
+  $('aldia').classList.add('abierta');
+  $('aldia').innerHTML = '<p class="nota">Preparando el plan…</p>';
+  api('plan_al_dia').then(plan => { AL_DIA.plan = plan; pintarAlDia(); });
+}
+function pararAlDia(boton) { AL_DIA.parar = true; boton.disabled = true; boton.textContent = 'parará tras este paso'; }
+function pintarAlDia(mensaje) {
+  const plan = AL_DIA.plan, hechos = new Set(AL_DIA.hechos.map(h => h.clave));
+  const pendientes = plan.pasos.filter(x => !hechos.has(clavePaso(x)));
+  pendientes.forEach(x => { const k = clavePaso(x); if (!(k in AL_DIA.elegidos)) AL_DIA.elegidos[k] = !x.llm; });
+  const li = (x, clase, marca) => `<li class="${clase}"><span class="que">${marca} ${esc(x.titulo)}</span>
+      ${x.llm ? '<span class="llm" title="Usa un modelo de lenguaje: tarda y lo que genere habrá que revisarlo">LLM</span>' : ''}
+      <span class="nota">(${esc(x.duracion)})</span><span class="por">${esc(x.nombre_pieza)}: ${esc(x.problema)}</span></li>`;
+  const estadoHecho = h => h.codigo === 0 ? ['hecho', '✓'] : h.codigo === null ? ['en-marcha', '⏳'] : ['fallo', '✗'];
+  $('aldia').innerHTML = `<button class="sec cerrar" style="float:right" onclick="cerrarAlDia()" ${AL_DIA.activo ? 'disabled' : ''}>✕</button>
+    <h3>Poner al día</h3>
+    <p class="nota">Las tareas que arreglan lo desfasado, en el orden de la cadena (primero lo que necesitan las demás). Lo que usa un
+    modelo de lenguaje va sin marcar: tarda y lo que genere habrá que revisarlo. Tras cada paso se vuelve a mirar el estado, por si
+    algo más ha quedado desfasado.</p>
+    ${AL_DIA.hechos.length ? '<ol>' + AL_DIA.hechos.map(h => li(h.paso, ...estadoHecho(h))).join('') + '</ol>' : ''}
+    ${pendientes.length ? '<ol>' + pendientes.map(x => li(x, '', `<input type="checkbox" data-k="${esc(clavePaso(x))}" ${AL_DIA.elegidos[clavePaso(x)] ? 'checked' : ''} ${AL_DIA.activo ? 'disabled' : ''}>`)).join('') + '</ol>'
+      : `<p><span class="est aldia">nada que rehacer${(plan.a_mano || []).length ? ' automáticamente' : ''}</span></p>`}
+    ${(plan.a_mano || []).length ? `<p class="nota">No se hace solo (necesita que decidas tú):</p><ul class="nota">${plan.a_mano.map(m =>
+        `<li><b>${esc(m.nombre_pieza)}</b>: ${esc(m.problema)}${m.enlace ? ` · <a href="${esc(m.enlace)}">${esc(m.rotulo || 'Ir →')}</a>` : ''}</li>`).join('')}</ul>` : ''}
+    ${plan.para_el_autor ? `<p class="nota">Además, ${plan.para_el_autor} cosas esperan tu revisión (no se pueden hacer solas): <a href="/revisar">revísalas en la bandeja →</a></p>` : ''}
+    ${mensaje ? `<p><b>${esc(mensaje)}</b></p>` : ''}
+    <div class="botones">
+      ${AL_DIA.activo ? '<button class="sec" onclick="pararAlDia(this)">■ Parar tras este paso</button>'
+        : `<button onclick="empezarAlDia()" ${pendientes.some(x => AL_DIA.elegidos[clavePaso(x)]) ? '' : 'disabled'}>▶ Empezar</button>`}
+    </div>`;
+  $('aldia').querySelectorAll('input[data-k]').forEach(c => c.onchange = () => { AL_DIA.elegidos[c.dataset.k] = c.checked; pintarAlDia(); });
+}
+function cerrarAlDia() { $('aldia').classList.remove('abierta'); AL_DIA.hechos = []; }
+function empezarAlDia() { AL_DIA.activo = true; AL_DIA.parar = false; siguientePaso(); }
+function siguientePaso() {
+  if (AL_DIA.parar || AL_DIA.hechos.length >= 20) { AL_DIA.activo = false; pintarAlDia(AL_DIA.parar ? 'Parado.' : 'Parado: demasiados pasos seguidos.'); return; }
+  api('plan_al_dia').then(plan => {                  // (el plan, de nuevo: puede haber cambiado con el paso anterior)
+    AL_DIA.plan = plan;
+    const hechos = new Set(AL_DIA.hechos.map(h => h.clave));
+    const x = plan.pasos.find(p => !hechos.has(clavePaso(p)) && (AL_DIA.elegidos[clavePaso(p)] ?? !p.llm));
+    if (!x) { AL_DIA.activo = false; pintarAlDia('Hecho: no queda nada marcado por rehacer.'); return; }
+    const h = {paso: x, clave: clavePaso(x), codigo: null};
+    AL_DIA.hechos.push(h);
+    pintarAlDia();
+    alTerminar = codigo => {
+      h.codigo = codigo;
+      if (codigo !== 0) { AL_DIA.activo = false; pintarAlDia('El paso ha fallado: mira la consola de abajo.'); return; }
+      siguientePaso();
+    };
+    api('ejecutar', {id: x.tarea, parametros: x.parametros}).then(r => {
+      if (r.error) { alTerminar = null; h.codigo = -1; AL_DIA.activo = false; pintarAlDia('No se ha podido lanzar: ' + r.error); return; }
+      desde = 0; $('salida').textContent = ''; seguir();
+    });
+  });
+}
+$('poner-al-dia').onclick = abrirAlDia;
+
+// ── El recorrido guiado («Cómo funciona»): la base de una presentación ──
+const GUIA = window.GUIA_PANEL;        // (los pasos del recorrido: guia.js, compartido con la presentación)
+let paso = -1;
+function guia(n) {
+  paso = n;
+  if (n < 0 || n >= GUIA.length) { $('guia').classList.remove('abierta'); realzar(elegida); return; }
+  const g = GUIA[n];
+  $('guia').innerHTML = `<h4>${esc(g.t)}</h4><p>${esc(g.x)}</p><div class="pasos">
+    <button onclick="guia(${n - 1})" ${n === 0 ? 'disabled' : ''}>← Anterior</button>
+    <button onclick="guia(${n + 1})">${n === GUIA.length - 1 ? 'Terminar' : 'Siguiente →'}</button>
+    <button onclick="guia(-1)" style="background:transparent;color:#fff;border-color:#fff">Cerrar</button>
+    <span class="cuenta">${n + 1} de ${GUIA.length}</span></div>`;
+  $('guia').classList.add('abierta');
+  // realzar: una capa entera o la cadena de una pieza
+  if (!g.ver) realzar(null);
+  else if (porId[g.ver]) realzar(g.ver, true);
+  else {
+    const vivos = new Set(P.piezas.filter(p => p.capa === g.ver).map(p => p.id));
+    document.querySelectorAll('.pieza').forEach(el => { el.classList.toggle('apagada', !vivos.has(el.dataset.id)); el.classList.remove('realzada'); });
+    document.querySelectorAll('#flechas path[data-de]').forEach(c => { c.classList.remove('viva'); c.classList.add('apagada'); });
+  }
+}
+$('empezar-guia').onclick = () => guia(0);
+document.addEventListener('keydown', e => {
+  if (paso < 0) {
+    if (e.key === 'Escape') cerrarFicha();
+    else if (e.key === ']') irProblema(1);
+    else if (e.key === '[') irProblema(-1);
+    return;
+  }
+  if (e.key === 'ArrowRight') guia(paso + 1); else if (e.key === 'ArrowLeft' && paso > 0) guia(paso - 1); else if (e.key === 'Escape') guia(-1);
+});
+
+// ── Explicar ──
+try { if (localStorage.getItem('panel-explicar') === '1') { $('explicar').checked = true; document.body.classList.add('explicar'); } } catch (e) {}
+$('explicar').onchange = () => {
+  document.body.classList.toggle('explicar', $('explicar').checked);
+  try { localStorage.setItem('panel-explicar', $('explicar').checked ? '1' : '0'); } catch (e) {}
+  requestAnimationFrame(flechas);
+};
+window.addEventListener('resize', () => requestAnimationFrame(flechas));
+
+// ── Cargar ──
+function cargar() {
+  return Promise.all([api('piezas_estado'), api('tareas')]).then(([r, tareas]) => {
+    if (r.error) { $('ahora').textContent = 'error: ' + r.error; return; }
+    P = r.piezas; E = r;
+    TAREAS = {}; tareas.forEach(t => { TAREAS[t.id] = t; });
+    porId = {}; hijos = {};
+    P.piezas.forEach(p => { porId[p.id] = p; });
+    P.piezas.forEach(p => p.depende_de.forEach(d => (hijos[d] = hijos[d] || []).push(p.id)));
+    estados = {};
+    P.piezas.forEach(p => {
+      const x = r.estados[p.id] || {estado: 'error', detalle: 'sin estado', problemas: [], posibles: []};
+      estados[p.id] = [x.estado, x.detalle, x.problemas.map(q => Object.assign({pieza: p.id}, q)), x.posibles];
+    });
+    // Todos los problemas del libro, en el orden del esquema (capa a capa, pieza a pieza), para recorrerlos
+    PROBLEMAS = [];
+    P.capas.forEach(c => P.piezas.filter(p => p.capa === c.id).forEach(p =>
+      estados[p.id][2].forEach((x, i) => PROBLEMAS.push({pieza: p.id, indice: i, texto: x.texto, estado: x.estado}))));
+    if (navActual >= PROBLEMAS.length) navActual = -1;
+    pintarNavegador();
+    $('ahora').textContent = 'comprobado ' + E.ahora;
+    pintar();
+    if (elegida) abrirFicha(elegida);
+  });
+}
+cargar();
+seguir();
+</script>
+</body>
+</html>

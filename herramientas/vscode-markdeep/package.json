@@ -1,0 +1,52 @@
+{
+  "name": "markdeep",
+  "displayName": "Markdeep",
+  "description": "Resaltado de documentos markdeep (Markdown dentro de ficheros .html): Markdown, bloques !!!, pestañas, fórmulas, referencias de markdeep-plus y bloques de código Julia.",
+  "version": "0.1.0",
+  "publisher": "fsancho",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "markdeep",
+        "aliases": [
+          "Markdeep",
+          "markdeep"
+        ],
+        "extensions": [
+          ".md.html"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "markdeep",
+        "scopeName": "text.html.markdeep",
+        "path": "./syntaxes/markdeep.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.julia": "julia",
+          "meta.embedded.markdeep.cabecera": "html"
+        }
+      },
+      {
+        "scopeName": "markdeep.inyeccion",
+        "path": "./syntaxes/markdeep.inyeccion.json",
+        "injectTo": [
+          "text.html.markdeep"
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "[markdeep]": {
+        "editor.wordWrap": "on"
+      }
+    }
+  }
+}

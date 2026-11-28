@@ -1,0 +1,47 @@
+{
+ "curso": {"titulo": "{{titulo}}", "base": "../Temas/", "descripcion": "Conceptos del libro y sus dependencias"},
+ "bloques": [],
+ "unidades": [],
+ "conceptos": [
+  {
+   "id": "primer_capitulo.suma",
+   "nombre": "Suma de los primeros números",
+   "tipo": "definicion",
+   "unidad": "primer_capitulo",
+   "descripcion": "La suma 1 + 2 + … + n de los n primeros números naturales, que vale n(n+1)/2; en la librería, suma_hasta.",
+   "alias": [],
+   "codigo": ["suma_hasta"],
+   "definido_en": {"unidad": "primer_capitulo", "seccion": "Una definición", "ancla": "una_definici%C3%B3n"},
+   "aparece_en": [],
+   "requisitos": []
+  },
+  {
+   "id": "segundo_capitulo.media",
+   "nombre": "Media aritmética",
+   "tipo": "definicion",
+   "unidad": "segundo_capitulo",
+   "descripcion": "La suma de unos números dividida entre cuántos hay; en la librería, media.",
+   "alias": ["media"],
+   "codigo": ["media"],
+   "definido_en": {"unidad": "segundo_capitulo", "seccion": "La media", "ancla": "la_media"},
+   "aparece_en": [],
+   "requisitos": [
+    {"id": "primer_capitulo.suma", "fuerza": "necesario", "por_que": "La media se define como una suma dividida entre el número de términos."}
+   ]
+  },
+  {
+   "id": "segundo_capitulo.mediana",
+   "nombre": "Mediana",
+   "tipo": "definicion",
+   "unidad": "segundo_capitulo",
+   "descripcion": "El valor central de unos datos ordenados; a diferencia de la media, no la arrastra un valor muy grande.",
+   "alias": [],
+   "codigo": [],
+   "definido_en": {"unidad": "segundo_capitulo", "seccion": "Un ejercicio", "ancla": "un_ejercicio"},
+   "aparece_en": [],
+   "requisitos": [
+    {"id": "segundo_capitulo.media", "fuerza": "recomendable", "por_que": "Se entiende mejor comparada con la media, que es la medida de centro más conocida."}
+   ]
+  }
+ ]
+}

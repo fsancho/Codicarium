@@ -1,0 +1,30 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: '{{librerias}}'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Medias
+
+El segundo capítulo del LIBRO DE EJEMPLO. Usa lo que se definió en el [primero](../Primer_Capitulo/index.html): la
+media de unos números es su suma dividida entre cuántos hay. En el mapa de conceptos, la media tiene como requisito la
+suma; un curso que estudie solo este capítulo recordará la suma en un recuadro «Antes de seguir».
+
+## La media
+
+!!!def:#media Media aritmética
+    La **media** de $x_1, \dots, x_n$ es $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$.
+
+La media de los $n$ primeros números naturales es, por la fórmula de la suma, $\frac{n+1}{2}$. Lo comprobamos con la
+librería del libro, que ahora tiene dos funciones:
+
+~~~~ Julia live
+include("Ejemplo.jl")
+
+media(1:10), media([2.0, 4.0, 9.0])
+~~~~
+
+## Un ejercicio
+
+!!!ejercicio:#ej-mediana La mediana
+    La **mediana** es el valor central de los datos ordenados. Escribe `mediana(xs)` en la librería del libro, con su
+    docstring, y compárala con la media en `[1, 2, 3, 100]`. ¿Cuál describe mejor esos datos?
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,11 @@
+{
+ "descripcion": "Itinerarios propuestos: objetivos (conceptos) y su enlace al curso de itinerario (Mapa/curso.html#o=…). Se editan en el panel (página Itinerarios).",
+ "itinerarios": [
+  {
+   "id": "media",
+   "titulo": "Lo mínimo para calcular una media",
+   "descripcion": "La media aritmética y lo que necesita: la suma de los primeros números.",
+   "enlace": "o=segundo_capitulo.media"
+  }
+ ]
+}

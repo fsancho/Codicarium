@@ -1,0 +1,31 @@
+# Repositorio del sistema de libros vivos — contexto para Claude Code
+
+Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus libros vivos (separado del libro de IA el
+28-11-2026). Las convenciones de un libro hecho con él, que también rigen al tocar el sistema:
+
+@herramientas/CONVENCIONES.md
+
+## Este repositorio
+
+- **El nombre es PROVISIONAL**: está SOLO en `nombre` de `sistema.toml` (y en el de la carpeta). No lo escribas en
+  ningún otro sitio: en los textos, «el sistema»; si algo necesita mostrarlo, que lo lea con `nombre_sistema(raiz)`
+  (`herramientas/nuevo_libro/sistema_libro.jl`; en el esqueleto de un libro nuevo, el hueco `{{sistema}}`).
+- **Qué es sistema**: lo que lista `sistema.toml` (incluir menos excluir). Es lo que se propaga a los libros con
+  `actualizar_sistema.jl`. El resto de la raíz es de este repositorio y no viaja: `README.md`, `CLAUDE.md`, `PLAN.md`,
+  `diseno/` y el LIBRO DE EJEMPLO (`libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`,
+  `Mapa/*.json`, `Cursos/`, `Bibliografia/`, `img/`), que es el banco de pruebas: todo cambio del sistema se prueba aquí
+  (panel, servidor, la página en el navegador) antes de propagarlo.
+- **Nada propio de un libro concreto** entra en el sistema (ni rutas, ni títulos, ni ejemplos de IA o de Lógica): se lee
+  de `libro.toml`. Si una herramienta solo sirve a un libro, va en `herramientas/libro/` de ese libro.
+- **Los libros que lo usan** (cada uno con su `CLAUDE.md`):
+  - *Inteligencia Artificial en Julia*: `C:\Users\fsancho\Nextcloud\Clases\IA\IAIC` (el origen; aún sin registro de lo
+    instalado: la primera vez, `actualizar_sistema.jl <libro> --registrar`).
+  - *Lógica Informática*: `C:\Users\fsancho\Nextcloud\KGBooks\LogicaInformatica`.
+  Al cambiar el sistema: probarlo aquí, `actualizar_sistema.jl <libro>` (la lista) en cada libro y, con permiso del
+  autor, `--aplicar` (exige git limpio en el libro: si tiene trabajo a medias, se deja para más tarde).
+- **Arreglos hechos en un libro**: se traen con `devolver_al_sistema.jl <libro> [--aplicar]` (deja los conflictos como
+  `*.del-libro`) y se propagan a los demás.
+- Este repositorio está FUERA de Nextcloud a propósito (el cliente de sincronización bloquea ficheros y sincroniza `.git`
+  a trozos): su copia de seguridad es git.
+- Commit y push solo cuando el autor lo pida. Lo retirado, a `_antiguos/`.
+- Pendientes y decisiones abiertas: `PLAN.md`.

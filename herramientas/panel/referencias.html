@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencias del libro: verificación</title>
+<style>
+  /* El estilo del libro y del resto del panel; los colores de ESTADO (verde = coincide / revisada, ámbar = a
+     revisar, rojo = no encontrada o error) tienen significado. */
+  :root { --acento: #1d3a5f; --enlace: #1d5a8e; --ok: #2e7d32; --gris: #777; --borde: #e1e3e8; --rojo: #c0392b; --ambar: #b7791f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; }
+  header { background: #fff; color: var(--acento); border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; }
+  header a { color: var(--acento); }
+  #resumen { color: #888; font-size: .9em; }
+  .filtros { position: sticky; top: 0; z-index: 5; background: #fafbfc; padding: .6em 1.2em; display: flex; gap: 1em; flex-wrap: wrap;
+             align-items: center; border-bottom: 1px solid #ddd; font-size: .88em; }
+  .filtros select, .filtros input { font-family: inherit; font-size: .95em; padding: .2em .4em; }
+  main { padding: 1em 1.2em 4em; max-width: 1150px; }
+  .ref { border: 1px solid var(--borde); border-left: 4px solid var(--ambar); border-radius: 6px; padding: .7em .9em; margin-bottom: .9em; }
+  .ref.revisada { border-left-color: var(--ok); }
+  .ref.mala { border-left-color: var(--rojo); }
+  .cab { display: flex; gap: .6em; align-items: baseline; flex-wrap: wrap; }
+  .cab .id { font-weight: bold; color: var(--acento); font-family: Consolas, monospace; }
+  .pill { display: inline-block; padding: 0 .5em; border-radius: 9px; font-size: .75em; background: #eee; color: #555; }
+  .pill.ok { background: #e5f4e4; color: var(--ok); } .pill.aviso { background: #f9eeda; color: #8a5a10; } .pill.mal { background: #fbebeb; color: var(--rojo); }
+  .uso { margin-left: auto; font-size: .8em; color: var(--gris); }
+  .uso a { color: var(--enlace); margin-left: .4em; }
+  .formato { margin: .4em 0; line-height: 1.45; }
+  table.comp { border-collapse: collapse; font-size: .82em; width: 100%; margin: .3em 0; }
+  table.comp th, table.comp td { border-bottom: 1px solid #eee; padding: .2em .5em; text-align: left; vertical-align: top; }
+  table.comp th { color: var(--gris); font-weight: normal; width: 9em; }
+  td.c-coincide { color: var(--ok); } td.c-parecido { color: var(--ambar); } td.c-difiere { color: var(--rojo); font-weight: bold; }
+  .fuente { font-size: .78em; color: var(--gris); }
+  .enlaces, .buscar { font-size: .82em; margin: .25em 0; }
+  .enlaces a, .buscar a { color: var(--enlace); margin-right: .8em; word-break: break-all; }
+  .cod-ok { color: var(--ok); } .cod-mal { color: var(--rojo); font-weight: bold; }
+  .revision { display: flex; gap: .5em; align-items: center; flex-wrap: wrap; margin-top: .5em; font-size: .85em; }
+  .revision input { flex: 1; min-width: 14em; font-family: inherit; font-size: 1em; padding: .2em .4em; border: 1px solid #ccc; border-radius: 3px; }
+  textarea { width: 100%; min-height: 16em; font-family: Consolas, monospace; font-size: .8em; margin-top: .4em; }
+  button { font-family: inherit; font-size: .85em; padding: .25em .7em; border: 1px solid var(--acento); background: var(--acento); color: #fff; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #2a4e78; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.sec:hover { background: rgba(29, 58, 95, .07); }
+  .estado { font-size: .8em; color: var(--gris); }
+  .nota { font-size: .85em; color: #666; font-style: italic; }
+  .ayuda { font-size: .85em; color: #666; max-width: 60em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Referencias del libro: verificación</h1>
+  <span id="resumen"></span>
+  <script src="/nav.js"></script>
+</header>
+<div class="filtros">
+  <label>Mostrar <select id="f-estado">
+    <option value="pendientes">pendientes de revisar</option><option value="discrepancias">con discrepancias o sin verificar</option>
+    <option value="revisadas">revisadas</option><option value="todas">todas</option></select></label>
+  <label>Página <select id="f-pagina"><option value="">todas</option></select></label>
+  <label>Buscar <input id="f-texto" type="text" placeholder="id, autor o título"></label>
+  <span id="cuenta" class="estado"></span>
+  <button class="sec" onclick="nueva()" style="margin-left:auto">＋ Nueva referencia</button>
+</div>
+<main>
+  <p class="ayuda">Cada referencia se compara con lo que dicen Crossref (DOI), arXiv u OpenLibrary (ISBN o título) y, si ninguno la
+  encuentra, Semantic Scholar (que además sugiere el DOI que falta o un PDF abierto), y se comprueban
+  sus enlaces. Eso es una ayuda: lo que cuenta es tu revisión. Comprueba el original con los enlaces de búsqueda y márcala como
+  <b>revisada</b> (con una nota si hace falta). Una discrepancia puede ser legítima (un catálogo con otra edición): explícala en la nota.</p>
+  <div id="nueva"></div>
+  <div id="lista"></div>
+</main>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let D = {referencias: [], verificacion: {}, uso: {}};
+
+// ---- formato (el mismo estilo autor-año que md/referencias.js, abreviado)
+const anio = r => { try { return r.issued['date-parts'][0][0]; } catch (e) { return 's. f.'; } };
+const personas = r => r.author || r.editor || [];
+const persona = a => a.literal || ((a.family || '') + (a.given ? ', ' + a.given.split(/[\s.]+/).filter(Boolean).map(n => n[0] + '.').join(' ') : ''));
+function formato(r) {
+  const p = personas(r).map(persona);
+  const autores = p.length > 6 ? p.slice(0, 6).join(', ') + ' et al.' : p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p.at(-1) : p.join('');
+  const libro = ['book', 'thesis', 'report', 'software', 'manuscript', 'dataset'].includes(r.type);
+  const ed = r.edition && String(r.edition) !== '1' ? ` (${esc(r.edition)}.ª ed.)` : '';
+  let s = `${esc(autores)} (${esc(anio(r))}). `;
+  if (libro) s += `<i>${esc(r.title)}</i>${ed}. ${[r.genre, r['collection-title'], r.publisher].filter(Boolean).map(esc).join('. ')}`;
+  else s += `${esc(r.title)}. <i>${esc(r['container-title'] || '')}</i>${r.volume ? ', ' + esc(r.volume) + (r.issue ? '(' + esc(r.issue) + ')' : '') : ''}${r.page ? ', ' + esc(r.page) : ''}`;
+  return s;
+}
+
+const ESTADO = {coincide: ['ok', 'coincide'], discrepancias: ['aviso', 'discrepancias'], 'no encontrada': ['mal', 'no encontrada'],
+                error: ['mal', 'error al verificar']};
+const estadoDe = id => (D.verificacion[id] || {}).estado || 'sin verificar';
+
+function comparacion(r, v) {
+  if (!v || !v.encontrado) return '';
+  const f = v.encontrado, c = v.comprobaciones || {};
+  const fila = (nombre, nuestro, suyo, clave) => `<tr><th>${nombre}</th><td>${esc(nuestro)}</td><td class="c-${esc(c[clave] || '')}">${esc(suyo)}</td></tr>`;
+  return `<table class="comp"><tr><th></th><th>En el registro</th><th>Encontrado <span class="fuente">(${esc(f.fuente)})</span></th></tr>` +
+    fila('Título', r.title, f.titulo, 'titulo') +
+    fila('Año', anio(r), f.anio ?? '—', 'anio') +
+    fila('Autores', personas(r).map(a => a.family || a.literal).join(', '), (f.autores || []).join(', '), 'autores') +
+    fila(r.type === 'book' ? 'Editorial' : 'Revista / editorial', r['container-title'] || r.publisher || '', f.contenedor || f.editorial || '', '') +
+    '</table>';
+}
+
+function enlaces(r, v) {
+  const cods = (v && v.enlaces) || {};
+  const urls = [...new Set([r.URL, r.url_abierta].filter(Boolean))];
+  if (!urls.length) return '';
+  return '<div class="enlaces">Enlaces: ' + urls.map(u => {
+    const c = cods[u];
+    const bien = typeof c === 'number' && c < 400;
+    return `<a href="${esc(u)}" target="_blank">${esc(u)}</a>` + (c === undefined ? '' : ` <span class="${bien ? 'cod-ok' : 'cod-mal'}">${esc(c)}</span>`);
+  }).join(' ') + '</div>';
+}
+
+// Lo que propone la verificación (Semantic Scholar o la búsqueda en Crossref): un DOI que falta, un PDF abierto, el
+// identificador de arXiv. «usar» lo incorpora a la entrada (no se aplica solo: puede ser de otra versión del trabajo).
+function sugerencias(r, v) {
+  const s = (v && v.sugerencias) || {};
+  const l = [];
+  if (s.DOI && !r.DOI) l.push(`DOI <a href="https://doi.org/${esc(s.DOI)}" target="_blank">${esc(s.DOI)}</a> <button class="sec" onclick="usar('${esc(r.id)}', 'DOI', '${esc(s.DOI)}')">usar</button>`);
+  if (s.pdf_abierto && !r.url_abierta) l.push(`PDF abierto <a href="${esc(s.pdf_abierto)}" target="_blank">${esc(s.pdf_abierto)}</a> <button class="sec" onclick="usar('${esc(r.id)}', 'url_abierta', '${esc(s.pdf_abierto)}')">usar</button>`);
+  if (s.arxiv && !r.arxiv) l.push(`arXiv <a href="https://arxiv.org/abs/${esc(s.arxiv)}" target="_blank">${esc(s.arxiv)}</a> <button class="sec" onclick="usar('${esc(r.id)}', 'arxiv', '${esc(s.arxiv)}')">usar</button>`);
+  if (s.semantic_scholar) l.push(`<a href="${esc(s.semantic_scholar)}" target="_blank">ficha en Semantic Scholar</a>`);
+  return l.length ? '<div class="enlaces">Sugerencias: ' + l.join(' · ') + '</div>' : '';
+}
+function usar(id, campo, valor) {
+  const r = D.referencias.find(x => x.id === id), e = sinRevision(r);
+  e[campo] = valor;
+  if (campo === 'url_abierta') e.acceso = 'abierto';
+  const est = caja(id).querySelector('[data-estado]');
+  est.textContent = 'guardando…';
+  api('referencia', {accion: 'guardar', id, entrada: e}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    D.referencias[D.referencias.findIndex(q => q.id === id)] = x.entrada;
+    reemplazar(id, `✓ ${campo} añadido (conviene volver a verificarla)`);
+  });
+}
+
+function buscar(r) {
+  const q = encodeURIComponent((r.title || '') + ' ' + (personas(r)[0] ? personas(r)[0].family || '' : ''));
+  const l = [`<a href="https://scholar.google.com/scholar?q=${q}" target="_blank">Google Scholar</a>`,
+             `<a href="https://www.semanticscholar.org/search?q=${encodeURIComponent(r.title || '')}" target="_blank">Semantic Scholar</a>`];
+  if (r.DOI) l.push(`<a href="https://doi.org/${esc(r.DOI)}" target="_blank">doi.org</a>`);
+  if (r.ISBN) l.push(`<a href="https://search.worldcat.org/search?q=bn:${encodeURIComponent(r.ISBN)}" target="_blank">WorldCat (ISBN)</a>`,
+                     `<a href="https://openlibrary.org/isbn/${encodeURIComponent(r.ISBN)}" target="_blank">OpenLibrary (ISBN)</a>`);
+  else if (['book', 'thesis'].includes(r.type)) l.push(`<a href="https://openlibrary.org/search?q=${q}" target="_blank">OpenLibrary</a>`);
+  if (r.arxiv) l.push(`<a href="https://arxiv.org/abs/${esc(r.arxiv)}" target="_blank">arXiv</a>`);
+  return '<div class="buscar">Comprobar en: ' + l.join('') + '</div>';
+}
+
+function tarjeta(r) {
+  const v = D.verificacion[r.id], est = estadoDe(r.id), [cls, txt] = ESTADO[est] || ['', est];
+  const uso = (D.uso[r.id] || []).map(p => `<a href="/libro/${esc(p)}#ref-${esc(r.id)}" target="_blank">${esc(p.replace(/^Temas\//, '').replace(/\/index\.html$/, ''))}</a>`).join('');
+  return `<div class="ref ${r.revisado ? 'revisada' : est === 'no encontrada' || est === 'error' ? 'mala' : ''}" id="r-${esc(r.id)}">
+    <div class="cab"><span class="id">${esc(r.id)}</span><span class="pill">${esc(r.type)}</span>
+      <span class="pill ${cls}">${esc(txt)}${v && v.fecha ? ' · ' + esc(v.fecha) : ''}</span>
+      ${r.revisado ? '<span class="pill ok">✓ revisada</span>' : ''}${r.acceso === 'abierto' ? '<span class="pill ok">acceso abierto</span>' : ''}
+      <span class="uso">${uso ? 'usada en' + uso : '<span class="cod-mal">sin usar</span>'}</span></div>
+    <div class="formato">${formato(r)}</div>
+    ${r.nota ? `<div class="nota">Nota para el lector: ${esc(r.nota)}</div>` : ''}
+    ${Object.entries(r.notas_por_capitulo || {}).map(([cap, n]) => `<div class="nota">En ${esc(cap)}: ${esc(n)}</div>`).join('')}
+    ${comparacion(r, v)}${v && v.detalle ? `<div class="cod-mal">${esc(v.detalle)}</div>` : ''}
+    ${enlaces(r, v)}${sugerencias(r, v)}${buscar(r)}
+    <div class="revision">
+      <input data-nota placeholder="nota de revisión: qué has comprobado, o por qué se acepta una discrepancia" value="${esc(r.nota_revision || '')}">
+      ${r.revisado ? `<button class="sec" onclick="revisar('${esc(r.id)}', false)">Desmarcar</button><button class="sec" onclick="revisar('${esc(r.id)}', true)">Guardar nota</button>`
+                   : `<button onclick="revisar('${esc(r.id)}', true)">✓ Revisada</button>`}
+      <button class="sec" onclick="verificar('${esc(r.id)}', false)">↻ Verificar</button>
+      ${r.DOI ? `<button class="sec" onclick="verificar('${esc(r.id)}', true)">Completar desde el DOI</button>` : ''}
+      <button class="sec" onclick="editar('${esc(r.id)}')">✎ Editar</button>
+      <button class="sec" onclick="pegarBibtex('${esc(r.id)}')">Pegar BibTeX</button>
+      <span class="estado" data-estado></span>
+    </div>
+    <div data-editor></div>
+  </div>`;
+}
+
+function filtrar() {
+  const est = document.getElementById('f-estado').value, pag = document.getElementById('f-pagina').value;
+  const txt = document.getElementById('f-texto').value.toLowerCase();
+  const lista = D.referencias.filter(r => {
+    if (est === 'pendientes' && r.revisado) return false;
+    if (est === 'revisadas' && !r.revisado) return false;
+    if (est === 'discrepancias' && estadoDe(r.id) === 'coincide') return false;
+    if (pag && !(D.uso[r.id] || []).includes(pag)) return false;
+    if (txt && !(r.id + ' ' + r.title + ' ' + personas(r).map(a => a.family || a.literal).join(' ')).toLowerCase().includes(txt)) return false;
+    return true;
+  });
+  document.getElementById('lista').innerHTML = lista.map(tarjeta).join('') || '<p class="estado">Ninguna con este filtro.</p>';
+  document.getElementById('cuenta').textContent = lista.length + ' referencias';
+  const rev = D.referencias.filter(r => r.revisado).length;
+  const auto = D.referencias.filter(r => estadoDe(r.id) === 'coincide').length;
+  document.getElementById('resumen').textContent = `${rev} de ${D.referencias.length} revisadas · ${auto} coinciden con la verificación automática`;
+}
+
+const caja = id => document.getElementById('r-' + id);
+const reemplazar = (id, mensaje) => {
+  const r = D.referencias.find(x => x.id === id);
+  caja(id).outerHTML = tarjeta(r);
+  if (mensaje) caja(id).querySelector('[data-estado]').textContent = mensaje;
+};
+
+function revisar(id, revisado) {
+  const est = caja(id).querySelector('[data-estado]');
+  est.textContent = 'guardando…';
+  api('referencia', {accion: 'revisar', id, revisado, nota_revision: caja(id).querySelector('[data-nota]').value.trim()}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    Object.assign(D.referencias.find(r => r.id === id), x.entrada);
+    reemplazar(id, '✓ guardado');
+    filtrar();
+  });
+}
+
+function verificar(id, completar) {
+  const est = caja(id).querySelector('[data-estado]');
+  est.textContent = completar ? 'consultando Crossref y completando…' : 'verificando…';
+  api('verificar_referencia', {id, completar}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    D.verificacion[id] = x.verificacion;
+    if (x.entrada) Object.assign(D.referencias.find(r => r.id === id), x.entrada);
+    reemplazar(id, '✓ ' + (x.informe.split('\n')[0] || 'verificada').trim());
+  });
+}
+
+const sinRevision = r => { const c = {...r}; delete c.revisado; delete c.nota_revision; return c; };
+function editar(id) {
+  const r = D.referencias.find(x => x.id === id), ed = caja(id).querySelector('[data-editor]');
+  if (ed.innerHTML) { ed.innerHTML = ''; return; }
+  ed.innerHTML = `<textarea>${esc(JSON.stringify(sinRevision(r), null, 1))}</textarea>
+    <button onclick="guardar('${esc(id)}')">Guardar la entrada</button> <span class="estado">CSL-JSON; el id no se cambia desde aquí.</span>`;
+}
+function guardar(id) {
+  const est = caja(id).querySelector('[data-estado]');
+  let entrada;
+  try { entrada = JSON.parse(caja(id).querySelector('textarea').value); } catch (e) { est.textContent = '✗ JSON no válido: ' + e.message; return; }
+  est.textContent = 'guardando…';
+  api('referencia', {accion: 'guardar', id, entrada}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    const k = D.referencias.findIndex(r => r.id === id);
+    D.referencias[k] = x.entrada;
+    reemplazar(id, '✓ guardada (conviene volver a verificarla)');
+  });
+}
+
+// BibTeX copiado de la web (Google Scholar: «Citar» → BibTeX; DBLP, ACM, arXiv, la editorial...): sustituye los datos
+// bibliográficos de la referencia; se conservan acceso, notas y revisión (herramientas/bibliografia/bibtex.jl)
+function pegarBibtex(id) {
+  const ed = caja(id).querySelector('[data-editor]');
+  if (ed.innerHTML) { ed.innerHTML = ''; return; }
+  ed.innerHTML = `<textarea data-bib placeholder="@article{clave,\n  author = {…},\n  title = {…},\n  …\n}"></textarea>
+    <button onclick="importarBibtex('${esc(id)}')">Importar</button> <span class="estado">Sustituye título, autores, año, revista,
+    páginas, DOI…; se conservan el acceso, las notas y la revisión.</span>`;
+  ed.querySelector('textarea').focus();
+}
+function importarBibtex(id) {
+  const est = caja(id).querySelector('[data-estado]');
+  est.textContent = 'importando…';
+  api('referencia', {accion: 'bibtex', id, bibtex: caja(id).querySelector('[data-bib]').value}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    const k = D.referencias.findIndex(r => r.id === id);
+    D.referencias[k] = x.entrada;
+    reemplazar(id, '✓ ' + x.nota + ' (conviene volver a verificarla)');
+  });
+}
+
+const PLANTILLA = {id: 'apellido2024', type: 'article-journal', DOI: '10.xxxx/xxxxx', acceso: 'pago', nota: ''};
+function nueva() {
+  const n = document.getElementById('nueva');
+  if (n.innerHTML) { n.innerHTML = ''; return; }
+  n.innerHTML = `<div class="ref"><b>Nueva referencia</b> <span class="estado">Con DOI basta con id, type y DOI: «Completar desde el DOI» rellena
+    el resto desde Crossref. Sin DOI (libros, tesis, webs), escribe los datos (author, title, publisher, issued, ISBN o URL).</span>
+    <textarea id="nueva-json">${esc(JSON.stringify(PLANTILLA, null, 1))}</textarea>
+    <button onclick="crear()">Añadir</button> <span class="estado" id="nueva-estado"></span>
+    <p class="estado" style="margin-top:1em"><b>O desde BibTeX</b> (Google Scholar: «Citar» → BibTeX; DBLP, ACM, arXiv, la editorial…).
+    El id se propone como apellido + año; puedes cambiarlo:</p>
+    <textarea id="nueva-bib" style="min-height:9em" placeholder="@article{clave, author = {…}, title = {…}, …}"></textarea>
+    <label class="estado">id <input id="nueva-id" placeholder="(apellido + año)"></label>
+    <button onclick="crearBibtex()">Añadir desde BibTeX</button></div>`;
+}
+function crearBibtex() {
+  const est = document.getElementById('nueva-estado');
+  est.textContent = 'importando…';
+  api('referencia', {accion: 'bibtex', bibtex: document.getElementById('nueva-bib').value,
+                     nuevo_id: document.getElementById('nueva-id').value.trim()}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    D.referencias.push(x.entrada);
+    document.getElementById('nueva').innerHTML = '';
+    document.getElementById('f-estado').value = 'todas';
+    filtrar();
+    verificar(x.entrada.id, false);
+    caja(x.entrada.id).scrollIntoView({block: 'center'});
+  });
+}
+function crear() {
+  const est = document.getElementById('nueva-estado');
+  let entrada;
+  try { entrada = JSON.parse(document.getElementById('nueva-json').value); } catch (e) { est.textContent = '✗ JSON no válido: ' + e.message; return; }
+  if (!entrada.title && !entrada.DOI) { est.textContent = '✗ falta el título (o un DOI para completarla)'; return; }
+  api('referencia', {accion: 'nueva', entrada}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    D.referencias.push(x.entrada);
+    document.getElementById('nueva').innerHTML = '';
+    document.getElementById('f-estado').value = 'todas';
+    filtrar();
+    if (x.entrada.DOI && !x.entrada.title) verificar(x.entrada.id, true);
+    caja(x.entrada.id).scrollIntoView({block: 'center'});
+  });
+}
+
+api('referencias').then(x => {
+  D = x;
+  const paginas = [...new Set(Object.values(D.uso).flat())].sort();
+  document.getElementById('f-pagina').innerHTML += paginas.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  ['f-estado', 'f-pagina'].forEach(id => document.getElementById(id).onchange = filtrar);
+  document.getElementById('f-texto').oninput = filtrar;
+  if (!D.referencias.some(r => !r.revisado)) document.getElementById('f-estado').value = 'todas';
+  filtrar();
+  irAlElemento();
+});
+
+// Si se llega desde la bandeja de revisión con #elemento en la dirección, bajar hasta él y señalarlo
+function irAlElemento() {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch (e) {}
+  const el = id && document.getElementById(id);
+  if (el) { el.scrollIntoView({block: 'center'}); el.style.outline = '3px solid #e0b84a'; el.style.outlineOffset = '2px'; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+{
+ "_comentario": "Las PIEZAS del libro y de qué depende cada una (PLAN_PANEL.md). Es la parte del panel propia de ESTE libro: otro libro con la misma metodología cambiaría este fichero, no el panel. capa: fuente (lo escribe el autor) | derivada (se rehace sola, sin revisión) | llm (la propone un modelo de lenguaje y la revisa el autor) | publicacion. tarea = id de una tarea del panel (lista cerrada de panel.jl); revision = página del panel donde se revisa. regla: cómo se calcula su ESTADO (reglas.jl, en el servidor): tipos genéricos, que sirven a cualquier libro (fuente; fechas: un fichero derivado frente a sus fuentes, con comodines * en las rutas) y propios de lo que tiene este libro (salidas, modelos, revision, resumenes, pegamento, preguntas, grabaciones, web, paquete, git). Lo PROPIO de este libro va en piezas_libro.json (misma forma: una pieza con un id de aquí le cambia campos; una nueva se añade). En las rutas, {librerias}, {practicas} y {proyectos} son las carpetas del código de libro.toml.",
+ "capas": [
+  {
+   "id": "fuente",
+   "nombre": "Lo que escribe el autor",
+   "descripcion": "Las fuentes: el texto, el código y los registros. Todo lo demás sale de aquí."
+  },
+  {
+   "id": "derivada",
+   "nombre": "Lo que se deriva solo",
+   "descripcion": "Se rehace con una tarea, sin intervención: no se edita nunca a mano."
+  },
+  {
+   "id": "llm",
+   "nombre": "Lo que propone un LLM",
+   "descripcion": "Lo redacta un modelo de lenguaje y no se publica hasta que el autor lo revisa (el humano en el bucle)."
+  },
+  {
+   "id": "publicacion",
+   "nombre": "Lo que se publica",
+   "descripcion": "La web estática, el paquete para el alumno y el repositorio."
+  }
+ ],
+ "piezas": [
+  {
+   "id": "configuracion",
+   "capa": "fuente",
+   "nombre": "Configuración del libro",
+   "que": "Lo propio de este libro y no del sistema: título, autor, web, orígenes permitidos, carpetas del código y el modelo de lenguaje de cada herramienta.",
+   "por_que": "Un solo sitio para todo lo que cambia de un libro a otro: el servidor, el paquete y las herramientas lo leen de aquí. Lo que tiene que estar escrito en ficheros estáticos (el título en las páginas, el autor en la portada) lo aplica una tarea.",
+   "ficheros": "libro.toml (sin claves: el servidor y la clave del LLM, en llm.toml, de cada persona)",
+   "depende_de": [],
+   "se_publica": true,
+   "tarea": "aplicar_configuracion",
+   "regla": {
+    "tipo": "configuracion"
+   }
+  },
+  {
+   "id": "capitulos",
+   "capa": "fuente",
+   "nombre": "Capítulos",
+   "que": "El texto del libro: una página markdeep por capítulo, con fórmulas, figuras, bloques !!! y bloques de Julia ejecutables («live»).",
+   "por_que": "Es la fuente principal. Se escribe en un formato legible (Markdown dentro de HTML) que el navegador dibuja solo, sin compilar.",
+   "ficheros": "Temas/<Capítulo>/index.html",
+   "depende_de": [],
+   "se_publica": true,
+   "regla": {
+    "tipo": "fuente",
+    "detalle": "{n} páginas con bloques ejecutables",
+    "cuenta": "paginas_live"
+   }
+  },
+  {
+   "id": "indice_libro",
+   "capa": "fuente",
+   "nombre": "Índice del libro",
+   "que": "Las partes y los capítulos, en orden: qué capítulo va en qué parte. De aquí sale la sección «Contenido» de la portada, con los números de los capítulos.",
+   "por_que": "El orden es un dato, no algo escrito a mano en la portada: se cambia arrastrando en la página «Índice» del panel, y el mapa, los cursos y el rótulo «Capítulo N · Parte X» de cada página lo siguen.",
+   "ficheros": "Temas/indice.json → index.html (sección «Contenido»)",
+   "depende_de": [
+    "capitulos"
+   ],
+   "se_publica": true,
+   "tarea": "escribir_indice",
+   "comando": "julia --project=Julia/Servidor herramientas/indice/indice.jl",
+   "regla": {
+    "tipo": "indice"
+   }
+  },
+  {
+   "id": "librerias",
+   "capa": "fuente",
+   "nombre": "Librerías de Julia",
+   "que": "El código que acompaña a la teoría: una librería por tema, legible y comentada, que usan los capítulos, las prácticas y los proyectos.",
+   "por_que": "La teoría se entiende ejecutándola. Las librerías son la «implementación de referencia» de cada algoritmo del libro.",
+   "ficheros": "{librerias}/*.jl",
+   "depende_de": [],
+   "se_publica": true,
+   "regla": {
+    "tipo": "fuente",
+    "detalle": "el código de referencia"
+   }
+  },
+  {
+   "id": "practicas",
+   "capa": "fuente",
+   "nombre": "Prácticas y proyectos",
+   "que": "Scripts de ejemplo por capítulo (celdas de VS Code), los datos que usan y los enunciados de ejercicios y proyectos.",
+   "por_que": "Lo que el alumno ejecuta y modifica en su ordenador.",
+   "ficheros": "{practicas}/, {proyectos}/, Compl/Ejercicios/",
+   "depende_de": [
+    "librerias"
+   ],
+   "se_publica": true,
+   "regla": {
+    "tipo": "fuente",
+    "detalle": "scripts, datos y enunciados"
+   }
+  },
+  {
+   "id": "conceptos",
+   "capa": "fuente",
+   "nombre": "Mapa de conceptos",
+   "que": "Los conceptos del libro, dónde se explican y qué requisitos tiene cada uno: un grafo de dependencias. Lo propone un modelo de lenguaje sección a sección y lo ACEPTA el autor (o lo escribe a mano).",
+   "por_que": "Es lo que permite montar itinerarios y cursos a medida: el orden de estudio sale del grafo.",
+   "ficheros": "Mapa/conceptos.json",
+   "depende_de": [
+    "capitulos"
+   ],
+   "se_publica": true,
+   "regla": {
+    "tipo": "fuente",
+    "detalle": "el grafo de requisitos"
+   }
+  },
+  {
+   "id": "catalogo",
+   "capa": "fuente",
+   "nombre": "Catálogo de itinerarios",
+   "que": "Los itinerarios que se ofrecen a los lectores: temáticos y uno por proyecto integrador.",
+   "por_que": "Rutas recomendadas por el autor a través del libro.",
+   "ficheros": "Mapa/itinerarios.json",
+   "depende_de": [
+    "conceptos"
+   ],
+   "se_publica": true,
+   "revision": "revisar",
+   "regla": {
+    "tipo": "fuente",
+    "detalle": "{n} itinerarios",
+    "cuenta": "itinerarios"
+   }
+  },
+  {
+   "id": "cursos_fuente",
+   "capa": "fuente",
+   "nombre": "Cursos",
+   "que": "Cada asignatura que usa el libro: sus datos y su itinerario por capítulos.",
+   "por_que": "Un libro, varios cursos: un curso no copia el material, lo selecciona y ordena.",
+   "ficheros": "Cursos/<curso>/curso.json",
+   "depende_de": [
+    "conceptos"
+   ],
+   "se_publica": true,
+   "regla": {
+    "tipo": "fuente",
+    "detalle": "{n} cursos",
+    "cuenta": "cursos"
+   }
+  },
+  {
+   "id": "referencias",
+   "capa": "fuente",
+   "nombre": "Referencias bibliográficas",
+   "que": "El registro de referencias (CSL-JSON) que citan los capítulos, verificadas contra Crossref, arXiv u OpenLibrary.",
+   "por_que": "Ninguna referencia escrita de memoria: cada una se verifica y el autor la revisa.",
+   "ficheros": "Bibliografia/referencias.json",
+   "depende_de": [],
+   "se_publica": false,
+   "tarea": "bibliografia_verificar",
+   "revision": "revisar",
+   "regla": {
+    "tipo": "revision",
+    "registro": "referencias",
+    "nombre": "referencias",
+    "pagina": "referencias",
+    "tipo_bandeja": "referencia"
+   }
+  },
+  {
+   "id": "imagenes",
+   "capa": "fuente",
+   "nombre": "Imágenes y créditos",
+   "que": "El registro de todas las imágenes: origen, autor, licencia y qué hacer con cada una.",
+   "por_que": "Saber de dónde sale cada figura y atribuir las ajenas.",
+   "ficheros": "img/creditos.json",
+   "depende_de": [
+    "capitulos"
+   ],
+   "se_publica": false,
+   "tarea": "imagenes_inventario",
+   "revision": "revisar",
+   "regla": {
+    "tipo": "revision",
+    "registro": "imagenes",
+    "nombre": "imágenes",
+    "pagina": "imagenes",
+    "tipo_bandeja": "imagen"
+   }
+  },
+  {
+   "id": "salidas",
+   "capa": "derivada",
+   "nombre": "Resultados de los bloques",
+   "que": "Lo que muestra cada bloque ejecutable cuando el lector no tiene el servidor de Julia en marcha (texto y figuras).",
+   "por_que": "La web es estática: sin servidor, el lector ve igualmente el resultado guardado.",
+   "ficheros": "Temas/*/index.salidas.js",
+   "depende_de": [
+    "capitulos",
+    "librerias"
+   ],
+   "se_publica": true,
+   "tarea": "salidas_desactualizadas",
+   "comando": "julia --project=. Julia/Servidor/guardar_resultados.jl <página>",
+   "regla": {
+    "tipo": "salidas"
+   }
+  },
+  {
+   "id": "ayuda",
+   "capa": "derivada",
+   "nombre": "Ayuda emergente",
+   "que": "El índice de funciones de las librerías (firma y documentación) que aparece al pasar el ratón por el código.",
+   "por_que": "El lector entiende cada llamada sin salir de la página.",
+   "ficheros": "md/ayuda_julia.js",
+   "depende_de": [
+    "librerias"
+   ],
+   "se_publica": true,
+   "tarea": "ayuda",
+   "comando": "julia --project=. herramientas/ayuda/generar_ayuda.jl",
+   "regla": {
+    "tipo": "fechas",
+    "al_dia": "coincide con las librerías",
+    "comprobaciones": [
+     {
+      "destino": "md/ayuda_julia.js",
+      "fuentes": [
+       "{librerias}/*.jl"
+      ],
+      "tarea": "ayuda"
+     }
+    ]
+   }
+  },
+  {
+   "id": "modelos",
+   "capa": "derivada",
+   "nombre": "Modelos entrenados",
+   "que": "Pesos ya entrenados que algunas páginas cargan para no entrenar en directo. Cada libro declara los suyos (en piezas_libro.json: pesos, librerías de las que dependen y la tarea que los entrena).",
+   "por_que": "Entrenar tarda minutos; el capítulo analiza un modelo ya entrenado.",
+   "ficheros": "{practicas}/modelos/*.bin",
+   "depende_de": [
+    "librerias"
+   ],
+   "se_publica": true,
+   "tareas": [],
+   "comando": "",
+   "regla": {
+    "tipo": "modelos",
+    "modelos": []
+   }
+  },
+  {
+   "id": "secciones",
+   "capa": "derivada",
+   "nombre": "Secciones y anclas",
+   "que": "El texto de cada capítulo partido por secciones, con sus anclas comprobadas en el navegador, y la copia publicable del mapa.",
+   "por_que": "Es la materia prima de los cursos de itinerario, del asistente y de todo lo que genera el LLM. Su HUELLA detecta cuándo algo queda desfasado.",
+   "ficheros": "Mapa/secciones.json, Mapa/conceptos.js",
+   "depende_de": [
+    "capitulos",
+    "conceptos",
+    "indice_libro"
+   ],
+   "se_publica": true,
+   "tarea": "mapa",
+   "comando": "julia --project=Julia/Servidor herramientas/mapa/actualizar_mapa.jl",
+   "regla": {
+    "tipo": "fechas",
+    "al_dia": "anclas comprobadas",
+    "comprobaciones": [
+     {
+      "destino": "Mapa/conceptos.js",
+      "fuentes": [
+       "Mapa/conceptos.json"
+      ],
+      "tarea": "mapa_rapido"
+     },
+     {
+      "destino": "herramientas/mapa/anclas.json",
+      "fuentes": [
+       "Temas/*/index.html",
+       "index.html"
+      ],
+      "tarea": "mapa",
+      "mensaje": "{fuentes}: más recientes que las anclas comprobadas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bibliografia",
+   "capa": "derivada",
+   "nombre": "Citas y fuentes",
+   "que": "Las referencias que se muestran en cada capítulo («Fuentes», «Para saber más») y en las fichas del mapa.",
+   "por_que": "Las citas autor-año del texto se resuelven solas a partir del registro.",
+   "ficheros": "Bibliografia/referencias.js, Mapa/fuentes.js",
+   "depende_de": [
+    "referencias",
+    "capitulos"
+   ],
+   "se_publica": true,
+   "tarea": "bibliografia_actualizar",
+   "comando": "julia --project=Julia/Servidor herramientas/bibliografia/actualizar_bibliografia.jl",
+   "regla": {
+    "tipo": "fechas",
+    "al_dia": "al día con el registro y las secciones",
+    "comprobaciones": [
+     {
+      "destino": "Bibliografia/referencias.js",
+      "fuentes": [
+       "Bibliografia/referencias.json"
+      ],
+      "tarea": "bibliografia_actualizar"
+     },
+     {
+      "destino": "Mapa/fuentes.js",
+      "fuentes": [
+       "Bibliografia/referencias.json",
+       "Mapa/secciones.json"
+      ],
+      "tarea": "bibliografia_actualizar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "creditos",
+   "capa": "derivada",
+   "nombre": "Créditos visibles",
+   "que": "El «Imagen: autor · licencia» bajo cada imagen ajena, y la lista de LICENCIA.md.",
+   "por_que": "Los créditos no se escriben en las páginas: salen del registro.",
+   "ficheros": "img/creditos.js, LICENCIA.md",
+   "depende_de": [
+    "imagenes"
+   ],
+   "se_publica": true,
+   "tarea": "imagenes_creditos",
+   "comando": "julia --project=Julia/Servidor herramientas/imagenes/generar_creditos.jl",
+   "regla": {
+    "tipo": "fechas",
+    "al_dia": "al día con el registro",
+    "comprobaciones": [
+     {
+      "destino": "img/creditos.js",
+      "fuentes": [
+       "img/creditos.json"
+      ],
+      "tarea": "imagenes_creditos"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cursos",
+   "capa": "derivada",
+   "nombre": "Cursos y manifiesto",
+   "que": "Las copias publicables de los cursos y libro.json, la «API» estática del libro (capítulos, partes, cursos).",
+   "por_que": "Las páginas no pueden leer JSON desde el disco: leen estas copias.",
+   "ficheros": "Cursos/*/curso.js, libro.json",
+   "depende_de": [
+    "cursos_fuente",
+    "secciones"
+   ],
+   "se_publica": true,
+   "tarea": "cursos",
+   "comando": "julia --project=Julia/Servidor herramientas/cursos/actualizar_cursos.jl",
+   "regla": {
+    "tipo": "fechas",
+    "al_dia": "copias al día",
+    "comprobaciones": [
+     {
+      "destino": "curso.js",
+      "fuentes": [
+       "Cursos/*/curso.json"
+      ],
+      "pares": true,
+      "tarea": "cursos"
+     },
+     {
+      "destino": "libro.json",
+      "fuentes": [
+       "Mapa/conceptos.json",
+       "index.html"
+      ],
+      "tarea": "cursos"
+     }
+    ]
+   }
+  },
+  {
+   "id": "indice",
+   "capa": "derivada",
+   "nombre": "Índice del asistente",
+   "que": "Todo el libro troceado para buscar en el navegador: conceptos, secciones, funciones, ejercicios e itinerarios.",
+   "por_que": "«Pregunta al libro» funciona sin servidor ni modelo: busca en este índice.",
+   "ficheros": "md/asistente_indice.js",
+   "depende_de": [
+    "secciones",
+    "ayuda",
+    "resumenes",
+    "usos",
+    "catalogo"
+   ],
+   "se_publica": true,
+   "tarea": "asistente",
+   "comando": "julia --project=Julia/Servidor herramientas/asistente/indice.jl",
+   "regla": {
+    "tipo": "fechas",
+    "comprobaciones": [
+     {
+      "destino": "md/asistente_indice.js",
+      "fuentes": [
+       "Mapa/secciones.json",
+       "md/ayuda_julia.js",
+       "Mapa/resumenes.json",
+       "herramientas/asistente/usos.json",
+       "Mapa/itinerarios.json",
+       "Mapa/conceptos.json",
+       "Compl/Ejercicios/index.html",
+       "{proyectos}/index.html"
+      ],
+      "tarea": "asistente",
+      "rotulo": "Regenerar el índice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "propuestas_conceptos",
+   "capa": "llm",
+   "nombre": "Conceptos propuestos",
+   "que": "Los conceptos que un modelo de lenguaje propone para el mapa, sección a sección (con sus requisitos y dónde aparecen); solo los que el autor acepta pasan al mapa.",
+   "por_que": "Construir el mapa a mano es lo más costoso de un libro nuevo; el modelo lo propone siguiendo los criterios del mapa y el autor decide. También avisa de las secciones nuevas o reescritas desde que se aceptaron sus conceptos.",
+   "ficheros": "herramientas/mapa/propuestas/ → Mapa/conceptos.json",
+   "depende_de": [
+    "secciones"
+   ],
+   "se_publica": false,
+   "tarea": "proponer_conceptos",
+   "revision": "revisar",
+   "comando": "julia --project=. herramientas/mapa/proponer_conceptos.jl --capitulo=<id>",
+   "regla": {
+    "tipo": "conceptos"
+   }
+  },
+  {
+   "id": "resumenes",
+   "capa": "llm",
+   "nombre": "Resúmenes de conceptos",
+   "que": "«Lo mínimo para usar» cada concepto que un itinerario recuerda sin estudiarlo entero.",
+   "por_que": "Los recuadros «Antes de seguir» de los cursos de itinerario.",
+   "ficheros": "Mapa/resumenes.json",
+   "depende_de": [
+    "secciones"
+   ],
+   "se_publica": true,
+   "tarea": "resumenes",
+   "revision": "revisar",
+   "comando": "julia --project=. herramientas/mapa/resumenes.jl",
+   "regla": {
+    "tipo": "resumenes"
+   }
+  },
+  {
+   "id": "pegamento",
+   "capa": "llm",
+   "nombre": "Textos de enlace",
+   "que": "La introducción, las transiciones y el cierre del curso de cada itinerario del catálogo.",
+   "por_que": "Que un itinerario se lea como un curso y no como secciones sueltas.",
+   "ficheros": "Mapa/pegamentos.json",
+   "depende_de": [
+    "catalogo",
+    "secciones"
+   ],
+   "se_publica": true,
+   "tarea": "pegamento",
+   "revision": "revisar",
+   "comando": "julia --project=. herramientas/mapa/pegamento.jl --catalogo",
+   "regla": {
+    "tipo": "pegamento"
+   }
+  },
+  {
+   "id": "preguntas",
+   "capa": "llm",
+   "nombre": "Preguntas de autoevaluación",
+   "que": "2-3 preguntas al final de cada sección; las numéricas y de código, comprobadas EJECUTÁNDOLAS con la librería.",
+   "por_que": "Que el lector sepa si ha entendido antes de seguir, y qué repasar si no.",
+   "ficheros": "herramientas/asistente/preguntas/ → Temas/*/index.preguntas.js",
+   "depende_de": [
+    "secciones",
+    "librerias"
+   ],
+   "se_publica": true,
+   "tarea": "autoevaluacion",
+   "revision": "revisar",
+   "comando": "julia --project=. herramientas/asistente/autoevaluacion.jl --capitulo=<id>",
+   "regla": {
+    "tipo": "preguntas"
+   }
+  },
+  {
+   "id": "usos",
+   "capa": "llm",
+   "nombre": "Usos de funciones y conceptos",
+   "que": "Para qué problemas sirve cada función y cada concepto, en palabras corrientes.",
+   "por_que": "Que el asistente encuentre «cómo resuelvo X» aunque la pregunta no nombre el algoritmo.",
+   "ficheros": "herramientas/asistente/usos.json",
+   "depende_de": [
+    "librerias",
+    "conceptos"
+   ],
+   "se_publica": false,
+   "tarea": "usos",
+   "comando": "julia --project=. herramientas/asistente/usos.jl --desfasados",
+   "regla": {
+    "tipo": "fechas",
+    "al_dia": "documentación anterior a los usos",
+    "comprobaciones": [
+     {
+      "destino": "herramientas/asistente/usos.json",
+      "fuentes": [
+       "md/ayuda_julia.js",
+       "Mapa/conceptos.json"
+      ],
+      "posible": true,
+      "mensaje": "{fuentes}: posterior a los usos (quizá no cambió nada de lo que usan)",
+      "tarea": "usos",
+      "parametros": {
+       "desfasados": true
+      },
+      "rotulo": "Rehacer los desfasados"
+     }
+    ]
+   }
+  },
+  {
+   "id": "grabaciones",
+   "capa": "llm",
+   "nombre": "Respuestas grabadas",
+   "que": "Las respuestas del LLM que usan los capítulos de agentes con LLM, grabadas para reproducirlas sin conexión.",
+   "por_que": "Los ejemplos con LLM dan siempre el mismo resultado y funcionan sin clave ni red.",
+   "ficheros": "{practicas}/modelos/llm/*.json",
+   "depende_de": [
+    "capitulos",
+    "librerias"
+   ],
+   "se_publica": true,
+   "comando": "IAJ_LLM_GRABAR=1 julia --project=. Julia/Servidor/guardar_resultados.jl <página>",
+   "regla": {
+    "tipo": "grabaciones"
+   }
+  },
+  {
+   "id": "web",
+   "capa": "publicacion",
+   "nombre": "La web",
+   "que": "Una copia de lo que se publica (todo lo anterior salvo los registros internos y las herramientas), lista para subir.",
+   "por_que": "El libro es una web estática: no hay base de datos ni servidor que mantener.",
+   "ficheros": "publicar/",
+   "depende_de": [
+    "salidas",
+    "ayuda",
+    "secciones",
+    "bibliografia",
+    "creditos",
+    "cursos",
+    "indice",
+    "resumenes",
+    "pegamento",
+    "preguntas"
+   ],
+   "se_publica": true,
+   "tarea": "publicar",
+   "comando": "julia --project=Julia/Servidor herramientas/publicacion/publicar.jl",
+   "regla": {
+    "tipo": "web"
+   }
+  },
+  {
+   "id": "paquete",
+   "capa": "publicacion",
+   "nombre": "Paquete de prácticas",
+   "que": "El .zip que descarga el alumno: librerías, prácticas, datos, el servidor del libro y su entorno de Julia.",
+   "por_que": "Con él, el alumno ejecuta el libro en su ordenador; la web le avisa si hay uno más nuevo.",
+   "ficheros": "descargas/<nombre en clave>-practicas.zip",
+   "depende_de": [
+    "librerias",
+    "practicas",
+    "modelos",
+    "grabaciones"
+   ],
+   "se_publica": true,
+   "tarea": "paquete",
+   "comando": "julia empaquetar.jl",
+   "regla": {
+    "tipo": "paquete"
+   }
+  },
+  {
+   "id": "git",
+   "capa": "publicacion",
+   "nombre": "Repositorio",
+   "que": "El historial de todo: cada cambio, con su mensaje.",
+   "por_que": "Se puede volver atrás, trabajar desde dos ordenadores y etiquetar la versión de cada curso académico.",
+   "ficheros": "github.com/…",
+   "depende_de": [],
+   "se_publica": false,
+   "tarea": "git_estado",
+   "regla": {
+    "tipo": "git"
+   }
+  }
+ ]
+}

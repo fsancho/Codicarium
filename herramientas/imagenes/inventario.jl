@@ -1,0 +1,158 @@
+#=
+inventario.jl — el registro de créditos de las imágenes del libro (img/creditos.json) (en Julia desde
+PLAN_SISTEMA_JULIA.md, F3: hace lo mismo que inventario.py)
+
+    julia --project=Julia/Servidor herramientas/imagenes/inventario.jl           (desde la raíz)
+
+Recorre las páginas del libro, apunta cada imagen que usan (local; las externas, aparte) con las páginas en que aparece
+y su CONTEXTO (texto alternativo y líneas cercanas), y la añade al registro si no estaba. Lo ya clasificado NO se toca:
+se puede ejecutar cuantas veces haga falta. Las imágenes que ya no usa ninguna página se marcan con "sin_uso": true.
+Se salta lo que git ignora (.gitignore): p. ej. la copia de otro proyecto dentro del libro, o publicar/.
+
+Cada entrada (clave = ruta desde la raíz):
+  paginas, contexto              dónde se usa (lo rellena este programa)
+  tipo                           infografia, retrato, foto, grafica, diagrama, animacion, figura_libro, captura, logo,
+                                 ilustracion, otro
+  origen                         propia, propia_notebooklm, ajena_libre, ajena, desconocido
+  autor, fuente, licencia        si es ajena (fuente = URL o referencia)
+  accion                         mantener, atribuir, sustituir, regenerar_julia, redibujar, buscar_commons
+  nota                           texto libre
+  propuesta                      la preclasificación automática (orientativa)
+  revisado                       true cuando el autor la ha confirmado (desde el panel)
+
+Las infografías «de un vistazo» (del autor, generadas con NotebookLM a partir del texto) se marcan directamente como
+propias y revisadas. Desde Julia: `Inventario.inventario(raiz; io)`.
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+
+module Inventario
+
+using Main.Comun
+
+const EXCLUIR = ("_antiguos", "archivar", "examenes", ".git", "herramientas", "descargas")
+const IMAGEN = r"!\[(.*?)\]\(([^)\s]+\.(?:png|jpe?g|gif|webp|svg))(?:\s[^)]*)?\)|<img[^>]*src=\"([^\"]+)\"[^>]*>"i
+const SEP = Sys.iswindows() ? "\\" : "/"
+
+# Como os.path.normpath + «/»: «Temas/X/../img/a.png» → «Temas/img/a.png»
+norm(p) = replace(normpath(p), '\\' => '/')
+
+# Lo que git ignora en el libro (rutas desde la raíz, con «/»; las carpetas, acabadas en «/»). Sin git, nada.
+function ignorado_por_git(raiz)
+    salida = IOBuffer()
+    p = try
+        run(pipeline(Cmd(`git -C $raiz ls-files -z --others --ignored --exclude-standard --directory`; ignorestatus = true);
+                     stdout = salida, stderr = devnull))
+    catch
+        return String[]
+    end
+    p.exitcode == 0 || return String[]
+    return [String(x) for x in split(String(take!(salida)), '\0') if !isempty(x)]
+end
+
+# Las páginas como las encuentra glob('**/*.html', recursive=True) de Python: sin carpetas ocultas, con el separador del
+# sistema, en el orden de esas rutas; sin lo que git ignora
+function paginas(raiz)
+    res = String[]
+    ignorado = ignorado_por_git(raiz)
+    fuera(r) = (r = replace(r, '\\' => '/'); any(i -> r == i || r * "/" == i || (endswith(i, "/") && startswith(r, i)), ignorado))
+    function visitar(d, rel)
+        for n in readdir(d)
+            startswith(n, ".") && continue
+            f, r = joinpath(d, n), isempty(rel) ? n : rel * SEP * n
+            fuera(r) && continue
+            isdir(f) ? visitar(f, r) : (endswith(n, ".html") && push!(res, r))
+        end
+    end
+    visitar(raiz, "")
+    return sort(res)
+end
+
+function inventario(raiz = RAIZ_SISTEMA; io = stdout)
+    usos = Pair{String, Any}[]                         # ruta => {paginas, contexto, vistazo, alt} (en orden de aparición)
+    indice_usos = Dict{String, Int}()
+    externas = Pair{String, Vector{String}}[]
+    for pagina in paginas(raiz)
+        any(x -> occursin(x, pagina), EXCLUIR) && continue
+        bytes = read(joinpath(raiz, pagina))
+        texto = isvalid(String, bytes) ? String(bytes) : String(filter(isvalid, collect(String(bytes))))   # (errors='ignore')
+        lineas = split(replace(texto, "\r\n" => "\n"), '\n')
+        for (n, linea) in enumerate(lineas)
+            for m in eachmatch(IMAGEN, linea)
+                alt, src = something(m[1], ""), something(m[2], m[3])
+                if startswith(src, "http:") || startswith(src, "https:") || startswith(src, "data:")
+                    i = findfirst(p -> p.first == src, externas)
+                    i === nothing ? push!(externas, src => [norm(pagina)]) : push!(externas[i].second, norm(pagina))
+                    continue
+                end
+                ruta = norm(joinpath(dirname(replace(pagina, '\\' => '/')), replace(src, '\\' => '/')))
+                # Dentro de un bloque «!!!... de un vistazo ...»: la imagen va sangrada, justo debajo de su título
+                vistazo = (startswith(linea, " ") || startswith(linea, "\t")) &&
+                          any(l -> occursin(r"^\s*!!!.*de un vistazo"i, l), lineas[max(1, n - 3):n-1])
+                ctx = join([strip(x) for x in lineas[max(1, n - 2):min(length(lineas), n + 2)] if !isempty(strip(x))], " ")
+                ctx = first(replace(ctx, r"\s+" => " "), 400)
+                k = get(indice_usos, ruta, 0)
+                if k == 0
+                    push!(usos, ruta => Dict{String, Any}("paginas" => String[], "contexto" => String[], "vistazo" => false, "alt" => ""))
+                    k = indice_usos[ruta] = length(usos)
+                end
+                u = usos[k].second
+                norm(pagina) in u["paginas"] || push!(u["paginas"], norm(pagina))
+                length(u["contexto"]) < 2 && push!(u["contexto"], ctx)
+                isempty(u["alt"]) && (u["alt"] = alt)
+                u["vistazo"] = u["vistazo"] || vistazo
+            end
+        end
+    end
+
+    fichero = joinpath(raiz, "img", "creditos.json")
+    registro = isfile(fichero) ? leer_json(fichero) : Objeto()
+    nuevas = 0
+    for (ruta, u) in usos
+        e = get(registro, ruta, nothing)
+        if e === nothing
+            nuevas += 1
+            e = objeto("tipo" => "", "origen" => "desconocido", "autor" => "", "fuente" => "", "licencia" => "",
+                       "accion" => "", "nota" => "", "propuesta" => Objeto(), "revisado" => false)
+            if u["vistazo"]
+                for (k, v) in ("tipo" => "infografia", "origen" => "propia_notebooklm", "autor" => "Fernando Sancho Caparrini",
+                               "licencia" => "CC BY-NC-SA 4.0", "accion" => "mantener",
+                               "nota" => "Infografía «de un vistazo», generada con NotebookLM a partir del texto del tema.",
+                               "revisado" => true)
+                    e[k] = v
+                end
+            end
+            registro[ruta] = e
+        end
+        e["paginas"] = u["paginas"]
+        e["contexto"] = u["contexto"]
+        e["alt"] = u["alt"]
+        e["existe"] = ispath(joinpath(raiz, ruta))
+        haskey(e, "sin_uso") && delete!(e, "sin_uso")
+    end
+    sin_uso, borradas = 0, String[]
+    for ruta in collect(keys(registro))
+        haskey(indice_usos, ruta) && continue
+        if !ispath(joinpath(raiz, ruta))                    # el fichero ya no existe: fuera del registro
+            push!(borradas, ruta); delete!(registro, ruta)
+        else
+            registro[ruta]["sin_uso"] = true; sin_uso += 1
+        end
+    end
+    isempty(borradas) || println(io, "$(length(borradas)) imágenes borradas: fuera del registro")
+
+    ordenado = Objeto()
+    for k in sort(collect(keys(registro)))
+        ordenado[k] = registro[k]
+    end
+    escribir_texto(fichero, json_texto(ordenado; sangria = 1) * "\n")
+    revisadas = count(e -> verdadero(get(e, "revisado", nothing)), values(ordenado))
+    println(io, "$(length(usos)) imágenes en uso ($nuevas nuevas en el registro), $sin_uso sin uso, $revisadas revisadas")
+    isempty(externas) || println(io, "externas (enlazadas, no en el registro): ", join(first(first.(externas), 5), ", "))
+    return ordenado
+end
+
+main(args) = (inventario(); 0)
+
+end # module Inventario
+
+abspath(PROGRAM_FILE) == (@__FILE__) && exit(Inventario.main(ARGS))

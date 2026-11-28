@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imágenes del libro: créditos</title>
+<style>
+  /* El estilo del libro (md/newsmag2.css): fondo blanco, cabecera blanca con línea fina y título en azul
+     tinta, rótulos en versalitas. Los colores de ESTADO (verde = al día, ámbar = aviso, rojo = error)
+     tienen significado y se conservan. */
+  :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --ok: #2e7d32; --gris: #777; --borde: #e1e3e8;
+          --rojo: #c0392b; --ambar: #b7791f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; }
+  header { background: #fff; color: var(--acento); border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  #resumen { color: #888; font-size: .9em; }
+  .filtros { position: sticky; top: 0; z-index: 5; background: #fafbfc; padding: .6em 1.2em; display: flex; gap: 1em; flex-wrap: wrap;
+             align-items: center; border-bottom: 1px solid #ddd; font-size: .88em; }
+  .filtros select, .filtros input { font-family: inherit; font-size: .95em; padding: .2em .4em; }
+  main { padding: 1em 1.2em 4em; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: .9em; }
+  .img { background: #fff; border: 1px solid var(--borde); border-left: 3px solid var(--ambar); border-radius: 6px; padding: .6em .8em;
+         display: grid; grid-template-columns: 150px 1fr; gap: .7em; }
+  .img.revisada { border-left-color: var(--ok); }
+  .img .mini { width: 150px; height: 150px; object-fit: contain; background: #fafafa; border: 1px solid #eee; cursor: zoom-in; }
+  .ruta { font-size: .78em; color: var(--gris); word-break: break-all; }
+  .paginas a { font-size: .8em; color: var(--enlace); cursor: pointer; margin-right: .6em; }
+  .contexto { font-size: .75em; color: #999; margin: .2em 0; max-height: 3.2em; overflow: hidden; }
+  .contexto:hover { max-height: none; }
+  .prop { background: #f6f2e3; border-radius: 3px; padding: .35em .5em; font-size: .8em; margin: .3em 0; }
+  .prop b { color: #6b5a1e; }
+  .campos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .3em .6em; font-size: .8em; }
+  .campos label { display: flex; flex-direction: column; color: #666; }
+  .campos input, .campos select { font-family: inherit; font-size: 1em; padding: .15em .3em; border: 1px solid #ccc; border-radius: 3px;
+                                  min-width: 0; width: 100%; }
+  .img, .img > div, .campos label { min-width: 0; }
+  .campos .ancho { grid-column: 1 / -1; }
+  .botones { grid-column: 1 / -1; display: flex; gap: .5em; align-items: center; }
+  button { font-family: inherit; font-size: .85em; padding: .25em .7em; border: 1px solid var(--acento); background: var(--acento); color: #fff; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #2a4e78; border-color: #2a4e78; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.sec:hover { background: rgba(29, 58, 95, .07); }
+  .estado { font-size: .8em; color: var(--gris); }
+  .pill { display: inline-block; padding: 0 .45em; border-radius: 9px; font-size: .75em; background: #eee; color: #555; margin-left: .3em; }
+  .conf-alta { color: var(--ok); } .conf-media { color: var(--ambar); } .conf-baja { color: var(--rojo); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Imágenes del libro: créditos</h1>
+  <span id="resumen"></span>
+  <script src="/nav.js"></script>
+</header>
+<div class="filtros">
+  <label>Mostrar <select id="f-estado"><option value="pendientes">pendientes de revisar</option><option value="revisadas">revisadas</option><option value="todas">todas</option></select></label>
+  <label>Página <select id="f-pagina"><option value="">todas</option></select></label>
+  <label>Acción <select id="f-accion"><option value="">todas</option></select></label>
+  <label>Buscar <input id="f-texto" type="text" placeholder="nombre o contexto"></label>
+  <span id="cuenta" class="estado"></span>
+</div>
+<main id="lista"></main>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const TIPOS = ['', 'infografia', 'retrato', 'foto', 'grafica', 'diagrama', 'animacion', 'figura_libro', 'captura', 'logo', 'ilustracion', 'otro'];
+const ORIGENES = ['desconocido', 'propia', 'propia_notebooklm', 'ajena_libre', 'ajena'];
+const ACCIONES = ['', 'mantener', 'atribuir', 'buscar_commons', 'regenerar_julia', 'redibujar', 'sustituir'];
+let R = {};
+
+const opciones = (lista, valor) => lista.map(x => `<option ${x === valor ? 'selected' : ''}>${x}</option>`).join('');
+const accionDe = e => e.revisado ? e.accion : (e.propuesta && e.propuesta.accion) || e.accion || '';
+
+function tarjeta(ruta, e) {
+  const p = e.propuesta || {};
+  const prop = p.accion ? `<div class="prop"><b>Propuesta</b> (<span class="conf-${esc(p.confianza)}">${esc(p.confianza)}</span>):
+     ${esc(p.tipo)} · ${esc(p.origen)}${p.fuente_probable ? ' · ' + esc(p.fuente_probable) : ''} → <b>${esc(p.accion)}</b>
+     ${p.como ? '<br>' + esc(p.como) : ''}${p.observacion ? '<br><i>' + esc(p.observacion) + '</i>' : ''}</div>` : '';
+  return `<div class="img ${e.revisado ? 'revisada' : ''}" id="${esc(ruta)}">
+    <img class="mini" loading="lazy" src="/imagen?ruta=${encodeURIComponent(ruta)}" onclick="window.open(this.src)">
+    <div>
+      <div class="ruta">${esc(ruta)}${e.revisado ? '<span class="pill">revisada</span>' : ''}${e.sin_uso ? '<span class="pill">sin uso</span>' : ''}</div>
+      <div class="paginas">${(e.paginas || []).map(pg => `<a onclick="abrir('${esc(pg)}')">${esc(pg.replace(/^Temas\//, ''))}</a>`).join('')}</div>
+      <div class="contexto">${esc((e.contexto || []).join(' … '))}</div>
+      ${prop}
+    </div>
+    <div class="campos">
+      <label>Tipo<select data-c="tipo">${opciones(TIPOS, e.tipo || p.tipo || '')}</select></label>
+      <label>Origen<select data-c="origen">${opciones(ORIGENES, e.revisado ? e.origen : (p.origen && p.origen !== 'desconocido' ? (p.origen === 'propia' ? 'propia' : 'ajena') : e.origen))}</select></label>
+      <label>Acción<select data-c="accion">${opciones(ACCIONES, accionDe(e))}</select></label>
+      <label>Autor<input data-c="autor" value="${esc(e.autor)}"></label>
+      <label>Licencia<input data-c="licencia" value="${esc(e.licencia)}" placeholder="p. ej. CC BY-SA 4.0"></label>
+      <label>Fuente (URL o referencia)<input data-c="fuente" value="${esc(e.fuente || (e.revisado ? '' : p.fuente_probable || ''))}"></label>
+      <label class="ancho">Nota<input data-c="nota" value="${esc(e.nota || (e.revisado ? '' : p.como || ''))}"></label>
+    </div>
+    <div class="botones">
+      <button onclick="guardar('${esc(ruta)}', true)">✓ Guardar como revisada</button>
+      <button class="sec" onclick="guardar('${esc(ruta)}', false)">Guardar sin marcar</button>
+      <span class="estado" data-estado></span>
+    </div>
+  </div>`;
+}
+
+function filtrar() {
+  const est = document.getElementById('f-estado').value, pag = document.getElementById('f-pagina').value;
+  const acc = document.getElementById('f-accion').value, txt = document.getElementById('f-texto').value.toLowerCase();
+  const rutas = Object.keys(R).filter(r => {
+    const e = R[r];
+    if (est === 'pendientes' && e.revisado) return false;
+    if (est === 'revisadas' && !e.revisado) return false;
+    if (pag && !(e.paginas || []).includes(pag)) return false;
+    if (acc && accionDe(e) !== acc) return false;
+    if (txt && !(r + ' ' + (e.contexto || []).join(' ')).toLowerCase().includes(txt)) return false;
+    return true;
+  });
+  document.getElementById('lista').innerHTML = rutas.map(r => tarjeta(r, R[r])).join('');
+  document.getElementById('cuenta').textContent = rutas.length + ' imágenes';
+  resumen();
+}
+
+function resumen() {
+  const v = Object.values(R), rev = v.filter(e => e.revisado).length;
+  const por = {};
+  v.forEach(e => { const a = accionDe(e) || '¿?'; por[a] = (por[a] || 0) + 1; });
+  document.getElementById('resumen').textContent = `${rev} de ${v.length} revisadas · ` +
+    Object.entries(por).map(([a, n]) => `${a}: ${n}`).join(' · ');
+}
+
+function guardar(ruta, revisada) {
+  const caja = document.getElementById(ruta), cambios = {revisado: revisada};
+  caja.querySelectorAll('[data-c]').forEach(c => { cambios[c.dataset.c] = c.value; });
+  const estado = caja.querySelector('[data-estado]');
+  estado.textContent = 'guardando…';
+  api('imagen', {ruta, cambios}).then(r => {
+    if (r.error) { estado.textContent = '✗ ' + r.error; return; }
+    Object.assign(R[ruta], r);
+    estado.textContent = '✓ guardada';
+    caja.classList.toggle('revisada', revisada);
+    resumen();
+    if (revisada && document.getElementById('f-estado').value === 'pendientes') {
+      setTimeout(() => { caja.remove(); }, 400);
+    }
+  });
+}
+
+function abrir(ruta) { api('abrir', {ruta, con: 'sistema'}); }
+
+api('imagenes').then(r => {
+  R = r;
+  const paginas = [...new Set(Object.values(R).flatMap(e => e.paginas || []))].sort();
+  document.getElementById('f-pagina').innerHTML += paginas.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  document.getElementById('f-accion').innerHTML += ACCIONES.filter(Boolean).map(a => `<option>${a}</option>`).join('');
+  ['f-estado', 'f-pagina', 'f-accion'].forEach(id => document.getElementById(id).onchange = filtrar);
+  document.getElementById('f-texto').oninput = filtrar;
+  // si ya no queda ninguna por revisar, mejor verlas todas que una página vacía
+  if (!Object.values(R).some(e => !e.revisado)) { document.getElementById('f-estado').value = 'todas'; }
+  filtrar();
+  irAlElemento();
+});
+
+// Si se llega desde la bandeja de revisión con #elemento en la dirección, bajar hasta él y señalarlo
+function irAlElemento() {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch (e) {}
+  const el = id && document.getElementById(id);
+  if (el) { el.scrollIntoView({block: 'center'}); el.style.outline = '3px solid #e0b84a'; el.style.outlineOffset = '2px'; }
+}
+</script>
+</body>
+</html>

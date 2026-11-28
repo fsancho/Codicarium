@@ -1,0 +1,235 @@
+#=
+nuevo_libro.jl — crea un LIBRO NUEVO (PLAN_PANEL.md, fase 6 bis, punto 3; en Julia desde PLAN_SISTEMA_JULIA.md, F2: hace
+lo mismo que nuevo_libro.py)
+
+    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta> --titulo "…" --autor "…" [opciones]
+
+Opciones: --subtitulo, --autor-url, --afiliacion, --anio, --clave (nombre en clave: el del paquete de prácticas),
+--web (dónde se publicará), --librerias / --practicas / --proyectos (carpetas del código, dentro de Julia/), --git
+(hace además «git init» y un primer commit), --ejemplo (el LIBRO DE EJEMPLO del tutorial, herramientas/tutorial: dos
+capítulos, una librería con dos funciones, tres conceptos con un requisito entre capítulos y un itinerario).
+Para MIGRAR un libro anterior: --carpeta-existente (la carpeta ya tiene contenido: se añade todo SIN sobrescribir nada),
+--sin-ejemplos (sin capítulo, librería ni práctica de ejemplo; Temas/indice.json, con los capítulos que haya en Temas/) e
+--ignorar "A,B" (carpetas que git no debe ver, p. ej. una copia de otro proyecto).
+
+Qué hace:
+  1. Copia el SISTEMA de este libro: los ficheros que sistema.toml dice que son sistema, y solo los que git ve (nunca
+     lo que .gitignore deja fuera, como llm.toml).
+  2. Pone el ESQUELETO (herramientas/nuevo_libro/esqueleto): libro.toml con los datos dados, una portada, un capítulo
+     de ejemplo con un bloque ejecutable, una librería y una práctica de ejemplo, y los registros vacíos (mapa,
+     itinerarios, cursos, referencias, créditos de las imágenes). En el esqueleto, «{{dato}}» se sustituye por su
+     valor («{{sistema}}», por el nombre del sistema, de sistema.toml) y las carpetas __librerias__ y __practicas__ toman el nombre que diga libro.toml.
+  3. Aplica la configuración (aplicar.jl del libro nuevo: título y datos en md/tema.js y la portada).
+Después: el entorno de Julia (Pkg.instantiate) y el panel del libro nuevo; lo dice al terminar (y su LEEME.md).
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+isdefined(Main, :SistemaLibro) || Base.include(Main, joinpath(@__DIR__, "sistema_libro.jl"))
+
+module NuevoLibro
+
+using Main.Comun
+using Main.SistemaLibro
+import Main.SistemaLibro: herramienta_del_libro
+using Dates
+
+const ESQUELETO = joinpath(@__DIR__, "esqueleto")
+const EJEMPLO = joinpath(@__DIR__, "ejemplo")        # (--ejemplo: encima del esqueleto)
+
+toml_cadena(v) = replace(string(v), "\\" => "\\\\", "\"" => "\\\"")
+
+# ── Los argumentos (como argparse: los mismos nombres, valores por defecto y códigos de salida) ──
+const CON_VALOR = ["titulo", "autor", "subtitulo", "autor-url", "afiliacion", "anio", "clave", "web", "librerias",
+                   "practicas", "proyectos", "ignorar"]
+const BANDERAS = ["git", "ejemplo", "carpeta-existente", "sin-ejemplos"]
+struct ErrorArgumentos <: Exception
+    mensaje::String
+end
+function leer_argumentos(args)
+    o = Dict{String, Any}("subtitulo" => "", "autor-url" => "", "afiliacion" => "", "anio" => string(year(today())),
+                          "clave" => "", "web" => "", "librerias" => "Julia/Librerias", "practicas" => "Julia/Practicas",
+                          "proyectos" => "Julia/Proyectos", "ignorar" => "")
+    foreach(b -> o[b] = false, BANDERAS)
+    posicionales = String[]
+    i = 1
+    while i <= length(args)
+        a = args[i]
+        if startswith(a, "--")
+            nombre, valor = occursin('=', a) ? split(a[3:end], '='; limit = 2) : (a[3:end], nothing)
+            if nombre in BANDERAS && valor === nothing
+                o[nombre] = true
+            elseif nombre in CON_VALOR
+                if valor === nothing
+                    i < length(args) || throw(ErrorArgumentos("--$nombre necesita un valor"))
+                    i += 1; valor = args[i]
+                end
+                o[nombre] = String(valor)
+            else
+                throw(ErrorArgumentos("opción desconocida: $a"))
+            end
+        else
+            push!(posicionales, a)
+        end
+        i += 1
+    end
+    length(posicionales) == 1 || throw(ErrorArgumentos("hace falta UNA carpeta"))
+    for r in ("titulo", "autor")
+        haskey(o, r) || throw(ErrorArgumentos("falta --$r"))
+    end
+    o["carpeta"] = posicionales[1]
+    return o
+end
+
+"Crea el libro (todo lo de la cabecera) y lo cuenta en `io`."
+function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
+    destino = abspath(o["carpeta"])
+    dentro = relpath(destino, raiz)
+    (dentro == "." || !(startswith(dentro, "..") || isabspath(dentro))) &&
+        throw(ErrorLibro("La carpeta del libro nuevo no puede estar dentro de este libro."))
+    if ispath(destino) && !isempty(readdir(destino)) && !o["carpeta-existente"]
+        throw(ErrorLibro("$destino no está vacía: el libro nuevo se crea en una carpeta vacía (o que no exista); para añadir el " *
+                         "sistema a una carpeta con contenido (migrar un libro), --carpeta-existente."))
+    end
+    o["ejemplo"] && o["sin-ejemplos"] && throw(ErrorLibro("--ejemplo y --sin-ejemplos no van juntos."))
+    # (en una carpeta existente, nada se sobrescribe: lo que ya esté se respeta y se avisa)
+    respetados = String[]
+    function libre(d)
+        if o["carpeta-existente"] && ispath(d)
+            push!(respetados, replace(relpath(d, destino), '\\' => '/'))
+            return false
+        end
+        return true
+    end
+    # (sin ejemplos: lo que no se pone del esqueleto)
+    es_ejemplo(rel) = o["sin-ejemplos"] && (startswith(rel, "Temas/Primer_Capitulo/") || rel == "Temas/indice.json" ||
+                                            startswith(rel, "__librerias__/") || startswith(rel, "__practicas__/"))
+    for k in ("librerias", "practicas", "proyectos")
+        v = replace(strip(o[k], '/'), '\\' => '/')
+        (occursin(r"^Julia/[A-Za-z0-9_-]+$", v) && v != "Julia/Servidor") ||
+            throw(ErrorLibro("--$k: una carpeta dentro de Julia/ (p. ej. Julia/Librerias), distinta de Julia/Servidor"))
+        o[k] = v
+    end
+    clave = !isempty(o["clave"]) ? o["clave"] :
+            replace(join([uppercasefirst(p) for p in first(split(o["titulo"]), 3)]), r"[^A-Za-z0-9]" => "")
+    isempty(clave) && (clave = "Libro")
+    occursin(r"^[A-Za-z][A-Za-z0-9_-]*$", clave) || throw(ErrorLibro("--clave: letras, cifras, _ y - (empezando por letra)"))
+    web = o["web"]
+    !isempty(web) && !occursin(r"^https?://\S+$", web) && throw(ErrorLibro("--web: una dirección que empiece por http:// o https://"))
+    origen_web = isempty(web) ? "" : match(r"^(https?://[^/]+)", web)[1]
+
+    # Los datos que se escriben en el esqueleto ({{dato}})
+    enlace = isempty(o["autor-url"]) ? o["autor"] : "<a href=\"$(o["autor-url"])\">$(o["autor"])</a>"
+    practica = joinpath(o["practicas"], "Primer_Capitulo")
+    datos = Dict{String, String}("titulo" => o["titulo"], "subtitulo" => o["subtitulo"], "autor" => o["autor"],
+        "autor_url" => o["autor-url"], "autor_enlace" => enlace, "afiliacion" => o["afiliacion"], "anio" => o["anio"],
+        "clave" => clave, "web" => web, "origenes" => isempty(origen_web) ? "" : "\"$origen_web\"",
+        "librerias" => o["librerias"], "practicas" => o["practicas"], "proyectos" => o["proyectos"],
+        "sistema" => nombre_sistema(raiz),
+        "ruta_librerias" => replace(relpath(o["librerias"], practica), '\\' => '/'))
+    en_toml = Dict(k => toml_cadena(v) for (k, v) in datos)
+    en_toml["origenes"] = datos["origenes"]
+
+    # 1. El sistema
+    sistema = ficheros_sistema(raiz)
+    for f in sistema
+        d = joinpath(destino, f)
+        libre(d) || continue
+        copiar_con_fecha(joinpath(raiz, f), d)
+    end
+    # (y el registro de lo instalado: con él, actualizar_sistema sabrá qué cambia luego el autor y qué el sistema)
+    escribir_registro(destino, sistema, raiz)
+    println(io, "1. Sistema: $(length(sistema)) ficheros copiados (según sistema.toml).")
+
+    # 2. El esqueleto (y, con --ejemplo, el libro de ejemplo encima)
+    function poner(carpeta)
+        n = 0
+        for (dir, _, ficheros) in recorrer(carpeta), f in ficheros
+            origen = joinpath(dir, f)
+            rel = replace(relpath(origen, carpeta), '\\' => '/')
+            es_ejemplo(rel) && continue
+            rel = replace(rel, "__librerias__" => o["librerias"], "__practicas__" => o["practicas"])
+            rel == "gitignore" && (rel = ".gitignore")
+            d = joinpath(destino, rel)
+            libre(d) || continue
+            texto = replace(read(origen, String), "\r\n" => "\n", "\r" => "\n")
+            valores = rel == "libro.toml" ? en_toml : datos
+            texto = replace(texto, r"\{\{(\w+)\}\}" => m -> get(valores, m[3:end-2], m))
+            escribir_texto(d, texto)
+            n += 1
+        end
+        return n
+    end
+    n = poner(ESQUELETO)
+    for vacia in vcat(["descargas"], o["sin-ejemplos"] ? [o["librerias"], o["practicas"]] : String[])
+        mkpath(joinpath(destino, vacia))
+    end
+    if o["sin-ejemplos"]
+        # el índice, con los capítulos que ya haya en Temas/ (en orden alfabético: se ordenan luego en la página «Índice»)
+        temas = joinpath(destino, "Temas")
+        caps = isdir(temas) ? sort([c for c in readdir(temas) if isfile(joinpath(temas, c, "index.html"))]) : String[]
+        indice = objeto("descripcion" => "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera " *
+                                         "desde aquí (herramientas/indice/indice.jl; en el panel, página «Índice»).",
+                        "partes" => [objeto("titulo" => "Capítulos", "capitulos" => [objeto("carpeta" => c, "titulo" => replace(c, '_' => ' '),
+                                                                                         "descripcion" => "", "numerado" => true) for c in caps])])
+        escribir_texto(joinpath(temas, "indice.json"), json_texto(indice; sangria = 1) * "\n")
+        isempty(caps) || herramienta_del_libro(destino, "herramientas", "indice", "indice.jl")
+        println(io, "   Sin ejemplos: el índice, con los $(length(caps)) capítulos que hay en Temas/ (ordénalos en la página «Índice»).")
+    end
+    if !isempty(o["ignorar"])
+        open(joinpath(destino, ".gitignore"), "a") do f
+            write(f, "\n# Carpetas que no son del libro (copias de otros proyectos…)\n" *
+                     join([strip(strip(x), '/') * "/\n" for x in split(o["ignorar"], ',') if !isempty(strip(x))]))
+        end
+    end
+    isempty(respetados) || println(io, "   Respetados (ya existían, no se han tocado): $(length(respetados)) ficheros" *
+        ": " * join(first(respetados, 6), ", ") * (length(respetados) > 6 ? " …" : ""))
+    println(io, "2. Esqueleto: $n ficheros (libro.toml, portada, " * (o["sin-ejemplos"] ? "registros vacíos; sin los ejemplos)." :
+            "un capítulo, una librería y una práctica de ejemplo, registros vacíos)."))
+    if o["ejemplo"]
+        n = poner(EJEMPLO)
+        salida = IOBuffer()
+        bien = herramienta_del_libro(destino, "herramientas", "indice", "indice.jl"; io = salida)   # (la portada, con los dos)
+        println(io, "   Libro de ejemplo: $n ficheros más (un segundo capítulo que se apoya en el primero, otra función en la " *
+                    "librería, su práctica, tres conceptos en el mapa y un itinerario)." *
+                    (bien ? "" : "\n   ¡Ojo! indice.jl ha fallado:\n" * String(take!(salida))))
+    end
+
+    # 3. La configuración aplicada (con las herramientas del libro nuevo)
+    salida = IOBuffer()
+    bien = herramienta_del_libro(destino, "herramientas", "configuracion", "aplicar.jl"; io = salida)
+    println(io, bien ? "3. Configuración aplicada." : "3. ¡Ojo! aplicar.jl ha fallado:\n" * String(take!(salida)))
+
+    if o["git"]
+        for orden in (`init -q`, `add -A`, `commit -q -m $("$(o["titulo"]): libro nuevo (sistema + esqueleto)")`)
+            run(pipeline(`git -C $destino $orden`; stdout = devnull, stderr = devnull))   # (sin los avisos de fin de línea)
+        end
+        println(io, "4. Repositorio de git creado, con un primer commit.")
+    end
+
+    println(io, "\nLibro nuevo en $destino. Para empezar (desde esa carpeta):")
+    println(io, "   julia --project=. -e \"using Pkg; Pkg.instantiate()\"     (el entorno de Julia, una vez)")
+    println(io, "   julia herramientas/panel/panel.jl                      (el panel; luego, la página «Configuración»)")
+    println(io, "Más en su LEEME.md.")
+    return destino
+end
+
+function main(args)
+    o = try
+        leer_argumentos(args)
+    catch e
+        e isa ErrorArgumentos || rethrow()
+        println(stderr, "nuevo_libro.jl: error: ", e.mensaje)
+        return 2
+    end
+    try
+        crear(o)
+    catch e
+        e isa ErrorLibro || rethrow()
+        println(stderr, e.mensaje)
+        return 1
+    end
+    return 0
+end
+
+end # module NuevoLibro
+
+abspath(PROGRAM_FILE) == (@__FILE__) && exit(NuevoLibro.main(ARGS))

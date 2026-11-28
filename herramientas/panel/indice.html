@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Índice del libro</title>
+<style>
+  /* EL ÍNDICE DEL LIBRO: partes y capítulos, en orden (Temas/indice.json → la sección «Contenido» de la portada) */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
+          --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; --suave: #f6f8fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; padding-bottom: 12em; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  main { padding: 1em 1.2em; max-width: 1050px; margin: 0 auto; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .9em; background: #f5f7fa; padding: 0 .25em; border-radius: 3px; }
+  button { font-family: inherit; font-size: .9em; padding: .3em .85em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.mini { font-size: .8em; padding: .05em .45em; background: #fff; color: var(--acento); border-color: #cbd3de; }
+  button:disabled { opacity: .45; cursor: default; }
+  input[type=text] { font-family: inherit; font-size: .92em; padding: .2em .4em; border: 1px solid #ccd; border-radius: 4px; width: 100%; }
+  .acciones { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin: .9em 0; position: sticky; top: 0;
+              background: #fff; padding: .5em 0; z-index: 5; border-bottom: 1px solid var(--borde); }
+  .aviso { padding: .5em .8em; border-radius: 4px; font-size: .9em; margin: .5em 0; }
+  .aviso.ok { background: var(--ok-fondo); color: var(--ok); }
+  .aviso.error { background: var(--rojo-fondo); color: var(--rojo); }
+  .aviso.info { background: var(--ambar-fondo); color: #6b4a12; }
+  .parte { border: 1px solid var(--borde); border-left: 4px solid var(--acento); border-radius: 6px; margin: .9em 0; background: #fff; }
+  .parte.banda { border-left-color: var(--ambar); }
+  .parte-cab { display: flex; gap: .5em; align-items: center; padding: .5em .7em; background: var(--suave); border-bottom: 1px solid var(--borde); }
+  .parte-cab input[type=text] { font-weight: bold; color: var(--acento); max-width: 34em; }
+  .parte-cab label { font-size: .82em; color: var(--gris); white-space: nowrap; }
+  .parte-cab .botones { margin-left: auto; display: flex; gap: .3em; }
+  .lista { min-height: 2.6em; padding: .3em .5em; }
+  .lista.encima { background: #eef4fb; outline: 2px dashed #9db6d3; outline-offset: -4px; }
+  .vacia { color: var(--gris); font-size: .85em; padding: .5em; }
+  .cap { display: grid; grid-template-columns: 1.4em 2.2em 12em 1fr 1.4fr auto auto; gap: .5em; align-items: center;
+         padding: .3em .2em; border-bottom: 1px solid #f0f1f4; background: #fff; }
+  .cap:last-child { border-bottom: none; }
+  .cap.arrastrando { opacity: .4; }
+  .asa { cursor: grab; color: #99a; text-align: center; user-select: none; }
+  .num { text-align: right; color: var(--acento); font-weight: bold; }
+  .carpeta { font-family: Consolas, monospace; font-size: .8em; color: #556; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cap label { font-size: .78em; color: var(--gris); white-space: nowrap; }
+  .cap .botones { display: flex; gap: .2em; }
+  #sueltas .cap { grid-template-columns: 1.4em 14em 1fr auto; }
+  #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
+  #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
+  #consola pre { margin: 0; padding: .5em .9em; height: 8em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
+  @media (max-width: 800px) { .cap { grid-template-columns: 1.4em 2em 1fr; } .cap .carpeta, .cap .desc { grid-column: 3; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Índice del libro</h1>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <p class="nota">Las partes y los capítulos del libro, en orden. Arrastra un capítulo (por <span class="asa">⠿</span>) para
+  cambiarlo de sitio o de parte, o usa ↑ ↓. Los números se ponen solos, correlativos en todo el libro (desmarca «número» en un
+  capítulo que no se numera, como una presentación). Al guardar se escribe <code>Temas/indice.json</code> y la sección
+  «Contenido» de la portada, y después se validan el mapa y se actualizan los cursos (el rótulo «Capítulo N · Parte X» de
+  cada página y libro.json). Un capítulo es una carpeta de <code>Temas/</code> con su <code>index.html</code>.</p>
+  <div class="acciones">
+    <button id="guardar" disabled>Guardar el índice</button>
+    <button class="sec" id="deshacer" disabled>Deshacer los cambios</button>
+    <button class="sec" id="nueva-parte">＋ Parte nueva</button>
+    <span class="nota" id="cambios"></span>
+  </div>
+  <div id="mensajes"></div>
+  <div id="partes"></div>
+  <h3 style="color:var(--acento)">Carpetas de Temas/ fuera del índice</h3>
+  <p class="nota">No aparecen en la portada ni en el mapa. Arrástralas a una parte (o «→ a la parte…»).</p>
+  <div id="sueltas" class="lista"></div>
+</main>
+
+<div id="consola">
+  <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la validación del mapa y de los cursos tras guardar</span></div>
+  <pre id="salida"></pre>
+</div>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const aviso = (tipo, texto) => { $('mensajes').innerHTML = texto ? `<div class="aviso ${tipo}">${texto}</div>` : ''; };
+
+let ORIGINAL = null;      // el índice tal como está guardado (texto JSON, para saber si hay cambios)
+let INDICE = null;        // el que se edita: {partes: [{titulo, banda, capitulos: [{carpeta, titulo, descripcion, numerado}]}]}
+let CARPETAS = {};        // carpeta → título de su página
+let SUELTAS = [];         // carpetas fuera del índice (las que se van sacando, también)
+let PORTADA_DISTINTA = false;   // la portada no coincide con el índice: guardar la reescribe
+
+function cargar(mensaje) {
+  return api('indice').then(d => {
+    if (d.error) { aviso('error', esc(d.error)); return; }
+    INDICE = d.indice; ORIGINAL = JSON.stringify(d.indice); CARPETAS = d.carpetas; SUELTAS = d.sueltas;
+    PORTADA_DISTINTA = (d.problemas || []).some(p => p.includes('portada'));
+    pintar();
+    const probs = (d.problemas || []).filter(p => !p.includes('portada'));
+    if (mensaje) aviso('ok', mensaje);
+    else if (probs.length) aviso('error', probs.map(esc).join('<br>'));
+    else if ((d.problemas || []).length) aviso('info', 'La portada no coincide con el índice (¿se cambió a mano?): al guardar se reescribe.');
+  });
+}
+
+// ── Pintar ──
+function pintar() {
+  let n = 0;
+  $('partes').innerHTML = INDICE.partes.map((p, i) => `
+    <div class="parte ${p.banda ? 'banda' : ''}" data-parte="${i}">
+      <div class="parte-cab">
+        <input type="text" value="${esc(p.titulo)}" data-campo="titulo" data-parte="${i}" aria-label="Título de la parte">
+        ${i === 0 ? `<label><input type="checkbox" data-campo="banda" ${p.banda ? 'checked' : ''}> franja a todo el ancho</label>` : ''}
+        <span class="botones">
+          <button class="mini" data-mover-parte="-1" ${i === 0 ? 'disabled' : ''} title="Subir la parte">↑</button>
+          <button class="mini" data-mover-parte="1" ${i === INDICE.partes.length - 1 ? 'disabled' : ''} title="Bajar la parte">↓</button>
+          <button class="mini" data-quitar-parte ${p.capitulos.length ? 'disabled title="Solo se puede quitar una parte vacía"' : 'title="Quitar la parte"'}>✕</button>
+        </span>
+      </div>
+      <div class="lista" data-lista="${i}">
+        ${p.capitulos.length ? p.capitulos.map((c, j) => {
+          const num = c.numerado ? ++n : '';
+          return `<div class="cap" draggable="true" data-parte="${i}" data-cap="${j}">
+            <span class="asa" title="Arrastrar">⠿</span><span class="num">${num}</span>
+            <span class="carpeta" title="Temas/${esc(c.carpeta)}/ · página: ${esc(CARPETAS[c.carpeta] || '¡no existe!')}">${esc(c.carpeta)}</span>
+            <input type="text" value="${esc(c.titulo)}" data-campo="titulo" aria-label="Título en la tarjeta">
+            <input type="text" class="desc" value="${esc(c.descripcion)}" data-campo="descripcion" aria-label="Descripción en la tarjeta" placeholder="descripción">
+            <label><input type="checkbox" data-campo="numerado" ${c.numerado ? 'checked' : ''}> número</label>
+            <span class="botones">
+              <button class="mini" data-mover="-1" title="Subir">↑</button><button class="mini" data-mover="1" title="Bajar">↓</button>
+              <button class="mini" data-sacar title="Sacarlo del índice (no se borra nada)">✕</button>
+            </span></div>`;
+        }).join('') : '<div class="vacia">(vacía: arrastra aquí un capítulo)</div>'}
+      </div>
+    </div>`).join('');
+  $('sueltas').innerHTML = SUELTAS.length ? SUELTAS.map(c => `
+    <div class="cap" draggable="true" data-suelta="${esc(c)}">
+      <span class="asa">⠿</span><span class="carpeta">${esc(c)}</span><span>${esc(CARPETAS[c] || '')}</span>
+      <span class="botones">${INDICE.partes.map((p, i) => `<button class="mini" data-a-parte="${i}" title="Añadirlo al final de «${esc(p.titulo)}»">→ ${esc(p.titulo.split('·')[0].trim())}</button>`).join('')}</span>
+    </div>`).join('') : '<div class="vacia">Ninguna: todas las carpetas de Temas/ están en el índice.</div>';
+  contar();
+}
+
+function contar() {
+  const cambiado = JSON.stringify(INDICE) !== ORIGINAL;
+  $('guardar').disabled = !cambiado && !PORTADA_DISTINTA;
+  $('deshacer').disabled = !cambiado;
+  $('cambios').textContent = cambiado ? 'Hay cambios sin guardar.' : '';
+}
+
+// ── Editar ──
+const capituloDe = el => { const d = el.closest('.cap'); return INDICE.partes[+d.dataset.parte].capitulos[+d.dataset.cap]; };
+$('partes').addEventListener('input', e => {
+  const t = e.target, campo = t.dataset.campo;
+  if (!campo) return;
+  if (t.closest('.parte-cab')) {
+    const p = INDICE.partes[+t.closest('.parte').dataset.parte];
+    if (campo === 'banda') { p.banda = t.checked; if (!t.checked) delete p.banda; pintar(); return; }
+    p[campo] = t.value;
+  } else {
+    const c = capituloDe(t);
+    c[campo] = t.type === 'checkbox' ? t.checked : t.value;
+    if (campo === 'numerado') { pintar(); return; }
+  }
+  contar();
+});
+$('partes').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = +b.closest('.parte').dataset.parte;
+  if (b.dataset.moverParte) {
+    const k = i + +b.dataset.moverParte;
+    [INDICE.partes[i], INDICE.partes[k]] = [INDICE.partes[k], INDICE.partes[i]];
+    INDICE.partes.forEach((p, x) => { if (x > 0) delete p.banda; });          // (solo la primera puede ser franja)
+  } else if (b.hasAttribute('data-quitar-parte')) {
+    INDICE.partes.splice(i, 1);
+  } else if (b.dataset.mover) {
+    const j = +b.closest('.cap').dataset.cap;
+    moverCapitulo(i, j, +b.dataset.mover);
+  } else if (b.hasAttribute('data-sacar')) {
+    const j = +b.closest('.cap').dataset.cap;
+    const [c] = INDICE.partes[i].capitulos.splice(j, 1);
+    SUELTAS.push(c.carpeta); SUELTAS.sort();
+  }
+  pintar();
+});
+// ↑ ↓: dentro de su parte; en el borde, a la parte de al lado
+function moverCapitulo(i, j, paso) {
+  const caps = INDICE.partes[i].capitulos;
+  const k = j + paso;
+  if (k >= 0 && k < caps.length) { [caps[j], caps[k]] = [caps[k], caps[j]]; return; }
+  const otra = i + paso;
+  if (otra < 0 || otra >= INDICE.partes.length) return;
+  const [c] = caps.splice(j, 1);
+  paso < 0 ? INDICE.partes[otra].capitulos.push(c) : INDICE.partes[otra].capitulos.unshift(c);
+}
+function nuevoCapitulo(carpeta) {
+  return {carpeta, titulo: (CARPETAS[carpeta] || carpeta.replace(/_/g, ' ')), descripcion: '', numerado: true};
+}
+$('sueltas').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a-parte]');
+  if (!b) return;
+  const carpeta = b.closest('.cap').dataset.suelta;
+  SUELTAS = SUELTAS.filter(x => x !== carpeta);
+  INDICE.partes[+b.dataset.aParte].capitulos.push(nuevoCapitulo(carpeta));
+  pintar();
+});
+$('nueva-parte').onclick = () => {
+  const t = prompt('Título de la parte nueva (p. ej. «Parte IV · …»):', '');
+  if (!t || !t.trim()) return;
+  INDICE.partes.push({titulo: t.trim(), capitulos: []});
+  pintar();
+};
+$('deshacer').onclick = () => { aviso(); cargar(); };
+
+// ── Arrastrar (HTML5): un capítulo del índice o una carpeta suelta, sobre una lista (antes del capítulo que hay debajo) ──
+let ARRASTRE = null;
+document.addEventListener('dragstart', e => {
+  const d = e.target.closest && e.target.closest('.cap[draggable]');
+  if (!d) return;
+  ARRASTRE = d.dataset.suelta ? {suelta: d.dataset.suelta} : {parte: +d.dataset.parte, cap: +d.dataset.cap};
+  d.classList.add('arrastrando');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', 'capitulo');
+});
+document.addEventListener('dragend', () => { document.querySelectorAll('.arrastrando, .encima').forEach(x => x.classList.remove('arrastrando', 'encima')); });
+document.addEventListener('dragover', e => {
+  const lista = e.target.closest && e.target.closest('.lista[data-lista], #sueltas');
+  if (!lista || !ARRASTRE) return;
+  e.preventDefault();
+  document.querySelectorAll('.encima').forEach(x => x !== lista && x.classList.remove('encima'));
+  lista.classList.add('encima');
+});
+document.addEventListener('drop', e => {
+  const lista = e.target.closest && e.target.closest('.lista[data-lista], #sueltas');
+  if (!lista || !ARRASTRE) return;
+  e.preventDefault();
+  // lo que se mueve
+  let c;
+  if (ARRASTRE.suelta) { SUELTAS = SUELTAS.filter(x => x !== ARRASTRE.suelta); c = nuevoCapitulo(ARRASTRE.suelta); }
+  else { [c] = INDICE.partes[ARRASTRE.parte].capitulos.splice(ARRASTRE.cap, 1); }
+  if (lista.id === 'sueltas') {                                   // (sacarlo del índice)
+    SUELTAS.push(c.carpeta); SUELTAS.sort();
+  } else {
+    const destino = INDICE.partes[+lista.dataset.lista].capitulos;
+    // antes del capítulo sobre el que se suelta (o al final); al mover dentro de la misma parte, el índice ya ha corrido
+    const sobre = e.target.closest('.cap[data-cap]');
+    let k = destino.length;
+    if (sobre && +sobre.dataset.parte === +lista.dataset.lista) {
+      k = +sobre.dataset.cap;
+      if (!ARRASTRE.suelta && ARRASTRE.parte === +lista.dataset.lista && ARRASTRE.cap < k) k -= 1;
+      const r = sobre.getBoundingClientRect();
+      if (e.clientY > r.top + r.height / 2) k += 1;                // (mitad de abajo: detrás)
+    }
+    destino.splice(k, 0, c);
+  }
+  ARRASTRE = null;
+  pintar();
+});
+
+// ── Guardar, y después validar el mapa y actualizar los cursos ──
+$('guardar').onclick = () => {
+  $('guardar').disabled = true;
+  api('indice', INDICE).then(r => {
+    if (r.error) { aviso('error', esc(r.error)); contar(); return; }
+    cargar('✓ Guardado: Temas/indice.json y la portada. Validando el mapa y actualizando los cursos (abajo)…');
+    encadenar(['mapa_rapido', 'cursos']);
+  });
+};
+let desde = 0, sondeo = null;
+function encadenar(tareas) {
+  if (!tareas.length) return;
+  api('ejecutar', {id: tareas[0], parametros: {}}).then(r => {
+    if (r.error) { aviso('error', esc(r.error)); return; }
+    desde = 0; $('salida').textContent = ''; seguir(() => encadenar(tareas.slice(1)));
+  });
+}
+function seguir(despues) {
+  clearTimeout(sondeo);
+  api('salida?desde=' + desde).then(r => {
+    if (!r.tarea) return;
+    $('salida').textContent += r.texto; $('salida').scrollTop = $('salida').scrollHeight; desde = r.desde;
+    $('consola-titulo').textContent = (r.activa ? '⏳ ' : r.codigo === 0 ? '✓ ' : '✗ ') + r.titulo + ' · ' + r.segundos + ' s';
+    if (r.activa) sondeo = setTimeout(() => seguir(despues), 1000);
+    else if (r.codigo === 0) despues();
+    else aviso('error', 'La tarea «' + esc(r.titulo) + '» ha fallado: mira la consola de abajo.');
+  });
+}
+
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Sistema de libros vivos de ciencia
+
+> Nombre provisional: el que diga `nombre` en [`sistema.toml`](sistema.toml) (el único sitio donde se escribe).
+
+Un sistema para escribir y mantener **libros vivos** de ciencia: capítulos en markdeep con bloques de código que el lector
+ejecuta, librerías y prácticas propias en Julia, un mapa de conceptos con sus requisitos, cursos como itinerarios sobre
+el libro y un panel de mantenimiento que vigila que todo siga al día (y que nada de lo que propone un modelo de lenguaje
+se publique sin la revisión del autor).
+
+Nació dentro del libro *Inteligencia Artificial en Julia* y desde el 28-11-2026 vive en este repositorio, del que lo
+reciben todos los libros que lo usan.
+
+## Qué hay aquí
+
+| Qué | Dónde |
+|---|---|
+| El SISTEMA (lo que se propaga a los libros) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
+| Las convenciones de un libro hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
+| Las herramientas y sus órdenes | [`herramientas/README.md`](herramientas/README.md) |
+| El tutorial para otros autores | `herramientas/tutorial/index.html` |
+| Un LIBRO DE EJEMPLO, para probar el sistema aquí mismo | `libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`, `Mapa/*.json`… (su guía: [`LEEME.md`](LEEME.md)) |
+| Los documentos de diseño | [`diseno/`](diseno/) |
+| Lo pendiente | [`PLAN.md`](PLAN.md) |
+
+El libro de ejemplo es el banco de pruebas: el panel, el servidor y las herramientas suponen un libro en la raíz, así
+que un cambio del sistema se prueba aquí antes de llevarlo a los libros.
+
+## Probarlo
+
+    julia --project=. -e "using Pkg; Pkg.instantiate()"     (una vez)
+    julia herramientas/panel/panel.jl                      (el panel: http://127.0.0.1:8200)
+    julia Julia/Servidor/arrancar.jl                       (el servidor del libro: http://127.0.0.1:8100)
+
+## Los libros
+
+Todo se hace desde ESTE repositorio (con `--project=Julia/Servidor`):
+
+| Para… | Orden |
+|---|---|
+| crear un libro nuevo | `herramientas/nuevo_libro/nuevo_libro.jl <carpeta> --titulo "…" --autor "…" [--git]` |
+| poner al día el sistema de un libro | `herramientas/nuevo_libro/actualizar_sistema.jl <libro> [--aplicar]` |
+| traer aquí un arreglo del sistema hecho en un libro | `herramientas/nuevo_libro/devolver_al_sistema.jl <libro> [--aplicar]` |
+
+Un libro no edita su copia del sistema; si lo hace (un arreglo urgente mientras trabaja en él), se devuelve aquí, se
+hace el commit y se propaga a los demás. Lo propio de cada libro dentro de las carpetas del sistema (sus piezas y tareas
+del panel, sus herramientas en `herramientas/libro/`, sus registros) está en `excluir` de `sistema.toml` y nunca viaja.
+
+## Licencia
+
+Código: MIT ([`LICENSE`](LICENSE)). Textos: CC BY-NC-SA 4.0 ([`LICENCIA.md`](LICENCIA.md)).

@@ -1,0 +1,243 @@
+#=
+repositorio.jl — el REPOSITORIO desde el panel: ver qué se va a guardar, guardar (commit + push) y traer lo del otro
+ordenador (PLAN_PANEL.md, fase 6; en Julia desde PLAN_SISTEMA_JULIA.md, F2: hace lo mismo que repositorio.py). Lo usa
+la página «Publicar» del panel (`Repositorio.estado(raiz)`, `guardar`, `subir`, `traer`).
+
+    julia --project=Julia/Servidor herramientas/repositorio/repositorio.jl estado [--red]     JSON: rama, commits por
+                        subir/bajar (--red: antes pregunta a GitHub, git fetch), ficheros que entrarían en el commit,
+                        BLOQUEOS y avisos, y su «huella»
+    julia --project=Julia/Servidor herramientas/repositorio/repositorio.jl guardar '<JSON>'   {mensaje, huella}: commit + push
+    julia --project=Julia/Servidor herramientas/repositorio/repositorio.jl subir              push de los commits ya hechos
+    julia --project=Julia/Servidor herramientas/repositorio/repositorio.jl traer              el `git al-dia` de GIT_LEEME.md
+
+GUARDAR, con cuidado:
+  1. pregunta a GitHub (fetch): si hay commits del otro ordenador sin traer, se para ANTES del commit;
+  2. la lista de ficheros tiene que ser la que vio el autor (la «huella»): si ha cambiado algo entre medias, se para;
+  3. se para si algún fichero parece llevar un SECRETO (llm.toml, .env, claves privadas, «sk-…», tokens de GitHub…) o
+     pasa de 95 MB (GitHub no admite más de 100);
+  4. git add -A, commit con el mensaje del autor y push, NUNCA forzado (si GitHub lo rechaza, se dice y ya está; si
+     falla la red, se reintenta con HTTP/1.1).
+TRAER (al llegar al otro ordenador, cuando Nextcloud ya ha sincronizado los ficheros): fetch y `git reset origin/main`,
+que pone al día el HISTORIAL sin tocar los ficheros. Solo si este ordenador no tiene commits que no estén en GitHub (si
+los tiene, se para: habría que guardarlos o resolverlo a mano).
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+
+module Repositorio
+
+using Main.Comun
+using SHA, JSON, Printf
+
+# Lo que NUNCA se guarda: por el nombre y por el contenido (patrones de credenciales conocidos, de confianza alta)
+const NOMBRES_SECRETOS = r"(^|/)(llm\.toml|\.env(\..*)?|id_(rsa|ed25519|ecdsa)|.*\.pem|.*\.p12|.*\.pfx|credentials.*\.json|.*secret.*\.json)$"i
+const CONTENIDO_SECRETO = [
+    (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "una clave privada"),
+    (r"\bsk-[A-Za-z0-9_-]{20,}", "una clave de API («sk-…»)"),
+    (r"\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{30,}", "un token de GitHub"),
+    (r"\bAKIA[0-9A-Z]{16}\b", "una clave de AWS"),
+    (r"\bxox[baprs]-[A-Za-z0-9-]{20,}", "un token de Slack"),
+    (r"\bBearer\s+[A-Za-z0-9._~+/-]{30,}", "una cabecera «Bearer» con su token")]
+const LIMITE_GITHUB = 95 * 1024 * 1024
+const GRANDE = 20 * 1024 * 1024
+
+struct ErrorRepositorio <: Exception
+    mensaje::String
+end
+Base.showerror(io::IO, e::ErrorRepositorio) = print(io, e.mensaje)
+
+"Una orden de git en la raíz (sin abrir nada interactivo): (código, salida y errores juntos)."
+function git(raiz, args...; red = nothing, entrada = nothing)
+    previo = red == :http1 ? ["-c", "http.version=HTTP/1.1"] : String[]
+    salida = IOBuffer()
+    cmd = Cmd(`git -C $raiz $previo $args`; ignorestatus = true, env = merge(Dict(ENV), Dict("GIT_TERMINAL_PROMPT" => "0")))
+    p = run(pipeline(cmd; stdin = entrada === nothing ? devnull : IOBuffer(entrada), stdout = salida, stderr = salida))
+    return p.exitcode, String(strip(String(take!(salida))))
+end
+function git_ok(raiz, args...)
+    codigo, salida = git(raiz, args...)
+    codigo == 0 || throw(ErrorRepositorio("git " * join(first(args, 2), " ") * ": " * first(salida, 300)))
+    return salida
+end
+
+"git fetch (con un reintento por HTTP/1.1: la red de casa a veces corta HTTP/2)."
+function preguntar_github(raiz)
+    codigo, salida = git(raiz, "fetch", "-q", "origin")
+    codigo == 0 || ((codigo, salida) = git(raiz, "fetch", "-q", "origin"; red = :http1))
+    codigo == 0 || throw(ErrorRepositorio("no se ha podido consultar GitHub (git fetch): " * first(salida, 200)))
+end
+
+"(por_bajar, por_subir) frente a la rama remota que sigue la actual; nothing si no sigue ninguna."
+function cuentas(raiz)
+    codigo, salida = git(raiz, "rev-list", "--left-right", "--count", "@{u}...HEAD")
+    codigo == 0 || return nothing
+    a, b = split(salida)
+    return parse(Int, a), parse(Int, b)
+end
+
+"Lo que entraría en el commit (lo mismo que haría `git add -A`): [{estado, ruta, bytes}], ordenado por ruta."
+function ficheros(raiz)
+    salida = IOBuffer()
+    run(pipeline(Cmd(`git -C $raiz status --porcelain=v1 -z -uall`; ignorestatus = true); stdout = salida, stderr = devnull))
+    trozos = split(String(take!(salida)), '\0')
+    res, i = Any[], 1
+    while i <= length(trozos)
+        t = trozos[i]
+        i += 1
+        length(t) < 4 && continue
+        xy, ruta = t[1:2], String(t[4:end])
+        (occursin('R', xy) || occursin('C', xy)) && (i += 1)   # (renombrado: la ruta de origen viene en el trozo siguiente)
+        estado = xy == "??" || occursin('A', xy) ? "nuevo" : occursin('D', xy) ? "borrado" : occursin('R', xy) ? "renombrado" : "cambiado"
+        completo = joinpath(raiz, ruta)
+        push!(res, objeto("estado" => estado, "ruta" => ruta, "bytes" => isfile(completo) ? filesize(completo) : 0))
+    end
+    return sort(res; by = f -> f["ruta"])
+end
+
+huella(lista) = bytes2hex(sha256(json_texto([[f["estado"], f["ruta"], f["bytes"]] for f in lista]; solo_ascii = true)))[1:16]
+
+"(bloqueos, avisos): lo que impide guardar y lo que conviene mirar."
+function revisar(raiz, lista)
+    bloqueos, avisos = String[], String[]
+    for f in lista
+        f["estado"] == "borrado" && continue
+        ruta = f["ruta"]
+        if occursin(NOMBRES_SECRETOS, ruta)
+            push!(bloqueos, "$ruta: por su nombre, puede llevar claves (añádelo a .gitignore si es tuyo)")
+            continue
+        end
+        if f["bytes"] > LIMITE_GITHUB
+            push!(bloqueos, "$ruta: $(@sprintf("%.0f", f["bytes"] / 1e6)) MB (GitHub no admite ficheros de más de 100 MB)")
+            continue
+        end
+        f["bytes"] > GRANDE && push!(avisos, "$ruta: $(@sprintf("%.0f", f["bytes"] / 1e6)) MB (¿tiene que estar en el repositorio?)")
+        if f["bytes"] <= 5 * 1024 * 1024
+            texto = try read(joinpath(raiz, ruta), String) catch; nothing end
+            if texto !== nothing && isvalid(texto)                # (binario: no se mira por dentro)
+                texto = replace(texto, "\r\n" => "\n", "\r" => "\n")
+                for (patron, que) in CONTENIDO_SECRETO
+                    m = match(patron, texto)
+                    if m !== nothing
+                        linea = count(==('\n'), SubString(texto, 1, prevind(texto, m.offset))) + 1
+                        push!(bloqueos, "$ruta, línea $linea: parece $que")   # (sin el texto: sería enseñar la clave)
+                        break
+                    end
+                end
+            end
+        end
+        occursin(r"conflicted copy|\(conflicto", ruta) && push!(avisos, "$ruta: es una copia de conflicto de Nextcloud (resuélvela a mano)")
+    end
+    return bloqueos, avisos
+end
+
+function estado(raiz = RAIZ_SISTEMA; red::Bool = false)
+    red && preguntar_github(raiz)
+    lista = ficheros(raiz)
+    bloqueos, avisos = revisar(raiz, lista)
+    c = cuentas(raiz)
+    rama = git_ok(raiz, "rev-parse", "--abbrev-ref", "HEAD")
+    _, ultimo = git(raiz, "log", "-1", "--date=format:%d-%m-%Y %H:%M", "--format=%h|%cd|%s")
+    if count(==('|'), ultimo) >= 2                          # (el resumen, cortado: los mensajes de este libro son largos)
+        h, fecha, asunto = split(ultimo, '|'; limit = 3)
+        ultimo = "$h · $fecha · " * (length(asunto) > 140 ? first(asunto, 140) * "…" : asunto)
+    end
+    c !== nothing && c[1] > 0 && push!(bloqueos, "hay $(c[1]) commit(s) del otro ordenador sin traer: «Traer lo del otro ordenador» primero")
+    return objeto("rama" => rama, "remoto" => c !== nothing, "por_bajar" => c === nothing ? 0 : c[1],
+                  "por_subir" => c === nothing ? 0 : c[2], "ultimo" => ultimo, "ficheros" => lista, "huella" => huella(lista),
+                  "bloqueos" => bloqueos, "avisos" => avisos, "consultado_github" => red)
+end
+
+function guardar(raiz, orden)
+    mensaje = String(strip(texto_python(get(orden, "mensaje", ""))))
+    isempty(mensaje) && throw(ErrorRepositorio("falta el mensaje del commit"))
+    length(mensaje) > 5000 && throw(ErrorRepositorio("el mensaje es demasiado largo"))
+    pasos = String[]
+    remoto = cuentas(raiz) !== nothing
+    if remoto
+        preguntar_github(raiz)
+        push!(pasos, "GitHub consultado")
+    end
+    e = estado(raiz; red = false)
+    e["huella"] == get(orden, "huella", nothing) ||
+        throw(ErrorRepositorio("la lista de ficheros ha cambiado desde que la viste: vuelve a mirarla antes de guardar"))
+    isempty(e["bloqueos"]) || throw(ErrorRepositorio("no se guarda:\n- " * join(e["bloqueos"], "\n- ")))
+    isempty(e["ficheros"]) && throw(ErrorRepositorio("no hay nada que guardar"))
+    git_ok(raiz, "add", "-A")
+    # (el mensaje entra por la entrada estándar: no pasa por la línea de órdenes)
+    codigo, salida = git(raiz, "commit", "-q", "-F", "-"; entrada = mensaje)
+    codigo == 0 || throw(ErrorRepositorio("git commit: " * first(salida, 400)))
+    commit = git_ok(raiz, "log", "-1", "--format=%h")
+    push!(pasos, "commit $commit con $(length(e["ficheros"])) ficheros")
+    if !remoto
+        push!(pasos, "sin repositorio remoto: el commit queda solo en este ordenador")
+        return objeto("ok" => true, "commit" => commit, "pasos" => pasos, "subido" => false)
+    end
+    return empujar(raiz, commit, pasos)
+end
+
+"git push, NUNCA forzado; si falla la red, otra vez por HTTP/1.1."
+function empujar(raiz, commit, pasos)
+    salida = ""
+    for intento in (nothing, :http1, :http1)
+        codigo, salida = git(raiz, "push", "-q"; red = intento)
+        if codigo == 0
+            push!(pasos, "subido a GitHub (push)")
+            return objeto("ok" => true, "commit" => commit, "pasos" => pasos, "subido" => true)
+        end
+        (occursin("rejected", salida) || occursin("non-fast-forward", salida)) && break   # (no es la red: NUNCA se fuerza)
+    end
+    push!(pasos, "el push ha fallado: " * first(salida, 300) * " (el commit está hecho; vuelve a intentarlo luego)")
+    return objeto("ok" => true, "commit" => commit, "pasos" => pasos, "subido" => false)
+end
+
+"Subir los commits ya hechos (sin ficheros nuevos): pregunta antes a GitHub y no sube si hay algo por traer."
+function subir(raiz = RAIZ_SISTEMA)
+    cuentas(raiz) === nothing && throw(ErrorRepositorio("esta rama no sigue ninguna rama remota: no hay adónde subir"))
+    preguntar_github(raiz)
+    bajar, por_subir = cuentas(raiz)
+    bajar > 0 && throw(ErrorRepositorio("hay $bajar commit(s) del otro ordenador sin traer: tráelos primero"))
+    por_subir == 0 && return objeto("ok" => true, "pasos" => ["nada que subir"], "subido" => true)
+    return empujar(raiz, git_ok(raiz, "log", "-1", "--format=%h"), ["$por_subir commit(s) por subir"])
+end
+
+function traer(raiz = RAIZ_SISTEMA)
+    cuentas(raiz) === nothing && throw(ErrorRepositorio("esta rama no sigue ninguna rama remota: no hay nada que traer"))
+    preguntar_github(raiz)
+    bajar, por_subir = cuentas(raiz)
+    bajar == 0 && return objeto("ok" => true, "pasos" => ["nada que traer: el historial ya está al día"], "cambios" => length(ficheros(raiz)))
+    git(raiz, "merge-base", "--is-ancestor", "HEAD", "@{u}")[1] == 0 ||
+        throw(ErrorRepositorio("este ordenador tiene $por_subir commit(s) que no están en GitHub y GitHub tiene $bajar que no están " *
+                               "aquí: no se puede traer sin perder historia. Resuélvelo a mano (o pregunta)."))
+    git_ok(raiz, "reset", "-q", "@{u}")                     # (SIN --hard: los ficheros no se tocan)
+    quedan = ficheros(raiz)
+    return objeto("ok" => true, "pasos" => ["traídos $bajar commit(s): el historial está al día (los ficheros no se han tocado)"],
+                  "cambios" => length(quedan),
+                  "nota" => isempty(quedan) ? "" : "Quedan $(length(quedan)) ficheros con cambios: trabajo que no llegó a tener commit en el otro sitio " *
+                                                   "(o que Nextcloud aún no ha terminado de sincronizar).")
+end
+
+function main(args)
+    orden = isempty(args) ? "" : args[1]
+    try
+        if orden == "estado"
+            println(json_texto(estado(RAIZ_SISTEMA; red = "--red" in args)))
+        elseif orden == "guardar"
+            println(json_texto(guardar(RAIZ_SISTEMA, JSON.parse(args[2]))))
+        elseif orden == "subir"
+            println(json_texto(subir()))
+        elseif orden == "traer"
+            println(json_texto(traer()))
+        else
+            println("uso: repositorio.jl estado [--red] | guardar '<JSON>' | subir | traer")
+            return 2
+        end
+    catch e
+        e isa ErrorRepositorio || rethrow()
+        println(stderr, e.mensaje)
+        return 1
+    end
+    return 0
+end
+
+end # module Repositorio
+
+abspath(PROGRAM_FILE) == (@__FILE__) && exit(Repositorio.main(ARGS))

@@ -1,0 +1,52 @@
+# libro.toml — LA CONFIGURACIÓN DE ESTE LIBRO
+#
+# Todo lo que es propio de este libro y no del sistema que lo mantiene: lo leen el servidor del libro, el panel y las
+# herramientas. Va en git y en el paquete de prácticas, así que NUNCA lleva claves: el servidor de modelos de lenguaje
+# y su clave están en llm.toml, que es de cada persona (ver llm.toml.ejemplo).
+#
+# Se edita en el panel (página «Configuración»). Lo que tiene que estar escrito en ficheros estáticos (el título en
+# md/tema.js y en la portada, el autor, las licencias del pie) lo escribe desde aquí la tarea «Aplicar la configuración
+# del libro» (herramientas/configuracion/aplicar.jl).
+
+[libro]
+titulo = "Libro de ejemplo"
+# (se muestra bajo el título de la portada; puede llevar HTML sencillo)
+subtitulo = ""
+autor = "Fernando Sancho Caparrini"
+autor_url = ""
+# (el año del © en el pie de las páginas)
+anio = "2026"
+afiliacion = ""
+idioma = "es"
+# nombre en clave del proyecto: el del paquete de prácticas (carpeta y .zip)
+nombre_clave = "LibroDeEjemplo"
+licencia_textos = "CC BY-NC-SA 4.0"
+licencia_codigo = "MIT"
+# (en el manifiesto libro.json)
+edicion = "2026"
+
+[web]
+# dónde se publica el libro (el paquete de prácticas abre esta web al arrancar el servidor)
+url = ""
+# webs a las que el servidor del libro permite ejecutar código (además de él mismo)
+origenes = []
+# lo que NO se publica, además de lo que nunca se publica (herramientas, notas de trabajo, entorno…): comodines desde la raíz
+excluir = []
+
+[codigo]
+lenguaje = "julia"
+librerias = "Julia/Librerias"
+practicas = "Julia/Practicas"
+proyectos = "Julia/Proyectos"
+
+[modelos]
+# el modelo de lenguaje de cada herramienta; vacío = el de tu llm.toml
+generar = ""
+juez = ""
+pegamento = ""
+asistente = ""
+
+[asistente]
+# cómo se presenta el libro en las instrucciones del asistente: «Eres el asistente del libro «<título>», <esto>.»
+descripcion = "un libro con librerías propias en Julia"
+lectores = ""

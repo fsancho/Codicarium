@@ -1,0 +1,61 @@
+# sistema.toml — QUÉ ES SISTEMA Y QUÉ ES CONTENIDO (PLAN_PANEL.md, fase 6 bis, punto 4)
+#
+# El SISTEMA es lo que mantiene y publica un libro, sea cual sea: el estilo y los scripts de las páginas, el servidor del
+# libro, el motor del mapa y de los cursos, el panel y las herramientas. El CONTENIDO es lo de ESTE libro: los capítulos,
+# las librerías y prácticas, los registros (referencias, imágenes, conceptos, preguntas…) y su configuración (libro.toml).
+#
+# Lo usan, desde el REPOSITORIO DEL SISTEMA: herramientas/nuevo_libro/nuevo_libro.jl (copia a un libro nuevo lo que esta
+# lista dice que es sistema —solo ficheros que ve git: nunca llm.toml ni nada privado— y pone el esqueleto),
+# herramientas/nuevo_libro/actualizar_sistema.jl (actualiza el sistema de un libro, sin tocar su contenido ni lo que su
+# autor haya cambiado) y herramientas/nuevo_libro/devolver_al_sistema.jl (trae al repositorio del sistema los arreglos
+# del sistema hechos en un libro).
+#
+# Comodines: «*» vale cualquier cosa, también «/» (rutas desde la raíz y con «/»). Un fichero es sistema si está en
+# «incluir» y no en «excluir».
+#
+# Lo propio de un libro DENTRO de las carpetas del sistema (y que, por eso, está en «excluir»):
+#   - herramientas/panel/piezas_libro.json y tareas_libro.json: lo que este libro añade a la cadena de piezas y a las tareas
+#   - los registros y resultados de las herramientas (huellas, preguntas, usos, evaluaciones…)
+#   - md/ayuda_julia.js y md/asistente_indice.js: se derivan de las librerías y del texto de cada libro
+#   - herramientas/libro/: las herramientas PROPIAS de un libro (las que solo tienen sentido para él)
+
+[sistema]
+# El NOMBRE del sistema (provisional): este es el único sitio donde se escribe; lo que lo necesite (p. ej. el LEEME de
+# un libro nuevo) lo lee de aquí con nombre_sistema() (herramientas/nuevo_libro/sistema_libro.jl)
+nombre = "Códice"
+incluir = [
+    "md/*",
+    "Julia/Servidor/*",
+    "herramientas/*",
+    "Mapa/index.html", "Mapa/mapa.js", "Mapa/mapa.css", "Mapa/itinerario.js",
+    "Mapa/curso.html", "Mapa/curso.js", "Mapa/curso.css", "Mapa/plan_curso.js",
+    "Cursos/README.md",
+    "empaquetar.jl",
+    "llm.toml.ejemplo",
+    "sistema.toml",
+]
+excluir = [
+    "*/_antiguos/*",
+    # (los conflictos que esperan a juntarse a mano: actualizar_sistema.jl y devolver_al_sistema.jl)
+    "*.sistema-nuevo", "*.del-libro",
+    # (derivados de cada libro)
+    "md/ayuda_julia.js", "md/asistente_indice.js",
+    "Julia/Servidor/Manifest.toml", "Julia/Servidor/VERSION",
+    # (lo propio de este libro en el panel)
+    "herramientas/panel/piezas_libro.json", "herramientas/panel/tareas_libro.json", "herramientas/panel/huellas.json",
+    "herramientas/sistema_instalado.json",
+    # (las herramientas propias de cada libro)
+    "herramientas/libro/*",
+    # (registros y resultados de las herramientas)
+    "herramientas/asistente/preguntas/*", "herramientas/asistente/usos.json", "herramientas/asistente/banco.json",
+    "herramientas/asistente/evaluacion/*",
+    "herramientas/imagenes/aplicados/*", "herramientas/imagenes/propuestas_*.json",
+    "herramientas/mapa/anclas.json", "herramientas/mapa/evaluacion_*", "herramientas/mapa/propuestas/*",
+    "herramientas/vscode-markdeep/*.vsix",
+]
+
+# Líneas que escribe la CONFIGURACIÓN de cada libro dentro de ficheros del sistema (herramientas/configuracion/aplicar.jl):
+# no cuentan como cambios al actualizar el sistema de un libro, y después se reescriben con la suya.
+[sistema.lineas_del_libro]
+"md/tema.js" = '^var LIBRO = \{'
+"Mapa/index.html" = '^\s*<p class="licencia">'

@@ -1,0 +1,19 @@
+{
+  "name": "Markdeep",
+  "scopeName": "text.html.markdeep",
+  "comment": "Markdown (la gramática de VS Code) con la primera línea de cabecera HTML de markdeep. Lo propio de markdeep (bloques !!!, fórmulas, referencias...) está en markdeep.inyeccion.json, que se inyecta con prioridad sobre las reglas de Markdown.",
+  "patterns": [
+    { "include": "#cabecera" },
+    { "include": "text.html.markdown" }
+  ],
+  "repository": {
+    "cabecera": {
+      "comment": "La primera línea: <meta charset=...><script ...></script><plaintext> (resaltada como HTML; si no, Markdown la tomaría como un bloque HTML y se tragaría el título de la línea siguiente)",
+      "match": "\\A\\s*<(?:meta|!DOCTYPE|html)\\b.*$",
+      "name": "meta.embedded.markdeep.cabecera",
+      "captures": {
+        "0": { "patterns": [{ "include": "text.html.basic" }] }
+      }
+    }
+  }
+}

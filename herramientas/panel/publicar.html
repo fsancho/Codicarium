@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicar</title>
+<style>
+  /* PUBLICAR (PLAN_PANEL.md, fase 6): la lista previa, el repositorio (guardar y traer) y preparar la publicación */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
+          --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; --suave: #f6f8fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; padding-bottom: 12em; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  main { padding: 1em 1.2em; max-width: 960px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.5em 0 .4em; }
+  h2 .paso { display: inline-block; width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center; border-radius: 50%;
+             background: var(--acento); color: #fff; font-size: .7em; vertical-align: middle; margin-right: .4em; font-family: Georgia, serif; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f5f7fa; padding: 0 .25em; border-radius: 3px; }
+  a { color: #1d5a8e; }
+  button { font-family: inherit; font-size: .9em; padding: .3em .85em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button:disabled { opacity: .45; cursor: default; }
+  .lista { list-style: none; padding: 0; margin: .4em 0; }
+  .lista > li { display: grid; grid-template-columns: 1.8em 1fr auto; gap: .5em; align-items: start; padding: .55em .6em;
+                border: 1px solid var(--borde); border-radius: 6px; margin: .4em 0; }
+  .lista .marca { font-size: 1.15em; text-align: center; }
+  .lista .ok .marca { color: var(--ok); } .lista .mal .marca { color: var(--rojo); } .lista .ojo .marca { color: var(--ambar); }
+  .lista li.ok { background: var(--ok-fondo); border-color: #cfe6d1; }
+  .lista li.mal { background: var(--rojo-fondo); border-color: #f0c9c3; }
+  .lista li.ojo { background: var(--ambar-fondo); border-color: #f1dcb2; }
+  .lista .det { font-size: .85em; color: #555; margin-top: .2em; }
+  .lista .det li { margin: .1em 0; }
+  .caja { border: 1px solid var(--borde); border-radius: 6px; padding: .6em 1em; margin: .6em 0; }
+  .cifras { display: flex; gap: 1.5em; flex-wrap: wrap; margin: .3em 0 .6em; }
+  .cifras b { color: var(--acento); font-size: 1.15em; }
+  details.ficheros summary { cursor: pointer; color: var(--acento); }
+  details.ficheros table { border-collapse: collapse; font-size: .82em; margin: .4em 0; width: 100%; }
+  details.ficheros td { padding: .1em .5em; border-bottom: 1px solid #f0f1f4; }
+  details.ficheros td.est { color: var(--gris); white-space: nowrap; }
+  .bloqueo { background: var(--rojo-fondo); color: var(--rojo); border-radius: 4px; padding: .4em .7em; margin: .3em 0; font-size: .9em; white-space: pre-wrap; }
+  .avisito { background: var(--ambar-fondo); color: #6b4a12; border-radius: 4px; padding: .4em .7em; margin: .3em 0; font-size: .9em; }
+  .hecho { background: var(--ok-fondo); color: var(--ok); border-radius: 4px; padding: .4em .7em; margin: .3em 0; font-size: .9em; white-space: pre-wrap; }
+  textarea { width: 100%; font-family: inherit; font-size: .95em; padding: .4em .5em; border: 1px solid #ccd; border-radius: 4px; min-height: 4.5em; }
+  .acciones { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin: .6em 0; }
+  #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
+  #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
+  #consola pre { margin: 0; padding: .5em .9em; height: 8em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Publicar</h1>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <p class="nota">Publicar el libro son tres pasos: comprobar que todo está al día (la lista), guardar en el repositorio
+  (commit + push: lo que se publica es lo que está en git) y preparar la carpeta <code>publicar/</code>, cuyo contenido se
+  sube a la web. Nada de esto toca la web por sí solo: el último paso, subir, es tuyo.</p>
+
+  <h2><span class="paso">1</span>Antes de publicar</h2>
+  <ul class="lista" id="lista"><li class="ojo"><span class="marca">…</span><span>Mirando el estado del libro…</span></li></ul>
+
+  <h2 id="repositorio"><span class="paso">2</span>Guardar en el repositorio</h2>
+  <div id="repo" class="caja"><p class="nota">Leyendo git…</p></div>
+
+  <h2><span class="paso">3</span>Preparar la publicación</h2>
+  <div class="caja">
+    <p>Copia a <code>publicar/</code> lo que está en git y es para la web (sin herramientas, notas de trabajo, el entorno, ni
+    nada privado como <code>llm.toml</code>), más el paquete de prácticas de <code>descargas/</code>. Después, sube el
+    CONTENIDO de esa carpeta a <span id="web">la web del libro</span>.</p>
+    <div class="acciones">
+      <button id="preparar">Preparar la publicación</button>
+      <label class="nota"><input type="checkbox" id="con-zip"> además, <code>publicar.zip</code> (para subirlo de una vez)</label>
+      <button class="sec" id="abrir-carpeta">Abrir la carpeta publicar/</button>
+    </div>
+    <div id="msg-publicar"></div>
+  </div>
+
+  <h2 id="usb">Además: el libro en un USB</h2>
+  <div class="caja">
+    <p>Para usar el libro en un ordenador ajeno (el de una sala de clase) sin instalar nada en él: el paquete de prácticas
+    con una copia de este Julia y todos los paquetes ya instalados y precompilados, y un <code>arrancar.bat</code> que lo
+    lanza desde el USB (con cualquier letra de unidad). Con las páginas, funciona sin internet. Solo Windows; tarda
+    10–20 minutos, necesita internet mientras se prepara y ocupa unos gigas: mejor una carpeta FUERA de Nextcloud, que
+    después se copia al USB (<code>herramientas/usb/preparar_usb.jl</code>).</p>
+    <div class="acciones">
+      <input type="text" id="usb-carpeta" placeholder="Carpeta nueva o vacía, p. ej. C:\Temp\LibroUSB o E:\Libro" style="flex: 1; min-width: 18em;
+             font-family: inherit; font-size: .95em; padding: .3em .5em; border: 1px solid #ccd; border-radius: 4px;">
+      <label class="nota"><input type="checkbox" id="usb-paginas" checked> con las páginas del libro (sin internet)</label>
+      <button id="preparar-usb">Preparar el USB</button>
+    </div>
+    <div id="msg-usb"></div>
+  </div>
+</main>
+
+<div id="consola">
+  <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la salida de las tareas</span></div>
+  <pre id="salida"></pre>
+</div>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const PROPIAS = ['web', 'paquete', 'git'];          // (las piezas de la publicación: tienen su propia línea en la lista)
+
+let REPO = null, PIEZAS = null, PLAN = null, WEB = '';
+
+function cargar(conRed) {
+  return Promise.all([api('piezas_estado'), api('plan_al_dia'), api('repositorio' + (conRed ? '?red=1' : '')), api('configuracion')])
+    .then(([pe, plan, repo, conf]) => {
+      PIEZAS = pe; PLAN = plan; REPO = repo;
+      WEB = (conf.libro && conf.libro.valores && conf.libro.valores.web && conf.libro.valores.web.url) || '';
+      $('web').innerHTML = WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web del libro (¡falta en la Configuración!)';
+      pintarLista(); pintarRepo();
+    });
+}
+
+// ── 1. La lista previa ──
+function pintarLista() {
+  const nombre = id => (PIEZAS.piezas.piezas.find(p => p.id === id) || {}).nombre || id;
+  const items = [];
+  // las piezas del libro (salvo las de la publicación)
+  const mal = Object.entries(PIEZAS.estados).filter(([id, e]) => !PROPIAS.includes(id) && ['desfasada', 'error'].includes(e.estado));
+  items.push(mal.length
+    ? {c: 'mal', t: `${mal.length} pieza(s) del libro desfasadas o con error`, d: mal.map(([id, e]) => `<b>${esc(nombre(id))}</b>: ${esc(e.detalle)}`),
+       b: '<a href="/estado">⟳ Poner al día →</a>'}
+    : {c: 'ok', t: 'Todas las piezas del libro, al día'});
+  // lo que espera revisión (no bloquea: lo no revisado no se publica)
+  const rev = PLAN.para_el_autor || 0;
+  items.push(rev ? {c: 'ojo', t: `${rev} cosa(s) esperan tu revisión`, d: ['No impide publicar: lo que no está revisado (preguntas, resúmenes, textos de enlace) no sale en la web.'],
+                    b: '<a href="/revisar">Revisar →</a>'}
+                 : {c: 'ok', t: 'Nada esperando revisión'});
+  // la web, en la configuración
+  items.push(WEB ? {c: 'ok', t: 'La dirección de la web: ' + esc(WEB)} :
+                   {c: 'mal', t: 'Falta la dirección de la web', d: ['El paquete de prácticas la abre al arrancar: ponla en la Configuración.'], b: '<a href="/configuracion">Configuración →</a>'});
+  // el paquete
+  const pq = PIEZAS.estados.paquete;
+  items.push(pq.estado === 'aldia' ? {c: 'ok', t: 'El paquete de prácticas, al día (' + esc(pq.detalle) + ')'} :
+             {c: 'mal', t: 'El paquete de prácticas: ' + esc(pq.detalle), b: '<button class="sec" data-tarea="paquete">Generar el paquete</button>'});
+  // el repositorio
+  const r = REPO;
+  if (r.error) items.push({c: 'mal', t: 'El repositorio: ' + esc(r.error)});
+  else {
+    const pend = [];
+    if (r.ficheros.length) pend.push(`${r.ficheros.length} fichero(s) sin guardar`);
+    if (r.por_subir) pend.push(`${r.por_subir} commit(s) sin subir`);
+    if (r.por_bajar) pend.push(`${r.por_bajar} commit(s) del otro ordenador sin traer`);
+    items.push(pend.length ? {c: 'mal', t: 'El repositorio: ' + pend.join(' · '), d: ['Lo que se publica es lo que está en git: guarda antes de preparar la publicación.'],
+                              b: '<a href="#repositorio">Guardar ↓</a>'}
+                           : {c: 'ok', t: r.remoto ? 'El repositorio, guardado y subido' : 'El repositorio, guardado (sin repositorio remoto)'});
+  }
+  $('lista').innerHTML = items.map(x => `<li class="${x.c}"><span class="marca">${x.c === 'ok' ? '✓' : x.c === 'mal' ? '✗' : '!'}</span>
+    <div>${x.t}${x.d ? `<ul class="det">${x.d.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}</div><div>${x.b || ''}</div></li>`).join('');
+  $('lista').querySelectorAll('[data-tarea]').forEach(b => b.onclick = () => ejecutar(b.dataset.tarea, {}, () => cargar()));
+}
+
+// ── 2. El repositorio ──
+function pintarRepo(mensaje) {
+  const r = REPO;
+  if (r.error) { $('repo').innerHTML = `<div class="bloqueo">${esc(r.error)}</div>`; return; }
+  // lo derivado que se va a guardar desfasado (avisos, no bloqueos)
+  const desfasadas = Object.entries(PIEZAS.estados).filter(([id, e]) => id !== 'git' && id !== 'web' && e.estado === 'desfasada')
+    .map(([id, e]) => (PIEZAS.piezas.piezas.find(p => p.id === id) || {}).nombre || id);
+  const porCarpeta = {};
+  r.ficheros.forEach(f => { const c = f.ruta.includes('/') ? f.ruta.split('/')[0] : '(raíz)'; (porCarpeta[c] ||= []).push(f); });
+  const borrador = $('mensaje') ? $('mensaje').value : '';
+  $('repo').innerHTML = `
+    <div class="cifras"><span>Rama <b>${esc(r.rama)}</b></span>
+      <span><b>${r.ficheros.length}</b> fichero(s) sin guardar</span>
+      ${r.remoto ? `<span><b>${r.por_subir}</b> commit(s) por subir</span><span><b>${r.por_bajar}</b> por traer</span>` : '<span>sin repositorio remoto</span>'}
+      <span class="nota">${r.consultado_github ? 'GitHub consultado ahora' : 'sin consultar GitHub'}</span></div>
+    <p class="nota">Último commit: ${esc(r.ultimo)}</p>
+    ${mensaje || ''}
+    ${r.bloqueos.map(b => `<div class="bloqueo">✗ ${esc(b)}</div>`).join('')}
+    ${r.avisos.map(a => `<div class="avisito">! ${esc(a)}</div>`).join('')}
+    ${desfasadas.length && r.ficheros.length ? `<div class="avisito">! Vas a guardar con piezas desfasadas: ${desfasadas.map(esc).join(', ')}. Puedes guardar igual, pero lo normal es <a href="/estado">ponerlas al día</a> antes.</div>` : ''}
+    ${r.ficheros.length ? `<details class="ficheros"><summary>Qué entra en el commit (${r.ficheros.length})</summary>
+      ${Object.entries(porCarpeta).map(([c, fs]) => `<p class="nota" style="margin:.5em 0 0"><b>${esc(c)}</b> (${fs.length})</p><table>${fs.map(f =>
+        `<tr><td class="est">${esc(f.estado)}</td><td>${esc(f.ruta)}</td><td class="est">${f.bytes > 1e6 ? (f.bytes / 1e6).toFixed(1) + ' MB' : ''}</td></tr>`).join('')}</table>`).join('')}
+      </details>
+      <p style="margin:.8em 0 .2em">Mensaje del commit (qué has cambiado y por qué):</p>
+      <textarea id="mensaje" placeholder="p. ej.: Capítulo de Grafos: sección de caminos mínimos y sus ejercicios">${esc(borrador)}</textarea>` : ''}
+    <div class="acciones">
+      ${r.ficheros.length || r.por_subir ? `<button id="guardar" ${r.bloqueos.length ? 'disabled' : ''}>${r.ficheros.length ? 'Guardar en el repositorio (commit + push)' : 'Subir los commits (push)'}</button>` : ''}
+      ${r.remoto ? '<button class="sec" id="traer">Traer lo del otro ordenador</button><button class="sec" id="consultar">Consultar GitHub</button>' : ''}
+      <button class="sec" id="releer">Volver a mirar</button>
+    </div>
+    <p class="nota">Guardar pregunta antes a GitHub y se para si hay algo del otro ordenador sin traer; nunca fuerza nada. «Traer»
+    es el <code>git al-dia</code> de GIT_LEEME.md: pone al día el historial sin tocar los ficheros (úsalo al llegar, cuando Nextcloud
+    haya terminado de sincronizar).</p>`;
+  const b = (id, f) => { const x = $(id); if (x) x.onclick = f; };
+  b('guardar', guardar);
+  b('traer', traer);
+  b('consultar', () => { ocupado(true); cargar(true).then(() => ocupado(false)); });
+  b('releer', () => cargar());
+}
+function ocupado(si) { $('repo').querySelectorAll('button').forEach(x => x.disabled = si || (x.id === 'guardar' && REPO.bloqueos.length > 0)); }
+function guardar() {
+  const mensaje = $('mensaje') ? $('mensaje').value.trim() : 'Subir los commits';
+  if (REPO.ficheros.length && !mensaje) { alert('Escribe el mensaje del commit: qué has cambiado.'); return; }
+  if (!REPO.ficheros.length) { traerOSubir(); return; }
+  if (!confirm(`Se guardan ${REPO.ficheros.length} fichero(s) con el mensaje:\n\n${mensaje}\n\n¿Seguro?`)) return;
+  ocupado(true);
+  api('repositorio', {accion: 'guardar', mensaje, huella: REPO.huella}).then(r => {
+    const texto = r.error ? `<div class="bloqueo">✗ ${esc(r.error)}</div>` :
+      `<div class="${r.subido ? 'hecho' : 'avisito'}">${r.subido ? '✓' : '!'} ${r.pasos.map(esc).join(' · ')}</div>`;
+    if (!r.error && $('mensaje')) $('mensaje').value = '';
+    cargar().then(() => pintarRepo(texto));
+  });
+}
+// (sin ficheros nuevos pero con commits por subir: solo el push)
+function traerOSubir() {
+  ocupado(true);
+  api('repositorio', {accion: 'subir'}).then(r => {
+    const texto = r.error ? `<div class="bloqueo">✗ ${esc(r.error)}</div>` :
+      `<div class="${r.subido ? 'hecho' : 'avisito'}">${r.subido ? '✓' : '!'} ${r.pasos.map(esc).join(' · ')}</div>`;
+    cargar().then(() => pintarRepo(texto));
+  });
+}
+function traer() {
+  if (!confirm('Traer lo del otro ordenador: git fetch y git reset origin/main (SIN --hard: los ficheros no se tocan).\n\n¿Ha terminado Nextcloud de sincronizar?')) return;
+  ocupado(true);
+  api('repositorio', {accion: 'traer'}).then(r => {
+    const texto = r.error ? `<div class="bloqueo">✗ ${esc(r.error)}</div>` :
+      `<div class="hecho">✓ ${r.pasos.map(esc).join(' · ')}${r.nota ? '\n' + esc(r.nota) : ''}</div>`;
+    cargar().then(() => pintarRepo(texto));
+  });
+}
+
+// ── 3. Preparar la publicación (la tarea «publicar») ──
+$('preparar').onclick = () => {
+  const p = $('con-zip').checked ? {zip: true} : {};
+  ejecutar('publicar', p, codigo => {
+    $('msg-publicar').innerHTML = codigo === 0
+      ? `<div class="hecho">✓ Preparada en <code>publicar/</code>: sube su contenido a ${WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web'} (mira los AVISOS en la consola).</div>`
+      : '<div class="bloqueo">✗ No se ha preparado: mira la consola.</div>';
+    cargar();
+  });
+};
+$('abrir-carpeta').onclick = () => api('abrir', {ruta: 'publicar', con: 'carpeta'}).then(r => { if (r.error) alert(r.error); });
+
+// ── Además: el libro en un USB (la tarea «usb»; la carpeta la valida el panel) ──
+$('preparar-usb').onclick = () => {
+  const carpeta = $('usb-carpeta').value.trim();
+  if (!/^[A-Za-z]:[\\/][^"<>|?*;]+$/.test(carpeta)) {        // (el mismo patrón que la tarea en tareas.json)
+    $('msg-usb').innerHTML = '<div class="bloqueo">Escribe una carpeta completa, como C:\\Temp\\LibroUSB o E:\\Libro.</div>';
+    $('usb-carpeta').focus(); return;
+  }
+  const p = $('usb-paginas').checked ? {carpeta, paginas: true} : {carpeta};
+  $('msg-usb').innerHTML = '<div class="avisito">⏳ Preparando (10–20 minutos): la salida, en la consola de abajo.</div>';
+  ejecutar('usb', p, codigo => {
+    $('msg-usb').innerHTML = codigo === 0
+      ? `<div class="hecho">✓ Preparado en <code>${esc(carpeta)}</code>: copia su contenido al USB y, en el otro ordenador, doble clic en <code>arrancar.bat</code> (lo explica su <code>LEEME_USB.txt</code>).</div>`
+      : '<div class="bloqueo">✗ No se ha preparado: mira la consola.</div>';
+  });
+};
+
+// ── Ejecutar una tarea y seguir su salida ──
+let desde = 0, sondeo = null;
+function ejecutar(id, parametros, despues) {
+  api('ejecutar', {id, parametros}).then(r => {
+    if (r.error) { alert(r.error); return; }
+    desde = 0; $('salida').textContent = ''; seguir(despues);
+  });
+}
+function seguir(despues) {
+  clearTimeout(sondeo);
+  api('salida?desde=' + desde).then(r => {
+    if (!r.tarea) return;
+    $('salida').textContent += r.texto; $('salida').scrollTop = $('salida').scrollHeight; desde = r.desde;
+    $('consola-titulo').textContent = (r.activa ? '⏳ ' : r.codigo === 0 ? '✓ ' : '✗ ') + r.titulo + ' · ' + r.segundos + ' s';
+    if (r.activa) sondeo = setTimeout(() => seguir(despues), 1000);
+    else if (despues) despues(r.codigo);
+  });
+}
+
+cargar();
+</script>
+</body>
+</html>

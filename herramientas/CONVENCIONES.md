@@ -1,0 +1,173 @@
+# Convenciones de un libro hecho con este sistema
+
+Este documento es del SISTEMA (viaja con `sistema.toml`: `nuevo_libro.jl` lo copia a cada libro nuevo y
+`actualizar_sistema.jl` lo pone al día). Recoge cómo se escribe y se mantiene un libro con él: lo aprendido al hacer los
+primeros. Lo propio de cada libro (su tema, sus capítulos, sus decisiones) va en el `CLAUDE.md` del libro, que importa
+este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL SISTEMA, y se propaga a los libros.
+
+## 1. Sistema y contenido
+
+- **Contenido** (de cada libro): `libro.toml` (título, autor, web, carpetas del código, modelos de lenguaje),
+  `Temas/<Capítulo>/index.html` (+ su `img/`), `Temas/indice.json` (partes y capítulos, en orden), el código en
+  `Julia/` (librerías, prácticas y proyectos, en las carpetas que diga `libro.toml`), `Mapa/*.json`, `Cursos/`,
+  `Bibliografia/referencias.json`, `img/creditos.json`, y lo que el libro añade al panel
+  (`herramientas/panel/piezas_libro.json`, `tareas_libro.json`).
+- **Sistema** (lo que lista `sistema.toml`): `md/` (estilo y scripts de las páginas), `Julia/Servidor/` (el servidor
+  que ejecuta los bloques), el motor de `Mapa/`, el panel y `herramientas/`. Vive en su PROPIO REPOSITORIO (que lleva
+  un libro de ejemplo para probarlo) y se propaga a cada libro desde allí con
+  `julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <libro> [--aplicar]` (respeta lo que
+  el libro haya cambiado; si ambos cambiaron un fichero, deja la versión nueva al lado, `*.sistema-nuevo`). Si un
+  arreglo del sistema se hace trabajando en un libro, se lleva al repositorio del sistema con
+  `devolver_al_sistema.jl <libro> [--aplicar]`, desde allí, y se propaga a los demás libros.
+- **Nunca** se escribe en un fichero del sistema algo propio de un libro (rutas como `Julia/IALib`, el título, el
+  autor…): se lee de `libro.toml` (`carpeta_codigo`, `dato`; en el navegador, `window.LIBRO` de `md/tema.js`, que
+  escribe `herramientas/configuracion/aplicar.jl`). En `piezas.json`, `{librerias}`, `{practicas}`, `{proyectos}`.
+- Un libro que necesita SCRIPTS PROPIOS en sus páginas (p. ej. los widgets de otro proyecto) no toca `md/tema.js`: los
+  declara en `libro.toml`, `[web] scripts = ["md/…/x.js"]` (rutas desde la raíz; página «Configuración» del panel), y
+  tras «Aplicar la configuración del libro» `tema.js` los carga en todas las páginas, después de los del sistema y
+  antes de markdeep.
+- Si las páginas usan OTRO SERVIDOR (p. ej. la aplicación de otro proyecto que calcula sus widgets), el lector no tiene
+  que arrancar dos cosas: el libro lo declara en `libro.toml` como SERVIDOR ACOMPAÑANTE (`[[servidores]]`: nombre,
+  carpeta, orden, entorno, dirección de salud y qué lleva el paquete; explicación en `Julia/Servidor/src/acompanantes.jl`;
+  se ve en la página «Configuración»). `arrancar.jl` (también desde el panel) lo lanza en segundo plano y lo cierra al
+  parar, sin esperarlo nunca: si falla, el libro sigue sin él. `empaquetar.jl` lo mete en el paquete
+  (`paquete = {orden = […]}` si el otro proyecto sabe preparar su versión para alumnos, o `{copiar = […]}`).
+  `IAJ_SIN_ACOMPANANTES=1` arranca el libro sin ellos.
+- `llm.toml` (servidor y CLAVE del modelo de lenguaje) es de cada persona: nunca a git, nunca se muestra ni se copia.
+
+## 2. Las páginas: markdeep 2 + markdeep-plus
+
+- Un capítulo = una carpeta de `Temas/` con su `index.html`. Primera línea (con la carpeta de las librerías del
+  libro, la de `[codigo] librerias` en `libro.toml`, donde se buscan los `include` de sus bloques ejecutables):
+
+      <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Libreria'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+
+  Después, `# Título` y las secciones desde `##`. Opciones propias de una página, antes de `tema.js`
+  (p. ej. `(window.markdeepOptions ||=[]).push({main_nav: {align: 'none'}})` o `markdeepPlusOptions`).
+- **Bloques `!!!`** (cada tipo con su color): `def`, `teorema`, `alg`, `ejemplo`, `ejercicio`, `demo`, `note`,
+  `warn`, `att`, `code`, `avanzado`, `side` (nota al margen). Con `#` se NUMERAN solos, cada tipo con su contador:
+  `!!!def:# Título`, `!!!ejercicio:#etiqueta Título`, `!!!code:# Julia` («Código N»). Sin `#`, no se numeran.
+  NUNCA se escriben números a mano: se cita por etiqueta, `[[#etiqueta]]` («Definición 4») o `[[##etiqueta]]` («4»).
+  Las leyendas nativas de markdeep (`[Listado [x]: …]`, `Figura`, `Tabla`, en español) también se citan así.
+- **Notas al margen**: en línea, `texto ^[la nota, con $fórmulas$ y [enlaces](url)]`; o `!!!side:#` (y la llamada
+  `$^#$`, o `!!!side:#etiq` + `$^{#etiq}$`). Se colocan solas a la altura de su llamada.
+- **Pestañas**: `:::tabs` y `:::tab:Título`, con el contenido sangrado.
+- **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,
+  `## Referencias` y `<div class="referencias" data-lecturas="id1,id2"></div>` (lecturas recomendadas no citadas).
+- **Escollos conocidos de markdeep 2.01**: una valla `~~~~Julia ` con un espacio al final NO se reconoce; un bloque
+  sin lenguaje que parezca un dibujo se vuelve diagrama (usa ` ```none `); diagramas solo en ` ```diagram `; no uses
+  `<h1>`–`<h6>` dentro de HTML propio (los toma como secciones y rompe la maqueta); las anclas de una subsección son
+  `#seccion_padre/subseccion` (minúsculas, `_` por espacios y los acentos codificados, `%C3%B3`: compruébalas en el
+  navegador); markdeep procesa las vallas `~~~~` incluso dentro de un bloque de comillas, así que para MOSTRAR un
+  bloque ejecutable de ejemplo usa valla exterior `~~~~none` e interior con comillas.
+- markdeep 2 solo llama a UN `postRenderCallback`: los scripts de `md/` comparten el despachador
+  `window.libroTrasDibujar`; nunca registres otro directamente.
+
+## 3. Bloques ejecutables
+
+- `~~~~ Julia live` (o con comillas): botones Ejecutar, Editar y Reiniciar; los bloques de una página comparten
+  sesión, en orden. `~~~~ Julia live repl`: como la consola (expresión a expresión). `~~~~ Julia live interactivo`:
+  figuras de Plots con plotly (girar, acercar); solo para 3D o figuras densas: pesan en el fichero de salidas.
+- Los ejecuta el **servidor del libro** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, puerto 8100). Sin
+  servidor, cada bloque muestra el resultado guardado en `index.salidas.js`, que genera
+  `julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Capítulo>/index.html` (el panel avisa cuando cambian
+  los bloques o el código de las librerías que usan, y lo rehace con «Poner al día»).
+- Criterios: bloques de menos de ~15 s (límite 60 s), con SEMILLA si hay azar, sin rutas absolutas (el servidor
+  ejecuta en una carpeta temporal: los ficheros de datos, con `joinpath(@__DIR__, …)`). Los ejemplos de USO con su
+  salida escrita a mano pasan a ser bloques ejecutables (sin la salida a mano); los listados del código interno de las
+  librerías, no.
+- Los bloques con un modelo de lenguaje usan `ModeloGrabado("<nombre>")` (graba y reproduce; cualquier cambio en el
+  texto de un prompt obliga a regrabar con `IAJ_LLM_GRABAR=1`).
+
+## 4. El código: librerías, prácticas y proyectos
+
+- **Patrón librería + prácticas**: las librerías en la carpeta `[codigo] librerias` de `libro.toml` (se cargan entre sí
+  sin ruta: `include("Otra.jl")`); las prácticas en `<practicas>/<carpeta del capítulo>/` (MISMO nombre que en
+  `Temas/`), y las cargan con ruta relativa (`include("../../Libreria/Search.jl")`, según la carpeta).
+- **Librerías en subcarpetas** (p. ej. un paquete traído de otro proyecto, `Libreria/Paquete/src/…`): arriba, un
+  fichero de ENTRADA (`Libreria/Paquete.jl`, con `include(joinpath(@__DIR__, "Paquete", "src", "Paquete.jl"))` y
+  `using .Paquete`) que es lo que cargan páginas y prácticas. La ayuda emergente, las huellas del panel y la búsqueda
+  de choques siguen los `include` por toda la cadena (`include("x.jl")` relativo al fichero que lo hace e
+  `include(joinpath(@__DIR__, …))`; función `incluidos` de `Julia/Servidor/src/configuracion.jl`): otras formas de
+  `include` no se ven. Si la librería es COPIA de otro proyecto, una pieza `copias` con pares de carpetas en
+  `piezas_libro.json` y una tarea que la sincroniza (`herramientas/comprobar/copiar.jl original copia`, tipo de tarea `julia_sistema`).
+- **Principios** (los del autor del sistema; el `CLAUDE.md` de un libro puede cambiarlos): Julia lo más puro
+  posible, mínimas dependencias (se consulta antes de añadir un paquete); la comprensión antes que la eficiencia:
+  código legible, nombres expresivos en el idioma del libro, pasos explícitos que reflejen el pseudocódigo del texto;
+  comentarios didácticos que conecten cada bloque con la teoría; interfaz con FUNCIONES COMO ARGUMENTO (vecinos,
+  heurística, energía…); compatibilidad con Julia 1.10.
+- **Docstrings**: la primera línea sangrada es la FIRMA (`    f(x, y; k) -> Tipo`). De ellos sale la ayuda emergente
+  de las páginas (`md/ayuda_julia.js`, tarea «Regenerar el índice de la ayuda emergente»).
+- Una librería no supone que se carga en `Main` (usa `@__MODULE__`).
+- **Choques de nombres** entre librerías (se cargan juntas en la misma sesión): sin módulo salvo que la librería sea
+  grande o tenga un TIPO que chocaría con otro y no se pueda renombrar con naturalidad. Solo chocan tipos con el mismo
+  nombre (o tipo y función) y métodos con la MISMA firma; ante un choque, primero RENOMBRAR. Ojo con los nombres
+  internos con `_`, que también chocan. Al crear o ampliar una librería: tarea «Buscar choques de nombres».
+- **Prácticas**: scripts de VS Code con celdas `##` y explicaciones en `#= … =#`, con una cabecera «CÓMO USARLO EN
+  VS CODE». Ojo: una línea que empieza por `##` es una celda nueva (cuidado con tableros o laberintos escritos como
+  texto); en un fichero, una cadena sola justo antes de otra línea es un DOCSTRING de lo que sigue; `@which` y
+  compañía necesitan `using InteractiveUtils` fuera de la consola. Tarea «Ejecutar todas las prácticas» tras tocar
+  una librería.
+- Al tocar una librería: comprobar sus prácticas y los bloques del capítulo (el panel marca qué páginas dependen de
+  su código, por la HUELLA del código sin comentarios: cambiar un comentario no obliga a rehacer nada).
+
+## 5. Normas del texto
+
+- **Capítulos por su nombre**, con enlace, nunca por número (los números los pone el índice y cambian al reordenar).
+- **Dependencias hacia delante**: en una lectura lineal, un capítulo no da por visto lo de uno posterior. Un anticipo
+  va en futuro («lo veremos en…»), nunca «como ya vimos» de algo posterior. Si una sección o un bloque NECESITA un
+  capítulo posterior: al principio, `!!!avanzado: ⏭ Requiere el capítulo de <Nombre>` (se puede saltar y volver), y
+  en el capítulo posterior, `!!!note: ⏮ Ahora puedes volver a…` con el enlace a esa sección.
+- **Referencias**: ninguna escrita de memoria sin verificar (tarea «Verificar todas las referencias»: Crossref, arXiv,
+  OpenLibrary); preferir DOI/ISBN y versiones de acceso abierto; un ejemplo o un dato que no procede de una fuente no
+  se le atribuye.
+- **Imágenes**: cada una en el registro `img/creditos.json` (origen, autor, licencia); mejor figuras propias y
+  REPRODUCIBLES (un `img/figuras.jl` por capítulo) que imágenes ajenas; las ajenas, de licencia comprobada.
+
+## 6. El índice, el mapa de conceptos y los cursos
+
+- **Índice**: `Temas/indice.json`; la sección «Contenido» de la portada se genera de él (no se editan esas tarjetas
+  a mano). Un capítulo nuevo se añade en la página «Índice» del panel (aparece como «fuera del índice»).
+- **Mapa de conceptos** (`Mapa/conceptos.json`): un concepto es una idea con nombre que el libro EXPLICA, definida en
+  UNA sección; si otra la usa, es una APARICIÓN. Requisitos solo DIRECTOS, con su fuerza (`necesario` o `recomendable`)
+  y su porqué. Criterios completos en `herramientas/mapa/README.md`. Los propone un modelo sección a sección (tarea
+  «Proponer los conceptos de un capítulo») y se ACEPTAN en la bandeja; al revisar, mirar sobre todo los requisitos.
+- **Cursos**: cada asignatura que usa el libro es un curso = un itinerario sobre él (`Cursos/<id>/curso.json`), en la
+  página «Cursos» del panel.
+
+## 7. El panel y el mantenimiento
+
+- `julia herramientas/panel/panel.jl` (o `panel.bat`): `http://127.0.0.1:8200`. **Estado**: el libro como una cadena de
+  piezas (lo que escribe el autor, lo que se deriva solo, lo que propone un modelo de lenguaje, lo que se publica), con
+  el estado de cada una y «⟳ Poner al día» (rehace lo desfasado en orden; lo que usa un modelo, solo si se marca).
+  **Revisar**: todo lo que espera al autor (nada de lo que propone un modelo se publica sin revisar). **Publicar**:
+  lista previa, guardar en el repositorio (commit + push, con aviso de secretos) y preparar `publicar/`.
+- Qué rehacer tras cada cambio (el panel lo dice; esto es la regla): texto de un capítulo → secciones y anclas
+  (tarea «Actualizar el mapa»), y lo que depende de ellas; bloques ejecutables o librerías → sus salidas; librerías →
+  la ayuda y las prácticas; registros (referencias, créditos, cursos, índice) → su tarea de actualizar.
+- Una herramienta nueva de mantenimiento se declara en `herramientas/panel/tareas.json` (o `tareas_libro.json`, si
+  es propia del libro) y, si genera algo, su pieza en `piezas.json` (o `piezas_libro.json`). Las tareas son una lista
+  cerrada de datos validados: el panel no ejecuta órdenes libres. Una herramienta PROPIA de un libro (que solo tiene
+  sentido para él) va en `herramientas/libro/`, que `sistema.toml` excluye: no se propaga a otros libros.
+- Las órdenes de cada herramienta: `herramientas/README.md`.
+- **Las herramientas del sistema están escritas en JULIA** (no hace falta Python): cada una es un `.jl` en
+  `herramientas/<carpeta>/`, un MÓDULO que usa la base común `herramientas/comun/Comun.jl` (configuración del libro,
+  JSON con orden, texto con su fin de línea, comodines…), y se ejecuta en el entorno del SISTEMA, no en el del libro:
+  `julia --project=Julia/Servidor herramientas/<carpeta>/<herramienta>.jl`; en el panel, tareas de tipo
+  `julia_sistema`, o el panel la carga y la llama en su proceso (las páginas que editan registros). Una herramienta
+  nueva, igual. Solo quedan fuera de Julia tres scripts de Node, opcionales (las anclas del mapa con Chrome y dos
+  pruebas del navegador).
+- **Guardar un registro** (JSON, `.js`…): se escribe en `x.tmp` y se pone en su sitio con `reemplazar_fichero(tmp, x)`
+  (`herramientas/comun/reemplazar.jl`, exportado por `Comun`; solo Base, así que lo pueden incluir también los scripts
+  que no cargan `Comun`). NUNCA `mv(tmp, x; force = true)`: en Windows, si otro programa tiene el fichero abierto
+  (Nextcloud mientras lo sube, un editor), `mv` lo BORRA para reintentar y el registro desaparece (pasó al revisar
+  imágenes, 26-11-2026). `reemplazar_fichero` reintenta sin borrar y, si no puede, avisa con el original intacto.
+
+## 8. Al trabajar con Claude Code en un libro
+
+- Commit y push solo cuando el autor lo pida.
+- Antes de borrar o sobrescribir algo, mirarlo; lo retirado va a una carpeta `_antiguos/`.
+- Los procesos largos contra un modelo de lenguaje (resúmenes, preguntas, conceptos…) son a prueba de cortes: si se
+  cortan, se relanzan y siguen.
+- Al acabar un cambio en el texto o el código: comprobarlo (la página en el navegador, la práctica ejecutándola, el
+  estado del panel) antes de darlo por hecho.

@@ -1,0 +1,220 @@
+<meta charset="utf-8" lang="es"><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Hacer un libro vivo con este sistema
+
+Este tutorial es para quien quiere escribir SU libro con el mismo sistema que mantiene este: capítulos que se leen en el
+navegador y cuyo código se ejecuta, librerías propias en Julia, un mapa de conceptos con sus dependencias, cursos que
+recorren el libro, preguntas de autoevaluación y un panel que vigila que todo siga al día. Se hace con un **libro de
+ejemplo** de dos capítulos que se crea con una orden; al acabar, ese libro es el punto de partida del tuyo.
+
+!!!note: La idea en una frase
+    El libro es una **cadena de piezas**: lo que escribes (capítulos, librerías, unos pocos registros), lo que se deriva
+    solo (resultados de los bloques, ayuda, índices), lo que propone un modelo de lenguaje (y revisas tú) y lo que se
+    publica (una web estática y un paquete para los lectores). El panel sabe de qué depende cada pieza y rehace lo
+    necesario. La presentación del panel (*Herramientas ▾ → Presentación*) lo cuenta en diapositivas.
+
+## Lo que necesitas
+
+| Qué | Para qué | ¿Imprescindible? |
+|---|---|---|
+| [Julia](https://julialang.org) 1.10 o posterior | las librerías, los bloques ejecutables, el servidor del libro, el panel y todas las herramientas de mantenimiento | sí |
+| git | el historial y guardar desde el panel | sí (y una cuenta en GitHub o similar para tener copia) |
+| VS Code | escribir; la extensión de `herramientas/vscode-markdeep` colorea las páginas | recomendable |
+| Chrome y Node | comprobar las anclas de las secciones al actualizar el mapa | no (hay un modo sin ellos) |
+| Un modelo de lenguaje con API compatible con OpenAI | resúmenes, preguntas de autoevaluación, textos de enlace y el asistente | no |
+
+## Crear el libro de ejemplo
+
+Desde la carpeta de un libro hecho con el sistema (como este), en una terminal:
+
+~~~~none
+julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl ../MiLibro --titulo "Mi libro" --autor "Tu nombre" --ejemplo --git
+cd ../MiLibro
+julia --project=. -e "using Pkg; Pkg.instantiate()"
+~~~~
+
+La carpeta tiene que estar vacía (o no existir). La orden copia el **sistema** (lo que dice `sistema.toml`: el estilo y
+los scripts de las páginas, el servidor del libro, el motor del mapa, el panel y las herramientas), pone un
+**esqueleto** y, con `--ejemplo`, el libro de ejemplo encima; `--git` crea además el repositorio con un primer commit.
+Otras opciones: `--web` (dónde se publicará), `--clave` (el nombre del paquete para los lectores), `--subtitulo`,
+`--afiliacion` y las carpetas del código (`--librerias`, `--practicas`, `--proyectos`, dentro de `Julia/`). La última
+orden prepara el entorno de Julia (la primera vez tarda unos minutos).
+
+Lo que trae el libro de ejemplo:
+
+| Qué | Dónde |
+|---|---|
+| La configuración del libro (título, autor, web, carpetas, modelos de lenguaje) | `libro.toml` |
+| El índice: partes y capítulos, en orden | `Temas/indice.json` (la portada se genera desde él) |
+| Dos capítulos: «Primer capítulo» (la suma) y «Medias» (que se apoya en el primero) | `Temas/Primer_Capitulo/`, `Temas/Segundo_Capitulo/` |
+| Una librería con dos funciones, `suma_hasta` y `media` | `Julia/Librerias/Ejemplo.jl` |
+| Una práctica por capítulo, con celdas de VS Code | `Julia/Practicas/<Capítulo>/Ejemplos.jl` |
+| Tres conceptos con sus requisitos, y un itinerario | `Mapa/conceptos.json`, `Mapa/itinerarios.json` |
+| Registros vacíos: referencias, créditos de imágenes, cursos | `Bibliografia/referencias.json`, `img/creditos.json`, `Cursos/cursos.json` |
+
+## El panel
+
+~~~~none
+julia herramientas/panel/panel.jl
+~~~~
+
+Se abre en el navegador (`http://127.0.0.1:8200`) en **Estado**: el libro como una cadena de piezas en cuatro columnas,
+cada una con su estado. En un libro recién creado casi todo lo derivado está por hacer: pulsa **⟳ Poner al día**, que
+lo rehace en orden (el mapa, las secciones, la ayuda de las librerías, los resultados de los bloques, los cursos, el
+índice del asistente…). Pulsa una pieza para ver su ficha: qué es, de qué depende, cómo se rehace.
+
+La barra de arriba lleva a las zonas de trabajo: **Revisar** (lo que espera tu revisión), **Publicar**, **Cursos**,
+**Índice** y **Configuración**; en **Herramientas ▾** están todas las tareas sueltas, los editores de cada registro, la
+presentación y este tutorial.
+
+!!!note: Dos procesos distintos
+    El **panel** (puerto 8200) es para el autor: mantiene el libro. El **servidor del libro** (puerto 8100) es para
+    leerlo con los bloques ejecutándose: `julia Julia/Servidor/arrancar.jl` y abre `http://127.0.0.1:8100`. Los
+    lectores arrancan el suyo desde el paquete de prácticas. Sin servidor, cada bloque muestra el resultado guardado.
+
+## Escribir un capítulo
+
+Un capítulo es una carpeta de `Temas/` con su `index.html`, escrito en [markdeep](https://casual-effects.com/markdeep):
+Markdown dentro de un `.html`, que el navegador dibuja solo, sin compilar nada. Ábrelo con VS Code. Lo esencial:
+
+~~~~none
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Título del capítulo
+
+Texto con **negritas**, fórmulas como $\bar{x} = \frac{1}{n}\sum x_i$ y una nota al margen ^[que se coloca sola].
+
+## Una sección
+
+!!!def:#media Media aritmética
+    Los bloques !!! (def, ejemplo, ejercicio, teorema, note…) se numeran solos.
+    Se citan por su etiqueta: [[#media]].
+
+```Julia live
+include("Ejemplo.jl")
+media([2.0, 4.0, 9.0])
+```
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>
+~~~~
+
+- La **primera línea** carga el estilo del libro; `libroLive` dice dónde están las librerías (las que se cargan con
+  `include` sin ruta). No la cambies.
+- Un bloque **`Julia live`** se ejecuta en el servidor del libro, con botones Ejecutar, Editar y Reiniciar. Los bloques
+  de una página comparten sesión, en orden. Que sean rápidos (segundos) y, si usan azar, con semilla.
+- Las **notas al margen** (`^[…]`), las fórmulas (entre `$`), las tablas y los diagramas son los de markdeep.
+
+**Para añadirlo al libro**: copia la carpeta de un capítulo, escríbelo y ve al panel, **Índice**. Tu carpeta aparece
+en «Carpetas de Temas/ fuera del índice»: arrástrala a su parte (o crea una parte nueva), ajusta el título y la
+descripción de su tarjeta y **guarda**. La portada, los números de los capítulos, el mapa y los cursos se ponen al día
+solos. Después, en **Estado**, «Poner al día» guarda los resultados de sus bloques.
+
+## Las librerías y las prácticas
+
+Las librerías son ficheros `.jl` de `Julia/Librerias` (o la carpeta que diga `libro.toml`), escritos para entenderse:
+nombres claros, pasos explícitos, comentarios que conectan con la teoría. Cada función lleva su **docstring**, cuya
+primera línea sangrada es la firma:
+
+~~~~none
+"""
+    media(xs) -> Float64
+
+La media aritmética de los números `xs`: su suma dividida entre cuántos hay.
+"""
+function media(xs)
+    ...
+end
+~~~~
+
+De los docstrings sale la **ayuda emergente**: en cualquier página, al pasar el ratón por `media(` se ve su firma y su
+explicación. Al tocar una librería, el panel sabe qué páginas usan su código y las marca para rehacer (compara el
+código sin comentarios: cambiar un comentario no obliga a nada). Si creas una librería nueva, la tarea «Buscar choques
+de nombres entre las librerías» avisa de tipos o métodos repetidos.
+
+Las **prácticas** (`Julia/Practicas/<Capítulo>/`) son scripts de VS Code con celdas `##` que cargan las librerías con
+su ruta relativa; la tarea «Ejecutar todas las prácticas» comprueba que siguen funcionando.
+
+## El mapa de conceptos y los itinerarios
+
+`Mapa/conceptos.json` describe los **conceptos** del libro: dónde se definen (capítulo y sección) y qué otros necesitan,
+con su fuerza (`necesario` o `recomendable`) y por qué. En el ejemplo, la media necesita la suma:
+
+~~~~none
+{"id": "segundo_capitulo.media", "nombre": "Media aritmética", "tipo": "definicion", "unidad": "segundo_capitulo",
+ "descripcion": "La suma de unos números dividida entre cuántos hay.",
+ "definido_en": {"unidad": "segundo_capitulo", "seccion": "La media", "ancla": "la_media"},
+ "requisitos": [{"id": "primer_capitulo.suma", "fuerza": "necesario", "por_que": "La media es una suma dividida entre n."}]}
+~~~~
+
+No hace falta escribirlo a mano: en el panel, la tarea «Proponer los conceptos de un capítulo» (con un modelo de
+lenguaje configurado) lee el capítulo sección a sección y propone sus conceptos, sus requisitos y dónde aparecen
+conceptos de otros capítulos. Las propuestas esperan en **Revisar** («Conceptos propuestos»): lo que aceptas pasa al
+mapa; lo demás, no. Si después reescribes una sección, el panel avisa para volver a proponer. Sin modelo, se escribe a
+mano con este formato.
+
+La unidad de un capítulo es el nombre de su carpeta en minúsculas. Con el mapa, el lector ve el grafo de dependencias
+(`Mapa/index.html`) y puede pedir un **itinerario**: elige objetivos y el libro monta un curso con lo que hay que
+estudiar antes, en orden (`Mapa/curso.html#o=segundo_capitulo.media`: el ejemplo trae ese, en el catálogo). Tras
+cambiar el mapa, la tarea «Actualizar el mapa» lo valida (y comprueba las anclas en Chrome).
+
+## Cursos
+
+Cada asignatura que usa el libro es un **curso**: un itinerario sobre él. En el panel, **Cursos → ＋ Curso nuevo** crea
+uno con todo el libro; quita lo que no entre, agrupa los capítulos como quieras (arrastrando), elige los itinerarios que
+recomienda y guarda. Su página, `Cursos/<id>/index.html`, lleva la información práctica (objetivos, evaluación…) y
+se edita como un capítulo.
+
+## Referencias e imágenes
+
+- **Referencias**: `Bibliografia/referencias.json` (en CSL-JSON, el formato de Zotero; en el panel se puede pegar
+  BibTeX). En el texto, `[@id]` da «(Autor, año)» y `{@id}` da «Autor (año)»; al final del capítulo, la sección
+  «Referencias» las lista. Ninguna referencia de memoria: la tarea «Verificar todas las referencias» las contrasta con
+  Crossref, arXiv y OpenLibrary.
+- **Imágenes**: van en la carpeta `img/` de cada capítulo; `img/creditos.json` registra su origen y licencia (la tarea
+  «Inventario de imágenes» las encuentra) y las que lo necesitan muestran su atribución solas.
+
+## Lo que propone un modelo de lenguaje (opcional)
+
+Con un modelo configurado (en el panel, **Configuración**: el servidor, el modelo y la clave, que se guarda en
+`llm.toml` y nunca sale de tu ordenador ni entra en git), el sistema puede redactar **resúmenes** de conceptos,
+**textos de enlace** para los itinerarios y **preguntas de autoevaluación** al final de cada sección (las de código se
+comprueban ejecutándolas). Nada de eso se publica hasta que lo revisas en **Revisar**. Sin modelo, el libro funciona
+igual: esas piezas, simplemente, no existen.
+
+## Publicar
+
+En el panel, **Publicar**:
+
+1. **La lista previa**: todo al día, el paquete para los lectores generado, la web configurada, el repositorio guardado.
+2. **Guardar en el repositorio**: enseña qué ficheros entran, pide el mensaje y hace commit y push; se para si algún
+   fichero parece llevar una clave. La primera vez, conecta el repositorio con el tuyo de GitHub (o similar):
+   `git remote add origin <dirección>` y `git push -u origin main`.
+3. **Preparar la publicación**: copia a `publicar/` lo que va a la web (sin herramientas ni nada privado) y el paquete
+   de prácticas. Sube el **contenido** de esa carpeta a tu servidor web: es una web estática, vale cualquier
+   alojamiento.
+
+El **paquete de prácticas** (`descargas/<nombre>-practicas.zip`) es lo que se descargan los lectores para ejecutar el
+libro en su ordenador: el entorno, las librerías, las prácticas y el servidor del libro, que abre tu web.
+
+## Dónde está cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Lo propio de tu libro (no del sistema) | `libro.toml`, `Temas/`, `Julia/` (salvo `Julia/Servidor`), `Mapa/*.json`, `Cursos/`, `Bibliografia/`, `img/` |
+| Lo que tu libro añade al panel (piezas y tareas propias) | `herramientas/panel/piezas_libro.json`, `tareas_libro.json` |
+| El sistema | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/` |
+| Las órdenes de cada herramienta | `herramientas/README.md` |
+| Las convenciones del sistema (cómo se escriben las páginas y el código) | `herramientas/CONVENCIONES.md` (el `CLAUDE.md` del libro lo importa: Claude Code lo lee al trabajar en él) |
+
+!!!note: El sistema y tu libro
+    Edita solo lo de tu libro. El sistema viene del libro original; cuando mejore, se actualiza DESDE él:
+    `julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta de tu libro>` enseña qué cambiaría y, con
+    `--aplicar` (y tu libro guardado en git), lo hace. No toca tu contenido. Si has cambiado algún fichero del sistema,
+    se respeta: y si el sistema también lo cambió, la versión nueva queda al lado (`*.sistema-nuevo`) para que las
+    juntes tú.
+
+!!!tip: ¿Ya tienes un libro escrito?
+    Si tus capítulos ya existen (en markdeep o en otro formato), pon el sistema en esa misma carpeta, sin tocar lo que
+    hay: `nuevo_libro.jl <tu carpeta> --titulo "…" --autor "…" --carpeta-existente --sin-ejemplos`. El índice sale con
+    los capítulos que encuentre en `Temas/` (ordénalos en la página «Índice» del panel); con `--ignorar "Carpeta"`,
+    git no verá las carpetas que no sean del libro. Después, cada capítulo se pasa al formato del sistema.

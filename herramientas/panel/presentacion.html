@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación</title>
+<script src="/guia.js"></script>
+<style>
+  /* LA PRESENTACIÓN DEL SISTEMA (PLAN_PANEL.md, fase 8): el recorrido «Cómo funciona» como diapositivas, montadas con
+     los datos REALES del libro (sus piezas y su estado, su índice, sus cifras). Sirve para cualquier libro del sistema.
+     Teclas: → ← (o espacio, Re Pág, Av Pág), Inicio, Fin, F = pantalla completa. Se imprime una diapositiva por hoja. */
+  :root { --acento: #1d3a5f; --gris: #6b7280; --borde: #d9dee6; --ok: #2e7d32; --ambar: #b7791f; --rojo: #c0392b;
+          --fuente: #6b7280; --derivada: #3d6fa6; --llm: #6b55b0; --publicacion: #2f855a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #e9edf2; font-family: Palatino, Georgia, 'Times New Roman', serif; color: #222; overflow: hidden; }
+  #escenario { position: fixed; inset: 0; display: grid; place-items: center; }
+  .diapo { width: 1280px; height: 720px; background: #fff; box-shadow: 0 6px 30px rgba(0,0,0,.18); position: absolute;
+           padding: 56px 72px 48px; display: none; flex-direction: column; transform-origin: center center; overflow: hidden; }
+  .diapo.activa { display: flex; }
+  .diapo h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 64px; margin: 0 0 .2em; line-height: 1.1; }
+  .diapo h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 40px; margin: 0 0 14px; }
+  .diapo .texto { font-size: 23px; line-height: 1.45; color: #333; max-width: 1120px; margin: 0 0 18px; }
+  .diapo .pie { position: absolute; left: 72px; right: 72px; bottom: 18px; display: flex; justify-content: space-between; font-size: 14px; color: var(--gris); }
+  .portada { justify-content: center; }
+  .portada .sub { font-size: 28px; color: #444; margin: 0 0 1.4em; max-width: 1000px; }
+  .portada .autor { font-size: 22px; color: var(--gris); }
+  .portada .tema { font-size: 30px; color: var(--acento); border-left: 5px solid var(--ambar); padding-left: .6em; margin-bottom: 1.2em; }
+  /* el esquema de las cuatro capas */
+  .esquema { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; min-height: 0; }
+  .capa h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: .06em; font-variant: small-caps; color: var(--c); border-bottom: 3px solid var(--c); padding-bottom: 3px; }
+  .capa { --c: var(--gris); transition: opacity .3s; display: flex; flex-direction: column; min-height: 0; }
+  .capa.fuente { --c: var(--fuente); } .capa.derivada { --c: var(--derivada); } .capa.llm { --c: var(--llm); } .capa.publicacion { --c: var(--publicacion); }
+  .piezas { display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+  .pieza { border: 1px solid var(--borde); border-left: 4px solid var(--c); border-radius: 5px; padding: 3px 8px; font-size: 14.5px;
+           display: flex; justify-content: space-between; gap: 6px; align-items: baseline; transition: opacity .3s, background .3s; background: #fff; }
+  .pieza .punto { width: 9px; height: 9px; border-radius: 50%; flex: none; background: #b8bec8; }
+  .pieza .punto.aldia { background: var(--ok); } .pieza .punto.desfasada { background: var(--ambar); }
+  .pieza .punto.error { background: var(--rojo); } .pieza .punto.revisar { background: var(--llm); }
+  .apagado .pieza:not(.realzada) { opacity: .22; }
+  .pieza.realzada { background: #fff8e6; border-color: #e6c372; box-shadow: 0 0 0 2px #f3d48a; }
+  .leyenda { display: flex; gap: 18px; font-size: 13px; color: var(--gris); margin-top: 8px; }
+  .leyenda span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: var(--x); }
+  /* las cifras */
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 10px; }
+  .cifra { border: 1px solid var(--borde); border-radius: 8px; padding: 18px 20px; }
+  .cifra b { display: block; font-size: 46px; color: var(--acento); font-family: Georgia, serif; font-weight: normal; }
+  .cifra span { font-size: 18px; color: #444; }
+  .partes { margin-top: 26px; font-size: 19px; color: #444; columns: 2; column-gap: 50px; }
+  .partes p { margin: 0 0 .4em; break-inside: avoid; }
+  .partes b { color: var(--acento); font-weight: normal; }
+  /* el final */
+  pre.orden { font-family: Consolas, monospace; font-size: 19px; background: #f4f6f9; border-left: 4px solid var(--acento); padding: 14px 18px; margin: 6px 0 18px; white-space: pre-wrap; }
+  .lista-final { font-size: 22px; line-height: 1.5; margin: 0; padding-left: 1.2em; }
+  /* los mandos */
+  #mandos { position: fixed; right: 14px; bottom: 10px; display: flex; gap: 8px; align-items: center; font-size: 14px; color: #555;
+            background: rgba(255,255,255,.85); padding: 4px 10px; border-radius: 6px; z-index: 5; }
+  #mandos button { font-family: inherit; border: 1px solid #c6cdd8; background: #fff; border-radius: 4px; padding: 2px 9px; cursor: pointer; }
+  #mandos a { color: var(--acento); }
+  #cargando { position: fixed; inset: 0; display: grid; place-items: center; font-size: 22px; color: var(--gris); }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: #fff; }
+    #escenario { position: static; display: block; }
+    .diapo { display: flex !important; position: relative; transform: none !important; box-shadow: none; page-break-after: always; }
+    #mandos { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="cargando">Montando la presentación con los datos del libro…</div>
+<div id="escenario"></div>
+<div id="mandos">
+  <button id="ant" title="Anterior (←)">←</button><span id="cuenta"></span><button id="sig" title="Siguiente (→)">→</button>
+  <button id="completa" title="Pantalla completa (F)">⛶</button>
+  <a href="/">volver al panel</a>
+</div>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = ruta => fetch('/api/' + ruta, {headers: {'X-Panel-Clave': CLAVE}}).then(r => r.json());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const sinHtml = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+let PIEZAS = null, ESTADOS = null, LIBRO = {}, INDICE = null, E = null, PLAN = null;
+
+// Lo que depende (directa o indirectamente) de una pieza: la cadena que arrastra un cambio
+function dependientes(id) {
+  const res = new Set([id]);
+  let cambio = true;
+  while (cambio) {
+    cambio = false;
+    for (const p of PIEZAS.piezas) if (!res.has(p.id) && p.depende_de.some(d => res.has(d))) { res.add(p.id); cambio = true; }
+  }
+  return res;
+}
+
+function esquema(ver) {
+  const capas = PIEZAS.capas.map(c => c.id);
+  const realzar = !ver ? null : capas.includes(ver) ? new Set(PIEZAS.piezas.filter(p => p.capa === ver).map(p => p.id)) : dependientes(ver);
+  return `<div class="esquema ${realzar ? 'apagado' : ''}">` + PIEZAS.capas.map(c => `
+    <div class="capa ${c.id}"><h3>${esc(c.nombre)}</h3><div class="piezas">` +
+      PIEZAS.piezas.filter(p => p.capa === c.id).map(p => {
+        const e = ESTADOS[p.id] || {};
+        return `<div class="pieza ${realzar && realzar.has(p.id) ? 'realzada' : ''}" title="${esc(e.detalle)}">${esc(p.nombre)}<span class="punto ${esc(e.estado)}"></span></div>`;
+      }).join('') + '</div></div>').join('') + '</div>' +
+    `<div class="leyenda"><span style="--x:var(--ok)">al día</span><span style="--x:var(--ambar)">desfasada</span>
+     <span style="--x:var(--llm)">espera revisión</span><span style="--x:#b8bec8">fuente (la escribe el autor)</span></div>`;
+}
+
+function montar() {
+  const titulo = LIBRO.titulo || 'El libro';
+  const pie = `<div class="pie"><span>${esc(titulo)} · ${esc(new Date().toLocaleDateString('es-ES'))}</span></div>`;
+  const capitulos = INDICE.partes.reduce((n, p) => n + p.capitulos.length, 0);
+  const diapos = [];
+  // 1. Portada
+  diapos.push(`<section class="diapo portada">
+    <div class="tema">Cómo se hace y se mantiene un libro vivo</div>
+    <h1>${esc(titulo)}</h1>
+    ${LIBRO.subtitulo ? `<p class="sub">${esc(sinHtml(LIBRO.subtitulo))}</p>` : ''}
+    <p class="autor">${esc(LIBRO.autor || '')}${LIBRO.afiliacion ? ' · ' + esc(LIBRO.afiliacion) : ''}</p>${pie}</section>`);
+  // 2. El libro en cifras
+  const cifra = (n, que) => `<div class="cifra"><b>${n}</b><span>${que}</span></div>`;
+  diapos.push(`<section class="diapo"><h2>El libro, en cifras</h2>
+    <div class="cifras">
+      ${cifra(INDICE.partes.length, 'partes')}${cifra(capitulos, 'capítulos')}
+      ${cifra(E.paginas.length, 'páginas con código que se ejecuta')}${cifra(E.cursos.length, 'cursos que lo usan')}
+      ${E.referencias && E.referencias.total ? cifra(E.referencias.total, 'referencias verificadas') : ''}
+      ${E.preguntas && E.preguntas.preguntas ? cifra(E.preguntas.preguntas, 'preguntas de autoevaluación') : ''}
+      ${E.resumenes && E.resumenes.total ? cifra(E.resumenes.total, 'resúmenes de conceptos') : ''}
+      ${E.itinerarios && E.itinerarios.total ? cifra(E.itinerarios.total, 'itinerarios propuestos') : ''}
+    </div>
+    <div class="partes">${INDICE.partes.map(p => `<p><b>${esc(p.titulo)}</b> · ${p.capitulos.length} capítulo${p.capitulos.length === 1 ? '' : 's'}</p>`).join('')}</div>${pie}</section>`);
+  // 3. Los pasos del recorrido «Cómo funciona», cada uno con el esquema real
+  for (const g of window.GUIA_PANEL) {
+    diapos.push(`<section class="diapo"><h2>${esc(g.t)}</h2><p class="texto">${esc(g.x)}</p>${esquema(g.ver)}${pie}</section>`);
+  }
+  // 4. Ahora mismo
+  const n = Object.values(ESTADOS).reduce((a, e) => (a[e.estado] = (a[e.estado] || 0) + 1, a), {});
+  diapos.push(`<section class="diapo"><h2>Ahora mismo</h2>
+    <p class="texto">${n.aldia || 0} piezas al día, ${n.desfasada || 0} desfasadas${n.error ? `, ${n.error} con error` : ''} y ${n.fuente || 0} fuentes.
+    ${PLAN.pasos.length ? `«Poner al día» lo arreglaría en ${PLAN.pasos.length} paso${PLAN.pasos.length === 1 ? '' : 's'}.` : 'Nada que rehacer.'}
+    ${PLAN.para_el_autor ? `${PLAN.para_el_autor} cosas esperan revisión.` : 'Nada esperando revisión.'}
+</p>
+    ${esquema(null)}${pie}</section>`);
+  // 5. Pruébalo
+  diapos.push(`<section class="diapo"><h2>Pruébalo con un libro de ejemplo</h2>
+    <p class="texto">Un libro nuevo, con dos capítulos, una librería y un pequeño mapa de conceptos, en una carpeta vacía:</p>
+    <pre class="orden">julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl ../MiLibro --titulo "Mi libro" --autor "Yo" --ejemplo
+cd ../MiLibro
+julia --project=. -e "using Pkg; Pkg.instantiate()"
+julia herramientas/panel/panel.jl</pre>
+    <ul class="lista-final">
+      <li>El panel abre en «Estado»: «⟳ Poner al día» genera todo lo que se deriva del texto.</li>
+      <li>El tutorial, paso a paso: <code>herramientas/tutorial/index.html</code> (en el panel: Herramientas ▾ → Tutorial).</li>
+      <li>Lo propio de cada libro está en <code>libro.toml</code> y <code>Temas/indice.json</code>; el sistema, en <code>sistema.toml</code>.</li>
+    </ul>${pie}</section>`);
+  $('escenario').innerHTML = diapos.join('');
+  $('cargando').remove();
+}
+
+// ── Navegar ──
+let actual = 0;
+function ir(n) {
+  const ds = document.querySelectorAll('.diapo');
+  actual = Math.max(0, Math.min(ds.length - 1, n));
+  ds.forEach((d, i) => d.classList.toggle('activa', i === actual));
+  $('cuenta').textContent = `${actual + 1} / ${ds.length}`;
+  history.replaceState(null, '', '#' + (actual + 1));
+  escalar();
+}
+function escalar() {
+  const k = Math.min(innerWidth / 1300, innerHeight / 740);
+  document.querySelectorAll('.diapo').forEach(d => d.style.transform = `scale(${k})`);
+}
+addEventListener('resize', escalar);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); ir(actual + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(actual - 1); }
+  else if (e.key === 'Home') ir(0);
+  else if (e.key === 'End') ir(1e9);
+  else if (e.key === 'f' || e.key === 'F') pantallaCompleta();
+});
+function pantallaCompleta() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+$('ant').onclick = () => ir(actual - 1);
+$('sig').onclick = () => ir(actual + 1);
+$('completa').onclick = pantallaCompleta;
+
+Promise.all([api('piezas_estado'), api('configuracion'), api('indice'), api('estado'), api('plan_al_dia')]).then(([pe, conf, ind, est, plan]) => {
+  PIEZAS = pe.piezas; ESTADOS = pe.estados;
+  LIBRO = (conf.libro && conf.libro.valores && conf.libro.valores.libro) || {};
+  INDICE = ind.indice || {partes: []}; E = est; PLAN = plan;
+  document.title = 'Presentación · ' + (LIBRO.titulo || 'el libro');
+  montar();
+  ir((parseInt(location.hash.slice(1)) || 1) - 1);
+}).catch(err => { $('cargando').textContent = 'No se ha podido montar la presentación: ' + err; });
+</script>
+</body>
+</html>

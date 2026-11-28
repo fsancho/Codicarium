@@ -1,0 +1,128 @@
+{
+  "scopeName": "markdeep.inyeccion",
+  "comment": "Reglas propias de markdeep. Se inyectan con prioridad (L:) en todo el documento salvo en el código, las fórmulas y los comentarios, así que también actúan dentro de los párrafos y las listas de Markdown.",
+  "injectionSelector": "L:text.html.markdeep -markup.fenced_code -markup.raw -meta.embedded -comment -string.other.math",
+  "patterns": [
+    { "include": "#bloque" },
+    { "include": "#pestanas" },
+    { "include": "#sangrado" },
+    { "include": "#nota" },
+    { "include": "#referencia" },
+    { "include": "#etiqueta-html" },
+    { "include": "#formula-bloque" },
+    { "include": "#formula-linea" }
+  ],
+  "repository": {
+    "etiqueta-html": {
+      "comment": "Etiquetas HTML dentro del texto (<details>, <summary>, <center>, <br>...), salvo los enlaces <https://...>",
+      "match": "(</?)(?!https?:|mailto:)([A-Za-z][\\w-]*)((?:\\s[^<>]*)?)(/?>)",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.html" },
+        "3": { "name": "meta.attribute.markdeep" },
+        "4": { "name": "punctuation.definition.tag.end.html" }
+      }
+    },
+    "bloque": {
+      "comment": "!!!tipo, !!!tipo:Título, !!!tipo:# Título, !!!tipo:#etiqueta Título (markdeep-plus)",
+      "match": "^([ \\t]*)(!!!)[ \\t]*([A-Za-z][\\w-]*)(?:[ \\t]*(:)[ \\t]*(#[\\w-]*)?(.*))?$",
+      "captures": {
+        "2": { "name": "punctuation.definition.markdeep.bloque.$3" },
+        "3": { "name": "keyword.control.markdeep.bloque.$3" },
+        "4": { "name": "punctuation.separator.markdeep" },
+        "5": { "name": "entity.name.label.markdeep" },
+        "6": {
+          "name": "markup.heading.markdeep.titulo",
+          "patterns": [
+            { "include": "#nota" },
+            { "include": "#referencia" },
+            { "include": "#formula-linea" },
+            { "include": "text.html.markdown#inline" }
+          ]
+        }
+      }
+    },
+    "pestanas": {
+      "comment": ":::tabs y :::tab:Título (pestañas de markdeep-plus)",
+      "match": "^([ \\t]*)(:::)(tabs|tab)\\b(?:(:)(.*))?$",
+      "captures": {
+        "2": { "name": "punctuation.definition.markdeep.pestanas" },
+        "3": { "name": "keyword.control.markdeep.pestanas" },
+        "4": { "name": "punctuation.separator.markdeep" },
+        "5": { "name": "markup.heading.markdeep.titulo" }
+      }
+    },
+    "sangrado": {
+      "comment": "Una línea con 4 o más espacios de sangría (el cuerpo de un bloque !!!) es texto, no un bloque de código como en Markdown. Los bloques de código con valla (~~~~ o ```) siguen siendo código.",
+      "begin": "^(?=(?: {4,}|\\t)[ \\t]*(?!~{3,}|`{3,}|!!!|:::)\\S)",
+      "end": "$",
+      "name": "meta.paragraph.markdeep",
+      "patterns": [
+        { "include": "#nota" },
+        { "include": "#referencia" },
+        { "include": "#etiqueta-html" },
+        { "include": "#formula-bloque" },
+        { "include": "#formula-linea" },
+        { "include": "text.html.markdown#inline" }
+      ]
+    },
+    "nota": {
+      "comment": "Llamadas a notas al margen de markdeep-plus: $^#$, $^{#etiqueta}$ (y las antiguas $^3$, $^{3}$)",
+      "match": "\\$\\^(?:#|\\{#[\\w-]*\\}|\\d+|\\{\\d+\\})\\$",
+      "name": "support.variable.markdeep.referencia"
+    },
+    "referencia": {
+      "comment": "Referencias de markdeep-plus: [[#etiqueta]] y [[##etiqueta]]",
+      "match": "\\[\\[##?[\\w-]+\\]\\]",
+      "name": "support.variable.markdeep.referencia"
+    },
+    "formula-bloque": {
+      "comment": "Fórmulas centradas: $$ ... $$ (pueden ocupar varias líneas) y \\[ ... \\]",
+      "patterns": [
+        {
+          "begin": "\\$\\$",
+          "end": "\\$\\$",
+          "beginCaptures": { "0": { "name": "punctuation.definition.math.markdeep" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.math.markdeep" } },
+          "name": "string.other.math.block.markdeep",
+          "patterns": [{ "include": "#latex" }]
+        },
+        {
+          "begin": "\\\\\\[",
+          "end": "\\\\\\]",
+          "beginCaptures": { "0": { "name": "punctuation.definition.math.markdeep" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.math.markdeep" } },
+          "name": "string.other.math.block.markdeep",
+          "patterns": [{ "include": "#latex" }]
+        }
+      ]
+    },
+    "formula-linea": {
+      "comment": "Fórmulas en el texto: $ ... $ (sin espacio junto a los $, como exige markdeep) y \\( ... \\)",
+      "patterns": [
+        {
+          "match": "(?<![\\\\$\\w])(\\$)(?=[^\\s$])((?:[^$\\\\\\n]|\\\\.)+?)(?<=[^\\s\\\\])(\\$)(?![\\w$])",
+          "name": "string.other.math.inline.markdeep",
+          "captures": {
+            "1": { "name": "punctuation.definition.math.markdeep" },
+            "2": { "patterns": [{ "include": "#latex" }] },
+            "3": { "name": "punctuation.definition.math.markdeep" }
+          }
+        },
+        {
+          "begin": "\\\\\\(",
+          "end": "\\\\\\)",
+          "beginCaptures": { "0": { "name": "punctuation.definition.math.markdeep" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.math.markdeep" } },
+          "name": "string.other.math.inline.markdeep",
+          "patterns": [{ "include": "#latex" }]
+        }
+      ]
+    },
+    "latex": {
+      "comment": "Dentro de las fórmulas, los comandos de LaTeX (\\frac, \\sum...)",
+      "match": "\\\\(?:[A-Za-z]+|.)",
+      "name": "support.function.math.markdeep"
+    }
+  }
+}

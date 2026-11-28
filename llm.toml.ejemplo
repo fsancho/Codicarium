@@ -1,0 +1,42 @@
+# Configuración del modelo de lenguaje (LLM) para los temas de agentes basados en LLM.
+#
+# CÓMO USARLO
+#   1. Copia este fichero a  mis_practicas/llm.toml  (en esa carpeta no se pierde al
+#      instalar un paquete nuevo de prácticas).
+#   2. Escribe tu clave en el perfil que vayas a usar y elige el perfil en la línea
+#      `perfil = ...`.
+#   3. Compruébalo en Julia:
+#          include("Julia/IALib/LLM.jl"); mostrar_configuracion()
+#          pedir(ModeloAPI(), "Hola, ¿quién eres?")
+#
+# Tu clave es PERSONAL: no la compartas ni la subas a ningún repositorio.
+# Las variables de entorno IAJ_LLM_URL, IAJ_LLM_CLAVE, IAJ_LLM_MODELO,
+# IAJ_LLM_MODELO_EMBEDDINGS e IAJ_LLM_PERFIL tienen prioridad sobre este fichero
+# (y también se aceptan LLAMUS_URL, LLAMUS_API_KEY y LLAMUS_MODEL).
+# Sin ningún modelo se pueden seguir los temas: sus ejemplos usan respuestas grabadas.
+
+perfil = "llamus"
+
+# Llamus: el servidor de modelos del departamento (Ollama, API compatible con OpenAI)
+[llamus]
+url = "https://llamus.cs.us.es/api"      # Llamus es un Open WebUI: su API compatible con OpenAI está en /api
+clave = ""                                # tu clave de Llamus
+modelo = "gemma4:26b"
+modelo_embeddings = "bge-m3:567m"
+tiempo_limite = 180                       # segundos
+
+# Ollama en tu propio ordenador (https://ollama.com): sin clave
+[ollama_local]
+url = "http://127.0.0.1:11434/v1"
+clave = ""
+modelo = "qwen2.5:7b"                     # el que hayas descargado con `ollama pull`
+modelo_embeddings = "nomic-embed-text"
+tiempo_limite = 300
+
+# Cualquier otro servicio compatible con la API de OpenAI
+[otro]
+url = "https://api.openai.com/v1"
+clave = ""
+modelo = "gpt-4o-mini"
+modelo_embeddings = "text-embedding-3-small"
+tiempo_limite = 120

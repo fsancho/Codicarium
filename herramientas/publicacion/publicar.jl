@@ -1,0 +1,149 @@
+#=
+publicar.jl — prepara la carpeta que se sube al servidor web para publicar el libro (en Julia desde
+PLAN_SISTEMA_JULIA.md, F2: hace lo mismo que publicar.py)
+
+    julia --project=Julia/Servidor herramientas/publicacion/publicar.jl           (desde la raíz del libro)
+    julia --project=Julia/Servidor herramientas/publicacion/publicar.jl --zip     (además, publicar.zip con lo mismo)
+
+Copia a publicar/ (en la raíz; está en .gitignore y en .sync-exclude.lst, para que Nextcloud no la sincronice, y se
+rehace entera cada vez) SOLO lo que está en git, menos lo que no es para la web, y añade descargas/ (el paquete de
+prácticas, que no está en git). Así no se puede subir por error nada que no esté en el repositorio: ni llm.toml (con la
+clave del modelo de lenguaje), ni copias de conflicto, ni GIF y figuras que dejan los ejemplos.
+
+Se queda FUERA (lista EXCLUIR, abajo): herramientas/, archivar/, examenes/, las carpetas _antiguos/, los documentos de
+trabajo (CLAUDE.md, PLAN_*.md, PROPUESTA_*.md, REVISION_*.md, GIT_LEEME.md), el entorno y los ficheros del autor
+(Project/Manifest de la raíz, empaquetar.jl, llm.toml.ejemplo, el .code-workspace, .gitignore, .sync-exclude.lst) y,
+de Bibliografia/, el registro con las notas de revisión y la verificación (se publica referencias.js, que basta); y lo
+que diga libro.toml ([web] excluir).
+
+Avisa (sin detenerse) si hay cambios sin commit en lo que se publica (se copia lo que hay en disco) o si el paquete
+de descargas/ es anterior al último commit que tocó las librerías, las prácticas o los datos. Se detiene si falta
+descargas/ o si, por lo que sea, se fuera a publicar un llm.toml. El zip lo hace el tar de Windows (o zip en el resto),
+como empaquetar.jl. Desde el panel: `Publicar.publicar(raiz; zip)`.
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+
+module Publicar
+
+using Main.Comun
+using Dates, Printf
+
+const MARCA = ".publicacion"                 # (solo se borra una carpeta publicar/ que tenga esta marca)
+# Lo que NUNCA se publica (el sistema y el trabajo del autor); lo propio de cada libro, en libro.toml ([web] excluir)
+const EXCLUIR_SIEMPRE = [
+    "herramientas/*", "*/_antiguos/*", "_antiguos/*",
+    "CLAUDE.md", "LEEME.md", "sistema.toml", "PLAN_*.md", "PROPUESTA_*.md", "REVISION_*.md", "GIT_LEEME.md",
+    "Project.toml", "Manifest.toml", "empaquetar.jl", "llm.toml.ejemplo", "*.code-workspace",
+    ".gitignore", ".sync-exclude.lst",
+    "Bibliografia/referencias.json", "Bibliografia/verificacion.json"]
+
+struct Alto <: Exception
+    mensaje::String
+end
+Base.showerror(io::IO, e::Alto) = print(io, e.mensaje)
+
+function git(raiz, args...)
+    salida, errores = IOBuffer(), IOBuffer()
+    p = run(pipeline(Cmd(`git -C $raiz $args`; ignorestatus = true); stdout = salida, stderr = errores))
+    p.exitcode == 0 || throw(Alto("git " * join(args, " ") * ": " * strip(String(take!(errores)))))
+    return String(take!(salida))
+end
+
+"""
+    publicar(raiz = RAIZ_SISTEMA; zip = false, io = stdout)
+
+Prepara publicar/ (y publicar.zip con `zip`) y cuenta en `io` lo copiado y los avisos. Un `Alto` si no se puede.
+"""
+function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout)
+    c = configuracion_libro(raiz)
+    excluir = vcat(EXCLUIR_SIEMPRE, String[string(x) for x in dato(c, "web", "excluir", String[])])
+    excluido(ruta) = casa_algun_comodin(ruta, excluir)
+    zip_paquete = string(dato(c, "libro", "nombre_clave")) * "-practicas.zip"
+    depende = [carpeta_relativa(raiz, "librerias"), carpeta_relativa(raiz, "practicas"), "Julia/Servidor", "Project.toml", "Manifest.toml"]
+    destino_dir = joinpath(raiz, "publicar")
+    avisos = String[]
+
+    # 1. Lo que se publica: lo que está en git, menos lo excluido
+    ficheros = [f for f in split(git(raiz, "ls-files", "-z"), '\0') if !isempty(f)]
+    publica = [String(f) for f in ficheros if !excluido(f) && isfile(joinpath(raiz, f))]
+    any(f -> basename(f) == "llm.toml", publica) &&
+        throw(Alto("ALTO: se iba a publicar un llm.toml (con la clave del modelo de lenguaje). No se ha copiado nada."))
+
+    # Cambios sin commit en lo que se publica (se copia lo que hay en disco, que puede no ser lo del repositorio)
+    pendientes = [l[4:end] for l in split(git(raiz, "status", "--porcelain"), '\n'; keepempty = false) if l[1:2] != "??"]
+    pendientes = [f for f in pendientes if !excluido(f)]
+    isempty(pendientes) || push!(avisos, "$(length(pendientes)) ficheros con cambios sin commit (se publican como están en disco): " *
+                                         join(first(pendientes, 5), ", ") * (length(pendientes) > 5 ? " …" : ""))
+
+    # 2. El paquete de prácticas (descargas/, fuera de git)
+    descargas = joinpath(raiz, "descargas")
+    version = joinpath(descargas, "version.json")
+    (isfile(version) && isfile(joinpath(descargas, zip_paquete))) ||
+        throw(Alto("ALTO: falta descargas/ ($zip_paquete y version.json): genera antes el paquete con `julia empaquetar.jl`."))
+    fecha_paquete = DateTime(leer_json(version)["paquete"], dateformat"yyyy-mm-ddTHH:MM")
+    ultimo = strip(git(raiz, "log", "-1", "--format=%cI", "--", depende...))
+    if !isempty(ultimo) && DateTime(ultimo[1:19], dateformat"yyyy-mm-ddTHH:MM:SS") > fecha_paquete
+        push!(avisos, "el paquete de prácticas es del $(Dates.format(fecha_paquete, "dd-mm-yyyy HH:MM")), anterior al último cambio en las " *
+                      "librerías o las prácticas ($(replace(first(ultimo, 16), "T" => " "))): regenéralo con `julia empaquetar.jl`")
+    end
+    paquete = [replace(relpath(joinpath(d, f), raiz), '\\' => '/') for (d, _, fs) in recorrer(descargas) for f in fs]
+
+    # 3. Copiar a publicar/ (rehecha entera: se VACÍA, no se borra, porque en Windows la carpeta puede estar abierta
+    #    en el explorador o en la sincronización de Nextcloud)
+    if ispath(destino_dir)
+        !isempty(readdir(destino_dir)) && !isfile(joinpath(destino_dir, MARCA)) &&
+            throw(Alto("ALTO: $destino_dir existe y no lo ha creado este script (no tiene $MARCA): no se borra."))
+        foreach(e -> rm(joinpath(destino_dir, e); force = true, recursive = true), readdir(destino_dir))
+    end
+    mkpath(destino_dir)
+    touch(joinpath(destino_dir, MARCA))
+    por_carpeta, total = Dict{String, Tuple{Int, Int}}(), 0
+    for f in vcat(publica, paquete)
+        origen = joinpath(raiz, f)
+        copiar_con_fecha(origen, joinpath(destino_dir, f))
+        tam = filesize(origen)
+        carpeta = occursin('/', f) ? split(f, '/')[1] : "(raíz)"
+        n, t = get(por_carpeta, carpeta, (0, 0))
+        por_carpeta[carpeta] = (n + 1, t + tam)
+        total += tam
+    end
+    println(io, "Publicación preparada en publicar/: $(length(publica) + length(paquete)) ficheros, $(@sprintf("%.1f", total / 1e6)) MB")
+    for carpeta in sort(collect(keys(por_carpeta)))
+        n, t = por_carpeta[carpeta]
+        println(io, "  ", rpad(carpeta, 14), " ", lpad(string(n), 5), " ficheros  ", @sprintf("%7.1f", t / 1e6), " MB")
+    end
+
+    if zip
+        z = joinpath(raiz, "publicar.zip")
+        rm(z; force = true)
+        entradas = [e for e in readdir(destino_dir) if e != MARCA]
+        if Sys.iswindows()
+            tar = joinpath(get(ENV, "SystemRoot", "C:\\Windows"), "System32", "tar.exe")   # (bsdtar: -a = por la extensión)
+            run(pipeline(`$tar -a -c -f $z -C $destino_dir $entradas`; stdout = devnull))
+        else
+            cd(() -> run(pipeline(`zip -r -q $z $entradas`; stdout = devnull)), destino_dir)
+        end
+        println(io, "\nY en publicar.zip ($(@sprintf("%.1f", filesize(z) / 1e6)) MB), con la misma estructura.")
+    end
+
+    println(io, "\nAVISOS ($(length(avisos)))")
+    foreach(a -> println(io, "  - ", a), avisos)
+    web = dato(c, "web", "url", "(falta en libro.toml: [web] url)")
+    println(io, "\nSube el CONTENIDO de publicar/ a la carpeta del libro en el servidor web ($web).")
+    return avisos
+end
+
+function main(args)
+    try
+        publicar(RAIZ_SISTEMA; zip = "--zip" in args)
+    catch e
+        e isa Alto || rethrow()
+        println(stderr, e.mensaje)
+        return 1
+    end
+    return 0
+end
+
+end # module Publicar
+
+abspath(PROGRAM_FILE) == (@__FILE__) && exit(Publicar.main(ARGS))

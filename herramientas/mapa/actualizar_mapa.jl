@@ -1,0 +1,285 @@
+#=
+actualizar_mapa.jl — pone al día el mapa de conceptos (Mapa/conceptos.json) con el estado actual del libro y lo valida
+(en Julia desde PLAN_SISTEMA_JULIA.md, F4: hace lo mismo que actualizar_mapa.py)
+
+    julia --project=Julia/Servidor herramientas/mapa/actualizar_mapa.jl              # todo
+    julia --project=Julia/Servidor herramientas/mapa/actualizar_mapa.jl --sin-anclas # no abre Chrome: usa las guardadas
+
+Pasos:
+  1. Unidades: número, orden y bloque se toman de las tarjetas de la sección «Contenido» de la portada (index.html). Una
+     unidad se reconoce por su página; si hay una página nueva, se crea la unidad (sin conceptos: avisa).
+  2. Anclas: abre cada capítulo en Chrome sin ventana (anclas.mjs, con Node) y anota el ancla de cada sección. Si una
+     sección ya no existe con ese texto pero hay un encabezado muy parecido, se toma ese (encabezado renombrado) y se
+     avisa; si no, se avisa y el enlace abre el capítulo por el principio.
+  3. Validación: requisitos a conceptos inexistentes, repetidos o a sí mismos, ciclos, y dependencias hacia delante
+     (requisito en una unidad posterior) que no estén en una sección con bloque !!!avanzado.
+  4. Escribe Mapa/conceptos.json y su copia Mapa/conceptos.js (para abrir el mapa desde el disco), valida el catálogo de
+     itinerarios (y escribe su .js) y pone al día el texto por secciones (secciones).
+
+La fuente de verdad es Mapa/conceptos.json: los conceptos y sus relaciones se editan ahí (o los propone un LLM y los
+acepta el autor). Esto solo sincroniza unidades y anclas, valida y regenera los .js. Desde Julia: `ActualizarMapa.actualizar(raiz)`.
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+isdefined(Main, :ComunBibliografia) || Base.include(Main, joinpath(@__DIR__, "..", "bibliografia", "comun.jl"))
+isdefined(Main, :Secciones) || Base.include(Main, joinpath(@__DIR__, "secciones.jl"))
+
+module ActualizarMapa
+
+using Main.Comun
+import Main.ComunBibliografia: ratio_secuencias
+import Main.Secciones
+using Unicode, Printf
+
+norm(s) = String(strip(replace(lowercase(String(filter(isascii, Unicode.normalize(s === nothing ? "" : String(s), :NFD)))), r"[^a-z0-9]+" => " ")))
+slug(s) = replace(norm(s), ' ' => '_')
+
+"Como difflib.get_close_matches(palabra, posibles, n=1, cutoff): el más parecido (si llega), o nothing."
+function el_mas_parecido(palabra, posibles, corte)
+    mejores = [(ratio_secuencias(x, palabra), x) for x in posibles]
+    filter!(p -> p[1] >= corte, mejores)
+    isempty(mejores) && return nothing
+    return maximum(mejores)[2]                  # (como heapq.nlargest: a igual puntuación, la mayor cadena)
+end
+
+function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout)
+    errores, avisos = String[], String[]
+    temas = joinpath(raiz, "Temas")
+    mapa = joinpath(raiz, "Mapa", "conceptos.json")
+    datos = leer_json(mapa)
+
+    # ── 1. Unidades desde la portada ──
+    f_portada = joinpath(raiz, "index.html")
+    portada = replace(read(f_portada, String), "\r\n" => "\n", "\r" => "\n")
+    seccion = occursin("## Contenido", portada) ? "## Contenido" : "## Temario"
+    temario = split(split(portada, seccion; limit = 2)[2], "\n## "; limit = 2)[1]
+    # Numeración CORRELATIVA en todo el libro, en el orden de las tarjetas (una tarjeta sin número no se numera)
+    contador = 0
+    numerado = sustituir_con(r"(<a class=\"tarjeta\" href=\"\./Temas/[^\"]+\"><span class=\"num\">)([^<]*)(</span>)", temario) do m
+        isempty(strip(m[2])) && return m.match
+        contador += 1
+        return m[1] * string(contador) * m[3]
+    end
+    if numerado != temario
+        portada = replace(portada, temario => numerado; count = 1)
+        write(f_portada, portada)                            # (como Python: newline='' con el texto ya sin \r)
+        println(io, "Portada: capítulos renumerados (1 a $contador)")
+        temario = numerado
+    end
+    bloques_portada, unidades_portada = String[], Any[]
+    for trozo in split(temario, "<div class=\"bloque-tit\"")[2:end]
+        titulo_bloque = String(strip(desescapar_html(match(r">([^<]*)<", trozo)[1])))
+        tarjetas = collect(eachmatch(r"<a class=\"tarjeta\" href=\"\./Temas/([^\"]+)\"><span class=\"num\">([^<]*)</span><span class=\"tit\">([^<]*)</span>", trozo))
+        isempty(tarjetas) && continue                        # p. ej. «Recursos»: no son capítulos
+        push!(bloques_portada, titulo_bloque)
+        for t in tarjetas
+            pagina = endswith(t[1], "/") ? t[1] * "index.html" : String(t[1])
+            push!(unidades_portada, (pagina, String(strip(t[2])), String(strip(desescapar_html(t[3]))), titulo_bloque))
+        end
+    end
+    bloque_id = Dict(b["titulo"] => b["id"] for b in datos["bloques"])
+    nuevos_bloques = Any[]
+    for (i, t) in enumerate(bloques_portada)
+        s = first(slug(t), 12)
+        push!(nuevos_bloques, objeto("id" => get(bloque_id, t, isempty(s) ? "b$(i-1)" : s), "titulo" => t))
+    end
+    id_de_bloque = Dict(b["titulo"] => b["id"] for b in nuevos_bloques)
+    por_pagina = Dict(u["pagina"] => u for u in datos["unidades"])
+    nuevas_unidades = Any[]
+    for (orden, (pagina, num, tit, bloque)) in enumerate(unidades_portada)
+        if !ispath(joinpath(temas, pagina))
+            push!(errores, "la portada enlaza una página que no existe: Temas/$pagina")
+            continue
+        end
+        u = get(por_pagina, pagina, nothing)
+        if u === nothing
+            nuevo_id = slug(split(splitext(replace(pagina, "/index.html" => ""))[1], '/')[end])
+            u = objeto("id" => nuevo_id, "titulo" => tit, "pagina" => pagina)
+            push!(avisos, "unidad NUEVA «$tit» (id $nuevo_id): todavía no tiene conceptos")
+        elseif u["numero"] != num || u["bloque"] != id_de_bloque[bloque]
+            push!(avisos, "unidad renumerada: $(u["titulo"]) $(u["numero"]) → $num")
+        end
+        push!(nuevas_unidades, objeto("id" => u["id"], "titulo" => u["titulo"], "bloque" => id_de_bloque[bloque], "numero" => num,
+                                      "orden" => orden - 1, "pagina" => pagina))
+    end
+    paginas_nuevas = Set(u["pagina"] for u in nuevas_unidades)
+    for p in setdiff(Set(keys(por_pagina)), paginas_nuevas)
+        push!(errores, "la unidad $(por_pagina[p]["id"]) ($p) ya no está en la portada: quita o mueve sus conceptos")
+    end
+    datos["bloques"], datos["unidades"] = nuevos_bloques, nuevas_unidades
+    unidad = Dict(u["id"] => u for u in nuevas_unidades)
+    orden_unidad = Dict(u["id"] => u["orden"] for u in nuevas_unidades)
+
+    # ── 2. Anclas ──
+    cache = joinpath(raiz, "herramientas", "mapa", "anclas.json")
+    if anclas_chrome
+        println(io, "Leyendo las anclas de los temas en Chrome...")
+        p = run(Cmd(`node $(joinpath(raiz, "herramientas", "mapa", "anclas.mjs")) $temas $cache $([u["pagina"] for u in nuevas_unidades])`; ignorestatus = true))
+        p.exitcode == 0 || (println(stderr, "No se han podido leer las anclas (¿falta Node o Chrome?). Prueba con --sin-anclas."); return nothing)
+    end
+    anclas = isfile(cache) ? leer_json(cache) : Objeto()
+    function resolver(lugar, quien)
+        seccion = get(lugar, "seccion", nothing)
+        if !verdadero(seccion) || !haskey(unidad, get(lugar, "unidad", nothing))
+            lugar["ancla"] = nothing
+            return
+        end
+        pagina = unidad[lugar["unidad"]]["pagina"]
+        lista = get(anclas, pagina, nothing)
+        lista === nothing && (push!(avisos, "sin anclas de $pagina (ejecuta sin --sin-anclas)"); return)
+        for h in lista
+            if h["texto"] == seccion || norm(h["texto"]) == norm(seccion)
+                lugar["ancla"] = h["ancla"]
+                return
+            end
+        end
+        parecido = el_mas_parecido(norm(seccion), [norm(h["texto"]) for h in lista], 0.8)
+        if parecido !== nothing
+            h = lista[findfirst(h -> norm(h["texto"]) == parecido, lista)]
+            push!(avisos, "sección renombrada ($quien): «$seccion» → «$(h["texto"])»")
+            lugar["seccion"], lugar["ancla"] = h["texto"], h["ancla"]
+            return
+        end
+        push!(avisos, "sección no encontrada ($quien): «$seccion» en $pagina")
+        lugar["ancla"] = nothing
+    end
+    conceptos = datos["conceptos"]
+    por_id = Dict{String, Any}()
+    for c in conceptos
+        haskey(por_id, c["id"]) && push!(errores, "id repetido: $(c["id"])")
+        por_id[c["id"]] = c
+        haskey(unidad, c["unidad"]) || push!(errores, "$(c["id"]): unidad desconocida «$(c["unidad"])»")
+    end
+    for c in conceptos
+        c["definido_en"]["unidad"] = c["unidad"]
+        resolver(c["definido_en"], c["id"])
+        for l in get(c, "aparece_en", [])
+            haskey(unidad, l["unidad"]) || push!(errores, "$(c["id"]): aparece en una unidad desconocida «$(l["unidad"])»")
+            resolver(l, c["id"])
+        end
+        c["aparece_en"] = sort(collect(get(c, "aparece_en", [])); by = l -> get(orden_unidad, l["unidad"], 999))
+    end
+
+    # ── 3. Validación ──
+    for c in conceptos
+        vistos = Set{String}()
+        for r in get(c, "requisitos", [])
+            if !haskey(por_id, r["id"])
+                push!(errores, "$(c["id"]): requisito inexistente $(r["id"])")
+            elseif r["id"] == c["id"] || r["id"] in vistos
+                push!(errores, "$(c["id"]): requisito repetido o a sí mismo: $(r["id"])")
+            end
+            get(r, "fuerza", nothing) in ("necesario", "recomendable") ||
+                push!(errores, "$(c["id"]) ← $(r["id"]): fuerza «$(texto_python(get(r, "fuerza", nothing)))» (necesario | recomendable)")
+            push!(vistos, r["id"])
+        end
+    end
+    # Ciclos (búsqueda en profundidad con colores)
+    req = Pair{String, Vector{String}}[c["id"] => [r["id"] for r in get(c, "requisitos", []) if haskey(por_id, r["id"])] for c in conceptos]
+    req_de = Dict(req)          # (si un id se repite, como en Python, cuenta el último)
+    color, ciclos = Dict{String, Int}(), Vector{String}[]
+    function dfs(v, pila)
+        color[v] = 1; push!(pila, v)
+        for w in req_de[v]
+            if get(color, w, 0) == 1
+                push!(ciclos, vcat(pila[findfirst(==(w), pila):end], [w]))
+            elseif !haskey(color, w)
+                dfs(w, pila)
+            end
+        end
+        pop!(pila); color[v] = 2
+    end
+    for v in unique(first.(req))
+        haskey(color, v) || dfs(v, String[])
+    end
+    foreach(ciclo -> push!(errores, "ciclo: " * join(ciclo, " ← ")), ciclos)
+    # Dependencias hacia delante: solo en una sección que avise con !!!avanzado
+    fuentes = Dict{String, Vector{String}}()
+    function seccion_avisa(c)
+        pagina = unidad[c["unidad"]]["pagina"]
+        haskey(fuentes, pagina) || (fuentes[pagina] = lineas_python(read(joinpath(temas, pagina), String)))
+        objetivo, dentro = norm(get(c["definido_en"], "seccion", nothing)), false
+        for linea in fuentes[pagina]
+            m = match(r"^#+\s+(.*)$", linea)
+            if m !== nothing
+                dentro && return false
+                dentro = norm(m[1]) == objetivo
+            elseif dentro && startswith(linea, "!!!avanzado")
+                return true
+            end
+        end
+        return false
+    end
+    adelante = Any[]
+    for c in conceptos, r in get(c, "requisitos", [])
+        if haskey(por_id, r["id"]) && haskey(unidad, c["unidad"]) && orden_unidad[por_id[r["id"]]["unidad"]] > orden_unidad[c["unidad"]]
+            push!(adelante, (c["id"], r["id"]))
+            seccion_avisa(c) || push!(avisos, "hacia delante SIN !!!avanzado en su sección: $(c["id"]) ← $(r["id"]) " *
+                                              "(¿es un anticipo? entonces no es requisito: pásalo a aparece_en con rol \"se anticipa\")")
+        end
+    end
+    for u in nuevas_unidades
+        any(c -> c["unidad"] == u["id"], conceptos) || push!(avisos, "unidad sin conceptos: $(u["titulo"])")
+    end
+
+    # ── 4. Escritura (como actualizar_mapa.py: en modo texto, con CRLF en Windows; el .json sin salto final) ──
+    datos["conceptos"] = sort(collect(conceptos); by = c -> get(orden_unidad, c["unidad"], 999))   # (estable)
+    conceptos = datos["conceptos"]
+    escribir_texto(mapa, json_texto(datos; sangria = 1); fin = FIN_TEXTO_PYTHON)
+    escribir_texto(replace(mapa, ".json" => ".js"),
+                   "// Generado a partir de conceptos.json por herramientas/mapa/actualizar_mapa.jl: no editar a mano.\n" *
+                   "window.MAPA_DATOS = " * json_texto(datos) * ";\n"; fin = FIN_TEXTO_PYTHON)
+    n_req = sum(length(get(c, "requisitos", [])) for c in conceptos; init = 0)
+    n_apa = sum(length(get(c, "aparece_en", [])) for c in conceptos; init = 0)
+    println(io, "\n$(length(conceptos)) conceptos en $(length(nuevas_unidades)) unidades, $n_req requisitos, $n_apa apariciones, $(length(adelante)) hacia delante")
+    for u in nuevas_unidades
+        println(io, "  ", lpad(u["numero"], 4), " ", rpad(u["titulo"], 38), " ", lpad(string(count(c -> c["unidad"] == u["id"], conceptos)), 3))
+    end
+    # El catálogo de itinerarios propuestos (Mapa/itinerarios.json → .js): se valida que sus conceptos existan
+    f_cat = joinpath(raiz, "Mapa", "itinerarios.json")
+    if isfile(f_cat)
+        catalogo = leer_json(f_cat)
+        ids_conceptos = Set(c["id"] for c in conceptos)
+        vistos_it = Set{Any}()
+        for it in get(catalogo, "itinerarios", [])
+            nombre = get(it, "id", "?")
+            nombre in vistos_it && push!(errores, "itinerario repetido en el catálogo: $nombre")
+            push!(vistos_it, nombre)
+            if !verdadero(get(it, "titulo", nothing)) || !startswith(get(it, "enlace", ""), "o=")
+                push!(errores, "itinerario $nombre: le falta el título o el enlace (o=…)")
+                continue
+            end
+            for parte in split(it["enlace"], '&')
+                clave_parte, valor = occursin('=', parte) ? split(parte, '='; limit = 2) : (parte, "")
+                clave_parte in ("o", "c", "s") || continue
+                for cid in filter(!isempty, split(valor, ','))
+                    cid in ids_conceptos || push!(errores, "itinerario $nombre: el concepto «$cid» no existe en el mapa")
+                end
+            end
+        end
+        escribir_texto(replace(f_cat, ".json" => ".js"),
+                       "// Generado a partir de itinerarios.json por herramientas/mapa/actualizar_mapa.jl: no editar a mano.\n" *
+                       "window.MAPA_ITINERARIOS = " * json_texto(get(catalogo, "itinerarios", [])) * ";\n")
+        println(io, "Catálogo: $(length(get(catalogo, "itinerarios", []))) itinerarios propuestos")
+    end
+    # El texto de los capítulos por secciones (para montar cursos a partir de itinerarios: Mapa/curso.html)
+    println(io)
+    try
+        Secciones.principal(raiz; io)
+    catch err
+        println(io, sprint(showerror, err))
+        push!(errores, "secciones.jl ha fallado (arriba, el motivo)")
+    end
+    println(io, "\nAVISOS ($(length(avisos)))"); foreach(a -> println(io, "  - ", a), avisos)
+    println(io, "\nERRORES ($(length(errores)))"); foreach(e -> println(io, "  - ", e), errores)
+    return errores
+end
+
+function main(args)
+    e = actualizar(RAIZ_SISTEMA; anclas_chrome = !("--sin-anclas" in args))
+    e === nothing && return 1
+    return isempty(e) ? 0 : 1
+end
+
+end # module ActualizarMapa
+
+abspath(PROGRAM_FILE) == (@__FILE__) && exit(ActualizarMapa.main(ARGS))

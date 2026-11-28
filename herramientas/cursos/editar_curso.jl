@@ -1,0 +1,151 @@
+#=
+editar_curso.jl — los CURSOS desde el panel (zona «Cursos»; PLAN_PANEL.md, fase 6; en Julia desde
+PLAN_SISTEMA_JULIA.md, F1: hace lo mismo que editar_curso.py)
+
+    julia --project=Julia/Servidor herramientas/cursos/editar_curso.jl leer             JSON: los cursos (su curso.json),
+                                        las unidades del libro (libro.json), sus partes y el catálogo de itinerarios
+    julia --project=Julia/Servidor herramientas/cursos/editar_curso.jl guardar '<JSON>' un curso.json entero (validado
+                                        como en actualizar_cursos); después hay que actualizar los cursos (el panel lo hace)
+
+Solo escribe Cursos/<id>/curso.json, y solo si la carpeta existe (un curso nuevo se crea con nuevo_curso, que pone
+también su página). Conserva el orden de los campos y los que no conoce. Desde el panel: `EditarCurso.leer(raiz)` y
+`EditarCurso.guardar(raiz, curso)`.
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+
+module EditarCurso
+
+using Main.Comun
+using JSON
+
+const ORDEN = ["id", "titulo", "corto", "titulacion", "institucion", "periodo", "estado", "profesores", "anterior",
+               "descripcion", "itinerario", "itinerarios"]
+const ESTADOS = ["en preparación", "en curso", "terminado"]
+
+struct ErrorCurso <: Exception
+    mensaje::String
+end
+Base.showerror(io::IO, e::ErrorCurso) = print(io, e.mensaje)
+
+leer_o(raiz, ruta, defecto) = (p = joinpath(raiz, ruta); isfile(p) ? leer_json(p) : defecto)
+
+"Los cursos, las unidades y partes del libro y el catálogo de itinerarios (para la página)."
+function leer(raiz = RAIZ_SISTEMA)
+    cursos = Any[]
+    carpeta = joinpath(raiz, "Cursos")
+    for c in (isdir(carpeta) ? sort(readdir(carpeta)) : String[])
+        f = joinpath(carpeta, c, "curso.json")
+        isfile(f) || continue
+        try
+            push!(cursos, leer_json(f))
+        catch e
+            push!(cursos, objeto("id" => c, "error" => "curso.json no es un JSON válido: $(sprint(showerror, e))"))
+        end
+    end
+    libro = leer_o(raiz, "libro.json", Objeto())
+    catalogo = get(leer_o(raiz, joinpath("Mapa", "itinerarios.json"), Objeto()), "itinerarios", [])
+    return objeto("cursos" => cursos, "estados" => ESTADOS,
+                  "unidades" => [objeto([k => get(u, k, "") for k in ("id", "titulo", "numero", "bloque")]...) for u in get(libro, "unidades", [])],
+                  "bloques" => get(libro, "bloques", []),
+                  "catalogo" => [objeto("id" => i["id"], "titulo" => get(i, "titulo", i["id"]), "grupo" => get(i, "grupo", "")) for i in catalogo])
+end
+
+function texto(v, campo; obligatorio = true)
+    v = String(strip(texto_python(v === nothing ? "" : v)))
+    obligatorio && isempty(v) && throw(ErrorCurso("falta «$campo»"))
+    occursin('\n', v) && campo != "descripcion" && throw(ErrorCurso("«$campo»: sin saltos de línea"))
+    return v
+end
+
+"El curso limpio y validado (o un ErrorCurso que dice qué falla)."
+function validar(raiz, c)
+    d = leer(raiz)
+    ids_unidades = Set(u["id"] for u in d["unidades"])
+    ids_catalogo = Set(i["id"] for i in d["catalogo"])
+    id = texto(get(c, "id", nothing), "id")
+    occursin(r"^[a-z0-9][a-z0-9-]*$", id) || throw(ErrorCurso("id no válido (minúsculas, cifras y guiones)"))
+    isfile(joinpath(raiz, "Cursos", id, "curso.json")) ||
+        throw(ErrorCurso("no existe Cursos/$id/curso.json: un curso nuevo se crea con «Crear un curso nuevo»"))
+    limpio = objeto("id" => id)
+    for campo in ("titulo", "corto", "titulacion", "institucion", "periodo")
+        limpio[campo] = texto(get(c, campo, nothing), campo)
+    end
+    limpio["estado"] = texto(get(c, "estado", nothing), "estado")
+    profesores = get(c, "profesores", [])
+    profesores isa AbstractString && (profesores = split(profesores, ','))
+    limpio["profesores"] = [texto(p, "profesores") for p in profesores if !isempty(strip(texto_python(p)))]
+    anterior = verdadero(get(c, "anterior", nothing)) ? c["anterior"] : Objeto()
+    if verdadero(get(anterior, "url", nothing)) || verdadero(get(anterior, "texto", nothing))
+        url = texto(get(anterior, "url", nothing), "anterior (dirección)")
+        occursin(r"^https?://\S+$", url) || throw(ErrorCurso("«anterior»: la dirección debe empezar por http:// o https://"))
+        limpio["anterior"] = objeto("texto" => texto(get(anterior, "texto", nothing), "anterior (texto)"), "url" => url)
+    end
+    limpio["descripcion"] = texto(get(c, "descripcion", nothing), "descripcion"; obligatorio = false)
+    grupos, vistas = Any[], Set{String}()
+    for g in get(c, "itinerario", [])
+        tit = texto(get(g, "titulo", nothing), "título de un grupo del itinerario")
+        unidades = String[]
+        for u in get(g, "unidades", [])
+            u in ids_unidades || throw(ErrorCurso("la unidad «$u» no existe en el libro"))
+            u in vistas && throw(ErrorCurso("la unidad «$u» está dos veces en el itinerario"))
+            push!(vistas, u)
+            push!(unidades, u)
+        end
+        grupo = objeto("titulo" => tit, "unidades" => unidades)
+        nota = texto(get(g, "nota", nothing), "nota"; obligatorio = false)
+        isempty(nota) || (grupo["nota"] = nota)
+        push!(grupos, grupo)
+    end
+    any(g -> !isempty(g["unidades"]), grupos) || throw(ErrorCurso("el itinerario no tiene ningún capítulo"))
+    limpio["itinerario"] = grupos
+    its = collect(get(c, "itinerarios", []))
+    for i in its
+        i in ids_catalogo || throw(ErrorCurso("el itinerario «$i» no está en el catálogo del mapa"))
+    end
+    limpio["itinerarios"] = its
+    return limpio
+end
+
+"Guarda un curso.json (validado; el orden de siempre, y lo que no se conoce se conserva)."
+function guardar(raiz, c)
+    nuevo = validar(raiz, c)
+    ruta = joinpath(raiz, "Cursos", nuevo["id"], "curso.json")
+    viejo_texto = read(ruta, String)
+    viejo = JSON.parse(viejo_texto)
+    # el orden de siempre, y lo que no conocemos se conserva; los opcionales vacíos, fuera
+    final = Objeto()
+    for k in vcat(ORDEN, [k for k in keys(viejo) if !(k in ORDEN)])
+        v = haskey(nuevo, k) ? nuevo[k] : get(viejo, k, nothing)
+        (v === nothing || (k in ("profesores", "itinerarios", "descripcion") && !verdadero(v) && !haskey(viejo, k))) && continue
+        k == "anterior" && !haskey(nuevo, k) && continue
+        final[k] = v
+    end
+    nl = occursin("\r\n", viejo_texto) ? "\r\n" : "\n"
+    texto_nuevo = replace(json_texto(final; sangria = 1) * "\n", "\n" => nl)
+    cambiado = texto_nuevo != viejo_texto
+    cambiado && write(ruta, texto_nuevo)
+    return objeto("ok" => true, "cambiado" => cambiado)
+end
+
+function main(args)
+    orden = isempty(args) ? "" : args[1]
+    try
+        if orden == "leer"
+            println(json_texto(leer()))
+        elseif orden == "guardar"
+            println(json_texto(guardar(RAIZ_SISTEMA, JSON.parse(args[2]))))
+        else
+            println("uso: editar_curso.jl leer | guardar '<JSON>'")
+            return 2
+        end
+    catch e
+        e isa ErrorCurso || rethrow()
+        println(stderr, e.mensaje)
+        return 1
+    end
+    return 0
+end
+
+end # module EditarCurso
+
+abspath(PROGRAM_FILE) == (@__FILE__) && exit(EditarCurso.main(ARGS))

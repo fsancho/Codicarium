@@ -1,0 +1,5 @@
+@echo off
+rem Abre el panel de mantenimiento del libro (doble clic). Para cerrarlo, cierra esta ventana.
+cd /d "%~dp0\..\.."
+julia herramientas\panel\panel.jl %*
+pause

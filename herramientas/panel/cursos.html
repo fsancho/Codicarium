@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursos</title>
+<style>
+  /* CURSOS (PLAN_PANEL.md, fase 6): cada asignatura que usa el libro es un ITINERARIO sobre él (Cursos/<id>/curso.json) */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
+          --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; --suave: #f6f8fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; padding-bottom: 12em; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  main { padding: 1em 1.2em; max-width: 1080px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.3em 0 .4em; font-size: 1.3em; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f5f7fa; padding: 0 .25em; border-radius: 3px; }
+  a { color: #1d5a8e; }
+  button { font-family: inherit; font-size: .9em; padding: .3em .85em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.mini { font-size: .8em; padding: .05em .45em; background: #fff; color: var(--acento); border-color: #cbd3de; }
+  button:disabled { opacity: .45; cursor: default; }
+  input[type=text], select, textarea { font-family: inherit; font-size: .92em; padding: .25em .45em; border: 1px solid #ccd; border-radius: 4px; width: 100%; }
+  textarea { min-height: 3.5em; }
+  .pestanas { display: flex; gap: .4em; flex-wrap: wrap; margin: .6em 0; align-items: center; }
+  .pestanas button.activo { outline: 2px solid var(--ambar); }
+  .pestanas .estado { font-size: .75em; opacity: .8; }
+  .acciones { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin: .6em 0; position: sticky; top: 0;
+              background: #fff; padding: .5em 0; z-index: 5; border-bottom: 1px solid var(--borde); }
+  .aviso { padding: .5em .8em; border-radius: 4px; font-size: .9em; margin: .5em 0; }
+  .aviso.ok { background: var(--ok-fondo); color: var(--ok); }
+  .aviso.error { background: var(--rojo-fondo); color: var(--rojo); white-space: pre-wrap; }
+  .datos { display: grid; grid-template-columns: 9em 1fr 9em 1fr; gap: .4em .8em; align-items: center; }
+  .datos label { font-size: .88em; color: #555; }
+  .datos .ancho { grid-column: 2 / 5; }
+  .columnas { display: grid; grid-template-columns: 1fr 22em; gap: 1em; align-items: start; }
+  .grupo { border: 1px solid var(--borde); border-left: 4px solid var(--acento); border-radius: 6px; margin: .6em 0; }
+  .grupo-cab { display: grid; grid-template-columns: 1fr 1fr auto; gap: .4em; padding: .4em .6em; background: var(--suave); border-bottom: 1px solid var(--borde); }
+  .grupo-cab input[data-campo=titulo] { font-weight: bold; color: var(--acento); }
+  .lista { min-height: 2.4em; padding: .3em .4em; }
+  .lista.encima { background: #eef4fb; outline: 2px dashed #9db6d3; outline-offset: -4px; }
+  .uni { display: grid; grid-template-columns: 1.3em 2em 1fr auto; gap: .4em; align-items: center; padding: .2em .2em;
+         border-bottom: 1px solid #f0f1f4; background: #fff; font-size: .92em; }
+  .uni:last-child { border-bottom: none; }
+  .asa { cursor: grab; color: #99a; text-align: center; user-select: none; }
+  .num { text-align: right; color: var(--acento); font-weight: bold; }
+  .vacia { color: var(--gris); font-size: .85em; padding: .4em; }
+  .fuera { border: 1px solid var(--borde); border-radius: 6px; padding: .4em .6em; position: sticky; top: 4em; max-height: 80vh; overflow: auto; }
+  .fuera h3 { margin: .2em 0 .4em; font-size: 1em; color: var(--acento); }
+  .fuera .parte { font-size: .78em; color: var(--gris); margin: .6em 0 .2em; font-variant: small-caps; letter-spacing: .04em; }
+  .catalogo { columns: 2; column-gap: 2em; font-size: .9em; }
+  .catalogo label { display: block; break-inside: avoid; margin: .15em 0; }
+  .catalogo h4 { margin: .4em 0 .2em; font-size: .85em; color: var(--gris); font-variant: small-caps; }
+  #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
+  #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
+  #consola pre { margin: 0; padding: .5em .9em; height: 8em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
+  @media (max-width: 900px) { .columnas { grid-template-columns: 1fr; } .datos { grid-template-columns: 8em 1fr; } .datos .ancho { grid-column: 2; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cursos</h1>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <p class="nota">Cada asignatura que usa el libro es un CURSO: sus datos y su ITINERARIO (qué capítulos estudia, en qué
+  grupos y en qué orden), más los itinerarios del mapa que recomienda. Se guarda en <code>Cursos/&lt;id&gt;/curso.json</code>;
+  al guardar se actualizan solos el registro de cursos y el manifiesto del libro. La información práctica del curso
+  (objetivos, evaluación…) está en su página, <code>Cursos/&lt;id&gt;/index.html</code>, que se edita como cualquier página.</p>
+  <div class="pestanas" id="pestanas"></div>
+  <div id="mensajes"></div>
+  <div id="editor"></div>
+</main>
+
+<div id="consola">
+  <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la actualización de los cursos tras guardar</span></div>
+  <pre id="salida"></pre>
+</div>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+// (las fórmulas de los títulos del catálogo, sin MathJax: $A^*$ → A<sup>*</sup>, como en la página Itinerarios)
+const SIMBOLOS = {alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ',
+                  theta: 'θ', tau: 'τ', infty: '∞', leq: '≤', geq: '≥', to: '→', cdot: '·', times: '×'};
+const formula = t => esc(t).replace(/\$([^$]+)\$/g, (m, f) => f
+  .replace(/\\([a-zA-Z]+)/g, (x, n) => SIMBOLOS[n] || n)
+  .replace(/\^\{([^}]*)\}|\^(\S)/g, (x, a, b) => '<sup>' + (a ?? b) + '</sup>')
+  .replace(/_\{([^}]*)\}|_(\w)/g, (x, a, b) => '<sub>' + (a ?? b) + '</sub>'));
+const aviso = (tipo, texto) => { $('mensajes').innerHTML = texto ? `<div class="aviso ${tipo}">${texto}</div>` : ''; };
+
+let D = null;            // {cursos, unidades, bloques, catalogo, estados}
+let C = null;            // el curso que se edita (copia)
+let ORIGINAL = '';       // su JSON al cargarlo
+let ELEGIDO = null;      // su id
+const UNI = {};          // id de unidad → {titulo, numero, bloque}
+
+function cargar(elegir, mensaje) {
+  return api('cursos').then(d => {
+    if (d.error) { aviso('error', esc(d.error)); return; }
+    D = d;
+    D.unidades.forEach(u => UNI[u.id] = u);
+    ELEGIDO = elegir || ELEGIDO || (D.cursos[0] && D.cursos[0].id);
+    pintarPestanas(); elegir_(ELEGIDO);
+    if (mensaje) aviso('ok', mensaje);
+  });
+}
+function pintarPestanas() {
+  $('pestanas').innerHTML = D.cursos.map(c => `<button class="sec ${c.id === ELEGIDO ? 'activo' : ''}" data-curso="${esc(c.id)}">
+      ${esc(c.corto || c.id)} <span class="estado">· ${esc(c.estado || '')}</span></button>`).join('') +
+    '<button class="sec" id="nuevo">＋ Curso nuevo</button>';
+  $('pestanas').querySelectorAll('[data-curso]').forEach(b => b.onclick = () => {
+    if (C && JSON.stringify(C) !== ORIGINAL && !confirm('Hay cambios sin guardar en este curso. ¿Dejarlos?')) return;
+    ELEGIDO = b.dataset.curso; aviso(); pintarPestanas(); elegir_(ELEGIDO);
+  });
+  $('nuevo').onclick = nuevoCurso;
+}
+function elegir_(id) {
+  const c = D.cursos.find(x => x.id === id);
+  if (!c) { $('editor').innerHTML = '<p class="nota">No hay cursos todavía: «＋ Curso nuevo».</p>'; C = null; return; }
+  if (c.error) { $('editor').innerHTML = `<div class="aviso error">${esc(c.error)}</div>`; C = null; return; }
+  C = JSON.parse(JSON.stringify(c));
+  C.itinerario ||= []; C.itinerarios ||= []; C.profesores ||= [];
+  ORIGINAL = JSON.stringify(C);
+  pintar();
+}
+
+// ── Pintar el editor ──
+function pintar() {
+  const campo = (k, et, ancho) => `<label for="c-${k}">${et}</label><input type="text" id="c-${k}" data-dato="${k}" value="${esc(C[k])}" ${ancho ? 'class="ancho"' : ''}>`;
+  const estados = D.estados.includes(C.estado) ? D.estados : [...D.estados, C.estado];
+  const usadas = new Set(C.itinerario.flatMap(g => g.unidades));
+  let n = 0;
+  $('editor').innerHTML = `
+    <div class="acciones">
+      <button id="guardar">Guardar el curso</button>
+      <button class="sec" id="deshacer">Deshacer los cambios</button>
+      <a href="/libro/Cursos/${esc(C.id)}/index.html" target="_blank">Ver la página del curso →</a>
+      <span class="nota" id="cambios"></span>
+    </div>
+    <h2>Datos</h2>
+    <div class="datos">
+      ${campo('titulo', 'Título')}${campo('corto', 'Nombre corto')}
+      ${campo('titulacion', 'Titulación', true)}${campo('institucion', 'Institución', true)}
+      ${campo('periodo', 'Periodo')}
+      <label for="c-estado">Estado</label><select id="c-estado" data-dato="estado">${estados.map(e => `<option ${e === C.estado ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select>
+      <label for="c-profesores">Profesores</label><input type="text" id="c-profesores" data-dato="profesores" class="ancho" value="${esc(C.profesores.join(', '))}" placeholder="separados por comas">
+      <label for="c-ant-texto">Curso anterior</label><input type="text" id="c-ant-texto" data-anterior="texto" value="${esc((C.anterior || {}).texto)}" placeholder="p. ej. curso 25/26">
+      <label for="c-ant-url">su web</label><input type="text" id="c-ant-url" data-anterior="url" value="${esc((C.anterior || {}).url)}" placeholder="https://…">
+      <label for="c-descripcion">Descripción</label><textarea id="c-descripcion" data-dato="descripcion" class="ancho">${esc(C.descripcion)}</textarea>
+    </div>
+    <h2>Itinerario</h2>
+    <p class="nota">Los capítulos que estudia el curso, en grupos y en orden. Arrástralos (por <span class="asa">⠿</span>) desde la
+    columna de la derecha, entre grupos o de vuelta a ella; o usa ↑ ↓ y ✕. El número es el del capítulo en el libro.</p>
+    <div class="columnas">
+      <div>
+        ${C.itinerario.map((g, i) => `<div class="grupo" data-grupo="${i}">
+          <div class="grupo-cab"><input type="text" data-campo="titulo" value="${esc(g.titulo)}" aria-label="Título del grupo">
+            <input type="text" data-campo="nota" value="${esc(g.nota)}" placeholder="nota (opcional)" aria-label="Nota del grupo">
+            <span><button class="mini" data-mover-grupo="-1" ${i === 0 ? 'disabled' : ''}>↑</button><button class="mini" data-mover-grupo="1" ${i === C.itinerario.length - 1 ? 'disabled' : ''}>↓</button><button class="mini" data-quitar-grupo ${g.unidades.length ? 'disabled title="Solo un grupo vacío"' : ''}>✕</button></span></div>
+          <div class="lista" data-lista="${i}">${g.unidades.length ? g.unidades.map((u, j) => `
+            <div class="uni" draggable="true" data-grupo="${i}" data-uni="${j}"><span class="asa">⠿</span><span class="num">${esc(UNI[u] ? UNI[u].numero : '?')}</span>
+              <span>${esc(UNI[u] ? UNI[u].titulo : u + ' (¡no existe!)')}</span>
+              <span><button class="mini" data-mover="-1">↑</button><button class="mini" data-mover="1">↓</button><button class="mini" data-sacar>✕</button></span></div>`).join('')
+            : '<div class="vacia">(vacío: arrastra aquí capítulos)</div>'}</div></div>`).join('')}
+        <div class="acciones" style="position:static;border:none"><button class="sec" id="grupo-nuevo">＋ Grupo</button>
+          <button class="sec" id="como-partes" title="Rehace el itinerario con un grupo por parte del libro, con los mismos capítulos">Agrupar como las partes del libro</button></div>
+      </div>
+      <div class="fuera lista" id="fuera"><h3>Capítulos del libro fuera del itinerario</h3>
+        ${D.bloques.map(b => { const us = D.unidades.filter(u => u.bloque === b.id && !usadas.has(u.id));
+          return us.length ? `<div class="parte">${esc(b.titulo)}</div>` + us.map(u => `<div class="uni" draggable="true" data-libre="${esc(u.id)}">
+            <span class="asa">⠿</span><span class="num">${esc(u.numero)}</span><span>${esc(u.titulo)}</span><span></span></div>`).join('') : ''; }).join('')
+          || '<div class="vacia">Todos los capítulos están en el itinerario.</div>'}
+      </div>
+    </div>
+    <h2>Itinerarios recomendados</h2>
+    <p class="nota">Del catálogo del mapa: la página del curso los lista bajo su itinerario, cada uno con su curso montado.</p>
+    ${[['', 'Temáticos'], ['proyectos', 'Para los proyectos']].map(([g, t]) => { const its = D.catalogo.filter(i => (i.grupo || '') === g);
+      return its.length ? `<h4 class="nota" style="font-variant:small-caps;margin:.8em 0 .2em">${t}</h4><div class="catalogo">` +
+        its.map(i => `<label><input type="checkbox" data-itinerario="${esc(i.id)}" ${C.itinerarios.includes(i.id) ? 'checked' : ''}> ${formula(i.titulo)}</label>`).join('') + '</div>' : ''; }).join('')}`;
+  enlazar(); contar();
+}
+function contar() {
+  const cambiado = JSON.stringify(C) !== ORIGINAL;
+  $('guardar').disabled = $('deshacer').disabled = !cambiado;
+  $('cambios').textContent = cambiado ? 'Hay cambios sin guardar.' : '';
+}
+
+// ── Editar ──
+function enlazar() {
+  const ed = $('editor');
+  ed.querySelectorAll('[data-dato]').forEach(x => x.oninput = () => {
+    C[x.dataset.dato] = x.dataset.dato === 'profesores' ? x.value.split(',').map(s => s.trim()).filter(Boolean) : x.value; contar();
+  });
+  ed.querySelectorAll('[data-anterior]').forEach(x => x.oninput = () => {
+    C.anterior = {...(C.anterior || {}), [x.dataset.anterior]: x.value};
+    if (!C.anterior.texto && !C.anterior.url) delete C.anterior;
+    contar();
+  });
+  ed.querySelectorAll('.grupo-cab [data-campo]').forEach(x => x.oninput = () => {
+    const g = C.itinerario[+x.closest('.grupo').dataset.grupo];
+    x.value ? g[x.dataset.campo] = x.value : delete g[x.dataset.campo];
+    contar();
+  });
+  ed.querySelectorAll('[data-itinerario]').forEach(x => x.onchange = () => {
+    const id = x.dataset.itinerario;
+    C.itinerarios = x.checked ? [...C.itinerarios, id] : C.itinerarios.filter(i => i !== id);
+    contar();
+  });
+  ed.querySelectorAll('.grupo button').forEach(b => b.onclick = () => {
+    const i = +b.closest('.grupo').dataset.grupo;
+    if (b.dataset.moverGrupo) { const k = i + +b.dataset.moverGrupo; [C.itinerario[i], C.itinerario[k]] = [C.itinerario[k], C.itinerario[i]]; }
+    else if (b.hasAttribute('data-quitar-grupo')) C.itinerario.splice(i, 1);
+    else {
+      const j = +b.closest('.uni').dataset.uni, us = C.itinerario[i].unidades;
+      if (b.dataset.mover) {
+        const k = j + +b.dataset.mover;
+        if (k >= 0 && k < us.length) [us[j], us[k]] = [us[k], us[j]];
+        else if (C.itinerario[i + +b.dataset.mover]) { const [u] = us.splice(j, 1); +b.dataset.mover < 0 ? C.itinerario[i - 1].unidades.push(u) : C.itinerario[i + 1].unidades.unshift(u); }
+      } else if (b.hasAttribute('data-sacar')) us.splice(j, 1);
+    }
+    pintar();
+  });
+  $('grupo-nuevo').onclick = () => { const t = prompt('Título del grupo nuevo:', ''); if (t && t.trim()) { C.itinerario.push({titulo: t.trim(), unidades: []}); pintar(); } };
+  $('como-partes').onclick = () => {
+    if (!confirm('Se rehacen los grupos: uno por parte del libro, con los mismos capítulos (en el orden del libro). Los títulos y notas de los grupos actuales se pierden. ¿Seguir?')) return;
+    const usadas = new Set(C.itinerario.flatMap(g => g.unidades));
+    C.itinerario = D.bloques.map(b => ({titulo: b.titulo, unidades: D.unidades.filter(u => u.bloque === b.id && usadas.has(u.id)).map(u => u.id)}))
+      .filter(g => g.unidades.length);
+    pintar();
+  };
+  $('deshacer').onclick = () => { aviso(); elegir_(ELEGIDO); };
+  $('guardar').onclick = guardar;
+}
+
+// ── Arrastrar: un capítulo del itinerario o uno de fuera, a un grupo (antes del que hay debajo) o fuera ──
+let ARR = null;
+document.addEventListener('dragstart', e => {
+  const d = e.target.closest && e.target.closest('.uni[draggable]');
+  if (!d) return;
+  ARR = d.dataset.libre ? {libre: d.dataset.libre} : {grupo: +d.dataset.grupo, uni: +d.dataset.uni};
+  e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'capitulo');
+});
+document.addEventListener('dragend', () => document.querySelectorAll('.encima').forEach(x => x.classList.remove('encima')));
+document.addEventListener('dragover', e => {
+  const l = e.target.closest && e.target.closest('.lista');
+  if (!l || !ARR) return;
+  e.preventDefault();
+  document.querySelectorAll('.encima').forEach(x => x !== l && x.classList.remove('encima'));
+  l.classList.add('encima');
+});
+document.addEventListener('drop', e => {
+  const l = e.target.closest && e.target.closest('.lista');
+  if (!l || !ARR) return;
+  e.preventDefault();
+  const u = ARR.libre || C.itinerario[ARR.grupo].unidades.splice(ARR.uni, 1)[0];
+  if (l.id !== 'fuera') {
+    const destino = C.itinerario[+l.dataset.lista].unidades;
+    const sobre = e.target.closest('.uni[data-uni]');
+    let k = destino.length;
+    if (sobre && +sobre.dataset.grupo === +l.dataset.lista) {
+      k = +sobre.dataset.uni;
+      if (!ARR.libre && ARR.grupo === +l.dataset.lista && ARR.uni < k) k -= 1;
+      const r = sobre.getBoundingClientRect();
+      if (e.clientY > r.top + r.height / 2) k += 1;
+    }
+    destino.splice(k, 0, u);
+  }
+  ARR = null;
+  pintar();
+});
+
+// ── Guardar (y actualizar los cursos) y crear uno nuevo ──
+function guardar() {
+  $('guardar').disabled = true;
+  api('cursos', {accion: 'guardar', curso: C}).then(r => {
+    if (r.error) { aviso('error', esc(r.error)); contar(); return; }
+    aviso('ok', '✓ Guardado Cursos/' + esc(C.id) + '/curso.json. Actualizando los cursos y el manifiesto (abajo)…');
+    ORIGINAL = JSON.stringify(C); contar();
+    ejecutar('cursos', {}, codigo => cargar(ELEGIDO, codigo === 0 ? '✓ Guardado y actualizado (registro de cursos, curso.js y libro.json).' : null));
+  });
+}
+function nuevoCurso() {
+  const id = prompt('id del curso (minúsculas, cifras y guiones; p. ej. ia-2027-28):', '');
+  if (!id) return;
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) { alert('id no válido.'); return; }
+  if (D.cursos.some(c => c.id === id)) { alert('Ya hay un curso con ese id.'); return; }
+  const titulo = prompt('Título del curso:', ''); if (!titulo) return;
+  const corto = prompt('Nombre corto (el de la barra de las páginas; p. ej. IA 27/28):', ''); if (!corto) return;
+  ejecutar('nuevo_curso', {id, titulo, corto}, codigo => {
+    if (codigo !== 0) { aviso('error', 'No se ha creado: mira la consola.'); return; }
+    ejecutar('cursos', {}, () => cargar(id, '✓ Curso creado con TODO el libro en su itinerario: quita lo que no entre, rellena sus datos y guarda. Su página (Cursos/' + esc(id) + '/index.html) trae pestañas de información para rellenar.'));
+  });
+}
+
+let desde = 0, sondeo = null;
+function ejecutar(id, parametros, despues) {
+  api('ejecutar', {id, parametros}).then(r => {
+    if (r.error) { aviso('error', esc(r.error)); return; }
+    desde = 0; $('salida').textContent = ''; seguir(despues);
+  });
+}
+function seguir(despues) {
+  clearTimeout(sondeo);
+  api('salida?desde=' + desde).then(r => {
+    if (!r.tarea) return;
+    $('salida').textContent += r.texto; $('salida').scrollTop = $('salida').scrollHeight; desde = r.desde;
+    $('consola-titulo').textContent = (r.activa ? '⏳ ' : r.codigo === 0 ? '✓ ' : '✗ ') + r.titulo + ' · ' + r.segundos + ' s';
+    if (r.activa) sondeo = setTimeout(() => seguir(despues), 1000);
+    else if (despues) despues(r.codigo);
+  });
+}
+
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoevaluación</title>
+<style>
+  /* El estilo del panel (el del libro): verde = revisada, ámbar = sin revisar, rojo = fallo o desfasada */
+  :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --ok: #2e7d32; --gris: #777; --borde: #e1e3e8;
+          --rojo: #c0392b; --ambar: #b7791f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; padding-bottom: 13em; }
+  header { background: #fff; color: var(--acento); border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  main { padding: 1em 1.2em; max-width: 1100px; }
+  h2 { font-size: 1.05em; font-variant: small-caps; letter-spacing: .04em; color: var(--acento); border-bottom: 1px solid var(--acento-suave); margin: 1.4em 0 .6em; display: flex; gap: .6em; align-items: baseline; flex-wrap: wrap; }
+  h2 a { font-size: .8em; font-variant: normal; color: var(--enlace); }
+  .nota { font-size: .85em; color: var(--gris); }
+  .pill { display: inline-block; padding: 0 .5em; border-radius: 9px; font-size: .72em; background: #eee; color: #555; font-weight: normal; }
+  .pill.ok { background: #e6f2e7; color: var(--ok); } .pill.aviso { background: #fbf0dc; color: var(--ambar); } .pill.mal { background: #f9e3e0; color: var(--rojo); }
+  .acciones { display: flex; gap: .4em; flex-wrap: wrap; align-items: center; margin-top: .5em; }
+  button { font-family: inherit; font-size: .85em; padding: .25em .7em; border: 1px solid var(--acento); background: var(--acento); color: #fff; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #2a4e78; border-color: #2a4e78; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.sec:hover { background: rgba(29, 58, 95, .07); }
+  button.peligro { background: #fff; color: var(--rojo); border-color: #e3a49c; }
+  select, input[type=text] { font-family: inherit; font-size: .9em; }
+  .capitulos { display: flex; gap: .5em; flex-wrap: wrap; }
+  .capitulos button.activo { outline: 2px solid var(--ambar); }
+  .q { border: 1px solid var(--borde); border-left: 3px solid var(--ambar); border-radius: 6px; padding: .6em .9em; margin: .6em 0; }
+  .q.revisado { border-left-color: var(--ok); }
+  .q.fallo { border-left-color: var(--rojo); }
+  .q.quitada { opacity: .55; }
+  h2.senalada { background: #fff7dd; outline: 1px solid #ecd9a0; border-radius: 4px; padding: .1em .3em; }
+  .q .cab { display: flex; gap: .4em; align-items: baseline; flex-wrap: wrap; font-size: .9em; }
+  .q .comprobacion { font-size: .82em; color: #555; background: #fffaf0; border-radius: 3px; padding: .2em .5em; margin: .35em 0; }
+  .q label { display: block; font-size: .78em; color: #666; margin-top: .4em; }
+  .q textarea, .q input[type=text] { width: 100%; font-family: inherit; font-size: .9em; padding: .3em .45em; border: 1px solid #ccc; border-radius: 4px; }
+  .q textarea.codigo { font-family: Consolas, monospace; font-size: .82em; }
+  .seccion-meta { margin: -.4em 0 .4em; }
+  .opcion .letra { white-space: nowrap; }
+  .opcion { display: grid; grid-template-columns: 3.2em 1fr 1fr; gap: .4em; align-items: start; margin-top: .25em; }
+  .opcion .letra { font-weight: bold; padding-top: .3em; }
+  .opcion.correcta .letra { color: var(--ok); }
+  .estado { font-size: .8em; color: var(--gris); }
+  #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; }
+  #consola .barra { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
+  #consola pre { margin: 0; padding: .5em .9em; height: 10em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Preguntas de autoevaluación</h1>
+  <span id="resumen" class="nota"></span>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <p class="nota">Las preguntas «¿Lo has entendido?» del final de cada sección (<code>PLAN_ASISTENTE.md</code>, fase 5). Las redacta un
+  modelo de lenguaje a partir del texto de la sección (<code>herramientas/asistente/autoevaluacion.jl</code>) y se comprueban solas:
+  las <b>numéricas y de código</b> se ejecutan con la librería del capítulo; las de <b>opción múltiple</b> las responde otro modelo sin ver
+  la solución (<b>dudosa</b> = elige otra o ve dos defendibles). <b>Solo se publican las revisadas</b> (en
+  <code>Temas/&lt;capítulo&gt;/index.preguntas.js</code>); las demás se ven en la página en modo autor. Si editas el código, la respuesta
+  o las opciones de una numérica o de código, «Comprobar de nuevo» vuelve a ejecutarlas (sin modelo).</p>
+
+  <div class="capitulos" id="capitulos"></div>
+  <div class="acciones">
+    <label class="nota">Mostrar <select id="filtro" onchange="pintar()">
+      <option value="todas">todas</option><option value="pendientes">sin revisar</option>
+      <option value="problemas">dudosas, con fallo o sin comprobar</option><option value="desfasadas">de secciones desfasadas</option>
+      <option value="quitadas">quitadas</option></select></label>
+    <button class="sec" onclick="comprobar()" title="Vuelve a ejecutar el código de las preguntas numéricas y de código editadas (tarea del panel)">Comprobar de nuevo</button>
+    <span class="estado" id="estado"></span>
+  </div>
+  <div id="lista"></div>
+</main>
+
+<div id="consola">
+  <div class="barra"><span id="consola-titulo">Consola: aquí aparece la salida de las tareas</span>
+    <button class="sec" id="detener" disabled onclick="api('detener', {})">■ Detener</button></div>
+  <pre id="salida"></pre>
+</div>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let ESTADO = {}, R = null, actual = null, desde = 0, sondeo = null;
+
+function cargarEstado() {
+  return api('preguntas').then(e => {
+    ESTADO = e;
+    const cs = Object.keys(e);
+    document.getElementById('capitulos').innerHTML = cs.length ? cs.map(c => {
+      const x = e[c];
+      return `<button class="sec ${c === actual ? 'activo' : ''}" onclick="abrirCapitulo('${esc(c)}')">${esc(c.replace(/_/g, ' '))}
+        <span class="pill ${x.revisadas === x.preguntas ? 'ok' : 'aviso'}">${x.revisadas}/${x.preguntas}</span>
+        ${x.desfasadas ? `<span class="pill mal" title="Secciones cuyo texto cambió después de generar sus preguntas">⚠ ${x.desfasadas} desfasada${x.desfasadas > 1 ? 's' : ''}</span>` : ''}</button>`;
+    }).join('') : '<p class="nota">Aún no hay preguntas: genera las de un capítulo con la tarea «Generar preguntas de autoevaluación» del panel.</p>';
+    // Se puede abrir en un capítulo, con un filtro y en una sección: /autoevaluacion?capitulo=X&filtro=desfasadas#ancla
+    const q = new URLSearchParams(location.search);
+    if (!actual && q.get('filtro')) {
+      const f = document.getElementById('filtro');
+      if ([...f.options].some(o => o.value === q.get('filtro'))) f.value = q.get('filtro');
+    }
+    if (!actual && q.get('capitulo') && e[q.get('capitulo')]) abrirCapitulo(q.get('capitulo'), location.hash.slice(1));
+    else if (!actual && cs.length) abrirCapitulo(cs[0]);
+  });
+}
+
+function abrirCapitulo(c, ancla) {
+  actual = c;
+  document.querySelectorAll('#capitulos button').forEach(b => b.classList.toggle('activo', b.textContent.trim().startsWith(c.replace(/_/g, ' '))));
+  api('preguntas?capitulo=' + encodeURIComponent(c)).then(r => {
+    if (r.error) { document.getElementById('lista').textContent = r.error; return; }
+    R = r; pintar();
+    // (bajar a una sección: la que pide la dirección)
+    // (las anclas se guardan codificadas, l%C3%ADmites…; la dirección puede traerlas de una forma u otra)
+    const h = ancla && [...document.querySelectorAll('#lista h2[id]')].find(x => {
+      const a = x.id.slice(4);
+      try { return a === ancla || decodeURIComponent(a) === decodeURIComponent(ancla); } catch (e) { return a === ancla; }
+    });
+    if (h) { h.scrollIntoView({block: 'start'}); h.classList.add('senalada'); }
+  });
+}
+
+function visible(p) {
+  const f = document.getElementById('filtro').value;
+  if (f === 'quitadas') return p.quitada;
+  if (p.quitada) return false;
+  if (f === 'pendientes') return !p.revisado;
+  if (f === 'problemas') return p.comprobacion_estado !== 'ok';
+  return true;
+}
+
+const ESTADOS = {ok: ['ok', '✔ comprobada'], dudosa: ['aviso', '⚠ dudosa'], fallo: ['mal', '✗ fallo'], sin_comprobar: ['aviso', '… sin comprobar']};
+
+function pintar() {
+  if (!R) return;
+  const x = ESTADO[actual] || {};
+  document.getElementById('resumen').textContent = `${actual.replace(/_/g, ' ')}: ${x.preguntas} preguntas · ${x.revisadas} revisadas · ` +
+    `${x.ok} comprobadas · ${x.dudosas} dudosas · ${x.fallos} con fallo${x.desfasadas ? ' · ' + x.desfasadas + ' secciones desfasadas' : ''}`;
+  let h = '';
+  const f = document.getElementById('filtro').value;
+  R.secciones.forEach(s => {
+    if (f === 'desfasadas' && !s.desfasada) return;
+    const ps = s.preguntas.filter(p => f === 'desfasadas' ? !p.quitada : visible(p));
+    if (!ps.length) return;
+    const pagina = `/libro/Temas/${R.pagina}?autor#${s.ancla}`;
+    h += `<h2 id="sec-${esc(s.ancla)}">${esc(s.titulo)} ${s.desfasada ? '<span class="pill mal">desfasada: la sección ha cambiado</span>' : ''}
+      <a href="${esc(pagina)}" target="_blank">ver en la página ↗</a>
+      ${s.desfasada ? `<button onclick="sigueValiendo('${esc(s.ancla)}')" title="Has comprobado que sus preguntas siguen valiendo con el texto nuevo: deja de estar desfasada, sin regenerar nada">✓ Siguen valiendo</button>` : ''}
+      ${s.desfasada ? `<button class="sec" onclick="regenerarDesfasadas()" title="Vuelve a generar (con el LLM) las preguntas de las secciones DESFASADAS de este capítulo; las de cada una se sustituyen, así que se pierden sus revisiones">↻ Regenerar sus preguntas</button>` : ''}</h2>
+      <div class="nota seccion-meta">${esc(s.modelo)} · juez ${esc(s.juez)} · ${esc(s.fecha)}</div>`;
+    h += ps.map(p => tarjeta(s, p)).join('');
+  });
+  document.getElementById('lista').innerHTML = h || '<p class="nota">Nada que mostrar con este filtro.</p>';
+}
+
+function tarjeta(s, p) {
+  const [clase, texto] = ESTADOS[p.comprobacion_estado] || ['', p.comprobacion_estado];
+  const k = `${s.ancla}|${p.id}`;
+  let h = `<div class="q ${p.revisado ? 'revisado' : ''} ${p.comprobacion_estado === 'fallo' ? 'fallo' : ''} ${p.quitada ? 'quitada' : ''}" data-k="${esc(k)}">
+    <div class="cab"><b>${esc(p.tipo)}</b> · ${esc(p.nivel || '')} <span class="pill ${clase}">${esc(texto)}</span>
+      ${p.revisado ? '<span class="pill ok">revisada</span>' : '<span class="pill aviso">sin revisar</span>'}
+      ${p.reparada ? '<span class="pill">reparada por el modelo</span>' : ''}${p.editada ? '<span class="pill">editada</span>' : ''}
+      <span class="nota">${esc((p.conceptos || []).join(', '))}</span></div>
+    <div class="comprobacion">${esc(p.comprobacion_nota || '')}</div>
+    <label>Enunciado</label><textarea data-campo="enunciado" rows="3">${esc(p.enunciado)}</textarea>`;
+  if (p.tipo === 'codigo') h += `<label>Código (el que ve el lector y se ejecuta)</label><textarea class="codigo" data-campo="codigo" rows="${Math.min(14, (p.codigo || '').split('\n').length + 1)}">${esc(p.codigo)}</textarea>`;
+  if (p.tipo === 'numerica') {
+    h += `<label>Respuesta y tolerancia</label><div style="display:flex;gap:.5em"><input type="text" data-campo="respuesta" value="${esc(p.respuesta)}">
+      <input type="text" data-campo="tolerancia" value="${esc(p.tolerancia)}"></div>
+      <label>Código de comprobación (no lo ve el lector)</label><textarea class="codigo" readonly rows="${Math.min(14, (p.comprobacion || '').split('\n').length + 1)}">${esc(p.comprobacion)}</textarea>`;
+  } else {
+    h += `<label>Opciones (marca la correcta) · y por qué es un error cada una de las demás</label>` + (p.opciones || []).map((o, i) =>
+      `<div class="opcion ${i + 1 === p.correcta ? 'correcta' : ''}"><span class="letra"><input type="radio" name="c-${esc(k)}" value="${i + 1}" ${i + 1 === p.correcta ? 'checked' : ''}> ${'ABCD'[i]}</span>
+        <textarea data-op="${i}" rows="2">${esc(o)}</textarea><textarea data-err="${i}" rows="2" placeholder="(la correcta no lleva)">${esc((p.errores || [])[i] || '')}</textarea></div>`).join('');
+  }
+  h += `<label>Explicación</label><textarea data-campo="explicacion" rows="3">${esc(p.explicacion)}</textarea>
+    <div class="acciones">
+      <button onclick="guardar(this, true)">${p.revisado ? 'Guardar' : 'Guardar y marcar revisada'}</button>
+      ${p.revisado ? '<button class="sec" onclick="marcar(this, {revisado: false})">Marcar como no revisada</button>' : '<button class="sec" onclick="guardar(this, false)">Guardar sin marcar</button>'}
+      ${p.quitada ? '<button class="sec" onclick="marcar(this, {quitada: false})">Recuperar</button>' : '<button class="peligro" onclick="marcar(this, {quitada: true})">Quitar</button>'}
+      <span class="estado"></span></div></div>`;
+  return h;
+}
+
+function datosDe(div) {
+  const [ancla, id] = div.dataset.k.split('|');
+  return {ancla, id, p: R.secciones.find(s => s.ancla === ancla).preguntas.find(q => q.id === id)};
+}
+
+function enviar(div, cambios) {
+  const {ancla, id} = datosDe(div);
+  const est = div.querySelector('.acciones .estado');
+  est.textContent = 'guardando…';
+  return api('preguntas', {carpeta: actual, ancla, id, cambios}).then(r => {
+    if (r.error) { est.textContent = '✗ ' + r.error; return; }
+    cargarEstado(); abrirCapitulo(actual);
+  });
+}
+
+function guardar(boton, revisar) {
+  const div = boton.closest('.q'), {p} = datosDe(div);
+  const cambios = {};
+  div.querySelectorAll('[data-campo]').forEach(t => {
+    if (t.readOnly) return;
+    const v = t.value;
+    if (String(p[t.dataset.campo] ?? '') !== v) cambios[t.dataset.campo] = v;
+  });
+  if (p.tipo !== 'numerica') {
+    const ops = [...div.querySelectorAll('[data-op]')].map(t => t.value), errs = [...div.querySelectorAll('[data-err]')].map(t => t.value);
+    if (JSON.stringify(ops) !== JSON.stringify(p.opciones)) cambios.opciones = ops;
+    if (JSON.stringify(errs) !== JSON.stringify(p.errores || ['', '', '', ''])) cambios.errores = errs;
+    const c = div.querySelector('input[type=radio]:checked');
+    if (c && +c.value !== p.correcta) cambios.correcta = +c.value;
+  }
+  if (revisar) cambios.revisado = true;
+  if (!Object.keys(cambios).length) { div.querySelector('.acciones .estado').textContent = 'sin cambios'; return; }
+  enviar(div, cambios);
+}
+function marcar(boton, cambios) { enviar(boton.closest('.q'), cambios); }
+
+// «Comprobar de nuevo»: la tarea del panel (autoevaluacion.jl --comprobar), con su salida en la consola de abajo
+function comprobar() {
+  if (!actual) return;
+  api('ejecutar', {id: 'autoevaluacion', parametros: {capitulo: actual, comprobar: true}}).then(r => {
+    if (r.error) { alert(r.error); return; }
+    desde = 0; document.getElementById('salida').textContent = ''; seguir();
+  });
+}
+// La sección cambió, pero sus preguntas siguen valiendo: se apunta la huella actual (sin regenerar nada)
+function sigueValiendo(ancla) {
+  api('preguntas', {accion: 'aceptar_seccion', carpeta: actual, ancla}).then(r => {
+    if (r.error) { alert(r.error); return; }
+    cargarEstado(); abrirCapitulo(actual);
+  });
+}
+// Regenerar las preguntas de las secciones desfasadas del capítulo abierto (la tarea, con --desfasados)
+function regenerarDesfasadas() {
+  if (!actual || !confirm('Se vuelven a generar con el LLM las preguntas de las secciones desfasadas de ' + actual.replace(/_/g, ' ') +
+                           ' (unos minutos por sección). Las de esas secciones se sustituyen y pierden su revisión. ¿Seguir?')) return;
+  api('ejecutar', {id: 'autoevaluacion', parametros: {capitulo: actual, desfasados: true}}).then(r => {
+    if (r.error) { alert(r.error); return; }
+    desde = 0; document.getElementById('salida').textContent = ''; seguir();
+  });
+}
+function seguir() {
+  clearTimeout(sondeo);
+  api('salida?desde=' + desde).then(r => {
+    if (!r.tarea) return;
+    const pre = document.getElementById('salida');
+    pre.textContent += r.texto; pre.scrollTop = pre.scrollHeight; desde = r.desde;
+    document.getElementById('consola-titulo').textContent = (r.activa ? '⏳ ' : r.codigo === 0 ? '✓ ' : '✗ ') + r.titulo + ' · ' + r.segundos + ' s';
+    document.getElementById('detener').disabled = !r.activa;
+    if (r.activa) sondeo = setTimeout(seguir, 1000); else { cargarEstado(); abrirCapitulo(actual); }
+  });
+}
+
+cargarEstado();
+seguir();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# El paquete de prácticas generado y lo que se sube a la web (se rehacen cada vez)
+descargas/
+/publicar/
+/publicar.zip
+
+# Se genera al arrancar el servidor
+Julia/Servidor/Manifest.toml
+Julia/Servidor/VERSION
+
+# Figuras y animaciones que generan los ejemplos en la carpeta de trabajo
+/*.gif
+/*.png
+
+# Ficheros del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración personal del modelo de lenguaje (contiene la clave): solo se sube la plantilla
+llm.toml
+
+# Cachés de Python
+__pycache__/
+*.pyc
