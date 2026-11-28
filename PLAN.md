@@ -15,8 +15,8 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 - [x] `actualizar_sistema.jl --registrar`: para un libro sin registro de lo instalado (el de IA, que era el origen).
 - [x] Los documentos de diseño del libro de IA (`PLAN_PANEL`, `PLAN_SISTEMA_JULIA`, `PLAN_ITINERARIOS`,
       `PLAN_ASISTENTE`), copiados a `diseno/` (en IA se quedan como historia).
-- [ ] Primer commit y repositorio en GitHub (cuando lo diga el autor; ¿cuenta y visibilidad?).
-- [ ] Llevar los cambios de hoy a los dos libros: Lógica (`actualizar_sistema.jl … --aplicar`); IA (`--registrar
+- [x] Primer commit (29-11-2026). [ ] Repositorio en GitHub (cuando lo diga el autor; ¿cuenta y visibilidad?).
+- [~] Llevar los cambios de hoy a los dos libros: Lógica HECHO (29-11-2026, con su `CLAUDE.md`); IA (`--registrar
       --aplicar`, cuando no tenga trabajo a medias). Después, en el `CLAUDE.md` de cada uno, decir que el sistema viene
       de aquí (el de IA dice aún que es el origen).
 - [ ] Sacar los libros de Nextcloud, de uno en uno y moviendo la carpeta entera (no clonando: `llm.toml`, `JuLIus/`,
@@ -29,7 +29,7 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       30 ficheros) viene del libro de IA: cambiarlo por uno neutro (sin el nombre provisional), aceptando el antiguo
       durante un tiempo.
 - [ ] Revisar que no quedan ejemplos de IA en los textos del sistema (comentarios con `Julia/IALib`, IAIC…).
-- [ ] En el libro de Lógica, `herramientas/migracion/migrar_md2.jl` es propio del libro pero está en una carpeta del
+- [x] (29-11-2026, hecho) En el libro de Lógica, `herramientas/migracion/migrar_md2.jl` es propio del libro pero está en una carpeta del
       sistema: pasarlo a `herramientas/libro/` (lo señala `devolver_al_sistema.jl` como «nuevo en el libro»).
 
 ## 3. El portal de libros
