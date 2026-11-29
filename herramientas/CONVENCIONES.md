@@ -59,7 +59,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   `<h1>`–`<h6>` dentro de HTML propio (los toma como secciones y rompe la maqueta); las anclas de una subsección son
   `#seccion_padre/subseccion` (minúsculas, `_` por espacios y los acentos codificados, `%C3%B3`: compruébalas en el
   navegador); markdeep procesa las vallas `~~~~` incluso dentro de un bloque de comillas, así que para MOSTRAR un
-  bloque ejecutable de ejemplo usa valla exterior `~~~~none` e interior con comillas.
+  bloque ejecutable de ejemplo usa valla exterior `~~~~none` e interior con comillas. Markdeep convierte en un
+  CALENDARIO (schedule) dos o más párrafos seguidos cuya primera línea lleva un año y, más adelante, «: » («…en 2020 …
+  [@x]: un único modelo…»); markdeep-plus lo evita cambiando ese espacio por `&nbsp;` (opción `calendarios: true`
+  para usarlos a propósito), así que no hace falta reescribir el texto.
 - markdeep 2 solo llama a UN `postRenderCallback`: los scripts de `md/` comparten el despachador
   `window.libroTrasDibujar`; nunca registres otro directamente.
 

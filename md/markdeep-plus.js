@@ -77,8 +77,13 @@
        <script>markdeepPlusOptions = {
            reiniciar: 1,        // reinicia los contadores en cada '#' (1) o '##' (2)
            prefijoSeccion: false, // true → "Ejercicio 2.3" (sección.número)
-           nombres: { ejercicio: 'Ej.' }  // cambia el nombre de un tipo
+           nombres: { ejercicio: 'Ej.' },  // cambia el nombre de un tipo
+           calendarios: false   // true → deja que markdeep haga calendarios ("schedule")
        };</script>
+
+   Calendarios: markdeep convierte en un calendario dos o más párrafos seguidos
+   cuya primera línea tiene un año y luego «: » (p. ej. «…en 2020 … [@x]: un…»).
+   Salvo con calendarios: true, ese espacio se cambia por &nbsp; para evitarlo.
    ===================================================================== */
 
 (function () {
@@ -289,6 +294,41 @@ function procesar() {
             ultimoNodo = nodo;
         });
         if (enPestanas && ultimoNodo) { ultimoNodo.nodeValue += '\n' + cierre(); }
+    })();
+
+    // ---------- Pasada 0 bis: que markdeep no confunda párrafos con un calendario ----------
+    // Markdeep convierte en «schedule» (lista de fechas + calendario) dos o más párrafos
+    // seguidos cuya primera línea lleva un año y, más adelante, dos puntos y un espacio
+    // («…en 2020 … [@x]: un único modelo…»), aunque solo sea texto. En esas líneas, el
+    // espacio tras los primeros dos puntos pasa a ser &nbsp; (se ve igual) y markdeep ya
+    // no las reconoce. Con markdeepPlusOptions.calendarios = true se respetan.
+    if (!opciones.calendarios) (function sinCalendarios() {
+        // El mismo patrón que markdeep 2.01 (y 1.x) usa para la línea de una fecha
+        var RE_FECHA = /^((?:[^\|<>\s\-\+\*\d].*[12]\d{3}(?!\d).*?|(?:[12]\d{3}(?!\.).*\d.*?)|(?:\d{1,3}(?!\.).*[12]\d{3}(?!\d).*?)):)[ \t]+(?=[^ \t\n])/;
+        var pares = function (s, c) { return s.split(c).length % 2 === 1; };   // ¿fuera de $…$ o `…`?
+        var valla = null, anteriorVacia = true, inicioDeLinea = true;
+        nodos.forEach(function (nodo) {
+            var texto = nodo.nodeValue, lineas = texto.split('\n');
+            for (var i = 0; i < lineas.length; i++) {
+                var linea = lineas[i], alInicio = (i > 0) || inicioDeLinea;
+                if (!alInicio) { continue; }
+                var m = RE_VALLA.exec(linea);
+                if (m) {
+                    if (valla === null) { valla = m[1]; }
+                    else if (m[1].charAt(0) === valla.charAt(0) &&
+                             /^[ \t]*(~{3,}|`{3,})[ \t]*$/.test(linea)) { valla = null; }
+                } else if (valla === null && anteriorVacia) {
+                    var f = RE_FECHA.exec(linea);
+                    if (f && pares(f[1], '$') && pares(f[1], '`')) {
+                        lineas[i] = f[1] + '&nbsp;' + linea.slice(f[0].length);
+                    }
+                }
+                anteriorVacia = /^[ \t]*$/.test(linea);
+            }
+            var nuevo = lineas.join('\n');
+            if (nuevo !== texto) { nodo.nodeValue = nuevo; }
+            if (texto.length) { inicioDeLinea = texto.charAt(texto.length - 1) === '\n'; }
+        });
     })();
 
     // Llamada a una nota al margen: el número, con el identificador de la nota para colocarla
