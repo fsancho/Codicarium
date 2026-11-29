@@ -40,7 +40,7 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       licencia escritos a mano en `imagenes/` (ahora de `libro.toml`), las tareas de MNIST del README, la constante `IALIB`
       (→ `CARPETA_LIBRERIAS`), el User-Agent de `verificar.jl`, y los ejemplos de comentarios y documentación (Search.jl,
       NN.jl, IAIC/SVRAI, JuLIus, cs.us.es…). Probado en el libro de ejemplo (ayuda, choques —idénticos en IA—, inventario,
-      servidor, panel). Falta propagarlo a los dos libros.
+      servidor, panel). Propagado a los dos libros (29-11-2026, Códice 078b819).
 - [ ] Quedan, a propósito o por decidir:
       - `Julia/Servidor/llm/LLM.jl` y `Prob.jl` son COPIA de las librerías del libro de IA (`Julia/IALib`; la tarea «Copiar
         LLM.jl…» de ese libro): sus comentarios hablan de IALib, SVRAI y LLAMUS. ¿Pasan a ser del sistema (y el libro de
@@ -56,7 +56,8 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       línea del libro), en la página «Configuración» y en el esqueleto; los CSS de `md/` y `Mapa/` y el grafo de
       `mapa.js`, sin colores fijos del acento (`var(--acento)`, `--color-enlace` nueva); `CONVENCIONES.md` §1. Probado en
       el libro de ejemplo con Chrome (capítulos, portada y mapa con otro acento y con el de siempre; orden de las hojas).
-      Falta propagarlo a los dos libros, con los restos de IA.
+      Propagado a los dos libros con los restos de IA (29-11-2026, Códice 078b819; la línea del mapa la pone
+      `aplicar.jl` si falta). Con ello, las notas en línea `^[…]` en varias líneas y con `código` (`markdeep-plus.js`).
 - [ ] Lógica: pasar `md/julius/` a `md/libro/julius/` (lo señala `devolver_al_sistema.jl` como «nuevo en el libro»):
       la carpeta, `[web] scripts` de su `libro.toml`, `herramientas/libro/widgets_julius.jl` (`--copiar` y la comprobación),
       `herramientas/panel/piezas_libro.json` (la pieza y sus destinos) y el comentario de `md/libro/julius-libro.js`.
