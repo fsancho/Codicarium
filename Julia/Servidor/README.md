@@ -38,7 +38,7 @@ debe volver a ejecutar los bloques anteriores.
 - Un único proceso de trabajo (`Distributed.addprocs`, `--project` = raíz del libro, `GKSwstype=nul`), que al
   arrancar carga Plots (~30 s la primera vez en una sesión de Windows; ~5 s después).
 - Cada página tiene un módulo propio (`Module(:Sesion_N)`) con su `eval` y un `include` que no recarga un fichero
-  ya cargado y sin cambios (los bloques suelen empezar por `include("Search.jl")`).
+  ya cargado y sin cambios (los bloques suelen empezar por `include("Ejemplo.jl")`).
 - El código se evalúa con `include_string` y `SOURCE_PATH` = `carpeta/bloque_de_la_pagina.jl`, de modo que los
   `include` relativos se resuelven como en los ficheros de ejemplos; el directorio de trabajo es una carpeta
   temporal de la sesión (ahí van los gif que se creen). Con `REPL.softscope` (`ejecutar_texto`): las reglas de
@@ -77,10 +77,10 @@ Se ejecuta código arbitrario en el ordenador del alumno, así que:
 
 - escucha solo en `127.0.0.1`; cabecera `Host` obligatoria `127.0.0.1:PUERTO` o `localhost:PUERTO`
   (contra *DNS rebinding*);
-- `/api/…` solo desde los orígenes de `origenes_permitidos()`: `https://www.cs.us.es`, el propio servidor y los de
+- `/api/…` solo desde los orígenes de `origenes_permitidos()`: los de `[web] origenes` en `libro.toml`, el propio servidor y los de
   `IAJ_ORIGENES` (separados por comas); peticiones sin `Origin` (no navegador, p. ej. `curl`) se aceptan;
-  `Origin: null` (ficheros abiertos desde disco, iframes aislados de cualquier web) se rechaza: a diferencia de
-  JuLIus, aquí no hay un intérprete restringido;
+  `Origin: null` (ficheros abiertos desde disco, iframes aislados de cualquier web) se rechaza: aquí no hay un
+  intérprete restringido;
 - responde a la petición previa de Chrome para llegar a la red local (`Access-Control-Allow-Private-Network`);
 - los ficheros servidos y la `carpeta` deben quedar dentro de la raíz del libro.
 

@@ -39,6 +39,7 @@
        Los enlaces usan un azul de la misma familia (sección 2). */
     --acento: #1d3a5f;
     --acento-suave: #b9c4d2;    /* líneas finas del mismo tono */
+    --color-enlace: var(--color-enlace, #1d5a8e);    /* los enlaces del texto (sección 2) */
 
     /* Color de la franja izquierda de cada tipo de bloque !!! */
     --adnote:      rgba(128, 174, 253, 0.4);   /* note (azul)        */
@@ -106,9 +107,9 @@ body.md, .md article {
    y las direcciones escritas tal cual (markdeep las enlaza con la clase url);
    los del índice, las tarjetas, las notas numeradas, los créditos... tienen su propio estilo. */
 .md :is(p, li, td, th, dd, blockquote, .admonition, .ej-guardado) a:is(:not([class]), .mdplus-ref, .url):not(.credito-imagen a, header a) {
-    color: #1d5a8e;
+    color: var(--color-enlace, #1d5a8e);
     text-decoration-line: underline;
-    text-decoration-color: rgba(29, 90, 142, .35);
+    text-decoration-color: color-mix(in srgb, var(--color-enlace, #1d5a8e) 35%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: .18em;
     text-decoration-skip-ink: auto;
@@ -125,7 +126,7 @@ body.md, .md article {
     font-size: .7em;
     margin-left: .12em;
     vertical-align: .35em;
-    color: rgba(29, 90, 142, .7);
+    color: color-mix(in srgb, var(--color-enlace, #1d5a8e) 70%, transparent);
     text-decoration: none;
 }
 
@@ -274,7 +275,7 @@ img {
 .md #main_nav .longTOC a[aria-current=location] {
     border-left-color: var(--acento);
     color: var(--acento);
-    background-color: rgba(29, 58, 95, .06);
+    background-color: color-mix(in srgb, var(--acento, #1d3a5f) 6%, transparent);
 }
 
 
@@ -537,7 +538,7 @@ img {
 }
 .md .side p { margin: 0 0 .3em 0; text-align: left; hyphens: auto; }
 .md .side p:empty { display: none; }
-.md .side.nota-resaltada, .md sup.nota-llamada.llamada-resaltada { background-color: rgba(29, 58, 95, .09); }
+.md .side.nota-resaltada, .md sup.nota-llamada.llamada-resaltada { background-color: color-mix(in srgb, var(--acento, #1d3a5f) 9%, transparent); }
 .md .nota-hueco { height: 0; }
 
 /* La llamada a una nota (la pone markdeep-plus.js en lugar de $^#$) */
@@ -551,7 +552,7 @@ img {
     cursor: default;
     transition: background-color .2s;
 }
-.md sup.nota-llamada:hover { background-color: rgba(29, 58, 95, .09); }
+.md sup.nota-llamada:hover { background-color: color-mix(in srgb, var(--acento, #1d3a5f) 9%, transparent); }
 
 /* Pantallas estrechas: sin columna de notas; cada nota va dentro del
    texto, como un recuadro discreto (como hace Tufte CSS en el móvil) */
@@ -563,7 +564,7 @@ img {
         margin: .5em 0 .5em 1.5em;
         padding: .2em .8em;
         font-size: 0.8rem;
-        background-color: rgba(29, 58, 95, .04);
+        background-color: color-mix(in srgb, var(--acento, #1d3a5f) 4%, transparent);
     }
 }
 
@@ -817,7 +818,7 @@ details[open]::details-content {
     font-size: .95em;
     font-weight: 600;
     color: var(--acento);
-    background: rgba(29, 58, 95, .04);
+    background: color-mix(in srgb, var(--acento, #1d3a5f) 4%, transparent);
     border: 1px solid var(--acento-suave);
     border-radius: 999px;
     transition: background-color .15s;
@@ -830,7 +831,7 @@ details[open]::details-content {
     transition: transform .2s;
 }
 .md details[open] > summary:not(.plegable-avance)::before { transform: rotate(90deg); }
-.md details > summary:not(.plegable-avance):hover { background: rgba(29, 58, 95, .1); }
+.md details > summary:not(.plegable-avance):hover { background: color-mix(in srgb, var(--acento, #1d3a5f) 10%, transparent); }
 /* los párrafos vacíos que deja markdeep al principio del contenido sobran */
 .md details:has(> summary:not(.plegable-avance)) > p:empty { display: none; }
 .md details:has(> summary:not(.plegable-avance)) > :is(p, ul, ol):not(:empty):first-of-type { margin-top: 0; }
@@ -1138,11 +1139,11 @@ html.cabecera-oculta {
 /* Citas y referencias bibliográficas (las pone md/referencias.js desde Bibliografia/referencias.json):
    citas autor-año discretas, enlazadas a la lista del capítulo; la lista, con sangría francesa */
 .md .cita a, .md .cita a:hover { color: inherit !important; text-decoration: none !important; border-bottom: 1px dotted #9fb3c8; }
-.md .cita a:hover { border-bottom-color: var(--color-enlace, #1d5a8e); background: rgba(29, 90, 142, .06); }
+.md .cita a:hover { border-bottom-color: var(--color-enlace, #1d5a8e); background: color-mix(in srgb, var(--color-enlace, #1d5a8e) 6%, transparent); }
 .md .cita a::after { content: none !important; }
 .md .cita-error { color: #c0392b; font-weight: bold; }
 .md .referencias { margin-top: .5em; }
-.md .referencias .ref-grupo { font-variant: small-caps; letter-spacing: .04em; color: #1d3a5f; font-size: 1.02em;
+.md .referencias .ref-grupo { font-variant: small-caps; letter-spacing: .04em; color: var(--acento, #1d3a5f); font-size: 1.02em;
     margin: 1.1em 0 .4em; border-bottom: 1px solid #d5dbe3; padding-bottom: 2px; }
 .md .referencias .ref-lista { list-style: none; padding-left: 0; margin: 0; }
 .md .referencias .ref-lista li { padding-left: 1.6em; text-indent: -1.6em; margin: 0 0 .55em; font-size: .93em; line-height: 1.45;
@@ -1298,7 +1299,7 @@ html.indice-abierto .indice-fondo { display: block; }
     .md .side, .md .side.nota-colocada {
         float: none !important; position: static !important; display: block; width: auto !important;
         margin: .4em 0 .6em 1.5em !important; padding: .25em .7em; transform: none !important;
-        font-size: 8.5pt; background-color: rgba(29, 58, 95, .04);
+        font-size: 8.5pt; background-color: color-mix(in srgb, var(--acento, #1d3a5f) 4%, transparent);
     }
     /* Las pestañas: todas, una tras otra, cada una con su título */
     .md .tabs { display: block; }

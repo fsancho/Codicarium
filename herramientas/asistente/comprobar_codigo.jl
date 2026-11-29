@@ -51,14 +51,14 @@ function main(entrada, salida)
             m = Module(:Comprobacion)
             Core.eval(m, :(using Random, Statistics, LinearAlgebra))
             # Un Module() no trae include ni eval (los de `module … end` sí): las librerías que cargan otras
-            # (Planificacion.jl → Search.jl, ML.jl → ML_Utils.jl…) los necesitan
+            # (p. ej. una que hace include("Grafos.jl")) los necesitan
             Core.eval(m, :(include(p) = Base.include($m, p)))
             Core.eval(m, :(eval(x) = Core.eval($m, x)))
             for lib in e["librerias"]
                 Base.include(m, lib)
             end
-            # Las librerías que son un módulo (PL.jl → PropositionalLogic, NN.jl → NN) se usan como en las páginas:
-            # include("PL.jl") + using .PropositionalLogic. Con invokelatest: en Julia ≥ 1.12, desde esta función (que
+            # Las librerías que son un módulo (Paquete.jl → module Paquete) se usan como en las páginas:
+            # include("Paquete.jl") + using .Paquete. Con invokelatest: en Julia ≥ 1.12, desde esta función (que
             # empezó antes del include) los nombres recién definidos en m aún no se ven
             Base.invokelatest(usar_modulos, m)
             v = Base.invokelatest(Base.include_string, m, c["codigo"], "pregunta")

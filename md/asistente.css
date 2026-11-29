@@ -8,7 +8,7 @@
     bottom: 16px;
     z-index: 1500;
     padding: 0.45em 0.9em;
-    background: #1d3a5f;
+    background: var(--acento, #1d3a5f);
     color: #fff;
     border: none;
     border-radius: 999px;
@@ -23,7 +23,7 @@
     margin-right: 0.3em;
     border-radius: 50%;
     background: #fff;
-    color: #1d3a5f;
+    color: var(--acento, #1d3a5f);
     font-weight: bold;
     text-align: center;
     line-height: 1.2em;
@@ -55,7 +55,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.5em 0.8em;
-    background: #1d3a5f;
+    background: var(--acento, #1d3a5f);
     color: #fff;
     border-radius: 7px 7px 0 0;
 }
@@ -73,13 +73,13 @@
     flex: 1;
     min-width: 0;
     padding: 0.35em 0.5em;
-    border: 1px solid #b9c4d2;
+    border: 1px solid var(--acento-suave, #b9c4d2);
     border-radius: 4px;
     font: inherit;
 }
 .asis-form button {
     padding: 0.35em 0.8em;
-    background: #1d3a5f;
+    background: var(--acento, #1d3a5f);
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -97,7 +97,7 @@
     text-transform: uppercase;
 }
 .asis-res { margin: 0 0 0.7em; }
-.asis-tit { color: #1d3a5f; font-weight: bold; text-decoration: none; }
+.asis-tit { color: var(--acento, #1d3a5f); font-weight: bold; text-decoration: none; }
 .asis-tit:hover { text-decoration: underline; }
 .asis-ruta { color: #777; font-size: 0.82em; }
 .asis-txt { font-size: 0.9em; }
@@ -110,7 +110,7 @@
 .asis-itin:hover { text-decoration: underline; }
 .asis-ruta-destacada { background: #eef7f5; border-left: 3px solid #1d6b5f; padding: 0.5em 0.7em;
                        margin: 0.4em 0 0.8em; font-size: 0.92em; line-height: 1.45; }
-.asis-mas summary { color: #1d3a5f; cursor: pointer; font-size: 0.92em; }
+.asis-mas summary { color: var(--acento, #1d3a5f); cursor: pointer; font-size: 0.92em; }
 .asis-firma {
     margin: 0.2em 0;
     padding: 0.3em 0.5em;
@@ -123,9 +123,9 @@
 .asis-ejemplo {
     margin: 0.15em 0.1em;
     padding: 0.15em 0.55em;
-    background: #eef2f7;
-    color: #1d3a5f;
-    border: 1px solid #b9c4d2;
+    background: color-mix(in srgb, var(--acento, #1d3a5f) 8%, white);
+    color: var(--acento, #1d3a5f);
+    border: 1px solid var(--acento-suave, #b9c4d2);
     border-radius: 999px;
     font: 0.88em Georgia, serif;
     cursor: pointer;
@@ -145,10 +145,10 @@
 @media print { .asis-boton, .asis-panel { display: none !important; } }
 
 /* Motor con modelo (fase 2): el botón de redactar y la respuesta, encima de los resultados */
-.asis-redactar { margin: 0.7em 0 0.4em; padding: 0.5em 0.6em; background: #eef2f7; border-radius: 6px; }
+.asis-redactar { margin: 0.7em 0 0.4em; padding: 0.5em 0.6em; background: color-mix(in srgb, var(--acento, #1d3a5f) 8%, white); border-radius: 6px; }
 .asis-redactar button {
     padding: 0.3em 0.8em;
-    background: #1d3a5f;
+    background: var(--acento, #1d3a5f);
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -158,23 +158,23 @@
 }
 .asis-respuesta { font-size: 0.95em; }
 .asis-respuesta p { margin: 0.3em 0; }
-.asis-cita { font-size: 0.85em; text-decoration: none; color: #1d3a5f; font-weight: bold; }
+.asis-cita { font-size: 0.85em; text-decoration: none; color: var(--acento, #1d3a5f); font-weight: bold; }
 .asis-cita:hover { text-decoration: underline; }
 .asis-fuentes { margin-top: 0.5em; }
 .asis-fuentes ol { margin: 0.2em 0 0.4em; padding-left: 2em; font-size: 0.88em; }
 .asis-fuentes li { margin: 0.15em 0; }
-.asis-fuentes li::marker { content: "[" counter(list-item) "] "; color: #1d3a5f; font-weight: bold; }
+.asis-fuentes li::marker { content: "[" counter(list-item) "] "; color: var(--acento, #1d3a5f); font-weight: bold; }
 .asis-respuesta mjx-container { font-size: 105% !important; }
 
 /* Preguntar sobre un trozo seleccionado: el botón junto a la selección y, en el panel, el fragmento */
 .asis-flotante { position: absolute; z-index: 1001; font: 600 13px/1.2 system-ui, sans-serif; color: #fff;
-                 background: #1d3a5f; border: 0; border-radius: 14px; padding: 5px 11px; cursor: pointer;
+                 background: var(--acento, #1d3a5f); border: 0; border-radius: 14px; padding: 5px 11px; cursor: pointer;
                  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 .asis-flotante span { display: inline-block; width: 1.15em; height: 1.15em; line-height: 1.15em; text-align: center;
-                      border-radius: 50%; background: #fff; color: #1d3a5f; margin-right: 0.3em; }
+                      border-radius: 50%; background: #fff; color: var(--acento, #1d3a5f); margin-right: 0.3em; }
 .asis-flotante:hover { background: #274d7d; }
 .asis-contexto { display: flex; gap: 0.5em; align-items: flex-start; margin: 0.6em 0.8em 0; padding: 0.45em 0.6em;
-                 background: #f4f7fb; border-left: 3px solid #1d3a5f; font-size: 0.86em; line-height: 1.4; }
+                 background: color-mix(in srgb, var(--acento, #1d3a5f) 5%, white); border-left: 3px solid var(--acento, #1d3a5f); font-size: 0.86em; line-height: 1.4; }
 .asis-contexto[hidden] { display: none; }
 .asis-contexto-txt { flex: 1; font-style: italic; }
 .asis-contexto-quitar { border: 0; background: none; font-size: 1.2em; line-height: 1; cursor: pointer; color: #555; }

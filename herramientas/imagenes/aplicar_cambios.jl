@@ -25,6 +25,8 @@ function aplicar(raiz = RAIZ_SISTEMA; io = stdout)
     Inventario.inventario(raiz; io)
     fichero = joinpath(raiz, "img", "creditos.json")
     r = leer_json(fichero)
+    cfg = configuracion_libro(raiz)                    # las imágenes propias: del autor, con la licencia de los textos
+    autor, licencia = dato(cfg, "libro", "autor", ""), dato(cfg, "libro", "licencia_textos", "")
     carpeta = joinpath(raiz, "herramientas", "imagenes")
     mkpath(joinpath(carpeta, "aplicados"))
     for nombre in sort([f for f in readdir(carpeta) if startswith(f, "cambios_") && endswith(f, ".json")])
@@ -34,8 +36,8 @@ function aplicar(raiz = RAIZ_SISTEMA; io = stdout)
         for (ruta, d) in get(c, "nuevas", Objeto())
             ruta = replace(ruta, '\\' => '/')
             haskey(r, ruta) || (push!(faltan, ruta); continue)
-            for (k, v) in ("tipo" => get(d, "tipo", ""), "origen" => "propia", "autor" => "Fernando Sancho Caparrini",
-                           "licencia" => "CC BY-NC-SA 4.0", "fuente" => get(d, "fuente", ""), "accion" => "mantener",
+            for (k, v) in ("tipo" => get(d, "tipo", ""), "origen" => "propia", "autor" => autor,
+                           "licencia" => licencia, "fuente" => get(d, "fuente", ""), "accion" => "mantener",
                            "nota" => get(d, "nota", ""), "revisado" => true)
                 r[ruta][k] = v
             end

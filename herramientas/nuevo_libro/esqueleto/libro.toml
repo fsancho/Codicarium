@@ -32,6 +32,16 @@ url = "{{web}}"
 origenes = [{{origenes}}]
 # lo que NO se publica, además de lo que nunca se publica (herramientas, notas de trabajo, entorno…): comodines desde la raíz
 excluir = []
+# scripts y hojas de estilo PROPIOS de este libro, que md/tema.js carga en todas las páginas tras los del sistema (rutas
+# desde la raíz; van en md/libro/, la carpeta del libro que el sistema no toca). Un estilo puede redefinir las variables
+# de md/newsmag2.css (:root: colores de los bloques, anchos…) o cualquier regla
+scripts = []
+estilos = []
+
+[estilo]
+# el color de acento (barra superior, títulos, portada, mapa) y su versión suave; vacío = el del sistema (#1d3a5f)
+acento = ""
+acento_suave = ""
 
 [codigo]
 lenguaje = "julia"

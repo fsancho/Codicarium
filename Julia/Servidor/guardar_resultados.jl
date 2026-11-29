@@ -1,7 +1,7 @@
 #=
 guardar_resultados.jl — precalcula la salida de los bloques ejecutables de una página
 
-    julia --project=. Julia/Servidor/guardar_resultados.jl Temas/Espacios_de_Estados/index.html [otra.html …]
+    julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Capítulo>/index.html [otra.html …]
 
 (desde la raíz del libro, con su entorno: hace falta Plots, no el servidor.)
 

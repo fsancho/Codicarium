@@ -1,14 +1,14 @@
 /* =====================================================================
    ayuda.js — la ayuda de las librerías del libro en los bloques de código
-   el libro (Inteligencia Artificial en Julia; nombre en clave del proyecto: IAJulia)
+   del sistema de libros vivos (se configura para cada libro con libro.toml)
    Lo carga md/tema.js en todas las páginas. Si los bloques de código de la página
-   cargan alguna librería del libro (include("Search.jl"), include("../../IALib/MDP.jl")...),
+   cargan alguna librería del libro (include("Ejemplo.jl"), include("../../Librerias/Ejemplo.jl")...),
    marca en ellos, con un subrayado de puntos, los nombres de las funciones y los tipos
    de esas librerías (y de las que ellas incluyen). Al pasar el ratón sobre uno (o al
    tocarlo), aparece un recuadro con su firma, su docstring y dónde está definido; con
    un clic, el recuadro se queda fijo hasta que se pulsa fuera o Esc. Sobre el nombre de
    una librería, en su include, se muestra su cabecera.
-   También cuentan las librerías citadas en el TEXTO como `código` (`Search.jl`): se marcan
+   También cuentan las librerías citadas en el TEXTO como `código` (`Ejemplo.jl`): se marcan
    (con su cabecera) y sus funciones citadas en el texto también tienen ayuda; así la tienen
    las páginas sin bloques de código con include, como las pistas de los proyectos.
 
@@ -17,7 +17,7 @@
    se llame como una función no se confunde con ella.
 
    El índice (md/ayuda_julia.js) lo genera herramientas/ayuda/generar_ayuda.jl a partir
-   de los docstrings de Julia/IALib: hay que regenerarlo al cambiar una librería (lo hacen
+   de los docstrings de las librerías del libro: hay que regenerarlo al cambiar una librería (lo hacen
    solos guardar_resultados.jl y empaquetar.jl).
    ===================================================================== */
 
@@ -25,7 +25,7 @@
     'use strict';
 
     var AQUI = document.currentScript.src.replace(/[^/]*$/, '');      // la carpeta md/
-    var CODIGO = AQUI + '../' + ((window.LIBRO && window.LIBRO.librerias) || 'Julia/IALib') + '/';   // las librerías (libro.toml, vía tema.js)
+    var CODIGO = AQUI + '../' + ((window.LIBRO && window.LIBRO.librerias) || 'Julia/Librerias') + '/';   // las librerías (libro.toml, vía tema.js)
     var RAIZ = AQUI + '../';                                          // la raíz del libro (prácticas)
 
     // ── Esperar a que markdeep dibuje la página (el mismo despachador que ejecutable.js) ──
@@ -62,7 +62,7 @@
     var RE_INCLUDE = /include\("([^"]+\.jl)"\)/g;
     function base(ruta) { return ruta.split('/').pop(); }
 
-    // Un `código` en línea que sea el nombre de un fichero de Julia: `Search.jl`
+    // Un `código` en línea que sea el nombre de un fichero de Julia: `Ejemplo.jl`
     var RE_FICHERO = /^([\wÀ-ɏ]+\.jl)$/;
 
     function empezar() {
@@ -71,7 +71,7 @@
         var usadas = [], m;
         RE_INCLUDE.lastIndex = 0;
         while ((m = RE_INCLUDE.exec(texto)) !== null) { usadas.push(base(m[1])); }
-        // También cuentan las librerías citadas en el TEXTO (`Search.jl`): así una página sin
+        // También cuentan las librerías citadas en el TEXTO (`Ejemplo.jl`): así una página sin
         // bloques de código que las carguen (los proyectos, por ejemplo) tiene la ayuda de las
         // librerías que menciona y de sus funciones. (Lo que no sea una librería, se ignora.)
         var enLinea = Array.prototype.filter.call(document.querySelectorAll('code'), function (c) {
@@ -86,7 +86,7 @@
                                                {rel: 'stylesheet', href: AQUI + 'ayuda.css'}));
             var libs = cierre(usadas, A);
             codigos.forEach(function (c) { marcar(c, A, libs); });
-            // En el texto: `Search.jl` (una librería del libro) muestra su cabecera, como su include
+            // En el texto: `Ejemplo.jl` (una librería del libro) muestra su cabecera, como su include
             enLinea.forEach(function (c) {
                 var lib = c.textContent.trim();
                 if (A.librerias[lib]) { c.classList.add('ayuda-nombre'); c.dataset.lib = lib; }
@@ -144,7 +144,7 @@
         nodos.forEach(function (nodo) {
             var padre = nodo.parentElement;
             if (padre.closest('.hljs-comment')) { return; }
-            if (padre.closest('.hljs-string')) {               // "Search.jl" en un include: la librería
+            if (padre.closest('.hljs-string')) {               // "Ejemplo.jl" en un include: la librería
                 var lib = /^"(?:[^"]*\/)?([^"\/]+\.jl)"$/.exec(nodo.textContent.trim());
                 if (lib && A.librerias[lib[1]] && /include\($/.test(textoAntes(padre))) {
                     envolver(nodo, 0, nodo.textContent.length, {lib: lib[1]});

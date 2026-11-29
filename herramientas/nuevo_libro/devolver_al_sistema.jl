@@ -15,8 +15,9 @@ la huella de cada fichero del sistema tal como lo recibió). Para cada fichero d
                                                    como <fichero>.del-libro, para juntarlas a mano
   · el sistema lo cambió y el libro no          → nada (eso lo lleva actualizar_sistema al libro)
   · el libro lo cambió, pero ya no es sistema   → se avisa
-Los ficheros NUEVOS del libro dentro de las carpetas del sistema no se traen solos (muchos son propios del libro, p. ej.
-scripts de otro proyecto en md/): se listan, y los que sean del sistema se copian a mano.
+Los ficheros NUEVOS del libro dentro de las carpetas del sistema no se traen solos: se listan, y los que sean del sistema
+se copian a mano; los que sean del libro deberían estar en sus carpetas reservadas (md/libro/, herramientas/libro/), que
+no se listan.
 Con --aplicar, el repositorio del sistema tiene que tener git y los ficheros que se escriben, ningún cambio sin guardar
 (así todo se puede deshacer); y en el libro se apunta en su registro que los ficheros traídos están al día.
 =#

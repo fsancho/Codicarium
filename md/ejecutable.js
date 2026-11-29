@@ -1,13 +1,12 @@
 /* =====================================================================
    ejecutable.js — bloques de Julia que se pueden ejecutar desde la página
-   el libro (Inteligencia Artificial en Julia; nombre en clave del proyecto: IAJulia)
+   del sistema de libros vivos (se configura para cada libro con libro.toml)
    Lo carga el tema md/tema.js en todas las páginas; solo actúa si la página
    tiene algún bloque ejecutable:
 
        ~~~~Julia live
-       include("Search.jl")
-       r = BFS(n -> [3n, n + 7, n - 2], 2, 159)
-       r.path
+       include("Ejemplo.jl")
+       suma_hasta(10)
        ~~~~
 
    (también sangrado, dentro de un !!!ejemplo, de una pestaña...).
@@ -19,10 +18,10 @@
    ejecutan antes ellos, en orden.
 
    Opciones de la página (en su primera línea, antes de tema.js):
-       <script>libroLive = {folder: 'Julia/IALib'};</script>
+       <script>libroLive = {folder: 'Julia/Librerias'};</script>
    folder: la carpeta (desde la raíz del libro) donde se buscan los include("...")
-            del código. En el libro, Julia/IALib, la de las librerías: los bloques
-            las cargan sin ruta, include("Search.jl").
+            del código: la de las librerías del libro ([codigo] librerias en
+            libro.toml); los bloques las cargan sin ruta, include("Ejemplo.jl").
 
    Sin servidor: si junto a la página hay resultados guardados (index.html →
    index.salidas.js, los escribe Julia/Servidor/guardar_resultados.jl), se
@@ -33,9 +32,9 @@
     'use strict';
 
     // La carpeta de las librerías del libro (libro.toml, que aplicar.jl escribe en md/tema.js)
-    function LIBRERIAS() { return (window.LIBRO && window.LIBRO.librerias) || 'Julia/IALib'; }
+    function LIBRERIAS() { return (window.LIBRO && window.LIBRO.librerias) || 'Julia/Librerias'; }
     // El nombre en clave del libro: el del paquete de prácticas (carpeta y .zip; libro.toml, como arriba)
-    function CLAVE_LIBRO() { return (window.LIBRO && window.LIBRO.clave) || 'IAJulia'; }
+    function CLAVE_LIBRO() { return (window.LIBRO && window.LIBRO.clave) || 'Libro'; }
 
     var AQUI = document.currentScript.src.replace(/[^/]*$/, '');      // la carpeta md/
     var GUIA = AQUI + '../Julia/Servidor/index.html';             // cómo arrancar el servidor

@@ -37,7 +37,7 @@ using HTTP
 using JSON
 
 const VERSION_SERVIDOR = "0.1.0"
-# La carpeta del libro, acabada en separador: así "IAJulia2/..." no pasa por estar "dentro" de "IAJulia"
+# La carpeta del libro, acabada en separador: así "Libro2/..." no pasa por estar "dentro" de "Libro"
 const RAIZ = rstrip(normpath(joinpath(@__DIR__, "..", "..", "..")), ['/', '\\']) * Base.Filesystem.path_separator
 const EJECUTOR = joinpath(@__DIR__, "ejecutor.jl")
 include("configuracion.jl")                # libro.toml: título, web, orígenes… (PLAN_PANEL.md, fase 6 bis)
@@ -226,7 +226,7 @@ function api(req, ruta)
     elseif ruta == "/api/reiniciar"
         return respuesta_json(Dict("sesion" => en_el_trabajador(:(Ejecutor.reiniciar($pagina)))))
     elseif ruta == "/api/ejecutar"
-        carpeta = carpeta_de(get(datos, "carpeta", dato(CONFIGURACION, "codigo", "librerias", "Julia/IALib")))
+        carpeta = carpeta_de(get(datos, "carpeta", dato(CONFIGURACION, "codigo", "librerias", CONFIGURACION_POR_DEFECTO["codigo"]["librerias"])))
         codigo = String(get(datos, "codigo", ""))
         consola = get(datos, "consola", false) === true        # bloques ~~~~ Julia live repl
         interactivo = get(datos, "interactivo", false) === true    # bloques ~~~~ Julia live interactivo

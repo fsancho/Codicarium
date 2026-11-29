@@ -39,7 +39,11 @@ const ESQUEMA = [
         ("url", "url", "Dónde se publica", "El paquete de prácticas abre esta web al arrancar el servidor.", URL),
         ("origenes", "lista_url", "Orígenes permitidos", "Webs a las que el servidor del libro deja ejecutar código (además de él mismo), separadas por comas.", URL),
         ("excluir", "lista", "Lo que no se publica", "Además de lo que nunca se publica (herramientas, notas de trabajo…): comodines desde la raíz, separados por comas.", raw"^[A-Za-z0-9_.*/ -]+$"),
-        ("scripts", "lista", "Scripts propios del libro", "Se cargan en TODAS las páginas, tras los del sistema (p. ej. los widgets de otro proyecto): rutas .js desde la raíz, separadas por comas. Después, «Aplicar la configuración del libro».", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.js$")]),
+        ("scripts", "lista", "Scripts propios del libro", "Se cargan en TODAS las páginas, tras los del sistema (p. ej. los widgets de otro proyecto): rutas .js desde la raíz, separadas por comas. Después, «Aplicar la configuración del libro».", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.js$"),
+        ("estilos", "lista", "Estilos propios del libro", "Hojas de estilo que se cargan en TODAS las páginas, DESPUÉS de las del sistema: pueden cambiar sus variables (colores, anchos, letras) o cualquier regla. Rutas .css desde la raíz, en md/libro/ (la carpeta del libro que el sistema no toca), separadas por comas.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.css$")]),
+    ("estilo", "Aspecto", [
+        ("acento", "texto", "Color de acento", "El de la barra superior, los títulos, los enlaces destacados, la portada y el mapa (p. ej. #1d3a5f, el del sistema). Vacío = el del sistema. Para cambiar más cosas, «Estilos propios del libro».", Aplicar.PATRON_COLOR),
+        ("acento_suave", "texto", "Color de acento suave", "Líneas finas y bordes, del mismo tono. Vacío = el acento aclarado.", Aplicar.PATRON_COLOR)]),
     ("codigo", "Código", [
         ("lenguaje", "texto", "Lenguaje", "", raw"^[a-z]+$"),
         ("librerias", "ruta", "Carpeta de las librerías", "", raw"^[A-Za-z0-9_./-]+$"),

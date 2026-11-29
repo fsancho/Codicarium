@@ -18,8 +18,9 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus libros vivos
 - **Nada propio de un libro concreto** entra en el sistema (ni rutas, ni títulos, ni ejemplos de IA o de Lógica): se lee
   de `libro.toml`. Si una herramienta solo sirve a un libro, va en `herramientas/libro/` de ese libro.
 - **Los libros que lo usan** (cada uno con su `CLAUDE.md`):
-  - *Inteligencia Artificial en Julia*: `C:\Users\fsancho\Nextcloud\Clases\IA\IAIC` (el origen; aún sin registro de lo
-    instalado: la primera vez, `actualizar_sistema.jl <libro> --registrar`).
+  - *Inteligencia Artificial en Julia*: `C:\Users\fsancho\Nextcloud\Clases\IA\IAIC` (el origen del sistema; desde el
+    29-11-2026 tiene su registro de lo instalado, como cualquier otro libro). Para un libro sin registro, la primera
+    vez: `actualizar_sistema.jl <libro> --registrar`.
   - *Lógica Informática*: `C:\Users\fsancho\Nextcloud\KGBooks\LogicaInformatica`.
   Al cambiar el sistema: probarlo aquí, `actualizar_sistema.jl <libro>` (la lista) en cada libro y, con permiso del
   autor, `--aplicar` (exige git limpio en el libro: si tiene trabajo a medias, se deja para más tarde).

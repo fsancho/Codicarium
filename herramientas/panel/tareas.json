@@ -481,7 +481,7 @@
     {
      "nombre": "id",
      "tipo": "texto",
-     "etiqueta": "id (p. ej. svrai-2027-28)"
+     "etiqueta": "id (p. ej. asig-2027-28)"
     },
     {
      "nombre": "titulo",
@@ -491,7 +491,7 @@
     {
      "nombre": "corto",
      "tipo": "texto",
-     "etiqueta": "Nombre corto (p. ej. SVRAI 27/28)"
+     "etiqueta": "Nombre corto (p. ej. ASIG 27/28)"
     }
    ],
    "programa": "julia_sistema",
@@ -561,7 +561,7 @@
    "id": "usb",
    "seccion": "Paquete de prácticas",
    "titulo": "Preparar el libro en un USB (con Julia portable)",
-   "cuando": "Para usar el libro en un ordenador ajeno (una sala de clase) sin instalar nada: el paquete de prácticas (con los servidores acompañantes, como JuLIus), una copia de este Julia y todos los paquetes instalados y precompilados para cualquier procesador, con su arrancar.bat. Solo Windows. Mejor una carpeta FUERA de Nextcloud (ocupa unos gigas), que después se copia al USB. Necesita internet.",
+   "cuando": "Para usar el libro en un ordenador ajeno (una sala de clase) sin instalar nada: el paquete de prácticas (con los servidores acompañantes), una copia de este Julia y todos los paquetes instalados y precompilados para cualquier procesador, con su arrancar.bat. Solo Windows. Mejor una carpeta FUERA de Nextcloud (ocupa unos gigas), que después se copia al USB. Necesita internet.",
    "duracion": "10–20 minutos",
    "parametros": [
     {

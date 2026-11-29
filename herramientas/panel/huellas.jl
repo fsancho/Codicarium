@@ -6,7 +6,7 @@ daba falsos avisos: cambiar un comentario o un docstring no cambia lo que calcul
 
   - `huella_codigo(ficheros)`: una huella del CÓDIGO de unos ficheros de Julia, leído con el propio analizador de Julia
     (Meta.parseall), así que no cuentan los comentarios, los docstrings ni los números de línea;
-  - `librerias_de(texto)`: las librerías de Julia/IALib que carga un texto con include("X.jl"), y las que estas cargan;
+  - `librerias_de(texto)`: las librerías del libro que carga un texto con include("X.jl"), y las que estas cargan;
   - un REGISTRO (herramientas/panel/huellas.json) con la huella del código cuando se rehízo cada cosa: lo apunta el panel
     al terminar bien la tarea que la rehace, o cuando el autor confirma que «sigue valiendo». Clave = «salidas:<página>»
     o «modelo:<nombre>».
@@ -17,7 +17,7 @@ no, «quizá» (con fechas no se sabe si cambió el código o solo los comentari
 using SHA
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))
 
-const IALIB = carpeta_codigo(RAIZ, "librerias")   # (libro.toml)
+const CARPETA_LIBRERIAS = carpeta_codigo(RAIZ, "librerias")   # (libro.toml)
 const REGISTRO_HUELLAS = joinpath(@__DIR__, "huellas.json")
 
 # El código sin lo que no cuenta: los docstrings («"doc" f(x) = …» es un @doc), y los números de línea (todos iguales)
@@ -117,7 +117,7 @@ nivel), y los que estos cargan a su vez, en cualquier subcarpeta (`incluidos`, d
 `include(joinpath(@__DIR__, …))`).
 """
 function librerias_de(texto)
-    pendientes = [joinpath(IALIB, m.captures[1]) for m in eachmatch(r"include\(\s*\"(?:[^\"]*/)?([A-Za-z0-9_]+\.jl)\"\s*\)", texto)]
+    pendientes = [joinpath(CARPETA_LIBRERIAS, m.captures[1]) for m in eachmatch(r"include\(\s*\"(?:[^\"]*/)?([A-Za-z0-9_]+\.jl)\"\s*\)", texto)]
     vistas = Set{String}()
     while !isempty(pendientes)
         f = normpath(pop!(pendientes))
@@ -129,7 +129,7 @@ function librerias_de(texto)
 end
 
 "El nombre de un fichero de código en la huella: su ruta desde la carpeta de las librerías (en un solo nivel, su nombre)."
-nombre_huella(f) = (r = relpath(f, IALIB); startswith(r, "..") ? basename(f) : replace(r, '\\' => '/'))
+nombre_huella(f) = (r = relpath(f, CARPETA_LIBRERIAS); startswith(r, "..") ? basename(f) : replace(r, '\\' => '/'))
 
 leer_huellas() = isfile(REGISTRO_HUELLAS) ? JSON.parsefile(REGISTRO_HUELLAS) : Dict{String, Any}()
 function apuntar_huella(clave, huella)
@@ -142,4 +142,4 @@ huella_registrada(clave) = get(get(leer_huellas(), clave, Dict()), "huella", not
 
 # El código del que depende cada modelo entrenado: las librerías que declara la pieza «modelos» (MODELOS, en reglas.jl,
 # sale de piezas.json + piezas_libro.json: los modelos son propios de cada libro)
-codigo_modelo(m) = [joinpath(IALIB, f) for f in MODELOS[m].codigo]
+codigo_modelo(m) = [joinpath(CARPETA_LIBRERIAS, f) for f in MODELOS[m].codigo]

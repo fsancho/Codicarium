@@ -31,8 +31,39 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 
 - [ ] El prefijo `IAJ_` de las variables de entorno (`IAJ_LLM_CONFIG`, `IAJ_PUERTO_LIBRO`, `IAJ_SIN_ACOMPANANTES`…, unos
       30 ficheros) viene del libro de IA: cambiarlo por uno neutro (sin el nombre provisional), aceptando el antiguo
-      durante un tiempo.
-- [ ] Revisar que no quedan ejemplos de IA en los textos del sistema (comentarios con `Julia/IALib`, IAIC…).
+      durante un tiempo. Con él, la carpeta personal `~/.iajulia/llm.toml` (`asistente.jl`, `configuracion/llm.jl`,
+      `panel.jl`, `llm/LLM.jl`).
+- [x] (29-11-2026) Restos del libro de IA en el sistema, quitados: los valores por defecto (`Julia/IALib` → `Julia/Librerias`
+      en `configuracion.jl`, el servidor, `ayuda.js` y `ejecutable.js`; `IAJulia` → `Libro`), la preferencia por `Search.jl`
+      y la exclusión de `Julia/Guias` en `empaquetar.jl`, «libro de Inteligencia Artificial» en los prompts de
+      `autoevaluacion`, `usos`, `pegamento` y `resumenes` (ahora el título de `libro.toml`, hueco `{libro}`), el autor y la
+      licencia escritos a mano en `imagenes/` (ahora de `libro.toml`), las tareas de MNIST del README, la constante `IALIB`
+      (→ `CARPETA_LIBRERIAS`), el User-Agent de `verificar.jl`, y los ejemplos de comentarios y documentación (Search.jl,
+      NN.jl, IAIC/SVRAI, JuLIus, cs.us.es…). Probado en el libro de ejemplo (ayuda, choques —idénticos en IA—, inventario,
+      servidor, panel). Falta propagarlo a los dos libros.
+- [ ] Quedan, a propósito o por decidir:
+      - `Julia/Servidor/llm/LLM.jl` y `Prob.jl` son COPIA de las librerías del libro de IA (`Julia/IALib`; la tarea «Copiar
+        LLM.jl…» de ese libro): sus comentarios hablan de IALib, SVRAI y LLAMUS. ¿Pasan a ser del sistema (y el libro de
+        IA las copia de aquí) o siguen siendo de ese libro?
+      - LLAMUS (`llamus.cs.us.es`) como servidor por defecto en `llm.toml.ejemplo` y en la ayuda de la página
+        «Configuración»: es de la Universidad de Sevilla, no de un libro; para otros autores, ¿un ejemplo neutro?
+      - Los ejemplos *few-shot* de los prompts (redes bayesianas y DBSCAN en `pegamento.jl`, laberintos y k-medias en
+        `usos.jl`…) son de IA: se ajustaron con la evaluación de modelos; ¿ejemplos del propio libro, desde `libro.toml`?
+- [x] (29-11-2026) La división sistema / libro, escrita en `diseno/DIVISION.md` (capas, puntos de personalización,
+      inventario por carpeta, lo que aún está mal trazado). Hechos con ella: la carpeta reservada `md/libro/` (excluida
+      en `sistema.toml`), `[web] estilos` (hojas propias, cargadas tras las del sistema y mantenidas las últimas) y
+      `[estilo] acento` / `acento_suave` (`var LIBRO` y la línea `<style id="estilo-libro">` de `Mapa/index.html`, nueva
+      línea del libro), en la página «Configuración» y en el esqueleto; los CSS de `md/` y `Mapa/` y el grafo de
+      `mapa.js`, sin colores fijos del acento (`var(--acento)`, `--color-enlace` nueva); `CONVENCIONES.md` §1. Probado en
+      el libro de ejemplo con Chrome (capítulos, portada y mapa con otro acento y con el de siempre; orden de las hojas).
+      Falta propagarlo a los dos libros, con los restos de IA.
+- [ ] Lógica: pasar `md/julius/` a `md/libro/julius/` (lo señala `devolver_al_sistema.jl` como «nuevo en el libro»):
+      la carpeta, `[web] scripts` de su `libro.toml`, `herramientas/libro/widgets_julius.jl` (`--copiar` y la comprobación),
+      `herramientas/panel/piezas_libro.json` (la pieza y sus destinos) y el comentario de `md/libro/julius-libro.js`.
+      `julius-embed.js` carga lo suyo relativo a su propia ruta, así que basta con moverlo. En la sesión de ese libro.
+- [ ] IA: la sección 14 de `md/newsmag2.css` (líneas temporales, `.crono`, con épocas de la IA) solo la usa Historia de
+      la IA: ¿a `md/libro/` de ese libro (con `[web] estilos`) o componente general? (`diseno/DIVISION.md` §4).
+- [ ] `Julia/Servidor/index.html` enlaza `../empieza.html`, que solo tiene el libro de IA (`diseno/DIVISION.md` §4).
 - [x] (29-11-2026, hecho) En el libro de Lógica, `herramientas/migracion/migrar_md2.jl` es propio del libro pero está en una carpeta del
       sistema: pasarlo a `herramientas/libro/` (lo señala `devolver_al_sistema.jl` como «nuevo en el libro»).
 

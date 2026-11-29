@@ -226,7 +226,19 @@
         return els;
     }
 
+    // El color de acento de la página (--acento de mapa.css, o el del libro: la línea <style id="estilo-libro"> que escribe
+    // aplicar.jl), como «rgb(r, g, b)»: Cytoscape no entiende var(), y así sale también su versión transparente
+    function colorAcento(alfa) {
+        const prueba = document.createElement('span');
+        prueba.style.color = getComputedStyle(document.documentElement).getPropertyValue('--acento').trim() || '#1d3a5f';
+        document.body.appendChild(prueba);
+        const rgb = getComputedStyle(prueba).color;           // «rgb(29, 58, 95)»
+        prueba.remove();
+        return alfa === undefined ? rgb : rgb.replace(/^rgba?\(([^,]+),([^,]+),([^,)]+).*$/, 'rgba($1,$2,$3,' + alfa + ')');
+    }
+
     function construirGrafo() {
+        const ACENTO = colorAcento(), ACENTO_25 = colorAcento(.25), ACENTO_30 = colorAcento(.3);
         cy = cytoscape({
             container: $('lienzo'),
             elements: elementos(),
@@ -254,7 +266,7 @@
                 { selector: 'node.despues', style: { 'border-width': 3, 'border-color': '#3d85c6' } },
                 { selector: 'edge.antes', style: { 'line-color': '#e69138', 'target-arrow-color': '#e69138', 'width': 2.5, 'opacity': 1 } },
                 { selector: 'edge.despues', style: { 'line-color': '#3d85c6', 'target-arrow-color': '#3d85c6', 'width': 2.5, 'opacity': 1 } },
-                { selector: 'node.ruta', style: { 'border-width': 3, 'border-color': '#1d3a5f' } },
+                { selector: 'node.ruta', style: { 'border-width': 3, 'border-color': ACENTO } },
                 { selector: 'node.encontrado', style: { 'border-width': 4, 'border-color': '#ffd400' } },
                 // Modo de enfoque: lo no relacionado desaparece; lo relacionado, con etiquetas más grandes
                 { selector: '.fuera', style: { 'display': 'none' } },
@@ -262,14 +274,14 @@
                 { selector: 'node.enfoque.foco', style: { 'font-size': 19, 'width': 38, 'height': 38 } },
                 // Exploración: la etiqueta lleva cuántos requisitos (▲) y dependientes (▼) quedan por abrir
                 { selector: 'node.explorar', style: { 'label': 'data(etExp)' } },
-                { selector: 'node.explorar.con-mas', style: { 'border-style': 'dashed', 'border-width': 2.5, 'border-color': '#1d3a5f' } },
+                { selector: 'node.explorar.con-mas', style: { 'border-style': 'dashed', 'border-width': 2.5, 'border-color': ACENTO } },
                 { selector: 'node.explorar.foco', style: { 'border-style': 'solid', 'border-width': 4, 'border-color': '#000' } },
-                { selector: 'node.explorar.raiz', style: { 'outline-width': 3, 'outline-color': 'rgba(29,58,95,.25)', 'outline-offset': 3 } },
+                { selector: 'node.explorar.raiz', style: { 'outline-width': 3, 'outline-color': ACENTO_25, 'outline-offset': 3 } },
                 // Itinerario como grafo: número de orden de estudio; completos llenos, resúmenes claros y discontinuos
                 { selector: 'node.itinerario', style: { 'label': 'data(etIt)' } },
-                { selector: 'node.it-completo', style: { 'border-width': 3, 'border-color': '#1d3a5f', 'font-weight': 'bold' } },
+                { selector: 'node.it-completo', style: { 'border-width': 3, 'border-color': ACENTO, 'font-weight': 'bold' } },
                 { selector: 'node.it-resumen', style: { 'background-opacity': 0.3, 'border-style': 'dashed', 'border-width': 1.5, 'border-color': '#888', 'color': '#777' } },
-                { selector: 'node.it-objetivo', style: { 'outline-width': 4, 'outline-color': 'rgba(29,58,95,.3)', 'outline-offset': 3, 'width': 34, 'height': 34 } },
+                { selector: 'node.it-objetivo', style: { 'outline-width': 4, 'outline-color': ACENTO_30, 'outline-offset': 3, 'width': 34, 'height': 34 } },
                 { selector: 'node.itinerario.foco', style: { 'border-style': 'solid', 'border-width': 4, 'border-color': '#000' } }
             ]
         });

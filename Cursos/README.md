@@ -1,6 +1,6 @@
 # Cursos que usan el libro
 
-El libro (*Inteligencia Artificial en Julia*, título provisional) es un **recurso compartido**: temas, librerías de Julia, prácticas, ejercicios, proyectos y mapa de conceptos. Cada **curso** que lo usa es un **itinerario** sobre él, con su propia información práctica. Esta carpeta guarda los cursos; el libro no sabe nada de ninguno salvo lo que hay aquí.
+El libro es un **recurso compartido**: temas, librerías de Julia, prácticas, ejercicios, proyectos y mapa de conceptos. Cada **curso** que lo usa es un **itinerario** sobre él, con su propia información práctica. Esta carpeta guarda los cursos; el libro no sabe nada de ninguno salvo lo que hay aquí.
 
 ## Un curso = una carpeta
 
@@ -17,17 +17,17 @@ Cursos/<id>/
 
 | Campo | Obligatorio | Qué es |
 |---|---|---|
-| `id` | sí | el nombre de la carpeta (p. ej. `iaic-2026-27`) |
-| `titulo`, `corto` | sí | nombre del curso y abreviatura (la que se ve en la barra superior: `IAIC 26/27`) |
+| `id` | sí | el nombre de la carpeta (p. ej. `asig-2026-27`) |
+| `titulo`, `corto` | sí | nombre del curso y abreviatura (la que se ve en la barra superior: `ASIG 26/27`) |
 | `titulacion`, `institucion`, `periodo` | sí | dónde y cuándo se imparte |
 | `estado` | sí | `en curso`, `terminado`, `en preparación`... (los `en curso` salen bajo el título de la portada) |
 | `itinerario` | sí | lista de grupos `{"titulo": ..., "unidades": [ids], "nota": opcional}`; los ids son los de las unidades del libro (`libro.json`) |
 | `profesores`, `descripcion`, `anterior` | no | información adicional |
-| `itinerarios` | no | ids de itinerarios del catálogo del mapa (`Mapa/itinerarios.json`) que el curso recomienda: la página los muestra bajo su itinerario, cada uno con un enlace a su curso montado (`Mapa/curso.html`); `actualizar_cursos.py` comprueba que existen |
+| `itinerarios` | no | ids de itinerarios del catálogo del mapa (`Mapa/itinerarios.json`) que el curso recomienda: la página los muestra bajo su itinerario, cada uno con un enlace a su curso montado (`Mapa/curso.html`); `actualizar_cursos.jl` comprueba que existen |
 
 ## Cómo se da de alta o se cambia un curso
 
-1. Para un curso NUEVO: `julia --project=Julia/Servidor herramientas/cursos/nuevo_curso.jl <id> "Título" "CORTO"` (p. ej. `svrai-2026-27 "Sistemas Inteligentes" "SVRAI 26/27"`) crea `Cursos/<id>/` con un `curso.json` de ejemplo (su itinerario trae TODO el libro, bloque a bloque: se quitan los temas que no entren) y un `index.html` con pestañas de información para rellenar. No toca nada si la carpeta ya existe. Después, editar los dos ficheros (o, para un curso que ya existe, editarlos directamente).
+1. Para un curso NUEVO: `julia --project=Julia/Servidor herramientas/cursos/nuevo_curso.jl <id> "Título" "CORTO"` (p. ej. `asig-2026-27 "Asignatura" "ASIG 26/27"`) crea `Cursos/<id>/` con un `curso.json` de ejemplo (su itinerario trae TODO el libro, bloque a bloque: se quitan los temas que no entren) y un `index.html` con pestañas de información para rellenar. No toca nada si la carpeta ya existe. Después, editar los dos ficheros (o, para un curso que ya existe, editarlos directamente).
 2. `julia --project=Julia/Servidor herramientas/cursos/actualizar_cursos.jl` (desde la raíz): valida el curso (campos, unidades que existen, ninguna repetida) y regenera `curso.js`, el registro `Cursos/cursos.json` (+ `.js`) y el manifiesto `libro.json` (+ `.js`). **Hay que ejecutarlo cada vez que se edita un `curso.json`**: las páginas leen su copia `curso.js` (las abiertas como fichero no pueden leer un JSON), no el JSON. El script no reescribe `curso.json`.
 3. Publicar con la web (commit + push y subir el sitio).
 

@@ -31,7 +31,7 @@ using Main.ComunBibliografia
 using Downloads, JSON, Dates
 
 # Un identificador genérico (sin datos personales): Crossref pide identificarse, no exige un correo
-const CABECERAS = ["User-Agent" => "IAJulia-bibliografia/1.0 (verificador de referencias de un libro de texto)"]
+const CABECERAS = ["User-Agent" => "libro-vivo-bibliografia/1.0 (verificador de referencias de un libro de texto)"]
 const TIPOS_CROSSREF = Dict("journal-article" => "article-journal", "proceedings-article" => "paper-conference",
                             "book-chapter" => "chapter", "book" => "book", "monograph" => "book", "edited-book" => "book",
                             "reference-book" => "book", "report" => "report", "dissertation" => "thesis", "posted-content" => "article")

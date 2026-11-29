@@ -14,8 +14,10 @@ const CONFIGURACION_POR_DEFECTO = Dict{String, Any}(
     "libro" => Dict{String, Any}("titulo" => "Mi libro", "subtitulo" => "", "autor" => "", "autor_url" => "", "anio" => "", "afiliacion" => "",
                                  "idioma" => "es", "nombre_clave" => "Libro", "licencia_textos" => "", "licencia_codigo" => "",
                                  "edicion" => ""),
-    "web" => Dict{String, Any}("url" => "", "origenes" => String[], "excluir" => String[], "scripts" => String[]),
-    "codigo" => Dict{String, Any}("lenguaje" => "julia", "librerias" => "Julia/IALib", "practicas" => "Julia/Practicas",
+    "web" => Dict{String, Any}("url" => "", "origenes" => String[], "excluir" => String[], "scripts" => String[], "estilos" => String[]),
+    # (el aspecto: el color de acento de las páginas y del mapa; vacío = el del sistema, md/newsmag2.css)
+    "estilo" => Dict{String, Any}("acento" => "", "acento_suave" => ""),
+    "codigo" => Dict{String, Any}("lenguaje" => "julia", "librerias" => "Julia/Librerias", "practicas" => "Julia/Practicas",
                                   "proyectos" => "Julia/Proyectos"),
     "modelos" => Dict{String, Any}("generar" => "", "juez" => "", "pegamento" => "", "asistente" => ""),
     "asistente" => Dict{String, Any}("descripcion" => "un libro con librerías propias", "lectores" => ""))
@@ -62,7 +64,7 @@ carpeta_codigo(raiz, clave = "librerias") =
     normpath(joinpath(raiz, dato(configuracion_libro(raiz), "codigo", clave, CONFIGURACION_POR_DEFECTO["codigo"][clave])))
 
 # ── Las librerías y lo que cargan ──
-# Las librerías de un libro pueden estar en un solo nivel (Julia/IALib/Search.jl, que carga include("Vis.jl")) o en
+# Las librerías de un libro pueden estar en un solo nivel (Julia/Librerias/Busqueda.jl, que carga include("Grafos.jl")) o en
 # subcarpetas, con un fichero de ENTRADA arriba (Julia/Librerias/PropositionalLogic.jl, que carga
 # include(joinpath(@__DIR__, "PropositionalLogic", "src", "PropositionalLogic.jl")), y este, sus ficheros). Lo que
 # carga cada fichero lo resuelve SIEMPRE esta función: la usan la ayuda, el panel (huellas) y la comprobación de choques.

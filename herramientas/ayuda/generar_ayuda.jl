@@ -1,8 +1,8 @@
 #=
 generar_ayuda.jl — el índice de la ayuda emergente de las librerías del libro
 
-Carga cada librería de Julia/IALib y escribe md/ayuda_julia.js con, para cada función
-y cada tipo (incluidos los de los módulos CSP, PL y NN):
+Carga cada librería del libro ([codigo] librerias de libro.toml) y escribe md/ayuda_julia.js con, para cada función
+y cada tipo (incluidos los de las librerías que son un módulo):
   · su librería y la línea donde está definido,
   · sus firmas (las del docstring o, si no tiene, las de sus métodos),
   · su docstring.
@@ -21,14 +21,14 @@ Con --si-hace-falta solo lo regenera si alguna librería es más reciente que el
 ENV["GKSwstype"] = "nul"
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml: las carpetas del código
-const IALIB = carpeta_codigo(RAIZ, "librerias")
+const CARPETA_LIBRERIAS = carpeta_codigo(RAIZ, "librerias")
 const SALIDA = joinpath(RAIZ, "md", "ayuda_julia.js")
 
 # Las librerías que se CARGAN (las del primer nivel: en un libro con librerías en subcarpetas, sus ficheros de entrada)
-# y TODOS los ficheros de código (también los de las subcarpetas), por su ruta desde IALIB («NN.jl»,
-# «PropositionalLogic/src/dpll.jl»): de estos se recogen las definiciones, la cabecera y lo que incluyen
-librerias() = sort(filter(f -> endswith(f, ".jl") && isfile(joinpath(IALIB, f)), readdir(IALIB)))
-todos() = [ruta_libreria(f, IALIB) for f in ficheros_julia(IALIB)]
+# y TODOS los ficheros de código (también los de las subcarpetas), por su ruta desde CARPETA_LIBRERIAS («Ejemplo.jl»,
+# «Paquete/src/parte.jl»): de estos se recogen las definiciones, la cabecera y lo que incluyen
+librerias() = sort(filter(f -> endswith(f, ".jl") && isfile(joinpath(CARPETA_LIBRERIAS, f)), readdir(CARPETA_LIBRERIAS)))
+todos() = [ruta_libreria(f, CARPETA_LIBRERIAS) for f in ficheros_julia(CARPETA_LIBRERIAS)]
 
 # Las prácticas (y los proyectos): fichero => ruta desde la raíz. Con ellas, un `Busquedas.jl`
 # citado en el texto de una página se enlaza a su fichero (md/ayuda.js)
@@ -47,7 +47,7 @@ function practicas()
 end
 
 "¿Hay que regenerar el índice? (alguna librería es más reciente, o no existe)"
-hace_falta() = !isfile(SALIDA) || any(mtime(joinpath(IALIB, f)) > mtime(SALIDA) for f in todos()) ||
+hace_falta() = !isfile(SALIDA) || any(mtime(joinpath(CARPETA_LIBRERIAS, f)) > mtime(SALIDA) for f in todos()) ||
                any(mtime(joinpath(RAIZ, r)) > mtime(SALIDA) for r in values(practicas())) ||
                mtime(@__FILE__) > mtime(SALIDA)
 
@@ -69,8 +69,8 @@ function cabecera(texto)
     return join(first(lineas, 45), "\n") * (length(lineas) > 45 ? "\n…" : "")
 end
 # Lo que incluye un fichero de las librerías (`incluidos`, de configuracion.jl: no cuenta los comentarios, como el
-# ejemplo de la cabecera), por su ruta desde IALIB; lo de fuera de IALIB no cuenta
-incluidas(lib) = [ruta_libreria(f, IALIB) for f in incluidos(joinpath(IALIB, lib)) if !startswith(relpath(f, IALIB), "..")]
+# ejemplo de la cabecera), por su ruta desde CARPETA_LIBRERIAS; lo de fuera de CARPETA_LIBRERIAS no cuenta
+incluidas(lib) = [ruta_libreria(f, CARPETA_LIBRERIAS) for f in incluidos(joinpath(CARPETA_LIBRERIAS, lib)) if !startswith(relpath(f, CARPETA_LIBRERIAS), "..")]
 
 # ── Lo que hay que cargar: docstrings y métodos ───────────────────────────────────
 const ENTRADAS = Dict{String, Vector{Dict{String, Any}}}()      # nombre => definiciones
@@ -106,10 +106,10 @@ function apuntar!(nombre, lib, tipo, firmas, doc, linea)
           Dict("lib" => lib, "tipo" => tipo, "firmas" => firmas, "doc" => strip(doc), "linea" => linea))
 end
 
-# La ruta desde IALIB de un fichero de las librerías (de cualquier nivel), o nothing si no es de ellas
+# La ruta desde CARPETA_LIBRERIAS de un fichero de las librerías (de cualquier nivel), o nothing si no es de ellas
 function esta_libreria(fichero)
     fichero === nothing && return nothing
-    r = relpath(abspath(string(fichero)), abspath(IALIB))
+    r = relpath(abspath(string(fichero)), abspath(CARPETA_LIBRERIAS))
     return startswith(r, "..") || isabspath(r) ? nothing : replace(r, '\\' => '/')
 end
 
@@ -172,7 +172,7 @@ function recoger(mod::Module)
                 apuntar!(s, esta_libreria(ms[1].file), "tipo", String[], "", Int(ms[1].line))
             else                                                # (un tipo abstracto: se busca en los ficheros)
                 for lib in todos()
-                    l = findfirst(t -> occursin(Regex("^\\s*abstract\\s+type\\s+$s\\b"), t), readlines(joinpath(IALIB, lib)))
+                    l = findfirst(t -> occursin(Regex("^\\s*abstract\\s+type\\s+$s\\b"), t), readlines(joinpath(CARPETA_LIBRERIAS, lib)))
                     l === nothing || (apuntar!(s, lib, "tipo", String[], "", l); break)
                 end
             end
@@ -189,7 +189,7 @@ for lib in librerias()
     Core.eval(m, :(include(x) = Base.include($m, x)))
     try
         redirect_stdout(devnull) do
-            Base.include(m, joinpath(IALIB, lib))
+            Base.include(m, joinpath(CARPETA_LIBRERIAS, lib))
         end
         Base.invokelatest(modulos!, m); Base.invokelatest(recoger, m)
     catch e
@@ -207,7 +207,7 @@ if "--faltan" in ARGS
     exit(0)
 end
 
-libs = Dict(lib => Dict("cabecera" => cabecera(read(joinpath(IALIB, lib), String)),
+libs = Dict(lib => Dict("cabecera" => cabecera(read(joinpath(CARPETA_LIBRERIAS, lib), String)),
                         "incluye" => incluidas(lib)) for lib in todos())
 pracs = Dict(f => Dict("ruta" => r, "cabecera" => cabecera(read(joinpath(RAIZ, r), String))) for (f, r) in practicas())
 datos = Dict("generado" => string(round(Int, time())), "librerias" => libs, "practicas" => pracs,

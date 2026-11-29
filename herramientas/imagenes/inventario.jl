@@ -105,6 +105,8 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
     end
 
     fichero = joinpath(raiz, "img", "creditos.json")
+    cfg = configuracion_libro(raiz)                    # las imágenes propias: del autor, con la licencia de los textos
+    autor, licencia = dato(cfg, "libro", "autor", ""), dato(cfg, "libro", "licencia_textos", "")
     registro = isfile(fichero) ? leer_json(fichero) : Objeto()
     nuevas = 0
     for (ruta, u) in usos
@@ -114,8 +116,8 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
             e = objeto("tipo" => "", "origen" => "desconocido", "autor" => "", "fuente" => "", "licencia" => "",
                        "accion" => "", "nota" => "", "propuesta" => Objeto(), "revisado" => false)
             if u["vistazo"]
-                for (k, v) in ("tipo" => "infografia", "origen" => "propia_notebooklm", "autor" => "Fernando Sancho Caparrini",
-                               "licencia" => "CC BY-NC-SA 4.0", "accion" => "mantener",
+                for (k, v) in ("tipo" => "infografia", "origen" => "propia_notebooklm", "autor" => autor,
+                               "licencia" => licencia, "accion" => "mantener",
                                "nota" => "Infografía «de un vistazo», generada con NotebookLM a partir del texto del tema.",
                                "revisado" => true)
                     e[k] = v

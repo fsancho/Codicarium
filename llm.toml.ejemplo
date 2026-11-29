@@ -6,7 +6,7 @@
 #   2. Escribe tu clave en el perfil que vayas a usar y elige el perfil en la línea
 #      `perfil = ...`.
 #   3. Compruébalo en Julia:
-#          include("Julia/IALib/LLM.jl"); mostrar_configuracion()
+#          include("Julia/Servidor/llm/LLM.jl"); mostrar_configuracion()
 #          pedir(ModeloAPI(), "Hola, ¿quién eres?")
 #
 # Tu clave es PERSONAL: no la compartas ni la subas a ningún repositorio.

@@ -27,9 +27,11 @@ using JSON, Dates, SHA, Random
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 const CARPETA_PREGUNTAS = joinpath(@__DIR__, "preguntas")
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
-const IALIB = carpeta_codigo(RAIZ, "librerias")   # (libro.toml)
+const CARPETA_LIBRERIAS = carpeta_codigo(RAIZ, "librerias")   # (libro.toml)
 const MODELO_POR_DEFECTO = dato(configuracion_libro(normpath(joinpath(@__DIR__, "..", ".."))), "modelos", "generar", "mlx-community--DeepSeek-V4.1-Flash-1017-oQ4e-mtp")   # (libro.toml)
 const JUEZ_POR_DEFECTO = dato(configuracion_libro(normpath(joinpath(@__DIR__, "..", ".."))), "modelos", "juez", "gpt-oss:120b")   # (libro.toml; gemma4:31b hasta el 26-11-2026, cuando LLAMUS lo retiró)
+# El libro, para presentárselo al modelo («de un libro de texto universitario («Título»)…»; libro.toml)
+const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", ""); isempty(t) ? "" : " («$t»)" end
 const MIN_PALABRAS = 150                    # secciones más cortas: sin preguntas propias
 const MAX_FUENTE = 12000                    # caracteres del texto de la sección que se le pasan
 const TIEMPO_CODIGO = 240                   # segundos para ejecutar el código de las preguntas de una sección
@@ -42,9 +44,9 @@ const UNIDAD = Dict(u["id"] => u for u in DATOS["unidades"])
 n_palabras(t) = length(split(strip(String(t))))
 
 # ---------------------------------------------------------------- lo que se le da al modelo
-const INSTRUCCIONES = raw"""
-Eres profesor de un curso universitario de Inteligencia Artificial y redactas las preguntas de AUTOEVALUACIÓN que
-aparecen al final de una sección del libro de texto (en español). El lector acaba de leer la sección y quiere saber si
+const INSTRUCCIONES = replace(raw"""
+Eres profesor universitario y redactas las preguntas de AUTOEVALUACIÓN que aparecen al final de una sección de un
+libro de texto{libro}, en español. El lector acaba de leer la sección y quiere saber si
 la ha entendido: si falla, la explicación le dirá qué debe repasar.
 
 Te doy el TEXTO de la sección, los CONCEPTOS que trata, la LIBRERÍA de Julia del capítulo (sus funciones) y los
@@ -75,7 +77,7 @@ Reglas obligatorias:
   en las opciones de las preguntas codigo y en RESPUESTA, punto decimal (0.812).
 - Cada pregunta se entiende sola: sin «como se ve arriba», «en el listado», «en la figura» ni referencias a ejercicios.
 - Escribe «satisfactible» (no «satisfacible»).
-"""
+""", "{libro}" => DEL_LIBRO)
 
 const FORMATO = raw"""
 Responde SOLO con las preguntas, cada una tras su marcador y con estos campos (cada campo en su propia línea, en
@@ -149,21 +151,21 @@ end
 function librerias_de(pagina)
     texto = join((s["cuerpo"] for s in SECCIONES[pagina]), "\n")
     libs = unique([m.captures[1] for m in eachmatch(r"include\(\"([A-Za-z_]+\.jl)\"\)", texto)])
-    filter(l -> isfile(joinpath(IALIB, l)), libs)
+    filter(l -> isfile(joinpath(CARPETA_LIBRERIAS, l)), libs)
 end
 # Los ficheros que cargan las librerías `libs`, siguiendo sus `include` por toda la cadena (rutas desde la carpeta de las
 # librerías, con «/», como el campo «lib» de la ayuda): en un libro con librerías en subcarpetas, las funciones están
 # en `<Librería>/src/…`, no en el fichero de entrada que carga la página
 function ficheros_de_librerias(libs)
     vistos = Set{String}()
-    pendientes = [normpath(joinpath(IALIB, l)) for l in libs]
+    pendientes = [normpath(joinpath(CARPETA_LIBRERIAS, l)) for l in libs]
     while !isempty(pendientes)
         f = pop!(pendientes)
         f in vistos && continue
         push!(vistos, f)
         append!(pendientes, incluidos(f))
     end
-    return Set(replace(relpath(f, IALIB), '\\' => '/') for f in vistos)
+    return Set(replace(relpath(f, CARPETA_LIBRERIAS), '\\' => '/') for f in vistos)
 end
 
 function firmas_de(pagina, libs)
@@ -295,7 +297,7 @@ function ejecutar_codigo(preguntas, libs)
     end
     isempty(casos) && return Dict{String, Any}()
     entrada, salida, errores = tempname() * ".json", tempname() * ".json", tempname() * ".txt"
-    write(entrada, JSON.json(Dict("librerias" => [joinpath(IALIB, l) for l in libs], "casos" => casos)))
+    write(entrada, JSON.json(Dict("librerias" => [joinpath(CARPETA_LIBRERIAS, l) for l in libs], "casos" => casos)))
     cmd = `$(Base.julia_cmd()) --startup-file=no --project=$(dirname(PROYECTO)) $(joinpath(@__DIR__, "comprobar_codigo.jl")) $entrada $salida`
     t0 = time()
     proc = run(pipeline(cmd; stdout = devnull, stderr = errores); wait = false)
@@ -330,8 +332,8 @@ function describir_fallo(p, r)
     end
 end
 
-const INSTRUCCIONES_JUEZ = raw"""
-Eres un estudiante muy cuidadoso que acaba de leer esta sección de un libro de Inteligencia Artificial. Responde a la
+const INSTRUCCIONES_JUEZ = replace(raw"""
+Eres un estudiante muy cuidadoso que acaba de leer esta sección de un libro{libro}. Responde a la
 pregunta de opción múltiple usando el texto. Después di si la pregunta es AMBIGUA: si más de una opción podría
 defenderse como correcta, o ninguna lo es del todo, según el texto.
 
@@ -339,7 +341,7 @@ Responde SOLO con estas tres líneas:
 RESPUESTA: (letra)
 AMBIGUA: si | no
 MOTIVO: (una o dos frases)
-"""
+""", "{libro}" => DEL_LIBRO)
 
 function juzgar_pregunta(juez, texto, titulo, p)
     q = p["enunciado"] * (haskey(p, "codigo") ? "\n```julia\n" * p["codigo"] * "\n```" : "") * "\n" *

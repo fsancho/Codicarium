@@ -56,6 +56,6 @@
 
 /* Los ficheros de prácticas citados en el texto: un enlace a su fichero (md/ayuda.js), con el estilo
    de enlace del libro */
-.md a.ayuda-practica { color: #1d5a8e; text-decoration: underline; text-decoration-color: rgba(29, 90, 142, .35);
+.md a.ayuda-practica { color: var(--color-enlace, #1d5a8e); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-enlace, #1d5a8e) 35%, transparent);
     text-underline-offset: .18em; }
 .md a.ayuda-practica:hover { text-decoration-color: currentColor; }

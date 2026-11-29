@@ -4,11 +4,11 @@ libro y cierra al salir (p. ej., la aplicación de otro proyecto cuyos widgets u
 UNA sola cosa. Se declaran en libro.toml, una tabla por acompañante (nada de ningún proyecto concreto en el sistema):
 
     [[servidores]]
-    nombre = "JuLIus"                                   # para los mensajes
-    descripcion = "los widgets de lógica de las páginas" # (opcional) para los mensajes y el LEEME del paquete
-    carpeta = "JuLIus"                                  # su carpeta, desde la raíz del libro (en el paquete, la misma)
+    nombre = "Widgets"                                 # para los mensajes
+    descripcion = "los widgets de las páginas"          # (opcional) para los mensajes y el LEEME del paquete
+    carpeta = "Widgets"                                 # su carpeta, desde la raíz del libro (en el paquete, la misma)
     orden = ["julia", "web/start.jl"]                   # se ejecuta EN esa carpeta; "julia" = el Julia del libro
-    entorno = { JULIUS_NO_BROWSER = "1", JULIUS_ORIGINS = "{web}" }   # (opcional) {web} = el origen de [web] url
+    entorno = { WIDGETS_SIN_NAVEGADOR = "1", WIDGETS_ORIGENES = "{web}" }   # (opcional) {web} = el origen de [web] url
     salud = "http://127.0.0.1:8000/api/health"          # responde 200 cuando está listo
     espera = 900                                        # (opcional) segundos máximos hasta que responda (600)
     # (opcional) qué lleva el paquete de prácticas (empaquetar.jl); sin esto, el acompañante no va en el paquete:

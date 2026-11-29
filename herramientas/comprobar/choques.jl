@@ -1,5 +1,5 @@
 #=
-choques.jl — busca CHOQUES DE NOMBRES entre las librerías de Julia/IALib
+choques.jl — busca CHOQUES DE NOMBRES entre las librerías del libro ([codigo] librerias de libro.toml)
 
     julia herramientas/comprobar/choques.jl            (desde la raíz; no necesita el entorno del libro)
     julia herramientas/comprobar/choques.jl carpeta    (las librerías de otra carpeta)
@@ -26,7 +26,7 @@ Sale con código 1 si hay errores.
 =#
 
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml: las carpetas del código
-const IALIB = isempty(ARGS) ? carpeta_codigo(normpath(joinpath(@__DIR__, "..", ".."))) : ARGS[1]   # (otra carpeta: para probarlo)
+const CARPETA_LIBRERIAS = isempty(ARGS) ? carpeta_codigo(normpath(joinpath(@__DIR__, "..", ".."))) : ARGS[1]   # (otra carpeta: para probarlo)
 
 # ---------------------------------------------------------------- lectura de una librería
 struct Definiciones
@@ -112,16 +112,16 @@ function leer(fichero)
     else
         recorrer!(d, ex, linea)
     end
-    # Lo que incluye, por su ruta desde IALIB (`incluidos`, de configuracion.jl: también include(joinpath(@__DIR__, …)))
-    append!(d.incluye, [ruta_libreria(f, IALIB) for f in incluidos(fichero) if !startswith(relpath(f, IALIB), "..")])
+    # Lo que incluye, por su ruta desde CARPETA_LIBRERIAS (`incluidos`, de configuracion.jl: también include(joinpath(@__DIR__, …)))
+    append!(d.incluye, [ruta_libreria(f, CARPETA_LIBRERIAS) for f in incluidos(fichero) if !startswith(relpath(f, CARPETA_LIBRERIAS), "..")])
     return modulo, d
 end
 
 # ---------------------------------------------------------------- comparación
-# Todos los ficheros de las librerías, también los de las subcarpetas (por su ruta desde IALIB)
-ficheros = [ruta_libreria(f, IALIB) for f in ficheros_julia(IALIB)]
-lecturas = Dict(f => leer(joinpath(IALIB, f)) for f in ficheros)
-# Lo que incluye un módulo es parte de él (NN.jl incluye NN_Conv.jl y NN_Generativas.jl), y lo que esto incluye a su vez
+# Todos los ficheros de las librerías, también los de las subcarpetas (por su ruta desde CARPETA_LIBRERIAS)
+ficheros = [ruta_libreria(f, CARPETA_LIBRERIAS) for f in ficheros_julia(CARPETA_LIBRERIAS)]
+lecturas = Dict(f => leer(joinpath(CARPETA_LIBRERIAS, f)) for f in ficheros)
+# Lo que incluye un módulo es parte de él (Paquete.jl incluye Paquete_a.jl y Paquete_b.jl), y lo que esto incluye a su vez
 modulo_de = Dict(f => lecturas[f][1] for f in ficheros)
 cambio = true
 while cambio

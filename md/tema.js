@@ -9,7 +9,8 @@
 //     ANTES que markdeep, para que pueda preprocesar el texto;
 //   - carga md/ejecutable.js (bloques de Julia ejecutables con el servidor del libro);
 //   - carga md/ayuda.js (al pasar el ratón sobre una función de las librerías, su docstring);
-//   - aplica md/newsmag2.css (el estilo del libro adaptado a Markdeep 2);
+//   - aplica md/newsmag2.css (el estilo del libro adaptado a Markdeep 2) y, detrás, el aspecto propio
+//     del libro (su color de acento y sus hojas de estilo en md/libro/: libro.toml);
 //   - pone la barra superior con el enlace a la portada del libro;
 //   - quita los números de sección (como en las páginas de Markdeep 1);
 //   - carga md/markdeep2.min.js (copia local de Markdeep 2.01).
@@ -64,6 +65,36 @@ window.LIBRO = LIBRO;
 (LIBRO.scripts || []).forEach(function (s) {
     document.write('<script src="' + document.currentScript.src.replace(/[^/]*$/, '../' + s) + '"><\/script>');
 });
+// El ASPECTO propio de este libro (diseno/DIVISION.md, en el repositorio del sistema):
+//  - el color de acento ([estilo] de libro.toml): «html:root» pesa más que el «:root» de las hojas del sistema, así que
+//    gana sea cual sea el orden en que se carguen (los CSS de md/ y Mapa/ usan var(--acento), nunca el color fijo);
+//  - sus hojas de estilo ([web] estilos, en md/libro/): tras newsmag2.css, en las opciones de markdeep (abajo).
+if (LIBRO.acento) {
+    document.write('<style id="estilo-libro">html:root { --acento: ' + LIBRO.acento + '; --acento-suave: ' +
+                   (LIBRO.acento_suave || LIBRO.acento) + '; }<\/style>');
+}
+var HOJAS_DE_ESTILO = {'libro': 'newsmag2.css'};
+(LIBRO.estilos || []).forEach(function (s, i) { HOJAS_DE_ESTILO['libro-propio-' + i] = '../' + s; });
+// Las hojas del libro tienen que ser las ÚLTIMAS, para ganar a igual especificidad; pero los scripts del sistema añaden
+// las suyas cuando les toca (ejecutable.css al dibujar, asistente.css al abrirlo…). Cada vez que llega una hoja a <head>
+// detrás de las del libro, estas vuelven al final.
+if ((LIBRO.estilos || []).length && window.MutationObserver) {
+    (function () {
+        var esDelLibro = function (n) {
+            var h = n.tagName === 'LINK' ? (n.getAttribute('href') || '') : '';
+            return LIBRO.estilos.some(function (s) { return h.slice(-s.length - 1) === '/' + s; });
+        };
+        var alFinal = function () {
+            var hojas = Array.prototype.filter.call(document.head.children, function (n) {
+                return n.tagName === 'STYLE' || (n.tagName === 'LINK' && n.rel === 'stylesheet');
+            });
+            var primera = hojas.findIndex(esDelLibro);
+            if (primera < 0 || hojas.slice(primera).every(esDelLibro)) { return; }    // ya están al final
+            hojas.filter(esDelLibro).forEach(function (n) { document.head.appendChild(n); });
+        };
+        new MutationObserver(alFinal).observe(document.head, {childList: true});
+    })();
+}
 
 // Barra superior: el título del libro enlaza a su portada. Si el alumno ha llegado desde
 // la página de un curso (que lo apunta en sessionStorage: md/cursos.js), un segundo enlace
@@ -86,7 +117,7 @@ try {
 
 ( window.markdeepOptions ||=[] ).push({
 
-    stylesheets: {'libro': 'newsmag2.css'},
+    stylesheets: HOJAS_DE_ESTILO,
 
     showSectionNumbers: false,
     tocDepth: 4,         // título (h1) + tres niveles de secciones, como en Markdeep 1

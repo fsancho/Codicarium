@@ -60,7 +60,7 @@ end
     incluir(modulo, cargados, ruta)
 
 El `include` de una sesión. Como cada bloque suele empezar cargando su librería
-(`include("Search.jl")`), un fichero que ya se cargó en la sesión y no ha cambiado
+(`include("Ejemplo.jl")`), un fichero que ya se cargó en la sesión y no ha cambiado
 desde entonces no se vuelve a cargar (si se ha modificado, sí).
 """
 function incluir(modulo::Module, cargados::Dict{String, Float64}, ruta::AbstractString)
@@ -263,8 +263,8 @@ end
     ejecutar(pagina, codigo, carpeta; consola = false) -> Dict
 
 Ejecuta `codigo` en la sesión de `pagina`. `carpeta` es la carpeta (absoluta) en la que se
-buscan los `include` del código, como si el bloque fuera un fichero de esa carpeta (en el
-libro, Julia/IALib, la de las librerías: `include("Search.jl")`).
+buscan los `include` del código, como si el bloque fuera un fichero de esa carpeta (la de las
+librerías del libro: `include("Ejemplo.jl")`).
 
 Con `interactivo = true` (los bloques `~~~~ Julia live interactivo`), las figuras de Plots llevan
 también su versión para Plotly (ver `como_plotly`).

@@ -1,6 +1,6 @@
 /* =====================================================================
    markdeep-plus.js — numeración automática y referencias cruzadas
-   el libro (Inteligencia Artificial en Julia; nombre en clave del proyecto: IAJulia)
+   del sistema de libros vivos (se configura para cada libro con libro.toml)
    Se carga JUSTO ANTES de markdeep. En el libro lo carga el tema md/tema.js
    (Markdeep 2); a mano sería, en la primera línea:
        <meta charset="utf-8" lang="es"><script src="..\..\md\markdeep-plus.js"></script><script src="...markdeep2.min.js" markdeep="2"></script><plaintext>

@@ -2,6 +2,7 @@
 :root {
     --acento: #1d3a5f;
     --acento-claro: #b9c4d2;
+    --color-enlace: var(--color-enlace);
     --fondo: #fafbfc;       /* el lienzo, casi blanco */
     --papel: #ffffff;
     --borde: #e3e3e3;
@@ -18,7 +19,7 @@ body {
     font-family: Palatino, Georgia, "Times New Roman", serif; font-size: 15px;
     display: flex; flex-direction: column;
 }
-a { color: #1d5a8e; text-decoration: underline; text-decoration-color: rgba(29, 90, 142, .35); text-underline-offset: .18em; }
+a { color: var(--color-enlace); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-enlace) 35%, transparent); text-underline-offset: .18em; }
 a:hover { text-decoration-color: currentColor; }
 input[type=checkbox], input[type=radio] { accent-color: var(--acento); }
 
@@ -55,7 +56,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--acento); }
 #buscar { width: 100%; padding: .45em .6em; font: inherit; border: 1px solid var(--borde); border-radius: 4px; }
 .resultados { list-style: none; margin: .3em 0 0; padding: 0; max-height: 220px; overflow-y: auto; }
 .resultados li { padding: .25em .4em; cursor: pointer; border-radius: 3px; font-size: .9em; }
-.resultados li:hover { background: rgba(29, 58, 95, .07); }
+.resultados li:hover { background: color-mix(in srgb, var(--acento) 7%, transparent); }
 .resultados .unidad-mini { color: var(--suave); font-size: .85em; }
 
 .grupo { margin-top: 1.1em; }
@@ -138,7 +139,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--acento); }
 .detalle ul { margin: 0; padding-left: 1.1em; }
 .detalle li { margin: .25em 0; font-size: .92em; line-height: 1.35; }
 .detalle .porque { display: block; color: var(--suave); font-size: .92em; }
-.enlace-concepto { color: #1d5a8e; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(29, 90, 142, .35); text-underline-offset: .18em; }
+.enlace-concepto { color: var(--color-enlace); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-enlace) 35%, transparent); text-underline-offset: .18em; }
 .enlace-concepto:hover { text-decoration-color: currentColor; }
 .adelante { color: var(--adelante); font-size: .85em; }
 .rol { font-size: .8em; color: var(--suave); }
@@ -153,7 +154,7 @@ code { font-size: .88em; background: #f4f4f4; padding: 0 .25em; border-radius: 2
 .itinerario li { margin: .3em 0; font-size: .92em; }
 .itinerario li.objetivo > .enlace-concepto { font-weight: bold; }
 .itinerario .paso-unidad { color: var(--suave); font-size: .85em; }
-.objetivos span { display: inline-block; background: rgba(29, 58, 95, .08); border-radius: 3px; padding: 0 .4em; margin: 0 .3em .3em 0; font-size: .88em; }
+.objetivos span { display: inline-block; background: color-mix(in srgb, var(--acento) 8%, transparent); border-radius: 3px; padding: 0 .4em; margin: 0 .3em .3em 0; font-size: .88em; }
 .objetivos span a { margin-left: .3em; text-decoration: none; color: var(--suave); cursor: pointer; }
 
 /* Pantallas estrechas: una columna */
@@ -201,7 +202,7 @@ sub, sup { line-height: 0; font-size: .78em; }
 .tipos-explorar label { display: flex; align-items: center; gap: .25em; cursor: pointer; }
 .explorar-barra {
     display: flex; flex-wrap: wrap; gap: .35em; padding: .5em; margin: -.2em 0 .8em;
-    background: rgba(29, 58, 95, .05); border: 1px solid var(--acento-claro); border-radius: 4px;
+    background: color-mix(in srgb, var(--acento) 5%, transparent); border: 1px solid var(--acento-claro); border-radius: 4px;
 }
 .explorar-barra .boton-ligero { font-size: .85em; padding: .2em .55em; }
 .explorar-barra .boton-ligero:disabled { opacity: .45; cursor: default; border-color: var(--borde); }
@@ -215,7 +216,7 @@ sub, sup { line-height: 0; font-size: .78em; }
     border: 1px solid var(--acento); background: var(--acento); color: #fff;
 }
 .marca-clase.resumen { background: var(--papel); color: var(--suave); border-color: var(--borde); }
-.marca-clase:hover { box-shadow: 0 0 0 2px rgba(29, 58, 95, .2); }
+.marca-clase:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--acento) 20%, transparent); }
 .boton-curso { text-decoration: none; color: var(--acento); font-weight: 600; border-color: var(--acento); }
 .itinerario .porque { display: block; color: var(--suave); font-size: .85em; }
 
@@ -225,8 +226,8 @@ sub, sup { line-height: 0; font-size: .78em; }
 .propuestos h2 { font-family: "Playfair Display", serif; font-weight: normal; font-size: 1.2em; margin: .1em 0 .3em; color: var(--acento); }
 .propuestos ul { list-style: none; padding: 0; margin: 0; }
 .propuestos li { margin: .2em 0 .5em; padding: .3em .45em; border-radius: 4px; font-size: .92em; }
-.propuestos li.activo { background: rgba(29, 58, 95, .07); }
-.propuestos .propuesto { color: #1d5a8e; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(29, 90, 142, .35); text-underline-offset: .18em; }
+.propuestos li.activo { background: color-mix(in srgb, var(--acento) 7%, transparent); }
+.propuestos .propuesto { color: var(--color-enlace); cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-enlace) 35%, transparent); text-underline-offset: .18em; }
 .propuestos .porque { display: block; color: var(--suave); font-size: .9em; }
 .propuestos .acciones-propuesto { font-size: .85em; }
 .propuestos .acciones-propuesto a { color: var(--acento); }
@@ -256,7 +257,7 @@ details.grupo:not([open]) > summary.grupo-tit { margin-bottom: 0; }
 .pestanas button.activa { color: var(--acento); font-weight: 600; background: var(--papel);
     border-color: var(--acento-claro); border-bottom: 1px solid var(--papel); }
 .cuenta-pestana:not(:empty) { display: inline-block; min-width: 1.4em; padding: 0 .35em; border-radius: 8px; font-size: .8em;
-    background: rgba(29, 58, 95, .1); color: var(--acento); font-weight: 600; }
+    background: color-mix(in srgb, var(--acento) 10%, transparent); color: var(--acento); font-weight: 600; }
 .hoja[hidden] { display: none !important; }
 /* En sus pestañas, el itinerario y los propuestos ya no necesitan separador ni título */
 .itinerario, .propuestos { margin-top: 0; border-top: none; padding-top: 0; }

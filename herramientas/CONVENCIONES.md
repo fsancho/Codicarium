@@ -22,10 +22,19 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - **Nunca** se escribe en un fichero del sistema algo propio de un libro (rutas como `Julia/IALib`, el título, el
   autor…): se lee de `libro.toml` (`carpeta_codigo`, `dato`; en el navegador, `window.LIBRO` de `md/tema.js`, que
   escribe `herramientas/configuracion/aplicar.jl`). En `piezas.json`, `{librerias}`, `{practicas}`, `{proyectos}`.
-- Un libro que necesita SCRIPTS PROPIOS en sus páginas (p. ej. los widgets de otro proyecto) no toca `md/tema.js`: los
-  declara en `libro.toml`, `[web] scripts = ["md/…/x.js"]` (rutas desde la raíz; página «Configuración» del panel), y
-  tras «Aplicar la configuración del libro» `tema.js` los carga en todas las páginas, después de los del sistema y
-  antes de markdeep.
+- Un libro PERSONALIZA el sistema sin tocar sus ficheros: un fichero es del sistema o del libro, nunca de los dos (qué
+  va en cada sitio: `diseno/DIVISION.md`, en el repositorio del sistema). Si un libro necesita editar un fichero del
+  sistema para ser distinto, falta un punto de personalización: se añade al sistema.
+- Los ficheros PROPIOS de las páginas de un libro (sus estilos, sus scripts, los widgets de otro proyecto con sus letras)
+  van en `md/libro/`, que el sistema no toca (`excluir` de `sistema.toml`), nunca sueltos en `md/`.
+- **Scripts propios**: `libro.toml`, `[web] scripts = ["md/libro/x.js"]` (rutas desde la raíz; página «Configuración»
+  del panel); tras «Aplicar la configuración del libro», `tema.js` los carga en todas las páginas, después de los del
+  sistema y antes de markdeep.
+- **Aspecto propio**: el color de acento, en `[estilo] acento` (y `acento_suave`); lo demás, con hojas de estilo propias,
+  `[web] estilos = ["md/libro/estilo.css"]`, que `tema.js` carga en todas las páginas DESPUÉS de las del sistema (y
+  mantiene las últimas aunque un componente cargue la suya más tarde). Pueden redefinir las variables de `:root` de
+  `md/newsmag2.css` (`--acento`, `--color-enlace`, los colores de cada tipo de bloque `!!!`, los anchos) o cualquier
+  regla. Por eso los CSS del sistema no llevan colores fijos del acento: `var(--acento)`, `var(--color-enlace)`.
 - Si las páginas usan OTRO SERVIDOR (p. ej. la aplicación de otro proyecto que calcula sus widgets), el lector no tiene
   que arrancar dos cosas: el libro lo declara en `libro.toml` como SERVIDOR ACOMPAÑANTE (`[[servidores]]`: nombre,
   carpeta, orden, entorno, dirección de salud y qué lleva el paquete; explicación en `Julia/Servidor/src/acompanantes.jl`;
@@ -86,7 +95,7 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 
 - **Patrón librería + prácticas**: las librerías en la carpeta `[codigo] librerias` de `libro.toml` (se cargan entre sí
   sin ruta: `include("Otra.jl")`); las prácticas en `<practicas>/<carpeta del capítulo>/` (MISMO nombre que en
-  `Temas/`), y las cargan con ruta relativa (`include("../../Libreria/Search.jl")`, según la carpeta).
+  `Temas/`), y las cargan con ruta relativa (`include("../../Libreria/Busqueda.jl")`, según la carpeta).
 - **Librerías en subcarpetas** (p. ej. un paquete traído de otro proyecto, `Libreria/Paquete/src/…`): arriba, un
   fichero de ENTRADA (`Libreria/Paquete.jl`, con `include(joinpath(@__DIR__, "Paquete", "src", "Paquete.jl"))` y
   `using .Paquete`) que es lo que cargan páginas y prácticas. La ayuda emergente, las huellas del panel y la búsqueda

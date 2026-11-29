@@ -22,7 +22,7 @@ if (!navegador) { console.error('No encuentro Chrome: indica su ruta en la varia
 
 const PUERTO = 9371;
 const chrome = spawn(navegador, ['--headless=new', `--remote-debugging-port=${PUERTO}`, '--allow-file-access-from-files',
-  '--user-data-dir=' + join(process.env.TEMP || process.env.TMPDIR || '/tmp', 'iaic-anclas'), 'about:blank']);
+  '--user-data-dir=' + join(process.env.TEMP || process.env.TMPDIR || '/tmp', 'libro-anclas'), 'about:blank']);
 const espera = ms => new Promise(r => setTimeout(r, ms));
 let tabs = null;
 for (let i = 0; i < 40 && !tabs; i++) {

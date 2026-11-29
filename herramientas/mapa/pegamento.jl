@@ -62,8 +62,10 @@ Itinerario de ejemplo: objetivos «Red bayesiana» y «DBSCAN»; secciones: 1. I
 
 # Instrucciones. Ronda 2 (19-11-2026), tras la evaluación de la ronda 1 (evaluacion_pegamento/EVALUACION.md):
 # tramos independientes (no inventar relaciones), precisión, y estilo sin plantillas ni cursivas sueltas.
-const INSTRUCCIONES = """
-Eres el editor de un libro de texto universitario de Inteligencia Artificial, escrito en español. A partir de un
+# El libro, para presentárselo al modelo («de un libro de texto universitario («Título»)…»; libro.toml)
+const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", ""); isempty(t) ? "" : " («$t»)" end
+const INSTRUCCIONES = replace("""
+Eres el editor de un libro de texto universitario{libro}, escrito en español. A partir de un
 ITINERARIO (unos conceptos objetivo y las secciones del libro que llevan hasta ellos, en orden de estudio) se monta
 un curso con las secciones originales del libro. Tu tarea es escribir SOLO los textos de enlace:
 
@@ -96,7 +98,7 @@ Reglas obligatorias:
   «viene_de»...): son instrucciones para ti, no vocabulario para el lector. Puedes hablar de «dos partes» o «dos
   caminos».
 - Nombra las secciones por lo que tratan, no por su título literal ni con la fórmula «la sección X».
-- Nombra los capítulos por su nombre («el capítulo de Espacios de Estados»), nunca por un número.
+- Nombra los capítulos por su nombre («el capítulo de» y su título), nunca por un número.
 
 Si los datos traen «hilo», el itinerario se ofrece con ese título y esa descripción: es la razón por la que se han
 reunido sus objetivos, y manda sobre «tramos».
@@ -107,7 +109,7 @@ reunido sus objetivos, y manda sobre «tramos».
 - Si «hilo» trae «proyecto», el itinerario es lo que hay que estudiar antes de ese proyecto: la introducción lo dice
   (con el título del proyecto) y el cierre recuerda qué piezas de lo visto se usarán en él, según su «planteamiento».
   No des pistas de cómo resolverlo ni detalles que no estén en el planteamiento.
-""" * EJEMPLO_ESTILO
+""", "{libro}" => DEL_LIBRO) * EJEMPLO_ESTILO
 
 # (n_palabras, no «palabras»: ese nombre ya lo usa Prob.jl, que carga LLM.jl, y devuelve la lista de palabras)
 n_palabras(t) = length(split(strip(String(t))))

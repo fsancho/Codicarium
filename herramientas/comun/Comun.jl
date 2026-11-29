@@ -7,7 +7,7 @@ módulo propio que hace `using ..Comun` (o `using .Comun` tras incluirlo), así 
 proceso sin que choquen sus nombres. Aquí está lo que todas comparten:
 
   - la configuración del libro (`configuracion_libro`, `dato`, `carpeta_codigo`, `incluidos`, `ficheros_julia`…,
-    de Julia/Servidor/src/configuracion.jl) y `carpeta_relativa` (la carpeta del código como «Julia/IALib»);
+    de Julia/Servidor/src/configuracion.jl) y `carpeta_relativa` (la carpeta del código como «Julia/Librerias»);
   - JSON IGUAL que el de las herramientas de Python a las que sustituyen (`leer_json`, `json_texto`): mismo orden de
     las claves, mismos separadores, mismos escapes y mismos números, para que migrar una herramienta no cambie ni un
     byte de los registros (`*.json`) ni de sus copias (`*.js`);
@@ -36,7 +36,7 @@ const RAIZ_SISTEMA = rstrip(normpath(joinpath(@__DIR__, "..", "..")), ['\\', '/'
 """
     carpeta_relativa(raiz, clave = "librerias") -> String
 
-La carpeta del código según libro.toml, RELATIVA a la raíz y con «/» («Julia/IALib»), como `carpeta_codigo` de
+La carpeta del código según libro.toml, RELATIVA a la raíz y con «/» («Julia/Librerias»), como `carpeta_codigo` de
 herramientas/configuracion/libro.py.
 """
 carpeta_relativa(raiz, clave = "librerias") =

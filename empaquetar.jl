@@ -4,16 +4,16 @@ empaquetar.jl — genera el paquete de prácticas que se descargan los alumnos
     julia empaquetar.jl               (desde la raíz del libro)
 
 Escribe, en la carpeta descargas/ (que se publica con la web):
-  · IAJulia-practicas.zip   el paquete (siempre con este nombre: el enlace de la web no cambia)
+  · <clave>-practicas.zip  el paquete (<clave> = nombre_clave de libro.toml) (siempre con este nombre: el enlace de la web no cambia)
   · version.json         {"paquete": "AAAA-MM-DDTHH:MM"}: la fecha del paquete publicado
 
-El zip contiene una carpeta IAJulia/ con:
+El zip contiene una carpeta <clave>/ con:
   · Project.toml y Manifest.toml (el entorno del libro) y llm.toml.ejemplo (la plantilla de
     la configuración del modelo de lenguaje; el llm.toml de cada uno, con su clave, nunca)
   · arrancar.bat / arrancar.sh (arrancan el servidor), LEEME.txt y mis_practicas/
   · Julia/, salvo: las carpetas _antiguos, las páginas .html (están en la web), los .zip de
-    MNIST (van los CSV, que el zip ya comprime), el Manifest del servidor (se genera al arrancar)
-    y guardar_resultados.jl (solo lo usa el profesor), ni Julia/Guias (son páginas, con sus figuras)
+    las carpetas datasets (van sus CSV, que el zip ya comprime), el Manifest del servidor (se genera al arrancar)
+    y guardar_resultados.jl (solo lo usa el profesor)
   · Julia/Servidor/VERSION, con la fecha del paquete: el servidor la comunica a las páginas,
     que avisan al alumno si en la web hay un paquete más nuevo (md/ejecutable.js)
 
@@ -21,7 +21,7 @@ Y la carpeta de cada SERVIDOR ACOMPAÑANTE de libro.toml que diga qué lleva el 
 con `orden`, lo prepara él mismo (se ejecuta en su carpeta; {destino} = su carpeta dentro del paquete); con `copiar`, se
 copian esas rutas de su carpeta (sin .git, _antiguos ni _to_delete). arrancar.jl lo lanza igual que en el libro.
 
-No se incluye nada más de la raíz (Temas, Compl, examenes, archivar, notas de trabajo...).
+No se incluye nada más de la raíz (Temas, notas de trabajo...).
 Repetirlo cada vez que cambie una librería, un ejemplo o un dataset, y publicar descargas/.
 =#
 
@@ -43,7 +43,7 @@ const CLAVE = dato(CONFIGURACION, "libro", "nombre_clave")
 const LIBRERIAS = relpath(carpeta_codigo(RAIZ, "librerias"), RAIZ) |> x -> replace(x, '\\' => '/')
 const PRACTICAS = relpath(carpeta_codigo(RAIZ, "practicas"), RAIZ) |> x -> replace(x, '\\' => '/')
 const LIBRERIA_EJEMPLO = let libs = isdir(carpeta_codigo(RAIZ)) ? sort(filter(f -> endswith(f, ".jl"), readdir(carpeta_codigo(RAIZ)))) : String[]
-    "Search.jl" in libs ? "Search.jl" : isempty(libs) ? "Libreria.jl" : first(libs)
+    isempty(libs) ? "Libreria.jl" : first(libs)
 end
 const INSTRUCCIONES = isfile(joinpath(RAIZ, "Julia", "empieza.html")) ? WEB_CURSO * "Julia/empieza.html" : WEB_CURSO
 const USA_LLM = isfile(joinpath(carpeta_codigo(RAIZ), "LLM.jl"))
@@ -55,8 +55,7 @@ function excluir(rel)
     partes = splitpath(rel)
     return "_antiguos" in partes ||
            endswith(rel, ".html") || endswith(rel, ".salidas.js") ||        # las páginas están en la web
-           startswith(rel, joinpath("Julia", "Guias")) ||                    # las guías y sus figuras, también
-           ("datasets" in partes && endswith(rel, ".zip")) ||               # van los CSV de MNIST
+           ("datasets" in partes && endswith(rel, ".zip")) ||               # van los CSV (el zip ya los comprime)
            rel == joinpath("Julia", "Servidor", "Manifest.toml") ||
            rel == joinpath("Julia", "Servidor", "guardar_resultados.jl") ||
            basename(rel) in ("desktop.ini", ".DS_Store", "Thumbs.db") ||

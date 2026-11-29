@@ -4,7 +4,7 @@ nuevo_curso.jl — crea el esqueleto de un curso nuevo que usa el libro
 
     julia --project=Julia/Servidor herramientas/cursos/nuevo_curso.jl <id> ["Título del curso"] ["CORTO"]
 
-    p. ej.:  … nuevo_curso.jl svrai-2026-27 "Sistemas Inteligentes" "SVRAI 26/27"
+    p. ej.:  … nuevo_curso.jl asig-2026-27 "Asignatura" "ASIG 26/27"
 
 Crea Cursos/<id>/ con:
   - curso.json: los datos del curso con valores de ejemplo y un itinerario de ejemplo (TODO el libro, bloque a bloque,
@@ -33,7 +33,7 @@ carpeta ya existe.
 """
 function crear(raiz, id, titulo = "Título del curso", corto = uppercase(id); io = stdout)
     occursin(r"^[a-z0-9][a-z0-9-]*$", id) ||
-        throw(ErrorCurso("El id \"$id\" no vale: solo minúsculas, cifras y guiones (p. ej. svrai-2026-27)."))
+        throw(ErrorCurso("El id \"$id\" no vale: solo minúsculas, cifras y guiones (p. ej. asig-2026-27)."))
     carpeta = joinpath("Cursos", id)                        # (como os.path.join de Python: con «\» en Windows)
     ispath(joinpath(raiz, carpeta)) && throw(ErrorCurso("$carpeta ya existe: no se toca nada."))
 

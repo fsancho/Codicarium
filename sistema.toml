@@ -18,6 +18,9 @@
 #   - los registros y resultados de las herramientas (huellas, preguntas, usos, evaluaciones…)
 #   - md/ayuda_julia.js y md/asistente_indice.js: se derivan de las librerías y del texto de cada libro
 #   - herramientas/libro/: las herramientas PROPIAS de un libro (las que solo tienen sentido para él)
+#   - md/libro/: los ficheros PROPIOS de las páginas de un libro (sus estilos y scripts —[web] estilos y scripts de
+#     libro.toml—, los widgets de otro proyecto, sus letras…)
+# Qué es de cada capa y por qué: diseno/DIVISION.md (en el repositorio del sistema).
 
 [sistema]
 # El NOMBRE del sistema (provisional): este es el único sitio donde se escribe; lo que lo necesite (p. ej. el LEEME de
@@ -46,6 +49,8 @@ excluir = [
     "herramientas/sistema_instalado.json",
     # (las herramientas propias de cada libro)
     "herramientas/libro/*",
+    # (los ficheros propios de las páginas de cada libro: estilos, scripts, letras…)
+    "md/libro/*",
     # (registros y resultados de las herramientas)
     "herramientas/asistente/preguntas/*", "herramientas/asistente/usos.json", "herramientas/asistente/banco.json",
     "herramientas/asistente/evaluacion/*",
@@ -58,4 +63,4 @@ excluir = [
 # no cuentan como cambios al actualizar el sistema de un libro, y después se reescriben con la suya.
 [sistema.lineas_del_libro]
 "md/tema.js" = '^var LIBRO = \{'
-"Mapa/index.html" = '^\s*<p class="licencia">'
+"Mapa/index.html" = '^\s*<p class="licencia">|^<style id="estilo-libro">'

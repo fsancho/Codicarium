@@ -31,8 +31,10 @@ const MAX_DOC = 600                          # caracteres del docstring de cada 
 # Los conceptos que se «usan» para algo (los de tipo definición, idea, teorema o propiedad, no)
 const TIPOS_CONCEPTO = Set(["algoritmo", "tecnica", "modelo", "problema", "herramienta", "metrica"])
 
-const INSTRUCCIONES = raw"""
-Eres el editor de un libro universitario de Inteligencia Artificial en español, con librerías propias en Julia. El libro
+# El libro, para presentárselo al modelo («de un libro de texto universitario («Título»)…»; libro.toml)
+const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", ""); isempty(t) ? "" : " («$t»)" end
+const INSTRUCCIONES = replace(raw"""
+Eres el editor de un libro universitario{libro} en español, con librerías propias en Julia. El libro
 tiene un buscador por palabras para sus lectores. Los lectores preguntan con las palabras de SU problema («quiero el
 camino más corto en un laberinto», «agrupar clientes sin etiquetas»), pero el libro habla con las del método («A*»,
 «búsqueda heurística», «k-medias»), y el buscador no los une.
@@ -50,7 +52,7 @@ Reglas obligatorias:
   así: para qué sirve en la práctica y dentro de qué tarea se usa.
 - Sin fórmulas, sin código, sin listas, sin comillas y sin valoraciones («potente», «fundamental»). No empieces con
   «Sirve para» en todos: varía. Escribe en español.
-"""
+""", "{libro}" => DEL_LIBRO)
 
 leer_usos() = isfile(USOS) ? Dict{String, Any}(JSON.parsefile(USOS)) : Dict{String, Any}()
 function guardar_usos(u)

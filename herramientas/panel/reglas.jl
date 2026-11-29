@@ -24,7 +24,7 @@ accion_revisar(pagina, rotulo = "Revisar →") = Dict{String, Any}("enlace" => "
 accion_confirmar(clave) = Dict{String, Any}("confirmar" => clave, "rotulo" => "✓ Sigue valiendo")
 problema(texto, estado, accion = nothing) = Dict{String, Any}("texto" => texto, "estado" => estado, "accion" => accion)
 
-# ── Comodines en rutas: «Julia/IALib/*.jl», «Temas/*/index.html» (un * por tramo; sin ..) ──
+# ── Comodines en rutas: «Julia/Librerias/*.jl», «Temas/*/index.html» (un * por tramo; sin ..) ──
 function expandir(patron)
     tramos = split(patron, '/')
     rutas = [RAIZ]

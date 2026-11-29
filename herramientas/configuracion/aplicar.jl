@@ -5,11 +5,11 @@ PLAN_SISTEMA_JULIA.md, F1: hace lo mismo que aplicar.py)
 Casi todo lee libro.toml al arrancar (el servidor del libro, el paquete, las herramientas), pero algunas cosas tienen que
 estar escritas en ficheros que el navegador carga tal cual, antes de poder leer nada:
 
-  - md/tema.js:  var LIBRO = {titulo, librerias, clave, autor, anio, licencias…, scripts}: la barra superior y el pie de
-                 licencia de todas las páginas, la carpeta de las librerías (ayuda y bloques ejecutables), el nombre del
-                 paquete y los scripts propios del libro
+  - md/tema.js:  var LIBRO = {titulo, librerias, clave, autor, anio, licencias…, acento, scripts, estilos}: la barra
+                 superior y el pie de licencia de todas las páginas, la carpeta de las librerías (ayuda y bloques
+                 ejecutables), el nombre del paquete, el color de acento y los scripts y estilos propios del libro
   - index.html:  el «# título», el subtítulo, el autor (con su enlace) y la afiliación de la portada
-  - Mapa/index.html: la línea de licencia de su ventana de ayuda (el mapa no carga md/tema.js)
+  - Mapa/index.html: la línea de licencia de su ventana de ayuda y la del color de acento (el mapa no carga md/tema.js)
 
     julia --project=Julia/Servidor herramientas/configuracion/aplicar.jl              escribe lo que no coincida
     julia --project=Julia/Servidor herramientas/configuracion/aplicar.jl --comprobar  solo dice qué no coincide (código 1)
@@ -23,6 +23,15 @@ module Aplicar
 using Main.Comun
 
 js(s) = replace(string(s), "\\" => "\\\\", "'" => "\\'")
+
+"""
+    color_css(s) -> String
+
+Un color CSS sencillo (`#1d3a5f`, `rebeccapurple`, `rgb(…)`, `hsl(…)`), o "" si no lo es: lo que no pase, no se escribe en
+ninguna hoja de estilo (EditarConfiguracion valida con el mismo patrón).
+"""
+const PATRON_COLOR = raw"^(#[0-9A-Fa-f]{3,8}|[a-z]{3,20}|(rgb|rgba|hsl|hsla)\([0-9.,%/ deg]+\))$"
+color_css(s) = (s = strip(string(s)); occursin(Regex(PATRON_COLOR), s) ? String(s) : "")
 
 "El enlace de una licencia Creative Commons («CC BY-NC-SA 4.0» → creativecommons.org/…/deed.es); otra, ninguno."
 function url_licencia(nombre, idioma)
@@ -47,10 +56,20 @@ function lineas_esperadas(raiz)
     campos = ["titulo" => titulo, "librerias" => carpeta_relativa(raiz, "librerias"), "clave" => d("libro", "nombre_clave"),
               "autor" => autor, "anio" => anio, "licencia_textos" => lic_textos,
               "licencia_textos_url" => url_licencia(lic_textos, idioma), "licencia_codigo" => lic_codigo]
-    # ([web] scripts: los scripts propios del libro, que tema.js carga en todas las páginas; sin ellos, la línea no los lleva)
-    scripts = [string(s) for s in (verdadero(dato(c, "web", "scripts")) ? dato(c, "web", "scripts") : []) if verdadero(s)]
-    linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in campos], ", ") *
-                  (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") * "};"
+    # ([web] scripts y estilos: los scripts y las hojas de estilo propios del libro —en md/libro/—, que tema.js carga en
+    # todas las páginas, tras los del sistema; sin ellos, la línea no los lleva)
+    lista(k) = [string(s) for s in (verdadero(dato(c, "web", k)) ? dato(c, "web", k) : []) if verdadero(s)]
+    scripts, estilos = lista("scripts"), lista("estilos")
+    # ([estilo]: el color de acento; solo colores CSS sencillos, que van tal cual a una hoja de estilo)
+    acento, suave = color_css(d("estilo", "acento")), color_css(d("estilo", "acento_suave"))
+    !isempty(acento) && isempty(suave) && (suave = "color-mix(in srgb, $acento 30%, white)")
+    opcionales = [k => v for (k, v) in ("acento" => acento, "acento_suave" => suave) if !isempty(v)]
+    linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
+                  (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *
+                  (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") * "};"
+    # El mapa no carga md/tema.js: su color, en una línea <style> (vacía si el libro usa el del sistema)
+    estilo_mapa = "<style id=\"estilo-libro\">" *
+                  (isempty(acento) ? "" : "html:root { --acento: $acento; --acento-claro: $suave; --acento-suave: $suave; }") * "</style>"
     derechos = (!isempty(anio) || !isempty(autor)) ? "© " * join(filter(!isempty, [anio, autor]), " ") * " · " : ""
     u = url_licencia(lic_textos, idioma)
     textos = isempty(u) ? lic_textos : "<a href=\"$u\" rel=\"license\">$lic_textos</a>"
@@ -59,6 +78,7 @@ function lineas_esperadas(raiz)
     cambios = Any[
         ("md/tema.js", r"^var LIBRO = \{titulo: .*\};$", linea_libro, "datos del libro para las páginas (título, autor, licencias…)"),
         ("Mapa/index.html", r"^\s*<p class=\"licencia\">.*</p>\s*$", pie_mapa, "pie de licencia del mapa"),
+        ("Mapa/index.html", r"^<style id=\"estilo-libro\">.*</style>\s*$", estilo_mapa, "color de acento del mapa"),
         ("index.html", r"^# .*$", "# $titulo", "título de la portada")]
     if !isempty(subtitulo)
         push!(cambios, ("index.html", r"^<div class=\"portada-sub\">(?!Dpto)(?!.*afiliacion).*</div>\s*$",

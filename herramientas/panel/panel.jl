@@ -253,7 +253,7 @@ function estado_derivadas()
                  Dict("preparada" => fecha(mtime(marca)),
                       "aviso" => ultimo_commit > mtime(marca) ? "hay commits posteriores a la última publicación preparada" : ""))
 end
-librerias() = ficheros(IALIB, p -> endswith(p, ".jl"))
+librerias() = ficheros(CARPETA_LIBRERIAS, p -> endswith(p, ".jl"))
 
 # ── El estado: qué está desactualizado ──────────────────────────────────────────
 function estado()

@@ -30,8 +30,10 @@ const MODELO_POR_DEFECTO = dato(configuracion_libro(normpath(joinpath(@__DIR__, 
 const LONGITUD = (50, 150)                  # palabras por resumen
 const MAX_FUENTE = 9000                     # caracteres del texto de la sección que se le pasan
 
-const INSTRUCCIONES = raw"""
-Eres el editor de un libro de texto universitario de Inteligencia Artificial, escrito en español. Cuando un curso
+# El libro, para presentárselo al modelo («de un libro de texto universitario («Título»)…»; libro.toml)
+const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", ""); isempty(t) ? "" : " («$t»)" end
+const INSTRUCCIONES = replace(raw"""
+Eres el editor de un libro de texto universitario{libro}, escrito en español. Cuando un curso
 necesita un concepto como REQUISITO pero no estudia su sección entera, lo recuerda con un RESUMEN breve: lo mínimo para
 poder usarlo en lo que viene después.
 
@@ -52,7 +54,7 @@ Reglas obligatorias:
   «Se trata de», «Se refiere a», «Se entiende por» o «Consiste en». Entra directamente en la idea: con la propia
   definición formal, con lo que hace o permite, con el problema que resuelve o con su notación.
 - Escribe «satisfactible» (no «satisfacible»).
-"""
+""", "{libro}" => DEL_LIBRO)
 
 n_palabras(t) = length(split(strip(String(t))))
 

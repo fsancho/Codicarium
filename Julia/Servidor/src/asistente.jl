@@ -5,7 +5,7 @@ La página (md/asistente.js) busca en el índice del libro y manda aquí la preg
 mejor la responden (numerados). Este módulo pide a un modelo de lenguaje, con la configuración del propio alumno
 (su llm.toml: LLAMUS), una respuesta breve que use solo esos fragmentos y cite cada afirmación con su número.
 
-· LLM.jl (Julia/IALib) se carga la PRIMERA vez que se pregunta, no al arrancar el servidor.
+· LLM.jl (Julia/Servidor/llm) se carga la PRIMERA vez que se pregunta, no al arrancar el servidor.
 · El modelo: la variable de entorno IAJ_ASISTENTE_MODELO, si no el de libro.toml ([modelos] asistente) y si no el del llm.toml.
 · La política del libro (PLAN_ASISTENTE.md §5) va en las instrucciones: citar siempre, decir cuándo el libro no
   trata algo, y en los ejercicios y proyectos ayudar a plantearlos sin dar la solución completa.

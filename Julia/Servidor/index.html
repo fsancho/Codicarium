@@ -54,12 +54,12 @@ suma_hasta(10)
 ```
 ~~~~
 
-Con `Julia live repl`, el bloque se ejecuta **como en la consola de Julia**: expresión a expresión, y la salida muestra cada una tras `julia>` con su resultado (salvo si termina en `;`); un error se muestra en su expresión y no detiene las demás. Lo usa el apéndice [Programar en Julia](../../Temas/Programar_en_Julia/index.html). En todos los bloques valen las reglas de ámbito de la consola (y de VS Code): un bucle de primer nivel puede modificar una variable global.
+Con `Julia live repl`, el bloque se ejecuta **como en la consola de Julia**: expresión a expresión, y la salida muestra cada una tras `julia>` con su resultado (salvo si termina en `;`); un error se muestra en su expresión y no detiene las demás. En todos los bloques valen las reglas de ámbito de la consola (y de VS Code): un bucle de primer nivel puede modificar una variable global.
 
-La página indica en su primera línea, antes de `tema.js`, la carpeta donde se buscan los `include` (la de las librerías del libro, la de `[codigo] librerias` en `libro.toml`; en este ejemplo, `Julia/IALib`):
+La página indica en su primera línea, antes de `tema.js`, la carpeta donde se buscan los `include` (la de las librerías del libro, la de `[codigo] librerias` en `libro.toml`; en este ejemplo, `Julia/Librerias`):
 
 ```none
-<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/IALib'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 ```
 
 Para que se vean los resultados sin servidor, se guardan junto a la página (`index.html` → `index.salidas.js`, que se publica con ella):

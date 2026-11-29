@@ -1,6 +1,6 @@
 #=
 preparar_usb.jl — EL LIBRO EN UN USB: el paquete de prácticas con un Julia portable y todos sus paquetes ya instalados y
-compilados, para usar el libro (bloques ejecutables, servidores acompañantes como JuLIus…) en un ordenador ajeno —el de
+compilados, para usar el libro (bloques ejecutables, servidores acompañantes…) en un ordenador ajeno —el de
 una sala de clase— sin instalar nada en él.
 
     julia --project=Julia/Servidor herramientas/usb/preparar_usb.jl <carpeta> [--paginas]
@@ -59,7 +59,7 @@ function preparar_usb(destino; con_paginas = false)
     mkpath(destino)
     t0 = time()
 
-    # 1. El paquete de prácticas (y los acompañantes, como JuLIus)
+    # 1. El paquete de prácticas (y los servidores acompañantes)
     println("[1/5] El paquete de prácticas…")
     preparar_carpeta(destino)
 
@@ -92,7 +92,7 @@ function preparar_usb(destino; con_paginas = false)
                                                     "JULIA_CPU_TARGET" => CPU_GENERICO))
     foreach(k -> delete!(entorno, k), ("JULIA_PROJECT", "JULIA_LOAD_PATH"))
     proyectos = [destino, joinpath(destino, "Julia", "Servidor")]
-    for s in get(CONFIGURACION, "servidores", Any[])                  # los acompañantes con su propio entorno (JuLIus/web)
+    for s in get(CONFIGURACION, "servidores", Any[])                  # los acompañantes con su propio entorno
         s isa AbstractDict && haskey(s, "paquete") || continue
         carpeta = joinpath(destino, string(s["carpeta"]))
         for (d, _, fs) in walkdir(carpeta)

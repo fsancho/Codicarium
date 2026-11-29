@@ -208,20 +208,20 @@ details[open]:has(.ej)::details-content { max-height: none; overflow: visible; }
 .md .ej-explicacion {
     margin: .4em 0;
     padding: .5em .7em;
-    border-left: 3px solid #1d3a5f;
-    background: #f4f7fb;
+    border-left: 3px solid var(--acento, #1d3a5f);
+    background: color-mix(in srgb, var(--acento, #1d3a5f) 5%, white);
     font-size: .95em;
 }
 .md .ej-explicar {
     font: inherit;
     padding: .2em .7em;
-    border: 1px solid #1d3a5f;
+    border: 1px solid var(--acento, #1d3a5f);
     border-radius: 4px;
     background: #fff;
-    color: #1d3a5f;
+    color: var(--acento, #1d3a5f);
     cursor: pointer;
 }
-.md .ej-explicar:hover { background: #1d3a5f; color: #fff; }
+.md .ej-explicar:hover { background: var(--acento, #1d3a5f); color: #fff; }
 .md .ej-explicar-nota { color: #666; font-size: .88em; }
 .md .ej-explicacion pre.asis-firma {           /* el arreglo propuesto: un bloque de código visible */
     margin: .4em 0;
