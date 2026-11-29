@@ -38,7 +38,7 @@
   .lista { min-height: 2.6em; padding: .3em .5em; }
   .lista.encima { background: #eef4fb; outline: 2px dashed #9db6d3; outline-offset: -4px; }
   .vacia { color: var(--gris); font-size: .85em; padding: .5em; }
-  .cap { display: grid; grid-template-columns: 1.4em 2.2em 12em 1fr 1.4fr auto auto; gap: .5em; align-items: center;
+  .cap { display: grid; grid-template-columns: 1.4em 2.2em 12em 1fr 1.4fr auto 2.6em auto; gap: .5em; align-items: center;
          padding: .3em .2em; border-bottom: 1px solid #f0f1f4; background: #fff; }
   .cap:last-child { border-bottom: none; }
   .cap.arrastrando { opacity: .4; }
@@ -46,6 +46,7 @@
   .num { text-align: right; color: var(--acento); font-weight: bold; }
   .carpeta { font-family: Consolas, monospace; font-size: .8em; color: #556; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cap label { font-size: .78em; color: var(--gris); white-space: nowrap; }
+  .cap .letra { width: 2.4em; text-align: center; }
   .cap .botones { display: flex; gap: .2em; }
   #sueltas .cap { grid-template-columns: 1.4em 14em 1fr auto; }
   #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
@@ -118,7 +119,7 @@ function pintar() {
     <div class="parte ${p.banda ? 'banda' : ''}" data-parte="${i}">
       <div class="parte-cab">
         <input type="text" value="${esc(p.titulo)}" data-campo="titulo" data-parte="${i}" aria-label="Título de la parte">
-        ${i === 0 ? `<label><input type="checkbox" data-campo="banda" ${p.banda ? 'checked' : ''}> franja a todo el ancho</label>` : ''}
+        ${i === 0 || (i > 0 && i === INDICE.partes.length - 1) ? `<label><input type="checkbox" data-campo="banda" ${p.banda ? 'checked' : ''}> franja a todo el ancho</label>` : ''}
         <span class="botones">
           <button class="mini" data-mover-parte="-1" ${i === 0 ? 'disabled' : ''} title="Subir la parte">↑</button>
           <button class="mini" data-mover-parte="1" ${i === INDICE.partes.length - 1 ? 'disabled' : ''} title="Bajar la parte">↓</button>
@@ -127,13 +128,14 @@ function pintar() {
       </div>
       <div class="lista" data-lista="${i}">
         ${p.capitulos.length ? p.capitulos.map((c, j) => {
-          const num = c.numerado ? ++n : '';
+          const num = c.letra ? c.letra : c.numerado ? ++n : '';   // (un apéndice lleva su letra y no cuenta)
           return `<div class="cap" draggable="true" data-parte="${i}" data-cap="${j}">
             <span class="asa" title="Arrastrar">⠿</span><span class="num">${num}</span>
             <span class="carpeta" title="Temas/${esc(c.carpeta)}/ · página: ${esc(CARPETAS[c.carpeta] || '¡no existe!')}">${esc(c.carpeta)}</span>
             <input type="text" value="${esc(c.titulo)}" data-campo="titulo" aria-label="Título en la tarjeta">
             <input type="text" class="desc" value="${esc(c.descripcion)}" data-campo="descripcion" aria-label="Descripción en la tarjeta" placeholder="descripción">
             <label><input type="checkbox" data-campo="numerado" ${c.numerado ? 'checked' : ''}> número</label>
+            <input type="text" class="letra" size="2" maxlength="2" value="${esc(c.letra || '')}" data-campo="letra" placeholder="A" title="Letra de apéndice (A, B…): sustituye al número y no cuenta en la numeración" aria-label="Letra de apéndice">
             <span class="botones">
               <button class="mini" data-mover="-1" title="Subir">↑</button><button class="mini" data-mover="1" title="Bajar">↓</button>
               <button class="mini" data-sacar title="Sacarlo del índice (no se borra nada)">✕</button>
@@ -168,6 +170,7 @@ $('partes').addEventListener('input', e => {
   } else {
     const c = capituloDe(t);
     c[campo] = t.type === 'checkbox' ? t.checked : t.value;
+    if (campo === 'letra') { c.letra = t.value.trim().toUpperCase(); if (!c.letra) delete c.letra; pintar(); return; }
     if (campo === 'numerado') { pintar(); return; }
   }
   contar();
@@ -179,7 +182,7 @@ $('partes').addEventListener('click', e => {
   if (b.dataset.moverParte) {
     const k = i + +b.dataset.moverParte;
     [INDICE.partes[i], INDICE.partes[k]] = [INDICE.partes[k], INDICE.partes[i]];
-    INDICE.partes.forEach((p, x) => { if (x > 0) delete p.banda; });          // (solo la primera puede ser franja)
+    INDICE.partes.forEach((p, x) => { if (x > 0 && x < INDICE.partes.length - 1) delete p.banda; });   // (solo la primera y la última pueden ser franja)
   } else if (b.hasAttribute('data-quitar-parte')) {
     INDICE.partes.splice(i, 1);
   } else if (b.dataset.mover) {

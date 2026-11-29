@@ -35,8 +35,8 @@ nombres_de_julia() = Set(string(n) for m in (Base, Core, LinearAlgebra, Random, 
 function paginas(raiz)
     temas = joinpath(raiz, "Temas")
     ps = isdir(temas) ? sort(["Temas" * SEP * d * SEP * "index.html" for d in readdir(temas) if !startswith(d, ".") && isfile(joinpath(temas, d, "index.html"))]) : String[]
-    append!(ps, [replace(p, '/' => SEP) for p in ("index.html", "Julia/index.html", "Julia/empieza.html", "Julia/Guias/Julia.html",
-                                                  "Julia/Guias/Plots.html", "Julia/Proyectos/index.html", "Compl/Ejercicios/index.html")])
+    append!(ps, [replace(p, '/' => SEP) for p in ("index.html", "Julia/index.html", "Julia/empieza.html",
+                                                  "Julia/Proyectos/index.html", "Compl/Ejercicios/index.html")])
     return [p for p in ps if isfile(joinpath(raiz, p))]   # (otro libro puede no tener alguna)
 end
 

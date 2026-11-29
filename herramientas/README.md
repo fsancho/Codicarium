@@ -140,7 +140,9 @@ y crea cursos nuevos; al guardar, actualiza el registro y el manifiesto.
 El orden de las partes y de los capítulos está en `Temas/indice.json`; `julia --project=Julia/Servidor herramientas/indice/indice.jl` escribe con
 él la sección «Contenido» de la portada (las tarjetas, con los números de los capítulos). Lo normal es cambiarlo en la
 página «Índice» del panel (arrastrando), que lo guarda, reescribe la portada y pone al día el mapa y los cursos. Un
-capítulo nuevo (una carpeta de `Temas/` con su `index.html`) aparece allí como «fuera del índice».
+capítulo nuevo (una carpeta de `Temas/` con su `index.html`) aparece allí como «fuera del índice». La primera y la
+última parte pueden ser franjas a todo el ancho (introducción; epílogo y apéndices), y un capítulo con `"letra"` (A, B…)
+es un apéndice: lleva su letra en vez de un número y no cuenta en la numeración.
 
 ## Sistema y contenido; un libro nuevo
 

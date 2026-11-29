@@ -127,7 +127,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 ## 6. El índice, el mapa de conceptos y los cursos
 
 - **Índice**: `Temas/indice.json`; la sección «Contenido» de la portada se genera de él (no se editan esas tarjetas
-  a mano). Un capítulo nuevo se añade en la página «Índice» del panel (aparece como «fuera del índice»).
+  a mano). Un capítulo nuevo se añade en la página «Índice» del panel (aparece como «fuera del índice»). La primera parte
+  puede ser una franja a todo el ancho encima de las demás (una introducción) y la última, una franja debajo (un epílogo y
+  los apéndices). Un capítulo con `"numerado": false` no lleva número; uno con `"letra": "A"` es un APÉNDICE: lleva la
+  letra, no cuenta en la numeración y su página dice «Apéndice A» encima del título.
 - **Mapa de conceptos** (`Mapa/conceptos.json`): un concepto es una idea con nombre que el libro EXPLICA, definida en
   UNA sección; si otra la usa, es una APARICIÓN. Requisitos solo DIRECTOS, con su fuerza (`necesario` o `recomendable`)
   y su porqué. Criterios completos en `herramientas/mapa/README.md`. Los propone un modelo sección a sección (tarea

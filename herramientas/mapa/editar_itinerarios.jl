@@ -75,6 +75,7 @@ function catalogo(raiz, orden)
         entrada = objeto("id" => strip(texto_python(get(e, "id", ""))), "titulo" => strip(texto_python(get(e, "titulo", ""))),
                          "descripcion" => strip(texto_python(get(e, "descripcion", ""))), "enlace" => strip(texto_python(get(e, "enlace", ""))))
         verdadero(get(e, "curso", nothing)) && (entrada["curso"] = strip(texto_python(e["curso"])))
+        verdadero(get(e, "grupo", nothing)) && (entrada["grupo"] = strip(texto_python(e["grupo"])))
         occursin(ID_VALIDO, entrada["id"]) || falla("id no válido: minúsculas, cifras y guiones (p. ej. busqueda-refuerzo)")
         isempty(entrada["titulo"]) && falla("falta el título")
         validar_enlace(raiz, entrada["enlace"])
@@ -82,6 +83,11 @@ function catalogo(raiz, orden)
         k = findfirst(x -> x["id"] == original, lista)
         any(i -> i != k && lista[i]["id"] == entrada["id"], eachindex(lista)) &&
             falla("ya hay otro itinerario con el id «$(entrada["id"])»")
+        if k !== nothing                     # el formulario del panel no envía curso ni grupo: se conservan los de antes
+            for c in ("curso", "grupo")
+                !haskey(entrada, c) && haskey(lista[k], c) && (entrada[c] = lista[k][c])
+            end
+        end
         k === nothing ? push!(lista, entrada) : (lista[k] = entrada)
     elseif accion == "borrar"
         id = campo(orden, "id")

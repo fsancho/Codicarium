@@ -17,8 +17,9 @@ Formato de indice.json:
     {"partes": [{"titulo": "Parte I · …", "banda": false,
                  "capitulos": [{"carpeta": "Logica_Proposicional", "titulo": "Lógica Proposicional",
                                 "descripcion": "…", "numerado": true}, …]}, …]}
-«banda»: true = la parte se muestra como franja a todo el ancho, encima de las demás (p. ej. una introducción); solo
-la primera puede serlo. Un capítulo es una carpeta de Temas/ con su index.html. Desde el panel: `Indice.leer(raiz)`,
+«banda»: true = la parte se muestra como franja a todo el ancho, encima de las demás (p. ej. una introducción) o, si es
+la última, debajo (p. ej. un epílogo y los apéndices); solo pueden serlo la primera y la última. Un capítulo con
+"letra" (p. ej. "A") es un apéndice: lleva esa letra en lugar de un número y no cuenta en la numeración. Un capítulo es una carpeta de Temas/ con su index.html. Desde el panel: `Indice.leer(raiz)`,
 `Indice.guardar(raiz, indice)`, `Indice.escribir_portada(raiz)`.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
@@ -69,7 +70,7 @@ function validar(indice)
         titulo = String(strip(texto_python(get(p, "titulo", ""))))
         (isempty(titulo) || occursin('<', titulo) || occursin('\n', titulo)) && throw(ErrorIndice("la parte $i necesita un título (sin HTML)"))
         banda = get(p, "banda", false) === true
-        banda && i > 1 && throw(ErrorIndice("«$titulo»: solo la PRIMERA parte puede ser una franja"))
+        banda && 1 < i < length(indice["partes"]) && throw(ErrorIndice("«$titulo»: solo la PRIMERA y la ÚLTIMA parte pueden ser una franja"))
         caps = Any[]
         for c in get(p, "capitulos", [])
             carpeta = String(strip(texto_python(get(c, "carpeta", ""))))
@@ -82,8 +83,14 @@ function validar(indice)
                 (occursin('\n', x) || occursin(r"</?(a|span|div)\b", x)) &&
                     throw(ErrorIndice("$carpeta: el título y la descripción van sin saltos de línea ni etiquetas a/span/div"))
             end
-            push!(caps, objeto("carpeta" => carpeta, "titulo" => tit, "descripcion" => desc,
-                               "numerado" => get(c, "numerado", true) !== false))
+            cap = objeto("carpeta" => carpeta, "titulo" => tit, "descripcion" => desc,
+                         "numerado" => get(c, "numerado", true) !== false)
+            letra = String(strip(texto_python(something(get(c, "letra", ""), ""))))
+            if !isempty(letra)
+                occursin(r"^[A-Z]{1,2}$", letra) || throw(ErrorIndice("$carpeta: la letra de un apéndice es una o dos mayúsculas («$letra»)"))
+                cap["letra"] = letra
+            end
+            push!(caps, cap)
         end
         push!(partes, banda ? objeto("titulo" => titulo, "banda" => true, "capitulos" => caps) :
                               objeto("titulo" => titulo, "capitulos" => caps))
@@ -104,7 +111,9 @@ function html_contenido(indice, nl = "\n")
     n = 0
     function tarjeta(c)
         num = ""
-        if verdadero(get(c, "numerado", true))
+        if verdadero(get(c, "letra", nothing))
+            num = c["letra"]                            # un apéndice: su letra, sin contar
+        elseif verdadero(get(c, "numerado", true))
             n += 1
             num = string(n)
         end
@@ -119,12 +128,21 @@ function html_contenido(indice, nl = "\n")
         append!(lineas, [tarjeta(c) for c in p["capitulos"]]); append!(lineas, ["</div>", "</div>"])
         partes = partes[2:end]
     end
+    final = nothing                                     # una franja al final (p. ej. el epílogo y los apéndices)
+    if length(partes) > 1 && verdadero(get(partes[end], "banda", false))
+        final = partes[end]
+        partes = partes[1:end-1]
+    end
     push!(lineas, "<div class=\"temario\">")
     for p in partes
         push!(lineas, "<div class=\"bloque\"><div class=\"bloque-tit\">$(p["titulo"])</div>")
         append!(lineas, [tarjeta(c) for c in p["capitulos"]]); push!(lineas, "</div>")
     end
     push!(lineas, "</div>")
+    if final !== nothing
+        append!(lineas, ["<div class=\"intro-banda final-banda\">", "<div class=\"bloque-tit\">$(final["titulo"])</div>", "<div class=\"intro-tarjetas\">"])
+        append!(lineas, [tarjeta(c) for c in final["capitulos"]]); append!(lineas, ["</div>", "</div>"])
+    end
     return join(lineas, nl)
 end
 

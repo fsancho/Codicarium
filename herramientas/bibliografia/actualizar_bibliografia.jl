@@ -57,7 +57,7 @@ function glob_python(raiz, patron)
     visitar(raiz, "", 1)
     return sort(unique(res))
 end
-paginas(raiz) = vcat([glob_python(raiz, p) for p in ("Temas/*/index.html", "Compl/**/*.html", "Julia/Guias/*.html",
+paginas(raiz) = vcat([glob_python(raiz, p) for p in ("Temas/*/index.html", "Compl/**/*.html",
                                                     carpeta_relativa(raiz, "proyectos") * "/index.html", "index.html")]...)
 
 "Las claves citadas (fuera de los bloques de código y del código en línea) y las de la lista de lecturas."

@@ -87,6 +87,7 @@ html.portada .portada-sub { margin-top: .4em; }
 
 /* Introducción: una franja a todo el ancho, sobre los bloques, con sus tarjetas en fila */
 .intro-banda { margin-bottom: 1.2em; }
+.final-banda { margin: 1.4em 0 0; }
 .intro-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 1.5em; }
 
 /* Los tres bloques en paralelo, uno por columna (se apilan en pantallas estrechas) */

@@ -55,7 +55,7 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     # Numeración CORRELATIVA en todo el libro, en el orden de las tarjetas (una tarjeta sin número no se numera)
     contador = 0
     numerado = sustituir_con(r"(<a class=\"tarjeta\" href=\"\./Temas/[^\"]+\"><span class=\"num\">)([^<]*)(</span>)", temario) do m
-        isempty(strip(m[2])) && return m.match
+        (isempty(strip(m[2])) || !all(isdigit, strip(m[2]))) && return m.match   # sin número, o la letra de un apéndice
         contador += 1
         return m[1] * string(contador) * m[3]
     end

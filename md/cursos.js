@@ -78,7 +78,7 @@
         if (markdeep) { markdeep.before(pie); } else { document.body.append(pie); }
     }
 
-    /** Encima del título de un capítulo: «Capítulo N · Parte X», tomado del manifiesto (libro.js),
+    /** Encima del título de un capítulo: «Capítulo N · Parte X» («Apéndice A» si lleva letra), tomado del manifiesto (libro.js),
         que numera los capítulos en el orden de la portada (herramientas/mapa/actualizar_mapa.jl). */
     function rotuloCapitulo() {
         var titulo = document.querySelector('#article h1');
@@ -97,7 +97,8 @@
             var nombreParte = parte && /^Parte /.test(parte.titulo) ? parte.titulo.split(' · ')[0] : '';
             var div = document.createElement('div');
             div.className = 'capitulo-num';
-            div.textContent = 'Capítulo ' + u.numero + (nombreParte ? ' · ' + nombreParte : '');
+            div.textContent = /^[0-9]+$/.test(u.numero) ? 'Capítulo ' + u.numero + (nombreParte ? ' · ' + nombreParte : '')
+                                                         : 'Apéndice ' + u.numero;   // (un apéndice lleva una letra)
             titulo.before(div);
         }).catch(function () {});
     }
