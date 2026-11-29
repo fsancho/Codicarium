@@ -22,7 +22,7 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       `actualizar_mapa.jl`, `md/cursos.js`, `md/index.css` y el editor del índice; `editar_itinerarios.jl`; las guías de
       Julia, retiradas, en la bibliografía, la revisión del texto y el servidor; convenciones y README) se trajo aquí, con
       una fusión a tres bandas en los dos ficheros que habían cambiado los dos lados.
-- [ ] Llevar esas novedades de IA (apéndices, franja final…) al libro de Lógica.
+- [x] (29-11-2026) Llevar esas novedades de IA (apéndices, franja final…) al libro de Lógica.
 - [ ] Sacar los libros de Nextcloud, de uno en uno y moviendo la carpeta entera (no clonando: `llm.toml`, `JuLIus/`,
       `publicar/` y lo que no esté en git van con ella); revisar las rutas de los `CLAUDE.md`, el `.code-workspace` y la
       memoria de Claude Code (va por carpeta).
