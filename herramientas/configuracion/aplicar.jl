@@ -78,7 +78,9 @@ function lineas_esperadas(raiz)
     cambios = Any[
         ("md/tema.js", r"^var LIBRO = \{titulo: .*\};$", linea_libro, "datos del libro para las páginas (título, autor, licencias…)"),
         ("Mapa/index.html", r"^\s*<p class=\"licencia\">.*</p>\s*$", pie_mapa, "pie de licencia del mapa"),
-        ("Mapa/index.html", r"^<style id=\"estilo-libro\">.*</style>\s*$", estilo_mapa, "color de acento del mapa"),
+        # (en un libro anterior a esta línea no está: se pone tras la de mapa.css)
+        ("Mapa/index.html", r"^<style id=\"estilo-libro\">.*</style>\s*$", estilo_mapa, "color de acento del mapa",
+         r"^<link rel=\"stylesheet\" href=\"mapa\.css\">"),
         ("index.html", r"^# .*$", "# $titulo", "título de la portada")]
     if !isempty(subtitulo)
         push!(cambios, ("index.html", r"^<div class=\"portada-sub\">(?!Dpto)(?!.*afiliacion).*</div>\s*$",
@@ -101,9 +103,12 @@ function revisar(raiz = RAIZ_SISTEMA; escribir::Bool = true)
     cambios, afiliacion = lineas_esperadas(raiz)
     distintos = String[]
     por_fichero = Pair{String, Vector{Any}}[]                    # (en el orden en que aparecen)
-    for (f, patron, linea, que) in cambios
+    for c in cambios
+        f, patron, linea, que = c
+        tras = length(c) >= 5 ? c[5] : nothing                 # dónde ponerla si falta (si no, solo se avisa)
         i = findfirst(p -> p.first == f, por_fichero)
-        i === nothing ? push!(por_fichero, f => Any[(patron, linea, que)]) : push!(por_fichero[i].second, (patron, linea, que))
+        i === nothing ? push!(por_fichero, f => Any[(patron, linea, que, tras)]) :
+                        push!(por_fichero[i].second, (patron, linea, que, tras))
     end
     for (f, cs) in por_fichero
         ruta = joinpath(raiz, f)
@@ -112,8 +117,17 @@ function revisar(raiz = RAIZ_SISTEMA; escribir::Bool = true)
         nl = occursin("\r\n", texto) ? "\r\n" : "\n"
         lineas = split(texto, nl)
         tocado = false
-        for (patron, linea, que) in cs
+        for (patron, linea, que, tras) in cs
             k = findfirst(l -> occursin(patron, l), lineas)
+            if k === nothing && tras !== nothing
+                a = findfirst(l -> occursin(tras, l), lineas)
+                if a !== nothing
+                    push!(distintos, "$f: $que: falta la línea; se añade «$(first(linea, 80))»")
+                    insert!(lineas, a + 1, linea)
+                    tocado = true
+                    continue
+                end
+            end
             k === nothing && (push!(distintos, "$f: no encuentro la línea del $que"); continue)
             if rstrip(lineas[k]) != linea
                 push!(distintos, "$f: $que: «$(first(strip(lineas[k]), 80))» → «$(first(linea, 80))»")
