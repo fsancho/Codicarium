@@ -343,18 +343,44 @@ function procesar() {
 
     // Notas en línea: "texto ^[contenido de la nota] texto". Se cambian por la llamada y la nota
     // se escribe como bloque !!!side al acabar el párrafo (así markdeep procesa su contenido:
-    // fórmulas, enlaces...). Corchetes equilibrados: ^[ver [1]] funciona.
+    // fórmulas, enlaces...). Corchetes equilibrados: ^[ver [1]] funciona. El `código en línea` no
+    // cuenta (ni abre una nota ni sus corchetes cierran nada: ^[se escribe entre `^[` y `]`] funciona),
+    // y una nota puede ocupar varias líneas del párrafo (unirNotasPartidas, antes de la pasada 1).
+    function finDeCodigo(s, p) {        // posición tras el `código` que empieza en p (o tras sus `, si no se cierra)
+        var n = /^`+/.exec(s.slice(p))[0].length;
+        var k = s.indexOf(s.substr(p, n), p + n);
+        return k < 0 ? p + n : k + n;
+    }
+    function cierreDeNota(s, k) {       // posición del ] que cierra el [ de s[k], o -1
+        var nivel = 0;
+        for (var j = k; j < s.length; ) {
+            var c = s.charAt(j);
+            if (c === '`') { j = finDeCodigo(s, j); continue; }
+            if (c === '[') { nivel++; }
+            else if (c === ']') { nivel--; if (nivel === 0) { return j; } }
+            j++;
+        }
+        return -1;
+    }
+    // Recorre las notas de s fuera del código: alNota(k, j) con k en «^[» y j en su «]» (j = -1: sin cerrar)
+    function cadaNota(s, alNota) {
+        for (var p = 0; p < s.length; ) {
+            var c = s.charAt(p);
+            if (c === '`') { p = finDeCodigo(s, p); continue; }
+            if (c === '^' && s.charAt(p + 1) === '[') {
+                var j = cierreDeNota(s, p + 1);
+                alNota(p, j);
+                if (j < 0) { return; }
+                p = j + 1;
+                continue;
+            }
+            p++;
+        }
+    }
     function notasEnLinea(s, enBloque) {
         var salida = '', i = 0;
-        while (true) {
-            var k = s.indexOf('^[', i);
-            if (k < 0) { return salida + s.slice(i); }
-            var nivel = 0, j = k + 1;
-            for (; j < s.length; j++) {
-                if (s.charAt(j) === '[') { nivel++; }
-                else if (s.charAt(j) === ']') { nivel--; if (nivel === 0) { break; } }
-            }
-            if (j >= s.length) { return salida + s.slice(i); }   // sin cerrar: se deja tal cual
+        cadaNota(s, function (k, j) {
+            if (j < 0) { return; }                                // sin cerrar: se deja tal cual
             var contenido = s.slice(k + 2, j).trim();
             contadores.side = (contadores.side || 0) + 1;
             var numero = textoNumero(contadores.side);
@@ -364,8 +390,40 @@ function procesar() {
                                    texto: '!!!side:' + tituloNota(idNota, numero) + '\n   ' + contenido });
             salida += s.slice(i, k).replace(/[ \t]+$/, '') + llamada(idNota, numero);
             i = j + 1;
-        }
+        });
+        return salida + s.slice(i);
     }
+    // Una nota que no se cierra en su línea sigue en las siguientes del mismo párrafo: se juntan en una (con un
+    // espacio), para que la pasada 1, que va línea a línea, la vea entera. Fuera de las vallas de código.
+    function sinCerrar(s) {
+        var abierta = false;
+        cadaNota(s, function (k, j) { if (j < 0) { abierta = true; } });
+        return abierta;
+    }
+    (function unirNotasPartidas() {
+        nodos.forEach(function (nodo) {
+            var texto = nodo.nodeValue;
+            if (texto.indexOf('^[') < 0) { return; }
+            var lineas = texto.split('\n'), valla = null, cambio = false;
+            for (var i = 0; i < lineas.length; i++) {
+                var m = RE_VALLA.exec(lineas[i]);
+                if (m) {
+                    if (valla === null) { valla = m[1]; }
+                    else if (m[1].charAt(0) === valla.charAt(0) && /^[ \t]*(~{3,}|`{3,})[ \t]*$/.test(lineas[i])) { valla = null; }
+                    continue;
+                }
+                if (valla !== null || lineas[i].indexOf('^[') < 0) { continue; }
+                // (hasta 30 líneas; nunca más allá de una línea vacía o una valla)
+                for (var n = 0; n < 30 && sinCerrar(lineas[i]) && i + 1 < lineas.length &&
+                                lineas[i + 1].trim() !== '' && !RE_VALLA.test(lineas[i + 1]); n++) {
+                    lineas[i] = lineas[i].replace(/[ \t]+$/, '') + ' ' + lineas[i + 1].replace(/^[ \t]+/, '');
+                    lineas.splice(i + 1, 1);
+                    cambio = true;
+                }
+            }
+            if (cambio) { nodo.nodeValue = lineas.join('\n'); }
+        });
+    })();
     function soltarNotas() {
         var s = notasPendientes.map(function (n) { return n.texto; }).join('\n\n');
         notasPendientes = [];
@@ -435,7 +493,7 @@ function procesar() {
             }
         }
         var enBloque = !alInicio ? false : RE_LISTA.test(linea) ? 'lista' : /^[ \t]/.test(linea) ? 'sangria' : false;
-        return antes + fueraDeCodigo(linea, function (s) {
+        var hecha = fueraDeCodigo(linea, function (s) {
             s.replace(RE_NATIVA, function (todo, previo, tipoNat, etiqueta) {
                 var tipo = tipoNat.toLowerCase();
                 var n = contadoresNativos[tipo] = (contadoresNativos[tipo] || 0) + 1;
@@ -456,8 +514,10 @@ function procesar() {
                 }
                 return llamada(ultimaNotaId, ultimaNota);
             });
-            return s.indexOf('^[') < 0 ? s : notasEnLinea(s, enBloque);
+            return s;
         });
+        // (las notas en línea, sobre la línea entera: su contenido puede llevar `código`)
+        return antes + (hecha.indexOf('^[') < 0 ? hecha : notasEnLinea(hecha, enBloque));
     });
     // Notas en línea del último párrafo de la página
     if (notasPendientes.length && nodos.length) {

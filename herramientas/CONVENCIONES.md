@@ -59,7 +59,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   NUNCA se escriben números a mano: se cita por etiqueta, `[[#etiqueta]]` («Definición 4») o `[[##etiqueta]]` («4»).
   Las leyendas nativas de markdeep (`[Listado [x]: …]`, `Figura`, `Tabla`, en español) también se citan así.
 - **Notas al margen**: en línea, `texto ^[la nota, con $fórmulas$ y [enlaces](url)]`; o `!!!side:#` (y la llamada
-  `$^#$`, o `!!!side:#etiq` + `$^{#etiq}$`). Se colocan solas a la altura de su llamada.
+  `$^#$`, o `!!!side:#etiq` + `$^{#etiq}$`). Se colocan solas a la altura de su llamada. La nota en línea puede
+  ocupar varias líneas del párrafo y llevar `código` (sus corchetes no cuentan).
 - **Pestañas**: `:::tabs` y `:::tab:Título`, con el contenido sangrado.
 - **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,
   `## Referencias` y `<div class="referencias" data-lecturas="id1,id2"></div>` (lecturas recomendadas no citadas).
