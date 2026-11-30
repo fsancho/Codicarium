@@ -72,10 +72,14 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 
 Lo más importante es que crear y mantener un libro sea fácil para quien no usa VS Code ni la terminal. Decisión: el
 libro se ESCRIBE EN LOCAL (la aplicación del autor es el panel, en el navegador, en su ordenador) y en línea solo se
-PUBLICA (un portal que recibe los libros ya preparados). Así no hay que ejecutar en un servidor el código de nadie (en
-línea, las salidas guardadas; quien quiera ejecutarlo se descarga el paquete), ni guardar borradores, ni un sistema de
-usuarios con permisos de edición: solo cuentas para publicar. La puerta queda abierta: como la aplicación es una web, se
-podría alojar una por usuario si algún día hiciera falta.
+PUBLICA (cada libro en su web —GitHub Pages o un servidor propio— y un portal común con sus fichas). Así no hay que
+ejecutar en un servidor el código de nadie (en línea, las salidas guardadas; quien quiera ejecutarlo se descarga el
+paquete), ni guardar borradores, ni un sistema de usuarios con permisos de edición. Cómo entra un libro en el portal
+(¿cuentas para subirlo, o solo una lista de las fichas que ya publica cada libro?) está por decidir: fase 4. La puerta
+queda abierta: como la aplicación es una web, se podría alojar una por usuario si algún día hiciera falta.
+
+Estado (30-11-2026): fases 1, 2 y 3 hechas y propagadas a IA y Lógica; de la 4, la ficha de cada libro, el portal como
+web estática y la propuesta de conceptos comunes; falta decidir cómo se publica en el portal y dónde se aloja.
 
 **Fase 1. La biblioteca: arrancar sin terminal y varios libros**
 - [x] (29-11-2026) Un lanzador de doble clic en el repositorio del sistema (que es también la APLICACIÓN que se instala):
