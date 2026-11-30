@@ -55,10 +55,10 @@ end
 "La dirección de la web en GitHub Pages: https://usuario.github.io/repo/ (o, si el repositorio es usuario.github.io, la raíz)."
 direccion(u, r) = lowercase(r) == lowercase("$u.github.io") ? "https://$(lowercase(u)).github.io/" : "https://$(lowercase(u)).github.io/$r/"
 
-"Lo que la página «Publicar» enseña: {remoto, github, usuario, repositorio, web, ajustes, publicado, web_libro}."
 "¿Es el repositorio del SISTEMA (el que lleva el portal)? Su GitHub Pages es el portal: su libro de ejemplo no se publica."
 es_sistema(raiz) = isfile(joinpath(raiz, "portal", "generar.jl"))
 
+"Lo que la página «Publicar» enseña: {remoto, github, usuario, repositorio, web, ajustes, publicado, web_libro}."
 function estado(raiz = RAIZ_SISTEMA)
     es_sistema(raiz) && return objeto("es_sistema" => true, "remoto" => "", "github" => false, "web_libro" => "")
     codigo, url = git("config", "--get", "remote.origin.url"; raiz)   # (tal como está escrita, sin reescrituras insteadOf)
