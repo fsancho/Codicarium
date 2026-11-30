@@ -68,9 +68,10 @@ function tarjeta(f, portada)
     return """
     <article class="libro" data-buscar="$(esc(buscar))">
       $(portada === nothing ? "<div class=\"portada vacia\">$(esc(first(string(get(f, "titulo", "?")), 1)))</div>" :
-                              "<img class=\"portada\" src=\"$(esc(portada))\" alt=\"\">")
+                              (isempty(web) ? "<img class=\"portada\" src=\"$(esc(portada))\" alt=\"\">" :
+                              "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"portada\" src=\"$(esc(portada))\" alt=\"\"></a>"))
       <div class="texto">
-        <h3>$(isempty(web) ? esc(get(f, "titulo", "")) : "<a href=\"$(esc(web))\">$(esc(get(f, "titulo", "")))</a>")</h3>
+        <h3>$(isempty(web) ? esc(get(f, "titulo", "")) : "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\">$(esc(get(f, "titulo", "")))</a>")</h3>
         <div class="autor">$(esc(get(f, "autor", "")))</div>
         <p>$(esc(get(f, "descripcion", "")))</p>
         <div class="cifras">$(join(esc.(datos), " · "))</div>
