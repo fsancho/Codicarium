@@ -39,7 +39,9 @@ juliaup y, para git, dice cómo). La lista es tuya, fuera de git: `~/.libros-viv
 cada libro se escribe («Escribir»), se ordenan sus capítulos («Contenido») y se publica («Publicar»: GitHub Pages o un
 servidor propio).
 
-## Probarlo
+## Instalarlo y probarlo
+
+    git clone https://github.com/fsancho/Codice      (o «Code → Download ZIP» en GitHub)
 
     julia --project=. -e "using Pkg; Pkg.instantiate()"     (una vez)
     julia herramientas/panel/panel.jl                      (el panel: http://127.0.0.1:8200)

@@ -143,8 +143,11 @@ web estática y la propuesta de conceptos comunes; falta decidir cómo se public
       Mac y la orden del gestor de paquetes en Linux. `BIBLIOTECA_SOLO_COMPROBAR=1` para probarlos (probados con el
       PATH normal y sin Julia ni git en el PATH; la instalación de verdad, no: este ordenador ya los tiene).
       `.gitattributes`: los .bat con CRLF y los .sh con LF al clonar.
-- [ ] Conseguir la aplicación sin git: hoy «instalar» es tener este repositorio (clonarlo o copiarlo). Cuando tenga
-      remoto, un zip de descarga (y, en la fase 4, el portal) con el lanzador dentro.
+- [x] (30-11-2026) El repositorio del sistema en GitHub, PÚBLICO: `https://github.com/fsancho/Codice` (`origin`; revisado
+      antes de subir: sin claves en el historial).
+- [ ] Conseguir la aplicación sin git: hoy «instalar» es clonar `https://github.com/fsancho/Codice` o descargar su zip
+      («Code → Download ZIP» de GitHub). Falta una descarga pensada para autores (una versión con el lanzador dentro,
+      p. ej. las «Releases» de GitHub) y explicarla en el portal (fase 4).
 - [x] (30-11-2026) Publicar desde el panel, con destinos en la página «Publicar»: GITHUB PAGES con un botón (tarea
       «github_pages», `herramientas/publicacion/github_pages.jl`: prepara `publicar/` y lo sube a la rama `gh-pages`
       del repositorio del libro con un repositorio temporal, solo lo que cambia; dice cómo activar Pages la primera
@@ -189,8 +192,8 @@ web estática y la propuesta de conceptos comunes; falta decidir cómo se public
       añada el libro a la lista (un formulario, un issue o un PR en el repositorio del portal); la ficha se pone al día
       sola cada vez que el libro se publica. Sin servidor que reciba ficheros, sin cuentas ni tokens que guardar. Si
       se prefiere el modelo con cuentas (subir el paquete con un token), hace falta decidir el alojamiento y quién da
-      las cuentas. Falta también: dónde se aloja el portal (GitHub Pages del repositorio del sistema, cuando tenga
-      remoto) y regenerarlo solo (una acción programada).
+      las cuentas. Falta también: dónde se aloja el portal (lo natural: GitHub Pages de `fsancho/Codice`,
+      que ya es público) y regenerarlo solo (una acción programada).
 - [x] (30-11-2026) Ficha de cada libro: `libro.json` (actualizar_cursos.jl) con idioma, `portal` (área, palabras clave,
       portada: la sección `[portal]` nueva de `libro.toml`, en «Configuración») y `cifras` (capítulos, conceptos,
       bloques ejecutables, prácticas, imágenes); «recursos» solo con lo que el libro tiene.
