@@ -193,7 +193,7 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 **Fase 4. El portal de libros** (en línea: solo publicar)
 - [x] (30-11-2026, decidido por el autor: más fácil de mantener y coherente con el espíritu abierto) «Publicar en el
       portal» SIN cuentas ni subidas. El portal es una LISTA de las direcciones de las fichas (`portal/libros.toml`)
-      que se genera leyéndolas; vive en GitHub Pages del repositorio del sistema (`https://fsancho.github.io/Codicarium/`,
+      que se genera leyéndolas; vive en GitHub Pages del repositorio del sistema (`https://codicarium.eu/`, dominio propio desde el 30-11-2026, con `codicarium.es` redirigido a él; antes `fsancho.github.io/Codicarium/`, que redirige,
       dirección y repositorio en `[portal]` de `sistema.toml`) y lo publica la acción `.github/workflows/portal.yml`
       al cambiar la lista y cada día (así cada ficha se pone al día sola cuando su libro se publica). Entrar = una
       solicitud con un formulario (`.github/ISSUE_TEMPLATE/anadir-libro.yml`), que la página «Publicar» del panel de

@@ -63,7 +63,7 @@ excluir = [
 # entrar en él (una solicitud con un formulario: sin cuentas). Lo leen el panel («Publicar»: herramientas/publicacion/
 # portal.jl) y el propio portal (portal/generar.jl).
 [portal]
-web = "https://fsancho.github.io/Codicarium/"
+web = "https://codicarium.eu/"
 repositorio = "https://github.com/fsancho/Codicarium"
 
 # Líneas que escribe la CONFIGURACIÓN de cada libro dentro de ficheros del sistema (herramientas/configuracion/aplicar.jl):
