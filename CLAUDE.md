@@ -13,7 +13,8 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus libros vivos
 - **Qué es sistema**: lo que lista `sistema.toml` (incluir menos excluir). Es lo que se propaga a los libros con
   `actualizar_sistema.jl`. El resto de la raíz es de este repositorio y no viaja: `README.md`, `CLAUDE.md`, `PLAN.md`,
   `diseno/`, la APLICACIÓN «Mis libros» (`biblioteca/`, `biblioteca.bat`, `biblioteca.sh`: la puerta de entrada del
-  autor, que crea y abre libros; este repositorio es lo que se instala) y el LIBRO DE EJEMPLO (`libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`,
+  autor, que crea y abre libros; este repositorio es lo que se instala), el PORTAL de libros (`portal/`: la lista de
+  fichas y el generador de su web estática) y el LIBRO DE EJEMPLO (`libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`,
   `Mapa/*.json`, `Cursos/`, `Bibliografia/`, `img/`), que es el banco de pruebas: todo cambio del sistema se prueba aquí
   (panel, servidor, la página en el navegador) antes de propagarlo.
 - **Nada propio de un libro concreto** entra en el sistema (ni rutas, ni títulos, ni ejemplos de IA o de Lógica): se lee

@@ -22,3 +22,6 @@ llm.toml
 # Cachés de Python
 __pycache__/
 *.pyc
+
+# El portal generado (portal/generar.jl): se rehace entero
+/portal/web/

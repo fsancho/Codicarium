@@ -158,10 +158,20 @@ podría alojar una por usuario si algún día hiciera falta.
       sigue en `herramientas/tutorial/`.
 
 **Fase 4. El portal de libros** (en línea: solo publicar)
-- [ ] Cuentas de autor y «Publicar en el portal» desde el panel (sube el paquete de `publicar/`, con un token).
-- [ ] Ficha de cada libro: el `libro.json` que ya generan los libros (título, autor, licencia, edición, web, bloques…),
-      con lo que falte para el portal (portada, área, idioma, nº de conceptos y de bloques ejecutables, prácticas).
-- [ ] El portal (`portal/`, la web de este proyecto): qué es el sistema, la lista de libros (sus fichas) y una página
-      para autores (cómo empezar un libro, con el instalador).
+- [ ] DECISIÓN DEL AUTOR (propuesta del 30-11-2026): «Publicar en el portal» SIN cuentas ni subidas. Cada libro ya
+      publica su ficha (`libro.json`) con su web (GitHub Pages o su servidor); el portal es una lista de las
+      direcciones de esas fichas (`portal/libros.toml`) y se genera leyéndolas. «Publicar en el portal» = pedir que se
+      añada el libro a la lista (un formulario, un issue o un PR en el repositorio del portal); la ficha se pone al día
+      sola cada vez que el libro se publica. Sin servidor que reciba ficheros, sin cuentas ni tokens que guardar. Si
+      se prefiere el modelo con cuentas (subir el paquete con un token), hace falta decidir el alojamiento y quién da
+      las cuentas. Falta también: dónde se aloja el portal (GitHub Pages del repositorio del sistema, cuando tenga
+      remoto) y regenerarlo solo (una acción programada).
+- [x] (30-11-2026) Ficha de cada libro: `libro.json` (actualizar_cursos.jl) con idioma, `portal` (área, palabras clave,
+      portada: la sección `[portal]` nueva de `libro.toml`, en «Configuración») y `cifras` (capítulos, conceptos,
+      bloques ejecutables, prácticas, imágenes); «recursos» solo con lo que el libro tiene.
+- [x] (30-11-2026) El portal como web estática (`portal/generar.jl` → `portal/web/`, fuera de git): qué es, el catálogo
+      (una ficha por libro, por áreas, con buscador; portada copiada o enlazada; un libro que no se puede leer se salta
+      y se dice) y la página para autores (los cuatro pasos, con el instalador). Probado con IA, Lógica, el libro de
+      ejemplo y entradas que fallan. La lista real, `portal/libros.toml`, empieza vacía (con el formato explicado).
 - [ ] Mapa de conceptos entre libros: unir los conceptos que coinciden (resolución, búsqueda, unificación…) e itinerarios
       que crucen libros.
