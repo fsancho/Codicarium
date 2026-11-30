@@ -79,7 +79,7 @@ paquete), ni guardar borradores, ni un sistema de usuarios con permisos de edici
 queda abierta: como la aplicación es una web, se podría alojar una por usuario si algún día hiciera falta.
 
 Estado (30-11-2026): fases 1, 2 y 3 hechas y propagadas a IA y Lógica; de la 4, la ficha de cada libro, el portal como
-web estática y la propuesta de conceptos comunes; falta decidir cómo se publica en el portal y dónde se aloja.
+web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitHub Pages (30-11-2026); falta el mapa de conceptos entre libros.
 
 **Fase 1. La biblioteca: arrancar sin terminal y varios libros**
 - [x] (29-11-2026) Un lanzador de doble clic en el repositorio del sistema (que es también la APLICACIÓN que se instala):
@@ -186,14 +186,15 @@ web estática y la propuesta de conceptos comunes; falta decidir cómo se public
       cambiando con el uso.
 
 **Fase 4. El portal de libros** (en línea: solo publicar)
-- [ ] DECISIÓN DEL AUTOR (propuesta del 30-11-2026): «Publicar en el portal» SIN cuentas ni subidas. Cada libro ya
-      publica su ficha (`libro.json`) con su web (GitHub Pages o su servidor); el portal es una lista de las
-      direcciones de esas fichas (`portal/libros.toml`) y se genera leyéndolas. «Publicar en el portal» = pedir que se
-      añada el libro a la lista (un formulario, un issue o un PR en el repositorio del portal); la ficha se pone al día
-      sola cada vez que el libro se publica. Sin servidor que reciba ficheros, sin cuentas ni tokens que guardar. Si
-      se prefiere el modelo con cuentas (subir el paquete con un token), hace falta decidir el alojamiento y quién da
-      las cuentas. Falta también: dónde se aloja el portal (lo natural: GitHub Pages de `fsancho/Codice`,
-      que ya es público) y regenerarlo solo (una acción programada).
+- [x] (30-11-2026, decidido por el autor: más fácil de mantener y coherente con el espíritu abierto) «Publicar en el
+      portal» SIN cuentas ni subidas. El portal es una LISTA de las direcciones de las fichas (`portal/libros.toml`)
+      que se genera leyéndolas; vive en GitHub Pages del repositorio del sistema (`https://fsancho.github.io/Codice/`,
+      dirección y repositorio en `[portal]` de `sistema.toml`) y lo publica la acción `.github/workflows/portal.yml`
+      al cambiar la lista y cada día (así cada ficha se pone al día sola cuando su libro se publica). Entrar = una
+      solicitud con un formulario (`.github/ISSUE_TEMPLATE/anadir-libro.yml`), que la página «Publicar» del panel de
+      cada libro deja rellena (`herramientas/publicacion/portal.jl`: ¿ficha publicada?, ¿ya en el portal? —el portal
+      publica `libros.json`—). Aceptarla: añadir el bloque a `portal/libros.toml` (cómo, en su cabecera). El
+      repositorio del sistema no publica su libro de ejemplo en GitHub Pages (su web ES el portal).
 - [x] (30-11-2026) Ficha de cada libro: `libro.json` (actualizar_cursos.jl) con idioma, `portal` (área, palabras clave,
       portada: la sección `[portal]` nueva de `libro.toml`, en «Configuración») y `cifras` (capítulos, conceptos,
       bloques ejecutables, prácticas, imágenes); «recursos» solo con lo que el libro tiene.

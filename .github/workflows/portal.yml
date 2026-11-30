@@ -1,0 +1,47 @@
+# El PORTAL DE LIBROS en GitHub Pages (PLAN.md §3, fase 4): genera portal/web/ con portal/generar.jl (lee las fichas
+# libro.json de los libros de portal/libros.toml) y lo publica. Se rehace al cambiar la lista o el generador y, cada día,
+# para recoger las fichas que los libros hayan vuelto a publicar. También a mano (Actions → Portal → Run workflow).
+name: Portal
+
+on:
+  push:
+    branches: [main]
+    paths: ["portal/**", "sistema.toml", ".github/workflows/portal.yml"]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: portal
+  cancel-in-progress: true
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10"
+      - uses: julia-actions/cache@v2
+      - name: Entorno de Julia
+        run: julia --project=Julia/Servidor -e "using Pkg; Pkg.instantiate()"
+      - name: Generar el portal
+        run: julia --project=Julia/Servidor portal/generar.jl
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: portal/web
+  publicar:
+    needs: generar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

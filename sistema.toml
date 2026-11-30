@@ -59,6 +59,13 @@ excluir = [
     "herramientas/vscode-markdeep/*.vsix",
 ]
 
+# El PORTAL de libros (portal/ en el repositorio del sistema; PLAN.md §3, fase 4): su web y el repositorio donde se pide
+# entrar en él (una solicitud con un formulario: sin cuentas). Lo leen el panel («Publicar»: herramientas/publicacion/
+# portal.jl) y el propio portal (portal/generar.jl).
+[portal]
+web = "https://fsancho.github.io/Codice/"
+repositorio = "https://github.com/fsancho/Codice"
+
 # Líneas que escribe la CONFIGURACIÓN de cada libro dentro de ficheros del sistema (herramientas/configuracion/aplicar.jl):
 # no cuentan como cambios al actualizar el sistema de un libro, y después se reescriben con la suya.
 [sistema.lineas_del_libro]

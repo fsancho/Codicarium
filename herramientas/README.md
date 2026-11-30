@@ -154,7 +154,9 @@ estos destinos:
   activar GitHub Pages en el repositorio (lo dice, con el enlace). Si la web de `libro.toml` no es esa, la página ofrece
   ponerla.
 - **Un servidor propio**: prepara `publicar/` (y su zip, que se descarga desde la página) para subirlo a mano.
-- **El portal** de libros: llegará con la fase 4 de PLAN.md.
+- **El portal** de libros (sin cuentas): la página «Publicar» dice si la ficha del libro (`libro.json`, en su web) se lee y
+  si el libro ya está en el portal (`[portal]` de `sistema.toml`); si no, deja rellena la solicitud para entrar
+  (`publicacion/portal.jl`). El portal lo genera y publica el repositorio del sistema (`portal/`).
 
 La zona «Cursos» (`/cursos`) edita los datos y el itinerario de cada curso (`herramientas/cursos/editar_curso.jl`)
 y crea cursos nuevos; al guardar, actualiza el registro y el manifiesto.

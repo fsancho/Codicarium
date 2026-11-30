@@ -56,7 +56,11 @@ end
 direccion(u, r) = lowercase(r) == lowercase("$u.github.io") ? "https://$(lowercase(u)).github.io/" : "https://$(lowercase(u)).github.io/$r/"
 
 "Lo que la página «Publicar» enseña: {remoto, github, usuario, repositorio, web, ajustes, publicado, web_libro}."
+"¿Es el repositorio del SISTEMA (el que lleva el portal)? Su GitHub Pages es el portal: su libro de ejemplo no se publica."
+es_sistema(raiz) = isfile(joinpath(raiz, "portal", "generar.jl"))
+
 function estado(raiz = RAIZ_SISTEMA)
+    es_sistema(raiz) && return objeto("es_sistema" => true, "remoto" => "", "github" => false, "web_libro" => "")
     codigo, url = git("config", "--get", "remote.origin.url"; raiz)   # (tal como está escrita, sin reescrituras insteadOf)
     web_libro = string(dato(configuracion_libro(raiz), "web", "url", ""))
     codigo == 0 || return objeto("remoto" => "", "github" => false, "web_libro" => web_libro)
@@ -80,6 +84,7 @@ end
 
 function publicar(raiz = RAIZ_SISTEMA; io = stdout)
     e = estado(raiz)
+    get(e, "es_sistema", false) && throw(Alto("ALTO: este es el repositorio del sistema: su GitHub Pages es el portal de libros, y el libro de ejemplo no se publica en él."))
     isempty(e["remoto"]) && throw(Alto("ALTO: el libro no tiene repositorio remoto (origin): para GitHub Pages hace falta un repositorio en GitHub."))
     e["github"] || throw(Alto("ALTO: el repositorio remoto no es de GitHub ($(e["remoto"])): GitHub Pages solo publica desde GitHub."))
     url = e["remoto"]

@@ -104,10 +104,11 @@
       </div>
       <div id="msg-publicar"></div>
     </div>
-    <div class="destino apagado">
-      <h3>En el portal de libros <span class="etq">pronto</span></h3>
-      <p class="nota">Un sitio común para los libros hechos con este sistema, con una ficha de cada uno: se publicará desde
-      aquí con un botón.</p>
+    <div class="destino">
+      <h3>En el portal de libros <span class="etq">sin cuentas</span></h3>
+      <p class="nota">Un sitio común para los libros hechos con este sistema. No se sube nada: el portal lee la ficha que tu
+      libro publica con su web (<code>libro.json</code>) y la vuelve a leer cada día.</p>
+      <div id="portal"><p class="nota">Mirando el portal…</p></div>
     </div>
   </div>
 
@@ -289,6 +290,11 @@ function cargarGitHub() {
 function pintarGitHub() {
   const e = GH;
   if (e.error) { $('gh').innerHTML = `<div class="bloqueo">${esc(e.error)}</div>`; return; }
+  if (e.es_sistema) {
+    $('gh').innerHTML = `<p class="nota">Este es el repositorio del SISTEMA, con su libro de ejemplo para probar: su GitHub Pages es el
+      portal de libros (lo publica sola la acción «Portal» del repositorio), así que el libro de ejemplo no se publica aquí.</p>`;
+    return;
+  }
   if (!e.remoto) {
     $('gh').innerHTML = `<p class="nota">GitHub Pages publica gratis la web desde un repositorio de GitHub, pero este libro aún no
       tiene repositorio en GitHub: <a href="#conectar-caja">conéctalo arriba, en «Guardar en el repositorio»</a>.</p>`;
@@ -327,6 +333,38 @@ function pintarGitHub() {
       cargar(); cargarGitHub(); cargarPublicacion();
     });
   };
+}
+
+// ── EL PORTAL (herramientas/publicacion/portal.jl): ¿hay ficha publicada?, ¿está ya en el portal? Si no, pedirlo una vez
+//    (una solicitud en GitHub, ya rellena). Lo que se ve en el portal sale de «Ficha en el portal» de Configuración. ──
+function cargarPortal() {
+  return api('portal').then(r => {
+    const caja = $('portal'), enlace = (u, t) => `<a href="${esc(u)}" target="_blank">${esc(t || u)}</a>`;
+    const ficha = '<p class="nota">Lo que se ve en el portal (área, palabras clave, portada) se elige en <a href="/configuracion">Configuración</a>, «Ficha en el portal».</p>';
+    if (r.error) { caja.innerHTML = `<div class="avisito">No se ha podido mirar: ${esc(r.error)}</div>`; return; }
+    if (r.problema === 'es_sistema') { caja.innerHTML = `<p class="nota">Este es el repositorio del sistema: su web ES el ${enlace(r.portal, 'portal')}, que lista los libros de <code>portal/libros.toml</code>.</p>`; return; }
+    if (r.problema === 'sin_portal') { caja.innerHTML = '<p class="nota">Este sistema no tiene portal (falta [portal] en sistema.toml).</p>'; return; }
+    if (r.problema === 'sin_web') {
+      caja.innerHTML = '<div class="avisito">Primero publica el libro (aquí al lado): el portal lee su ficha de su web. Si lo publicas en tu ' +
+                       'propio servidor, pon su dirección en <a href="/configuracion">Configuración</a> (la web del libro).</div>';
+      return;
+    }
+    if (!r.ficha_ok) {
+      caja.innerHTML = `<div class="avisito">Tu web (${enlace(r.web)}) aún no tiene la ficha del libro. Vuelve a publicarlo: la ficha `+
+                       `va con cada publicación (<code>${esc(r.ficha)}</code>).</div>` + ficha;
+      return;
+    }
+    if (r.en_portal === true) {
+      caja.innerHTML = `<div class="hecho">✓ Tu libro está en el ${enlace(r.portal, 'portal')}. Su ficha se pone al día sola cada vez `+
+                       `que lo publicas.</div>` + ficha;
+      return;
+    }
+    caja.innerHTML = (r.en_portal === null ? '<p class="nota">No se puede consultar el portal ahora (¿sin internet?); si ya lo pediste, no hace falta repetirlo.</p>' : '') +
+      `<p class="dato">Tu ficha está publicada: ${enlace(r.ficha, r.titulo_ficha || r.ficha)}.</p>` +
+      `<p class="nota">Para entrar en el ${enlace(r.portal, 'portal')}, pídelo una vez: se abre en GitHub una solicitud ya rellena (con la `+
+      `cuenta de GitHub con la que publicas). Cuando se acepte, aparecerá aquí como hecho.</p>` +
+      (r.pedir ? `<div class="acciones"><a class="boton" href="${esc(r.pedir)}" target="_blank">Pedir que se añada ↗</a></div>` : '') + ficha;
+  }).catch(e => { $('portal').innerHTML = `<div class="avisito">No se ha podido mirar: ${esc(e.message)}</div>`; });
 }
 
 // En tu propio servidor (la tarea «publicar»: publicar/ y, con la casilla, publicar.zip, que se descarga desde aquí)
@@ -388,6 +426,7 @@ function seguir(despues) {
 cargar();
 cargarGitHub();
 cargarPublicacion();
+cargarPortal();
 </script>
 </body>
 </html>

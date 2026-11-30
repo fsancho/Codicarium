@@ -1,7 +1,13 @@
 # portal/libros.toml — LOS LIBROS DEL PORTAL (portal/generar.jl). Uno por bloque [[libro]], en el orden en que se quieran:
 #   ficha   = la dirección del libro.json que el libro publica con su web (p. ej. "https://usuario.github.io/libro/libro.json")
 #   carpeta = un libro en este ordenador (solo para probar el portal: en el portal de verdad, siempre `ficha`)
-# Un libro entra en el portal cuando su autor lo pide y se añade aquí; su ficha se pone al día sola cada vez que lo publica.
+#
+# CÓMO ENTRA UN LIBRO (sin cuentas): su autor lo pide con una solicitud en el repositorio del sistema (formulario
+# .github/ISSUE_TEMPLATE/anadir-libro.yml; el panel del libro, página «Publicar», la deja rellena). Para aceptarla:
+# comprobar que la ficha se lee y que el libro es apropiado, añadir aquí su bloque [[libro]] (se puede editar en la web
+# de GitHub), hacer commit en main y cerrar la solicitud. La acción «Portal» (.github/workflows/portal.yml) regenera y
+# publica el portal al cambiar este fichero y, además, cada día: así la ficha de cada libro se pone al día sola cada vez
+# que su autor lo publica. Para quitar un libro, se borra su bloque.
 
 # [[libro]]
 # ficha = "https://usuario.github.io/mi-libro/libro.json"

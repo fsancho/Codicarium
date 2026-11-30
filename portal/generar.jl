@@ -24,6 +24,8 @@ using HTTP, JSON, TOML, Dates
 const SALIDA = joinpath(@__DIR__, "web")
 esc(s) = replace(string(s), "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;")
 nombre_sistema() = get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "sistema", Dict()), "nombre", "el sistema de libros vivos")
+# (el repositorio del sistema, donde se descarga la aplicación y se pide entrar en el portal: [portal] de sistema.toml)
+repositorio() = rstrip(string(get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict()), "repositorio", "")), '/')
 
 "La ficha de un libro de la lista: (ficha, base para sus rutas relativas, carpeta local o nothing), o un error."
 function leer_ficha(e)
@@ -77,6 +79,7 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
     mkpath(joinpath(SALIDA, "portadas"))
     porarea = Dict{String, Vector{String}}()
     n = 0
+    en_portal = Any[]        # (libros.json: qué libros hay, para que el panel de cada libro sepa si ya está)
     for (i, e) in enumerate(entradas)
         f, base, carpeta = try
             leer_ficha(e)
@@ -98,11 +101,17 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
         end
         area = string(get(get(f, "portal", Dict()), "area", ""))
         push!(get!(porarea, isempty(area) ? "Otros" : area, String[]), tarjeta(f, portada))
+        haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
+                                                    "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
         n += 1
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end
     areas = sort(collect(keys(porarea)); by = a -> (a == "Otros", a))
     sistema = esc(nombre_sistema())
+    repo = repositorio()
+    descarga = isempty(repo) ? "" : " (<a href=\"$(esc(repo))\">la aplicación</a>: <a href=\"$(esc(repo))/archive/refs/heads/main.zip\">descárgala en un zip</a> y descomprímela)"
+    pedir = isempty(repo) ? "pide que se añada al portal" :
+            "<a href=\"$(esc(repo))/issues/new?template=anadir-libro.yml\">pide que se añada al portal</a> (o desde la página «Publicar» de su panel, que la deja rellena)"
     catalogo = isempty(areas) ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
                join(["<section class=\"area\"><h2>$(esc(a))</h2><div class=\"libros\">$(join(porarea[a], ""))</div></section>" for a in areas], "\n")
     html = """
@@ -161,10 +170,10 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
       <h2 id="autores">Para autores: hacer un libro vivo</h2>
       <p>No hace falta saber programar ni usar la terminal: se escribe en el navegador, en tu ordenador, y se publica con un botón.</p>
       <ol class="pasos">
-        <li><b>Instala la aplicación</b> y abre «Mis libros» (doble clic en <code>biblioteca.bat</code>, o <code>biblioteca.sh</code> en Mac y Linux): si faltan Julia o git, te ofrece instalarlos.</li>
+        <li><b>Instala la aplicación</b>$descarga y abre «Mis libros» (doble clic en <code>biblioteca.bat</code>, o <code>biblioteca.sh</code> en Mac y Linux): si faltan Julia o git, te ofrece instalarlos.</li>
         <li><b>Crea tu libro</b> con un formulario (título, autor). Puedes empezar con el libro de ejemplo, para ver cómo se hace cada cosa.</li>
         <li><b>Escribe</b> en su panel: el texto a un lado y, al otro, la página tal como la verá el lector. Bloques numerados, fórmulas, código ejecutable, imágenes con sus créditos, citas.</li>
-        <li><b>Publícalo</b> en GitHub Pages (gratis) o en tu propio servidor, y pide que se añada al portal: su ficha se pone al día sola cada vez que lo publicas.</li>
+        <li><b>Publícalo</b> en GitHub Pages (gratis) o en tu propio servidor, y $pedir: su ficha se pone al día sola cada vez que lo publicas.</li>
       </ol>
     </main>
     <footer>Portal generado el $(Dates.format(today(), "dd-mm-yyyy")) · $(n == 1 ? "1 libro" : "$n libros")</footer>
@@ -180,6 +189,8 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
     </html>
     """
     write(joinpath(SALIDA, "index.html"), html)
+    write(joinpath(SALIDA, "libros.json"), JSON.json(Dict("generado" => string(today()), "libros" => en_portal), 1))
+    touch(joinpath(SALIDA, ".nojekyll"))       # (GitHub Pages: servir tal cual, sin Jekyll)
     println(io, "\nPortal: $n libro(s) en $(relpath(SALIDA, RAIZ))/index.html")
     return n
 end

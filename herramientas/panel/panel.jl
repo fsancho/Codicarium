@@ -732,7 +732,7 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
           # (F4: la verificación de una referencia, desde la página Referencias)
           "bibliografia/actualizar_bibliografia.jl", "bibliografia/verificar.jl",
           # (fase 3 de PLAN.md: la página «Publicar», GitHub Pages; publicar es una tarea, aquí solo su estado)
-          "publicacion/github_pages.jl",
+          "publicacion/github_pages.jl", "publicacion/portal.jl",
           # (y la tarjeta «Primeros pasos» de la página «Estado»: el tutorial del primer día)
           "tutorial/primeros_pasos.jl")
     include(joinpath(RAIZ, "herramientas", f))
@@ -930,6 +930,8 @@ function atender(req::HTTP.Request)
             return json(r)
         elseif ruta == "/api/acerca"                              # «Acerca de»: el sistema, su versión en este libro, licencias
             return json(acerca())
+        elseif ruta == "/api/portal"                              # «Publicar»: ¿tiene ficha publicada?, ¿está en el portal?
+            return json(herramienta(() -> PortalLibros.estado(RAIZ)))
         elseif ruta == "/api/github_pages"                        # «Publicar»: el repositorio de GitHub y la dirección de su web
             return json(herramienta(() -> PaginasGitHub.estado(RAIZ)))
         elseif ruta == "/api/publicacion"                         # «Publicar»: ¿hay publicar/ y publicar.zip, y de cuándo?
