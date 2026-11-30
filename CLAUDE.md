@@ -7,8 +7,8 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
 
 ## Este repositorio
 
-- **El nombre** (decidido el 30-11-2026) está SOLO en `nombre` de `sistema.toml` (y en el del repositorio de GitHub y, cuando
-  se renombre, en el de la carpeta). Los libros hechos con el sistema se llaman CÓDICES; el sistema es el taller que los hace. No lo escribas en
+- **El nombre** (decidido el 30-11-2026) está SOLO en `nombre` de `sistema.toml` (y en el del repositorio de GitHub y en el
+  de la carpeta, `C:\Users\fsancho\Proyectos\Codicarium`). Los libros hechos con el sistema se llaman CÓDICES; el sistema es el taller que los hace. No lo escribas en
   ningún otro sitio: en los textos, «el sistema»; si algo necesita mostrarlo, que lo lea con `nombre_sistema(raiz)`
   (`herramientas/nuevo_libro/sistema_libro.jl`; en el esqueleto de un libro nuevo, el hueco `{{sistema}}`).
 - **Qué es sistema**: lo que lista `sistema.toml` (incluir menos excluir). Es lo que se propaga a los libros con
