@@ -173,5 +173,9 @@ podría alojar una por usuario si algún día hiciera falta.
       (una ficha por libro, por áreas, con buscador; portada copiada o enlazada; un libro que no se puede leer se salta
       y se dice) y la página para autores (los cuatro pasos, con el instalador). Probado con IA, Lógica, el libro de
       ejemplo y entradas que fallan. La lista real, `portal/libros.toml`, empieza vacía (con el formato explicado).
-- [ ] Mapa de conceptos entre libros: unir los conceptos que coinciden (resolución, búsqueda, unificación…) e itinerarios
-      que crucen libros.
+- [x] (30-11-2026) Primer paso del mapa entre libros: `portal/conceptos_comunes.jl` PROPONE los conceptos que coinciden
+      entre los libros del portal (nombre o alias iguales sin tildes ni signos) → `portal/conceptos_comunes.json`, para
+      revisar. Con IA, Lógica y el ejemplo: 58 coincidencias, muchas buenas (DPLL, unificación, consecuencia lógica,
+      cláusulas de Horn, coloreado de mapas, despacho múltiple) y algunas por alias demasiado genéricos.
+- [ ] Mapa de conceptos entre libros: con la lista revisada, unir los conceptos (un registro de equivalencias del
+      portal, sin tocar los mapas de cada libro) e itinerarios que crucen libros (decidir el formato con el autor).
