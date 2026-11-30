@@ -199,7 +199,9 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       solicitud con un formulario (`.github/ISSUE_TEMPLATE/anadir-libro.yml`), que la página «Publicar» del panel de
       cada libro deja rellena (`herramientas/publicacion/portal.jl`: ¿ficha publicada?, ¿ya en el portal? —el portal
       publica `libros.json`—). Aceptarla: añadir el bloque a `portal/libros.toml` (cómo, en su cabecera). El
-      repositorio del sistema no publica su libro de ejemplo en GitHub Pages (su web ES el portal).
+      repositorio del sistema no publica su libro de ejemplo en GitHub Pages (su web ES el portal). La página es
+      `portal/plantilla.html` (textos, secciones y estilo, a mano; el generador solo rellena sus huecos: el nombre del
+      sistema, el catálogo, la fecha…): el autor la irá pensando.
 - [x] (30-11-2026) Ficha de cada libro: `libro.json` (actualizar_cursos.jl) con idioma, `portal` (área, palabras clave,
       portada: la sección `[portal]` nueva de `libro.toml`, en «Configuración») y `cifras` (capítulos, conceptos,
       bloques ejecutables, prácticas, imágenes); «recursos» solo con lo que el libro tiene.

@@ -118,87 +118,16 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end
     areas = sort(collect(keys(porarea)); by = a -> (a == "Otros", a))
-    sistema = esc(nombre_sistema())
-    repo = repositorio()
-    descarga = isempty(repo) ? "" : " (<a href=\"$(esc(repo))\">la aplicación</a>: <a href=\"$(esc(repo))/archive/refs/heads/main.zip\">descárgala en un zip</a> y descomprímela)"
-    pedir = isempty(repo) ? "pide que se añada al portal" :
-            "<a href=\"$(esc(repo))/issues/new?template=anadir-libro.yml\">pide que se añada al portal</a> (o desde la página «Publicar» de su panel, que la deja rellena)"
     catalogo = isempty(areas) ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
                join(["<section class=\"area\"><h2>$(esc(a))</h2><div class=\"libros\">$(join(porarea[a], ""))</div></section>" for a in areas], "\n")
-    html = """
-    <!doctype html>
-    <html lang="es">
-    <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Libros vivos · $sistema</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
-    <style>
-      :root { --acento: #1d3a5f; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; color: #2b2b2b; background: #fff; line-height: 1.5; }
-      header.portada-sitio { background: var(--acento); color: #fff; padding: 2.2em 1.2em 1.8em; text-align: center; }
-      header.portada-sitio h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 2.3em; margin: 0; }
-      header.portada-sitio p { max-width: 46em; margin: .6em auto 0; opacity: .9; }
-      nav.secciones { display: flex; justify-content: center; gap: 1.5em; padding: .6em; border-bottom: 1px solid var(--borde); }
-      nav.secciones a { color: var(--acento); text-decoration: none; }
-      main { max-width: 1100px; margin: 0 auto; padding: 1em 16px 3em; }
-      h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.6em 0 .5em; }
-      .nota { color: var(--gris); font-size: .92em; }
-      #buscar { width: 100%; max-width: 30em; font: inherit; padding: .45em .7em; border: 1px solid #ccd; border-radius: 6px; }
-      .libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30em), 1fr)); gap: 1em; }
-      .libro { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1em; border: 1px solid var(--borde); border-radius: 10px; padding: 1em; background: #fff; }
-      .portada { width: 6.5rem; height: 8.5rem; object-fit: cover; border-radius: 6px; border: 1px solid var(--borde); }
-      .portada.vacia { display: flex; align-items: center; justify-content: center; background: var(--suave); color: var(--acento);
-                       font-family: 'Playfair Display', Georgia, serif; font-size: 2.6em; }
-      .libro h3 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.25em; }
-      .libro h3 a { color: var(--acento); text-decoration: none; }
-      .libro h3 a:hover { text-decoration: underline; }
-      .libro .autor { color: var(--gris); font-size: .92em; }
-      .libro p { margin: .4em 0; font-size: .95em; }
-      .libro .cifras { font-size: .85em; color: #374151; }
-      .libro .pie { font-size: .8em; color: var(--gris); margin-top: .3em; }
-      .pasos { counter-reset: paso; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: .8em; }
-      .pasos li { border: 1px solid var(--borde); border-radius: 10px; padding: .8em 1em; background: var(--suave); }
-      .pasos li::before { counter-increment: paso; content: counter(paso); display: inline-block; width: 1.6em; height: 1.6em; line-height: 1.6em;
-                          text-align: center; border-radius: 50%; background: var(--acento); color: #fff; margin-right: .4em; font-size: .85em; }
-      footer { text-align: center; color: var(--gris); font-size: .85em; padding: 2em 1em; border-top: 1px solid var(--borde); }
-      @media (max-width: 520px) { .libro { grid-template-columns: 1fr; } .portada { width: 100%; height: 10em; } }
-    </style>
-    </head>
-    <body>
-    <header class="portada-sitio">
-      <h1>Libros vivos</h1>
-      <p>Libros abiertos que se leen en el navegador y llevan dentro código que se ejecuta, un mapa de los conceptos que
-      explican y cursos que los recorren. Hechos con $sistema.</p>
-    </header>
-    <nav class="secciones"><a href="#libros">Los libros</a><a href="#autores">Para autores</a></nav>
-    <main>
-      <h2 id="libros">Los libros</h2>
-      <p><input type="search" id="buscar" placeholder="Buscar por título, autor, tema…" aria-label="Buscar libros"></p>
-      $catalogo
-
-      <h2 id="autores">Para autores: hacer un libro vivo</h2>
-      <p>No hace falta saber programar ni usar la terminal: se escribe en el navegador, en tu ordenador, y se publica con un botón.</p>
-      <ol class="pasos">
-        <li><b>Instala la aplicación</b>$descarga y abre «Mis libros» (doble clic en <code>biblioteca.bat</code>, o <code>biblioteca.sh</code> en Mac y Linux): si faltan Julia o git, te ofrece instalarlos.</li>
-        <li><b>Crea tu libro</b> con un formulario (título, autor). Puedes empezar con el libro de ejemplo, para ver cómo se hace cada cosa.</li>
-        <li><b>Escribe</b> en su panel: el texto a un lado y, al otro, la página tal como la verá el lector. Bloques numerados, fórmulas, código ejecutable, imágenes con sus créditos, citas.</li>
-        <li><b>Publícalo</b> en GitHub Pages (gratis) o en tu propio servidor, y $pedir: su ficha se pone al día sola cada vez que lo publicas.</li>
-      </ol>
-    </main>
-    <footer>Portal generado el $(Dates.format(today(), "dd-mm-yyyy")) · $(n == 1 ? "1 libro" : "$n libros")</footer>
-    <script>
-      // el buscador: oculta los libros que no tienen todas las palabras (y las áreas que se quedan vacías)
-      document.getElementById('buscar').addEventListener('input', e => {
-        const palabras = e.target.value.toLowerCase().split(/\\s+/).filter(Boolean);
-        document.querySelectorAll('.libro').forEach(l => { l.hidden = !palabras.every(p => l.dataset.buscar.includes(p)); });
-        document.querySelectorAll('.area').forEach(a => { a.hidden = !a.querySelector('.libro:not([hidden])'); });
-      });
-    </script>
-    </body>
-    </html>
-    """
+    # La PÁGINA es portal/plantilla.html (se edita a mano: textos, secciones, estilo); aquí solo se rellenan sus huecos
+    huecos = Dict("sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
+                  "fecha" => Dates.format(today(), "dd-mm-yyyy"), "n_libros" => n == 1 ? "1 libro" : "$n libros")
+    # (sin el comentario de instrucciones del principio, que nombra los huecos: no es para la web)
+    plantilla = replace(read(joinpath(@__DIR__, "plantilla.html"), String), r"<!--\s*portal/plantilla\.html.*?-->\s*"s => "")
+    html = replace(plantilla, r"\{\{(\w+)\}\}" => m -> get(huecos, m[3:end-2], m))
+    sobran = unique(m.match for m in eachmatch(r"\{\{\w+\}\}", html))
+    isempty(sobran) || println(io, "  ! huecos que no conoce generar.jl (se quedan tal cual): ", join(sobran, ", "))
     write(joinpath(SALIDA, "index.html"), html)
     write(joinpath(SALIDA, "libros.json"), JSON.json(Dict("generado" => string(today()), "libros" => en_portal), 1))
     touch(joinpath(SALIDA, ".nojekyll"))       # (GitHub Pages: servir tal cual, sin Jekyll)
