@@ -1,0 +1,394 @@
+#=
+biblioteca.jl — «MIS LIBROS»: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
+
+    biblioteca.bat (doble clic, en la raíz del repositorio del sistema)      o      julia biblioteca/biblioteca.jl
+
+Una página local con los libros de este ordenador: abrir el panel de cada uno, ver el libro, crear uno nuevo con un
+formulario (nuevo_libro.jl por dentro), añadir uno que ya existe y poner al día su sistema (actualizar_sistema.jl). Es
+para quien no usa la terminal: todo lo que antes eran órdenes, aquí son botones.
+
+No es parte del SISTEMA de un libro (no está en sistema.toml: no viaja a los libros). Es de la APLICACIÓN, que es este
+repositorio instalado en el ordenador del autor: el sistema de donde salen los libros nuevos y las actualizaciones.
+
+Cada libro sigue teniendo SU panel (herramientas/panel/panel.jl de su copia del sistema, en su puerto, 8200–8219): la
+biblioteca solo lo arranca (sin abrir otra ventana del navegador) y lo encuentra preguntando a esos puertos de quién son
+(/quien). Los paneles arrancados desde aquí se cierran al cerrar la biblioteca.
+
+El registro de los libros (qué carpetas son libros de este autor) es PERSONAL: ~/.libros-vivos/biblioteca.json, fuera de
+git. Quitar un libro de la lista no borra nada.
+
+Seguridad, como el panel: solo escucha en 127.0.0.1, solo acepta peticiones dirigidas a esa dirección, cada petición a la
+API lleva una clave aleatoria que solo conoce la página, y no ejecuta órdenes libres: solo las acciones de aquí.
+=#
+
+import Pkg
+const RAIZ = rstrip(normpath(joinpath(@__DIR__, "..")), ['\\', '/'])
+Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
+Pkg.instantiate(; io = devnull)
+using HTTP, JSON, Random, Dates, Sockets, Unicode
+include(joinpath(RAIZ, "herramientas", "nuevo_libro", "nuevo_libro.jl"))           # (trae Comun y SistemaLibro)
+include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
+using .Comun, .SistemaLibro
+
+const PUERTOS = 8090:8099
+const PUERTOS_PANEL = 8200:8219                       # (los del panel de cada libro: panel.jl)
+const CLAVE = randstring(32)
+const JULIA = Base.julia_cmd()
+const PERSONAL = joinpath(homedir(), ".libros-vivos")
+const REGISTRO_LIBROS = joinpath(PERSONAL, "biblioteca.json")
+
+# ── El registro personal de los libros ──────────────────────────────────────────────────────────────────────────────
+normalizar(r) = rstrip(normpath(abspath(r)), ['\\', '/'])
+id_de(ruta) = Comun.identificador_libro(ruta)          # (el mismo que da el panel de ese libro en /quien)
+
+function leer_registro()
+    isfile(REGISTRO_LIBROS) || return Dict{String, Any}("libros" => Any[], "carpeta_libros" => joinpath(homedir(), "Libros"))
+    r = JSON.parsefile(REGISTRO_LIBROS; dicttype = Dict{String, Any})
+    get!(r, "libros", Any[]); get!(r, "carpeta_libros", joinpath(homedir(), "Libros"))
+    return r
+end
+function guardar_registro(r)
+    mkpath(PERSONAL)
+    tmp = REGISTRO_LIBROS * ".tmp"
+    write(tmp, JSON.json(r, 1))
+    reemplazar_fichero(tmp, REGISTRO_LIBROS)
+end
+rutas_registradas() = [String(l["ruta"]) for l in leer_registro()["libros"]]
+function registrar!(ruta)
+    r = leer_registro()
+    ruta = normalizar(ruta)
+    any(l -> lowercase(normalizar(l["ruta"])) == lowercase(ruta), r["libros"]) ||
+        push!(r["libros"], Dict("ruta" => ruta, "anadido" => Dates.format(now(), "yyyy-mm-dd")))
+    guardar_registro(r)
+end
+function ruta_de(id)
+    for r in rutas_registradas()
+        id_de(r) == id && return r
+    end
+    error("ese libro no está en la lista")
+end
+
+# ── Los paneles ─────────────────────────────────────────────────────────────────────────────────────────────────────
+function puerto_libre(p)
+    try
+        close(Sockets.listen(Sockets.ip"127.0.0.1", p)); return true
+    catch
+        return false
+    end
+end
+function preguntar(p, ruta)
+    try
+        r = HTTP.get("http://127.0.0.1:$p$ruta"; readtimeout = 2, connect_timeout = 1, retry = false, status_exception = false)
+        r.status == 200 ? JSON.parse(String(r.body)) : nothing
+    catch
+        nothing
+    end
+end
+"Los paneles abiertos en este ordenador: id del libro → (puerto, pid; el pid, 0 si el panel es anterior a darlo)."
+function paneles_abiertos()
+    abiertos = Dict{String, NamedTuple{(:puerto, :pid), Tuple{Int, Int}}}()
+    for p in PUERTOS_PANEL
+        puerto_libre(p) && continue
+        q = preguntar(p, "/quien")
+        q isa AbstractDict && haskey(q, "libro") || continue
+        pid = get(q, "pid", 0)
+        abiertos[String(q["libro"])] = (puerto = p, pid = pid isa Integer ? Int(pid) : 0)
+    end
+    return abiertos
+end
+
+"¿Es `pid` un proceso de Julia? (antes de cerrarlo: el pid lo dice el propio panel)"
+function es_julia(pid)
+    pid > 0 || return false
+    if Sys.iswindows()
+        s = read(Cmd(`tasklist /FI "PID eq $pid" /FO CSV /NH`; ignorestatus = true), String)
+        return occursin(r"^\"julia"i, strip(s))
+    else
+        s = read(Cmd(`ps -p $pid -o comm=`; ignorestatus = true), String)
+        return occursin("julia", lowercase(s))
+    end
+end
+
+"""
+Cierra el panel de un libro (cerrar su pestaña no lo para: sigue en marcha hasta que se cierra aquí, en su ventana
+o al cerrar la biblioteca, si lo abrió ella). Con él se cierra lo que haya lanzado (el servidor del libro, una tarea).
+"""
+function cerrar_panel(id)
+    ruta_de(id)
+    lock(CERROJO) do
+        a = pop!(ARRANCADOS, id, nothing)
+        a !== nothing && process_running(a.proceso) && matar(getpid(a.proceso))
+    end
+    for _ in 1:2                                       # (el que siga abierto: lo arrancara la biblioteca o no)
+        p = get(paneles_abiertos(), id, nothing)
+        p === nothing && return Dict("ok" => true)
+        p.pid == 0 && error("Este panel no se puede cerrar desde aquí (su sistema es anterior a «Mis libros»: ponlo al día). " *
+                            "Ciérralo en su ventana de la terminal.")
+        es_julia(p.pid) || error("El proceso de ese panel no es de Julia: no se cierra.")
+        matar(p.pid)
+        sleep(1)
+    end
+    get(paneles_abiertos(), id, nothing) === nothing || error("El panel no se ha cerrado.")
+    return Dict("ok" => true)
+end
+# (en Windows, con todo lo que cuelga de él: el servidor del libro y las tareas en marcha)
+matar(pid) = Sys.iswindows() ? run(Cmd(`taskkill /PID $pid /T /F`; ignorestatus = true), devnull, devnull, devnull) :
+                               run(Cmd(`kill $pid`; ignorestatus = true))
+
+"Los paneles que ha arrancado la biblioteca: id → (proceso, salida, desde)."
+const ARRANCADOS = Dict{String, Any}()
+const CERROJO = ReentrantLock()
+
+function abrir_panel(id)
+    ruta = ruta_de(id)
+    p = get(paneles_abiertos(), id, nothing)
+    p === nothing || return Dict("url" => "http://127.0.0.1:$(p.puerto)/")
+    lock(CERROJO) do
+        a = get(ARRANCADOS, id, nothing)
+        a !== nothing && process_running(a.proceso) && return Dict("arrancando" => true)
+        panel = joinpath(ruta, "herramientas", "panel", "panel.jl")
+        isfile(panel) || error("ese libro no tiene panel (herramientas/panel/panel.jl)")
+        salida = IOBuffer()
+        entorno = merge(Dict(ENV), Dict("IAJ_NO_NAVEGADOR" => "1", "BIBLIOTECA_URL" => "http://127.0.0.1:$PUERTO/"))
+        # Antes que el panel, en el mismo proceso, el ENTORNO DE JULIA DEL LIBRO (su Project.toml: lo que usan sus bloques,
+        # sus prácticas y varias tareas): la primera vez descarga los paquetes (minutos); luego, un par de segundos. Así
+        # nadie tiene que escribir Pkg.instantiate() en una terminal.
+        codigo = """
+            import Pkg
+            if isfile(joinpath($(repr(ruta)), "Project.toml"))
+                println("Preparando el entorno de Julia del libro (la primera vez descarga paquetes: puede tardar unos minutos)…")
+                Pkg.activate($(repr(ruta))); Pkg.instantiate()
+            end
+            include($(repr(panel)))
+            """
+        proceso = run(pipeline(Cmd(`$JULIA --startup-file=no -e $codigo`; dir = ruta, env = entorno, ignorestatus = true);
+                               stdout = salida, stderr = salida); wait = false)
+        ARRANCADOS[id] = (proceso = proceso, salida = salida, desde = time())
+        return Dict("arrancando" => true)
+    end
+end
+
+"El estado del panel de un libro: abierto (con su dirección), arrancando, parado o con error (con su salida)."
+function estado_panel(id, abiertos)
+    haskey(abiertos, id) && return Dict("estado" => "abierto", "url" => "http://127.0.0.1:$(abiertos[id].puerto)/")
+    a = get(ARRANCADOS, id, nothing)
+    a === nothing && return Dict("estado" => "parado")
+    texto = String(copy(a.salida.data[1:a.salida.size]))
+    ultimas = join(last(split(rstrip(texto), '\n'), 12), "\n")
+    process_running(a.proceso) && return Dict("estado" => "arrancando", "segundos" => round(Int, time() - a.desde), "salida" => ultimas)
+    return Dict("estado" => a.proceso.exitcode == 0 ? "parado" : "error", "salida" => ultimas)
+end
+
+# ── Los libros ──────────────────────────────────────────────────────────────────────────────────────────────────────
+function git_cambios(ruta)
+    salida = IOBuffer()
+    p = run(pipeline(Cmd(`git -C $ruta status --porcelain`; ignorestatus = true); stdout = salida, stderr = devnull))
+    p.exitcode == 0 || return nothing                  # (sin git)
+    return count(!isempty, split(String(take!(salida)), '\n'))
+end
+
+function ficha(ruta, abiertos)
+    id = id_de(ruta)
+    f = Dict{String, Any}("id" => id, "ruta" => ruta, "existe" => isfile(joinpath(ruta, "libro.toml")),
+                          "es_sistema" => lowercase(ruta) == lowercase(RAIZ))
+    f["existe"] || return f
+    c = configuracion_libro(ruta)
+    for (k, s, n) in (("titulo", "libro", "titulo"), ("subtitulo", "libro", "subtitulo"), ("autor", "libro", "autor"))
+        # sin etiquetas HTML (un subtítulo puede llevar <br> para la portada) ni espacios dobles
+        f[k] = strip(replace(replace(string(dato(c, s, n, "")), r"<[^>]*>" => " "), r"\s+" => " "))
+    end
+    f["panel"] = estado_panel(id, abiertos)
+    f["cambios"] = git_cambios(ruta)
+    reg = joinpath(ruta, REGISTRO)
+    f["sistema_fecha"] = isfile(reg) ? string(get(leer_json(reg), "fecha", "")) : ""
+    return f
+end
+
+function libros()
+    abiertos = paneles_abiertos()
+    r = leer_registro()
+    return Dict("libros" => [ficha(String(l["ruta"]), abiertos) for l in r["libros"]],
+                "carpeta_libros" => r["carpeta_libros"], "sistema" => nombre_sistema(RAIZ), "commit" => commit_de(RAIZ))
+end
+
+"Qué cambiaría al poner al día el sistema de un libro (la lista de actualizar_sistema.jl, contada)."
+function estado_sistema(id)
+    ruta = ruta_de(id)
+    lowercase(ruta) == lowercase(RAIZ) && return Dict("es_sistema" => true)
+    isfile(joinpath(ruta, REGISTRO)) || return Dict("sin_registro" => true)
+    p, _, _ = ActualizarSistema.plan(ruta)
+    n = Dict(k => length(p[k]) for k in ("anadir", "actualizar", "borrar", "conflicto", "local"))
+    return Dict("pendientes" => n["anadir"] + n["actualizar"] + n["borrar"] + n["conflicto"], "detalle" => n,
+                "conflictos" => p["conflicto"], "propios" => p["local"])
+end
+
+"La identidad para un commit (la de git si la hay; si no, el autor del libro: así funciona sin configurar git)."
+function identidad(ruta)
+    tiene(k) = success(pipeline(`git -C $ruta config $k`; stdout = devnull, stderr = devnull))
+    tiene("user.email") && tiene("user.name") && return String[]
+    autor = string(dato(configuracion_libro(ruta), "libro", "autor", "Autor"))
+    return ["-c", "user.name=$(isempty(autor) ? "Autor" : autor)", "-c", "user.email=autor@libro.local"]
+end
+function guardar_version(ruta, mensaje)
+    run(pipeline(`git -C $ruta add -A`; stdout = devnull, stderr = devnull))
+    run(pipeline(`git -C $ruta $(identidad(ruta)) commit -q -m $mensaje`; stdout = devnull, stderr = devnull))
+end
+
+"Pone al día el sistema de un libro; con `guardar_antes`, guarda antes una versión de lo que tenga a medias."
+function actualizar(id, guardar_antes::Bool)
+    ruta = ruta_de(id)
+    cambios = git_cambios(ruta)
+    cambios === nothing && error("Ese libro no tiene git: sin él, la actualización no se podría deshacer.")
+    if cambios > 0
+        guardar_antes || return Dict("a_medias" => cambios)
+        guardar_version(ruta, "Versión guardada antes de poner al día el sistema")
+    end
+    salida = IOBuffer()
+    p = ActualizarSistema.actualizar(ruta; aplicar = true, io = salida)
+    conflictos = p["conflicto"]
+    # (con conflictos no se guarda la versión: hay que juntar a mano los *.sistema-nuevo)
+    llegado = sum(length(p[k]) for k in ("anadir", "actualizar", "borrar"))
+    isempty(conflictos) && llegado > 0 && git_cambios(ruta) > 0 &&
+        guardar_version(ruta, "Sistema al día ($(nombre_sistema(RAIZ)) $(commit_de(RAIZ)))")
+    return Dict("ok" => true, "salida" => String(take!(salida)), "conflictos" => conflictos,
+                "panel_abierto" => haskey(paneles_abiertos(), id))
+end
+
+"Una carpeta para un título: «Lógica Informática» → LogicaInformatica."
+function carpeta_para(titulo)
+    s = Unicode.normalize(titulo; stripmark = true)
+    s = join(uppercasefirst.(split(replace(s, r"[^A-Za-z0-9 ]" => " "))))
+    return isempty(s) ? "MiLibro" : s
+end
+
+function crear(datos)
+    titulo, autor = strip(string(get(datos, "titulo", ""))), strip(string(get(datos, "autor", "")))
+    (isempty(titulo) || isempty(autor)) && error("Hace falta el título y el autor.")
+    carpeta = strip(string(get(datos, "carpeta", "")))
+    isempty(carpeta) && (carpeta = joinpath(leer_registro()["carpeta_libros"], carpeta_para(titulo)))
+    isabspath(carpeta) || error("La carpeta tiene que ser una ruta completa (p. ej. $(joinpath(homedir(), "Libros", "MiLibro"))).")
+    o = Dict{String, Any}("carpeta" => carpeta, "titulo" => titulo, "autor" => autor,
+                          "subtitulo" => strip(string(get(datos, "subtitulo", ""))), "autor-url" => "", "afiliacion" => "",
+                          "anio" => string(year(today())), "clave" => "", "web" => "", "librerias" => "Julia/Librerias",
+                          "practicas" => "Julia/Practicas", "proyectos" => "Julia/Proyectos", "ignorar" => "",
+                          "git" => true, "ejemplo" => get(datos, "ejemplo", false) === true, "carpeta-existente" => false,
+                          "sin-ejemplos" => false)
+    salida = IOBuffer()
+    destino = NuevoLibro.crear(o; io = salida)
+    registrar!(destino)
+    # (la carpeta de los libros nuevos: la última usada)
+    r = leer_registro(); r["carpeta_libros"] = dirname(normalizar(destino)); guardar_registro(r)
+    id = id_de(normalizar(destino))
+    abrir_panel(id)
+    return Dict("ok" => true, "id" => id, "salida" => String(take!(salida)))
+end
+
+function anadir(datos)
+    texto = strip(string(get(datos, "ruta", "")), [' ', '"', '\''])         # (con o sin comillas, como la copia el explorador)
+    (isempty(texto) || !isabspath(texto)) && error("Escribe la carpeta completa del libro (p. ej. $(joinpath(homedir(), "Libros", "MiLibro"))).")
+    ruta = normalizar(texto)
+    isfile(joinpath(ruta, "libro.toml")) || error("En esa carpeta no hay un libro (falta libro.toml).")
+    registrar!(ruta)
+    return Dict("ok" => true, "id" => id_de(ruta))
+end
+
+function quitar(id)
+    ruta = ruta_de(id)
+    r = leer_registro()
+    filter!(l -> lowercase(normalizar(l["ruta"])) != lowercase(ruta), r["libros"])
+    guardar_registro(r)
+    return Dict("ok" => true)
+end
+
+function abrir_carpeta(id)
+    ruta = ruta_de(id)
+    Sys.iswindows() ? run(`explorer $ruta`; wait = false) : Sys.isapple() ? run(`open $ruta`; wait = false) :
+                      run(`xdg-open $ruta`; wait = false)
+    return Dict("ok" => true)
+end
+
+# ── Ver un libro (sus ficheros, en solo lectura; nunca llm.toml ni .git) ────────────────────────────────────────────
+const TIPOS = Dict(".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8",
+                   ".json" => "application/json; charset=utf-8", ".png" => "image/png", ".jpg" => "image/jpeg",
+                   ".jpeg" => "image/jpeg", ".gif" => "image/gif", ".svg" => "image/svg+xml", ".webp" => "image/webp",
+                   ".woff" => "font/woff", ".woff2" => "font/woff2", ".ttf" => "font/ttf", ".pdf" => "application/pdf",
+                   ".md" => "text/plain; charset=utf-8", ".jl" => "text/plain; charset=utf-8", ".txt" => "text/plain; charset=utf-8")
+function ver(ruta_peticion)
+    partes = split(ruta_peticion, '/'; limit = 4)               # "", "ver", id, resto
+    length(partes) >= 3 || return HTTP.Response(404)
+    raiz = try ruta_de(String(partes[3])) catch; return HTTP.Response(404) end
+    resto = length(partes) == 4 ? HTTP.URIs.unescapeuri(String(partes[4])) : ""
+    (isempty(resto) || endswith(resto, "/")) && (resto *= "index.html")
+    f = normpath(joinpath(raiz, resto))
+    ext = lowercase(splitext(f)[2])
+    (startswith(lowercase(f), lowercase(raiz) * (Sys.iswindows() ? "\\" : "/")) && isfile(f) && haskey(TIPOS, ext) &&
+     !occursin("llm", lowercase(basename(f))) && !occursin(r"[\\/]\.git[\\/]", f)) || return HTTP.Response(404)
+    return HTTP.Response(200, ["Content-Type" => TIPOS[ext], "Cache-Control" => "no-store"], read(f))
+end
+
+# ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
+json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
+
+function atender(req::HTTP.Request)
+    HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
+    ruta = String(first(split(req.target, '?')))
+    if ruta in ("/", "/index.html")
+        html = replace(read(joinpath(@__DIR__, "biblioteca.html"), String), "__CLAVE__" => CLAVE)
+        return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
+    elseif ruta == "/quien"
+        return json(Dict("biblioteca" => RAIZ))
+    elseif startswith(ruta, "/ver/")
+        return ver(ruta)
+    end
+    startswith(ruta, "/api/") || return HTTP.Response(404)
+    HTTP.header(req, "X-Biblioteca-Clave", "") == CLAVE || return HTTP.Response(403, "Falta la clave de la biblioteca")
+    try
+        q = HTTP.URIs.queryparams(HTTP.URI(req.target))
+        req.method == "GET" && ruta == "/api/libros" && return json(libros())
+        req.method == "GET" && ruta == "/api/sistema" && return json(estado_sistema(get(q, "id", "")))
+        req.method == "POST" || return HTTP.Response(405)
+        datos = JSON.parse(String(req.body))
+        ruta == "/api/abrir" && return json(abrir_panel(String(datos["id"])))
+        ruta == "/api/cerrar" && return json(cerrar_panel(String(datos["id"])))
+        ruta == "/api/crear" && return json(crear(datos))
+        ruta == "/api/anadir" && return json(anadir(datos))
+        ruta == "/api/quitar" && return json(quitar(String(datos["id"])))
+        ruta == "/api/carpeta" && return json(abrir_carpeta(String(datos["id"])))
+        ruta == "/api/actualizar" && return json(actualizar(String(datos["id"]), get(datos, "guardar_antes", false) === true))
+        return HTTP.Response(404)
+    catch e
+        return json(Dict("error" => e isa ErrorLibro ? e.mensaje : sprint(showerror, e)); estado = 400)
+    end
+end
+
+function abrir_navegador(url)
+    get(ENV, "IAJ_NO_NAVEGADOR", "") in ("", "0") || return
+    try
+        Sys.iswindows() ? run(`cmd /c start "" $url`; wait = false) : Sys.isapple() ? run(`open $url`; wait = false) :
+                          run(`xdg-open $url`; wait = false)
+    catch
+    end
+end
+
+# ¿Ya está abierta? Entonces solo se abre en el navegador
+const YA = findfirst(p -> !puerto_libre(p) && get(something(preguntar(p, "/quien"), Dict()), "biblioteca", "") == RAIZ, collect(PUERTOS))
+if YA !== nothing
+    println("«Mis libros» ya está abierta: http://127.0.0.1:$(PUERTOS[YA])/")
+    abrir_navegador("http://127.0.0.1:$(PUERTOS[YA])/")
+    exit(0)
+end
+const PUERTO = let i = findfirst(puerto_libre, collect(PUERTOS)); i === nothing ? first(PUERTOS) : PUERTOS[i] end
+
+# (los paneles arrancados desde aquí se cierran con la biblioteca)
+atexit(() -> foreach(a -> process_running(a.proceso) && matar(getpid(a.proceso)), values(ARRANCADOS)))
+
+println("«Mis libros» en http://127.0.0.1:$PUERTO/   (para cerrarla, cierra esta ventana o pulsa Ctrl+C)")
+servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
+abrir_navegador("http://127.0.0.1:$PUERTO/")
+if !isinteractive()
+    try
+        wait(servidor)
+    catch e
+        e isa InterruptException || rethrow()
+    end
+end

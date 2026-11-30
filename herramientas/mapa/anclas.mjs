@@ -5,7 +5,7 @@
 // Uso: node anclas.mjs <carpeta de las páginas> <salida.json> <página> [<página> ...]
 // Salida: { "<página>": [ {nivel, texto, ancla}, ... ], ... }
 import { spawn } from 'node:child_process';
-import { writeFileSync, existsSync } from 'node:fs';
+import { writeFileSync, existsSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
@@ -21,13 +21,20 @@ const navegador = candidatos.find(c => c && existsSync(c));
 if (!navegador) { console.error('No encuentro Chrome: indica su ruta en la variable CHROME'); process.exit(2); }
 
 const PUERTO = 9371;
+// (un perfil propio en cada ejecución: si una anterior dejó su Chrome abierto con el mismo perfil, el nuevo se le uniría y
+// no abriría el puerto de depuración)
+const perfil = join(process.env.TEMP || process.env.TMPDIR || '/tmp', 'libro-anclas-' + process.pid);
 const chrome = spawn(navegador, ['--headless=new', `--remote-debugging-port=${PUERTO}`, '--allow-file-access-from-files',
-  '--user-data-dir=' + join(process.env.TEMP || process.env.TMPDIR || '/tmp', 'libro-anclas'), 'about:blank']);
+  '--user-data-dir=' + perfil, 'about:blank']);
+const cerrar = codigo => { try { chrome.kill(); } catch { } try { rmSync(perfil, { recursive: true, force: true }); } catch { } process.exit(codigo); };
 const espera = ms => new Promise(r => setTimeout(r, ms));
 let tabs = null;
-for (let i = 0; i < 40 && !tabs; i++) {
+for (let i = 0; i < 120 && !tabs; i++) {            // (hasta 30 s: con el ordenador ocupado, Chrome tarda en arrancar)
   await espera(250);
   try { tabs = await (await fetch(`http://127.0.0.1:${PUERTO}/json`)).json(); } catch { }
+}
+if (!tabs || !tabs.some(t => t.type === 'page')) {
+  console.error(`Chrome (${navegador}) no ha respondido en 30 s en el puerto ${PUERTO}.`); cerrar(1);
 }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
@@ -56,4 +63,4 @@ for (const p of paginas) {
   console.log(`  ${p}: ${lista.length} encabezados`);
 }
 writeFileSync(salida, JSON.stringify(resultado, null, 1));
-chrome.kill(); process.exit(0);
+cerrar(0);

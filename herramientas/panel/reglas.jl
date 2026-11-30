@@ -121,8 +121,12 @@ end
 
 function regla_paquete(r, E)
     p = E["paquete"]
+    # (sin la web del libro no se puede hacer: empaquetar.jl la necesita; eso no lo arregla una tarea, sino el autor)
+    accion = get(p, "sin_web", false) === true ?
+             Dict{String, Any}("enlace" => "/configuracion", "rotulo" => "Pon la web del libro en Configuración →") : accion_tarea("paquete")
+    texto = get(p, "sin_web", false) === true ? p["aviso"] * " (y falta la web del libro, [web] url, que el paquete necesita)" : p["aviso"]
     Dict("base" => ["aldia", "generado " * p["fecha"]],
-         "problemas" => isempty(p["aviso"]) ? [] : [problema(p["aviso"], "desfasada", accion_tarea("paquete"))])
+         "problemas" => isempty(p["aviso"]) ? [] : [problema(texto, "desfasada", accion)])
 end
 
 function regla_resumenes(r, E)

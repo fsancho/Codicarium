@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis libros</title>
+<style>
+  /* MIS LIBROS (biblioteca.jl; PLAN.md §3, fase 1): los libros de este ordenador, crear uno nuevo y abrir el panel de cada uno. */
+  :root { --acento: #1d3a5f; --acento-claro: #eef2f7; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
+          --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fafbfc; color: #333; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: .8em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.6em; font-weight: normal; color: var(--acento); }
+  header .sistema { color: var(--gris); font-size: .85em; }
+  main { padding: 1.2em; max-width: 1100px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.2em 0 .5em; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f0f2f5; padding: 0 .25em; border-radius: 3px; word-break: break-all; }
+  button, a.boton { font-family: inherit; font-size: .9em; padding: .35em .9em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button.sec, a.boton.sec { background: #fff; color: var(--acento); }
+  button.peligro { background: #fff; color: var(--rojo); border-color: var(--rojo); }
+  button:disabled { opacity: .45; cursor: default; }
+  .barra { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; }
+  .libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1em; }
+  .libro { background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--acento); border-radius: 6px; padding: .9em 1em;
+           display: flex; flex-direction: column; gap: .45em; }
+  .libro h3 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.3em; color: var(--acento); }
+  .libro .sub { margin: -.2em 0 0; color: #555; font-style: italic; font-size: .95em; }
+  .libro .autor { font-size: .9em; }
+  .libro .ruta { font-size: .75em; color: var(--gris); word-break: break-all; }
+  .libro .acciones { display: flex; gap: .4em; flex-wrap: wrap; margin-top: auto; padding-top: .4em; }
+  .estado { font-size: .85em; padding: .3em .6em; border-radius: 4px; background: #f3f4f6; }
+  .estado.ok { background: var(--ok-fondo); color: var(--ok); }
+  .estado.aviso { background: var(--ambar-fondo); color: #6b4a12; }
+  .estado.error { background: var(--rojo-fondo); color: var(--rojo); }
+  .luz { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: #aab; margin-right: .35em; }
+  .luz.si { background: #2e9b4f; }
+  .luz.arrancando { background: #e0a020; animation: latido 1s infinite alternate; }
+  @keyframes latido { to { opacity: .35; } }
+  details.mas { position: relative; }
+  details.mas summary { list-style: none; cursor: pointer; padding: .35em .7em; border: 1px solid var(--borde); border-radius: 4px; font-size: .9em; color: var(--acento); }
+  details.mas summary::-webkit-details-marker { display: none; }
+  details.mas .menu { position: absolute; right: 0; bottom: 2.4em; background: #fff; border: 1px solid #dde2ea; border-radius: 6px;
+                      box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: .35em; z-index: 10; min-width: 15em; display: flex; flex-direction: column; gap: .3em; }
+  pre.salida { max-height: 14em; overflow: auto; background: #1e2430; color: #dfe6ee; font-size: .75em; padding: .5em .7em; border-radius: 4px;
+               white-space: pre-wrap; margin: .3em 0 0; }
+  .caja { background: #fff; border: 1px solid var(--borde); border-radius: 6px; padding: .6em 1.1em 1em; margin: 1em 0; }
+  .campo { display: grid; grid-template-columns: 10em 1fr; gap: .2em 1em; align-items: start; margin: .5em 0; }
+  .campo label { padding-top: .35em; font-size: .95em; }
+  .campo .ayuda { grid-column: 2; font-size: .8em; color: var(--gris); }
+  input[type=text] { font-family: inherit; font-size: .95em; width: 100%; padding: .35em .5em; border: 1px solid #ccd; border-radius: 4px; }
+  .aviso { padding: .5em .8em; border-radius: 4px; font-size: .9em; margin: .6em 0; }
+  .aviso.ok { background: var(--ok-fondo); color: var(--ok); }
+  .aviso.error { background: var(--rojo-fondo); color: var(--rojo); }
+  .aviso.info { background: var(--ambar-fondo); color: #6b4a12; }
+  .vacio { text-align: center; padding: 2.5em 1em; background: #fff; border: 1px dashed #c9d0da; border-radius: 8px; }
+  .vacio p { max-width: 38em; margin: .6em auto; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .campo { grid-template-columns: 1fr; } .campo .ayuda { grid-column: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mis libros</h1>
+  <span class="sistema" id="sistema"></span>
+  <div class="barra" style="margin-left:auto">
+    <button id="b-crear">＋ Crear un libro nuevo</button>
+    <button class="sec" id="b-anadir">Añadir un libro que ya tengo</button>
+  </div>
+</header>
+<main>
+  <section class="caja" id="f-crear" hidden>
+    <h2>Un libro nuevo</h2>
+    <p class="nota">Se crea en una carpeta de tu ordenador con todo lo necesario: la portada, un primer capítulo para empezar a
+    escribir, el registro de referencias e imágenes, el mapa de conceptos… y su propio <b>panel</b>, que se abre al terminar. Todo
+    lo que pones aquí se puede cambiar después (en el panel, página «Configuración»).</p>
+    <div class="campo"><label for="c-titulo">Título</label><input type="text" id="c-titulo" placeholder="Introducción a…"></div>
+    <div class="campo"><label for="c-subtitulo">Subtítulo</label><input type="text" id="c-subtitulo" placeholder="(opcional)"></div>
+    <div class="campo"><label for="c-autor">Autor o autores</label><input type="text" id="c-autor"></div>
+    <div class="campo"><label for="c-carpeta">Carpeta</label><input type="text" id="c-carpeta">
+      <div class="ayuda">Dónde se guarda el libro en tu ordenador (una carpeta nueva o vacía).</div></div>
+    <div class="campo"><span></span><label style="padding:0"><input type="checkbox" id="c-ejemplo">
+      Con el libro de ejemplo: dos capítulos ya escritos, para ver cómo se hace cada cosa (luego se cambian o se borran).</label></div>
+    <div class="barra"><button id="c-ir">Crear el libro</button><button class="sec" id="c-cancelar">Cancelar</button></div>
+    <div id="c-aviso"></div>
+  </section>
+
+  <section class="caja" id="f-anadir" hidden>
+    <h2>Añadir un libro que ya tengo</h2>
+    <p class="nota">Si ya tienes un libro hecho con este sistema en tu ordenador (una carpeta con <code>libro.toml</code>), escribe
+    su carpeta y aparecerá en la lista. No se mueve ni se copia nada.</p>
+    <div class="campo"><label for="a-ruta">Carpeta</label><input type="text" id="a-ruta" placeholder="C:\Users\…\MiLibro"></div>
+    <div class="barra"><button id="a-ir">Añadir</button><button class="sec" id="a-cancelar">Cancelar</button></div>
+    <div id="a-aviso"></div>
+  </section>
+
+  <div id="aviso"></div>
+  <div id="lista"></div>
+</main>
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
+    headers: {'X-Biblioteca-Clave': CLAVE, 'Content-Type': 'application/json'}, body: cuerpo ? JSON.stringify(cuerpo) : undefined})
+  .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error); return d; });
+
+let datos = null, reloj = null;
+const sistemas = {};          // id → estado del sistema (se pide una vez por libro)
+const ventanas = {};          // id → ventana abierta al pulsar «Abrir el panel», a la espera de que arranque
+const nuevos = new Set();     // libros recién creados: la primera vez, su panel se pone al día solo (?primera=1, estado.html)
+const urlPanel = (id, url) => url + (nuevos.has(id) ? '?primera=1' : '');
+
+function aviso(dónde, tipo, html) { $(dónde).innerHTML = html ? `<div class="aviso ${tipo}">${html}</div>` : ''; }
+
+// ── La lista ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+function cargar() {
+  return api('/api/libros').then(d => {
+    datos = d;
+    $('#sistema').textContent = `${d.sistema}${d.commit ? ' · ' + d.commit : ''}`;
+    pintar();
+    for (const l of d.libros) {
+      if (l.existe && !(l.id in sistemas)) { sistemas[l.id] = null; pedirSistema(l.id); }
+      // (la ventana que esperaba a este panel: ya puede ir a él)
+      // (si la cerraron mientras esperaba, se olvida: el panel sigue arrancando y su botón llevará a él)
+      if (ventanas[l.id] && ventanas[l.id].closed) delete ventanas[l.id];
+      if (ventanas[l.id] && l.panel && l.panel.estado === 'abierto') {
+        ventanas[l.id].location = urlPanel(l.id, l.panel.url); delete ventanas[l.id]; nuevos.delete(l.id);
+      }
+      if (ventanas[l.id] && l.panel && l.panel.estado === 'error') { ventanas[l.id].close(); delete ventanas[l.id]; }
+    }
+    programar();
+  }).catch(e => { aviso('#aviso', 'error', esc(e.message)); programar(); });
+}
+function programar() {
+  clearTimeout(reloj);
+  const arrancando = datos && datos.libros.some(l => l.panel && l.panel.estado === 'arrancando');
+  reloj = setTimeout(cargar, arrancando ? 1500 : 10000);
+}
+function pedirSistema(id) {
+  api('/api/sistema?id=' + id).then(s => { sistemas[id] = s; pintar(); }).catch(e => { sistemas[id] = {error: e.message}; pintar(); });
+}
+
+function pintar() {
+  const lista = $('#lista');
+  if (!datos.libros.length) {
+    lista.innerHTML = `<div class="vacio"><h2>Todavía no hay ningún libro</h2>
+      <p>Un libro vivo es una web con capítulos que pueden llevar código que se ejecuta, un mapa de conceptos, cursos que lo
+      recorren y un panel que vigila que todo siga al día.</p>
+      <p><button onclick="mostrar('crear')">＋ Crear un libro nuevo</button></p>
+      <p class="nota">¿Es la primera vez? Marca «Con el libro de ejemplo» al crearlo: verás un libro pequeño ya hecho.</p></div>`;
+    return;
+  }
+  lista.innerHTML = `<div class="libros">${datos.libros.map(tarjeta).join('')}</div>`;
+}
+
+function tarjeta(l) {
+  if (!l.existe) {
+    return `<div class="libro"><h3>Libro no encontrado</h3><div class="ruta">${esc(l.ruta)}</div>
+      <div class="estado error">Esa carpeta ya no tiene un libro (¿se ha movido o borrado?).</div>
+      <div class="acciones"><button class="peligro" onclick="quitar('${l.id}')">Quitar de la lista</button></div></div>`;
+  }
+  const p = l.panel || {estado: 'parado'};
+  let estado, abrir;
+  if (p.estado === 'abierto') {
+    estado = `<div class="estado ok"><span class="luz si"></span>Panel en marcha
+      <span class="nota">(cerrar su pestaña no lo para)</span></div>`;
+    // (por abrir(): mira antes si sigue en marcha y, si no, lo arranca otra vez)
+    abrir = `<button onclick="abrir('${l.id}')">Ir al panel ↗</button>
+      <button class="sec" onclick="cerrar('${l.id}')" title="Para el panel (y lo que esté haciendo)">Cerrar el panel</button>`;
+  } else if (p.estado === 'arrancando') {
+    estado = `<div class="estado aviso"><span class="luz arrancando"></span>Abriendo el panel… (${p.segundos} s; la primera vez puede tardar
+      unos minutos)</div>` + (p.salida ? `<details><summary class="nota">Ver qué está haciendo</summary><pre class="salida">${esc(p.salida)}</pre></details>` : '');
+    abrir = `<button disabled>Abriendo…</button>`;
+  } else if (p.estado === 'error') {
+    estado = `<div class="estado error">El panel no ha podido arrancar:</div><pre class="salida">${esc(p.salida)}</pre>`;
+    abrir = `<button onclick="abrir('${l.id}')">Volver a intentarlo</button>`;
+  } else {
+    estado = '';
+    abrir = `<button onclick="abrir('${l.id}')">Abrir el panel</button>`;
+  }
+  const s = sistemas[l.id];
+  let sis = '', poner = '';
+  if (s && !l.es_sistema && !s.es_sistema) {
+    if (s.error) sis = `<div class="estado error">${esc(s.error)}</div>`;
+    else if (s.sin_registro) sis = `<div class="nota">Este libro no tiene registro del sistema instalado: se pone al día desde la terminal
+      (<code>actualizar_sistema.jl … --registrar</code>).</div>`;
+    else if (s.pendientes > 0) {
+      sis = `<div class="estado aviso">Hay novedades del sistema (${s.pendientes} fichero${s.pendientes > 1 ? 's' : ''})` +
+            (s.conflictos.length ? `, ${s.conflictos.length} cambiados también en el libro` : '') + `.</div>`;
+      poner = `<button class="sec" onclick="actualizar('${l.id}', false)">Poner al día el sistema</button>`;
+    } else sis = `<div class="nota">✓ Sistema al día.</div>`;
+  }
+  if (l.es_sistema) sis = `<div class="nota">Es el libro de ejemplo del propio sistema (su banco de pruebas).</div>`;
+  const cambios = l.cambios === null ? '<div class="nota">Sin control de versiones (git).</div>' :
+                  l.cambios > 0 ? `<div class="nota">${l.cambios} ficheros cambiados desde la última versión guardada.</div>` : '';
+  return `<div class="libro" id="l-${l.id}">
+    <h3>${esc(l.titulo || '(sin título)')}</h3>
+    ${l.subtitulo ? `<p class="sub">${esc(l.subtitulo)}</p>` : ''}
+    ${l.autor ? `<div class="autor">${esc(l.autor)}</div>` : ''}
+    <div class="ruta">${esc(l.ruta)}</div>
+    ${estado}${sis}${cambios}
+    <div id="r-${l.id}"></div>
+    <div class="acciones">
+      ${abrir}
+      <a class="boton sec" href="/ver/${l.id}/index.html" target="_blank" title="La web del libro tal como la verán los lectores (sin ejecutar el código)">Ver el libro</a>
+      ${poner}
+      <details class="mas"><summary>⋯</summary><div class="menu">
+        <button class="sec" onclick="carpeta('${l.id}')">Abrir su carpeta</button>
+        <button class="peligro" onclick="quitar('${l.id}')" title="No borra nada: solo deja de aparecer aquí">Quitar de la lista</button>
+      </div></details>
+    </div></div>`;
+}
+
+// ── Las acciones ──────────────────────────────────────────────────────────────────────────────────────────────────────
+function abrir(id) {
+  // (la ventana se abre ya, con el clic: después, el navegador la bloquearía; se lleva al panel cuando arranque)
+  const w = window.open('', '_blank');
+  if (w) { w.document.write('<p style="font-family:Georgia,serif;padding:2em;color:#1d3a5f">Abriendo el panel del libro… ' +
+                            '(la primera vez puede tardar unos minutos)</p>'); ventanas[id] = w; }
+  api('/api/abrir', {id}).then(r => {
+    if (r.url && ventanas[id]) { ventanas[id].location = urlPanel(id, r.url); delete ventanas[id]; nuevos.delete(id); }
+    cargar();
+  }).catch(e => { if (ventanas[id]) { ventanas[id].close(); delete ventanas[id]; } aviso('#aviso', 'error', esc(e.message)); });
+}
+function cerrar(id) {
+  const l = datos.libros.find(x => x.id === id);
+  if (!confirm(`¿Cerrar el panel de «${l.titulo || l.ruta}»?\n\nSi está haciendo algo (poner al día, una tarea), se interrumpe.`)) return;
+  api('/api/cerrar', {id}).then(cargar).catch(e => { aviso('#aviso', 'error', esc(e.message)); cargar(); });
+}
+// (al volver a esta pestaña, el estado de verdad: un panel puede haberse cerrado o abierto mientras tanto)
+document.addEventListener('visibilitychange', () => { if (!document.hidden && datos) cargar(); });
+function quitar(id) {
+  const l = datos.libros.find(x => x.id === id);
+  if (!confirm(`¿Quitar «${l.titulo || l.ruta}» de la lista?\n\nNo se borra nada: el libro sigue en su carpeta y se puede volver a añadir.`)) return;
+  api('/api/quitar', {id}).then(cargar).catch(e => aviso('#aviso', 'error', esc(e.message)));
+}
+function carpeta(id) { api('/api/carpeta', {id}).catch(e => aviso('#aviso', 'error', esc(e.message))); }
+
+function actualizar(id, guardarAntes) {
+  const zona = `#r-${id}`;
+  aviso(zona, 'info', 'Poniendo al día el sistema…');
+  api('/api/actualizar', {id, guardar_antes: guardarAntes}).then(r => {
+    if (r.a_medias) {
+      $(zona).innerHTML = `<div class="aviso info">El libro tiene ${r.a_medias} ficheros cambiados desde la última versión guardada. Para poder
+        deshacer la actualización si algo va mal, antes se guarda una versión con lo que hay ahora.
+        <div class="barra" style="margin-top:.5em"><button onclick="actualizar('${id}', true)">Guardar una versión y poner al día</button>
+        <button class="sec" onclick="aviso('${zona}')">Ahora no</button></div></div>`;
+      return;
+    }
+    let html = 'Sistema al día.';
+    if (r.conflictos.length) html = `Sistema al día, salvo ${r.conflictos.length} ficheros que también había cambiado el libro: la versión nueva
+      está a su lado, como <code>…sistema-nuevo</code> (${r.conflictos.map(esc).join(', ')}), para juntarlas a mano.`;
+    if (r.panel_abierto) html += ' El panel de este libro estaba abierto: ciérralo y vuelve a abrirlo para que use el sistema nuevo.';
+    aviso(zona, r.conflictos.length ? 'info' : 'ok', html);
+    delete sistemas[id];
+    cargar();
+  }).catch(e => aviso(zona, 'error', esc(e.message)));
+}
+
+// ── Los formularios ───────────────────────────────────────────────────────────────────────────────────────────────────
+function mostrar(cual) {
+  $('#f-crear').hidden = cual !== 'crear';
+  $('#f-anadir').hidden = cual !== 'anadir';
+  if (cual === 'crear') { $('#c-titulo').focus(); proponerCarpeta(); }
+  if (cual === 'anadir') $('#a-ruta').focus();
+}
+$('#b-crear').onclick = () => mostrar('crear');
+$('#b-anadir').onclick = () => mostrar('anadir');
+$('#c-cancelar').onclick = $('#a-cancelar').onclick = () => mostrar(null);
+
+// La carpeta se propone desde el título («Lógica Informática» → <carpeta de los libros>/LogicaInformatica) hasta que se toca a mano
+let carpetaTocada = false;
+const carpetaPara = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/)
+  .filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join('') || 'MiLibro';
+function proponerCarpeta() {
+  if (carpetaTocada || !datos) return;
+  const sep = datos.carpeta_libros.includes('\\') ? '\\' : '/';
+  $('#c-carpeta').value = datos.carpeta_libros.replace(/[\\/]+$/, '') + sep + carpetaPara($('#c-titulo').value);
+}
+$('#c-titulo').addEventListener('input', proponerCarpeta);
+$('#c-carpeta').addEventListener('input', () => carpetaTocada = true);
+
+$('#c-ir').onclick = () => {
+  const d = {titulo: $('#c-titulo').value.trim(), subtitulo: $('#c-subtitulo').value.trim(), autor: $('#c-autor').value.trim(),
+             carpeta: $('#c-carpeta').value.trim(), ejemplo: $('#c-ejemplo').checked};
+  if (!d.titulo || !d.autor) { aviso('#c-aviso', 'error', 'Hace falta al menos el título y el autor.'); return; }
+  $('#c-ir').disabled = true;
+  aviso('#c-aviso', 'info', 'Creando el libro… (unos segundos)');
+  // (la ventana del panel, ya: si no, el navegador la bloquearía)
+  const w = window.open('', '_blank');
+  if (w) w.document.write('<p style="font-family:Georgia,serif;padding:2em;color:#1d3a5f">Creando el libro y abriendo su panel… ' +
+                          '(la primera vez puede tardar unos minutos)</p>');
+  api('/api/crear', d).then(r => {
+    nuevos.add(r.id);
+    if (w) ventanas[r.id] = w;
+    aviso('#c-aviso', 'ok', `Libro creado. Su panel se abre en otra pestaña; empieza por la página «Estado».`);
+    ['#c-titulo', '#c-subtitulo'].forEach(s => $(s).value = '');
+    carpetaTocada = false;
+    setTimeout(() => { mostrar(null); aviso('#c-aviso'); }, 4000);
+    cargar();
+  }).catch(e => { if (w) w.close(); aviso('#c-aviso', 'error', esc(e.message)); })
+    .finally(() => $('#c-ir').disabled = false);
+};
+
+$('#a-ir').onclick = () => {
+  api('/api/anadir', {ruta: $('#a-ruta').value.trim()}).then(() => {
+    $('#a-ruta').value = ''; mostrar(null); cargar();
+  }).catch(e => aviso('#a-aviso', 'error', esc(e.message)));
+};
+
+document.addEventListener('click', ev => document.querySelectorAll('details.mas[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
+cargar();
+</script>
+</body>
+</html>

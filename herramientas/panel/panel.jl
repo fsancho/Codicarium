@@ -312,10 +312,13 @@ function estado()
         "cursos" => cursos,
         "libro" => avisos(!isfile(libro) || mtime(conceptos_json) > mtime(libro) || mtime(portada) > mtime(libro),
                           "el mapa o la portada son más recientes que libro.json"),
-        "paquete" => isfile(version) ? Dict("fecha" => fecha(mtime(version)),
-                                            "aviso" => avisos(mas_reciente(julia_dist) > mtime(version),
-                                                              "hay ficheros de Julia/ más recientes que el paquete")) :
-                                       Dict("fecha" => "—", "aviso" => "no hay paquete"),
+        # (sin_web: sin la web del libro en libro.toml no se puede hacer el paquete; reglas.jl lo dice en vez de lanzarlo)
+        "paquete" => let sin_web = isempty(strip(string(dato(configuracion_libro(RAIZ), "web", "url", ""))))
+                         isfile(version) ? Dict("fecha" => fecha(mtime(version)), "sin_web" => sin_web,
+                                                "aviso" => avisos(mas_reciente(julia_dist) > mtime(version),
+                                                                  "hay ficheros de Julia/ más recientes que el paquete")) :
+                                           Dict("fecha" => "—", "aviso" => "no hay paquete", "sin_web" => sin_web)
+                     end,
         # (por huella del código: un cambio solo en comentarios o docstrings no los desfasa; huellas.jl)
         "modelos" => [(sit = situacion_modelo(m);
                        Dict("modelo" => x.nombre, "clave" => "modelo:" * m, "tarea" => x.tarea, "estado" => sit,
@@ -765,12 +768,18 @@ function atender(req::HTTP.Request)
         # (la barra lleva el título del libro, de libro.toml: con varios libros, se sabe en cuál está cada panel)
         if occursin("\"__LIBRO__\"", js)
             conf = configuracion_libro(RAIZ)
+            # (y, si lo ha abierto «Mis libros» —biblioteca/biblioteca.jl, en el repositorio del sistema—, la vuelta a ella)
+            biblioteca = get(ENV, "BIBLIOTECA_URL", "")
+            occursin(r"^http://127\.0\.0\.1:\d+/$", biblioteca) || (biblioteca = "")
             js = replace(js, "\"__LIBRO__\"" => JSON.json(Dict("titulo" => string(dato(conf, "libro", "titulo")),
-                                                                 "clave" => string(dato(conf, "libro", "nombre_clave", "")))))
+                                                                 "clave" => string(dato(conf, "libro", "nombre_clave", "")),
+                                                                 "biblioteca" => biblioteca)))
         end
         return HTTP.Response(200, ["Content-Type" => "text/javascript; charset=utf-8", "Cache-Control" => "no-store"], js)
     elseif ruta == "/quien"                          # de qué libro es este panel (para que otro panel del mismo libro lo encuentre)
-        return json(Dict("libro" => ID_LIBRO, "titulo" => string(dato(configuracion_libro(RAIZ), "libro", "titulo"))))
+        # (y su proceso: «Mis libros» lo usa para CERRAR el panel, que no se para al cerrar su pestaña)
+        return json(Dict("libro" => ID_LIBRO, "titulo" => string(dato(configuracion_libro(RAIZ), "libro", "titulo")),
+                         "pid" => getpid()))
     elseif startswith(ruta, "/libro")                # el libro, en solo lectura (mapa y cursos de los itinerarios)
         return fichero_libro(ruta)
     elseif ruta == "/imagen"                         # las miniaturas (solo imágenes del registro)

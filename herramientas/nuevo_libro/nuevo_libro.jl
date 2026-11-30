@@ -30,7 +30,7 @@ module NuevoLibro
 using Main.Comun
 using Main.SistemaLibro
 import Main.SistemaLibro: herramienta_del_libro
-using Dates
+using Dates, Unicode
 
 const ESQUELETO = joinpath(@__DIR__, "esqueleto")
 const EJEMPLO = joinpath(@__DIR__, "ejemplo")        # (--ejemplo: encima del esqueleto)
@@ -109,7 +109,8 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         o[k] = v
     end
     clave = !isempty(o["clave"]) ? o["clave"] :
-            replace(join([uppercasefirst(p) for p in first(split(o["titulo"]), 3)]), r"[^A-Za-z0-9]" => "")
+            replace(join([uppercasefirst(p) for p in first(split(Unicode.normalize(o["titulo"]; stripmark = true)), 3)]),
+                    r"[^A-Za-z0-9]" => "")      # (sin las tildes: «Álgebra…» → AlgebraParaCuriosos)
     isempty(clave) && (clave = "Libro")
     occursin(r"^[A-Za-z][A-Za-z0-9_-]*$", clave) || throw(ErrorLibro("--clave: letras, cifras, _ y - (empezando por letra)"))
     web = o["web"]
@@ -199,9 +200,14 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     println(io, bien ? "3. Configuración aplicada." : "3. ¡Ojo! aplicar.jl ha fallado:\n" * String(take!(salida)))
 
     if o["git"]
-        for orden in (`init -q`, `add -A`, `commit -q -m $("$(o["titulo"]): libro nuevo (sistema + esqueleto)")`)
-            run(pipeline(`git -C $destino $orden`; stdout = devnull, stderr = devnull))   # (sin los avisos de fin de línea)
-        end
+        run(pipeline(`git -C $destino init -q`; stdout = devnull, stderr = devnull))
+        run(pipeline(`git -C $destino add -A`; stdout = devnull, stderr = devnull))   # (sin los avisos de fin de línea)
+        # (quien no ha configurado git —nombre y correo— también puede: el commit lleva entonces el autor del libro)
+        tiene(k) = success(pipeline(`git -C $destino config $k`; stdout = devnull, stderr = devnull))
+        quien = tiene("user.name") && tiene("user.email") ? String[] :
+                ["-c", "user.name=$(o["autor"])", "-c", "user.email=autor@libro.local"]
+        run(pipeline(`git -C $destino $quien commit -q -m $("$(o["titulo"]): libro nuevo (sistema + esqueleto)")`;
+                     stdout = devnull, stderr = devnull))
         println(io, "4. Repositorio de git creado, con un primer commit.")
     end
 

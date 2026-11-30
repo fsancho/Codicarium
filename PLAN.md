@@ -68,11 +68,55 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 - [x] (29-11-2026, hecho) En el libro de Lógica, `herramientas/migracion/migrar_md2.jl` es propio del libro pero está en una carpeta del
       sistema: pasarlo a `herramientas/libro/` (lo señala `devolver_al_sistema.jl` como «nuevo en el libro»).
 
-## 3. El portal de libros
+## 3. Para autores que no usan VS Code (decidido el 29-11-2026)
 
+Lo más importante es que crear y mantener un libro sea fácil para quien no usa VS Code ni la terminal. Decisión: el
+libro se ESCRIBE EN LOCAL (la aplicación del autor es el panel, en el navegador, en su ordenador) y en línea solo se
+PUBLICA (un portal que recibe los libros ya preparados). Así no hay que ejecutar en un servidor el código de nadie (en
+línea, las salidas guardadas; quien quiera ejecutarlo se descarga el paquete), ni guardar borradores, ni un sistema de
+usuarios con permisos de edición: solo cuentas para publicar. La puerta queda abierta: como la aplicación es una web, se
+podría alojar una por usuario si algún día hiciera falta.
+
+**Fase 1. La biblioteca: arrancar sin terminal y varios libros**
+- [x] (29-11-2026) Un lanzador de doble clic en el repositorio del sistema (que es también la APLICACIÓN que se instala):
+      `biblioteca.bat` / `biblioteca.sh` (comprueban Julia y git) → `biblioteca/biblioteca.jl` (puertos 8090–8099).
+- [x] «Mis libros» (`biblioteca/biblioteca.html`): los libros de este ordenador (registro personal,
+      `~/.libros-vivos/biblioteca.json`), abrir el panel de cada uno (sigue siendo el de su libro, en su puerto; antes
+      prepara el entorno de Julia del libro, `Pkg.instantiate()`, que antes había que hacer a mano), ver el libro
+      (`/ver/<id>/`, sin `llm*` ni `.git`), abrir su carpeta, añadir uno que ya existe, quitarlo de la lista.
+- [x] Crear un libro con un formulario (título, subtítulo, autor, carpeta propuesta desde el título, con o sin el libro de
+      ejemplo): `nuevo_libro.jl` por dentro, con git (si git no tiene nombre y correo, el commit lleva el autor del libro).
+      Su panel se abre con `?primera=1` y «Poner al día» se lanza solo (un paso que falla no para los demás; el paquete
+      sin `[web] url` pasa a «No se hace solo», con el enlace a Configuración).
+- [x] Ver si el sistema de cada libro está al día y ponerlo al día desde ahí (si tiene trabajo a medias, ofrece guardar
+      antes una versión; después guarda «Sistema al día», salvo si hay conflictos).
+- [x] Desde el panel de un libro abierto por la biblioteca, «← Mis libros» (`BIBLIOTECA_URL`; `nav.js`).
+- Probado de principio a fin con Chrome (formulario → libro → panel → primera puesta al día, ~2 min) con una carpeta
+  personal de prueba. Arreglos que salieron: el nombre en clave perdía las letras con tilde («lgebra…»); `anclas.mjs`
+  esperaba a Chrome solo 10 s y reutilizaba el perfil (ahora uno por ejecución, 30 s y siempre lo cierra).
+- [ ] Falta: propagar a los libros lo que es sistema (`panel.jl`, `nav.js`, `estado.html`, `reglas.jl`, `anclas.mjs`,
+      `nuevo_libro.jl`); que la primera puesta al día termine guardando una versión (hoy el libro nuevo queda con
+      «Repositorio: N ficheros sin commit»: llegará con «Guardar versión», fase 2).
+
+**Fase 2. El editor de capítulos en el panel**
+- [ ] Editor (CodeMirror) con la vista previa al lado (markdeep se dibuja en el navegador: un iframe); sin la primera
+      línea técnica del capítulo.
+- [ ] Botones para insertar: bloques `!!!` (numerados), código ejecutable, imagen (subida y registrada en los créditos),
+      cita (de las referencias), referencia a una etiqueta, nota al margen.
+- [ ] Comprobaciones al guardar (escollos de markdeep, etiquetas y citas desconocidas); guardado seguro.
+- [ ] Capítulos nuevos, renombrados y retirados desde la página «Índice».
+- [ ] «Guardar versión» (un commit con otro nombre) y el historial para volver atrás.
+
+**Fase 3. El ciclo completo sin terminal**
+- [ ] Instalar: el lanzador comprueba Julia y git y, si faltan, ayuda a instalarlos (como la Julia portable del USB).
+- [ ] Publicar desde el panel: un zip, GitHub Pages o el portal.
+- [ ] El tutorial dentro del panel, para el primer día.
+
+**Fase 4. El portal de libros** (en línea: solo publicar)
+- [ ] Cuentas de autor y «Publicar en el portal» desde el panel (sube el paquete de `publicar/`, con un token).
 - [ ] Ficha de cada libro: el `libro.json` que ya generan los libros (título, autor, licencia, edición, web, bloques…),
       con lo que falte para el portal (portada, área, idioma, nº de conceptos y de bloques ejecutables, prácticas).
-- [ ] El portal (`portal/`, la web de este proyecto): qué es el sistema, la lista de libros (leyendo sus fichas desde
-      sus webs) y una página para autores (cómo empezar un libro).
+- [ ] El portal (`portal/`, la web de este proyecto): qué es el sistema, la lista de libros (sus fichas) y una página
+      para autores (cómo empezar un libro, con el instalador).
 - [ ] Mapa de conceptos entre libros: unir los conceptos que coinciden (resolución, búsqueda, unificación…) e itinerarios
       que crucen libros.

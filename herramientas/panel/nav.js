@@ -71,7 +71,19 @@
     const rotulo = document.createElement('div');
     rotulo.className = 'panel-libro';
     rotulo.title = 'El libro que mantiene este panel (libro.toml)';
-    rotulo.textContent = libro.titulo;
+    // (si el panel lo ha abierto «Mis libros», la vuelta a la lista de libros)
+    if (libro.biblioteca) {
+      const v = document.createElement('a');
+      v.href = libro.biblioteca;
+      v.className = 'volver';
+      v.textContent = '← Mis libros';
+      v.title = 'La lista de tus libros';
+      rotulo.append(v);
+      est.textContent += `.panel-libro a.volver { margin-right: .9em; color: #1d3a5f; text-decoration: none; letter-spacing: 0;
+                                                  text-transform: none; font-weight: normal; }
+                          .panel-libro a.volver:hover { text-decoration: underline; }`;
+    }
+    rotulo.append(libro.titulo);
     if (libro.clave && libro.clave !== libro.titulo) {
       const c = document.createElement('span');
       c.className = 'clave';

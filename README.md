@@ -14,6 +14,7 @@ reciben todos los libros que lo usan.
 
 | Qué | Dónde |
 |---|---|
+| La APLICACIÓN del autor, «Mis libros» (no se propaga: es la puerta de entrada) | `biblioteca/`, `biblioteca.bat`, `biblioteca.sh` |
 | El SISTEMA (lo que se propaga a los libros) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
 | Las convenciones de un libro hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
 | Las herramientas y sus órdenes | [`herramientas/README.md`](herramientas/README.md) |
@@ -24,6 +25,12 @@ reciben todos los libros que lo usan.
 
 El libro de ejemplo es el banco de pruebas: el panel, el servidor y las herramientas suponen un libro en la raíz, así
 que un cambio del sistema se prueba aquí antes de llevarlo a los libros.
+
+## Para un autor: «Mis libros»
+
+Doble clic en `biblioteca.bat` (Windows; `biblioteca.sh` en Mac y Linux) abre en el navegador la lista de tus libros:
+crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code. Hace
+falta tener instalados Julia y git. La lista es tuya, fuera de git: `~/.libros-vivos/biblioteca.json`.
 
 ## Probarlo
 

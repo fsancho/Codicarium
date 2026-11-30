@@ -380,7 +380,10 @@ function pintarAlDia(mensaje) {
       <span class="nota">(${esc(x.duracion)})</span><span class="por">${esc(x.nombre_pieza)}: ${esc(x.problema)}</span></li>`;
   const estadoHecho = h => h.codigo === 0 ? ['hecho', '✓'] : h.codigo === null ? ['en-marcha', '⏳'] : ['fallo', '✗'];
   $('aldia').innerHTML = `<button class="sec cerrar" style="float:right" onclick="cerrarAlDia()" ${AL_DIA.activo ? 'disabled' : ''}>✕</button>
-    <h3>Poner al día</h3>
+    <h3>${AL_DIA.bienvenida ? 'Tu libro nuevo' : 'Poner al día'}</h3>
+    ${AL_DIA.bienvenida ? `<p>Ya está creado. Ahora se prepara lo que se deriva solo de lo que has escrito (el índice de la ayuda, las
+      citas, el mapa, las salidas del código…), para que empiece al día. Tarda unos minutos la primera vez; puedes ir mirando el
+      panel mientras tanto. Después, mira la página <a href="/configuracion">Configuración</a>: ahí están los datos del libro.</p>` : ''}
     <p class="nota">Las tareas que arreglan lo desfasado, en el orden de la cadena (primero lo que necesitan las demás). Lo que usa un
     modelo de lenguaje va sin marcar: tarda y lo que genere habrá que revisarlo. Tras cada paso se vuelve a mirar el estado, por si
     algo más ha quedado desfasado.</p>
@@ -405,13 +408,21 @@ function siguientePaso() {
     AL_DIA.plan = plan;
     const hechos = new Set(AL_DIA.hechos.map(h => h.clave));
     const x = plan.pasos.find(p => !hechos.has(clavePaso(p)) && (AL_DIA.elegidos[clavePaso(p)] ?? !p.llm));
-    if (!x) { AL_DIA.activo = false; pintarAlDia('Hecho: no queda nada marcado por rehacer.'); return; }
+    if (!x) {
+      AL_DIA.activo = false;
+      const fallos = AL_DIA.hechos.filter(h => h.codigo !== 0).length;
+      pintarAlDia(fallos ? `Hecho, salvo ${fallos} paso${fallos > 1 ? 's' : ''} que ha${fallos > 1 ? 'n' : ''} fallado (✗): su salida, ` +
+                           'en la consola de abajo; el resto del libro funciona sin ellos.' : 'Hecho: no queda nada marcado por rehacer.');
+      return;
+    }
     const h = {paso: x, clave: clavePaso(x), codigo: null};
     AL_DIA.hechos.push(h);
     pintarAlDia();
     alTerminar = codigo => {
       h.codigo = codigo;
-      if (codigo !== 0) { AL_DIA.activo = false; pintarAlDia('El paso ha fallado: mira la consola de abajo.'); return; }
+      // (en la primera puesta al día de un libro nuevo, un paso que falla —p. ej. el mapa con anclas, sin Node ni Chrome—
+      // no detiene los demás: al final se dice cuáles han fallado)
+      if (codigo !== 0 && !AL_DIA.seguir) { AL_DIA.activo = false; pintarAlDia('El paso ha fallado: mira la consola de abajo.'); return; }
       siguientePaso();
     };
     api('ejecutar', {id: x.tarea, parametros: x.parametros}).then(r => {
@@ -420,7 +431,16 @@ function siguientePaso() {
     });
   });
 }
-$('poner-al-dia').onclick = abrirAlDia;
+$('poner-al-dia').onclick = () => { AL_DIA.seguir = false; AL_DIA.bienvenida = false; abrirAlDia(); };
+// Un libro RECIÉN CREADO («Mis libros» abre su panel con ?primera=1): lo que se deriva solo se hace ya, sin preguntar, para
+// que el libro empiece al día (lo que usa un modelo de lenguaje, no: va sin marcar, como siempre)
+if (new URLSearchParams(location.search).has('primera')) {
+  history.replaceState(null, '', location.pathname);
+  AL_DIA.seguir = true; AL_DIA.bienvenida = true;
+  $('aldia').classList.add('abierta');
+  $('aldia').innerHTML = '<p class="nota">Preparando tu libro nuevo…</p>';
+  api('plan_al_dia').then(plan => { AL_DIA.plan = plan; pintarAlDia(); empezarAlDia(); });
+}
 
 // ── El recorrido guiado («Cómo funciona»): la base de una presentación ──
 const GUIA = window.GUIA_PANEL;        // (los pasos del recorrido: guia.js, compartido con la presentación)
