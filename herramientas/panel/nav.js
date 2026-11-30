@@ -3,61 +3,106 @@
    y aquí se pone, a la derecha, con la página actual marcada. Las zonas principales, a la vista; los editores de cada
    registro y la lista de todas las tareas, bajo «Herramientas»; la ayuda, bajo «Ayuda»; y, al final, «Ver»: el libro
    con su servidor. «Escribir» no está en la barra: se llega desde «Contenido» (el ✎ de cada capítulo), y cuenta como
-   parte de ella. */
+   parte de ella. Cada zona es un ICONO con su nombre en una etiqueta emergente accesible (ponerGlobo); en los menús,
+   icono, nombre y qué es. */
 (function () {
   'use strict';
+  // [ruta, nombre, qué es, icono]. En la barra, cada zona es un ICONO; su nombre y qué es salen en una etiqueta
+  // emergente (al pasar el ratón o al llegar con el teclado) y los lectores de pantalla leen el nombre (texto oculto).
   const ZONAS = [
-    ['/', 'Estado', 'El libro como una cadena de piezas: qué está al día y qué no, y «Poner al día»'],
-    ['/contenido', 'Contenido', 'Partes y capítulos, en orden; desde aquí se escribe cada capítulo (✎)'],
-    ['/revisiones', 'Revisiones', 'Todo lo que espera tu revisión, en una cola'],
-    ['/cursos', 'Cursos', 'Los cursos que usan el libro: datos e itinerario'],
-    ['/publicar', 'Publicar', 'Lista previa, guardar en el repositorio y publicar la web'],
-    ['/configuracion', 'Configuración', 'libro.toml y tu llm.toml'],
+    ['/', 'Estado', 'El libro como una cadena de piezas: qué está al día y qué no, y «Poner al día»', 'estado'],
+    ['/contenido', 'Contenido', 'Partes y capítulos, en orden; desde aquí se escribe cada capítulo (✎)', 'contenido'],
+    ['/revisiones', 'Revisiones', 'Todo lo que espera tu revisión, en una cola', 'revisiones'],
+    ['/cursos', 'Cursos', 'Los cursos que usan el libro: datos e itinerario', 'cursos'],
+    ['/publicar', 'Publicar', 'Lista previa, guardar en el repositorio y publicar la web', 'publicar'],
+    ['/configuracion', 'Configuración', 'libro.toml y tu llm.toml', 'configuracion'],
   ];
   const MENUS = [
-    ['Herramientas', [
-      ['/tareas', 'Tareas', 'Cada tarea por separado, con sus datos; las páginas con bloques ejecutables; la documentación'],
-      ['/itinerarios', 'Itinerarios', 'El catálogo de itinerarios y sus textos de enlace'],
-      ['/autoevaluacion', 'Autoevaluación', 'Las preguntas de autoevaluación, capítulo a capítulo'],
-      ['/referencias', 'Referencias', 'El registro de referencias: verificar, pegar BibTeX'],
-      ['/imagenes', 'Imágenes', 'Los créditos de las imágenes'],
+    ['Herramientas', 'Tareas, itinerarios, autoevaluación, referencias, imágenes', 'herramientas', [
+      ['/tareas', 'Tareas', 'Cada tarea por separado, con sus datos; las páginas con bloques ejecutables; la documentación', 'tareas'],
+      ['/itinerarios', 'Itinerarios', 'El catálogo de itinerarios y sus textos de enlace', 'itinerarios'],
+      ['/autoevaluacion', 'Autoevaluación', 'Las preguntas de autoevaluación, capítulo a capítulo', 'autoevaluacion'],
+      ['/referencias', 'Referencias', 'El registro de referencias: verificar, pegar BibTeX', 'referencias'],
+      ['/imagenes', 'Imágenes', 'Los créditos de las imágenes', 'imagenes'],
     ]],
-    ['Ayuda', [
-      ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado'],
-      ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este libro'],
-      ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un libro con este sistema, paso a paso'],
-      ['/acerca', 'Acerca de', 'El sistema, su versión en este libro y sus licencias'],
+    ['Ayuda', 'Primeros pasos, presentación, tutorial, acerca de', 'ayuda', [
+      ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado', 'primeros'],
+      ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este libro', 'presentacion'],
+      ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un libro con este sistema, paso a paso', 'tutorial'],
+      ['/acerca', 'Acerca de', 'El sistema, su versión en este libro y sus licencias', 'acerca'],
     ]],
   ];
+  // Los iconos: trazos propios en SVG (24×24, del color del texto), sin ninguna librería
+  const ICONOS = {
+    estado: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    contenido: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+    revisiones: '<path d="M3 13l2.5-8h13L21 13v6H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/><path d="M9.5 8.5l2 2 3.5-3.5"/>',
+    cursos: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v5"/>',
+    publicar: '<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 14v5h16v-5"/>',
+    configuracion: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+    herramientas: '<rect x="3" y="8" width="18" height="11" rx="1.5"/><path d="M9 8V5.5h6V8M3 13h18M10 13v2h4v-2"/>',
+    ayuda: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".7" fill="currentColor"/>',
+    ver: '<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    tareas: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/>',
+    itinerarios: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+    autoevaluacion: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="16.5" r=".7" fill="currentColor"/>',
+    referencias: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/>',
+    imagenes: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/>',
+    primeros: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    presentacion: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v3M8 21l4-2 4 2M2 4h20"/>',
+    tutorial: '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>',
+    acerca: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
+    escribir: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3M4 20h16"/>',
+  };
+  const icono = id => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONOS[id] || ''}</svg>`;
+  window.iconoPanel = icono;      // (para que una página enseñe los mismos iconos: la guía de «Primeros pasos»)
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   // (las direcciones antiguas y las páginas que cuentan como parte de otra)
   const COMO = {'/estado': '/', '/indice': '/contenido', '/escribir': '/contenido', '/revisar': '/revisiones', '/herramientas': '/tareas'};
   const ruta = location.pathname.replace(/\/$/, '') || '/';
   const aqui = COMO[ruta] || ruta;
   const estilo = document.createElement('style');
   estilo.textContent = `
-    nav.panel-nav { margin-left: auto; display: flex; gap: .2em; align-items: baseline; flex-wrap: wrap; font-size: .95em; }
-    nav.panel-nav a { color: #1d3a5f; text-decoration: none; padding: .15em .55em; border-radius: 4px; }
-    nav.panel-nav a:hover { background: #eef2f7; }
-    nav.panel-nav a[aria-current] { background: #1d3a5f; color: #fff; }
+    nav.panel-nav { margin-left: auto; align-self: center; display: flex; gap: .15em; align-items: center; flex-wrap: wrap; font-size: .95em; }
+    nav.panel-nav .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+                        white-space: nowrap; border: 0; }
+    nav.panel-nav .ico { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+                         stroke-linejoin: round; flex: none; }
+    nav.panel-nav .zona { display: inline-flex; align-items: center; gap: .1em; color: #1d3a5f; text-decoration: none;
+                          padding: .32em .45em; border-radius: 6px; cursor: pointer; list-style: none; line-height: 1; }
+    nav.panel-nav .zona:hover, nav.panel-nav details[open] > summary.zona { background: #eef2f7; }
+    nav.panel-nav .zona[aria-current], nav.panel-nav summary.zona.actual { background: #1d3a5f; color: #fff; }
+    nav.panel-nav .zona:focus-visible, nav.panel-nav .menu a:focus-visible { outline: 2px solid #1d3a5f; outline-offset: 2px; }
+    nav.panel-nav .zona .flecha { font-size: .7em; opacity: .75; }
     nav.panel-nav details { position: relative; }
-    nav.panel-nav summary { cursor: pointer; color: #1d3a5f; padding: .15em .55em; border-radius: 4px; list-style: none; }
     nav.panel-nav summary::-webkit-details-marker { display: none; }
-    nav.panel-nav summary:hover, nav.panel-nav details[open] summary { background: #eef2f7; }
-    nav.panel-nav summary.actual { background: #1d3a5f; color: #fff; }
-    nav.panel-nav .menu { position: absolute; right: 0; top: 1.9em; background: #fff; border: 1px solid #dde2ea; border-radius: 6px;
-                          box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: .3em; z-index: 50; min-width: 15em; }
-    nav.panel-nav .menu a { display: block; padding: .35em .6em; }
-    nav.panel-nav .menu small { display: block; color: #888; font-size: .78em; }
-    @media print { nav.panel-nav { display: none; } }`;
+    nav.panel-nav .menu { position: absolute; right: 0; top: 2.3em; background: #fff; border: 1px solid #dde2ea; border-radius: 6px;
+                          box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: .3em; z-index: 50; min-width: 17em; }
+    nav.panel-nav .menu a { display: flex; gap: .6em; align-items: flex-start; padding: .4em .6em; color: #1d3a5f;
+                            text-decoration: none; border-radius: 4px; }
+    nav.panel-nav .menu a:hover { background: #eef2f7; }
+    nav.panel-nav .menu a[aria-current] { background: #1d3a5f; color: #fff; }
+    nav.panel-nav .menu a[aria-current] small { color: #dfe6ee; }
+    nav.panel-nav .menu a .ico { margin-top: .05em; }
+    nav.panel-nav .menu small { display: block; color: #777; font-size: .78em; }
+    #nav-globo { position: fixed; z-index: 60; max-width: 19em; background: #1e2430; color: #fff; font-size: .82em; line-height: 1.35;
+                 padding: .4em .65em; border-radius: 5px; box-shadow: 0 3px 10px rgba(0,0,0,.2); font-family: inherit; }
+    #nav-globo b { display: block; }
+    #nav-globo span { color: #cdd6e2; }
+    @media print { nav.panel-nav, #nav-globo { display: none; } }`;
   document.head.append(estilo);
-  const enlace = ([ruta, nombre, que], conDescripcion) =>
-    `<a href="${ruta}" title="${que}" ${ruta === aqui ? 'aria-current="page"' : ''}>${nombre}${conDescripcion ? `<small>${que}</small>` : ''}</a>`;
+  const enMenu = ([ruta, nombre, que, ic]) =>
+    `<a href="${ruta}" ${ruta === aqui ? 'aria-current="page"' : ''}>${icono(ic)}<span>${esc(nombre)}<small>${esc(que)}</small></span></a>`;
+  const zona = ([ruta, nombre, que, ic]) =>
+    `<a class="zona" href="${ruta}" data-nombre="${esc(nombre)}" data-que="${esc(que)}" ${ruta === aqui ? 'aria-current="page"' : ''}>` +
+    `${icono(ic)}<span class="sr">${esc(nombre)}</span></a>`;
   const nav = document.createElement('nav');
   nav.className = 'panel-nav';
   nav.setAttribute('aria-label', 'Zonas del panel');
-  nav.innerHTML = ZONAS.map(z => enlace(z)).join('') + MENUS.map(([nombre, entradas]) =>
-    `<details class="menu-zona"><summary class="${entradas.some(([r]) => r === aqui) ? 'actual' : ''}">${nombre} ▾</summary>` +
-    `<div class="menu">${entradas.map(h => enlace(h, true)).join('')}</div></details>`).join('');
+  nav.innerHTML = ZONAS.map(zona).join('') + MENUS.map(([nombre, que, ic, entradas]) =>
+    `<details class="menu-zona"><summary class="zona ${entradas.some(([r]) => r === aqui) ? 'actual' : ''}" data-nombre="${esc(nombre)}" data-que="${esc(que)}">` +
+    `${icono(ic)}<span class="sr">${esc(nombre)}</span><span class="flecha" aria-hidden="true">▾</span></summary>` +
+    `<div class="menu">${entradas.map(enMenu).join('')}</div></details>`).join('');
   // (un menú se cierra al pulsar fuera, con Esc o al abrir otro)
   const menus = [...nav.querySelectorAll('details.menu-zona')];
   menus.forEach(d => d.addEventListener('toggle', () => { if (d.open) menus.forEach(o => { if (o !== d) o.open = false; }); }));
@@ -65,8 +110,152 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(d => { d.open = false; }); });
   const cabecera = document.currentScript.closest('header') || document.querySelector('header');
   cabecera.append(nav);
+  ponerIconoTitulo(cabecera);
+  ponerTrabajando();
   ponerControlLibro(nav);
+  ponerGlobo(nav);
   ponerTituloLibro(cabecera);
+
+  /* «TRABAJANDO…»: si una petición al panel (/api/…) tarda, una línea que se mueve arriba del todo y un aviso con QUÉ
+     está pidiendo la página y cuánto lleva, para que no parezca congelada (la primera vez que se usa cada parte del
+     panel, Julia la compila y puede tardar). Se envuelve fetch: vale para todas las páginas sin tocarlas. Las tareas
+     largas tienen además su consola, con la salida en directo. */
+  function ponerTrabajando() {
+    const QUE = {
+      piezas_estado: 'mirando qué está al día en el libro', estado: 'mirando el estado del libro', tareas: 'leyendo la lista de tareas',
+      primeros_pasos: 'mirando los primeros pasos', configuracion: 'leyendo la configuración del libro', indice: 'leyendo el índice del libro',
+      capitulo: 'leyendo el capítulo', capitulos: 'cambiando los capítulos', bandeja: 'reuniendo lo que espera tu revisión',
+      cursos: 'leyendo los cursos', itinerarios: 'leyendo los itinerarios', preguntas: 'leyendo las preguntas',
+      referencias: 'leyendo las referencias', verificar_referencia: 'comprobando la referencia en internet', imagenes: 'leyendo las imágenes',
+      imagenes_capitulo: 'buscando las imágenes del capítulo', imagen_subir: 'guardando la imagen', historial: 'leyendo el historial',
+      version: 'guardando una versión del libro', repositorio: 'hablando con el repositorio (git)', github_pages: 'consultando GitHub',
+      publicacion: 'mirando la publicación', plan_al_dia: 'calculando qué hay que poner al día', ejecutar: 'lanzando la tarea',
+      acerca: 'leyendo los datos del sistema', resumenes: 'leyendo los resúmenes', huella: 'calculando las huellas del código',
+    };
+    const MUDAS = new Set(['libro', 'salida']);      // (las consultas periódicas: no avisan)
+    const est = document.createElement('style');
+    est.textContent = `
+      #trabajando-linea { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; overflow: hidden; pointer-events: none; }
+      #trabajando-linea::before { content: ''; position: absolute; top: 0; bottom: 0; width: 35%; background: #1d3a5f; border-radius: 2px;
+                                  animation: trabajando-va 1.1s ease-in-out infinite; }
+      @keyframes trabajando-va { from { left: -35%; } to { left: 100%; } }
+      #trabajando { position: fixed; top: .6em; left: 50%; transform: translateX(-50%); z-index: 70; background: #1e2430; color: #fff;
+                    font-size: .85em; padding: .4em .9em; border-radius: 16px; box-shadow: 0 3px 12px rgba(0,0,0,.2); max-width: 90vw;
+                    font-family: Palatino, Georgia, serif; }
+      #trabajando small { display: block; color: #cdd6e2; font-size: .9em; }
+      @media (prefers-reduced-motion: reduce) { #trabajando-linea::before { animation: none; left: 0; width: 100%; opacity: .5; } }
+      @media print { #trabajando, #trabajando-linea { display: none; } }`;
+    document.head.append(est);
+    const linea = document.createElement('div'), aviso = document.createElement('div');
+    linea.id = 'trabajando-linea'; linea.hidden = true;
+    aviso.id = 'trabajando'; aviso.hidden = true; aviso.setAttribute('aria-hidden', 'true');
+    // (para los lectores de pantalla, solo QUÉ hace, cuando cambia: no los segundos, que lo harían hablar sin parar)
+    const anuncio = document.createElement('div');
+    anuncio.setAttribute('role', 'status');
+    anuncio.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+    document.body.append(linea, aviso, anuncio);
+    const pendientes = new Map();     // n → {que, desde}
+    // (el tiempo cuenta desde que la página empezó a ESPERAR, aunque las peticiones se vayan sucediendo; el aviso se
+    //  quita cuando lleva un momento sin esperar nada, para que no parpadee entre una petición y la siguiente)
+    let n = 0, reloj = null, ocupadoDesde = 0, libreDesde = 0, ultimoQue = '';
+    function pintar() {
+      const ahora = Date.now();
+      const lentas = [...pendientes.values()].filter(p => ahora - p.desde > 700);
+      if (lentas.length) {
+        if (!ocupadoDesde) ocupadoDesde = Math.min(...lentas.map(p => p.desde));
+        libreDesde = 0;
+        ultimoQue = lentas.reduce((a, p) => p.desde > a.desde ? p : a).que;      // (lo más reciente que espera)
+      } else if (ocupadoDesde) {
+        if (!pendientes.size && !libreDesde) libreDesde = ahora;
+        if (libreDesde && ahora - libreDesde > 1200) { ocupadoDesde = 0; libreDesde = 0; }
+      }
+      linea.hidden = aviso.hidden = !ocupadoDesde;
+      const dicho = ocupadoDesde ? `Trabajando: ${ultimoQue}…` : '';
+      if (anuncio.textContent !== dicho) anuncio.textContent = dicho;
+      if (!ocupadoDesde) { if (!pendientes.size) { clearInterval(reloj); reloj = null; } return; }
+      const s = Math.round((ahora - ocupadoDesde) / 1000);
+      aviso.innerHTML = `Trabajando: ${ultimoQue}… ${s} s` +
+        (s >= 6 ? '<small>La primera vez que se usa cada parte del panel, Julia la compila; después va mucho más rápido.</small>' : '');
+    }
+    const original = window.fetch.bind(window);
+    window.fetch = function (recurso, opciones) {
+      const url = typeof recurso === 'string' ? recurso : (recurso && recurso.url) || '';
+      const m = url.match(/^(?:https?:\/\/[^/]+)?\/api\/([a-z_]+)/);
+      if (!m || MUDAS.has(m[1])) return original(recurso, opciones);
+      const metodo = ((opciones && opciones.method) || 'GET').toUpperCase();
+      const que = metodo === 'GET' ? (QUE[m[1]] || 'pidiendo datos al panel') :
+                  m[1] === 'capitulo' ? 'guardando el capítulo' : (QUE[m[1]] || 'haciendo lo que has pedido');
+      const id = ++n;
+      pendientes.set(id, {que, desde: Date.now()});
+      setTimeout(pintar, 750);
+      if (!reloj) reloj = setInterval(pintar, 1000);
+      const fin = () => { pendientes.delete(id); pintar(); };
+      return original(recurso, opciones).then(r => { fin(); return r; }, e => { fin(); throw e; });
+    };
+  }
+
+  /* EL ICONO DE LA PÁGINA delante de su título (el mismo de la barra o del menú, al tamaño de la letra): así se aprende
+     qué icono es cada herramienta mientras se usa. «Escribir», que no está en la barra, lleva el lápiz del ✎ con el que
+     se abre desde «Contenido». Es decorativo para los lectores de pantalla (el título ya dice qué es). */
+  function ponerIconoTitulo(cabecera) {
+    const h1 = cabecera.querySelector('h1');
+    const todas = ZONAS.concat(...MENUS.map(m => m[3]));
+    const ic = ruta === '/escribir' ? 'escribir' : (todas.find(([r]) => r === aqui) || [])[3];
+    if (!h1 || !ic || h1.querySelector('.ico-titulo')) return;
+    const est = document.createElement('style');
+    est.textContent = `
+      h1 .ico-titulo { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .4em; fill: none; stroke: currentColor;
+                       stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }`;
+    document.head.append(est);
+    h1.insertAdjacentHTML('afterbegin', icono(ic).replace('class="ico"', 'class="ico-titulo"'));
+  }
+
+  /* LA ETIQUETA EMERGENTE de cada icono (nombre y qué es), accesible: sale al pasar el ratón (tras un momento) y en
+     seguida al llegar con el teclado; se puede pasar el ratón por encima sin que se vaya y se cierra con Esc; mientras
+     se ve, el icono la tiene como descripción (aria-describedby). No sale con su menú abierto. */
+  function ponerGlobo(nav) {
+    const globo = document.createElement('div');
+    globo.id = 'nav-globo';
+    globo.setAttribute('role', 'tooltip');
+    globo.hidden = true;
+    document.body.append(globo);
+    let reloj = null, actual = null;
+    function mostrar(el, ya) {
+      clearTimeout(reloj);
+      reloj = setTimeout(() => {
+        const d = el.closest('details');
+        if (d && d.open) return;
+        globo.innerHTML = `<b>${esc(el.dataset.nombre)}</b><span id="nav-globo-que">${esc(el.dataset.que || '')}</span>`;
+        globo.hidden = false;
+        const r = el.getBoundingClientRect(), g = globo.getBoundingClientRect();
+        globo.style.left = Math.max(8, Math.min(r.left + r.width / 2 - g.width / 2, innerWidth - g.width - 8)) + 'px';
+        globo.style.top = (r.bottom + 6) + 'px';
+        if (actual && actual !== el) actual.removeAttribute('aria-describedby');
+        el.setAttribute('aria-describedby', 'nav-globo-que');
+        actual = el;
+      }, ya ? 0 : 350);
+    }
+    function ocultar(ya) {
+      clearTimeout(reloj);
+      reloj = setTimeout(() => {
+        globo.hidden = true;
+        if (actual) actual.removeAttribute('aria-describedby');
+        actual = null;
+      }, ya ? 0 : 150);
+    }
+    nav.querySelectorAll('[data-nombre]').forEach(el => {
+      el.addEventListener('mouseenter', () => mostrar(el));
+      el.addEventListener('mouseleave', () => ocultar());
+      el.addEventListener('focus', () => { if (el.matches(':focus-visible')) mostrar(el, true); });
+      el.addEventListener('blur', () => ocultar(true));
+      el.addEventListener('click', () => ocultar(true));
+    });
+    nav.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) ocultar(true); }));
+    globo.addEventListener('mouseenter', () => clearTimeout(reloj));
+    globo.addEventListener('mouseleave', () => ocultar());
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') ocultar(true); });
+    addEventListener('scroll', () => ocultar(true), true);
+  }
 
   /* EL TÍTULO DEL LIBRO (libro.toml; lo pone aquí panel.jl al servir este fichero): delante del título de la página y en la
      pestaña del navegador (con el nombre en clave, más corto), para saber de qué libro es cada panel si hay varios. */
@@ -115,7 +304,7 @@
                                                           body: cuerpo ? JSON.stringify(cuerpo) : undefined}).then(r => r.json());
     const est = document.createElement('style');
     est.textContent = `
-      nav.panel-nav .libro-luz { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: #aab; margin-left: .35em; }
+      nav.panel-nav .libro-luz { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #aab; margin-left: .2em; }
       nav.panel-nav .libro-luz.si { background: #2e9b4f; }
       nav.panel-nav .libro-luz.arrancando { background: #e0a020; animation: libro-latido 1s infinite alternate; }
       @keyframes libro-latido { to { opacity: .35; } }
@@ -128,15 +317,19 @@
                                       white-space: pre-wrap; }`;
     document.head.append(est);
     const d = document.createElement('details');
-    d.innerHTML = `<summary title="Ver el libro: su servidor, con los bloques ejecutables">Ver<span class="libro-luz"></span></summary>
+    d.innerHTML = `<summary class="zona" data-nombre="Ver" data-que="Ver el libro: su servidor, con los bloques ejecutables">${icono('ver')}<span class="sr">Ver el libro</span><span class="sr estado-libro"></span><span class="libro-luz" aria-hidden="true"></span></summary>
                    <div class="menu libro"></div>`;
     nav.append(d);
-    const luz = d.querySelector('.libro-luz'), menu = d.querySelector('.menu');
+    const luz = d.querySelector('.libro-luz'), menu = d.querySelector('.menu'), resumen = d.querySelector('summary');
     let estado = null, ocupado = false, reloj = null;
     function pintar() {
       const e = estado;
       if (!e) { menu.innerHTML = '<p>Consultando…</p>'; return; }
       luz.className = 'libro-luz' + (e.en_marcha ? ' si' : e.arrancando ? ' arrancando' : '');
+      // (el estado, también para quien no ve el color de la luz: en el texto oculto y en la etiqueta emergente)
+      const como = e.en_marcha ? 'servidor en marcha' : e.arrancando ? 'servidor arrancando' : 'servidor parado';
+      d.querySelector('.estado-libro').textContent = ` (${como})`;
+      resumen.dataset.que = `Ver el libro con sus bloques ejecutables: ${como}.`;
       let texto, botones = '';
       if (e.en_marcha) {
         texto = `En marcha en <code>${e.url}</code>${e.propio ? ', arrancado desde el panel' : ', arrancado fuera del panel (se para en su ventana)'}` +

@@ -155,7 +155,8 @@
   .primeros .muestra { background: #fff; border-radius: 6px; padding: .4em .7em; }
   .primeros details.zonas summary { cursor: pointer; color: #1d3a5f; font-size: .92em; }
   .primeros details.zonas dl { display: grid; grid-template-columns: max-content 1fr; gap: .15em 1em; font-size: .88em; margin: .4em 0 .2em; }
-  .primeros details.zonas dt { color: #1d3a5f; font-weight: bold; }
+  .primeros details.zonas dt { color: #1d3a5f; font-weight: bold; display: flex; align-items: center; gap: .4em; }
+  .primeros details.zonas .ico { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .primeros details.zonas dd { margin: 0; color: #445; }
 </style>
 </head>
@@ -538,6 +539,7 @@ function primerosPasos() {
     caja.style.display = '';
     // (la BIENVENIDA: mientras el libro solo tiene los capítulos de ejemplo —o si se pide desde «Ayuda»—, completa y sin ✕)
     if (r.bienvenida || pedida) {
+      const ico = id => window.iconoPanel ? window.iconoPanel(id) : '';     // (los de la barra: nav.js)
       caja.innerHTML = `<div class="primeros completa">
         <div class="primeros-cab"><b>${r.bienvenida ? 'Empieza tu libro' : 'Primeros pasos'}</b>
           <span class="nota">${r.hechos} de ${r.total} · se marcan solos al hacerlos</span>
@@ -552,15 +554,15 @@ function primerosPasos() {
           en el capítulo de muestra: <a href="/libro/Temas/${esc(r.muestrario)}/index.html" target="_blank">verlo ↗</a> ·
           <a href="/escribir?capitulo=${encodeURIComponent(r.muestrario)}">abrirlo para ver su texto</a>.</p>` : ''}
         <details class="zonas"><summary>Cómo está organizado el panel</summary><dl>
-          <dt>Estado</dt><dd>esta página: qué está al día y qué no, y «Poner al día».</dd>
-          <dt>Contenido</dt><dd>las partes y los capítulos, en orden; el ✎ de cada uno lo abre para escribir.</dd>
-          <dt>Revisiones</dt><dd>lo que espera tu revisión (lo que propone un modelo de lenguaje no se publica sin ella).</dd>
-          <dt>Cursos</dt><dd>las asignaturas que usan el libro, cada una un itinerario por él.</dd>
-          <dt>Publicar</dt><dd>guardar versiones, conectar con GitHub y poner el libro en internet.</dd>
-          <dt>Configuración</dt><dd>título, autor, licencias, aspecto… (libro.toml).</dd>
-          <dt>Herramientas</dt><dd>las tareas sueltas y los registros: itinerarios, autoevaluación, referencias, imágenes.</dd>
-          <dt>Ayuda</dt><dd>esta guía, la presentación del sistema, el tutorial.</dd>
-          <dt>Ver ●</dt><dd>el libro como lo verá el lector, con su servidor (los bloques de código se ejecutan).</dd></dl></details></div>`;
+          <dt>${ico('estado')}Estado</dt><dd>esta página: qué está al día y qué no, y «Poner al día».</dd>
+          <dt>${ico('contenido')}Contenido</dt><dd>las partes y los capítulos, en orden; el ✎ de cada uno lo abre para escribir.</dd>
+          <dt>${ico('revisiones')}Revisiones</dt><dd>lo que espera tu revisión (lo que propone un modelo de lenguaje no se publica sin ella).</dd>
+          <dt>${ico('cursos')}Cursos</dt><dd>las asignaturas que usan el libro, cada una un itinerario por él.</dd>
+          <dt>${ico('publicar')}Publicar</dt><dd>guardar versiones, conectar con GitHub y poner el libro en internet.</dd>
+          <dt>${ico('configuracion')}Configuración</dt><dd>título, autor, licencias, aspecto… (libro.toml).</dd>
+          <dt>${ico('herramientas')}Herramientas</dt><dd>las tareas sueltas y los registros: itinerarios, autoevaluación, referencias, imágenes.</dd>
+          <dt>${ico('ayuda')}Ayuda</dt><dd>esta guía, la presentación del sistema, el tutorial.</dd>
+          <dt>${ico('ver')}Ver ●</dt><dd>el libro como lo verá el lector, con su servidor (los bloques de código se ejecutan).</dd></dl></details></div>`;
       const x = $('ocultar-primeros');
       if (x) x.onclick = () => { try { localStorage.setItem(clave, '1'); } catch (e) {} caja.style.display = 'none'; };
       return;

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abriendo el panel…</title>
+<style>
+  /* ESPERANDO (biblioteca.jl, /esperando?id=…): lo que se ve mientras arranca el panel de un libro, en vez de una pestaña
+     en blanco. Los PASOS son los que el panel anuncia en su salida (paso_arranque, en panel.jl); la última línea, la que
+     ha escrito Julia; y, mientras tanto, consejos sobre el sistema. Cuando el panel responde, se va a él. */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fafbfc; color: #333; }
+  main { max-width: 640px; margin: 8vh auto 3em; padding: 0 1.2em; }
+  .caja { background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--acento); border-radius: 8px; padding: 1.2em 1.5em; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.5em; margin: 0 0 .2em; }
+  .libro { color: #555; font-style: italic; margin: 0 0 1em; }
+  .barra { height: 6px; background: #eef2f7; border-radius: 3px; overflow: hidden; margin: .8em 0 .4em; }
+  .barra div { height: 100%; width: 5%; background: var(--acento); border-radius: 3px; transition: width .6s ease; position: relative; overflow: hidden; }
+  .barra div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+                      animation: brillo 1.4s infinite; }
+  @keyframes brillo { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .tiempo { font-size: .85em; color: var(--gris); display: flex; justify-content: space-between; }
+  ol.pasos { list-style: none; padding: 0; margin: 1em 0; }
+  ol.pasos li { display: flex; gap: .6em; align-items: flex-start; padding: .22em 0; color: #aaa; }
+  ol.pasos li .m { width: 1.3em; height: 1.3em; flex: none; display: inline-flex; align-items: center; justify-content: center;
+                   border-radius: 50%; border: 1.5px solid #ccd; font-size: .8em; }
+  ol.pasos li.hecho { color: #555; }
+  ol.pasos li.hecho .m { background: var(--ok); border-color: var(--ok); color: #fff; }
+  ol.pasos li.ahora { color: var(--acento); font-weight: bold; }
+  ol.pasos li .detalle { display: block; font-weight: normal; font-size: .82em; color: #556; }
+  ol.pasos li.ahora .m { border-color: var(--acento); border-top-color: transparent; animation: gira .9s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .ultima { font-family: Consolas, monospace; font-size: .78em; color: #556; background: #f5f7fa; border-radius: 4px; padding: .35em .6em;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.9em; }
+  .consejo { margin: 1.2em 0 0; padding: .7em .9em; background: #f4f8fd; border-left: 3px solid var(--acento); border-radius: 4px;
+             font-size: .93em; min-height: 3.6em; transition: opacity .4s; }
+  .consejo b { color: var(--acento); }
+  .calma { font-size: .88em; color: #6b4a12; background: #fdf3e0; border-radius: 4px; padding: .45em .7em; margin: .8em 0 0; }
+  .error { background: var(--rojo-fondo); color: var(--rojo); border-radius: 4px; padding: .5em .8em; margin: .8em 0 0; }
+  details { margin-top: 1em; font-size: .9em; }
+  details summary { cursor: pointer; color: var(--acento); }
+  pre { max-height: 16em; overflow: auto; background: #1e2430; color: #dfe6ee; font-size: .78em; padding: .5em .7em; border-radius: 4px;
+        white-space: pre-wrap; margin: .4em 0 0; }
+  a { color: #1d5a8e; }
+  @media (prefers-reduced-motion: reduce) { .barra div::after, ol.pasos li.ahora .m { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="caja">
+    <h1 id="titulo">Abriendo el panel…</h1>
+    <p class="libro" id="libro"></p>
+    <div class="barra" aria-hidden="true"><div id="barra"></div></div>
+    <div class="tiempo"><span id="fase" role="status" aria-live="polite">Empezando…</span><span id="segundos"></span></div>
+    <ol class="pasos" id="pasos"></ol>
+    <div class="ultima" id="ultima" title="Lo último que ha escrito Julia"></div>
+    <div class="calma" id="calma" hidden></div>
+    <div class="error" id="error" hidden></div>
+    <p class="consejo" id="consejo"></p>
+    <details><summary>Detalles (la salida del panel)</summary><pre id="salida">(todavía nada)</pre></details>
+  </div>
+  <p style="font-size:.85em;color:#777;text-align:center">Esta pestaña se convertirá en el panel en cuanto esté listo. <a href="/">← Mis libros</a></p>
+</main>
+<script>
+const CLAVE = '__CLAVE__';
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search), ID = q.get('id'), NUEVO = q.has('nuevo');
+const api = ruta => fetch(ruta, {headers: {'X-Biblioteca-Clave': CLAVE}}).then(r => r.json());
+
+// Los pasos del arranque, en orden: [la línea con la que EMPIEZA (la anuncian biblioteca.jl y panel.jl, paso_arranque),
+// rótulo]. El primero, arrancar Julia, empieza solo; el último anunciado es el que está en curso y los de antes, hechos.
+const PASOS = [
+  [null, 'Arrancar Julia'],
+  ['Preparando el entorno de Julia del libro', 'Preparar el entorno de Julia del libro', true],    // (solo si el libro tiene Project.toml)
+  ['Preparando el entorno de Julia del panel', 'Preparar el entorno del panel'],
+  ['Cargando HTTP y JSON', 'Cargar los paquetes (HTTP, JSON)'],
+  ['Leyendo la configuración del libro', 'Leer la configuración del libro'],
+  ['Cargando las tareas', 'Cargar las tareas y las reglas del estado'],
+  ['Cargando las herramientas', 'Cargar las herramientas'],
+  ['Cargando el editor', 'Cargar el editor de capítulos'],
+  ['Preparando la primera respuesta', 'Preparar la primera respuesta (la primera vez, se compila)'],
+  ['Panel listo', 'Abrir el panel'],
+];
+// Mientras tanto, algo útil que leer (cambia cada pocos segundos)
+const CONSEJOS = [
+  '<b>¿Por qué tarda?</b> La primera vez que se abre un panel, Julia compila su código. Las siguientes veces tarda mucho menos.',
+  'El panel vigila que todo lo que se deriva del libro (salidas de los bloques, mapa, portada, créditos…) siga al día con lo que escribes: mira la página <b>Estado</b>.',
+  'Cada capítulo se escribe desde <b>Contenido</b>: el ✎ abre su texto con la vista al lado, o directamente sobre la página.',
+  'Nada de lo que propone un modelo de lenguaje se publica sin pasar por <b>Revisiones</b>.',
+  'Pasa el ratón (o el tabulador) por los iconos de la barra del panel para ver qué es cada zona.',
+  'Con <b>Ver ●</b> arrancas el servidor del libro y lo ves como el lector, con los bloques de código ejecutándose.',
+  '<b>Guardar versión…</b> hace una copia de todo el libro tal como está, a la que puedes volver desde el historial.',
+  'Cerrar la pestaña del panel no lo para: se cierra desde <b>Mis libros</b>.',
+  '¿No sabes qué puede llevar un capítulo? El libro de ejemplo tiene un apéndice, <b>Muestrario</b>, con un ejemplo de cada cosa.',
+];
+let consejo = Math.floor(Math.random() * CONSEJOS.length);
+function cambiarConsejo() {
+  const c = $('consejo');
+  c.style.opacity = 0;
+  setTimeout(() => { c.innerHTML = CONSEJOS[consejo]; c.style.opacity = 1; consejo = (consejo + 1) % CONSEJOS.length; }, 400);
+}
+cambiarConsejo(); setInterval(cambiarConsejo, 7000);
+
+const inicio = Date.now();
+let ultimaVista = '', desdeCambio = Date.now(), segundos = 0, sinArrancar = 0, terminado = false;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+function pintar(r) {
+  if (r.titulo) { $('libro').textContent = r.titulo; document.title = `Abriendo · ${r.titulo}`; }
+  segundos = r.segundos ?? Math.round((Date.now() - inicio) / 1000);
+  $('segundos').textContent = segundos ? `${segundos} s` : '';
+  const vistos = r.pasos || [];
+  const visto = p => p[0] === null || vistos.some(l => l.startsWith(p[0]));
+  const ultimo = PASOS.reduce((k, p, i) => visto(p) ? i : k, -1);
+  const lista = PASOS.filter((p, i) => !(p[2] && !visto(p) && ultimo > i));   // (el entorno del libro, si no lo tiene)
+  const actual = r.estado === 'abierto' ? lista.length : Math.max(0, lista.findIndex(p => p === PASOS[ultimo]));
+  $('pasos').innerHTML = lista.map((p, i) => {
+    const clase = i < actual ? 'hecho' : i === actual ? 'ahora' : '';
+    const detalle = i === actual && r.detalle ? `<small class="detalle">${esc(r.detalle)}</small>` : '';
+    return `<li class="${clase}"><span class="m" aria-hidden="true">${i < actual ? '✓' : ''}</span><span>${esc(p[1])}${detalle}</span>` +
+           `<span class="sr" style="position:absolute;left:-9999px">${i < actual ? ' (hecho)' : i === actual ? ' (en curso)' : ''}</span></li>`;
+  }).join('');
+  $('barra').style.width = Math.max(5, Math.round(100 * Math.min(actual + .5, lista.length) / lista.length)) + '%';
+  const fase = r.estado === 'abierto' ? 'Listo: abriendo el panel…' : lista[actual] ? lista[actual][1] + '…' : 'Arrancando Julia…';
+  if ($('fase').textContent !== fase) $('fase').textContent = fase;
+  if (r.ultima !== undefined && r.ultima !== ultimaVista) { ultimaVista = r.ultima; desdeCambio = Date.now(); }
+  $('ultima').textContent = r.ultima || '';
+  if (r.salida) $('salida').textContent = r.salida;
+  // (si lleva rato sin escribir nada: tranquilizar, sin mentir)
+  const quieto = Math.round((Date.now() - desdeCambio) / 1000);
+  $('calma').hidden = !(r.estado === 'arrancando' && quieto > 25);
+  $('calma').textContent = quieto > 180
+    ? `Lleva ${quieto} s sin escribir nada. Puede seguir compilando, pero si no avanza, mira los detalles o vuelve a «Mis libros» y ciérralo.`
+    : `Sigue trabajando (lleva ${quieto} s compilando sin escribir nada: es normal la primera vez).`;
+}
+
+function consultar() {
+  if (terminado) return;
+  if (!ID) { pintar({estado: 'creando'}); $('fase').textContent = 'Creando el libro…'; setTimeout(consultar, 1000); return; }
+  api('/api/panel?id=' + encodeURIComponent(ID)).then(r => {
+    if (r.error) throw new Error(r.error);
+    pintar(r);
+    if (r.estado === 'abierto') {
+      terminado = true;
+      $('titulo').textContent = 'Panel listo';
+      setTimeout(() => location.replace(r.url + (NUEVO ? '?primera=1' : '')), 400);
+      return;
+    }
+    if (r.estado === 'error') {
+      terminado = true;
+      $('titulo').textContent = 'El panel no ha podido arrancar';
+      $('error').hidden = false;
+      $('error').textContent = 'Julia ha terminado con un error. Su salida está en los detalles; vuelve a «Mis libros» para intentarlo de nuevo.';
+      document.querySelector('details').open = true;
+      return;
+    }
+    if (r.estado === 'parado' && ++sinArrancar > 15) {
+      terminado = true;
+      $('error').hidden = false;
+      $('error').textContent = 'El panel no está arrancando. Vuelve a «Mis libros» y pulsa «Abrir el panel».';
+      return;
+    }
+    setTimeout(consultar, 800);
+  }).catch(e => { $('ultima').textContent = 'No se puede consultar «Mis libros»: ' + e.message; setTimeout(consultar, 2000); });
+}
+consultar();
+</script>
+</body>
+</html>

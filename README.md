@@ -30,7 +30,10 @@ que un cambio del sistema se prueba aquí antes de llevarlo a los libros.
 ## Para un autor: «Mis libros»
 
 Doble clic en `biblioteca.bat` (Windows; `biblioteca.sh` en Mac y Linux) abre en el navegador la lista de tus libros:
-crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code. Hacen
+crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code.
+Mientras arranca un panel (la primera vez, minutos: Julia descarga y compila), su pestaña enseña qué está haciendo
+(`biblioteca/esperando.html`: los pasos que anuncia el panel, lo que hace Pkg dentro de cada uno, el tiempo y consejos)
+y se convierte en el panel cuando responde. Hacen
 falta Julia y git: si no están, el lanzador ofrece instalarlos (en Windows con `winget`; en Mac y Linux, Julia con
 juliaup y, para git, dice cómo). La lista es tuya, fuera de git: `~/.libros-vivos/biblioteca.json`. Desde el panel de
 cada libro se escribe («Escribir»), se ordenan sus capítulos («Contenido») y se publica («Publicar»: GitHub Pages o un

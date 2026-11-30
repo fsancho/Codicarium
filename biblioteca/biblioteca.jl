@@ -154,9 +154,11 @@ function abrir_panel(id)
         # sus prácticas y varias tareas): la primera vez descarga los paquetes (minutos); luego, un par de segundos. Así
         # nadie tiene que escribir Pkg.instantiate() en una terminal.
         codigo = """
+            println("· Julia en marcha."); flush(stdout)
             import Pkg
             if isfile(joinpath($(repr(ruta)), "Project.toml"))
-                println("Preparando el entorno de Julia del libro (la primera vez descarga paquetes: puede tardar unos minutos)…")
+                println("· Preparando el entorno de Julia del libro (la primera vez descarga paquetes: puede tardar unos minutos)…")
+                flush(stdout)
                 Pkg.activate($(repr(ruta))); Pkg.instantiate()
             end
             include($(repr(panel)))
@@ -177,6 +179,66 @@ function estado_panel(id, abiertos)
     ultimas = join(last(split(rstrip(texto), '\n'), 12), "\n")
     process_running(a.proceso) && return Dict("estado" => "arrancando", "segundos" => round(Int, time() - a.desde), "salida" => ultimas)
     return Dict("estado" => a.proceso.exitcode == 0 ? "parado" : "error", "salida" => ultimas)
+end
+
+"""
+Qué está haciendo, DENTRO del paso en curso, el gestor de paquetes de Julia (Pkg), contado por las líneas que escribe
+desde el último paso anunciado: actualizar la lista de paquetes, descargar paquetes y bibliotecas, compilarlos. La
+primera vez en un ordenador (o con un entorno nuevo) son minutos, y así se ve que avanza.
+"""
+function detalle_paso(lineas)
+    i = findlast(l -> startswith(l, "· "), lineas)
+    i === nothing && return ""
+    resto = lineas[i+1:end]
+    startswith(lineas[i], "· Panel listo") && return "esperando a que responda"
+    que, paquetes, artefactos, compilados = "", 0, 0, 0
+    for l in resto
+        if occursin(r"^Updating registry|^Cloning registry|^Installing known registries", l)
+            que = "registro"
+        elseif startswith(l, "Installed artifact")
+            artefactos += 1; que = "artefactos"
+        elseif occursin(r"^Installing \d+ artifacts", l)
+            que = "artefactos"
+        elseif startswith(l, "Installed ")
+            paquetes += 1; que = "paquetes"
+        elseif occursin(r"^Precompiling", l)
+            que = "compilar"
+        elseif que == "compilar" && occursin("✓", l)
+            compilados += 1
+        end
+    end
+    que == "registro" && return "actualizando la lista de paquetes de Julia"
+    que == "paquetes" && return "descargando paquetes: $paquetes"
+    que == "artefactos" && return "descargando bibliotecas" * (artefactos > 0 ? ": $artefactos" : "") *
+                                   (paquetes > 0 ? " (paquetes ya descargados: $paquetes)" : "")
+    que == "compilar" && return "compilando paquetes: $compilados listos (los grandes, como Plots, tardan sin decir nada)"
+    return ""
+end
+
+"""
+Lo que lleva hecho el panel de un libro mientras arranca, para la página de espera (esperando.html): su estado, los
+segundos, los PASOS que el panel anuncia en su salida (las líneas «· …» de paso_arranque, en panel.jl), la última línea
+que ha escrito (la de Julia o de Pkg, sin colores) y las últimas líneas, limpias.
+"""
+function progreso_panel(id)
+    ruta = ruta_de(id)
+    titulo = strip(replace(string(dato(configuracion_libro(ruta), "libro", "titulo", "")), r"<[^>]*>" => " "))
+    r = Dict{String, Any}("titulo" => titulo)
+    merge!(r, estado_panel(id, paneles_abiertos()))
+    a = get(ARRANCADOS, id, nothing)
+    if a !== nothing
+        bruto = String(copy(a.salida.data[1:a.salida.size]))
+        # (sin los códigos de color ni de cursor; de cada línea que se reescribe con \r, lo último)
+        limpio = replace(bruto, r"\e\[[0-9;?]*[A-Za-z]" => "", "\r\n" => "\n")
+        lineas = [strip(last(split(l, '\r'))) for l in split(limpio, '\n')]
+        filter!(!isempty, lineas)
+        r["pasos"] = [String(l[nextind(l, 1, 2):end]) for l in lineas if startswith(l, "· ")]
+        r["ultima"] = isempty(lineas) ? "" : String(last(lineas))
+        r["detalle"] = detalle_paso(lineas)
+        r["salida"] = join(last(lineas, 15), "\n")
+        r["segundos"] = round(Int, time() - a.desde)
+    end
+    return r
 end
 
 # ── Los libros ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -332,8 +394,10 @@ json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/js
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
     ruta = String(first(split(req.target, '?')))
-    if ruta in ("/", "/index.html")
-        html = replace(read(joinpath(@__DIR__, "biblioteca.html"), String), "__CLAVE__" => CLAVE)
+    if ruta in ("/", "/index.html", "/esperando")
+        # (/esperando: la página que se ve mientras arranca el panel de un libro, en vez de una pestaña en blanco)
+        pagina = ruta == "/esperando" ? "esperando.html" : "biblioteca.html"
+        html = replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE)
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif ruta == "/quien"
         return json(Dict("biblioteca" => RAIZ))
@@ -346,6 +410,7 @@ function atender(req::HTTP.Request)
         q = HTTP.URIs.queryparams(HTTP.URI(req.target))
         req.method == "GET" && ruta == "/api/libros" && return json(libros())
         req.method == "GET" && ruta == "/api/sistema" && return json(estado_sistema(get(q, "id", "")))
+        req.method == "GET" && ruta == "/api/panel" && return json(progreso_panel(get(q, "id", "")))
         req.method == "POST" || return HTTP.Response(405)
         datos = JSON.parse(String(req.body))
         ruta == "/api/abrir" && return json(abrir_panel(String(datos["id"])))

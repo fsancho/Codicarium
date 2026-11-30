@@ -18,9 +18,15 @@ Usa el entorno del servidor del libro (Julia/Servidor: HTTP y JSON).
 
 import Pkg
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
+# Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera de «Mis libros» (biblioteca/esperando.html) para
+# decir qué está haciendo el panel mientras arranca (la primera vez, Julia compila todo y tarda)
+paso_arranque(texto) = (println("· ", texto); flush(stdout))
+paso_arranque("Preparando el entorno de Julia del panel…")
 Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
 Pkg.instantiate()
+paso_arranque("Cargando HTTP y JSON…")
 using HTTP, JSON, Random, Dates
+paso_arranque("Leyendo la configuración del libro…")
 include(joinpath(RAIZ, "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml (fase 6 bis)
 include(joinpath(@__DIR__, "huellas.jl"))      # huellas del código (sin comentarios) y su registro: PLAN_PANEL.md, fase 2
 
@@ -361,6 +367,7 @@ end
 
 # Las tareas están en tareas.json (DATOS, validados al arrancar: si algo no es válido, el panel no arranca); tareas.jl es
 # su intérprete (PLAN_PANEL.md, fase 3). La lista sigue siendo cerrada: es lo único que el panel puede ejecutar
+paso_arranque("Cargando las tareas y las reglas del estado del libro…")
 include(joinpath(@__DIR__, "tareas.jl"))
 const TAREAS = cargar_tareas()
 # El estado de cada pieza del libro, según las reglas declaradas en piezas.json (reglas.jl; validadas al arrancar)
@@ -716,6 +723,7 @@ end
 # ── Las herramientas del sistema ya escritas en Julia (PLAN_SISTEMA_JULIA.md): se cargan UNA vez y se llaman en este
 # proceso, sin arrancar nada. Configuración (libro.toml y llm.toml, que NUNCA devuelve la clave), índice del libro y
 # cursos. Un error de una herramienta llega a la página como su mensaje, igual que antes el de Python.
+paso_arranque("Cargando las herramientas (configuración, mapa, cursos, imágenes, publicación…)…")
 for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl", "configuracion/llm.jl",
           "indice/indice.jl", "indice/capitulos.jl", "cursos/editar_curso.jl",
           # (F3: los registros que se editan desde el panel)
@@ -757,6 +765,7 @@ function acerca()
 end
 
 # ── EL EDITOR DE CAPÍTULOS (página «Escribir»; PLAN.md §3, fase 2): herramientas/editor/editor.jl, en este proceso ──
+paso_arranque("Cargando el editor de capítulos…")
 include(joinpath(RAIZ, "herramientas", "editor", "editor.jl"))
 # La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html, que es la página del libro (markdeep la dibuja en el
 # navegador) pero con el BORRADOR del editor en lugar del fichero; lo demás (md/, imágenes, salidas guardadas) se sirve
@@ -1022,6 +1031,15 @@ if !puerto_libre(PUERTO)
 end
 println("Panel de mantenimiento del libro en http://127.0.0.1:$PUERTO  (Ctrl+C para cerrarlo)")
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
+# (la primera respuesta, aquí mismo: la primera vez, Julia compila todo lo que atiende una petición, y así no la paga
+#  la primera página que se abre ni «Mis libros», que pregunta /quien con poca paciencia y lo daría por no arrancado)
+paso_arranque("Preparando la primera respuesta del panel…")
+try
+    HTTP.get("http://127.0.0.1:$PUERTO/quien"; readtimeout = 300, retry = false)
+    HTTP.get("http://127.0.0.1:$PUERTO/"; readtimeout = 300, retry = false)
+catch
+end
+paso_arranque("Panel listo.")
 try
     # IAJ_NO_NAVEGADOR (como el servidor del libro): no abrir el navegador
     get(ENV, "IAJ_NO_NAVEGADOR", "") in ("", "0") || error("sin navegador")

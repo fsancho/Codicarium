@@ -13,6 +13,11 @@ servirlo): con varios libros abiertos, se sabe de cuál es cada panel.
   depende, cómo se rehace), «⟳ Poner al día», el modo «Explicar» y el recorrido «Cómo funciona». Las piezas y sus
   dependencias están en `panel/piezas.json` (y `piezas_libro.json`): al añadir una herramienta que genere algo nuevo,
   añadir también su pieza.
+- La barra (`nav.js`) es de ICONOS (SVG propios, sin librerías) con una etiqueta emergente accesible: el nombre y qué es
+  cada zona, al pasar el ratón o al llegar con el teclado (Tab), con el nombre como texto para los lectores de pantalla y
+  la etiqueta como su descripción; se cierra con Esc. En los menús, icono, nombre y qué es. La guía de «Primeros pasos»
+  enseña cada icono con su nombre (`window.iconoPanel`), y el título de cada página lleva delante el suyo, al tamaño de
+  la letra («Escribir», el lápiz del ✎).
 - **Contenido** (`/contenido`, `indice.html`; antes «Índice»), **Revisiones** (`/revisiones`, `revisar.html`), **Cursos**,
   **Publicar** y **Configuración**: las zonas de trabajo (abajo, cada una). «Escribir» no está en la barra: se llega
   desde «Contenido» (el ✎ de cada capítulo). Las direcciones de antes (`/indice`, `/revisar`, `/herramientas`) siguen valiendo.
@@ -22,6 +27,10 @@ servirlo): con varios libros abiertos, se sabe de cuál es cada panel.
 - **Ayuda ▾**: «Primeros pasos» (la tarjeta de «Estado»: `tutorial/primeros_pasos.jl`; mientras el libro solo tiene los
   capítulos de ejemplo es una bienvenida completa que no se oculta), «Presentación», «Tutorial» y «Acerca de»
   (`acerca.html`: el sistema, la versión que tiene el libro según `sistema_instalado.json`, sus licencias).
+- **«Trabajando…»** (`nav.js`, para todas las páginas): si una petición al panel tarda (la primera vez que se usa cada
+  parte, Julia la compila), una línea que se mueve arriba y un aviso con qué está pidiendo la página y cuánto lleva
+  (los lectores de pantalla oyen solo qué hace, cuando cambia). El panel anuncia los PASOS DE SU ARRANQUE en su salida
+  (`paso_arranque`, líneas «· …»), y antes de decir «Panel listo» se hace a sí mismo la primera petición, la que compila.
 - **Ver ●** (antes «Libro ●», 26-11-2026): el SERVIDOR DEL LIBRO (`Julia/Servidor/arrancar.jl`, en el primer puerto libre desde el 8100) lanzado desde el panel, para
   ver el libro con sus bloques ejecutables (y el asistente) mientras se mantiene, sin otra ventana: «▶ Arrancar» (con su
   salida en directo mientras arranca), «Abrir el libro ↗», «⟳ Reiniciar» (hace falta si cambia el código del propio servidor;

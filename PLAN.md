@@ -169,8 +169,18 @@ web estática y la propuesta de conceptos comunes; falta decidir cómo se public
       ejemplo (`nuevo_libro.jl --ejemplo` y el de este repositorio) lleva un apéndice, «Muestrario», con un ejemplo de
       cada cosa que puede llevar un capítulo (bloques, citas por etiqueta, tablas, fórmulas, listados, bloques
       ejecutables, figura reproducible, diagrama, pestañas, notas al margen, citas bibliográficas verificadas).
-- [ ] La barra del panel con ICONOS accesibles (con el nombre en una etiqueta emergente y para los lectores de
-      pantalla); la organización de la barra puede seguir cambiando con el uso.
+- [x] (30-11-2026) Que nada parezca congelado: al abrir un panel desde «Mis libros», una página de ESPERA
+      (`biblioteca/esperando.html`, `/api/panel`) con los pasos reales del arranque (los anuncia `panel.jl`), lo que hace
+      Pkg dentro de cada uno (lista de paquetes, descargas, compilación, contados), el tiempo, la última línea de Julia,
+      un aviso si lleva rato callado y consejos sobre el sistema; se convierte en el panel cuando responde. En el panel,
+      «Trabajando…» (`nav.js`) cuando una petición tarda; y el panel compila su primera respuesta antes de darse por
+      listo. Probado con un ordenador «nuevo» (carpeta personal vacía: ~5 min descargando y compilando Plots).
+- [x] (30-11-2026) La barra del panel con ICONOS accesibles (SVG propios en `nav.js`): el nombre y qué es cada zona en
+      una etiqueta emergente que sale con el ratón y con el teclado, se puede recorrer y se cierra con Esc; el nombre,
+      como texto para los lectores de pantalla; el estado del servidor del libro, también en texto (no solo el color de
+      la luz). La guía de «Primeros pasos» enseña cada icono con su nombre, y el título de cada página lleva delante
+      el suyo. La organización de la barra puede seguir
+      cambiando con el uso.
 
 **Fase 4. El portal de libros** (en línea: solo publicar)
 - [ ] DECISIÓN DEL AUTOR (propuesta del 30-11-2026): «Publicar en el portal» SIN cuentas ni subidas. Cada libro ya

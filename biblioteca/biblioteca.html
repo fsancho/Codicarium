@@ -111,9 +111,7 @@ const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
 
 let datos = null, reloj = null;
 const sistemas = {};          // id → estado del sistema (se pide una vez por libro)
-const ventanas = {};          // id → ventana abierta al pulsar «Abrir el panel», a la espera de que arranque
 const nuevos = new Set();     // libros recién creados: la primera vez, su panel se pone al día solo (?primera=1, estado.html)
-const urlPanel = (id, url) => url + (nuevos.has(id) ? '?primera=1' : '');
 
 function aviso(dónde, tipo, html) { $(dónde).innerHTML = html ? `<div class="aviso ${tipo}">${html}</div>` : ''; }
 
@@ -125,13 +123,6 @@ function cargar() {
     pintar();
     for (const l of d.libros) {
       if (l.existe && !(l.id in sistemas)) { sistemas[l.id] = null; pedirSistema(l.id); }
-      // (la ventana que esperaba a este panel: ya puede ir a él)
-      // (si la cerraron mientras esperaba, se olvida: el panel sigue arrancando y su botón llevará a él)
-      if (ventanas[l.id] && ventanas[l.id].closed) delete ventanas[l.id];
-      if (ventanas[l.id] && l.panel && l.panel.estado === 'abierto') {
-        ventanas[l.id].location = urlPanel(l.id, l.panel.url); delete ventanas[l.id]; nuevos.delete(l.id);
-      }
-      if (ventanas[l.id] && l.panel && l.panel.estado === 'error') { ventanas[l.id].close(); delete ventanas[l.id]; }
     }
     programar();
   }).catch(e => { aviso('#aviso', 'error', esc(e.message)); programar(); });
@@ -218,14 +209,12 @@ function tarjeta(l) {
 
 // ── Las acciones ──────────────────────────────────────────────────────────────────────────────────────────────────────
 function abrir(id) {
-  // (la ventana se abre ya, con el clic: después, el navegador la bloquearía; se lleva al panel cuando arranque)
-  const w = window.open('', '_blank');
-  if (w) { w.document.write('<p style="font-family:Georgia,serif;padding:2em;color:#1d3a5f">Abriendo el panel del libro… ' +
-                            '(la primera vez puede tardar unos minutos)</p>'); ventanas[id] = w; }
-  api('/api/abrir', {id}).then(r => {
-    if (r.url && ventanas[id]) { ventanas[id].location = urlPanel(id, r.url); delete ventanas[id]; nuevos.delete(id); }
-    cargar();
-  }).catch(e => { if (ventanas[id]) { ventanas[id].close(); delete ventanas[id]; } aviso('#aviso', 'error', esc(e.message)); });
+  // (la ventana se abre ya, con el clic: después, el navegador la bloquearía. Abre la página de ESPERA, que enseña qué
+  //  está haciendo el panel mientras arranca y se convierte en él cuando responde: esperando.html)
+  const w = window.open('/esperando?id=' + encodeURIComponent(id) + (nuevos.has(id) ? '&nuevo=1' : ''), '_blank');
+  nuevos.delete(id);
+  api('/api/abrir', {id}).then(() => cargar())
+    .catch(e => { if (w) w.close(); aviso('#aviso', 'error', esc(e.message)); });
 }
 function cerrar(id) {
   const l = datos.libros.find(x => x.id === id);
@@ -292,12 +281,10 @@ $('#c-ir').onclick = () => {
   $('#c-ir').disabled = true;
   aviso('#c-aviso', 'info', 'Creando el libro… (unos segundos)');
   // (la ventana del panel, ya: si no, el navegador la bloquearía)
-  const w = window.open('', '_blank');
-  if (w) w.document.write('<p style="font-family:Georgia,serif;padding:2em;color:#1d3a5f">Creando el libro y abriendo su panel… ' +
-                          '(la primera vez puede tardar unos minutos)</p>');
+  const w = window.open('/esperando', '_blank');      // («Creando el libro…»; cuando se sepa cuál es, su arranque)
   api('/api/crear', d).then(r => {
-    nuevos.add(r.id);
-    if (w) ventanas[r.id] = w;
+    if (w && !w.closed) w.location = '/esperando?id=' + encodeURIComponent(r.id) + '&nuevo=1';
+    else nuevos.add(r.id);        // (si cerraron la espera: «Abrir el panel» la abrirá como la primera vez)
     aviso('#c-aviso', 'ok', `Libro creado. Su panel se abre en otra pestaña; empieza por la página «Estado».`);
     ['#c-titulo', '#c-subtitulo'].forEach(s => $(s).value = '');
     carpetaTocada = false;
