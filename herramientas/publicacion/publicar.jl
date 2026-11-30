@@ -54,7 +54,7 @@ end
 
 Prepara publicar/ (y publicar.zip con `zip`) y cuenta en `io` lo copiado y los avisos. Un `Alto` si no se puede.
 """
-function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout)
+function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_mano::Bool = true)
     c = configuracion_libro(raiz)
     excluir = vcat(EXCLUIR_SIEMPRE, String[string(x) for x in dato(c, "web", "excluir", String[])])
     excluido(ruta) = casa_algun_comodin(ruta, excluir)
@@ -129,7 +129,8 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout)
     println(io, "\nAVISOS ($(length(avisos)))")
     foreach(a -> println(io, "  - ", a), avisos)
     web = dato(c, "web", "url", "(falta en libro.toml: [web] url)")
-    println(io, "\nSube el CONTENIDO de publicar/ a la carpeta del libro en el servidor web ($web).")
+    # (sin subir_a_mano: lo sube otra herramienta, p. ej. github_pages.jl)
+    subir_a_mano && println(io, "\nSube el CONTENIDO de publicar/ a la carpeta del libro en el servidor web ($web).")
     return avisos
 end
 

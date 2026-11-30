@@ -722,7 +722,9 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
           "imagenes/editar.jl", "imagenes/subir.jl", "mapa/editar_itinerarios.jl", "mapa/conceptos_propuestos.jl", "asistente/preguntas.jl",
           "bibliografia/editar.jl",
           # (F4: la verificación de una referencia, desde la página Referencias)
-          "bibliografia/actualizar_bibliografia.jl", "bibliografia/verificar.jl")
+          "bibliografia/actualizar_bibliografia.jl", "bibliografia/verificar.jl",
+          # (fase 3 de PLAN.md: la página «Publicar», GitHub Pages; publicar es una tarea, aquí solo su estado)
+          "publicacion/github_pages.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 herramienta(f) = try f() catch e; error(sprint(showerror, e)) end
@@ -839,6 +841,14 @@ function atender(req::HTTP.Request)
         return fichero_libro(ruta)
     elseif startswith(ruta, "/vista/")               # la vista previa del editor (con el borrador)
         return vista(req.target)
+    elseif ruta == "/descargar/publicar.zip"         # «Publicar»: el zip de la web, para subirlo a un servidor propio
+        # (un enlace no puede llevar la cabecera de la clave: va en la dirección)
+        get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "clave", "") == CLAVE || return HTTP.Response(403, "Falta la clave del panel")
+        z = joinpath(RAIZ, "publicar.zip")
+        isfile(z) || return HTTP.Response(404, "No hay publicar.zip: prepáralo antes")
+        nombre = string(dato(configuracion_libro(RAIZ), "libro", "nombre_clave", "libro")) * "-web.zip"
+        return HTTP.Response(200, ["Content-Type" => "application/zip", "Content-Disposition" => "attachment; filename=\"$nombre\"",
+                                   "Cache-Control" => "no-store"], read(z))
     elseif ruta == "/imagen"                         # las miniaturas (solo imágenes del registro)
         return imagen(get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "ruta", ""))
     end
@@ -882,6 +892,12 @@ function atender(req::HTTP.Request)
             return json(estado_libro())
         elseif ruta == "/api/capitulo" && req.method == "GET"     # el editor: el texto de un capítulo (POST: borrador, guardar)
             return json(leer_capitulo(get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")))
+        elseif ruta == "/api/github_pages"                        # «Publicar»: el repositorio de GitHub y la dirección de su web
+            return json(herramienta(() -> PaginasGitHub.estado(RAIZ)))
+        elseif ruta == "/api/publicacion"                         # «Publicar»: ¿hay publicar/ y publicar.zip, y de cuándo?
+            z, d = joinpath(RAIZ, "publicar.zip"), joinpath(RAIZ, "publicar", Publicar.MARCA)
+            return json(Dict("carpeta" => isfile(d) ? fecha(mtime(d)) : nothing, "zip" => isfile(z) ? fecha(mtime(z)) : nothing,
+                             "zip_mb" => isfile(z) ? round(filesize(z) / 1e6; digits = 1) : 0))
         elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya tiene un capítulo (su img/)
             c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")
             return json(herramienta(() -> SubirImagen.del_capitulo(RAIZ, c)))
@@ -919,6 +935,7 @@ function atender(req::HTTP.Request)
             accion = String(get(datos, "accion", ""))
             return json(accion == "guardar" ? herramienta(() -> Repositorio.guardar(RAIZ, Dict("mensaje" => get(datos, "mensaje", ""), "huella" => get(datos, "huella", "")))) :
                         accion == "traer" ? herramienta(() -> Repositorio.traer(RAIZ)) : accion == "subir" ? herramienta(() -> Repositorio.subir(RAIZ)) :
+                        accion == "conectar" ? herramienta(() -> Repositorio.conectar(RAIZ, get(datos, "url", ""))) :
                         error("acción desconocida: $accion"))
         elseif ruta == "/api/capitulo"                            # el editor: vista previa del borrador o guardar
             return json(editar_capitulo(datos))

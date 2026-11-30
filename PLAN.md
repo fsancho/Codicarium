@@ -133,7 +133,15 @@ podría alojar una por usuario si algún día hiciera falta.
 
 **Fase 3. El ciclo completo sin terminal**
 - [ ] Instalar: el lanzador comprueba Julia y git y, si faltan, ayuda a instalarlos (como la Julia portable del USB).
-- [ ] Publicar desde el panel: un zip, GitHub Pages o el portal.
+- [x] (30-11-2026) Publicar desde el panel, con destinos en la página «Publicar»: GITHUB PAGES con un botón (tarea
+      «github_pages», `herramientas/publicacion/github_pages.jl`: prepara `publicar/` y lo sube a la rama `gh-pages`
+      del repositorio del libro con un repositorio temporal, solo lo que cambia; dice cómo activar Pages la primera
+      vez y ofrece poner su dirección como web del libro); un SERVIDOR PROPIO (publicar/ y su zip, que se descarga
+      desde la página); el PORTAL, a la vista y desactivado hasta la fase 4. Probado contra un remoto falso
+      (insteadOf): primera publicación, sin cambios y con un cambio; y la página en Chrome.
+- [x] (30-11-2026) Conectar el libro con un repositorio de GitHub sin terminal («Publicar» → «Guardar en el
+      repositorio», si no tiene `origin`: crear uno vacío en github.com/new, pegar su dirección y «Conectar»:
+      `Repositorio.conectar`, `git remote add` + `push -u`; si la subida falla, deshace la conexión).
 - [ ] El tutorial dentro del panel, para el primer día.
 
 **Fase 4. El portal de libros** (en línea: solo publicar)

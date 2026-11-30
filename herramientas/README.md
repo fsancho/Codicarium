@@ -130,8 +130,17 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 
 La página «Publicar» del panel (`/publicar`) reúne la lista previa, GUARDAR en el repositorio (commit + push, con
 `herramientas/repositorio/repositorio.jl`: enseña los ficheros, bloquea los que parecen llevar claves y se para si hay
-commits del otro ordenador; «Traer lo del otro ordenador» es el `git al-dia` de GIT_LEEME.md) y preparar la carpeta
-`publicar/`. La zona «Cursos» (`/cursos`) edita los datos y el itinerario de cada curso (`herramientas/cursos/editar_curso.jl`)
+commits del otro ordenador; «Traer lo del otro ordenador» es el `git al-dia` de GIT_LEEME.md) y PUBLICAR, en uno de
+estos destinos:
+- **GitHub Pages** (tarea «github_pages», `herramientas/publicacion/github_pages.jl`): prepara `publicar/` y sube su
+  contenido a la rama `gh-pages` del repositorio del libro (con un repositorio de git temporal: el del libro no se toca;
+  solo sube lo que ha cambiado). La web queda en `https://<usuario>.github.io/<repositorio>/`; la primera vez hay que
+  activar GitHub Pages en el repositorio (lo dice, con el enlace). Si la web de `libro.toml` no es esa, la página ofrece
+  ponerla.
+- **Un servidor propio**: prepara `publicar/` (y su zip, que se descarga desde la página) para subirlo a mano.
+- **El portal** de libros: llegará con la fase 4 de PLAN.md.
+
+La zona «Cursos» (`/cursos`) edita los datos y el itinerario de cada curso (`herramientas/cursos/editar_curso.jl`)
 y crea cursos nuevos; al guardar, actualiza el registro y el manifiesto.
 
 ## Escribir los capítulos (sin VS Code)

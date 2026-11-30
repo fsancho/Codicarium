@@ -47,6 +47,18 @@
   .hecho { background: var(--ok-fondo); color: var(--ok); border-radius: 4px; padding: .4em .7em; margin: .3em 0; font-size: .9em; white-space: pre-wrap; }
   textarea { width: 100%; font-family: inherit; font-size: .95em; padding: .4em .5em; border: 1px solid #ccd; border-radius: 4px; min-height: 4.5em; }
   .acciones { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin: .6em 0; }
+  .destinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); gap: .8em; margin: .6em 0; }
+  .destino { border: 1px solid var(--borde); border-radius: 8px; padding: .7em 1em; background: #fff; }
+  .destino h3 { margin: 0 0 .4em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.15em; }
+  .destino.apagado { background: var(--suave); color: #888; }
+  .destino.apagado h3 { color: #889; }
+  .etq { font-family: Georgia, serif; font-size: .62em; vertical-align: middle; padding: .1em .5em; border-radius: 10px;
+         background: var(--ok-fondo); color: var(--ok); }
+  .apagado .etq { background: #e8eaef; color: #778; }
+  .destino .dato { font-size: .9em; margin: .2em 0; }
+  a.boton { display: inline-block; font-size: .9em; padding: .3em .85em; border: 1px solid var(--acento); border-radius: 4px;
+            text-decoration: none; background: var(--acento); color: #fff; }
+  a.boton.sec { background: #fff; color: var(--acento); }
   #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
   #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
   #consola pre { margin: 0; padding: .5em .9em; height: 8em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
@@ -59,8 +71,8 @@
 </header>
 <main>
   <p class="nota">Publicar el libro son tres pasos: comprobar que todo está al día (la lista), guardar en el repositorio
-  (commit + push: lo que se publica es lo que está en git) y preparar la carpeta <code>publicar/</code>, cuyo contenido se
-  sube a la web. Nada de esto toca la web por sí solo: el último paso, subir, es tuyo.</p>
+  (commit + push: lo que se publica es lo que está en git) y publicarlo: en GitHub Pages con un botón, o preparando la
+  carpeta <code>publicar/</code> (y su zip) para subirla a tu propio servidor.</p>
 
   <h2><span class="paso">1</span>Antes de publicar</h2>
   <ul class="lista" id="lista"><li class="ojo"><span class="marca">…</span><span>Mirando el estado del libro…</span></li></ul>
@@ -68,17 +80,35 @@
   <h2 id="repositorio"><span class="paso">2</span>Guardar en el repositorio</h2>
   <div id="repo" class="caja"><p class="nota">Leyendo git…</p></div>
 
-  <h2><span class="paso">3</span>Preparar la publicación</h2>
-  <div class="caja">
-    <p>Copia a <code>publicar/</code> lo que está en git y es para la web (sin herramientas, notas de trabajo, el entorno, ni
-    nada privado como <code>llm.toml</code>), más el paquete de prácticas de <code>descargas/</code>. Después, sube el
-    CONTENIDO de esa carpeta a <span id="web">la web del libro</span>.</p>
-    <div class="acciones">
-      <button id="preparar">Preparar la publicación</button>
-      <label class="nota"><input type="checkbox" id="con-zip"> además, <code>publicar.zip</code> (para subirlo de una vez)</label>
-      <button class="sec" id="abrir-carpeta">Abrir la carpeta publicar/</button>
+  <h2><span class="paso">3</span>Publicar</h2>
+  <p class="nota">Se publica lo que está en git y es para la web (sin herramientas, notas de trabajo, el entorno, ni nada
+  privado como <code>llm.toml</code>), más el paquete de prácticas. Elige dónde:</p>
+  <div class="destinos">
+    <div class="destino">
+      <h3>En GitHub Pages <span class="etq">gratis</span></h3>
+      <div id="gh"><p class="nota">Mirando el repositorio…</p></div>
+      <div id="msg-github"></div>
     </div>
-    <div id="msg-publicar"></div>
+    <div class="destino">
+      <h3>En tu propio servidor</h3>
+      <p class="nota">Prepara la carpeta <code>publicar/</code> (y un zip con lo mismo) y sube su CONTENIDO a la carpeta del libro
+      en tu servidor web (<span id="web">la web del libro</span>), con el programa que uses para ello.</p>
+      <div class="acciones">
+        <button id="preparar">Preparar la publicación</button>
+        <label class="nota"><input type="checkbox" id="con-zip" checked> con el zip</label>
+      </div>
+      <div class="acciones">
+        <a class="boton sec" id="descargar" style="display:none">Descargar el zip</a>
+        <button class="sec" id="abrir-carpeta">Abrir la carpeta publicar/</button>
+        <span class="nota" id="publicacion-fecha"></span>
+      </div>
+      <div id="msg-publicar"></div>
+    </div>
+    <div class="destino apagado">
+      <h3>En el portal de libros <span class="etq">pronto</span></h3>
+      <p class="nota">Un sitio común para los libros hechos con este sistema, con una ficha de cada uno: se publicará desde
+      aquí con un botón.</p>
+    </div>
   </div>
 
   <h2 id="usb">Además: el libro en un USB</h2>
@@ -194,6 +224,11 @@ function pintarRepo(mensaje) {
       ${r.remoto ? '<button class="sec" id="traer">Traer lo del otro ordenador</button><button class="sec" id="consultar">Consultar GitHub</button>' : ''}
       <button class="sec" id="releer">Volver a mirar</button>
     </div>
+    ${r.remoto ? '' : `<div class="caja" id="conectar-caja"><b>Conectar con GitHub</b> (para tener una copia en internet y publicar en GitHub Pages):
+      <ol class="nota" style="margin:.3em 0"><li>Crea un repositorio VACÍO en <a href="https://github.com/new" target="_blank">github.com/new</a>
+      (sin README ni licencia: el libro ya los tiene).</li><li>Pega aquí su dirección y pulsa «Conectar»: se sube el libro.</li></ol>
+      <div class="acciones"><input type="text" id="url-remoto" placeholder="https://github.com/usuario/mi-libro.git" style="flex:1; min-width:16em;
+        font-family:inherit; font-size:.95em; padding:.3em .5em; border:1px solid #ccd; border-radius:4px"><button id="conectar">Conectar</button></div></div>`}
     <p class="nota">Guardar pregunta antes a GitHub y se para si hay algo del otro ordenador sin traer; nunca fuerza nada. «Traer»
     es el <code>git al-dia</code> de GIT_LEEME.md: pone al día el historial sin tocar los ficheros (úsalo al llegar, cuando Nextcloud
     haya terminado de sincronizar).</p>`;
@@ -202,6 +237,15 @@ function pintarRepo(mensaje) {
   b('traer', traer);
   b('consultar', () => { ocupado(true); cargar(true).then(() => ocupado(false)); });
   b('releer', () => cargar());
+  b('conectar', () => {
+    const url = $('url-remoto').value.trim();
+    if (!url) { $('url-remoto').focus(); return; }
+    ocupado(true);
+    api('repositorio', {accion: 'conectar', url}).then(r => {
+      const texto = r.error ? `<div class="bloqueo">✗ ${esc(r.error)}</div>` : `<div class="hecho">✓ ${r.pasos.map(esc).join(' · ')}</div>`;
+      cargar().then(() => { pintarRepo(texto); cargarGitHub(); });
+    });
+  });
 }
 function ocupado(si) { $('repo').querySelectorAll('button').forEach(x => x.disabled = si || (x.id === 'guardar' && REPO.bloqueos.length > 0)); }
 function guardar() {
@@ -236,14 +280,72 @@ function traer() {
   });
 }
 
-// ── 3. Preparar la publicación (la tarea «publicar») ──
+// ── 3. Publicar ──
+// En GitHub Pages (herramientas/publicacion/github_pages.jl: el estado aquí; publicar, la tarea «github_pages»)
+let GH = null;
+function cargarGitHub() {
+  return api('github_pages').then(e => { GH = e; pintarGitHub(); });
+}
+function pintarGitHub() {
+  const e = GH;
+  if (e.error) { $('gh').innerHTML = `<div class="bloqueo">${esc(e.error)}</div>`; return; }
+  if (!e.remoto) {
+    $('gh').innerHTML = `<p class="nota">GitHub Pages publica gratis la web desde un repositorio de GitHub, pero este libro aún no
+      tiene repositorio en GitHub: <a href="#conectar-caja">conéctalo arriba, en «Guardar en el repositorio»</a>.</p>`;
+    return;
+  }
+  if (!e.github) { $('gh').innerHTML = `<p class="nota">El repositorio del libro no está en GitHub (<code>${esc(e.remoto)}</code>): GitHub Pages solo publica desde GitHub.</p>`; return; }
+  const misma = (e.web_libro || '').replace(/\/$/, '') === e.web.replace(/\/$/, '');
+  $('gh').innerHTML = `
+    <p class="dato">Repositorio: <a href="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}" target="_blank">${esc(e.usuario)}/${esc(e.repositorio)}</a></p>
+    <p class="dato">La web: <a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a>
+      ${e.publicado === true ? '<span class="etq">publicada</span>' : e.publicado === false ? '<span class="nota">(aún no publicada)</span>' : ''}</p>
+    ${misma ? '' : `<div class="avisito">! La web del libro en la Configuración es ${e.web_libro ? `«${esc(e.web_libro)}»` : '<b>(ninguna)</b>'}, no esta.
+      Si se publica aquí, conviene cambiarla (la abre el paquete de prácticas al arrancar; después, regenera el paquete).
+      <div class="acciones"><button class="sec" id="usar-web">Usar ${esc(e.web)} como la web del libro</button></div></div>`}
+    <div class="acciones"><button id="publicar-github">Publicar en GitHub Pages</button>
+      <a href="${esc(e.ajustes)}" target="_blank" class="nota" title="Settings → Pages → Deploy from a branch → gh-pages, / (root)">Activar GitHub Pages (una vez) ↗</a></div>
+    <p class="nota">Sube el contenido de <code>publicar/</code> (lo prepara antes) a la rama <code>gh-pages</code> del repositorio; solo
+    lo que ha cambiado. La primera vez hay que activar GitHub Pages en el repositorio: se dice al terminar.</p>`;
+  const u = $('usar-web');
+  if (u) u.onclick = () => {
+    u.disabled = true;
+    api('configuracion', {objeto: 'libro', cambios: {web: {url: e.web}}}).then(r => {
+      if (r.error) { alert(r.error); u.disabled = false; return; }
+      $('msg-github').innerHTML = '<div class="hecho">✓ Guardada como la web del libro. Regenera el paquete de prácticas (en la lista de arriba) antes de publicar.</div>';
+      cargar(); cargarGitHub();
+    });
+  };
+  $('publicar-github').onclick = () => {
+    if (!confirm(`Se prepara publicar/ y se sube a GitHub Pages (${e.usuario}/${e.repositorio}, rama gh-pages).\n\n¿Seguir?`)) return;
+    $('msg-github').innerHTML = '<div class="avisito">⏳ Publicando: la salida, en la consola de abajo.</div>';
+    ejecutar('github_pages', {}, codigo => {
+      $('msg-github').innerHTML = codigo === 0
+        ? `<div class="hecho">✓ Publicado: <a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a> (tarda uno o dos minutos en estar al día).` +
+          (e.publicado !== true ? `\nSi es la primera vez, <a href="${esc(e.ajustes)}" target="_blank">activa GitHub Pages</a>: Source «Deploy from a branch», rama «gh-pages», carpeta «/ (root)».` : '') + '</div>'
+        : '<div class="bloqueo">✗ No se ha publicado: mira la consola.</div>';
+      cargar(); cargarGitHub(); cargarPublicacion();
+    });
+  };
+}
+
+// En tu propio servidor (la tarea «publicar»: publicar/ y, con la casilla, publicar.zip, que se descarga desde aquí)
+function cargarPublicacion() {
+  return api('publicacion').then(p => {
+    const d = $('descargar');
+    d.style.display = p.zip ? '' : 'none';
+    d.href = '/descargar/publicar.zip?clave=' + encodeURIComponent(CLAVE);
+    d.textContent = `Descargar el zip (${p.zip_mb} MB)`;
+    $('publicacion-fecha').textContent = p.carpeta ? `preparada el ${p.carpeta}` : 'aún no preparada';
+  });
+}
 $('preparar').onclick = () => {
   const p = $('con-zip').checked ? {zip: true} : {};
   ejecutar('publicar', p, codigo => {
     $('msg-publicar').innerHTML = codigo === 0
-      ? `<div class="hecho">✓ Preparada en <code>publicar/</code>: sube su contenido a ${WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web'} (mira los AVISOS en la consola).</div>`
+      ? `<div class="hecho">✓ Preparada en <code>publicar/</code>${$('con-zip').checked ? ' (y el zip)' : ''}: sube su contenido a ${WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web'} (mira los AVISOS en la consola).</div>`
       : '<div class="bloqueo">✗ No se ha preparado: mira la consola.</div>';
-    cargar();
+    cargar(); cargarPublicacion();
   });
 };
 $('abrir-carpeta').onclick = () => api('abrir', {ruta: 'publicar', con: 'carpeta'}).then(r => { if (r.error) alert(r.error); });
@@ -284,6 +386,8 @@ function seguir(despues) {
 }
 
 cargar();
+cargarGitHub();
+cargarPublicacion();
 </script>
 </body>
 </html>

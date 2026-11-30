@@ -558,6 +558,18 @@
    "poner_al_dia": false
   },
   {
+   "id": "github_pages",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Publicar el libro en GitHub Pages",
+   "cuando": "Prepara publicar/ (como «Preparar la publicación») y sube su contenido a la rama gh-pages del repositorio del libro en GitHub (solo lo que ha cambiado). La web queda en https://<usuario>.github.io/<repositorio>/; la primera vez hay que activar GitHub Pages en el repositorio (lo dice al final, con el enlace).",
+   "duracion": "de unos segundos a unos minutos (la primera vez lo sube todo)",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/publicacion/github_pages.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
    "id": "usb",
    "seccion": "Paquete de prácticas",
    "titulo": "Preparar el libro en un USB (con Julia portable)",

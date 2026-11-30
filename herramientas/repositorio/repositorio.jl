@@ -267,6 +267,31 @@ function version(raiz, ruta, commit)
     return replace(salida, "\r\n" => "\n")
 end
 
+"""
+CONECTAR el libro con un repositorio remoto vacío (p. ej. uno recién creado en github.com/new), sin terminal: lo pone
+como `origin` y sube la rama actual (`push -u`). Si la subida falla (sin permiso, sin red, el repositorio no está vacío),
+quita el remoto para poder volver a intentarlo, y lo dice.
+"""
+function conectar(raiz, url)
+    url = String(strip(texto_python(url)))
+    occursin(r"^(https://[\w.\-]+/[\w.\-]+/[\w.\-]+?(\.git)?/?|git@[\w.\-]+:[\w.\-]+/[\w.\-]+?(\.git)?)$", url) ||
+        throw(ErrorRepositorio("eso no parece la dirección de un repositorio (p. ej. https://github.com/usuario/mi-libro.git)"))
+    isdir(joinpath(raiz, ".git")) || throw(ErrorRepositorio("este libro no tiene control de versiones (git)"))
+    git(raiz, "config", "--get", "remote.origin.url")[1] == 0 &&
+        throw(ErrorRepositorio("el libro ya está conectado a un repositorio remoto (origin)"))
+    git(raiz, "rev-parse", "HEAD")[1] == 0 || throw(ErrorRepositorio("guarda antes una primera versión: no hay nada que subir"))
+    rama = git_ok(raiz, "rev-parse", "--abbrev-ref", "HEAD")
+    git_ok(raiz, "remote", "add", "origin", url)
+    salida = ""
+    for intento in (nothing, :http1)
+        codigo, salida = git(raiz, "push", "-q", "-u", "origin", rama; red = intento)
+        codigo == 0 && return objeto("ok" => true, "pasos" => ["conectado a $url", "subida la rama $rama"], "subido" => true)
+    end
+    git(raiz, "remote", "remove", "origin")
+    throw(ErrorRepositorio("no se ha podido subir al repositorio: " * first(salida, 400) *
+                           "\n(¿existe, está VACÍO —sin README— y tienes permiso? Se ha deshecho la conexión: puedes volver a intentarlo)"))
+end
+
 function ruta_valida(raiz, ruta)
     (isempty(ruta) || occursin("..", ruta) || isabspath(ruta) || occursin('\\', ruta) || startswith(ruta, "-")) &&
         throw(ErrorRepositorio("ruta no válida: $ruta"))
