@@ -99,6 +99,10 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `julia --project=Julia/Servidor herramientas/imagenes/inventario.jl`: añade al registro las imágenes nuevas (sin tocar lo clasificado) y marca las que ya no se usan; las infografías «de un vistazo» entran como propias.
 - `julia --project=Julia/Servidor herramientas/imagenes/fusionar_propuestas.jl`: incorpora las propuestas de una preclasificación (`herramientas/imagenes/propuestas_*.json`).
 - `herramientas/imagenes/editar.jl`: lo usa el panel para guardar (conserva el orden y el formato del fichero).
+- `node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada.png "siglas=…&l1=…&l2=…&l3=…&autor=…&anio=…"`:
+  una PORTADA como un códice antiguo (pergamino, marco, capitular iluminada con las siglas, letras de la época), en
+  PNG con Chrome; para la ficha del libro en el portal. Se registra como propia en `img/creditos.json`, con los
+  parámetros en su nota (así se puede rehacer).
 - `julia --project=Julia/Servidor herramientas/imagenes/aplicar_cambios.jl`: tras sustituir imágenes, pasa el inventario y aplica los `herramientas/imagenes/cambios_*.json` (imágenes propias nuevas, atribuciones de las ajenas libres); los aplicados quedan en `imagenes/aplicados/`.
 - `julia --project=Julia/Servidor herramientas/imagenes/generar_creditos.jl`: los créditos VISIBLES de las imágenes de terceros (las de acción «atribuir»): `img/creditos.js`, que lee `md/creditos.js` en cada página para poner «Imagen: autor · licencia» bajo la imagen (o en su leyenda), y la lista de `LICENCIA.md` (entre las marcas `<!-- creditos:... -->`). Lo llaman solos `editar.jl` (el panel) y `aplicar_cambios.jl`.
 - Las figuras propias de cada tema se generan con su `Temas/<Tema>/img/figuras.jl` (`julia --project=. Temas/<Tema>/img/figuras.jl`): repetirlo si cambia una librería que usa.

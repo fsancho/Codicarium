@@ -173,8 +173,8 @@ cambian sus rutas en todo el libro. La primera parte
   JSON con orden, texto con su fin de línea, comodines…), y se ejecuta en el entorno del SISTEMA, no en el del libro:
   `julia --project=Julia/Servidor herramientas/<carpeta>/<herramienta>.jl`; en el panel, tareas de tipo
   `julia_sistema`, o el panel la carga y la llama en su proceso (las páginas que editan registros). Una herramienta
-  nueva, igual. Solo quedan fuera de Julia tres scripts de Node, opcionales (las anclas del mapa con Chrome y dos
-  pruebas del navegador).
+  nueva, igual. Solo quedan fuera de Julia unos scripts de Node, opcionales (las anclas del mapa con Chrome, dos
+  pruebas del navegador y la portada de códice, `imagenes/portada/`).
 - **Guardar un registro** (JSON, `.js`…): se escribe en `x.tmp` y se pone en su sitio con `reemplazar_fichero(tmp, x)`
   (`herramientas/comun/reemplazar.jl`, exportado por `Comun`; solo Base, así que lo pueden incluir también los scripts
   que no cargan `Comun`). NUNCA `mv(tmp, x; force = true)`: en Windows, si otro programa tiene el fichero abierto
