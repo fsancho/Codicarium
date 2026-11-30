@@ -122,7 +122,9 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `nuevo_libro/`: crear un libro nuevo con este sistema (`nuevo_libro.jl`, su `esqueleto/` y, con `--ejemplo`, el libro de
   ejemplo de `ejemplo/`), ponerle al día el sistema (`actualizar_sistema.jl`) y traer de él los arreglos del sistema
   (`devolver_al_sistema.jl`).
-- `tutorial/`: el tutorial para otros autores (`index.html`: hacer un libro con este sistema, con el libro de ejemplo).
+- `tutorial/`: el tutorial para otros autores (`index.html`: hacer un libro con este sistema, con el libro de ejemplo) y
+  los «Primeros pasos» de la página «Estado» del panel (`primeros_pasos.jl`: cada paso se marca solo, por lo que ya tiene
+  el libro).
 - `CONVENCIONES.md`: las convenciones generales de un libro hecho con este sistema (las importa el `CLAUDE.md` de cada
   libro nuevo; cuando cambie una convención general, se cambia aquí).
 

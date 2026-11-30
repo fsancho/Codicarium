@@ -724,7 +724,9 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
           # (F4: la verificación de una referencia, desde la página Referencias)
           "bibliografia/actualizar_bibliografia.jl", "bibliografia/verificar.jl",
           # (fase 3 de PLAN.md: la página «Publicar», GitHub Pages; publicar es una tarea, aquí solo su estado)
-          "publicacion/github_pages.jl")
+          "publicacion/github_pages.jl",
+          # (y la tarjeta «Primeros pasos» de la página «Estado»: el tutorial del primer día)
+          "tutorial/primeros_pasos.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 herramienta(f) = try f() catch e; error(sprint(showerror, e)) end
@@ -892,6 +894,10 @@ function atender(req::HTTP.Request)
             return json(estado_libro())
         elseif ruta == "/api/capitulo" && req.method == "GET"     # el editor: el texto de un capítulo (POST: borrador, guardar)
             return json(leer_capitulo(get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")))
+        elseif ruta == "/api/primeros_pasos"                      # «Estado»: los primeros pasos, marcados por lo que ya tiene el libro
+            r = herramienta(() -> PrimerosPasos.estado(RAIZ))
+            r["libro"] = ID_LIBRO
+            return json(r)
         elseif ruta == "/api/github_pages"                        # «Publicar»: el repositorio de GitHub y la dirección de su web
             return json(herramienta(() -> PaginasGitHub.estado(RAIZ)))
         elseif ruta == "/api/publicacion"                         # «Publicar»: ¿hay publicar/ y publicar.zip, y de cuándo?

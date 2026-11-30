@@ -150,7 +150,12 @@ podría alojar una por usuario si algún día hiciera falta.
 - [x] (30-11-2026) Conectar el libro con un repositorio de GitHub sin terminal («Publicar» → «Guardar en el
       repositorio», si no tiene `origin`: crear uno vacío en github.com/new, pegar su dirección y «Conectar»:
       `Repositorio.conectar`, `git remote add` + `push -u`; si la subida falla, deshace la conexión).
-- [ ] El tutorial dentro del panel, para el primer día.
+- [x] (30-11-2026) El tutorial dentro del panel, para el primer día: tarjeta «Primeros pasos» en «Estado» (escribir un
+      capítulo propio, añadir una imagen, guardar una versión, conectar con GitHub, publicar), cada paso marcado SOLO
+      por lo que ya tiene el libro (`herramientas/tutorial/primeros_pasos.jl`; el capítulo se compara con su plantilla,
+      con los huecos `{{…}}` como comodines), con el siguiente explicado y enlazado; se oculta (por libro, en el
+      navegador) y vuelve con «Herramientas → Primeros pasos»; desaparece cuando están todos. El tutorial completo
+      sigue en `herramientas/tutorial/`.
 
 **Fase 4. El portal de libros** (en línea: solo publicar)
 - [ ] Cuentas de autor y «Publicar en el portal» desde el panel (sube el paquete de `publicar/`, con un token).

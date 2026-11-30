@@ -20,6 +20,7 @@
     ['/referencias', 'Referencias', 'El registro de referencias: verificar, pegar BibTeX'],
     ['/imagenes', 'Imágenes', 'Los créditos de las imágenes'],
     ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este libro'],
+    ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado'],
     ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un libro con este sistema, paso a paso'],
   ];
   const aqui = location.pathname === '/estado' ? '/' : location.pathname.replace(/\/$/, '') || '/';

@@ -128,6 +128,23 @@
 
   @media (max-width: 900px) { #esquema { grid-template-columns: 1fr 1fr; gap: 1em 1.5em; } #flechas { display: none; } }
   @media print { #consola, #guia, .barra button, header a { display: none; } body { padding-bottom: 0; } }
+  /* los primeros pasos (tutorial del primer día) */
+  .primeros { border: 1px solid #cfdcec; background: #f4f8fd; border-radius: 8px; padding: .6em 1em; margin: .2em 0 .9em; }
+  .primeros-cab { display: flex; gap: 1em; align-items: baseline; flex-wrap: wrap; }
+  .primeros-cab b { color: #1d3a5f; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.15em; }
+  .primeros-cab .mini-x { margin-left: auto; padding: 0 .45em; font-size: .8em; }
+  .primeros ol { list-style: none; padding: 0; margin: .5em 0 .3em; display: flex; flex-wrap: wrap; gap: .4em; }
+  .primeros li { display: flex; gap: .4em; align-items: center; font-size: .9em; padding: .2em .7em .2em .3em; border-radius: 14px;
+                 background: #fff; border: 1px solid #dde5ef; }
+  .primeros li .marca { display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; border-radius: 50%;
+                        background: #e8edf4; color: #667; font-size: .85em; }
+  .primeros li a { color: #445; text-decoration: none; }
+  .primeros li.hecho .marca { background: #2e7d32; color: #fff; }
+  .primeros li.hecho a { color: #6a7; text-decoration: line-through; }
+  .primeros li.siguiente { border-color: #1d3a5f; }
+  .primeros li.siguiente .marca { background: #1d3a5f; color: #fff; }
+  .primeros li.siguiente a { color: #1d3a5f; font-weight: bold; }
+  .primeros .ahora { font-size: .9em; color: #445; }
 </style>
 </head>
 <body>
@@ -138,6 +155,7 @@
   <script src="/guia.js"></script>
 </header>
 <main>
+  <div id="primeros" style="display:none"></div>
   <div class="barra">
     <div class="resumen" id="resumen"></div>
     <div class="navprob" id="navprob"></div>
@@ -491,6 +509,34 @@ $('explicar').onchange = () => {
 window.addEventListener('resize', () => requestAnimationFrame(flechas));
 
 // ── Cargar ──
+// ── PRIMEROS PASOS (herramientas/tutorial/primeros_pasos.jl): lo que conviene hacer el primer día, marcado solo por lo que ya
+//    tiene el libro; se puede ocultar (en este navegador) y desaparece cuando están todos ──
+function primerosPasos() {
+  api('primeros_pasos').then(r => {
+    const caja = $('primeros'), clave = 'primeros-pasos.oculto.' + r.libro;
+    let oculto = false;
+    try {
+      if (new URLSearchParams(location.search).has('primeros')) localStorage.removeItem(clave);   // (?primeros=1: otra vez)
+      oculto = localStorage.getItem(clave) === '1';
+    } catch (e) {}
+    if (r.error || oculto || r.hechos === r.total) { caja.style.display = 'none'; return; }
+    const siguiente = r.pasos.find(p => !p.hecho);
+    caja.style.display = '';
+    caja.innerHTML = `<div class="primeros">
+      <div class="primeros-cab"><b>Primeros pasos</b> <span class="nota">${r.hechos} de ${r.total} · se marcan solos al hacerlos</span>
+        <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">El tutorial completo ↗</a>
+        <button class="sec mini-x" id="ocultar-primeros" title="Ocultar (vuelve a salir con «Primeros pasos» en Herramientas)">✕</button></div>
+      <ol>${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
+        <span class="marca">${p.hecho ? '✓' : i + 1}</span><a href="${esc(p.enlace)}">${esc(p.titulo)}</a></li>`).join('')}</ol>
+      <div class="ahora"><b>Ahora:</b> ${esc(siguiente.que)} <a href="${esc(siguiente.enlace)}">${esc(siguiente.rotulo)}</a></div></div>`;
+    $('ocultar-primeros').onclick = () => {
+      try { localStorage.setItem(clave, '1'); } catch (e) {}
+      caja.style.display = 'none';
+    };
+  }).catch(() => {});
+}
+primerosPasos();
+
 function cargar() {
   return Promise.all([api('piezas_estado'), api('tareas')]).then(([r, tareas]) => {
     if (r.error) { $('ahora').textContent = 'error: ' + r.error; return; }
