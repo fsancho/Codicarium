@@ -39,6 +39,25 @@ function escribir_json(raiz, ruta, datos, variable = nothing; tambien_json = tru
 end
 
 """
+Las cifras del libro, para su ficha: capítulos (unidades del mapa), conceptos, bloques ejecutables (las vallas
+`Julia live` de sus páginas), prácticas (ficheros .jl de la carpeta de prácticas) e imágenes registradas.
+"""
+function cifras(raiz, mapa)
+    bloques = 0
+    for u in mapa["unidades"]
+        p = joinpath(raiz, "Temas", u["pagina"])
+        isfile(p) || continue
+        bloques += count(_ -> true, eachmatch(r"^[ \t]*(?:~{3,}|`{3,})[ \t]*julia(?:[ \t]+\w+)*[ \t]+live\b"mi, read(p, String)))
+    end
+    dir = joinpath(raiz, carpeta_relativa(raiz, "practicas"))
+    practicas = isdir(dir) ? count(f -> endswith(f, ".jl"), (f for (_, _, fs) in walkdir(dir) for f in fs)) : 0
+    creditos = joinpath(raiz, "img", "creditos.json")
+    return objeto("capitulos" => length(mapa["unidades"]), "conceptos" => length(get(mapa, "conceptos", Any[])),
+                  "bloques_ejecutables" => bloques, "practicas" => practicas,
+                  "imagenes" => isfile(creditos) ? length(leer_json(creditos)) : 0)
+end
+
+"""
     actualizar(raiz = RAIZ_SISTEMA; io = stdout) -> Vector{String}
 
 Escribe libro.json, la copia .js de cada curso y el registro de cursos; cuenta lo hecho en `io` y devuelve los errores.
@@ -67,12 +86,21 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         "edicion" => d("libro", "edicion"),
         "web" => d("web", "url"),
         "generado" => string(today()),
+        "idioma" => string(dato(c, "libro", "idioma", "es")),
+        # (la FICHA del libro en el portal de libros —PLAN.md §3, fase 4—: lo que dice [portal] de libro.toml y sus cifras)
+        "portal" => objeto("area" => string(dato(c, "portal", "area", "")),
+                           "palabras" => String[string(x) for x in dato(c, "portal", "palabras", String[])],
+                           "portada" => string(dato(c, "portal", "portada", ""))),
+        "cifras" => cifras(raiz, mapa),
         "bloques" => mapa["bloques"],
         "unidades" => unidades,
-        "recursos" => objeto("mapa_conceptos" => "Mapa/conceptos.json", "cursos" => "Cursos/cursos.json",
-                             "ejercicios" => "Compl/Ejercicios/index.html",
-                             "proyectos" => carpeta_relativa(raiz, "proyectos") * "/index.html",
-                             "librerias" => carpeta_relativa(raiz, "librerias") * "/", "empieza" => "Julia/empieza.html"))
+        # (solo los recursos que tiene ESTE libro: los demás, ni se nombran)
+        "recursos" => objeto([k => v for (k, v) in ("mapa_conceptos" => "Mapa/conceptos.json", "cursos" => "Cursos/cursos.json",
+                                                    "ejercicios" => "Compl/Ejercicios/index.html",
+                                                    "proyectos" => carpeta_relativa(raiz, "proyectos") * "/index.html",
+                                                    "librerias" => carpeta_relativa(raiz, "librerias") * "/",
+                                                    "empieza" => "Julia/empieza.html")
+                              if ispath(joinpath(raiz, v))]...))
     escribir_json(raiz, "libro.json", libro, "LIBRO_MANIFIESTO")
     ids = Set(u["id"] for u in unidades)
     catalogo = Set(it["id"] for it in get(leer_json(joinpath(raiz, "Mapa", "itinerarios.json")), "itinerarios", []))

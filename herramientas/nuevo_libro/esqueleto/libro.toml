@@ -60,3 +60,9 @@ asistente = ""
 # cómo se presenta el libro en las instrucciones del asistente: «Eres el asistente del libro «<título>», <esto>.»
 descripcion = "un libro con librerías propias en Julia"
 lectores = ""
+
+[portal]
+# la ficha del libro en el portal de libros (libro.json): su materia, palabras para buscarlo y una imagen de portada
+area = ""
+palabras = []
+portada = ""

@@ -1,0 +1,62 @@
+{
+ "Primer_Capitulo/index.html": [
+  {
+   "ancla": null,
+   "titulo": "Primer capítulo",
+   "nivel": 1,
+   "cuerpo": "Este capítulo es un EJEMPLO que viene con el esqueleto de un libro nuevo: muestra cómo se escribe un capítulo y qué\npiezas usa. Sustitúyelo por el tuyo (o cópialo como plantilla). Está escrito en **markdeep**: Markdown dentro de un\n`.html`, con fórmulas como $\\sum_{i=1}^n i = \\frac{n(n+1)}{2}$, notas al margen ^[Una nota al margen se escribe así,\nentre `^[` y `]`, y se coloca a la altura de su llamada.] y bloques numerados.",
+   "huella": "1e93fe1a43eb"
+  },
+  {
+   "ancla": null,
+   "titulo": "Una definición",
+   "nivel": 2,
+   "cuerpo": "!!!def:#suma Suma de los primeros números\n    La **suma de los $n$ primeros números naturales** es $S(n) = 1 + 2 + \\dots + n$.\n\nLas definiciones, ejemplos y ejercicios se numeran solos; para citarlos se usa su etiqueta: la [[#suma]].",
+   "huella": "b03028a749ff"
+  },
+  {
+   "ancla": null,
+   "titulo": "Un bloque ejecutable",
+   "nivel": 2,
+   "cuerpo": "Un bloque `~~~~ Julia live` se ejecuta en el servidor del libro (que arranca el lector en su ordenador) con las\nlibrerías del libro, que están en la carpeta `Julia/Librerias`: basta con `include` y el nombre de la librería.\n\n~~~~ Julia live\ninclude(\"Ejemplo.jl\")\n\nsuma_hasta(10), suma_hasta(100)\n~~~~\n\nSin servidor, la página muestra los resultados guardados con la tarea del panel «Regenerar las salidas de una página».",
+   "huella": "323cd94024bb"
+  },
+  {
+   "ancla": null,
+   "titulo": "Referencias",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
+  }
+ ],
+ "Segundo_Capitulo/index.html": [
+  {
+   "ancla": null,
+   "titulo": "Medias",
+   "nivel": 1,
+   "cuerpo": "El segundo capítulo del LIBRO DE EJEMPLO. Usa lo que se definió en el [primero](../Primer_Capitulo/index.html): la\nmedia de unos números es su suma dividida entre cuántos hay. En el mapa de conceptos, la media tiene como requisito la\nsuma; un curso que estudie solo este capítulo recordará la suma en un recuadro «Antes de seguir».",
+   "huella": "f7d9628befc0"
+  },
+  {
+   "ancla": null,
+   "titulo": "La media",
+   "nivel": 2,
+   "cuerpo": "!!!def:#media Media aritmética\n    La **media** de $x_1, \\dots, x_n$ es $\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$.\n\nLa media de los $n$ primeros números naturales es, por la fórmula de la suma, $\\frac{n+1}{2}$. Lo comprobamos con la\nlibrería del libro, que ahora tiene dos funciones:\n\n~~~~ Julia live\ninclude(\"Ejemplo.jl\")\n\nmedia(1:10), media([2.0, 4.0, 9.0])\n~~~~",
+   "huella": "59943c880432"
+  },
+  {
+   "ancla": null,
+   "titulo": "Un ejercicio",
+   "nivel": 2,
+   "cuerpo": "!!!ejercicio:#ej-mediana La mediana\n    La **mediana** es el valor central de los datos ordenados. Escribe `mediana(xs)` en la librería del libro, con su\n    docstring, y compárala con la media en `[1, 2, 3, 100]`. ¿Cuál describe mejor esos datos?",
+   "huella": "a65fafb369f4"
+  },
+  {
+   "ancla": null,
+   "titulo": "Referencias",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
+  }
+ ]
+}

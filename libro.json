@@ -1,0 +1,55 @@
+{
+ "titulo": "Libro de ejemplo",
+ "autor": "Fernando Sancho Caparrini",
+ "descripcion": "",
+ "licencia": {
+  "textos": "CC BY-NC-SA 4.0",
+  "codigo": "MIT",
+  "detalles": "LICENCIA.md"
+ },
+ "edicion": "2026",
+ "web": "",
+ "generado": "2026-11-30",
+ "idioma": "es",
+ "portal": {
+  "area": "",
+  "palabras": [],
+  "portada": ""
+ },
+ "cifras": {
+  "capitulos": 2,
+  "conceptos": 3,
+  "bloques_ejecutables": 2,
+  "practicas": 2,
+  "imagenes": 0
+ },
+ "bloques": [
+  {
+   "id": "parte_i_nume",
+   "titulo": "Parte I · Números"
+  }
+ ],
+ "unidades": [
+  {
+   "id": "primer_capitulo",
+   "titulo": "Primer capítulo",
+   "bloque": "parte_i_nume",
+   "numero": "1",
+   "pagina": "Temas/Primer_Capitulo/index.html",
+   "descripcion": "Un capítulo de ejemplo, con un bloque ejecutable"
+  },
+  {
+   "id": "segundo_capitulo",
+   "titulo": "Medias",
+   "bloque": "parte_i_nume",
+   "numero": "2",
+   "pagina": "Temas/Segundo_Capitulo/index.html",
+   "descripcion": "La media, que se apoya en la suma"
+  }
+ ],
+ "recursos": {
+  "mapa_conceptos": "Mapa/conceptos.json",
+  "cursos": "Cursos/cursos.json",
+  "librerias": "Julia/Librerias/"
+ }
+}
