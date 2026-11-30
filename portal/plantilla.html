@@ -21,9 +21,11 @@
   :root { --acento: #1d3a5f; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; color: #2b2b2b; background: #fff; line-height: 1.5; }
-  header.portada-sitio { background: var(--acento); color: #fff; padding: 2.2em 1.2em 1.8em; text-align: center; }
-  header.portada-sitio h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 2.3em; margin: 0; }
-  header.portada-sitio p { max-width: 46em; margin: .6em auto 0; opacity: .9; }
+  /* la cabecera: la imagen (portal/cabecera/cabecera.jpg; su original, cabecera.png) y, debajo, qué es un códice */
+  header.portada-sitio { background: #f3efe6; text-align: center; padding: 0 0 1.4em; border-bottom: 1px solid var(--borde); }
+  header.portada-sitio img.cabecera { display: block; width: 100%; max-width: 1600px; height: auto; margin: 0 auto; }
+  header.portada-sitio p { max-width: 46em; margin: 1em auto 0; padding: 0 16px; color: #2b2b2b; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   nav.secciones { display: flex; justify-content: center; gap: 1.5em; padding: .6em; border-bottom: 1px solid var(--borde); }
   nav.secciones a { color: var(--acento); text-decoration: none; }
   main { max-width: 1100px; margin: 0 auto; padding: 1em 16px 3em; }
@@ -52,16 +54,18 @@
 </head>
 <body>
 <header class="portada-sitio">
-  <h1>{{sistema}}</h1>
+  <img class="cabecera" src="cabecera.jpg" width="1600" height="533"
+       alt="{{sistema}}: una arcada que pasa de un scriptorium medieval, con un monje copiando, a un códice de hoy, con código, fórmulas, un mapa de conceptos y un asistente">
+  <h1 class="sr">{{sistema}}</h1>
   <p><b>Un códice es un libro que se puede recorrer de muchas formas.</b> Se lee en el navegador, de principio a fin o
   saltando por su mapa de conceptos; propone itinerarios y cursos a medida; su código se ejecuta en la propia página; y
   responde dudas con el modelo de lenguaje que elijas, al que da el contexto justo para que responda bien aunque sea
   pequeño. {{sistema}} es el taller donde se escriben y se mantienen coherentes: referencias verificadas, imágenes con sus
   créditos, librerías y prácticas al día.</p>
 </header>
-<nav class="secciones"><a href="#libros">Los códices</a><a href="#autores">Para autores</a></nav>
+<nav class="secciones"><a href="#libros">Códices</a><a href="#autores">Para autores</a></nav>
 <main>
-  <h2 id="libros">Los códices</h2>
+  <h2 id="libros">Códices</h2>
   <p><input type="search" id="buscar" placeholder="Buscar por título, autor, tema…" aria-label="Buscar libros"></p>
   {{catalogo}}
 
