@@ -28,6 +28,9 @@ edicion = "{{anio}}"
 [web]
 # dónde se publica el libro (el paquete de prácticas abre esta web al arrancar el servidor)
 url = "{{web}}"
+# GitHub Pages en OTRO repositorio, público y solo para la web (si el del libro es privado): p. ej.
+# "https://github.com/usuario/mi-libro-web". Vacío = en el propio repositorio del libro (página «Publicar»)
+publicar_en = ""
 # webs a las que el servidor del libro permite ejecutar código (además de él mismo)
 origenes = [{{origenes}}]
 # lo que NO se publica, además de lo que nunca se publica (herramientas, notas de trabajo, entorno…): comodines desde la raíz

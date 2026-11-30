@@ -37,6 +37,7 @@ const ESQUEMA = [
         ("edicion", "texto", "Edición", "Para el manifiesto libro.json.", nothing)]),
     ("web", "Web", [
         ("url", "url", "Dónde se publica", "El paquete de prácticas abre esta web al arrancar el servidor.", URL),
+        ("publicar_en", "url", "Repositorio de la web (GitHub Pages)", "Si el repositorio del libro es PRIVADO (GitHub Pages pediría un plan de pago), la web se publica en ESTE otro repositorio de GitHub, público y solo para ella (p. ej. https://github.com/usuario/mi-libro-web): las fuentes siguen privadas. Vacío = en el propio repositorio del libro. Cambia la dirección de la web: ponla también en «Dónde se publica».", raw"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?(\.git)?/?$"),
         ("origenes", "lista_url", "Orígenes permitidos", "Webs a las que el servidor del libro deja ejecutar código (además de él mismo), separadas por comas.", URL),
         ("excluir", "lista", "Lo que no se publica", "Además de lo que nunca se publica (herramientas, notas de trabajo…): comodines desde la raíz, separados por comas.", raw"^[A-Za-z0-9_.*/ -]+$"),
         ("scripts", "lista", "Scripts propios del libro", "Se cargan en TODAS las páginas, tras los del sistema (p. ej. los widgets de otro proyecto): rutas .js desde la raíz, separadas por comas. Después, «Aplicar la configuración del libro».", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.js$"),

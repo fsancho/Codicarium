@@ -58,18 +58,28 @@ direccion(u, r) = lowercase(r) == lowercase("$u.github.io") ? "https://$(lowerca
 "¿Es el repositorio del SISTEMA (el que lleva el portal)? Su GitHub Pages es el portal: su libro de ejemplo no se publica."
 es_sistema(raiz) = isfile(joinpath(raiz, "portal", "generar.jl"))
 
-"Lo que la página «Publicar» enseña: {remoto, github, usuario, repositorio, web, ajustes, publicado, web_libro}."
+"""
+Lo que la página «Publicar» enseña: {remoto, aparte, repo_libro, github, usuario, repositorio, web, ajustes, publicado,
+web_libro}. `remoto` es el repositorio DONDE SE PUBLICA: el del libro (su `origin`) o, si libro.toml lo dice
+(`[web] publicar_en`), otro repositorio PÚBLICO solo para la web (`aparte`): así un libro con repositorio privado se
+publica gratis en GitHub Pages sin abrir sus fuentes.
+"""
 function estado(raiz = RAIZ_SISTEMA)
     es_sistema(raiz) && return objeto("es_sistema" => true, "remoto" => "", "github" => false, "web_libro" => "")
-    codigo, url = git("config", "--get", "remote.origin.url"; raiz)   # (tal como está escrita, sin reescrituras insteadOf)
-    web_libro = string(dato(configuracion_libro(raiz), "web", "url", ""))
-    codigo == 0 || return objeto("remoto" => "", "github" => false, "web_libro" => web_libro)
+    c = configuracion_libro(raiz)
+    web_libro = string(dato(c, "web", "url", ""))
+    aparte = strip(string(dato(c, "web", "publicar_en", "")))
+    codigo, origen = git("config", "--get", "remote.origin.url"; raiz)   # (tal como está escrita, sin reescrituras insteadOf)
+    origen = codigo == 0 ? origen : ""
+    url = isempty(aparte) ? origen : aparte
+    isempty(url) && return objeto("remoto" => "", "aparte" => false, "repo_libro" => origen, "github" => false, "web_libro" => web_libro)
     g = de_github(url)
-    g === nothing && return objeto("remoto" => url, "github" => false, "web_libro" => web_libro)
+    g === nothing && return objeto("remoto" => url, "aparte" => !isempty(aparte), "repo_libro" => origen, "github" => false, "web_libro" => web_libro)
     u, r = g
     # (¿ya hay una publicación? pregunta a GitHub; sin red, no se sabe)
     c, s = git("ls-remote", "--heads", url, RAMA; raiz)
-    return objeto("remoto" => url, "github" => true, "usuario" => u, "repositorio" => r, "web" => direccion(u, r),
+    return objeto("remoto" => url, "aparte" => !isempty(aparte), "repo_libro" => origen, "github" => true,
+                  "usuario" => u, "repositorio" => r, "web" => direccion(u, r),
                   "ajustes" => "https://github.com/$u/$r/settings/pages",
                   "publicado" => c == 0 ? !isempty(s) : nothing, "web_libro" => web_libro)
 end
@@ -85,7 +95,7 @@ end
 function publicar(raiz = RAIZ_SISTEMA; io = stdout)
     e = estado(raiz)
     get(e, "es_sistema", false) && throw(Alto("ALTO: este es el repositorio del sistema: su GitHub Pages es el portal de libros, y el libro de ejemplo no se publica en él."))
-    isempty(e["remoto"]) && throw(Alto("ALTO: el libro no tiene repositorio remoto (origin): para GitHub Pages hace falta un repositorio en GitHub."))
+    isempty(e["remoto"]) && throw(Alto("ALTO: el libro no tiene repositorio remoto (origin) ni otro donde publicar ([web] publicar_en): para GitHub Pages hace falta un repositorio en GitHub."))
     e["github"] || throw(Alto("ALTO: el repositorio remoto no es de GitHub ($(e["remoto"])): GitHub Pages solo publica desde GitHub."))
     url = e["remoto"]
     # 1. publicar/, al día (lo mismo que «Preparar la publicación»)
@@ -145,7 +155,8 @@ function publicar(raiz = RAIZ_SISTEMA; io = stdout)
     if e["publicado"] !== true
         println(io, "\nPRIMERA VEZ: activa GitHub Pages en el repositorio, una sola vez:\n  $(e["ajustes"])\n" *
                     "  → «Build and deployment»: Source «Deploy from a branch», rama «$RAMA» y carpeta «/ (root)», y Save.\n" *
-                    "  (Si el repositorio es privado, GitHub Pages necesita un plan de pago: hazlo público o publica de otra forma.)")
+                    "  (Si el repositorio es privado, GitHub Pages necesita un plan de pago: publica en otro repositorio, público y solo " *
+                    "para la web —«Repositorio de la web» en la Configuración— o hazlo público.)")
     end
     if rstrip(e["web_libro"], '/') != rstrip(e["web"], '/')
         println(io, "\nOJO: la web del libro en la Configuración es «$(e["web_libro"])», no esta: si el libro se publica aquí, " *

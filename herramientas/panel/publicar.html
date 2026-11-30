@@ -302,8 +302,20 @@ function pintarGitHub() {
   }
   if (!e.github) { $('gh').innerHTML = `<p class="nota">El repositorio del libro no está en GitHub (<code>${esc(e.remoto)}</code>): GitHub Pages solo publica desde GitHub.</p>`; return; }
   const misma = (e.web_libro || '').replace(/\/$/, '') === e.web.replace(/\/$/, '');
+  // (dónde se publica: en el repositorio del libro o, si es privado, en otro PÚBLICO solo para la web: [web] publicar_en)
+  const aparte = e.aparte
+    ? `<p class="nota">Se publica en un repositorio APARTE, público y solo para la web; las fuentes del libro siguen en el suyo
+       ${e.repo_libro ? `(<code>${esc(e.repo_libro.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''))}</code>)` : ''}.
+       Se cambia en <a href="/configuracion">Configuración</a>, «Repositorio de la web».</p>`
+    : `<details class="nota"><summary>¿El repositorio del libro es privado?</summary>
+       GitHub Pages solo publica gratis desde repositorios públicos. Crea en GitHub otro repositorio, PÚBLICO y vacío, solo para la
+       web (p. ej. <code>${esc(e.repositorio)}-web</code>), y publica allí: las fuentes del libro siguen privadas.
+       <div class="acciones"><input type="text" id="aparte-url" placeholder="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}-web"
+         style="flex:1; min-width:16em; font:inherit; padding:.25em .5em; border:1px solid #ccd; border-radius:4px">
+         <button class="sec" id="usar-aparte">Publicar allí</button></div></details>`;
   $('gh').innerHTML = `
-    <p class="dato">Repositorio: <a href="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}" target="_blank">${esc(e.usuario)}/${esc(e.repositorio)}</a></p>
+    <p class="dato">${e.aparte ? 'Se publica en' : 'Repositorio'}: <a href="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}" target="_blank">${esc(e.usuario)}/${esc(e.repositorio)}</a></p>
+    ${aparte}
     <p class="dato">La web: <a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a>
       ${e.publicado === true ? '<span class="etq">publicada</span>' : e.publicado === false ? '<span class="nota">(aún no publicada)</span>' : ''}</p>
     ${misma ? '' : `<div class="avisito">! La web del libro en la Configuración es ${e.web_libro ? `«${esc(e.web_libro)}»` : '<b>(ninguna)</b>'}, no esta.
@@ -313,6 +325,17 @@ function pintarGitHub() {
       <a href="${esc(e.ajustes)}" target="_blank" class="nota" title="Settings → Pages → Deploy from a branch → gh-pages, / (root)">Activar GitHub Pages (una vez) ↗</a></div>
     <p class="nota">Sube el contenido de <code>publicar/</code> (lo prepara antes) a la rama <code>gh-pages</code> del repositorio; solo
     lo que ha cambiado. La primera vez hay que activar GitHub Pages en el repositorio: se dice al terminar.</p>`;
+  const a = $('usar-aparte');
+  if (a) a.onclick = () => {
+    const url = $('aparte-url').value.trim().replace(/\/$/, '');
+    if (!/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(url)) { alert('Escribe la dirección del repositorio, como https://github.com/usuario/mi-libro-web'); return; }
+    a.disabled = true;
+    api('configuracion', {objeto: 'libro', cambios: {web: {publicar_en: url}}}).then(r => {
+      if (r.error) { alert(r.error); a.disabled = false; return; }
+      $('msg-github').innerHTML = '<div class="hecho">✓ La web se publicará en ese repositorio. Usa su dirección como la web del libro (abajo) y publica.</div>';
+      cargarGitHub();
+    });
+  };
   const u = $('usar-web');
   if (u) u.onclick = () => {
     u.disabled = true;
