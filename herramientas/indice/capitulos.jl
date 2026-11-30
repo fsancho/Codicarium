@@ -1,5 +1,5 @@
 #=
-capitulos.jl — CREAR, RENOMBRAR Y RETIRAR CAPÍTULOS desde la página «Índice» del panel (PLAN.md §3, fase 2), para quien
+capitulos.jl — CREAR, RENOMBRAR Y RETIRAR CAPÍTULOS desde la página «Contenido» del panel (PLAN.md §3, fase 2), para quien
 no maneja carpetas a mano. Un capítulo es una carpeta de Temas/ con su index.html (y, si las tiene, sus prácticas en la
 carpeta del MISMO nombre dentro de la de prácticas de libro.toml).
 
@@ -11,7 +11,7 @@ carpeta del MISMO nombre dentro de la de prácticas de libro.toml).
     después se mueven las carpetas del capítulo y de sus prácticas. Los títulos y el texto no se tocan.
   · RETIRAR: lo saca del índice y mueve su carpeta (y la de sus prácticas) a _antiguos/ (CONVENCIONES §8: no se borra
     nada); dice qué capítulos lo enlazan, para arreglarlos.
-Después, el panel valida el mapa y pone al día los cursos (lo que hace la página «Índice» tras guardar).
+Después, el panel valida el mapa y pone al día los cursos (lo que hace la página «Contenido» tras guardar).
 
 Desde el panel: `Capitulos.nuevo(raiz, datos)`, `Capitulos.renombrar(raiz, a, b; aplicar)`, `Capitulos.retirar(raiz, c)`.
 =#
@@ -80,7 +80,7 @@ function nuevo(raiz, datos)
     ispath(temas(raiz, c)) && throw(ErrorCapitulo("ya hay una carpeta Temas/$c: elige otro nombre"))
     indice = Indice.leer_indice(raiz)
     partes = indice["partes"]
-    isempty(partes) && throw(ErrorCapitulo("el índice no tiene partes: crea antes una en la página «Índice»"))
+    isempty(partes) && throw(ErrorCapitulo("el índice no tiene partes: crea antes una en la página «Contenido»"))
     i = get(datos, "parte", length(partes) - 1)
     (i isa Integer && 0 <= i < length(partes)) || throw(ErrorCapitulo("parte no válida"))
     texto = cabecera(raiz) * "\n# $titulo\n\n" *
@@ -211,7 +211,21 @@ function retirar(raiz, c)
         p = joinpath(temas(raiz, d), "index.html")
         isfile(p) && occursin("../$c/", read(p, String)) && push!(enlazan, d)
     end
-    return objeto("ok" => true, "movidas" => movidas, "enlazado_desde" => enlazan, "conceptos" => quitar_del_mapa(raiz, c))
+    return objeto("ok" => true, "movidas" => movidas, "enlazado_desde" => enlazan, "conceptos" => quitar_del_mapa(raiz, c),
+                  "imagenes" => quitar_creditos(raiz, c))
+end
+
+"Las imágenes del capítulo, fuera del registro de créditos (se fueron con él a _antiguos/). Devuelve cuántas."
+function quitar_creditos(raiz, c)
+    f = joinpath(raiz, "img", "creditos.json")
+    isfile(f) || return 0
+    registro = leer_json(f)
+    suyas = [k for k in keys(registro) if startswith(k, "Temas/$c/")]
+    isempty(suyas) && return 0
+    foreach(k -> delete!(registro, k), suyas)
+    escribir_texto(f * ".tmp", json_texto(registro; sangria = 1) * "\n")
+    reemplazar_fichero(f * ".tmp", f)
+    return length(suyas)
 end
 
 """

@@ -13,11 +13,16 @@ servirlo): con varios libros abiertos, se sabe de cuál es cada panel.
   depende, cómo se rehace), «⟳ Poner al día», el modo «Explicar» y el recorrido «Cómo funciona». Las piezas y sus
   dependencias están en `panel/piezas.json` (y `piezas_libro.json`): al añadir una herramienta que genere algo nuevo,
   añadir también su pieza.
-- **Revisar**, **Publicar**, **Cursos**, **Índice** y **Configuración**: las zonas de trabajo (abajo, cada una).
-- **Herramientas ▾**: «Todas las tareas» (`herramientas.html`, el panel de antes: cada tarea por separado con sus datos, las
-  páginas con bloques ejecutables una a una y la documentación, que se abre en VS Code) y los editores de cada registro
+- **Contenido** (`/contenido`, `indice.html`; antes «Índice»), **Revisiones** (`/revisiones`, `revisar.html`), **Cursos**,
+  **Publicar** y **Configuración**: las zonas de trabajo (abajo, cada una). «Escribir» no está en la barra: se llega
+  desde «Contenido» (el ✎ de cada capítulo). Las direcciones de antes (`/indice`, `/revisar`, `/herramientas`) siguen valiendo.
+- **Herramientas ▾**: «Tareas» (`/tareas`, `herramientas.html`, el panel de antes: cada tarea por separado con sus datos,
+  las páginas con bloques ejecutables una a una y la documentación, que se abre en VS Code) y los editores de cada registro
   (itinerarios, autoevaluación, referencias, imágenes).
-- **Libro ●** (26-11-2026): el SERVIDOR DEL LIBRO (`Julia/Servidor/arrancar.jl`, en el primer puerto libre desde el 8100) lanzado desde el panel, para
+- **Ayuda ▾**: «Primeros pasos» (la tarjeta de «Estado»: `tutorial/primeros_pasos.jl`; mientras el libro solo tiene los
+  capítulos de ejemplo es una bienvenida completa que no se oculta), «Presentación», «Tutorial» y «Acerca de»
+  (`acerca.html`: el sistema, la versión que tiene el libro según `sistema_instalado.json`, sus licencias).
+- **Ver ●** (antes «Libro ●», 26-11-2026): el SERVIDOR DEL LIBRO (`Julia/Servidor/arrancar.jl`, en el primer puerto libre desde el 8100) lanzado desde el panel, para
   ver el libro con sus bloques ejecutables (y el asistente) mientras se mantiene, sin otra ventana: «▶ Arrancar» (con su
   salida en directo mientras arranca), «Abrir el libro ↗», «⟳ Reiniciar» (hace falta si cambia el código del propio servidor;
   las librerías y lo regenerado se ven recargando la página) y «■ Parar». La luz: verde en marcha, ámbar arrancando, gris
@@ -117,7 +122,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `imagenes/`: el registro de créditos de las imágenes.
 - `bibliografia/`: el registro de referencias bibliográficas, su verificación y su validación.
 - `vscode-markdeep/`: la extensión de VS Code para editar las páginas.
-- `editor/`: el editor de capítulos de la página «Escribir» del panel (leer, guardar con cuidado, comprobar).
+- `editor/`: el editor de capítulos de la página «Escribir» del panel (desde «Contenido», el ✎ de cada capítulo) (leer, guardar con cuidado, comprobar).
 - `configuracion/`: libro.toml (leerlo, editarlo y aplicar lo estático) y llm.toml (la página «Configuración»).
 - `nuevo_libro/`: crear un libro nuevo con este sistema (`nuevo_libro.jl`, su `esqueleto/` y, con `--ejemplo`, el libro de
   ejemplo de `ejemplo/`), ponerle al día el sistema (`actualizar_sistema.jl`) y traer de él los arreglos del sistema
@@ -147,7 +152,7 @@ y crea cursos nuevos; al guardar, actualiza el registro y el manifiesto.
 
 ## Escribir los capítulos (sin VS Code)
 
-La página «Escribir» del panel (`/escribir`; desde «Índice», el ✎ de cada capítulo) edita el texto de un capítulo con la
+La página «Escribir» del panel (`/escribir`; desde «Contenido», el ✎ de cada capítulo) edita el texto de un capítulo con la
 VISTA PREVIA al lado (la página tal como la verá el lector, dibujada por markdeep en un iframe con el borrador: ruta
 `/vista/…` del panel; los bloques ejecutables usan el servidor del libro si está en marcha y, si no, sus resultados
 guardados). La primera línea técnica del capítulo no se enseña: al guardar se le vuelve a poner. Botones para insertar
@@ -173,7 +178,7 @@ ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que e
 
 El orden de las partes y de los capítulos está en `Temas/indice.json`; `julia --project=Julia/Servidor herramientas/indice/indice.jl` escribe con
 él la sección «Contenido» de la portada (las tarjetas, con los números de los capítulos). Lo normal es cambiarlo en la
-página «Índice» del panel (arrastrando), que lo guarda, reescribe la portada y pone al día el mapa y los cursos. Un
+página «Contenido» del panel (arrastrando), que lo guarda, reescribe la portada y pone al día el mapa y los cursos. Un
 capítulo nuevo (una carpeta de `Temas/` con su `index.html`) aparece allí como «fuera del índice». Desde la misma página,
 «＋ Capítulo nuevo» lo crea (carpeta propuesta desde el título, esqueleto con la cabecera de los demás capítulos) y lo pone
 en una parte; el menú «⋯» de cada capítulo RENOMBRA su carpeta (antes enseña el plan: las rutas que cambian en los

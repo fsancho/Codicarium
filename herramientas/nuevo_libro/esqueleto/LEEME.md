@@ -20,7 +20,7 @@ mantenimiento que vigila que todo siga al día.
 |---|---|
 | Configuración del libro | `libro.toml` |
 | Portada | `index.html` (su sección «Contenido» se genera desde el índice) |
-| Índice: partes y capítulos, en orden | `Temas/indice.json` (en el panel, página «Índice») |
+| Índice: partes y capítulos, en orden | `Temas/indice.json` (en el panel, página «Contenido») |
 | Capítulos | `Temas/<Capítulo>/index.html` (con su carpeta `img/`) |
 | Librerías | `{{librerias}}/` |
 | Prácticas | `{{practicas}}/<Capítulo>/` |
@@ -33,6 +33,6 @@ mantenimiento que vigila que todo siga al día.
 ## Un capítulo nuevo
 
 1. Copia `Temas/Primer_Capitulo/` con otro nombre y escríbelo.
-2. En el panel, página «Índice»: aparece en «Carpetas fuera del índice»; arrástralo a su parte y guarda (los números de
+2. En el panel, página «Contenido»: aparece en «Carpetas fuera del índice»; arrástralo a su parte y guarda (los números de
    los capítulos, la portada, el mapa y los cursos se ponen al día solos).
 3. Y «Regenerar las salidas de una página» para sus bloques ejecutables.

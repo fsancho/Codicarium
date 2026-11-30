@@ -167,7 +167,7 @@ function pintarLista() {
   // lo que espera revisión (no bloquea: lo no revisado no se publica)
   const rev = PLAN.para_el_autor || 0;
   items.push(rev ? {c: 'ojo', t: `${rev} cosa(s) esperan tu revisión`, d: ['No impide publicar: lo que no está revisado (preguntas, resúmenes, textos de enlace) no sale en la web.'],
-                    b: '<a href="/revisar">Revisar →</a>'}
+                    b: '<a href="/revisiones">Revisiones →</a>'}
                  : {c: 'ok', t: 'Nada esperando revisión'});
   // la web, en la configuración
   items.push(WEB ? {c: 'ok', t: 'La dirección de la web: ' + esc(WEB)} :

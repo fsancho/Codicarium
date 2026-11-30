@@ -1,4 +1,29 @@
 {
  "descripcion": "Las referencias del libro, en CSL-JSON (más los campos propios acceso, url_abierta, nota y revisado). Se editan en el panel (página Referencias); tras cambiarlas, la tarea «Actualizar la bibliografía».",
- "referencias": []
+ "referencias": [
+  {
+   "id": "graham1994",
+   "type": "book",
+   "author": [{"family": "Graham", "given": "Ronald L."}, {"family": "Knuth", "given": "Donald E."}, {"family": "Patashnik", "given": "Oren"}],
+   "title": "Concrete Mathematics: A Foundation for Computer Science",
+   "edition": "2",
+   "publisher": "Addison-Wesley",
+   "issued": {"date-parts": [[1994]]},
+   "ISBN": "9780201558029",
+   "nota": "Las sumas (capítulo 2) y los números triangulares, con muchos ejercicios resueltos.",
+   "revisado": true
+  },
+  {
+   "id": "knuth1997",
+   "type": "book",
+   "author": [{"family": "Knuth", "given": "Donald E."}],
+   "title": "The Art of Computer Programming, Volume 1: Fundamental Algorithms",
+   "edition": "3",
+   "publisher": "Addison-Wesley",
+   "issued": {"date-parts": [[1997]]},
+   "ISBN": "9780201896831",
+   "nota": "La referencia clásica de los algoritmos; la sección 1.2.3 trata las sumas.",
+   "revisado": true
+  }
+ ]
 }

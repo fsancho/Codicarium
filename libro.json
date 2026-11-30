@@ -17,16 +17,20 @@
   "portada": ""
  },
  "cifras": {
-  "capitulos": 2,
+  "capitulos": 3,
   "conceptos": 3,
-  "bloques_ejecutables": 2,
+  "bloques_ejecutables": 4,
   "practicas": 2,
-  "imagenes": 0
+  "imagenes": 1
  },
  "bloques": [
   {
    "id": "parte_i_nume",
    "titulo": "Parte I · Números"
+  },
+  {
+   "id": "apendices",
+   "titulo": "Apéndices"
   }
  ],
  "unidades": [
@@ -45,6 +49,14 @@
    "numero": "2",
    "pagina": "Temas/Segundo_Capitulo/index.html",
    "descripcion": "La media, que se apoya en la suma"
+  },
+  {
+   "id": "muestrario",
+   "titulo": "Muestrario",
+   "bloque": "apendices",
+   "numero": "A",
+   "pagina": "Temas/Muestrario/index.html",
+   "descripcion": "Todo lo que puede llevar un capítulo, con un ejemplo de cada cosa"
   }
  ],
  "recursos": {

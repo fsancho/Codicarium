@@ -10,7 +10,7 @@ ejemplo** de dos capítulos que se crea con una orden; al acabar, ese libro es e
     El libro es una **cadena de piezas**: lo que escribes (capítulos, librerías, unos pocos registros), lo que se deriva
     solo (resultados de los bloques, ayuda, índices), lo que propone un modelo de lenguaje (y revisas tú) y lo que se
     publica (una web estática y un paquete para los lectores). El panel sabe de qué depende cada pieza y rehace lo
-    necesario. La presentación del panel (*Herramientas ▾ → Presentación*) lo cuenta en diapositivas.
+    necesario. La presentación del panel (*Ayuda ▾ → Presentación*) lo cuenta en diapositivas.
 
 ## Lo que necesitas
 
@@ -62,9 +62,10 @@ cada una con su estado. En un libro recién creado casi todo lo derivado está p
 lo rehace en orden (el mapa, las secciones, la ayuda de las librerías, los resultados de los bloques, los cursos, el
 índice del asistente…). Pulsa una pieza para ver su ficha: qué es, de qué depende, cómo se rehace.
 
-La barra de arriba lleva a las zonas de trabajo: **Revisar** (lo que espera tu revisión), **Publicar**, **Cursos**,
-**Índice** y **Configuración**; en **Herramientas ▾** están todas las tareas sueltas, los editores de cada registro, la
-presentación y este tutorial.
+La barra de arriba lleva a las zonas de trabajo: **Contenido** (las partes y los capítulos; el ✎ de cada uno lo abre
+para escribir), **Revisiones** (lo que espera tu revisión), **Cursos**, **Publicar** y **Configuración**; en
+**Herramientas ▾** están todas las tareas sueltas y los editores de cada registro; en **Ayuda ▾**, los primeros pasos, la
+presentación, este tutorial y «Acerca de»; y **Ver ●** arranca el servidor del libro para verlo como el lector.
 
 !!!note: Dos procesos distintos
     El **panel** (puerto 8200) es para el autor: mantiene el libro. El **servidor del libro** (puerto 8100) es para
@@ -216,5 +217,5 @@ libro en su ordenador: el entorno, las librerías, las prácticas y el servidor 
 !!!tip: ¿Ya tienes un libro escrito?
     Si tus capítulos ya existen (en markdeep o en otro formato), pon el sistema en esa misma carpeta, sin tocar lo que
     hay: `nuevo_libro.jl <tu carpeta> --titulo "…" --autor "…" --carpeta-existente --sin-ejemplos`. El índice sale con
-    los capítulos que encuentre en `Temas/` (ordénalos en la página «Índice» del panel); con `--ignorar "Carpeta"`,
+    los capítulos que encuentre en `Temas/` (ordénalos en la página «Contenido» del panel); con `--ignorar "Carpeta"`,
     git no verá las carpetas que no sean del libro. Después, cada capítulo se pasa al formato del sistema.

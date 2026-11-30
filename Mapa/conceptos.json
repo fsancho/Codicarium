@@ -8,6 +8,10 @@
   {
    "id": "parte_i_nume",
    "titulo": "Parte I · Números"
+  },
+  {
+   "id": "apendices",
+   "titulo": "Apéndices"
   }
  ],
  "unidades": [
@@ -26,6 +30,14 @@
    "numero": "2",
    "orden": 1,
    "pagina": "Segundo_Capitulo/index.html"
+  },
+  {
+   "id": "muestrario",
+   "titulo": "Muestrario",
+   "bloque": "apendices",
+   "numero": "A",
+   "orden": 2,
+   "pagina": "Muestrario/index.html"
   }
  ],
  "conceptos": [

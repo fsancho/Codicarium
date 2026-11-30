@@ -442,7 +442,7 @@
    "id": "escribir_indice",
    "seccion": "Cursos y libro",
    "titulo": "Escribir el índice en la portada",
-   "cuando": "Tras cambiar Temas/indice.json a mano (la página «Índice» del panel ya lo hace al guardar): escribe la sección «Contenido» de la portada, con los capítulos numerados.",
+   "cuando": "Tras cambiar Temas/indice.json a mano (la página «Contenido» del panel ya lo hace al guardar): escribe la sección «Contenido» de la portada, con los capítulos numerados.",
    "duracion": "un segundo",
    "parametros": [],
    "programa": "julia_sistema",

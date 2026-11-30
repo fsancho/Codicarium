@@ -1,1 +1,16 @@
-{}
+{
+ "Temas/Muestrario/img/triangulares.svg": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Temas/Muestrario/img/figuras.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con el script del capítulo.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Muestrario/index.html"
+  ],
+  "contexto": []
+ }
+}

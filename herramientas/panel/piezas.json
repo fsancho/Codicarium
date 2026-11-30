@@ -57,7 +57,7 @@
    "capa": "fuente",
    "nombre": "Índice del libro",
    "que": "Las partes y los capítulos, en orden: qué capítulo va en qué parte. De aquí sale la sección «Contenido» de la portada, con los números de los capítulos.",
-   "por_que": "El orden es un dato, no algo escrito a mano en la portada: se cambia arrastrando en la página «Índice» del panel, y el mapa, los cursos y el rótulo «Capítulo N · Parte X» de cada página lo siguen.",
+   "por_que": "El orden es un dato, no algo escrito a mano en la portada: se cambia arrastrando en la página «Contenido» del panel, y el mapa, los cursos y el rótulo «Capítulo N · Parte X» de cada página lo siguen.",
    "ficheros": "Temas/indice.json → index.html (sección «Contenido»)",
    "depende_de": [
     "capitulos"

@@ -164,16 +164,16 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         mkpath(joinpath(destino, vacia))
     end
     if o["sin-ejemplos"]
-        # el índice, con los capítulos que ya haya en Temas/ (en orden alfabético: se ordenan luego en la página «Índice»)
+        # el índice, con los capítulos que ya haya en Temas/ (en orden alfabético: se ordenan luego en la página «Contenido»)
         temas = joinpath(destino, "Temas")
         caps = isdir(temas) ? sort([c for c in readdir(temas) if isfile(joinpath(temas, c, "index.html"))]) : String[]
         indice = objeto("descripcion" => "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera " *
-                                         "desde aquí (herramientas/indice/indice.jl; en el panel, página «Índice»).",
+                                         "desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
                         "partes" => [objeto("titulo" => "Capítulos", "capitulos" => [objeto("carpeta" => c, "titulo" => replace(c, '_' => ' '),
                                                                                          "descripcion" => "", "numerado" => true) for c in caps])])
         escribir_texto(joinpath(temas, "indice.json"), json_texto(indice; sangria = 1) * "\n")
         isempty(caps) || herramienta_del_libro(destino, "herramientas", "indice", "indice.jl")
-        println(io, "   Sin ejemplos: el índice, con los $(length(caps)) capítulos que hay en Temas/ (ordénalos en la página «Índice»).")
+        println(io, "   Sin ejemplos: el índice, con los $(length(caps)) capítulos que hay en Temas/ (ordénalos en la página «Contenido»).")
     end
     if !isempty(o["ignorar"])
         open(joinpath(destino, ".gitignore"), "a") do f
@@ -190,7 +190,8 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         salida = IOBuffer()
         bien = herramienta_del_libro(destino, "herramientas", "indice", "indice.jl"; io = salida)   # (la portada, con los dos)
         println(io, "   Libro de ejemplo: $n ficheros más (un segundo capítulo que se apoya en el primero, otra función en la " *
-                    "librería, su práctica, tres conceptos en el mapa y un itinerario)." *
+                    "librería, su práctica, tres conceptos en el mapa, un itinerario y un apéndice, «Muestrario», con todo " *
+                    "lo que puede llevar un capítulo)." *
                     (bien ? "" : "\n   ¡Ojo! indice.jl ha fallado:\n" * String(take!(salida))))
     end
 

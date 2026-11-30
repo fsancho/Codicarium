@@ -1,0 +1,32 @@
+{
+ "graham1994": {
+  "fecha": "2026-11-30 10:08",
+  "por": "ISBN",
+  "enlaces": {},
+  "encontrado": {
+   "fuente": "openlibrary (ISBN)",
+   "titulo": "Concrete mathematics: a foundation for computer science",
+   "autores": ["Graham"],
+   "anio": 1994,
+   "contenedor": "",
+   "editorial": "Addison-Wesley"
+  },
+  "comprobaciones": {"titulo": "coincide", "anio": "coincide", "autores": "parecido"},
+  "estado": "discrepancias"
+ },
+ "knuth1997": {
+  "fecha": "2026-11-30 10:08",
+  "por": "ISBN",
+  "enlaces": {},
+  "encontrado": {
+   "fuente": "openlibrary (ISBN)",
+   "titulo": "The Art of Computer Programming: Volume 1: Fundamental Algorithms",
+   "autores": ["Knuth"],
+   "anio": 1997,
+   "contenedor": "",
+   "editorial": "Addison-Wesley"
+  },
+  "comprobaciones": {"titulo": "coincide", "anio": "coincide", "autores": "coincide"},
+  "estado": "coincide"
+ }
+}

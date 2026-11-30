@@ -33,7 +33,7 @@ Doble clic en `biblioteca.bat` (Windows; `biblioteca.sh` en Mac y Linux) abre en
 crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code. Hacen
 falta Julia y git: si no están, el lanzador ofrece instalarlos (en Windows con `winget`; en Mac y Linux, Julia con
 juliaup y, para git, dice cómo). La lista es tuya, fuera de git: `~/.libros-vivos/biblioteca.json`. Desde el panel de
-cada libro se escribe («Escribir»), se ordenan sus capítulos («Índice») y se publica («Publicar»: GitHub Pages o un
+cada libro se escribe («Escribir»), se ordenan sus capítulos («Contenido») y se publica («Publicar»: GitHub Pages o un
 servidor propio).
 
 ## Probarlo

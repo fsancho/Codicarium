@@ -140,7 +140,7 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 ## 6. El índice, el mapa de conceptos y los cursos
 
 - **Índice**: `Temas/indice.json`; la sección «Contenido» de la portada se genera de él (no se editan esas tarjetas
-  a mano). Un capítulo nuevo se crea en la página «Índice» del panel («＋ Capítulo nuevo»; o, si se crea la carpeta a mano,
+  a mano). Un capítulo nuevo se crea en la página «Contenido» del panel («＋ Capítulo nuevo»; o, si se crea la carpeta a mano,
 aparece allí como «fuera del índice»); renombrar su carpeta o retirarlo, también ahí (menú «⋯»), nunca a mano: así se
 cambian sus rutas en todo el libro. La primera parte
   puede ser una franja a todo el ancho encima de las demás (una introducción) y la última, una franja debajo (un epílogo y

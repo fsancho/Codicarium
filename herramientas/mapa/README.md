@@ -25,7 +25,7 @@ julia --project=Julia/Servidor herramientas/mapa/actualizar_mapa.jl --sin-anclas
 | Retocar el texto de un tema | Nada |
 | Renombrar o mover secciones | Ejecutar el script |
 | Sección nueva con conceptos nuevos | Tarea «Proponer los conceptos de un capítulo» (o a mano en el JSON); aceptarlos en la bandeja; validar el mapa |
-| Tema nuevo | Ponerlo en el índice (página «Índice» del panel), proponer sus conceptos, aceptarlos en la bandeja y validar el mapa |
+| Tema nuevo | Ponerlo en el índice (página «Contenido» del panel), proponer sus conceptos, aceptarlos en la bandeja y validar el mapa |
 | Reordenar o renumerar temas | Cambiar la portada y ejecutar el script; revisar los avisos de dependencias hacia delante |
 
 ## Criterios para conceptos y relaciones

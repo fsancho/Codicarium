@@ -25,4 +25,12 @@ Las piezas de terceros conservan sus propias licencias:
 | Imágenes que no son del autor | cada una con su licencia; se indican bajo cada imagen y en la lista de abajo |
 
 <!-- creditos:inicio -->
+
+### Imágenes de terceros
+
+Las imágenes que no son del autor, con su autoría, su fuente y su licencia (la misma información
+aparece bajo cada imagen en la página). Las demás figuras son propias: muchas se generan con los
+scripts `img/figuras.jl` de cada tema, con las librerías del libro. Esta lista la genera
+`herramientas/imagenes/generar_creditos.jl` a partir de `img/creditos.json`.
+
 <!-- creditos:fin -->

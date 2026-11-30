@@ -1,0 +1,103 @@
+{
+ "Primer_Capitulo/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Primer capítulo",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Una definición",
+   "ancla": "una_definici%C3%B3n"
+  },
+  {
+   "nivel": 2,
+   "texto": "Un bloque ejecutable",
+   "ancla": "un_bloque_ejecutable"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Segundo_Capitulo/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Medias",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "La media",
+   "ancla": "la_media"
+  },
+  {
+   "nivel": 2,
+   "texto": "Un ejercicio",
+   "ancla": "un_ejercicio"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Muestrario/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Muestrario",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Texto",
+   "ancla": "texto"
+  },
+  {
+   "nivel": 3,
+   "texto": "Listas y tablas",
+   "ancla": "texto/listas_y_tablas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Fórmulas",
+   "ancla": "f%C3%B3rmulas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Bloques",
+   "ancla": "bloques"
+  },
+  {
+   "nivel": 2,
+   "texto": "Código",
+   "ancla": "c%C3%B3digo"
+  },
+  {
+   "nivel": 2,
+   "texto": "Figuras y diagramas",
+   "ancla": "figuras_y_diagramas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Pestañas",
+   "ancla": "pesta%C3%B1as"
+  },
+  {
+   "nivel": 2,
+   "texto": "Notas al margen",
+   "ancla": "notas_al_margen"
+  },
+  {
+   "nivel": 2,
+   "texto": "Citas",
+   "ancla": "citas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ]
+}

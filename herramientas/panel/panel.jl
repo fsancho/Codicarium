@@ -737,6 +737,25 @@ guardar_curso(curso) = herramienta(() -> EditarCurso.guardar(RAIZ, curso))
 # El repositorio (commit + push y «traer lo del otro ordenador»): herramientas/repositorio/repositorio.jl, en este proceso
 include(joinpath(RAIZ, "herramientas", "repositorio", "repositorio.jl"))
 
+# ── «ACERCA DE» (menú «Ayuda»): el sistema que mantiene el libro (su nombre, de sistema.toml), qué versión tiene este
+#    libro (herramientas/sistema_instalado.json, que escriben nuevo_libro y actualizar_sistema), el libro y sus licencias ──
+function acerca()
+    conf = configuracion_libro(RAIZ)
+    toml = joinpath(RAIZ, "sistema.toml")
+    nombre = isfile(toml) ? string(get(get(TOML.parsefile(toml), "sistema", Dict()), "nombre", "")) : ""
+    reg = joinpath(RAIZ, "herramientas", "sistema_instalado.json")
+    instalado = isfile(reg) ? JSON.parsefile(reg) : Dict()
+    commit = try strip(read(pipeline(`git -C $RAIZ rev-parse --short HEAD`; stderr = devnull), String)) catch; "" end
+    d(s, k) = string(dato(conf, s, k, ""))
+    return Dict("sistema" => nombre, "repositorio_del_sistema" => !isfile(reg),
+                "version" => isfile(reg) ? string(get(instalado, "origen_commit", "")) : commit,
+                "fecha" => isfile(reg) ? string(get(instalado, "fecha", "")) : "",
+                "libro" => Dict("titulo" => d("libro", "titulo"), "autor" => d("libro", "autor"), "anio" => d("libro", "anio"),
+                                "licencia_textos" => d("libro", "licencia_textos"), "licencia_codigo" => d("libro", "licencia_codigo"),
+                                "web" => d("web", "url")),
+                "julia" => string(VERSION), "puerto" => PUERTO, "carpeta" => RAIZ)
+end
+
 # ── EL EDITOR DE CAPÍTULOS (página «Escribir»; PLAN.md §3, fase 2): herramientas/editor/editor.jl, en este proceso ──
 include(joinpath(RAIZ, "herramientas", "editor", "editor.jl"))
 # La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html, que es la página del libro (markdeep la dibuja en el
@@ -806,11 +825,13 @@ end
 # Las páginas del panel (PLAN_PANEL.md, fase 7): la portada es «Estado»; las tareas sueltas, en «Herramientas».
 # Todas llevan la misma barra de navegación (nav.js).
 const PAGINAS_PANEL = Dict("/" => "estado.html", "/index.html" => "estado.html", "/estado" => "estado.html",
-                           "/herramientas" => "herramientas.html", "/revisar" => "revisar.html", "/publicar" => "publicar.html",
-                           "/cursos" => "cursos.html", "/indice" => "indice.html", "/configuracion" => "configuracion.html",
+                           "/tareas" => "herramientas.html", "/revisiones" => "revisar.html", "/publicar" => "publicar.html",
+                           "/cursos" => "cursos.html", "/contenido" => "indice.html", "/configuracion" => "configuracion.html",
                            "/itinerarios" => "itinerarios.html", "/autoevaluacion" => "autoevaluacion.html",
                            "/referencias" => "referencias.html", "/imagenes" => "imagenes.html",
-                           "/presentacion" => "presentacion.html", "/escribir" => "escribir.html")
+                           "/presentacion" => "presentacion.html", "/escribir" => "escribir.html", "/acerca" => "acerca.html",
+                           # (los nombres de antes de reordenar la barra, 30-11-2026: siguen valiendo)
+                           "/herramientas" => "herramientas.html", "/revisar" => "revisar.html", "/indice" => "indice.html")
 # Los scripts comunes de las páginas (sin clave: no llevan datos)
 const SCRIPTS_PANEL = Dict("/nav.js" => "nav.js", "/guia.js" => "guia.js")
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
@@ -898,6 +919,8 @@ function atender(req::HTTP.Request)
             r = herramienta(() -> PrimerosPasos.estado(RAIZ))
             r["libro"] = ID_LIBRO
             return json(r)
+        elseif ruta == "/api/acerca"                              # «Acerca de»: el sistema, su versión en este libro, licencias
+            return json(acerca())
         elseif ruta == "/api/github_pages"                        # «Publicar»: el repositorio de GitHub y la dirección de su web
             return json(herramienta(() -> PaginasGitHub.estado(RAIZ)))
         elseif ruta == "/api/publicacion"                         # «Publicar»: ¿hay publicar/ y publicar.zip, y de cuándo?
@@ -950,7 +973,7 @@ function atender(req::HTTP.Request)
         elseif ruta == "/api/version"                             # «Guardar versión»: commit local (sin subir)
             activa() && error("hay una tarea en marcha: espera a que termine antes de guardar una versión")
             return json(herramienta(() -> Repositorio.guardar_version(RAIZ, get(datos, "mensaje", ""))))
-        elseif ruta == "/api/capitulos"                           # «Índice»: capítulo nuevo, renombrar su carpeta, retirarlo
+        elseif ruta == "/api/capitulos"                           # «Contenido»: capítulo nuevo, renombrar su carpeta, retirarlo
             activa() && error("hay una tarea en marcha: espera a que termine")
             accion = String(get(datos, "accion", ""))
             return json(accion == "nuevo" ? herramienta(() -> Capitulos.nuevo(RAIZ, datos)) :

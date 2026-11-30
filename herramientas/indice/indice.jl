@@ -191,11 +191,11 @@ function desde_portada(raiz)
                               objeto("titulo" => titulo, "capitulos" => caps))
     end
     return objeto("descripcion" => "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera " *
-                                   "desde aquí (herramientas/indice/indice.jl; en el panel, página «Índice»).", "partes" => partes)
+                                   "desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).", "partes" => partes)
 end
 
 # ── Para el panel ──
-"El índice, las carpetas de Temas/, las que no están en el índice y los problemas (página «Índice»)."
+"El índice, las carpetas de Temas/, las que no están en el índice y los problemas (página «Contenido»)."
 function leer(raiz = RAIZ_SISTEMA)
     indice = leer_indice(raiz)
     problemas, sueltas = comprobar(raiz, indice)

@@ -158,8 +158,19 @@ web estática y la propuesta de conceptos comunes; falta decidir cómo se public
       capítulo propio, añadir una imagen, guardar una versión, conectar con GitHub, publicar), cada paso marcado SOLO
       por lo que ya tiene el libro (`herramientas/tutorial/primeros_pasos.jl`; el capítulo se compara con su plantilla,
       con los huecos `{{…}}` como comodines), con el siguiente explicado y enlazado; se oculta (por libro, en el
-      navegador) y vuelve con «Herramientas → Primeros pasos»; desaparece cuando están todos. El tutorial completo
+      navegador) y vuelve con «Ayuda → Primeros pasos»; desaparece cuando están todos. El tutorial completo
       sigue en `herramientas/tutorial/`.
+- [x] (30-11-2026, a propuesta del autor) La barra del panel, reordenada: Estado · Contenido (antes «Índice»; de ahí
+      se va a «Escribir», que sale de la barra) · Revisiones · Cursos · Publicar · Configuración · Herramientas ▾
+      (Tareas, Itinerarios, Autoevaluación, Referencias, Imágenes) · Ayuda ▾ (Primeros pasos, Presentación, Tutorial,
+      Acerca de —página nueva—) · Ver ● (antes «Libro ●»; parado, también «Verlo sin servidor»). Las direcciones
+      antiguas siguen valiendo. Mientras el libro no tiene ningún capítulo propio, «Primeros pasos» es una BIENVENIDA
+      completa que no se oculta (cada paso explicado, cómo está organizado el panel, enlace al Muestrario). El libro de
+      ejemplo (`nuevo_libro.jl --ejemplo` y el de este repositorio) lleva un apéndice, «Muestrario», con un ejemplo de
+      cada cosa que puede llevar un capítulo (bloques, citas por etiqueta, tablas, fórmulas, listados, bloques
+      ejecutables, figura reproducible, diagrama, pestañas, notas al margen, citas bibliográficas verificadas).
+- [ ] La barra del panel con ICONOS accesibles (con el nombre en una etiqueta emergente y para los lectores de
+      pantalla); la organización de la barra puede seguir cambiando con el uso.
 
 **Fase 4. El portal de libros** (en línea: solo publicar)
 - [ ] DECISIÓN DEL AUTOR (propuesta del 30-11-2026): «Publicar en el portal» SIN cuentas ni subidas. Cada libro ya

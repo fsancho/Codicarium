@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acerca de</title>
+<style>
+  /* ACERCA DE (menú «Ayuda»): el sistema que mantiene este libro, su versión aquí, el libro y las licencias */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  main { padding: 1em 1.2em 3em; max-width: 760px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.4em 0 .4em; }
+  .nombre { font-family: 'Playfair Display', Georgia, serif; font-size: 2em; color: var(--acento); margin: .4em 0 0; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f5f7fa; padding: 0 .25em; border-radius: 3px; }
+  a { color: #1d5a8e; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .3em 1.2em; margin: .5em 0; }
+  dt { color: var(--gris); }
+  dd { margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .92em; }
+  td { padding: .3em .5em; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  td:first-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Acerca de</h1>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <p class="nombre" id="nombre"></p>
+  <p>Un sistema para escribir y mantener <b>libros vivos</b> de ciencia: capítulos en markdeep con bloques de código que el
+  lector ejecuta, librerías y prácticas propias, un mapa de conceptos con sus requisitos, cursos como itinerarios sobre el
+  libro y este panel, que vigila que todo siga al día (y que nada de lo que propone un modelo de lenguaje se publique sin
+  tu revisión).</p>
+
+  <h2>En este libro</h2>
+  <dl id="datos"><dt>…</dt><dd></dd></dl>
+  <p class="nota" id="version-nota"></p>
+
+  <h2>Licencias</h2>
+  <p>El sistema es software libre: su código, con licencia MIT. Lo que escribes con él es tuyo, con las licencias que
+  elijas en «Configuración» (las que dice el pie de cada página del libro). Usa, con sus propias licencias:</p>
+  <table>
+    <tr><td><a href="https://casual-effects.com/markdeep/" target="_blank">Markdeep</a></td><td>Morgan McGuire. Licencia BSD 2-Clause. Dibuja las páginas en el navegador.</td></tr>
+    <tr><td><a href="https://www.mathjax.org/" target="_blank">MathJax</a></td><td>Licencia Apache 2.0. Las fórmulas (lo carga markdeep).</td></tr>
+    <tr><td><a href="https://plotly.com/javascript/" target="_blank">plotly.js</a></td><td>Licencia MIT. Las figuras interactivas de los bloques ejecutables.</td></tr>
+    <tr><td><a href="https://js.cytoscape.org/" target="_blank">Cytoscape.js</a></td><td>Licencia MIT. El dibujo del mapa de conceptos.</td></tr>
+    <tr><td><a href="https://julialang.org/" target="_blank">Julia</a></td><td>Licencia MIT. El lenguaje del servidor del libro, del panel y de las herramientas.</td></tr>
+    <tr><td>HTTP.jl, JSON.jl</td><td>Licencia MIT. Los paquetes de Julia del servidor y del panel.</td></tr>
+  </table>
+
+  <h2>Más</h2>
+  <p>Cómo se escribe un libro con el sistema: «Ayuda» → <a href="/libro/herramientas/tutorial/index.html" target="_blank">Tutorial</a>;
+  las convenciones, en <code>herramientas/CONVENCIONES.md</code>; las órdenes de cada herramienta, en
+  <code>herramientas/README.md</code>.</p>
+</main>
+<script>
+const CLAVE = '__CLAVE__';
+const api = ruta => fetch('/api/' + ruta, {headers: {'X-Panel-Clave': CLAVE}}).then(r => r.json());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+api('acerca').then(r => {
+  if (r.error) { $('datos').innerHTML = `<dt>Error</dt><dd>${esc(r.error)}</dd>`; return; }
+  $('nombre').textContent = r.sistema || 'El sistema de libros vivos';
+  const l = r.libro, fila = (t, v) => v ? `<dt>${t}</dt><dd>${v}</dd>` : '';
+  $('datos').innerHTML =
+    fila('Libro', esc(l.titulo)) + fila('Autor', esc(l.autor) + (l.anio ? ` · ${esc(l.anio)}` : '')) +
+    fila('Licencias', [l.licencia_textos && `textos, ${esc(l.licencia_textos)}`, l.licencia_codigo && `código, ${esc(l.licencia_codigo)}`].filter(Boolean).join('; ')) +
+    fila('Web', l.web ? `<a href="${esc(l.web)}" target="_blank">${esc(l.web)}</a>` : '') +
+    fila('Versión del sistema', r.version ? `<code>${esc(r.version)}</code>` + (r.fecha ? ` (puesta el ${esc(r.fecha.replace('T', ' a las '))})` : '') : '—') +
+    fila('Carpeta', `<code>${esc(r.carpeta)}</code>`) +
+    fila('Julia', esc(r.julia)) + fila('Panel', `puerto ${esc(r.puerto)}`);
+  $('version-nota').textContent = r.repositorio_del_sistema
+    ? 'Este es el repositorio del propio sistema (con su libro de ejemplo): la versión es su último commit.'
+    : 'La versión es el commit del repositorio del sistema del que este libro recibió lo último («Mis libros» → «Poner al día el sistema»).';
+});
+</script>
+</body>
+</html>

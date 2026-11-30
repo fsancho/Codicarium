@@ -145,6 +145,18 @@
   .primeros li.siguiente .marca { background: #1d3a5f; color: #fff; }
   .primeros li.siguiente a { color: #1d3a5f; font-weight: bold; }
   .primeros .ahora { font-size: .9em; color: #445; }
+  .primeros.completa p { margin: .4em 0; font-size: .95em; }
+  .primeros ol.pasos-completos { display: block; }
+  .primeros ol.pasos-completos li { display: flex; align-items: flex-start; border-radius: 6px; margin: .3em 0; padding: .35em .6em .35em .35em; }
+  .primeros ol.pasos-completos li .que { color: #555; }
+  .primeros ol.pasos-completos li.hecho b { color: #6a7; text-decoration: line-through; }
+  .primeros ol.pasos-completos li.hecho a, .primeros ol.pasos-completos li.hecho .que { display: none; }
+  .primeros ol.pasos-completos li a { color: #1d3a5f; text-decoration: underline; white-space: nowrap; }
+  .primeros .muestra { background: #fff; border-radius: 6px; padding: .4em .7em; }
+  .primeros details.zonas summary { cursor: pointer; color: #1d3a5f; font-size: .92em; }
+  .primeros details.zonas dl { display: grid; grid-template-columns: max-content 1fr; gap: .15em 1em; font-size: .88em; margin: .4em 0 .2em; }
+  .primeros details.zonas dt { color: #1d3a5f; font-weight: bold; }
+  .primeros details.zonas dd { margin: 0; color: #445; }
 </style>
 </head>
 <body>
@@ -246,6 +258,7 @@ function pintar() {
 
 // Las flechas: de cada requisito a la pieza que depende de él (solo entre columnas distintas)
 function flechas() {
+  if (!P) return;                  // (aún sin el estado: la primera carga tarda mientras el panel compila)
   const svg = $('flechas'), caja = $('esquema').getBoundingClientRect();
   svg.setAttribute('width', caja.width); svg.setAttribute('height', caja.height);
   let h = '';
@@ -323,7 +336,7 @@ function abrirFicha(id, marcado) {
   const ts = (p.tareas || (p.tarea ? [p.tarea] : [])).map(x => TAREAS[x]).filter(Boolean);
   const t = ts.length > 0;
   const botonTarea = t => `<p>Tarea del panel: <b>${esc(t.titulo)}</b> <span class="nota">(${esc(t.duracion)})</span></p>` +
-    (t.parametros.length ? '<p class="nota">Necesita datos (' + t.parametros.map(x => esc(x.etiqueta)).join('; ') + '): lánzala desde <a href="/herramientas">Herramientas</a>.</p>'
+    (t.parametros.length ? '<p class="nota">Necesita datos (' + t.parametros.map(x => esc(x.etiqueta)).join('; ') + '): lánzala desde <a href="/tareas">Herramientas → Tareas</a>.</p>'
       : `<p><button onclick="ejecutar('${t.id}')">▶ Ejecutar ahora</button></p>`);
   const requisitosMal = p.depende_de.filter(d => ['desfasada', 'error'].includes(estados[d][0]));
   $('ficha').innerHTML = `<button class="sec cerrar" onclick="cerrarFicha()">✕</button>
@@ -342,7 +355,7 @@ function abrirFicha(id, marcado) {
     ${t || p.comando ? `<h4>Cómo se rehace</h4>
       ${ts.map(botonTarea).join('')}
       ${p.comando ? `<p class="nota">Desde la consola: <code>${esc(p.comando)}</code></p>` : ''}` : ''}
-    ${p.revision ? `<h4>Revisión</h4><p><a href="/revisar">En la bandeja de revisión →</a></p>` : ''}
+    ${p.revision ? `<h4>Revisión</h4><p><a href="/revisiones">En la bandeja de revisión →</a></p>` : ''}
     ${p.capa === 'llm' ? '<p class="nota">La redacta un modelo de lenguaje: nada de esta pieza se publica sin la revisión del autor.</p>' : ''}`;
   $('ficha').classList.add('abierta');
   const m = marcado !== undefined && $('prob-' + marcado);
@@ -410,7 +423,7 @@ function pintarAlDia(mensaje) {
       : `<p><span class="est aldia">nada que rehacer${(plan.a_mano || []).length ? ' automáticamente' : ''}</span></p>`}
     ${(plan.a_mano || []).length ? `<p class="nota">No se hace solo (necesita que decidas tú):</p><ul class="nota">${plan.a_mano.map(m =>
         `<li><b>${esc(m.nombre_pieza)}</b>: ${esc(m.problema)}${m.enlace ? ` · <a href="${esc(m.enlace)}">${esc(m.rotulo || 'Ir →')}</a>` : ''}</li>`).join('')}</ul>` : ''}
-    ${plan.para_el_autor ? `<p class="nota">Además, ${plan.para_el_autor} cosas esperan tu revisión (no se pueden hacer solas): <a href="/revisar">revísalas en la bandeja →</a></p>` : ''}
+    ${plan.para_el_autor ? `<p class="nota">Además, ${plan.para_el_autor} cosas esperan tu revisión (no se pueden hacer solas): <a href="/revisiones">revísalas en la bandeja →</a></p>` : ''}
     ${mensaje ? `<p><b>${esc(mensaje)}</b></p>` : ''}
     <div class="botones">
       ${AL_DIA.activo ? '<button class="sec" onclick="pararAlDia(this)">■ Parar tras este paso</button>'
@@ -519,13 +532,43 @@ function primerosPasos() {
       if (new URLSearchParams(location.search).has('primeros')) localStorage.removeItem(clave);   // (?primeros=1: otra vez)
       oculto = localStorage.getItem(clave) === '1';
     } catch (e) {}
-    if (r.error || oculto || r.hechos === r.total) { caja.style.display = 'none'; return; }
-    const siguiente = r.pasos.find(p => !p.hecho);
+    const pedida = new URLSearchParams(location.search).has('primeros');
+    if (r.error || (oculto && !r.bienvenida) || (r.hechos === r.total && !pedida)) { caja.style.display = 'none'; return; }
+    const siguiente = r.pasos.find(p => !p.hecho) || r.pasos[r.pasos.length - 1];
     caja.style.display = '';
+    // (la BIENVENIDA: mientras el libro solo tiene los capítulos de ejemplo —o si se pide desde «Ayuda»—, completa y sin ✕)
+    if (r.bienvenida || pedida) {
+      caja.innerHTML = `<div class="primeros completa">
+        <div class="primeros-cab"><b>${r.bienvenida ? 'Empieza tu libro' : 'Primeros pasos'}</b>
+          <span class="nota">${r.hechos} de ${r.total} · se marcan solos al hacerlos</span>
+          <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">El tutorial completo ↗</a>
+          ${r.bienvenida ? '' : '<button class="sec mini-x" id="ocultar-primeros" title="Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)">✕</button>'}</div>
+        ${r.bienvenida ? `<p>Tu libro tiene, de momento, solo los capítulos de ejemplo. Estos pasos lo llevan de aquí a publicado;
+          esta guía se queda aquí hasta que escribas el primer capítulo tuyo (luego se puede ocultar).</p>` : ''}
+        <ol class="pasos-completos">${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
+          <span class="marca">${p.hecho ? '✓' : i + 1}</span>
+          <div><b>${esc(p.titulo)}</b> <span class="que">${esc(p.que)}</span> <a href="${esc(p.enlace)}">${esc(p.rotulo)}</a></div></li>`).join('')}</ol>
+        ${r.muestrario ? `<p class="muestra"><b>¿Qué puede llevar un capítulo?</b> Todo, con un ejemplo de cada cosa y cómo se escribe,
+          en el capítulo de muestra: <a href="/libro/Temas/${esc(r.muestrario)}/index.html" target="_blank">verlo ↗</a> ·
+          <a href="/escribir?capitulo=${encodeURIComponent(r.muestrario)}">abrirlo para ver su texto</a>.</p>` : ''}
+        <details class="zonas"><summary>Cómo está organizado el panel</summary><dl>
+          <dt>Estado</dt><dd>esta página: qué está al día y qué no, y «Poner al día».</dd>
+          <dt>Contenido</dt><dd>las partes y los capítulos, en orden; el ✎ de cada uno lo abre para escribir.</dd>
+          <dt>Revisiones</dt><dd>lo que espera tu revisión (lo que propone un modelo de lenguaje no se publica sin ella).</dd>
+          <dt>Cursos</dt><dd>las asignaturas que usan el libro, cada una un itinerario por él.</dd>
+          <dt>Publicar</dt><dd>guardar versiones, conectar con GitHub y poner el libro en internet.</dd>
+          <dt>Configuración</dt><dd>título, autor, licencias, aspecto… (libro.toml).</dd>
+          <dt>Herramientas</dt><dd>las tareas sueltas y los registros: itinerarios, autoevaluación, referencias, imágenes.</dd>
+          <dt>Ayuda</dt><dd>esta guía, la presentación del sistema, el tutorial.</dd>
+          <dt>Ver ●</dt><dd>el libro como lo verá el lector, con su servidor (los bloques de código se ejecutan).</dd></dl></details></div>`;
+      const x = $('ocultar-primeros');
+      if (x) x.onclick = () => { try { localStorage.setItem(clave, '1'); } catch (e) {} caja.style.display = 'none'; };
+      return;
+    }
     caja.innerHTML = `<div class="primeros">
       <div class="primeros-cab"><b>Primeros pasos</b> <span class="nota">${r.hechos} de ${r.total} · se marcan solos al hacerlos</span>
         <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">El tutorial completo ↗</a>
-        <button class="sec mini-x" id="ocultar-primeros" title="Ocultar (vuelve a salir con «Primeros pasos» en Herramientas)">✕</button></div>
+        <button class="sec mini-x" id="ocultar-primeros" title="Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)">✕</button></div>
       <ol>${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
         <span class="marca">${p.hecho ? '✓' : i + 1}</span><a href="${esc(p.enlace)}">${esc(p.titulo)}</a></li>`).join('')}</ol>
       <div class="ahora"><b>Ahora:</b> ${esc(siguiente.que)} <a href="${esc(siguiente.enlace)}">${esc(siguiente.rotulo)}</a></div></div>`;

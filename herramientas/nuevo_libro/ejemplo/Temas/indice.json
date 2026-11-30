@@ -1,5 +1,5 @@
 {
- "descripcion": "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera desde aquí (herramientas/indice/indice.jl; en el panel, página «Índice»).",
+ "descripcion": "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
  "partes": [
   {
    "titulo": "Parte I · Números",
@@ -15,6 +15,18 @@
      "titulo": "Medias",
      "descripcion": "La media, que se apoya en la suma",
      "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Apéndices",
+   "capitulos": [
+    {
+     "carpeta": "Muestrario",
+     "titulo": "Muestrario",
+     "descripcion": "Todo lo que puede llevar un capítulo, con un ejemplo de cada cosa",
+     "numerado": true,
+     "letra": "A"
     }
    ]
   }

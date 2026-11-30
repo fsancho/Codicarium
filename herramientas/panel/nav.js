@@ -1,29 +1,38 @@
 /* nav.js — LA BARRA DE NAVEGACIÓN del panel, la misma en todas sus páginas (PLAN_PANEL.md, fase 7).
    Cada página la carga en su cabecera: <header><h1>…</h1> … <script src="/nav.js"></script></header>
    y aquí se pone, a la derecha, con la página actual marcada. Las zonas principales, a la vista; los editores de cada
-   registro y la lista de todas las tareas, bajo «Herramientas». */
+   registro y la lista de todas las tareas, bajo «Herramientas»; la ayuda, bajo «Ayuda»; y, al final, «Ver»: el libro
+   con su servidor. «Escribir» no está en la barra: se llega desde «Contenido» (el ✎ de cada capítulo), y cuenta como
+   parte de ella. */
 (function () {
   'use strict';
   const ZONAS = [
     ['/', 'Estado', 'El libro como una cadena de piezas: qué está al día y qué no, y «Poner al día»'],
-    ['/escribir', 'Escribir', 'Los capítulos: el texto y, al lado, cómo se ve'],
-    ['/revisar', 'Revisar', 'Todo lo que espera tu revisión, en una cola'],
-    ['/publicar', 'Publicar', 'Lista previa, guardar en el repositorio y preparar la publicación'],
+    ['/contenido', 'Contenido', 'Partes y capítulos, en orden; desde aquí se escribe cada capítulo (✎)'],
+    ['/revisiones', 'Revisiones', 'Todo lo que espera tu revisión, en una cola'],
     ['/cursos', 'Cursos', 'Los cursos que usan el libro: datos e itinerario'],
-    ['/indice', 'Índice', 'Partes y capítulos, en orden'],
+    ['/publicar', 'Publicar', 'Lista previa, guardar en el repositorio y publicar la web'],
     ['/configuracion', 'Configuración', 'libro.toml y tu llm.toml'],
   ];
-  const HERRAMIENTAS = [
-    ['/herramientas', 'Todas las tareas', 'Cada tarea por separado, con sus datos; las páginas con bloques ejecutables; la documentación'],
-    ['/itinerarios', 'Itinerarios', 'El catálogo de itinerarios y sus textos de enlace'],
-    ['/autoevaluacion', 'Autoevaluación', 'Las preguntas de autoevaluación, capítulo a capítulo'],
-    ['/referencias', 'Referencias', 'El registro de referencias: verificar, pegar BibTeX'],
-    ['/imagenes', 'Imágenes', 'Los créditos de las imágenes'],
-    ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este libro'],
-    ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado'],
-    ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un libro con este sistema, paso a paso'],
+  const MENUS = [
+    ['Herramientas', [
+      ['/tareas', 'Tareas', 'Cada tarea por separado, con sus datos; las páginas con bloques ejecutables; la documentación'],
+      ['/itinerarios', 'Itinerarios', 'El catálogo de itinerarios y sus textos de enlace'],
+      ['/autoevaluacion', 'Autoevaluación', 'Las preguntas de autoevaluación, capítulo a capítulo'],
+      ['/referencias', 'Referencias', 'El registro de referencias: verificar, pegar BibTeX'],
+      ['/imagenes', 'Imágenes', 'Los créditos de las imágenes'],
+    ]],
+    ['Ayuda', [
+      ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado'],
+      ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este libro'],
+      ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un libro con este sistema, paso a paso'],
+      ['/acerca', 'Acerca de', 'El sistema, su versión en este libro y sus licencias'],
+    ]],
   ];
-  const aqui = location.pathname === '/estado' ? '/' : location.pathname.replace(/\/$/, '') || '/';
+  // (las direcciones antiguas y las páginas que cuentan como parte de otra)
+  const COMO = {'/estado': '/', '/indice': '/contenido', '/escribir': '/contenido', '/revisar': '/revisiones', '/herramientas': '/tareas'};
+  const ruta = location.pathname.replace(/\/$/, '') || '/';
+  const aqui = COMO[ruta] || ruta;
   const estilo = document.createElement('style');
   estilo.textContent = `
     nav.panel-nav { margin-left: auto; display: flex; gap: .2em; align-items: baseline; flex-wrap: wrap; font-size: .95em; }
@@ -46,12 +55,14 @@
   const nav = document.createElement('nav');
   nav.className = 'panel-nav';
   nav.setAttribute('aria-label', 'Zonas del panel');
-  const enHerramientas = HERRAMIENTAS.some(([r]) => r === aqui);
-  nav.innerHTML = ZONAS.map(z => enlace(z)).join('') +
-    `<details><summary class="${enHerramientas ? 'actual' : ''}">Herramientas ▾</summary><div class="menu">${HERRAMIENTAS.map(h => enlace(h, true)).join('')}</div></details>`;
-  // (el menú se cierra al pulsar fuera o con Esc)
-  document.addEventListener('click', e => { const d = nav.querySelector('details'); if (d.open && !d.contains(e.target)) d.open = false; });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.querySelector('details').open = false; });
+  nav.innerHTML = ZONAS.map(z => enlace(z)).join('') + MENUS.map(([nombre, entradas]) =>
+    `<details class="menu-zona"><summary class="${entradas.some(([r]) => r === aqui) ? 'actual' : ''}">${nombre} ▾</summary>` +
+    `<div class="menu">${entradas.map(h => enlace(h, true)).join('')}</div></details>`).join('');
+  // (un menú se cierra al pulsar fuera, con Esc o al abrir otro)
+  const menus = [...nav.querySelectorAll('details.menu-zona')];
+  menus.forEach(d => d.addEventListener('toggle', () => { if (d.open) menus.forEach(o => { if (o !== d) o.open = false; }); }));
+  document.addEventListener('click', e => menus.forEach(d => { if (d.open && !d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(d => { d.open = false; }); });
   const cabecera = document.currentScript.closest('header') || document.querySelector('header');
   cabecera.append(nav);
   ponerControlLibro(nav);
@@ -95,7 +106,7 @@
     cabecera.prepend(rotulo);
   }
 
-  /* EL SERVIDOR DEL LIBRO, desde el panel: «Libro ●» en la barra (verde = en marcha, ámbar = arrancando, gris = parado),
+  /* EL SERVIDOR DEL LIBRO, desde el panel: «Ver ●» en la barra (verde = en marcha, ámbar = arrancando, gris = parado),
      con un menú para abrirlo, arrancarlo, pararlo o reiniciarlo (panel.jl, /api/libro). Mientras está en marcha, los
      enlaces del panel al libro (/libro/…, la copia de solo lectura) se abren en él, con los bloques ejecutables. */
   function ponerControlLibro(nav) {
@@ -112,11 +123,12 @@
       nav.panel-nav .menu.libro p { margin: .2em 0 .5em; font-size: .9em; color: #333; }
       nav.panel-nav .menu.libro button { margin: 0 .3em .3em 0; font: inherit; font-size: .9em; padding: .2em .7em; cursor: pointer; }
       nav.panel-nav .menu.libro a.abrir { display: inline-block; padding: .2em .7em; background: #1d3a5f; color: #fff; margin: 0 .3em .3em 0; }
+      nav.panel-nav .menu.libro a.abrir.sec { background: #eef2f7; color: #1d3a5f; }
       nav.panel-nav .menu.libro pre { max-height: 12em; overflow: auto; background: #f5f6f8; font-size: .75em; padding: .4em; margin: .3em 0 0;
                                       white-space: pre-wrap; }`;
     document.head.append(est);
     const d = document.createElement('details');
-    d.innerHTML = `<summary title="El servidor del libro: el libro con sus bloques ejecutables">Libro<span class="libro-luz"></span></summary>
+    d.innerHTML = `<summary title="Ver el libro: su servidor, con los bloques ejecutables">Ver<span class="libro-luz"></span></summary>
                    <div class="menu libro"></div>`;
     nav.append(d);
     const luz = d.querySelector('.libro-luz'), menu = d.querySelector('.menu');
@@ -137,7 +149,8 @@
       } else {
         texto = 'Parado. Arráncalo para ver el libro con sus bloques ejecutables (y el asistente, si tienes llm.toml); se para al cerrar el panel.' +
                 (e.terminado !== null && e.terminado !== undefined && e.terminado !== 0 ? ` <b>La última vez terminó con error (${e.terminado}): mira su salida.</b>` : '');
-        botones = '<button data-a="arrancar">▶ Arrancar</button>';
+        botones = '<button data-a="arrancar">▶ Arrancar</button>' +
+                  '<a class="abrir sec" href="/libro/index.html" target="_blank" title="La copia de solo lectura que sirve el panel: los bloques muestran sus resultados guardados">Verlo sin servidor ↗</a>';
       }
       menu.innerHTML = `<p>${texto}</p><div>${botones}</div>` + (e.salida && (e.arrancando || e.propio || e.terminado) ? `<pre>${e.salida.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'})[c])}</pre>` : '');
       menu.querySelectorAll('button').forEach(b => b.disabled = ocupado);

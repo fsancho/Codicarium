@@ -4,14 +4,17 @@ el tutorial dentro del panel, para el primer día). Cada paso se marca SOLO, por
 nada aparte):
   1. un capítulo propio: alguno que no sea el de ejemplo, o el de ejemplo ya cambiado (sin contar su cabecera ni la
      lista de referencias, que reescriben las herramientas);
-  2. una imagen: alguna en el registro de créditos (img/creditos.json);
+  2. una imagen: alguna en el registro de créditos (img/creditos.json) que no sea de las del libro de ejemplo;
   3. una versión guardada: algún commit que no sea de los automáticos (crear el libro, la primera puesta al día, poner
      al día el sistema);
   4. conectado con GitHub: tiene repositorio remoto (origin);
   5. publicado: la rama gh-pages en GitHub, o al menos publicar/ preparada.
-Un libro que ya los ha dado todos no enseña la tarjeta.
+Un libro que ya los ha dado todos no enseña la tarjeta. Mientras el libro no tenga ningún capítulo propio (solo los de
+ejemplo), la tarjeta es la BIENVENIDA: completa (cada paso con su explicación, cómo está organizado el panel y, si el
+libro lo tiene, el capítulo de muestra) y no se puede ocultar.
 
-Desde el panel: `PrimerosPasos.estado(raiz)` → {pasos: [{id, titulo, hecho, que, enlace, rotulo}], hechos, total}.
+Desde el panel: `PrimerosPasos.estado(raiz)` → {pasos: [{id, titulo, hecho, que, enlace, rotulo}], hechos, total,
+bienvenida, muestrario} (muestrario: la carpeta del capítulo de muestra del libro de ejemplo, si lo tiene; si no, "").
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
 
@@ -56,12 +59,18 @@ function capitulo_propio(raiz)
     return false
 end
 
+"La carpeta del capítulo de muestra del libro de ejemplo (herramientas/nuevo_libro/ejemplo/Temas/)."
+const MUESTRARIO = "Muestrario"
+
 const AUTOMATICOS = r": libro nuevo \(sistema \+ esqueleto\)$|^Libro nuevo, puesto al día$|^Sistema al día|^Versión guardada antes de poner al día"
 
 function estado(raiz = RAIZ_SISTEMA)
     hay_git = isdir(joinpath(raiz, ".git"))
     creditos = joinpath(raiz, "img", "creditos.json")
-    imagen = isfile(creditos) && !isempty(leer_json(creditos))
+    # (las imágenes que trae el libro de ejemplo no cuentan)
+    del_ejemplo = joinpath(raiz, "herramientas", "nuevo_libro", "ejemplo", "img", "creditos.json")
+    ajenas = isfile(del_ejemplo) ? Set(keys(leer_json(del_ejemplo))) : Set{String}()
+    imagen = isfile(creditos) && any(k -> !(k in ajenas), keys(leer_json(creditos)))
     _, asuntos = hay_git ? git(raiz, "log", "--format=%s", "-n", "200") : (1, "")
     version = any(a -> !isempty(a) && !occursin(AUTOMATICOS, a), split(asuntos, '\n'))
     remoto = hay_git && git(raiz, "config", "--get", "remote.origin.url")[1] == 0
@@ -69,13 +78,13 @@ function estado(raiz = RAIZ_SISTEMA)
                 (remoto && git(raiz, "rev-parse", "--verify", "-q", "refs/remotes/origin/gh-pages")[1] == 0)
     pasos = [
         objeto("id" => "capitulo", "titulo" => "Escribe tu primer capítulo", "hecho" => capitulo_propio(raiz),
-               "que" => "Cambia el capítulo de ejemplo por el tuyo, o crea uno nuevo en «Índice» (＋ Capítulo nuevo). En «Escribir» tienes el texto y, al lado, cómo se verá.",
-               "enlace" => "/escribir", "rotulo" => "Escribir →"),
+               "que" => "Cambia el capítulo de ejemplo por el tuyo, o crea uno nuevo («＋ Capítulo nuevo»), en «Contenido». El ✎ de cada capítulo lo abre para escribir: el texto y, al lado, cómo se verá.",
+               "enlace" => "/contenido", "rotulo" => "Contenido →"),
         objeto("id" => "imagen", "titulo" => "Añade una imagen", "hecho" => imagen,
-               "que" => "En «Escribir», el botón «Imagen»: se guarda en el capítulo y se apunta de quién es (sus créditos).",
+               "que" => "Al escribir un capítulo (✎ en «Contenido»), el botón «Imagen»: se guarda en el capítulo y se apunta de quién es (sus créditos).",
                "enlace" => "/escribir", "rotulo" => "Escribir →"),
         objeto("id" => "version", "titulo" => "Guarda una versión", "hecho" => version,
-               "que" => "En «Escribir», «Guardar versión…»: una copia de todo el libro tal como está, a la que podrás volver desde «Historial».",
+               "que" => "Al escribir un capítulo, «Guardar versión…»: una copia de todo el libro tal como está, a la que podrás volver desde «Historial».",
                "enlace" => "/escribir", "rotulo" => "Escribir →"),
         objeto("id" => "github", "titulo" => "Conéctalo con GitHub", "hecho" => remoto,
                "que" => "Una copia en internet de tu libro (y lo que permite publicarlo gratis). En «Publicar», «Conectar con GitHub».",
@@ -83,7 +92,9 @@ function estado(raiz = RAIZ_SISTEMA)
         objeto("id" => "publicar", "titulo" => "Publícalo", "hecho" => publicado,
                "que" => "En «Publicar»: en GitHub Pages con un botón, o preparando la carpeta para tu propio servidor.",
                "enlace" => "/publicar", "rotulo" => "Publicar →")]
-    return objeto("pasos" => pasos, "hechos" => count(p -> p["hecho"], pasos), "total" => length(pasos))
+    muestrario = isfile(joinpath(raiz, "Temas", MUESTRARIO, "index.html")) ? MUESTRARIO : ""
+    return objeto("pasos" => pasos, "hechos" => count(p -> p["hecho"], pasos), "total" => length(pasos),
+                  "bienvenida" => !pasos[1]["hecho"], "muestrario" => muestrario)
 end
 
 end # module

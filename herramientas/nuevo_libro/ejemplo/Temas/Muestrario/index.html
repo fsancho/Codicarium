@@ -1,0 +1,154 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: '{{librerias}}'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Muestrario
+
+Este apéndice del LIBRO DE EJEMPLO tiene **un ejemplo de cada cosa que puede llevar un capítulo**. Para ver cómo
+está escrita cada una, ábrelo en el panel («Contenido», el ✎ de este capítulo): el texto y su vista van a la par, y la
+barra de «Insertar» pone cualquiera de estas piezas sin tener que recordar cómo se escriben. Las reglas completas,
+en `herramientas/CONVENCIONES.md`. ^[Esto es una nota al margen EN LÍNEA: se escribe en el texto, entre `^[` y `]`,
+y se coloca sola a la altura de su llamada.]
+
+## Texto
+
+Un párrafo es texto seguido; una línea en blanco empieza otro. Dentro, **negrita** (`**negrita**`), *cursiva*
+(`*cursiva*`), `código` (entre comillas invertidas), un enlace a otro capítulo, el
+[Primer capítulo](../Primer_Capitulo/index.html) (a los capítulos se les llama por su nombre, nunca por su número,
+que cambia al reordenar), y uno a una web, [markdeep](https://casual-effects.com/markdeep/).
+
+Las secciones empiezan con `##` y las subsecciones con `###`; el título del capítulo, con `#`, es solo uno.
+
+### Listas y tablas
+
+- Una lista empieza cada elemento con `-`;
+- o con un número, `1.`, si es numerada.
+
+| Pieza       | Se escribe                 | Se numera sola |
+|-------------|----------------------------|:--------------:|
+| Definición  | `!!!def:#etiqueta Título`  | sí             |
+| Nota        | `!!!note: Título`          | no             |
+| Figura      | `![Figura [etiqueta]: …](img/x.svg)` | sí   |
+[Tabla [piezas]: Algunas piezas y cómo se escriben.]
+
+La [[#piezas]] tiene leyenda, y por eso se puede citar por su etiqueta, `[[#piezas]]`, como todo lo que se numera.
+
+## Fórmulas
+
+En línea, entre dólares: $S(n) = \sum_{i=1}^n i$. Aparte, entre dobles dólares:
+
+$$ \sum_{i=1}^n i = \frac{n(n+1)}{2}, \qquad \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}. $$
+
+## Bloques
+
+Los bloques `!!!` llevan cada tipo su color. Con `#` se numeran solos, cada tipo con su contador, y con una etiqueta
+detrás del `#` se pueden citar: `!!!def:#triangular Número triangular` se cita con `[[#triangular]]`
+(«[[#triangular]]») o `[[##triangular]]` (solo el número, «[[##triangular]]»). Los números nunca se escriben a mano.
+El contenido de un bloque va sangrado cuatro espacios.
+
+!!!def:#triangular Número triangular
+    El $n$-ésimo **número triangular** es $T_n = 1 + 2 + \dots + n$: los puntos de un triángulo con $n$ filas.
+
+!!!teorema:#gauss Fórmula de los números triangulares
+    Para todo $n \geq 1$, $T_n = \frac{n(n+1)}{2}$.
+
+!!!demo
+    Escribiendo la suma dos veces, una al derecho y otra al revés, cada columna suma $n + 1$ y hay $n$ columnas:
+    $2T_n = n(n+1)$.
+
+!!!alg:# Sumar los primeros números
+    1. $s \leftarrow 0$
+    2. Para $i = 1, \dots, n$: $s \leftarrow s + i$
+    3. Devolver $s$
+
+!!!ejemplo:# Los cuatro primeros
+    $T_1 = 1$, $T_2 = 3$, $T_3 = 6$ y $T_4 = 10$, como dice el [[#gauss]] (y se ve en la [[#fig-triangulares]]).
+
+!!!ejercicio:#ej-cuadrados Dos triangulares seguidos
+    Comprueba que $T_{n-1} + T_n = n^2$ y dibújalo con puntos.
+
+!!!note: Una nota
+    Para lo que conviene saber de paso.
+
+!!!warn: Un aviso
+    Para un error frecuente.
+
+!!!att: Atención
+    Para algo que no se debe pasar por alto.
+
+!!!code: Un bloque de código con título
+    Para el código que acompaña al texto sin ser un listado del libro.
+
+!!!avanzado: Para saber más
+    Lo que se puede saltar en una primera lectura. Si una sección NECESITA un capítulo posterior, empieza con un bloque
+    así: `!!!avanzado: ⏭ Requiere el capítulo de …`.
+
+## Código
+
+Un listado, con su leyenda (se cita como «[[#lst-suma]]»):
+
+~~~~ Julia
+function suma_hasta(n)
+    total = 0
+    for i in 1:n
+        total += i
+    end
+    return total
+end
+~~~~
+[Listado [lst-suma]: La suma de los primeros números, como la escribe la librería del libro.]
+
+Un bloque EJECUTABLE (`~~~~ Julia live`): el lector lo ejecuta, lo cambia y lo vuelve a ejecutar con el servidor del
+libro; sin servidor, se ve el resultado guardado. Los bloques de una página comparten sesión, en orden:
+
+~~~~ Julia live
+include("Ejemplo.jl")
+
+[suma_hasta(n) for n in 1:6]
+~~~~
+
+Y uno que se ejecuta como la consola, expresión a expresión (`~~~~ Julia live repl`):
+
+~~~~ Julia live repl
+t = suma_hasta(100)
+t == 100 * 101 ÷ 2
+~~~~
+
+Con `~~~~ Julia live interactivo`, las figuras de Plots se pueden girar y acercar (para 3D o figuras densas).
+
+## Figuras y diagramas
+
+![Figura [fig-triangulares]: Los cuatro primeros números triangulares. La dibuja `img/figuras.jl`, que la vuelve a
+generar; está, como toda imagen, en el registro de créditos.](img/triangulares.svg)
+
+Un diagrama se dibuja con caracteres, en un bloque de tres comillas invertidas con la palabra `diagram`:
+
+```diagram
++-------+        +-------+        +--------+
+| T(1)  +------->| T(2)  +------->|  T(3)  |
+|   1   |  +2    |   3   |  +3    |   6    |
++-------+        +-------+        +--------+
+```
+
+## Pestañas
+
+:::tabs
+   :::tab:Con la fórmula
+      $T_{100} = \frac{100 \cdot 101}{2} = 5050$.
+   :::tab:Sumando
+      $1 + 2 + \dots + 100 = 5050$, sumando uno a uno (es lo que hace `suma_hasta`).
+
+## Notas al margen
+
+Además de las notas en línea, una nota puede escribirse aparte, como bloque, y llamarse por su
+etiqueta$^{#nota-bloque}$.
+
+!!!side:#nota-bloque
+    Una nota escrita como bloque `!!!side:#etiqueta` y llamada con `$^{#etiqueta}$`: útil para las notas largas.
+
+## Citas
+
+Las referencias viven en el registro del libro (`Bibliografia/referencias.json`, página «Referencias» del panel) y se
+citan por su clave: entre paréntesis [@graham1994], con página o capítulo [@graham1994, cap. 2], o dentro de la frase,
+como hace {@graham1994}. La lista del final se hace sola, con las citadas y las lecturas recomendadas.
+
+## Referencias
+
+<div class="referencias" data-lecturas="knuth1997"></div>
