@@ -1,0 +1,6 @@
+# Los lanzadores, con el fin de línea que necesita cada sistema al clonar o instalar este repositorio: los .bat, CRLF
+# (cmd de Windows se confunde con las etiquetas de un .bat con solo LF); los .sh y .command, LF (con CRLF no arrancan
+# en Mac ni en Linux).
+*.bat     text eol=crlf
+*.sh      text eol=lf
+*.command text eol=lf

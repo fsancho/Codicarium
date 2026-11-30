@@ -132,7 +132,15 @@ podría alojar una por usuario si algún día hiciera falta.
       estándar (iconos en lugar de palabras, como en los editores habituales).
 
 **Fase 3. El ciclo completo sin terminal**
-- [ ] Instalar: el lanzador comprueba Julia y git y, si faltan, ayuda a instalarlos (como la Julia portable del USB).
+- [x] (30-11-2026) Instalar: el lanzador comprueba Julia y git y, si faltan, ofrece instalarlos. Windows
+      (`biblioteca.bat`): con `winget` (Julia con juliaup, `Julialang.Juliaup`; `Git.Git`), sin winget abre la página
+      de descarga; después los busca en sus sitios habituales y pone git en el PATH de la sesión, sin cerrar la
+      ventana. Mac/Linux (`biblioteca.sh`): Julia con el instalador oficial de juliaup; git, `xcode-select --install` en
+      Mac y la orden del gestor de paquetes en Linux. `BIBLIOTECA_SOLO_COMPROBAR=1` para probarlos (probados con el
+      PATH normal y sin Julia ni git en el PATH; la instalación de verdad, no: este ordenador ya los tiene).
+      `.gitattributes`: los .bat con CRLF y los .sh con LF al clonar.
+- [ ] Conseguir la aplicación sin git: hoy «instalar» es tener este repositorio (clonarlo o copiarlo). Cuando tenga
+      remoto, un zip de descarga (y, en la fase 4, el portal) con el lanzador dentro.
 - [x] (30-11-2026) Publicar desde el panel, con destinos en la página «Publicar»: GITHUB PAGES con un botón (tarea
       «github_pages», `herramientas/publicacion/github_pages.jl`: prepara `publicar/` y lo sube a la rama `gh-pages`
       del repositorio del libro con un repositorio temporal, solo lo que cambia; dice cómo activar Pages la primera
