@@ -11,3 +11,9 @@
 
 # [[libro]]
 # ficha = "https://usuario.github.io/mi-libro/libro.json"
+
+[[libro]]
+ficha = "https://fsancho.github.io/Inteligencia-Artificial/libro.json"
+
+[[libro]]
+ficha = "https://fsancho.github.io/Logica-Informatica/libro.json"
