@@ -33,7 +33,7 @@
 </header>
 <main>
   <p class="nombre" id="nombre"></p>
-  <p>Un sistema para escribir y mantener <b>libros vivos</b> de ciencia: capítulos en markdeep con bloques de código que el
+  <p>Un sistema para escribir y mantener <b>códices</b>, libros de ciencia que se recorren de muchas formas: capítulos en markdeep con bloques de código que el
   lector ejecuta, librerías y prácticas propias, un mapa de conceptos con sus requisitos, cursos como itinerarios sobre el
   libro y este panel, que vigila que todo siga al día (y que nada de lo que propone un modelo de lenguaje se publique sin
   tu revisión).</p>
@@ -66,7 +66,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 api('acerca').then(r => {
   if (r.error) { $('datos').innerHTML = `<dt>Error</dt><dd>${esc(r.error)}</dd>`; return; }
-  $('nombre').textContent = r.sistema || 'El sistema de libros vivos';
+  $('nombre').textContent = r.sistema || 'El sistema de códices';
   const l = r.libro, fila = (t, v) => v ? `<dt>${t}</dt><dd>${v}</dd>` : '';
   $('datos').innerHTML =
     fila('Libro', esc(l.titulo)) + fila('Autor', esc(l.autor) + (l.anio ? ` · ${esc(l.anio)}` : '')) +

@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   portal/plantilla.html — LA PÁGINA DEL PORTAL de libros. Se edita a mano: textos, secciones, estilo… lo que se quiera.
-  portal/generar.jl la rellena (y la acción «Portal» de GitHub la publica en https://fsancho.github.io/Codice/ al subir
+  portal/generar.jl la rellena (y la acción «Portal» de GitHub la publica en https://fsancho.github.io/Codicarium/ al subir
   un cambio de esta carpeta, y cada día). Los HUECOS que rellena, entre dobles llaves:
     {{sistema}}       el nombre del sistema (de sistema.toml: no se escribe en ningún otro sitio)
     {{repositorio}}   el repositorio del sistema en GitHub ([portal] de sistema.toml), para la descarga y las solicitudes
@@ -15,7 +15,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{sistema}} · libros vivos</title>
+<title>{{sistema}} · códices</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <style>
   :root { --acento: #1d3a5f; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; }
@@ -53,16 +53,19 @@
 <body>
 <header class="portada-sitio">
   <h1>{{sistema}}</h1>
-  <p>Libros vivos: libros abiertos que se leen en el navegador y llevan dentro código que se ejecuta, un mapa de los
-  conceptos que explican y cursos que los recorren.</p>
+  <p><b>Un códice es un libro que se puede recorrer de muchas formas.</b> Se lee en el navegador, de principio a fin o
+  saltando por su mapa de conceptos; propone itinerarios y cursos a medida; su código se ejecuta en la propia página; y
+  responde dudas con el modelo de lenguaje que elijas, al que da el contexto justo para que responda bien aunque sea
+  pequeño. {{sistema}} es el taller donde se escriben y se mantienen coherentes: referencias verificadas, imágenes con sus
+  créditos, librerías y prácticas al día.</p>
 </header>
-<nav class="secciones"><a href="#libros">Los libros</a><a href="#autores">Para autores</a></nav>
+<nav class="secciones"><a href="#libros">Los códices</a><a href="#autores">Para autores</a></nav>
 <main>
-  <h2 id="libros">Los libros</h2>
+  <h2 id="libros">Los códices</h2>
   <p><input type="search" id="buscar" placeholder="Buscar por título, autor, tema…" aria-label="Buscar libros"></p>
   {{catalogo}}
 
-  <h2 id="autores">Para autores: hacer un libro vivo</h2>
+  <h2 id="autores">Para autores: hacer un códice</h2>
   <p>No hace falta saber programar ni usar la terminal: se escribe en el navegador, en tu ordenador, y se publica con un botón.</p>
   <ol class="pasos">
     <li><b>Instala la aplicación</b> (<a href="{{repositorio}}">{{sistema}}</a>: <a href="{{repositorio}}/archive/refs/heads/main.zip">descárgala en un zip</a> y descomprímela) y abre «Mis libros» (doble clic en <code>biblioteca.bat</code>, o <code>biblioteca.sh</code> en Mac y Linux): si faltan Julia o git, te ofrece instalarlos.</li>

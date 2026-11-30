@@ -117,7 +117,7 @@ function montar() {
   const diapos = [];
   // 1. Portada
   diapos.push(`<section class="diapo portada">
-    <div class="tema">Cómo se hace y se mantiene un libro vivo</div>
+    <div class="tema">Cómo se hace y se mantiene un códice</div>
     <h1>${esc(titulo)}</h1>
     ${LIBRO.subtitulo ? `<p class="sub">${esc(sinHtml(LIBRO.subtitulo))}</p>` : ''}
     <p class="autor">${esc(LIBRO.autor || '')}${LIBRO.afiliacion ? ' · ' + esc(LIBRO.afiliacion) : ''}</p>${pie}</section>`);

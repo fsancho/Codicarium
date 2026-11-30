@@ -148,9 +148,9 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       Mac y la orden del gestor de paquetes en Linux. `BIBLIOTECA_SOLO_COMPROBAR=1` para probarlos (probados con el
       PATH normal y sin Julia ni git en el PATH; la instalación de verdad, no: este ordenador ya los tiene).
       `.gitattributes`: los .bat con CRLF y los .sh con LF al clonar.
-- [x] (30-11-2026) El repositorio del sistema en GitHub, PÚBLICO: `https://github.com/fsancho/Codice` (`origin`; revisado
+- [x] (30-11-2026) El repositorio del sistema en GitHub, PÚBLICO: `https://github.com/fsancho/Codicarium` (`origin`; revisado
       antes de subir: sin claves en el historial).
-- [ ] Conseguir la aplicación sin git: hoy «instalar» es clonar `https://github.com/fsancho/Codice` o descargar su zip
+- [ ] Conseguir la aplicación sin git: hoy «instalar» es clonar `https://github.com/fsancho/Codicarium` o descargar su zip
       («Code → Download ZIP» de GitHub). Falta una descarga pensada para autores (una versión con el lanzador dentro,
       p. ej. las «Releases» de GitHub) y explicarla en el portal (fase 4).
 - [x] (30-11-2026) Publicar desde el panel, con destinos en la página «Publicar»: GITHUB PAGES con un botón (tarea
@@ -193,7 +193,7 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 **Fase 4. El portal de libros** (en línea: solo publicar)
 - [x] (30-11-2026, decidido por el autor: más fácil de mantener y coherente con el espíritu abierto) «Publicar en el
       portal» SIN cuentas ni subidas. El portal es una LISTA de las direcciones de las fichas (`portal/libros.toml`)
-      que se genera leyéndolas; vive en GitHub Pages del repositorio del sistema (`https://fsancho.github.io/Codice/`,
+      que se genera leyéndolas; vive en GitHub Pages del repositorio del sistema (`https://fsancho.github.io/Codicarium/`,
       dirección y repositorio en `[portal]` de `sistema.toml`) y lo publica la acción `.github/workflows/portal.yml`
       al cambiar la lista y cada día (así cada ficha se pone al día sola cuando su libro se publica). Entrar = una
       solicitud con un formulario (`.github/ISSUE_TEMPLATE/anadir-libro.yml`), que la página «Publicar» del panel de

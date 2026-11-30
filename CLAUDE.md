@@ -1,13 +1,14 @@
-# Repositorio del sistema de libros vivos — contexto para Claude Code
+# Repositorio del sistema de códices — contexto para Claude Code
 
-Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus libros vivos (separado del libro de IA el
+Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (libros que se recorren de muchas formas; antes, «libros vivos»; separado del libro de IA el
 28-11-2026). Las convenciones de un libro hecho con él, que también rigen al tocar el sistema:
 
 @herramientas/CONVENCIONES.md
 
 ## Este repositorio
 
-- **El nombre es PROVISIONAL**: está SOLO en `nombre` de `sistema.toml` (y en el de la carpeta y el del repositorio de GitHub). No lo escribas en
+- **El nombre** (decidido el 30-11-2026) está SOLO en `nombre` de `sistema.toml` (y en el del repositorio de GitHub y, cuando
+  se renombre, en el de la carpeta). Los libros hechos con el sistema se llaman CÓDICES; el sistema es el taller que los hace. No lo escribas en
   ningún otro sitio: en los textos, «el sistema»; si algo necesita mostrarlo, que lo lea con `nombre_sistema(raiz)`
   (`herramientas/nuevo_libro/sistema_libro.jl`; en el esqueleto de un libro nuevo, el hueco `{{sistema}}`).
 - **Qué es sistema**: lo que lista `sistema.toml` (incluir menos excluir). Es lo que se propaga a los libros con
@@ -29,7 +30,7 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus libros vivos
 - **Arreglos hechos en un libro**: se traen con `devolver_al_sistema.jl <libro> [--aplicar]` (deja los conflictos como
   `*.del-libro`) y se propagan a los demás.
 - Este repositorio está FUERA de Nextcloud a propósito (el cliente de sincronización bloquea ficheros y sincroniza `.git`
-  a trozos): su copia de seguridad es git, con su remoto en GitHub: `https://github.com/fsancho/Codice` (PÚBLICO desde el
+  a trozos): su copia de seguridad es git, con su remoto en GitHub: `https://github.com/fsancho/Codicarium` (PÚBLICO desde el
   30-11-2026: nada de lo que se suba puede llevar claves ni datos personales; `llm.toml` y `~/.libros-vivos/` nunca
   entran). El nombre del repositorio de GitHub sigue al del sistema: si este cambia, se renombra (GitHub redirige).
 - Commit y push solo cuando el autor lo pida. Lo retirado, a `_antiguos/`.

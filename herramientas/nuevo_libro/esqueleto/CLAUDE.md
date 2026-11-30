@@ -1,6 +1,6 @@
 # {{titulo}} — contexto para Claude Code
 
-Libro de {{autor}}, hecho con el sistema de libros vivos (capítulos en markdeep con bloques ejecutables, librerías
+Libro de {{autor}}, un códice hecho con {{sistema}} (capítulos en markdeep con bloques ejecutables, librerías
 propias en Julia, mapa de conceptos, cursos y panel de mantenimiento). Las convenciones GENERALES del sistema (cómo se
 escriben las páginas y el código, qué se rehace tras cada cambio, las normas del texto) están en este fichero, que se
 actualiza con el sistema:

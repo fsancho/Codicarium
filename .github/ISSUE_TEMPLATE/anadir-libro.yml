@@ -1,5 +1,5 @@
 name: Añadir un libro al portal
-description: Pide que tu libro aparezca en el portal de libros vivos (sin cuentas ni subidas: el portal lee la ficha que tu libro ya publica).
+description: Pide que tu códice aparezca en el portal (sin cuentas ni subidas: el portal lee la ficha que tu libro ya publica).
 title: "Añadir al portal: "
 labels: ["portal"]
 body:

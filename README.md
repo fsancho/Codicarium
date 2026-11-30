@@ -1,8 +1,12 @@
-# Sistema de libros vivos de ciencia
+# El sistema de códices
 
-> Nombre provisional: el que diga `nombre` en [`sistema.toml`](sistema.toml) (el único sitio donde se escribe).
+> Su nombre es el que diga `nombre` en [`sistema.toml`](sistema.toml) (el único sitio donde se escribe; también lo
+> llevan la carpeta y el repositorio de GitHub).
 
-Un sistema para escribir y mantener **libros vivos** de ciencia: capítulos en markdeep con bloques de código que el lector
+Un **códice** es un libro que se puede recorrer de muchas formas: de principio a fin o saltando por su mapa de conceptos,
+con itinerarios y cursos a medida, con código que se ejecuta en la propia página y con un asistente para las dudas. (Como
+el códice histórico, que sustituyó al rollo e hizo posible saltar de página en página.) Este sistema es el TALLER donde
+se escriben y se mantienen coherentes: capítulos en markdeep con bloques de código que el lector
 ejecuta, librerías y prácticas propias en Julia, un mapa de conceptos con sus requisitos, cursos como itinerarios sobre
 el libro y un panel de mantenimiento que vigila que todo siga al día (y que nada de lo que propone un modelo de lenguaje
 se publique sin la revisión del autor).
@@ -15,7 +19,7 @@ reciben todos los libros que lo usan.
 | Qué | Dónde |
 |---|---|
 | La APLICACIÓN del autor, «Mis libros» (no se propaga: es la puerta de entrada) | `biblioteca/`, `biblioteca.bat`, `biblioteca.sh` |
-| El PORTAL de libros (no se propaga): la lista de fichas (`portal/libros.toml`), la página (`portal/plantilla.html`, que se edita a mano) y su generador | `portal/` (`julia --project=Julia/Servidor portal/generar.jl`; lo publica la acción «Portal» en https://fsancho.github.io/Codice/) |
+| El PORTAL de libros (no se propaga): la lista de fichas (`portal/libros.toml`), la página (`portal/plantilla.html`, que se edita a mano) y su generador | `portal/` (`julia --project=Julia/Servidor portal/generar.jl`; lo publica la acción «Portal» en https://fsancho.github.io/Codicarium/) |
 | El SISTEMA (lo que se propaga a los libros) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
 | Las convenciones de un libro hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
 | Las herramientas y sus órdenes | [`herramientas/README.md`](herramientas/README.md) |
@@ -41,7 +45,7 @@ servidor propio).
 
 ## Instalarlo y probarlo
 
-    git clone https://github.com/fsancho/Codice      (o «Code → Download ZIP» en GitHub)
+    git clone https://github.com/fsancho/Codicarium      (o «Code → Download ZIP» en GitHub)
 
     julia --project=. -e "using Pkg; Pkg.instantiate()"     (una vez)
     julia herramientas/panel/panel.jl                      (el panel: http://127.0.0.1:8200)

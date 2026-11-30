@@ -23,7 +23,7 @@ using HTTP, JSON, TOML, Dates
 
 const SALIDA = joinpath(@__DIR__, "web")
 esc(s) = replace(string(s), "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;")
-nombre_sistema() = get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "sistema", Dict()), "nombre", "el sistema de libros vivos")
+nombre_sistema() = get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "sistema", Dict()), "nombre", "el sistema de códices")
 # (el repositorio del sistema, donde se descarga la aplicación y se pide entrar en el portal: [portal] de sistema.toml)
 repositorio() = rstrip(string(get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict()), "repositorio", "")), '/')
 

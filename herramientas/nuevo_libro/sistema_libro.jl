@@ -39,7 +39,7 @@ end
 
 "El nombre del sistema (`nombre` en sistema.toml; provisional, así que no se escribe en ningún otro sitio)."
 nombre_sistema(raiz) = get(get(TOML.parsefile(joinpath(raiz, "sistema.toml")), "sistema", Dict()), "nombre",
-                           "el sistema de libros vivos")
+                           "el sistema de códices")
 
 "{fichero: expresión}: las líneas que escribe la configuración de cada libro (no son parte del sistema)."
 function lineas_del_libro(raiz)

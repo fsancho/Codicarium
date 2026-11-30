@@ -1,6 +1,6 @@
 # Libro de ejemplo
 
-Un libro vivo (el libro de ejemplo del sistema, para probarlo y como modelo): capítulos en markdeep con bloques
+Un códice (el libro de ejemplo del sistema, para probarlo y como modelo): capítulos en markdeep con bloques
 de código ejecutables, librerías propias en Julia, mapa de conceptos, cursos como itinerarios y un panel de
 mantenimiento que vigila que todo siga al día.
 

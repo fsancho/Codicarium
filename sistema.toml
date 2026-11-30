@@ -25,7 +25,7 @@
 [sistema]
 # El NOMBRE del sistema (provisional): este es el único sitio donde se escribe; lo que lo necesite (p. ej. el LEEME de
 # un libro nuevo) lo lee de aquí con nombre_sistema() (herramientas/nuevo_libro/sistema_libro.jl)
-nombre = "Códice"
+nombre = "Codicarium"
 incluir = [
     "md/*",
     "Julia/Servidor/*",
@@ -63,8 +63,8 @@ excluir = [
 # entrar en él (una solicitud con un formulario: sin cuentas). Lo leen el panel («Publicar»: herramientas/publicacion/
 # portal.jl) y el propio portal (portal/generar.jl).
 [portal]
-web = "https://fsancho.github.io/Codice/"
-repositorio = "https://github.com/fsancho/Codice"
+web = "https://fsancho.github.io/Codicarium/"
+repositorio = "https://github.com/fsancho/Codicarium"
 
 # Líneas que escribe la CONFIGURACIÓN de cada libro dentro de ficheros del sistema (herramientas/configuracion/aplicar.jl):
 # no cuentan como cambios al actualizar el sistema de un libro, y después se reescriben con la suya.
