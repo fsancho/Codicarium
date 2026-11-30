@@ -56,7 +56,7 @@ const ESQUEMA = [
         ("pegamento", "modelo", "Textos de enlace", "De los itinerarios.", raw"^[A-Za-z0-9_.:/-]*$"),
         ("asistente", "modelo", "Asistente", "«Pregunta al libro» y «¿Por qué falla?» (la variable IAJ_ASISTENTE_MODELO manda).", raw"^[A-Za-z0-9_.:/-]*$")]),
     ("portal", "Ficha en el portal", [
-        ("area", "texto", "Área", "La materia del libro, para agruparlo en el portal de libros (p. ej. Informática, Matemáticas).", nothing),
+        ("area", "lista", "Áreas", "Las materias del libro, para agruparlo en el portal de libros: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave.", raw"^[^,\"\\]+$"),
         ("palabras", "lista", "Palabras clave", "Para buscarlo en el portal, separadas por comas.", raw"^[^,\"\\]+$"),
         ("portada", "ruta", "Imagen de portada", "Una imagen del libro para su ficha (ruta desde la raíz, p. ej. img/portada.png). Vacío = sin imagen.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.(png|jpg|jpeg|webp|svg)$")]),
     ("asistente", "Asistente del lector", [

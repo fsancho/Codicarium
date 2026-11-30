@@ -65,7 +65,8 @@ descripcion = "un libro con librerías propias en Julia"
 lectores = ""
 
 [portal]
-# la ficha del libro en el portal de libros (libro.json): su materia, palabras para buscarlo y una imagen de portada
-area = ""
+# la ficha del libro en el portal de libros (libro.json): sus materias (el portal lo pone en el grupo de cada una; una o
+# dos), palabras para buscarlo y una imagen de portada
+area = []
 palabras = []
 portada = ""

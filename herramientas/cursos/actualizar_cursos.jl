@@ -38,6 +38,10 @@ function escribir_json(raiz, ruta, datos, variable = nothing; tambien_json = tru
     end
 end
 
+"Las áreas del libro ([portal] area de libro.toml): una lista; un texto solo (como se escribía antes) vale por una."
+areas(v) = v isa AbstractVector ? String[strip(string(x)) for x in v if !isempty(strip(string(x)))] :
+           isempty(strip(string(v))) ? String[] : [String(strip(string(v)))]
+
 """
 Las cifras del libro, para su ficha: capítulos (unidades del mapa), conceptos, bloques ejecutables (las vallas
 `Julia live` de sus páginas), prácticas (ficheros .jl de la carpeta de prácticas) e imágenes registradas.
@@ -88,7 +92,7 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         "generado" => string(today()),
         "idioma" => string(dato(c, "libro", "idioma", "es")),
         # (la FICHA del libro en el portal de libros —PLAN.md §3, fase 4—: lo que dice [portal] de libro.toml y sus cifras)
-        "portal" => objeto("area" => string(dato(c, "portal", "area", "")),
+        "portal" => objeto("area" => areas(dato(c, "portal", "area", String[])),
                            "palabras" => String[string(x) for x in dato(c, "portal", "palabras", String[])],
                            "portada" => string(dato(c, "portal", "portada", ""))),
         "cifras" => cifras(raiz, mapa),

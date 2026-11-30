@@ -46,6 +46,13 @@ end
 
 cifra(n, uno, varios) = n == 1 ? "1 $uno" : "$n $varios"
 
+"Las áreas de una ficha (una lista; las fichas de antes traen un texto solo, que vale por una)."
+function areas_de(f)
+    a = get(get(f, "portal", Dict()), "area", String[])
+    lista = a isa AbstractVector ? [strip(string(x)) for x in a] : [strip(string(a))]
+    return String.(filter(!isempty, lista))
+end
+
 function tarjeta(f, portada)
     c = get(f, "cifras", Dict())
     p = get(f, "portal", Dict())
@@ -56,7 +63,7 @@ function tarjeta(f, portada)
         get(c, "conceptos", 0) > 0 ? cifra(c["conceptos"], "concepto", "conceptos") : "",
         get(c, "practicas", 0) > 0 ? cifra(c["practicas"], "práctica", "prácticas") : ""])
     lic = get(f, "licencia", Dict())
-    buscar = lowercase(join([get(f, "titulo", ""), get(f, "autor", ""), get(f, "descripcion", ""), get(p, "area", ""),
+    buscar = lowercase(join([get(f, "titulo", ""), get(f, "autor", ""), get(f, "descripcion", ""), join(areas_de(f), " "),
                              join(get(p, "palabras", String[]), " ")], " "))
     return """
     <article class="libro" data-buscar="$(esc(buscar))">
@@ -99,8 +106,11 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
                 portada = base * pr
             end
         end
-        area = string(get(get(f, "portal", Dict()), "area", ""))
-        push!(get!(porarea, isempty(area) ? "Otros" : area, String[]), tarjeta(f, portada))
+        # (en el grupo de CADA una de sus áreas; sin área, en «Otros»)
+        t = tarjeta(f, portada)
+        for area in (isempty(areas_de(f)) ? ["Otros"] : areas_de(f))
+            push!(get!(porarea, area, String[]), t)
+        end
         haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
                                                     "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
         n += 1
