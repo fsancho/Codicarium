@@ -411,8 +411,14 @@ function siguientePaso() {
     if (!x) {
       AL_DIA.activo = false;
       const fallos = AL_DIA.hechos.filter(h => h.codigo !== 0).length;
-      pintarAlDia(fallos ? `Hecho, salvo ${fallos} paso${fallos > 1 ? 's' : ''} que ha${fallos > 1 ? 'n' : ''} fallado (✗): su salida, ` +
-                           'en la consola de abajo; el resto del libro funciona sin ellos.' : 'Hecho: no queda nada marcado por rehacer.');
+      const final = fallos ? `Hecho, salvo ${fallos} paso${fallos > 1 ? 's' : ''} que ha${fallos > 1 ? 'n' : ''} fallado (✗): su salida, ` +
+                             'en la consola de abajo; el resto del libro funciona sin ellos.' : 'Hecho: no queda nada marcado por rehacer.';
+      pintarAlDia(final);
+      // (un libro nuevo: lo que se ha preparado, en su primera VERSIÓN guardada, para que empiece sin nada pendiente)
+      if (AL_DIA.bienvenida)
+        api('version', {mensaje: 'Libro nuevo, puesto al día'})
+          .then(r => pintarAlDia(final + (r.error ? '' : ' Guardado como la primera versión del libro.')))
+          .then(() => cargar && cargar());
       return;
     }
     const h = {paso: x, clave: clavePaso(x), codigo: null};

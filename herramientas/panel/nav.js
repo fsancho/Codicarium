@@ -6,6 +6,7 @@
   'use strict';
   const ZONAS = [
     ['/', 'Estado', 'El libro como una cadena de piezas: qué está al día y qué no, y «Poner al día»'],
+    ['/escribir', 'Escribir', 'Los capítulos: el texto y, al lado, cómo se ve'],
     ['/revisar', 'Revisar', 'Todo lo que espera tu revisión, en una cola'],
     ['/publicar', 'Publicar', 'Lista previa, guardar en el repositorio y preparar la publicación'],
     ['/cursos', 'Cursos', 'Los cursos que usan el libro: datos e itinerario'],

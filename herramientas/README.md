@@ -117,6 +117,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `imagenes/`: el registro de créditos de las imágenes.
 - `bibliografia/`: el registro de referencias bibliográficas, su verificación y su validación.
 - `vscode-markdeep/`: la extensión de VS Code para editar las páginas.
+- `editor/`: el editor de capítulos de la página «Escribir» del panel (leer, guardar con cuidado, comprobar).
 - `configuracion/`: libro.toml (leerlo, editarlo y aplicar lo estático) y llm.toml (la página «Configuración»).
 - `nuevo_libro/`: crear un libro nuevo con este sistema (`nuevo_libro.jl`, su `esqueleto/` y, con `--ejemplo`, el libro de
   ejemplo de `ejemplo/`), ponerle al día el sistema (`actualizar_sistema.jl`) y traer de él los arreglos del sistema
@@ -133,12 +134,41 @@ commits del otro ordenador; «Traer lo del otro ordenador» es el `git al-dia` d
 `publicar/`. La zona «Cursos» (`/cursos`) edita los datos y el itinerario de cada curso (`herramientas/cursos/editar_curso.jl`)
 y crea cursos nuevos; al guardar, actualiza el registro y el manifiesto.
 
+## Escribir los capítulos (sin VS Code)
+
+La página «Escribir» del panel (`/escribir`; desde «Índice», el ✎ de cada capítulo) edita el texto de un capítulo con la
+VISTA PREVIA al lado (la página tal como la verá el lector, dibujada por markdeep en un iframe con el borrador: ruta
+`/vista/…` del panel; los bloques ejecutables usan el servidor del libro si está en marcha y, si no, sus resultados
+guardados). La primera línea técnica del capítulo no se enseña: al guardar se le vuelve a poner. Botones para insertar
+secciones, bloques `!!!` (numerados o no), código ejecutable, notas al margen, citas (de `Bibliografia/referencias.json`)
+y referencias a las etiquetas del capítulo. Al escribir y al guardar, los AVISOS: escollos de markdeep (valla con un
+espacio al final, `<h1>`…`<h6>`, valla sin cerrar), citas que no están en las referencias y etiquetas que no existen.
+Guardar no pisa un capítulo que otro programa haya cambiado entre medias. «Guardar versión» es un commit LOCAL de todo el
+libro (sin subir nada; con las comprobaciones de secretos de «Publicar») y «Historial», las versiones del capítulo, para
+ver una y recuperarla. Por dentro: `herramientas/editor/editor.jl` (y, para las versiones, `repositorio.jl`).
+
+Dos modos: «Texto y vista» (el texto completo y la página al lado: para escribir y crear páginas) y «Sobre la página»
+(solo la página; doble clic en un párrafo, título, lista o bloque abre su fuente en una caja encima: para retocar). El
+segundo pide la vista con `?marcas=1`: cada bloque lleva una marca invisible con su línea (`Editor.marcar`), solo donde
+no cambia lo que se ve (comprobado con todos los capítulos de dos libros).
+
+«Imagen»: sube una imagen a `Temas/<capítulo>/img/` y la apunta en `img/creditos.json` con lo que dice el autor (suya, o
+ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que el capítulo ya tiene
+(`herramientas/imagenes/subir.jl`).
+
+    julia --project=Julia/Servidor herramientas/editor/editor.jl comprobar <carpeta>    los avisos de un capítulo
+
 ## El índice del libro
 
 El orden de las partes y de los capítulos está en `Temas/indice.json`; `julia --project=Julia/Servidor herramientas/indice/indice.jl` escribe con
 él la sección «Contenido» de la portada (las tarjetas, con los números de los capítulos). Lo normal es cambiarlo en la
 página «Índice» del panel (arrastrando), que lo guarda, reescribe la portada y pone al día el mapa y los cursos. Un
-capítulo nuevo (una carpeta de `Temas/` con su `index.html`) aparece allí como «fuera del índice». La primera y la
+capítulo nuevo (una carpeta de `Temas/` con su `index.html`) aparece allí como «fuera del índice». Desde la misma página,
+«＋ Capítulo nuevo» lo crea (carpeta propuesta desde el título, esqueleto con la cabecera de los demás capítulos) y lo pone
+en una parte; el menú «⋯» de cada capítulo RENOMBRA su carpeta (antes enseña el plan: las rutas que cambian en los
+ficheros del contenido —nunca en los del sistema— y las carpetas del capítulo y de sus prácticas; el identificador del
+capítulo en el mapa no cambia) o lo RETIRA (fuera del índice; sus carpetas, a `_antiguos/`; dice quién lo enlazaba y si
+tenía conceptos en el mapa). `herramientas/indice/capitulos.jl`. La primera y la
 última parte pueden ser franjas a todo el ancho (introducción; epílogo y apéndices), y un capítulo con `"letra"` (A, B…)
 es un apéndice: lleva su letra en vez de un número y no cuenta en la numeración.
 

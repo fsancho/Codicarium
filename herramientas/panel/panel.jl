@@ -475,6 +475,8 @@ function arrancar_libro()
     log = tempname() * ".log"
     salida = open(log, "w")
     entorno = merge(Dict(ENV), Dict("IAJ_PANEL" => "1", "IAJ_NO_NAVEGADOR" => "1", "GKSwstype" => "nul"))
+    # (y que acepte las peticiones de la VISTA PREVIA del editor, que es una página del panel: su origen)
+    entorno["IAJ_ORIGENES"] = join(filter(!isempty, [get(ENV, "IAJ_ORIGENES", ""), "http://127.0.0.1:$PUERTO"]), ",")
     delete!(entorno, "JULIA_PROJECT")
     cmd = Cmd(`$JULIA --startup-file=no $(joinpath(RAIZ, "Julia", "Servidor", "arrancar.jl")) $puerto`;
               dir = RAIZ, env = entorno, ignorestatus = true)
@@ -715,9 +717,9 @@ end
 # proceso, sin arrancar nada. Configuración (libro.toml y llm.toml, que NUNCA devuelve la clave), índice del libro y
 # cursos. Un error de una herramienta llega a la página como su mensaje, igual que antes el de Python.
 for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl", "configuracion/llm.jl",
-          "indice/indice.jl", "cursos/editar_curso.jl",
+          "indice/indice.jl", "indice/capitulos.jl", "cursos/editar_curso.jl",
           # (F3: los registros que se editan desde el panel)
-          "imagenes/editar.jl", "mapa/editar_itinerarios.jl", "mapa/conceptos_propuestos.jl", "asistente/preguntas.jl",
+          "imagenes/editar.jl", "imagenes/subir.jl", "mapa/editar_itinerarios.jl", "mapa/conceptos_propuestos.jl", "asistente/preguntas.jl",
           "bibliografia/editar.jl",
           # (F4: la verificación de una referencia, desde la página Referencias)
           "bibliografia/actualizar_bibliografia.jl", "bibliografia/verificar.jl")
@@ -730,6 +732,59 @@ cursos_del_libro() = herramienta(() -> EditarCurso.leer(RAIZ))
 guardar_curso(curso) = herramienta(() -> EditarCurso.guardar(RAIZ, curso))
 # El repositorio (commit + push y «traer lo del otro ordenador»): herramientas/repositorio/repositorio.jl, en este proceso
 include(joinpath(RAIZ, "herramientas", "repositorio", "repositorio.jl"))
+
+# ── EL EDITOR DE CAPÍTULOS (página «Escribir»; PLAN.md §3, fase 2): herramientas/editor/editor.jl, en este proceso ──
+include(joinpath(RAIZ, "herramientas", "editor", "editor.jl"))
+# La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html, que es la página del libro (markdeep la dibuja en el
+# navegador) pero con el BORRADOR del editor en lugar del fichero; lo demás (md/, imágenes, salidas guardadas) se sirve
+# del disco, como en /libro/. Los borradores viven en memoria: ruta → página entera (cabecera + texto).
+const BORRADORES = Dict{String, String}()
+capitulo_rel(carpeta) = "Temas/$carpeta/index.html"
+function vista(objetivo)
+    ruta = String(first(split(objetivo, '?')))
+    rel_ = HTTP.URIs.unescapeuri(replace(ruta, r"^/vista/?" => ""))
+    html = get(BORRADORES, rel_, nothing)
+    if html === nothing
+        r = fichero_libro("/libro/" * rel_)
+        (r.status == 200 && occursin(r"^Temas/[^/]+/index\.html$", rel_)) || return r
+        html = String(r.body)
+    end
+    # (?marcas=1: «Editar sobre la página», cada bloque con su marca invisible: Editor.marcar)
+    if get(HTTP.URIs.queryparams(HTTP.URI(objetivo)), "marcas", "") == "1"
+        cabecera, cuerpo = Editor.partir(replace(html, "\r\n" => "\n"))
+        html = cabecera * Editor.marcar(cuerpo)
+    end
+    # (los bloques ejecutables buscan su servidor en el origen de la página si es local: aquí sería el panel. Se les
+    # dice el del libro; si no está en marcha, enseñan los resultados guardados)
+    p = puerto_libro()
+    servidor = "<script>window.LIBRO_SERVIDOR = 'http://127.0.0.1:$(p === nothing ? 1 : p)';</script>"
+    return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], servidor * html)
+end
+function leer_capitulo(carpeta)
+    r = herramienta(() -> Editor.leer(RAIZ, carpeta))
+    r["ayudas"] = herramienta(() -> Editor.ayudas(RAIZ, r["texto"]))
+    r["avisos"] = herramienta(() -> Editor.comprobar(RAIZ, r["texto"]))
+    delete!(BORRADORES, capitulo_rel(carpeta))
+    return r
+end
+function editar_capitulo(datos)
+    accion, carpeta = String(get(datos, "accion", "")), String(get(datos, "carpeta", ""))
+    texto = String(get(datos, "texto", ""))
+    if accion == "borrador"                                  # la vista previa de lo que se está escribiendo
+        BORRADORES[capitulo_rel(carpeta)] = herramienta(() -> Editor.documento(RAIZ, carpeta, texto))
+        return Dict("ok" => true, "avisos" => herramienta(() -> Editor.comprobar(RAIZ, texto)),
+                    "ayudas" => herramienta(() -> Editor.ayudas(RAIZ, texto)))
+    elseif accion == "guardar"
+        r = herramienta(() -> Editor.guardar(RAIZ, datos))
+        delete!(BORRADORES, capitulo_rel(carpeta))
+        return r
+    end
+    error("acción desconocida: $accion")
+end
+function version_antigua(carpeta, commit)
+    contenido = herramienta(() -> Repositorio.version(RAIZ, capitulo_rel(carpeta), commit))
+    return Dict("texto" => herramienta(() -> Editor.partir(contenido)[2]))
+end
 # Las propuestas de conceptos del mapa (las propone un LLM; el autor las acepta): herramientas/mapa/conceptos_propuestos.jl
 estado_conceptos() = herramienta(() -> ConceptosPropuestos.estado(RAIZ))
 pendientes_conceptos() = herramienta(() -> ConceptosPropuestos.pendientes(RAIZ))
@@ -751,7 +806,7 @@ const PAGINAS_PANEL = Dict("/" => "estado.html", "/index.html" => "estado.html",
                            "/cursos" => "cursos.html", "/indice" => "indice.html", "/configuracion" => "configuracion.html",
                            "/itinerarios" => "itinerarios.html", "/autoevaluacion" => "autoevaluacion.html",
                            "/referencias" => "referencias.html", "/imagenes" => "imagenes.html",
-                           "/presentacion" => "presentacion.html")
+                           "/presentacion" => "presentacion.html", "/escribir" => "escribir.html")
 # Los scripts comunes de las páginas (sin clave: no llevan datos)
 const SCRIPTS_PANEL = Dict("/nav.js" => "nav.js", "/guia.js" => "guia.js")
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
@@ -782,6 +837,8 @@ function atender(req::HTTP.Request)
                          "pid" => getpid()))
     elseif startswith(ruta, "/libro")                # el libro, en solo lectura (mapa y cursos de los itinerarios)
         return fichero_libro(ruta)
+    elseif startswith(ruta, "/vista/")               # la vista previa del editor (con el borrador)
+        return vista(req.target)
     elseif ruta == "/imagen"                         # las miniaturas (solo imágenes del registro)
         return imagen(get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "ruta", ""))
     end
@@ -823,6 +880,17 @@ function atender(req::HTTP.Request)
             return json(datos_configuracion())
         elseif ruta == "/api/libro" && req.method == "GET"        # el servidor del libro: ¿en marcha?, su salida
             return json(estado_libro())
+        elseif ruta == "/api/capitulo" && req.method == "GET"     # el editor: el texto de un capítulo (POST: borrador, guardar)
+            return json(leer_capitulo(get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")))
+        elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya tiene un capítulo (su img/)
+            c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")
+            return json(herramienta(() -> SubirImagen.del_capitulo(RAIZ, c)))
+        elseif ruta == "/api/historial"                           # las versiones guardadas de un capítulo
+            c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")
+            return json(herramienta(() -> Repositorio.historial(RAIZ, capitulo_rel(c))))
+        elseif ruta == "/api/version" && req.method == "GET"      # el texto de un capítulo en una versión guardada
+            q = HTTP.URIs.queryparams(HTTP.URI(req.target))
+            return json(version_antigua(get(q, "carpeta", ""), get(q, "commit", "")))
         elseif ruta == "/api/salida"
             q = HTTP.URIs.queryparams(HTTP.URI(req.target))
             return json(informe(parse(Int, get(q, "desde", "0"))))
@@ -851,6 +919,21 @@ function atender(req::HTTP.Request)
             accion = String(get(datos, "accion", ""))
             return json(accion == "guardar" ? herramienta(() -> Repositorio.guardar(RAIZ, Dict("mensaje" => get(datos, "mensaje", ""), "huella" => get(datos, "huella", "")))) :
                         accion == "traer" ? herramienta(() -> Repositorio.traer(RAIZ)) : accion == "subir" ? herramienta(() -> Repositorio.subir(RAIZ)) :
+                        error("acción desconocida: $accion"))
+        elseif ruta == "/api/capitulo"                            # el editor: vista previa del borrador o guardar
+            return json(editar_capitulo(datos))
+        elseif ruta == "/api/imagen_subir"                        # el editor: añadir una imagen al capítulo (y a los créditos)
+            return json(herramienta(() -> SubirImagen.subir(RAIZ, datos)))
+        elseif ruta == "/api/version"                             # «Guardar versión»: commit local (sin subir)
+            activa() && error("hay una tarea en marcha: espera a que termine antes de guardar una versión")
+            return json(herramienta(() -> Repositorio.guardar_version(RAIZ, get(datos, "mensaje", ""))))
+        elseif ruta == "/api/capitulos"                           # «Índice»: capítulo nuevo, renombrar su carpeta, retirarlo
+            activa() && error("hay una tarea en marcha: espera a que termine")
+            accion = String(get(datos, "accion", ""))
+            return json(accion == "nuevo" ? herramienta(() -> Capitulos.nuevo(RAIZ, datos)) :
+                        accion == "renombrar" ? herramienta(() -> Capitulos.renombrar(RAIZ, String(datos["carpeta"]), String(datos["nueva"]);
+                                                                                     aplicar = get(datos, "aplicar", false) === true)) :
+                        accion == "retirar" ? herramienta(() -> Capitulos.retirar(RAIZ, String(datos["carpeta"]))) :
                         error("acción desconocida: $accion"))
         elseif ruta == "/api/indice"                              # guardar el índice y reescribir la portada
             return json(guardar_indice(datos))

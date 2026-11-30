@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escribir</title>
+<style>
+  /* ESCRIBIR: el editor de capítulos (PLAN.md §3, fase 2). El texto del capítulo a la izquierda y, a la derecha, la página
+     tal como la verá el lector (markdeep la dibuja en el navegador: un iframe con el borrador, /vista/…). Por dentro:
+     herramientas/editor/editor.jl (leer, guardar, comprobar) y repositorio.jl (versiones). */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
+          --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; --suave: #f6f8fb; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333;
+         display: flex; flex-direction: column; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .9em; background: #f5f7fa; padding: 0 .25em; border-radius: 3px; }
+  button, select { font-family: inherit; font-size: .88em; padding: .28em .75em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  select { background: #fff; color: var(--acento); max-width: 22em; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.her { background: #fff; color: #334; border-color: #cbd3de; padding: .22em .55em; }
+  button.her:hover, button.sec:hover { background: #eef2f7; }
+  button:disabled { opacity: .45; cursor: default; }
+  /* las barras */
+  .barra { display: flex; gap: .45em; align-items: center; flex-wrap: wrap; padding: .45em 1.2em; border-bottom: 1px solid var(--borde); }
+  .barra.insertar { background: var(--suave); padding-top: .3em; padding-bottom: .3em; }
+  .barra .sep { width: 1px; align-self: stretch; background: var(--borde); margin: 0 .2em; }
+  #estado-guardado { font-size: .85em; }
+  #estado-guardado.cambios { color: var(--ambar); }
+  #estado-guardado.ok { color: var(--ok); }
+  .derecha { margin-left: auto; display: flex; gap: .45em; align-items: center; }
+  /* los menús de insertar */
+  .menu-ins { position: relative; }
+  .desplegable { position: absolute; top: 2.1em; left: 0; background: #fff; border: 1px solid #dde2ea; border-radius: 6px; z-index: 40;
+                 box-shadow: 0 4px 14px rgba(0,0,0,.14); padding: .35em; min-width: 16em; max-height: 22em; overflow: auto; display: none; }
+  .desplegable.abierto { display: block; }
+  .desplegable button { display: block; width: 100%; text-align: left; background: #fff; color: #333; border: none; padding: .3em .5em; }
+  .desplegable button:hover { background: #eef2f7; }
+  .desplegable button small { color: var(--gris); }
+  .desplegable input[type=text] { width: 100%; font-family: inherit; font-size: .9em; padding: .25em .4em; border: 1px solid #ccd; border-radius: 4px; margin-bottom: .3em; }
+  .desplegable label { font-size: .82em; color: var(--gris); display: block; padding: .2em .5em .4em; }
+  .desplegable .vacio { font-size: .85em; color: var(--gris); padding: .4em .5em; }
+  /* el editor y la vista previa */
+  #zona { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  #zona.sin-vista { grid-template-columns: 1fr; }
+  #zona.sin-vista #lado-vista { display: none; }
+  #lado-texto { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--borde); }
+  #texto { flex: 1; width: 100%; border: none; resize: none; outline: none; padding: .8em 1em; font-family: Consolas, 'Courier New', monospace;
+           font-size: 14px; line-height: 1.5; color: #222; tab-size: 4; min-height: 0; }
+  #lado-vista { position: relative; min-height: 0; }
+  #vista { width: 100%; height: 100%; border: none; background: #fff; }
+  #vista-actualizando { position: absolute; top: .4em; right: .8em; font-size: .78em; color: var(--gris); background: rgba(255,255,255,.9);
+                        padding: .1em .5em; border-radius: 4px; display: none; }
+  /* los avisos, bajo el texto */
+  #avisos { border-top: 1px solid var(--borde); max-height: 9em; overflow: auto; font-size: .85em; background: #fff; }
+  #avisos:empty { display: none; }
+  #avisos .av { display: flex; gap: .6em; padding: .25em 1em; cursor: pointer; border-bottom: 1px solid #f2f3f6; }
+  #avisos .av:hover { background: #f4f7fb; }
+  #avisos .av .l { color: var(--gris); white-space: nowrap; min-width: 4.5em; }
+  #avisos .av.error .l { color: var(--rojo); font-weight: bold; }
+  #avisos .av.aviso .l { color: var(--ambar); }
+  #pie { display: flex; gap: 1em; padding: .2em 1em; font-size: .78em; color: var(--gris); border-top: 1px solid var(--borde); background: var(--suave); }
+  /* mensajes y diálogos */
+  #mensajes .aviso { padding: .45em 1.2em; font-size: .9em; }
+  .aviso.ok { background: var(--ok-fondo); color: var(--ok); }
+  .aviso.error { background: var(--rojo-fondo); color: var(--rojo); white-space: pre-wrap; }
+  .aviso.info { background: var(--ambar-fondo); color: #6b4a12; }
+  dialog { border: 1px solid var(--borde); border-radius: 8px; padding: 1.1em 1.3em; max-width: min(46em, 94vw); width: 100%;
+           box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+  dialog::backdrop { background: rgba(20,30,50,.35); }
+  dialog h2 { margin: 0 0 .6em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.3em; }
+  dialog textarea { width: 100%; font-family: inherit; font-size: .95em; padding: .4em .5em; border: 1px solid #ccd; border-radius: 4px; }
+  dialog .botones { display: flex; gap: .6em; justify-content: flex-end; margin-top: .9em; }
+  .versiones { max-height: 50vh; overflow: auto; border: 1px solid var(--borde); border-radius: 6px; }
+  .version { display: flex; gap: .8em; align-items: baseline; padding: .4em .7em; border-bottom: 1px solid #f0f1f4; }
+  .version .f { color: var(--gris); font-size: .85em; white-space: nowrap; }
+  .version .m { flex: 1; font-size: .92em; }
+  pre.antigua { max-height: 50vh; overflow: auto; background: var(--suave); border: 1px solid var(--borde); border-radius: 6px; padding: .6em .8em;
+                font-family: Consolas, monospace; font-size: .8em; white-space: pre-wrap; }
+  /* EDITAR SOBRE LA PÁGINA (prototipo): solo la página; doble clic en un trozo → su texto, encima, en una caja */
+  #zona.modo-pagina { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  #zona.modo-pagina #lado-vista { order: -1; }
+  #zona.modo-pagina #texto { display: none; }
+  #zona.modo-pagina #lado-texto { border-right: none; border-top: 1px solid var(--borde); }
+  .modos { display: inline-flex; }
+  .modos button { background: #fff; color: var(--acento); border-radius: 0; }
+  .modos button:first-child { border-radius: 4px 0 0 4px; }
+  .modos button:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+  .modos button.activo { background: var(--acento); color: #fff; }
+  /* el diálogo de las imágenes */
+  .pestanas { display: flex; gap: .3em; border-bottom: 1px solid var(--borde); margin-bottom: .8em; }
+  .pestanas button { background: #fff; color: var(--acento); border: 1px solid var(--borde); border-bottom: none; border-radius: 4px 4px 0 0; }
+  .pestanas button.activa { background: var(--acento); color: #fff; border-color: var(--acento); }
+  .rejilla { display: grid; grid-template-columns: 9.5em 1fr; gap: .45em .8em; align-items: center; font-size: .92em; }
+  .rejilla label { color: #445; }
+  .rejilla input[type=text], .rejilla select { font-family: inherit; font-size: .95em; padding: .25em .4em; border: 1px solid #ccd;
+                  border-radius: 4px; width: 100%; background: #fff; color: #222; max-width: none; }
+  .rejilla .ancho { grid-column: 1 / -1; }
+  .origenes label { display: block; margin: .15em 0; }
+  #i-previa { max-width: 100%; max-height: 180px; border: 1px solid var(--borde); border-radius: 4px; display: none; margin: .4em 0; }
+  #i-ajena { display: contents; }
+  #i-ajena.oculto > * { display: none; }
+  .existentes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: .6em; max-height: 50vh; overflow: auto; }
+  .existente { border: 1px solid var(--borde); border-radius: 6px; padding: .4em; font-size: .8em; text-align: center; }
+  .existente img { max-width: 100%; height: 6.5em; object-fit: contain; display: block; margin: 0 auto .3em; }
+  .existente .sin { color: var(--rojo); }
+  .solo-pagina { display: none; }
+  body.pagina .solo-pagina { display: inline-block; }
+  body.pagina .solo-texto { display: none; }
+  @media (max-width: 900px) { #zona { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } #lado-texto { border-right: none; border-bottom: 1px solid var(--borde); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Escribir</h1>
+  <script src="/nav.js"></script>
+</header>
+
+<div class="barra">
+  <select id="capitulo" title="El capítulo que se edita"></select>
+  <button id="guardar" disabled title="Guardar el capítulo (Ctrl+S)">Guardar</button>
+  <span id="estado-guardado" class="nota"></span>
+  <span class="modos" role="group" aria-label="Modo de edición">
+    <button data-modo="texto" class="activo" title="El texto completo a la izquierda y la página a la derecha: para escribir y crear páginas">Texto y vista</button><button
+            data-modo="pagina" title="Solo la página: doble clic en un trozo para retocarlo">Sobre la página</button>
+  </span>
+  <button class="sec solo-pagina" id="b-deshacer" disabled title="Deshacer el último cambio hecho sobre la página">↶ Deshacer</button>
+  <span class="nota solo-pagina">Doble clic en un párrafo, un título o un bloque para editarlo.</span>
+  <div class="derecha">
+    <button class="sec" id="b-version" title="Guarda una versión de todo el libro, a la que podrás volver">Guardar versión…</button>
+    <button class="sec" id="b-historial" title="Las versiones guardadas de este capítulo">Historial…</button>
+    <button class="sec solo-texto" id="b-vista" title="Enseñar u ocultar la vista previa">Ocultar la vista previa</button>
+    <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank" title="Cómo se escribe un capítulo">Ayuda ↗</a>
+  </div>
+</div>
+
+<div class="barra insertar" id="insertar">
+  <span class="nota">Insertar:</span>
+  <button class="her" data-ins="seccion" title="Una sección nueva (## Título)">Sección</button>
+  <button class="her" data-ins="negrita" title="Negrita (**texto**)"><b>N</b></button>
+  <button class="her" data-ins="cursiva" title="Cursiva (*texto*)"><i>C</i></button>
+  <button class="her" data-ins="enlace" title="Un enlace [texto](dirección)">Enlace</button>
+  <button class="her" data-ins="formula" title="Una fórmula en LaTeX ($…$)">Fórmula</button>
+  <span class="sep"></span>
+  <div class="menu-ins">
+    <button class="her" data-menu="m-bloque" title="Definición, teorema, ejemplo, ejercicio…">Bloque ▾</button>
+    <div class="desplegable" id="m-bloque"></div>
+  </div>
+  <button class="her" data-ins="codigo" title="Un bloque de Julia que el lector puede ejecutar">Código ejecutable</button>
+  <button class="her" data-ins="margen" title="Una nota al margen, a la altura de esta línea">Nota al margen</button>
+  <button class="her" id="b-imagen" title="Añadir una imagen (se guarda en el capítulo y se apunta en los créditos)">Imagen</button>
+  <div class="menu-ins">
+    <button class="her" data-menu="m-cita" title="Citar una referencia de la bibliografía del libro">Cita ▾</button>
+    <div class="desplegable" id="m-cita"></div>
+  </div>
+  <div class="menu-ins">
+    <button class="her" data-menu="m-ref" title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)">Referencia ▾</button>
+    <div class="desplegable" id="m-ref"></div>
+  </div>
+</div>
+
+<div id="mensajes"></div>
+
+<div id="zona">
+  <div id="lado-texto">
+    <textarea id="texto" spellcheck="true" lang="es" disabled placeholder="Elige un capítulo…"></textarea>
+    <div id="avisos"></div>
+    <div id="pie"><span id="pos">—</span><span id="cuenta"></span></div>
+  </div>
+  <div id="lado-vista">
+    <iframe id="vista" title="Vista previa del capítulo"></iframe>
+    <div id="vista-actualizando">actualizando…</div>
+  </div>
+</div>
+
+<dialog id="d-version">
+  <h2>Guardar una versión</h2>
+  <p class="nota">Guarda TODO el libro tal como está ahora (no solo este capítulo), en este ordenador. Podrás ver cualquier versión
+  y volver a ella desde «Historial». Escribe en unas palabras qué has cambiado:</p>
+  <textarea id="v-mensaje" rows="3" placeholder="p. ej. «Primer borrador de la sección de ejemplos»"></textarea>
+  <div id="v-aviso"></div>
+  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="v-guardar">Guardar la versión</button></div>
+</dialog>
+
+<dialog id="d-imagen">
+  <h2>Añadir una imagen</h2>
+  <div class="pestanas"><button data-p="nueva" class="activa">Subir una nueva</button><button data-p="existentes">Ya en este capítulo</button></div>
+  <div id="p-nueva">
+    <div class="rejilla">
+      <label for="i-fichero">Imagen</label><input type="file" id="i-fichero" accept=".png,.jpg,.jpeg,.gif,.webp,.svg,image/png,image/jpeg,image/gif,image/webp,image/svg+xml">
+      <span></span><img id="i-previa" alt="">
+      <label for="i-nombre">Nombre del fichero</label><input type="text" id="i-nombre" placeholder="se pone solo al elegir la imagen">
+      <label for="i-leyenda">Leyenda</label><input type="text" id="i-leyenda" placeholder="el texto que irá debajo (y que leen los lectores de pantalla)">
+      <label for="i-ancho">Tamaño</label>
+      <select id="i-ancho"><option value="">el suyo</option><option>25%</option><option>40%</option><option selected>60%</option><option>80%</option><option>100%</option></select>
+      <label>¿De quién es?</label>
+      <div class="origenes">
+        <label><input type="radio" name="i-origen" value="propia" checked> La he hecho yo</label>
+        <label><input type="radio" name="i-origen" value="ajena_libre"> De otra persona, con licencia libre (Creative Commons, dominio público…)</label>
+        <label><input type="radio" name="i-origen" value="ajena"> De otra persona, con su permiso</label>
+      </div>
+      <div id="i-ajena" class="oculto">
+        <label for="i-autor">Autor</label><input type="text" id="i-autor" placeholder="quién la hizo">
+        <label for="i-fuente">De dónde sale</label><input type="text" id="i-fuente" placeholder="su dirección (p. ej. la página de Wikimedia Commons) o la referencia">
+        <label for="i-licencia">Licencia</label><input type="text" id="i-licencia" list="licencias" placeholder="p. ej. CC BY-SA 4.0">
+      </div>
+      <label for="i-tipo">Tipo</label>
+      <select id="i-tipo"><option value="figura_libro">figura</option><option value="diagrama">diagrama</option><option value="grafica">gráfica</option>
+        <option value="foto">foto</option><option value="ilustracion">ilustración</option><option value="infografia">infografía</option>
+        <option value="captura">captura de pantalla</option><option value="retrato">retrato</option><option value="logo">logotipo</option>
+        <option value="animacion">animación</option><option value="otro">otro</option></select>
+      <label for="i-nota">Nota</label><input type="text" id="i-nota" placeholder="(opcional; para ti: no se publica)">
+    </div>
+    <datalist id="licencias"><option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>CC BY-NC-SA 4.0</option><option>CC0 1.0</option>
+      <option>Dominio público</option><option>Con permiso del autor</option></datalist>
+    <p class="nota">Se guarda en la carpeta <code>img/</code> del capítulo y se apunta en el registro de créditos de las imágenes
+    (página <a href="/imagenes" target="_blank">Imágenes</a>), que el libro publica.</p>
+  </div>
+  <div id="p-existentes" style="display:none"><div class="existentes" id="i-lista"></div></div>
+  <div id="i-aviso"></div>
+  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="i-anadir">Añadir e insertar</button></div>
+</dialog>
+
+<dialog id="d-historial">
+  <h2 id="h-titulo">Historial del capítulo</h2>
+  <div id="h-cuerpo"></div>
+  <div class="botones" id="h-botones"><button class="sec" data-cerrar>Cerrar</button></div>
+</dialog>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)})
+  .then(r => r.json()).then(d => { if (d && d.error) throw new Error(d.error); return d; });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const mensaje = (tipo, html) => { $('mensajes').innerHTML = html ? `<div class="aviso ${tipo}">${html}</div>` : ''; };
+
+const texto = $('texto'), vista = $('vista');
+let CAP = null;            // la carpeta del capítulo abierto
+let HUELLA = '';           // la del fichero cuando se abrió o se guardó (para no pisar cambios de fuera)
+let GUARDADO = '';         // el texto tal como está en el fichero
+let AYUDAS = {etiquetas: [], referencias: []};
+let relojVista = null;
+
+// ── Los capítulos ─────────────────────────────────────────────────────────────────────────────────────────────────────
+function cargarCapitulos() {
+  return api('indice').then(d => {
+    const sel = $('capitulo');
+    let html = '';
+    for (const p of d.indice.partes) {
+      html += `<optgroup label="${esc(p.titulo)}">` +
+              p.capitulos.map(c => `<option value="${esc(c.carpeta)}">${esc(c.titulo || c.carpeta)}</option>`).join('') + '</optgroup>';
+    }
+    if (d.sueltas && d.sueltas.length)
+      html += `<optgroup label="Fuera del índice">` +
+              d.sueltas.map(c => `<option value="${esc(c)}">${esc(d.carpetas[c] || c)}</option>`).join('') + '</optgroup>';
+    sel.innerHTML = html;
+    const pedido = new URLSearchParams(location.search).get('capitulo');
+    const primero = sel.options.length ? sel.options[0].value : null;
+    const elegido = pedido && [...sel.options].some(o => o.value === pedido) ? pedido : primero;
+    if (elegido) abrir(elegido);
+    else mensaje('info', 'Este libro no tiene capítulos todavía (cada uno es una carpeta de <code>Temas/</code>).');
+  });
+}
+$('capitulo').addEventListener('change', e => {
+  if (hayCambios() && !confirm('Hay cambios sin guardar en este capítulo. ¿Cambiar de capítulo y perderlos?')) {
+    e.target.value = CAP; return;
+  }
+  abrir(e.target.value);
+});
+
+function abrir(carpeta) {
+  mensaje('', '');
+  texto.disabled = true;
+  return api('capitulo?carpeta=' + encodeURIComponent(carpeta)).then(d => {
+    CAP = carpeta; HUELLA = d.huella; GUARDADO = d.texto; AYUDAS = d.ayudas;
+    $('capitulo').value = carpeta;
+    history.replaceState(null, '', '/escribir?capitulo=' + encodeURIComponent(carpeta));
+    texto.value = d.texto; texto.disabled = false;
+    texto.setSelectionRange(0, 0); texto.scrollTop = 0;
+    pintarAvisos(d.avisos); marcarEstado(); posicion();
+    altura = 0; seccionVista = null; DESHACER.length = 0; $('b-deshacer').disabled = true;
+    vista.src = urlVista();
+  }).catch(e => mensaje('error', esc(e.message)));
+}
+
+// ── Guardar ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+const hayCambios = () => CAP !== null && texto.value !== GUARDADO;
+function marcarEstado(txt, clase) {
+  const e = $('estado-guardado');
+  $('guardar').disabled = !hayCambios();
+  if (txt) { e.textContent = txt; e.className = 'nota ' + (clase || ''); return; }
+  e.textContent = hayCambios() ? 'Cambios sin guardar' : (CAP ? 'Guardado' : '');
+  e.className = 'nota ' + (hayCambios() ? 'cambios' : 'ok');
+}
+function guardar(forzar) {
+  if (!hayCambios()) return Promise.resolve(true);
+  const enviado = texto.value;
+  marcarEstado('Guardando…');
+  return api('capitulo', {accion: 'guardar', carpeta: CAP, texto: enviado, huella: HUELLA, forzar: !!forzar}).then(r => {
+    HUELLA = r.huella; GUARDADO = enviado;
+    pintarAvisos(r.avisos); marcarEstado();
+    const errores = r.avisos.filter(a => a.tipo === 'error').length;
+    mensaje(errores ? 'info' : '', errores ? `Guardado, pero hay ${errores} error${errores > 1 ? 'es' : ''} que conviene arreglar (abajo, bajo el texto).` : '');
+    recargarVista();
+    return true;
+  }).catch(e => {
+    marcarEstado();
+    if (e.message.startsWith('CAMBIADO FUERA')) {
+      if (confirm('Este capítulo se ha cambiado FUERA del editor (otro programa) desde que lo abriste.\n\n' +
+                  'Aceptar: guardar lo tuyo encima (se pierde lo de fuera, salvo que esté en una versión guardada).\n' +
+                  'Cancelar: no guardar (copia tu texto, vuelve a abrir el capítulo y pégalo donde toque).')) return guardar(true);
+      mensaje('error', 'No se ha guardado: el capítulo cambió fuera del editor.');
+      return false;
+    }
+    mensaje('error', esc(e.message));
+    return false;
+  });
+}
+$('guardar').onclick = () => guardar();
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); guardar(); }
+});
+window.addEventListener('beforeunload', e => { if (hayCambios()) { e.preventDefault(); e.returnValue = ''; } });
+
+// ── La vista previa (y los avisos) mientras se escribe ───────────────────────────────────────────────────────────────
+texto.addEventListener('input', () => {
+  marcarEstado();
+  clearTimeout(relojVista);
+  relojVista = setTimeout(enviarBorrador, 900);
+});
+function enviarBorrador() {
+  if (!CAP) return;
+  $('vista-actualizando').style.display = 'block';
+  api('capitulo', {accion: 'borrador', carpeta: CAP, texto: texto.value}).then(r => {
+    pintarAvisos(r.avisos); AYUDAS = r.ayudas;
+    recargarVista();
+  }).catch(e => { $('vista-actualizando').style.display = 'none'; mensaje('error', esc(e.message)); });
+}
+// La vista SIGUE AL CURSOR: al recargar, si se está escribiendo en otra sección que la vez anterior, va a esa sección;
+// si es la misma, vuelve a donde estaba (por si se ha desplazado a mano). Markdeep tarda un poco en dibujar: se insiste.
+let altura = 0, seccionVista = null;
+function seccionDelCursor() {
+  const lineas = texto.value.slice(0, texto.selectionStart).split('\n');
+  let valla = false, titulo = null;
+  for (const l of lineas) {
+    if (/^\s*(~{3,}|`{3,})/.test(l)) valla = !valla;
+    const m = !valla && l.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
+    if (m) titulo = m[1].replace(/[*_`$]/g, '').trim().toLowerCase();
+  }
+  return titulo;
+}
+function irASeccion(titulo) {
+  const d = vista.contentDocument;
+  const h = [...d.querySelectorAll('h1, h2, h3, h4, h5, h6')].find(x => x.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === titulo);
+  if (!h) return false;
+  vista.contentWindow.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + vista.contentWindow.scrollY - 20));
+  return true;
+}
+function recargarVista() {
+  try { altura = vista.contentWindow.scrollY || 0; vista.contentWindow.location.reload(); }
+  catch (e) { vista.src = vista.src; }
+}
+vista.addEventListener('load', () => {
+  $('vista-actualizando').style.display = 'none';
+  if (MODO === 'pagina') instalarPagina();
+  const y = altura, s = seccionDelCursor(), otra = MODO === 'texto' && s !== null && s !== seccionVista;
+  seccionVista = s;
+  [150, 500, 1000, 1800].forEach(t => setTimeout(() => {
+    try {
+      if (otra && irASeccion(s)) return;
+      if (y && Math.abs(vista.contentWindow.scrollY - y) > 5) vista.contentWindow.scrollTo(0, y);
+    } catch (e) {}
+  }, t));
+});
+$('b-vista').onclick = () => {
+  const z = $('zona'); z.classList.toggle('sin-vista');
+  $('b-vista').textContent = z.classList.contains('sin-vista') ? 'Enseñar la vista previa' : 'Ocultar la vista previa';
+};
+
+function pintarAvisos(avisos) {
+  $('avisos').innerHTML = (avisos || []).map(a =>
+    `<div class="av ${a.tipo}" data-linea="${a.linea}" title="Ir a la línea ${a.linea}"><span class="l">línea ${a.linea}</span><span>${esc(a.mensaje)}</span></div>`).join('');
+}
+$('avisos').addEventListener('click', e => {
+  const a = e.target.closest('.av'); if (!a) return;
+  MODO === 'pagina' ? abrirLinea(+a.dataset.linea) : irALinea(+a.dataset.linea);
+});
+
+// ── Posición del cursor e ir a una línea ─────────────────────────────────────────────────────────────────────────────
+function posicion() {
+  const antes = texto.value.slice(0, texto.selectionStart);
+  const linea = antes.split('\n').length;
+  $('pos').textContent = CAP ? `Línea ${linea}, columna ${antes.length - antes.lastIndexOf('\n')}` : '—';
+  const palabras = (texto.value.match(/[\p{L}\p{N}]+/gu) || []).length;
+  $('cuenta').textContent = CAP ? `${palabras.toLocaleString('es')} palabras` : '';
+}
+['keyup', 'click', 'input'].forEach(ev => texto.addEventListener(ev, posicion));
+function irALinea(n) {
+  const lineas = texto.value.split('\n');
+  const inicio = lineas.slice(0, n - 1).reduce((s, l) => s + l.length + 1, 0);
+  texto.focus();
+  texto.setSelectionRange(inicio, inicio + (lineas[n - 1] || '').length);
+  // (la altura hasta esa línea, con un clon del área de texto: con líneas largas partidas no basta contar líneas)
+  const clon = texto.cloneNode();
+  Object.assign(clon.style, {position: 'absolute', visibility: 'hidden', height: '0', width: texto.clientWidth + 'px', flex: 'none'});
+  clon.value = texto.value.slice(0, inicio);
+  document.body.append(clon);
+  texto.scrollTop = Math.max(0, clon.scrollHeight - texto.clientHeight / 3);
+  clon.remove();
+  posicion();
+}
+
+// ── Insertar ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+// (con execCommand, para que Ctrl+Z deshaga también lo insertado; si el navegador no lo tiene, setRangeText)
+// (en «Editar sobre la página», todo esto actúa sobre la caja del trozo abierto: campo())
+const campo = () => TROZO ? TROZO.area : texto;
+function poner(txt, selDesde, selHasta) {
+  const el = campo();
+  el.focus();
+  const ini = el.selectionStart;
+  if (!el.ownerDocument.execCommand('insertText', false, txt)) {
+    el.setRangeText(txt, el.selectionStart, el.selectionEnd, 'end');
+    el.dispatchEvent(new Event('input'));
+  }
+  if (selDesde !== undefined) el.setSelectionRange(ini + selDesde, ini + (selHasta ?? selDesde));
+}
+const seleccion = () => { const el = campo(); return el.value.slice(el.selectionStart, el.selectionEnd); };
+// (un bloque va en líneas propias: si el cursor está a mitad de línea, se empieza en la siguiente)
+function enLineaPropia(bloque, selDesde, selHasta) {
+  const el = campo(), v = el.value, i = el.selectionStart;
+  let antes = '';
+  if (i > 0 && v[i - 1] !== '\n') antes = '\n\n';
+  else if (i > 1 && v[i - 2] !== '\n') antes = '\n';
+  const despues = v[el.selectionEnd] === undefined || v.slice(el.selectionEnd, el.selectionEnd + 2) === '\n\n' ? '\n' : '\n\n';
+  poner(antes + bloque + despues, antes.length + selDesde, antes.length + (selHasta ?? selDesde));
+}
+const BLOQUES = [
+  ['def', 'Definición'], ['teorema', 'Teorema'], ['alg', 'Algoritmo'], ['ejemplo', 'Ejemplo'], ['ejercicio', 'Ejercicio'],
+  ['demo', 'Demostración'], ['note', 'Nota'], ['warn', 'Advertencia'], ['att', 'Atención'], ['avanzado', 'Avanzado'],
+  ['code', 'Código (listado)'], ['side', 'Nota al margen (bloque)'],
+];
+$('m-bloque').innerHTML = `<label><input type="checkbox" id="numerar" checked> numerado («Definición 3»)</label>` +
+  BLOQUES.map(([t, n]) => `<button data-bloque="${t}">${n} <small>!!!${t}</small></button>`).join('');
+$('m-bloque').addEventListener('click', e => {
+  const b = e.target.closest('button[data-bloque]'); if (!b) return;
+  const tipo = b.dataset.bloque, num = $('numerar').checked;
+  const dentro = seleccion() || 'Escribe aquí el contenido (con su sangría de 4 espacios).';
+  const cuerpo = dentro.split('\n').map(l => l ? '    ' + l : l).join('\n');
+  const cab = `!!!${tipo}:${num ? '# ' : ' '}`;
+  const titulo = 'Título';
+  enLineaPropia(cab + titulo + '\n' + cuerpo, cab.length, cab.length + titulo.length);
+  cerrarMenus();
+});
+const INSERTAR = {
+  seccion: () => enLineaPropia('## Título de la sección', 3, 23),
+  negrita: () => { const s = seleccion() || 'texto'; poner(`**${s}**`, 2, 2 + s.length); },
+  cursiva: () => { const s = seleccion() || 'texto'; poner(`*${s}*`, 1, 1 + s.length); },
+  enlace: () => { const s = seleccion() || 'texto del enlace'; poner(`[${s}](https://)`, s.length + 3, s.length + 11); },
+  formula: () => { const s = seleccion() || 'x^2'; poner(`$${s}$`, 1, 1 + s.length); },
+  codigo: () => { const s = seleccion() || '# tu código de Julia'; enLineaPropia('~~~~ Julia live\n' + s + '\n~~~~', 16, 16 + s.length); },
+  margen: () => { const s = 'el texto de la nota'; poner(` ^[${s}]`, 3, 3 + s.length); },
+};
+const sinTrozo = () => MODO === 'pagina' && !TROZO &&
+  (mensaje('info', 'Haz doble clic en un trozo de la página para editarlo: los botones insertan en él.'), true);
+document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (CAP && !sinTrozo()) INSERTAR[b.dataset.ins](); });
+
+// los menús (bloque, cita, referencia): se abren con su botón y se cierran al pulsar fuera o con Esc
+function cerrarMenus() { document.querySelectorAll('.desplegable.abierto').forEach(m => m.classList.remove('abierto')); }
+document.querySelectorAll('[data-menu]').forEach(b => b.onclick = e => {
+  e.stopPropagation();
+  if (!CAP || sinTrozo()) return;
+  const m = $(b.dataset.menu), abierto = m.classList.contains('abierto');
+  cerrarMenus();
+  if (abierto) return;
+  if (m.id === 'm-cita') pintarCitas('');
+  if (m.id === 'm-ref') pintarEtiquetas();
+  m.classList.add('abierto');
+  const q = m.querySelector('input[type=text]'); if (q) q.focus();
+});
+document.addEventListener('click', e => { if (!e.target.closest('.desplegable')) cerrarMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenus(); });
+
+function pintarCitas(filtro) {
+  const m = $('m-cita');
+  if (!AYUDAS.referencias.length) {
+    m.innerHTML = `<div class="vacio">El libro aún no tiene referencias: se añaden en <a href="/referencias">Referencias</a> (pegando su BibTeX o su DOI).</div>`;
+    return;
+  }
+  if (!m.querySelector('input')) {
+    m.innerHTML = `<input type="text" placeholder="Buscar por autor, año o título…"><div class="lista"></div>`;
+    m.querySelector('input').addEventListener('input', e => pintarCitas(e.target.value));
+  }
+  const f = filtro.toLowerCase();
+  const lista = AYUDAS.referencias.filter(r => !f || (r.id + ' ' + r.texto).toLowerCase().includes(f)).slice(0, 60);
+  m.querySelector('.lista').innerHTML = lista.length ? lista.map(r =>
+    `<button data-id="${esc(r.id)}">${esc(r.texto)} <small>@${esc(r.id)}</small></button>`).join('') : '<div class="vacio">Ninguna coincide.</div>';
+}
+$('m-cita').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  e.stopPropagation(); poner(`[@${b.dataset.id}]`); cerrarMenus();
+});
+const NOMBRE_TIPO = Object.fromEntries(BLOQUES);
+function pintarEtiquetas() {
+  const m = $('m-ref');
+  m.innerHTML = AYUDAS.etiquetas.length ? AYUDAS.etiquetas.map(e =>
+    `<button data-etiqueta="${esc(e.etiqueta)}">${esc(NOMBRE_TIPO[e.tipo] || e.tipo)}: ${esc(e.titulo || e.etiqueta)} <small>#${esc(e.etiqueta)}</small></button>`).join('') :
+    `<div class="vacio">Este capítulo no tiene aún bloques con etiqueta. Para citar uno, ponle una al crearlo: <code>!!!def:#mi-etiqueta Título</code>.</div>`;
+}
+$('m-ref').addEventListener('click', e => {
+  const b = e.target.closest('button[data-etiqueta]'); if (!b) return;
+  e.stopPropagation(); poner(`[[#${b.dataset.etiqueta}]]`); cerrarMenus();
+});
+
+// Tabulador: sangra (y Mayús+Tab quita sangría) la línea o las líneas elegidas, de 4 en 4 espacios
+function sangrar(e) {
+  if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
+  e.preventDefault();
+  const el = campo(), v = el.value, a = el.selectionStart, b = el.selectionEnd;
+  if (a === b && !e.shiftKey) { poner('    '); return; }
+  const ini = v.lastIndexOf('\n', a - 1) + 1;
+  const fin = b > a && v[b - 1] === '\n' ? b - 1 : (v.indexOf('\n', b) < 0 ? v.length : v.indexOf('\n', b));
+  const bloque = v.slice(ini, fin);
+  const nuevo = e.shiftKey ? bloque.replace(/^ {1,4}/gm, '') : bloque.replace(/^(?=.)/gm, '    ');
+  el.setSelectionRange(ini, fin);
+  poner(nuevo, 0, nuevo.length);
+}
+texto.addEventListener('keydown', sangrar);
+
+// ── EDITAR SOBRE LA PÁGINA (prototipo) ────────────────────────────────────────────────────────────────────────────────
+// Solo se ve la página. La vista se pide con ?marcas=1: cada bloque lleva una marca invisible <span data-l="N"> con su
+// primera línea en el texto (herramientas/editor/editor.jl, marcar). Doble clic → la marca anterior a lo pulsado da el
+// TROZO: sus líneas, hasta la marca siguiente. Su texto aparece encima, en una caja; al pulsar fuera (o Ctrl+Intro) se
+// pone en el texto del capítulo y la página se vuelve a dibujar; Esc lo descarta. El texto completo sigue siendo el del
+// área de texto (oculta): guardar, versiones y avisos funcionan igual.
+let MODO = 'texto', TROZO = null;
+const DESHACER = [];
+const urlVista = () => '/vista/Temas/' + encodeURIComponent(CAP) + '/index.html' + (MODO === 'pagina' ? '?marcas=1' : '');
+// Los dos modos: «Texto y vista» (para escribir y crear páginas) y «Sobre la página» (para retocar)
+function ponerModo(nuevo) {
+  if (nuevo === MODO) return;
+  if (TROZO) cerrarTrozo(true);
+  MODO = nuevo;
+  document.body.classList.toggle('pagina', MODO === 'pagina');
+  $('zona').classList.toggle('modo-pagina', MODO === 'pagina');
+  $('zona').classList.remove('sin-vista'); $('b-vista').textContent = 'Ocultar la vista previa';
+  document.querySelectorAll('.modos button').forEach(b => b.classList.toggle('activo', b.dataset.modo === MODO));
+  try { localStorage.setItem('escribir.modo', MODO); } catch (e) {}
+  if (!CAP) return;
+  try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}
+  vista.src = urlVista();
+}
+document.querySelectorAll('.modos button').forEach(b => b.onclick = () => ponerModo(b.dataset.modo));
+$('b-deshacer').onclick = () => {
+  if (!DESHACER.length) return;
+  texto.value = DESHACER.pop();
+  $('b-deshacer').disabled = !DESHACER.length;
+  cambiadoSobrePagina();
+};
+function cambiadoSobrePagina() {
+  marcarEstado(); posicion();
+  clearTimeout(relojVista);
+  enviarBorrador();
+}
+
+// Lo que se pone en la página dibujada: el estilo de la caja y quién atiende al doble clic
+function instalarPagina() {
+  TROZO = null;
+  const d = vista.contentDocument;
+  if (!d || d.getElementById('estilo-trozo')) return;
+  const st = d.createElement('style');
+  st.id = 'estilo-trozo';
+  st.textContent = `
+    .trozo-caja { position: absolute; z-index: 9999; background: #fffdf3; border: 2px solid #1d3a5f; border-radius: 6px;
+                  box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 0; }
+    .trozo-caja textarea { display: block; width: 100%; border: none; outline: none; resize: none; background: transparent;
+                  font: 14px/1.5 Consolas, 'Courier New', monospace; color: #222; padding: .6em .8em; tab-size: 4; overflow: hidden; }
+    .trozo-caja .trozo-ayuda { font: 12px Georgia, serif; color: #667; padding: .25em .8em; border-top: 1px solid #e6e1cc;
+                  display: flex; gap: 1em; background: #faf6e4; border-radius: 0 0 6px 6px; }
+    .trozo-oculto { visibility: hidden; }
+    span[data-l] { display: inline; }`;
+  d.head.append(st);
+  d.addEventListener('dblclick', e => {
+    if (TROZO && TROZO.caja.contains(e.target)) return;
+    e.preventDefault();
+    const m = marcaEn(e.target);
+    if (m) abrirTrozo(m);
+  });
+  // (pulsar fuera de la caja la aplica)
+  d.addEventListener('mousedown', e => { if (TROZO && !TROZO.caja.contains(e.target)) cerrarTrozo(true); });
+  d.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (TROZO) cerrarTrozo(true); guardar(); }
+  });
+}
+
+// Las marcas de la página, sin las copias que hace markdeep en su índice de contenidos (los títulos llevan la suya)
+const marcasDe = () => [...vista.contentDocument.querySelectorAll('span[data-l]')].filter(m => !m.closest('[class*="TOC"]'));
+// La marca del trozo pulsado: la primera DENTRO de lo pulsado (un párrafo lleva la suya al principio) o, si no hay, la
+// última ANTES de ello, en el orden del documento
+function marcaEn(objetivo) {
+  const marcas = marcasDe();
+  let antes = null;
+  for (const m of marcas) {
+    const pos = objetivo.compareDocumentPosition(m);
+    if (pos & Node.DOCUMENT_POSITION_CONTAINED_BY) return m;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) antes = m;
+  }
+  return antes;
+}
+// Las líneas del trozo que empieza en la línea l: hasta la marca siguiente (sin las líneas en blanco del final)
+function rangoDe(l) {
+  const lineas = texto.value.split('\n');
+  const sig = marcasDe().map(m => +m.dataset.l).filter(x => x > l).sort((a, b) => a - b)[0];
+  let fin = sig ? sig - 1 : lineas.length;
+  while (fin > l && !lineas[fin - 1].trim()) fin--;
+  return [l, fin];
+}
+// Lo que se tapa con la caja: el elemento del bloque al que pertenece la marca (la lista entera, el bloque !!! entero)
+function elementoDe(m) {
+  return m.closest('.admonition') || m.closest('ul, ol') || m.closest('p, h1, h2, h3, h4, h5, h6, blockquote, table, li') || m.parentElement;
+}
+function abrirTrozo(m) {
+  if (TROZO) cerrarTrozo(true);
+  const d = vista.contentDocument, w = vista.contentWindow;
+  const [a, b] = rangoDe(+m.dataset.l);
+  const original = texto.value.split('\n').slice(a - 1, b).join('\n');
+  const el = elementoDe(m), r = el.getBoundingClientRect();
+  const caja = d.createElement('div');
+  caja.className = 'trozo-caja';
+  const ancho = Math.max(r.width, Math.min(640, d.documentElement.clientWidth - 40));
+  const izq = Math.max(10, Math.min(r.left + w.scrollX, d.documentElement.clientWidth - ancho - 10));
+  Object.assign(caja.style, {top: (r.top + w.scrollY - 6) + 'px', left: izq + 'px', width: ancho + 'px'});
+  caja.innerHTML = `<textarea spellcheck="true" lang="es"></textarea>
+    <div class="trozo-ayuda"><span>líneas ${a}–${b}</span><span>Clic fuera o Ctrl+Intro: aplicar · Esc: descartar</span></div>`;
+  const area = caja.querySelector('textarea');
+  area.value = original;
+  d.body.append(caja);
+  const ajustar = () => { area.style.height = 'auto'; area.style.height = Math.max(area.scrollHeight, 40) + 'px'; };
+  area.addEventListener('input', ajustar);
+  area.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); cerrarTrozo(false); }
+    else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cerrarTrozo(true); }
+    else sangrar(e);
+  });
+  el.classList.add('trozo-oculto');
+  TROZO = {caja, area, a, b, original, el};
+  ajustar();
+  area.focus();
+  area.setSelectionRange(0, 0);
+  // (el cursor del texto completo, al principio del trozo: si se vuelve al texto, se está ahí)
+  const ini = texto.value.split('\n').slice(0, a - 1).reduce((s, l) => s + l.length + 1, 0);
+  texto.setSelectionRange(ini, ini);
+}
+function cerrarTrozo(aplicar) {
+  const t = TROZO;
+  if (!t) return;
+  TROZO = null;
+  t.caja.remove();
+  t.el.classList.remove('trozo-oculto');
+  if (!aplicar || t.area.value === t.original) return;
+  const lineas = texto.value.split('\n');
+  DESHACER.push(texto.value);
+  $('b-deshacer').disabled = false;
+  lineas.splice(t.a - 1, t.b - t.a + 1, ...t.area.value.split('\n'));
+  texto.value = lineas.join('\n');
+  try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}
+  cambiadoSobrePagina();
+}
+// Desde un aviso: el trozo que contiene esa línea
+function abrirLinea(n) {
+  const marcas = marcasDe().filter(m => +m.dataset.l <= n)
+    .sort((x, y) => +x.dataset.l - +y.dataset.l);
+  const m = marcas[marcas.length - 1];
+  if (!m) return;
+  elementoDe(m).scrollIntoView({block: 'center'});
+  abrirTrozo(m);
+}
+try { if (localStorage.getItem('escribir.modo') === 'pagina') ponerModo('pagina'); } catch (e) {}
+
+// ── Imágenes: subir una nueva (al img/ del capítulo y a los créditos) o insertar una que ya tiene ─────────────────────
+const textoImagen = (relativa, leyenda, ancho) => `![${leyenda}](${relativa}${ancho ? ' width=' + ancho : ''})`;
+let PESTANA = 'nueva', DATOS_IMAGEN = null;
+$('b-imagen').onclick = () => {
+  if (!CAP || sinTrozo()) return;
+  $('i-aviso').innerHTML = '';
+  $('i-fichero').value = ''; $('i-previa').style.display = 'none'; DATOS_IMAGEN = null;
+  ['i-nombre', 'i-leyenda', 'i-autor', 'i-fuente', 'i-licencia', 'i-nota'].forEach(id => $(id).value = '');
+  pestana('nueva');
+  $('d-imagen').showModal();
+};
+function pestana(p) {
+  PESTANA = p;
+  document.querySelectorAll('.pestanas button').forEach(b => b.classList.toggle('activa', b.dataset.p === p));
+  $('p-nueva').style.display = p === 'nueva' ? '' : 'none';
+  $('p-existentes').style.display = p === 'existentes' ? '' : 'none';
+  $('i-anadir').style.display = p === 'nueva' ? '' : 'none';
+  if (p === 'existentes') {
+    $('i-lista').innerHTML = '<p class="nota">Cargando…</p>';
+    api('imagenes_capitulo?carpeta=' + encodeURIComponent(CAP)).then(lista => {
+      $('i-lista').innerHTML = lista.length ? lista.map(i => `<div class="existente">
+          <img src="/vista/Temas/${encodeURIComponent(CAP)}/img/${encodeURIComponent(i.nombre)}" alt="">
+          <div>${esc(i.nombre)}</div>${i.registrada ? '' : '<div class="sin" title="No está en el registro de créditos: complétala en la página Imágenes">sin créditos</div>'}
+          <button class="sec" data-relativa="${esc(i.relativa)}">Insertar</button></div>`).join('') :
+        '<p class="nota">Este capítulo no tiene aún imágenes en su carpeta <code>img/</code>.</p>';
+    }).catch(e => { $('i-lista').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
+  }
+}
+document.querySelectorAll('.pestanas button').forEach(b => b.onclick = () => pestana(b.dataset.p));
+$('i-lista').addEventListener('click', e => {
+  const b = e.target.closest('button[data-relativa]'); if (!b) return;
+  $('d-imagen').close();
+  const t = textoImagen(b.dataset.relativa, 'Leyenda', $('i-ancho').value);
+  enLineaPropia(t, 2, 9);
+});
+document.querySelectorAll('input[name=i-origen]').forEach(r => r.onchange = () =>
+  $('i-ajena').classList.toggle('oculto', document.querySelector('input[name=i-origen]:checked').value === 'propia'));
+$('i-fichero').onchange = () => {
+  const f = $('i-fichero').files[0];
+  DATOS_IMAGEN = null;
+  if (!f) return;
+  if (f.size > 15 * 1024 * 1024) { $('i-aviso').innerHTML = '<div class="aviso error">La imagen pasa de 15 MB: redúcela antes de añadirla.</div>'; return; }
+  $('i-aviso').innerHTML = '';
+  if (!$('i-nombre').value) $('i-nombre').value = f.name;
+  const lector = new FileReader();
+  lector.onload = () => {
+    DATOS_IMAGEN = String(lector.result).replace(/^data:[^,]*,/, '');
+    $('i-previa').src = lector.result; $('i-previa').style.display = 'block';
+  };
+  lector.readAsDataURL(f);
+};
+$('i-anadir').onclick = () => {
+  const aviso = t => { $('i-aviso').innerHTML = `<div class="aviso error">${esc(t)}</div>`; };
+  if (!DATOS_IMAGEN) return aviso('Elige primero la imagen.');
+  const origen = document.querySelector('input[name=i-origen]:checked').value;
+  const d = {carpeta: CAP, nombre: $('i-nombre').value.trim() || $('i-fichero').files[0].name, datos: DATOS_IMAGEN, origen,
+             tipo: $('i-tipo').value, autor: $('i-autor').value, fuente: $('i-fuente').value, licencia: $('i-licencia').value, nota: $('i-nota').value};
+  if (origen !== 'propia' && (!d.autor.trim() || !d.fuente.trim() || !d.licencia.trim()))
+    return aviso('Una imagen de otra persona necesita su autor, de dónde sale y su licencia: así se le atribuye en el libro.');
+  $('i-anadir').disabled = true;
+  api('imagen_subir', d).then(r => {
+    $('d-imagen').close();
+    const leyenda = $('i-leyenda').value.trim();
+    // (sola en su párrafo: markdeep la convierte en una figura con su leyenda debajo)
+    enLineaPropia(textoImagen(r.relativa, leyenda, $('i-ancho').value), 2, 2 + leyenda.length);
+    if (!leyenda) mensaje('info', 'Imagen añadida sin leyenda: conviene ponerle una (el texto entre los corchetes), que es también lo que leen los lectores de pantalla.');
+    else mensaje('ok', `Imagen añadida (<code>${esc(r.ruta)}</code>) y apuntada en los créditos.`);
+  }).catch(e => aviso(e.message)).finally(() => { $('i-anadir').disabled = false; });
+};
+
+// ── Versiones ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+document.querySelectorAll('dialog [data-cerrar]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('b-version').onclick = () => {
+  $('v-aviso').innerHTML = '';
+  $('v-mensaje').value = '';
+  $('d-version').showModal();
+  $('v-mensaje').focus();
+};
+$('v-guardar').onclick = async () => {
+  const m = $('v-mensaje').value.trim();
+  if (!m) { $('v-aviso').innerHTML = '<div class="aviso error">Escribe en unas palabras qué has cambiado.</div>'; return; }
+  $('v-guardar').disabled = true;
+  try {
+    if (hayCambios() && !(await guardar())) throw new Error('No se ha podido guardar el capítulo: la versión no se guarda.');
+    const r = await api('version', {mensaje: m});
+    $('d-version').close();
+    mensaje('ok', `Versión guardada (${r.ficheros} fichero${r.ficheros > 1 ? 's' : ''}). Puedes volver a ella desde «Historial».`);
+  } catch (e) {
+    $('v-aviso').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`;
+  } finally { $('v-guardar').disabled = false; }
+};
+
+$('b-historial').onclick = () => {
+  if (!CAP) return;
+  $('h-titulo').textContent = 'Historial: ' + ($('capitulo').selectedOptions[0] || {}).textContent;
+  $('h-cuerpo').innerHTML = '<p class="nota">Cargando…</p>';
+  $('h-botones').innerHTML = '<button class="sec" data-cerrar>Cerrar</button>';
+  $('h-botones').querySelector('[data-cerrar]').onclick = () => $('d-historial').close();
+  $('d-historial').showModal();
+  api('historial?carpeta=' + encodeURIComponent(CAP)).then(vs => {
+    $('h-cuerpo').innerHTML = vs.length ?
+      `<p class="nota">Las versiones guardadas en las que cambió este capítulo, de la más reciente a la más antigua.</p><div class="versiones">` +
+      vs.map(v => `<div class="version"><span class="f">${esc(v.fecha)}</span><span class="m">${esc(v.mensaje)}</span>
+        <button class="sec" data-commit="${esc(v.commit)}">Ver</button></div>`).join('') + '</div>' :
+      '<p class="nota">Este capítulo no está aún en ninguna versión guardada (o el libro no tiene git).</p>';
+  }).catch(e => { $('h-cuerpo').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
+};
+$('h-cuerpo').addEventListener('click', e => {
+  const b = e.target.closest('button[data-commit]'); if (!b) return;
+  const fila = b.closest('.version'), cuando = fila.querySelector('.f').textContent, que = fila.querySelector('.m').textContent;
+  api(`version?carpeta=${encodeURIComponent(CAP)}&commit=${b.dataset.commit}`).then(r => {
+    $('h-cuerpo').innerHTML = `<p class="nota">El capítulo en la versión del ${esc(cuando)} («${esc(que)}»):</p><pre class="antigua">${esc(r.texto)}</pre>`;
+    $('h-botones').innerHTML = `<button class="sec" id="h-volver">← Las versiones</button><button class="sec" data-cerrar>Cerrar</button>
+      <button id="h-recuperar" title="Pone este texto en el editor; no se guarda hasta que pulses Guardar">Recuperar esta versión</button>`;
+    $('h-volver').onclick = () => $('b-historial').onclick();
+    $('h-botones').querySelector('[data-cerrar]').onclick = () => $('d-historial').close();
+    $('h-recuperar').onclick = () => {
+      texto.focus(); texto.select(); poner(r.texto);       // (así, Ctrl+Z la deshace)
+      texto.setSelectionRange(0, 0); texto.scrollTop = 0;
+      $('d-historial').close();
+      mensaje('info', `Recuperado el texto de la versión del ${esc(cuando)}. Aún no está guardado: revísalo y pulsa «Guardar» (o Ctrl+Z para deshacerlo).`);
+    };
+  }).catch(e => { $('h-cuerpo').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
+});
+
+cargarCapitulos().catch(e => mensaje('error', esc(e.message)));
+</script>
+</body>
+</html>

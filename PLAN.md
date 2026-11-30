@@ -94,18 +94,42 @@ podría alojar una por usuario si algún día hiciera falta.
 - Probado de principio a fin con Chrome (formulario → libro → panel → primera puesta al día, ~2 min) con una carpeta
   personal de prueba. Arreglos que salieron: el nombre en clave perdía las letras con tilde («lgebra…»); `anclas.mjs`
   esperaba a Chrome solo 10 s y reutilizaba el perfil (ahora uno por ejecución, 30 s y siempre lo cierra).
-- [ ] Falta: propagar a los libros lo que es sistema (`panel.jl`, `nav.js`, `estado.html`, `reglas.jl`, `anclas.mjs`,
-      `nuevo_libro.jl`); que la primera puesta al día termine guardando una versión (hoy el libro nuevo queda con
-      «Repositorio: N ficheros sin commit»: llegará con «Guardar versión», fase 2).
+- [x] (30-11-2026) Propagado a IA y Lógica (con el propio botón de la biblioteca). Cerrar el panel desde la biblioteca
+      (cerrar su pestaña no lo para; `/quien` da su pid). La primera puesta al día de un libro nuevo termina guardando
+      su primera versión («Libro nuevo, puesto al día»).
 
 **Fase 2. El editor de capítulos en el panel**
-- [ ] Editor (CodeMirror) con la vista previa al lado (markdeep se dibuja en el navegador: un iframe); sin la primera
-      línea técnica del capítulo.
-- [ ] Botones para insertar: bloques `!!!` (numerados), código ejecutable, imagen (subida y registrada en los créditos),
-      cita (de las referencias), referencia a una etiqueta, nota al margen.
-- [ ] Comprobaciones al guardar (escollos de markdeep, etiquetas y citas desconocidas); guardado seguro.
-- [ ] Capítulos nuevos, renombrados y retirados desde la página «Índice».
-- [ ] «Guardar versión» (un commit con otro nombre) y el historial para volver atrás.
+- [x] (30-11-2026) Página «Escribir» (`/escribir`; ✎ en cada capítulo del «Índice»): el texto sin la primera línea
+      técnica y la VISTA PREVIA al lado (iframe con el borrador, ruta `/vista/…` del panel; sigue al cursor de sección en
+      sección; los bloques ejecutables usan el servidor del libro, al que el panel le añade su origen, `IAJ_ORIGENES`).
+      Por ahora un área de texto simple (sin colorear la sintaxis): sin dependencias y suficiente; CodeMirror, si hace
+      falta, se puede poner encima sin cambiar lo demás.
+- [x] Botones para insertar: sección, negrita, cursiva, enlace, fórmula, bloques `!!!` (numerados o no), código
+      ejecutable, nota al margen, cita (buscando en las referencias), referencia a una etiqueta del capítulo. Tab sangra.
+- [x] Avisos al escribir y al guardar (escollos de markdeep, etiquetas y citas desconocidas; clic → la línea);
+      guardado seguro (no pisa lo cambiado fuera; `.tmp` + `reemplazar_fichero`; conserva el fin de línea).
+      `herramientas/editor/editor.jl`. Probado: en IA, 403 citas y 64 llamadas a etiquetas, sin falsos avisos.
+- [x] «Guardar versión» (commit local de todo el libro, con las comprobaciones de secretos; identidad del autor si git
+      no la tiene) y el historial del capítulo para ver una versión y recuperarla (`repositorio.jl`).
+- [x] (30-11-2026; el autor lo aprueba y se quedan los DOS modos: «Texto y vista», para escribir y crear páginas, y
+      «Sobre la página», para retocar detalles) «Editar sobre la página»: solo se ve la página; doble clic en un
+      párrafo, título, elemento de lista o bloque `!!!` → su fuente en una caja encima; clic fuera (o Ctrl+Intro) lo
+      aplica y redibuja, Esc lo descarta; los botones de insertar actúan en la caja; «↶ Deshacer». Por dentro, la vista
+      con `?marcas=1`: cada bloque lleva una marca invisible `<span data-l="N">` con su primera línea
+      (`Editor.marcar`), solo donde no cambia nada; lo que no la lleva (código, tablas, HTML…) se edita con el bloque
+      anterior. Comprobado: los 49 capítulos de IA y Lógica se ven exactamente igual con las marcas. Falta: «＋ párrafo
+      aquí» entre bloques (hoy, línea en blanco y texto nuevo dentro de una caja); redibujar solo el trozo si la página
+      es grande y tarda.
+- [x] (30-11-2026) Imagen: subirla al `img/` del capítulo (nombre seguro, nunca encima de otra, se comprueba que es una
+      imagen; SVG sin código), registrarla en los créditos con lo que dice el autor (si es ajena: autor, fuente y
+      licencia, obligatorios) e insertarla como figura con su leyenda; o insertar una que el capítulo ya tiene.
+      `herramientas/imagenes/subir.jl`.
+- [x] (30-11-2026) Capítulos nuevos, renombrados (la carpeta: con plan previo; solo ficheros del contenido; el id del
+      mapa se conserva) y retirados (a `_antiguos/`; la unidad del mapa se quita si no tenía conceptos) desde «Índice».
+      `herramientas/indice/capitulos.jl`. Probado de principio a fin con un libro nuevo: la validación del mapa y los
+      cursos pasan después de cada operación.
+- [ ] Más adelante (el autor, 30-11-2026): colorear la sintaxis en «Texto y vista» y una barra de herramientas más
+      estándar (iconos en lugar de palabras, como en los editores habituales).
 
 **Fase 3. El ciclo completo sin terminal**
 - [ ] Instalar: el lanzador comprueba Julia y git y, si faltan, ayuda a instalarlos (como la Julia portable del USB).

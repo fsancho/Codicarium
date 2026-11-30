@@ -47,7 +47,24 @@
   .carpeta { font-family: Consolas, monospace; font-size: .8em; color: #556; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cap label { font-size: .78em; color: var(--gris); white-space: nowrap; }
   .cap .letra { width: 2.4em; text-align: center; }
-  .cap .botones { display: flex; gap: .2em; }
+  .cap .botones { display: flex; gap: .2em; align-items: center; }
+  .mini-enlace { font-size: .9em; padding: 0 .35em; color: var(--acento); text-decoration: none; border: 1px solid #cbd3de; border-radius: 4px; }
+  .mini-enlace:hover { background: #eef2f7; }
+  details.mas { position: relative; }
+  details.mas summary { list-style: none; cursor: pointer; font-size: .9em; padding: 0 .4em; color: var(--acento); border: 1px solid #cbd3de; border-radius: 4px; }
+  details.mas summary::-webkit-details-marker { display: none; }
+  details.mas .menu { position: absolute; right: 0; top: 1.6em; background: #fff; border: 1px solid #dde2ea; border-radius: 6px; z-index: 30;
+                      box-shadow: 0 4px 14px rgba(0,0,0,.14); padding: .3em; min-width: 14em; }
+  details.mas .menu button { display: block; width: 100%; text-align: left; background: #fff; color: #333; border: none; padding: .3em .5em; }
+  details.mas .menu button:hover { background: #eef2f7; }
+  details.mas .menu button.peligro { color: var(--rojo); }
+  dialog { border: 1px solid var(--borde); border-radius: 8px; padding: 1.1em 1.3em; max-width: min(40em, 94vw); width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+  dialog::backdrop { background: rgba(20,30,50,.35); }
+  dialog h2 { margin: 0 0 .6em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.3em; }
+  dialog .rejilla { display: grid; grid-template-columns: 8em 1fr; gap: .45em .8em; align-items: center; font-size: .92em; }
+  dialog select { font-family: inherit; font-size: .92em; padding: .2em .4em; border: 1px solid #ccd; border-radius: 4px; }
+  dialog .botones { display: flex; gap: .6em; justify-content: flex-end; margin-top: .9em; }
+  dialog ul { max-height: 40vh; overflow: auto; font-size: .88em; }
   #sueltas .cap { grid-template-columns: 1.4em 14em 1fr auto; }
   #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
   #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
@@ -70,6 +87,7 @@
     <button id="guardar" disabled>Guardar el índice</button>
     <button class="sec" id="deshacer" disabled>Deshacer los cambios</button>
     <button class="sec" id="nueva-parte">＋ Parte nueva</button>
+    <button class="sec" id="nuevo-cap">＋ Capítulo nuevo</button>
     <span class="nota" id="cambios"></span>
   </div>
   <div id="mensajes"></div>
@@ -78,6 +96,20 @@
   <p class="nota">No aparecen en la portada ni en el mapa. Arrástralas a una parte (o «→ a la parte…»).</p>
   <div id="sueltas" class="lista"></div>
 </main>
+
+<dialog id="d-nuevo">
+  <h2>Capítulo nuevo</h2>
+  <div class="rejilla">
+    <label for="n-titulo">Título</label><input type="text" id="n-titulo" placeholder="p. ej. Árboles de decisión">
+    <label for="n-carpeta">Carpeta</label><input type="text" id="n-carpeta" placeholder="se propone sola desde el título">
+    <label for="n-desc">Descripción</label><input type="text" id="n-desc" placeholder="una línea para su tarjeta de la portada (opcional)">
+    <label for="n-parte">Parte</label><select id="n-parte"></select>
+  </div>
+  <p class="nota">Se crea <code>Temas/&lt;carpeta&gt;/index.html</code> con un esqueleto (título, una sección y las referencias) y se
+  añade al final de la parte elegida. La carpeta es la dirección de la página: solo letras sin tilde, números y «_».</p>
+  <div id="n-aviso"></div>
+  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="n-crear">Crear el capítulo</button></div>
+</dialog>
 
 <div id="consola">
   <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la validación del mapa y de los cursos tras guardar</span></div>
@@ -139,6 +171,10 @@ function pintar() {
             <span class="botones">
               <button class="mini" data-mover="-1" title="Subir">↑</button><button class="mini" data-mover="1" title="Bajar">↓</button>
               <button class="mini" data-sacar title="Sacarlo del índice (no se borra nada)">✕</button>
+              ${CARPETAS[c.carpeta] !== undefined ? `<a class="mini-enlace" href="/escribir?capitulo=${encodeURIComponent(c.carpeta)}" title="Escribir este capítulo">✎</a>
+              <details class="mas"><summary title="Más">⋯</summary><div class="menu">
+                <button data-renombrar="${esc(c.carpeta)}">Renombrar la carpeta…</button>
+                <button class="peligro" data-retirar="${esc(c.carpeta)}">Retirar el capítulo…</button></div></details>` : ''}
             </span></div>`;
         }).join('') : '<div class="vacia">(vacía: arrastra aquí un capítulo)</div>'}
       </div>
@@ -295,6 +331,83 @@ function seguir(despues) {
     if (r.activa) sondeo = setTimeout(() => seguir(despues), 1000);
     else if (r.codigo === 0) despues();
     else aviso('error', 'La tarea «' + esc(r.titulo) + '» ha fallado: mira la consola de abajo.');
+  });
+}
+
+// ── Capítulos nuevos, renombrados y retirados (herramientas/indice/capitulos.jl): tocan carpetas y el índice guardado, así
+//    que solo con el índice sin cambios pendientes; después, como al guardar, se valida el mapa y se ponen al día los cursos ──
+const conCambios = () => JSON.stringify(INDICE) !== ORIGINAL;
+function sinCambiosPendientes() {
+  if (!conCambios()) return true;
+  aviso('error', 'Hay cambios sin guardar en el índice: guárdalos (o deshazlos) antes de crear, renombrar o retirar un capítulo.');
+  return false;
+}
+const carpetaPara = t => {
+  const p = t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!p.length) return '';
+  const c = p.map((x, i) => i === 0 || x.length > 3 ? x[0].toUpperCase() + x.slice(1).toLowerCase() : x.toLowerCase()).join('_');
+  return (/^[A-Za-z]/.test(c) ? c : 'Cap_' + c).slice(0, 60);
+};
+function trasCambio(mensaje) {
+  cargar(mensaje);
+  encadenar(['mapa_rapido', 'cursos']);
+}
+document.querySelectorAll('dialog [data-cerrar]').forEach(b => b.onclick = () => b.closest('dialog').close());
+let carpetaTocada = false;
+$('nuevo-cap').onclick = () => {
+  if (!sinCambiosPendientes()) return;
+  if (!INDICE.partes.length) { aviso('error', 'El índice no tiene partes: crea antes una con «＋ Parte nueva» y guarda.'); return; }
+  ['n-titulo', 'n-carpeta', 'n-desc'].forEach(id => $(id).value = '');
+  carpetaTocada = false;
+  $('n-parte').innerHTML = INDICE.partes.map((p, i) => `<option value="${i}" ${i === INDICE.partes.length - 1 ? 'selected' : ''}>${esc(p.titulo)}</option>`).join('');
+  $('n-aviso').innerHTML = '';
+  $('d-nuevo').showModal(); $('n-titulo').focus();
+};
+$('n-titulo').oninput = () => { if (!carpetaTocada) $('n-carpeta').value = carpetaPara($('n-titulo').value); };
+$('n-carpeta').oninput = () => { carpetaTocada = true; };
+$('n-crear').onclick = () => {
+  const d = {accion: 'nuevo', titulo: $('n-titulo').value.trim(), carpeta: $('n-carpeta').value.trim(), descripcion: $('n-desc').value.trim(), parte: +$('n-parte').value};
+  if (!d.titulo) { $('n-aviso').innerHTML = '<div class="aviso error">Pon el título del capítulo.</div>'; return; }
+  $('n-crear').disabled = true;
+  api('capitulos', d).then(r => {
+    if (r.error) { $('n-aviso').innerHTML = `<div class="aviso error">${esc(r.error)}</div>`; return; }
+    $('d-nuevo').close();
+    trasCambio(`✓ Creado el capítulo <b>${esc(d.titulo)}</b> (Temas/${esc(r.carpeta)}/). <a href="/escribir?capitulo=${encodeURIComponent(r.carpeta)}">Escribirlo ✎</a>`);
+  }).finally(() => { $('n-crear').disabled = false; });
+};
+$('partes').addEventListener('click', e => {
+  const r = e.target.closest('button[data-renombrar]'), q = e.target.closest('button[data-retirar]');
+  if (!r && !q) return;
+  e.stopPropagation();
+  e.target.closest('details').open = false;
+  if (!sinCambiosPendientes()) return;
+  r ? renombrar(r.dataset.renombrar) : retirar(q.dataset.retirar);
+}, true);
+function renombrar(a) {
+  const b = (prompt(`Nombre nuevo de la carpeta «${a}» (es la dirección de la página; el título se cambia en su recuadro).\n` +
+                    'Solo letras sin tilde, números y «_»:', a) || '').trim();
+  if (!b || b === a) return;
+  api('capitulos', {accion: 'renombrar', carpeta: a, nueva: b}).then(plan => {
+    if (plan.error) { aviso('error', esc(plan.error)); return; }
+    const total = plan.cambios.reduce((s, c) => s + c.veces, 0);
+    const lista = plan.cambios.slice(0, 25).map(c => `  · ${c.fichero} (${c.veces})`).join('\n') + (plan.cambios.length > 25 ? `\n  · … y ${plan.cambios.length - 25} más` : '');
+    if (!confirm(`Renombrar «${a}» → «${b}»:\n\n` + plan.carpetas.map(c => '  · ' + c).join('\n') +
+                 `\n\nY ${total} ruta${total === 1 ? '' : 's'} en ${plan.cambios.length} fichero${plan.cambios.length === 1 ? '' : 's'}:\n` + lista +
+                 '\n\nLos títulos y el texto no se tocan. ¿Seguir? (Conviene haber guardado una versión antes.)')) return;
+    api('capitulos', {accion: 'renombrar', carpeta: a, nueva: b, aplicar: true}).then(r => {
+      if (r.error) { aviso('error', esc(r.error)); return; }
+      trasCambio(`✓ La carpeta «${esc(a)}» ahora es «${esc(b)}» (${total} rutas cambiadas en ${r.cambios.length} ficheros).`);
+    });
+  });
+}
+function retirar(c) {
+  if (!confirm(`¿Retirar el capítulo «${c}»?\n\nSale del índice y su carpeta (y la de sus prácticas, si tiene) pasa a _antiguos/: ` +
+               'no se borra nada y se puede recuperar.')) return;
+  api('capitulos', {accion: 'retirar', carpeta: c}).then(r => {
+    if (r.error) { aviso('error', esc(r.error)); return; }
+    trasCambio(`✓ Retirado: ${r.movidas.map(esc).join('; ')}.` + (r.enlazado_desde.length ?
+      ` <b>Ojo</b>: lo enlazan ${r.enlazado_desde.map(x => `<a href="/escribir?capitulo=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}: esos enlaces ya no llevan a ninguna parte.` : '') +
+      (r.conceptos ? ` Tenía ${r.conceptos} concepto${r.conceptos > 1 ? 's' : ''} en el mapa: siguen ahí, para que decidas si se quitan o pasan a otro capítulo (los señala la validación del mapa, abajo).` : ''));
   });
 }
 

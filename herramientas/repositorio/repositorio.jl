@@ -215,6 +215,63 @@ function traer(raiz = RAIZ_SISTEMA)
                                                    "(o que Nextcloud aún no ha terminado de sincronizar).")
 end
 
+# ── VERSIONES (el editor del panel, «Guardar versión»): un commit en este ordenador, sin subir nada, para quien no sabe
+#    de git; y el historial de un fichero, para volver a una versión anterior ──
+"Si git no sabe quién es el autor (user.name / user.email), los del libro (libro.toml), para que el commit no falle."
+function identidad(raiz)
+    tiene(clave) = git(raiz, "config", clave)[1] == 0
+    tiene("user.name") && tiene("user.email") && return String[]
+    autor = string(dato(configuracion_libro(raiz), "libro", "autor", ""))
+    isempty(strip(autor)) && (autor = "Autor del libro")
+    return ["-c", "user.name=$autor", "-c", "user.email=autor@libro.local"]
+end
+
+"""
+Guarda una VERSIÓN: todo lo cambiado, en un commit local con el mensaje del autor (sin push: subir es «Publicar»). Con
+las mismas comprobaciones que «Guardar» (nada de secretos ni ficheros enormes).
+"""
+function guardar_version(raiz, mensaje)
+    mensaje = String(strip(texto_python(mensaje)))
+    isempty(mensaje) && throw(ErrorRepositorio("escribe qué has cambiado (unas palabras bastan)"))
+    length(mensaje) > 5000 && throw(ErrorRepositorio("el mensaje es demasiado largo"))
+    isdir(joinpath(raiz, ".git")) || throw(ErrorRepositorio("este libro no tiene control de versiones (git): no se pueden guardar versiones"))
+    lista = ficheros(raiz)
+    isempty(lista) && throw(ErrorRepositorio("no hay nada nuevo que guardar: la última versión ya lo tiene todo"))
+    bloqueos, _ = revisar(raiz, lista)
+    isempty(bloqueos) || throw(ErrorRepositorio("no se guarda:\n- " * join(bloqueos, "\n- ")))
+    git_ok(raiz, "add", "-A")
+    codigo, salida = git(raiz, identidad(raiz)..., "commit", "-q", "-F", "-"; entrada = mensaje)
+    codigo == 0 || throw(ErrorRepositorio("git commit: " * first(salida, 400)))
+    return objeto("ok" => true, "commit" => git_ok(raiz, "log", "-1", "--format=%h"), "ficheros" => length(lista))
+end
+
+"Las versiones guardadas de un fichero (ruta desde la raíz), de la más reciente a la más antigua: [{commit, fecha, mensaje}]."
+function historial(raiz, ruta; maximo = 50)
+    ruta_valida(raiz, ruta)
+    codigo, salida = git(raiz, "log", "-n", string(maximo), "--date=format:%d-%m-%Y %H:%M", "--format=%h%x1f%cd%x1f%s", "--", ruta)
+    codigo == 0 || return Any[]
+    res = Any[]
+    for l in split(salida, '\n')
+        p = split(l, '\x1f')
+        length(p) == 3 && push!(res, objeto("commit" => p[1], "fecha" => p[2], "mensaje" => p[3]))
+    end
+    return res
+end
+
+"El contenido de un fichero en una versión guardada (con «\\n»)."
+function version(raiz, ruta, commit)
+    ruta_valida(raiz, ruta)
+    occursin(r"^[0-9a-f]{4,40}$", commit) || throw(ErrorRepositorio("versión no válida: $commit"))
+    codigo, salida = git(raiz, "show", "$commit:$ruta")
+    codigo == 0 || throw(ErrorRepositorio("esa versión no tiene el fichero $ruta"))
+    return replace(salida, "\r\n" => "\n")
+end
+
+function ruta_valida(raiz, ruta)
+    (isempty(ruta) || occursin("..", ruta) || isabspath(ruta) || occursin('\\', ruta) || startswith(ruta, "-")) &&
+        throw(ErrorRepositorio("ruta no válida: $ruta"))
+end
+
 function main(args)
     orden = isempty(args) ? "" : args[1]
     try
