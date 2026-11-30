@@ -47,14 +47,20 @@ document.write('<script src="' +
 // (registro Bibliografia/referencias.json → referencias.js, de herramientas/bibliografia/actualizar_bibliografia.jl)
 document.write('<script src="' +
     document.currentScript.src.replace(/[^/]*$/, 'referencias.js') + '"><\/script>');
-// asistente.js: «Pregunta al libro» (botón abajo a la derecha, o Ctrl+K): busca en el índice del libro
-// (md/asistente_indice.js, de herramientas/asistente/indice.jl; se descarga al abrirlo). PLAN_ASISTENTE.md, fase 1
-document.write('<script src="' +
-    document.currentScript.src.replace(/[^/]*$/, 'asistente.js') + '"><\/script>');
-// autoevaluacion.js: «¿Lo has entendido?» al final de cada sección (Temas/<capítulo>/index.preguntas.js, de
-// herramientas/asistente/preguntas.jl; solo las revisadas; ?autor muestra también el borrador). PLAN_ASISTENTE.md, fase 5
-document.write('<script src="' +
-    document.currentScript.src.replace(/[^/]*$/, 'autoevaluacion.js') + '"><\/script>');
+// UNA PÁGINA DEL SISTEMA, no del libro (el tutorial, herramientas/tutorial/index.html: <script>paginaDelSistema = true;
+// </script> antes de este fichero): sin «Pregunta al libro» ni la autoevaluación, que buscan en ESTE libro y no tienen
+// que ver con ella; y, si la sirve el panel (/libro/…), la barra de arriba lleva de vuelta a él (CABECERA, abajo).
+var PAGINA_DEL_SISTEMA = !!window.paginaDelSistema;
+if (!PAGINA_DEL_SISTEMA) {
+    // asistente.js: «Pregunta al libro» (botón abajo a la derecha, o Ctrl+K): busca en el índice del libro
+    // (md/asistente_indice.js, de herramientas/asistente/indice.jl; se descarga al abrirlo). PLAN_ASISTENTE.md, fase 1
+    document.write('<script src="' +
+        document.currentScript.src.replace(/[^/]*$/, 'asistente.js') + '"><\/script>');
+    // autoevaluacion.js: «¿Lo has entendido?» al final de cada sección (Temas/<capítulo>/index.preguntas.js, de
+    // herramientas/asistente/preguntas.jl; solo las revisadas; ?autor muestra también el borrador). PLAN_ASISTENTE.md, fase 5
+    document.write('<script src="' +
+        document.currentScript.src.replace(/[^/]*$/, 'autoevaluacion.js') + '"><\/script>');
+}
 
 // EL LIBRO: título, carpeta de las librerías, nombre del paquete, autor y licencias. NO se cambia aquí: lo escribe, desde libro.toml, la tarea
 // «Aplicar la configuración del libro» (herramientas/configuracion/aplicar.jl).
@@ -114,6 +120,8 @@ try {
         CABECERA += ' · [↩ ' + CURSO_ACTIVO.corto + ']($theme/../' + CURSO_ACTIVO.ruta + ')';
     }
 } catch (e) { /* sin almacenamiento: solo el libro */ }
+// (una página del sistema que sirve el panel, en /libro/…: la barra lleva de vuelta al panel, no a la portada del libro)
+if (PAGINA_DEL_SISTEMA && /^\/libro\//.test(location.pathname)) { CABECERA = '- [← Volver al panel](/)'; }
 
 ( window.markdeepOptions ||=[] ).push({
 
