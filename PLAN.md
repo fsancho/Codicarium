@@ -193,8 +193,8 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 **Fase 4. El portal de libros** (en línea: solo publicar)
 - [x] (30-11-2026, decidido por el autor: más fácil de mantener y coherente con el espíritu abierto) «Publicar en el
       portal» SIN cuentas ni subidas. El portal es una LISTA de las direcciones de las fichas (`portal/libros.toml`)
-      que se genera leyéndolas; vive en GitHub Pages del repositorio del sistema (`https://codicarium.eu/`, dominio propio desde el 30-11-2026, con `codicarium.es` redirigido a él; antes `fsancho.github.io/Codicarium/`, que redirige,
-      dirección y repositorio en `[portal]` de `sistema.toml`) y lo publica la acción `.github/workflows/portal.yml`
+      que se genera leyéndolas; vive en GitHub Pages del repositorio del sistema (`https://codicarium.eu/`: ver los
+      DOMINIOS, abajo; dirección y repositorio en `[portal]` de `sistema.toml`) y lo publica la acción `.github/workflows/portal.yml`
       al cambiar la lista y cada día (así cada ficha se pone al día sola cuando su libro se publica). Entrar = una
       solicitud con un formulario (`.github/ISSUE_TEMPLATE/anadir-libro.yml`), que la página «Publicar» del panel de
       cada libro deja rellena (`herramientas/publicacion/portal.jl`: ¿ficha publicada?, ¿ya en el portal? —el portal
@@ -206,6 +206,20 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       el porqué del nombre y sus partes para quien lee y para quien escribe, con capturas de IA en `portal/capturas/`). El
       marco es `portal/plantilla.html`; el contenido, `portal/paginas/`; la lista de pestañas, `portal/paginas.toml`: todo
       a mano (el generador solo rellena los huecos).
+- [x] (30-11 y 01-12-2026) Los DOMINIOS, comprados por el autor en DonDominio (vencen en 2027) y VERIFICADOS en su
+      cuenta de GitHub (Settings → Pages; un TXT `_github-pages-challenge-fsancho` en cada zona: no borrarlos, GitHub
+      los vuelve a comprobar):
+      · `codicarium.eu`, el PRINCIPAL: dominio propio del GitHub Pages de `fsancho/Codicarium` (el portal), con
+        certificado y HTTPS obligatorio. DNS: cuatro A en la raíz (185.199.108.153, .109, .110, .111) y `www` CNAME a
+        `fsancho.github.io`; sin aparcamiento ni comodín. `fsancho.github.io/Codicarium/` redirige a él.
+      · `codicarium.es`: redirige al `.eu` conservando la ruta, con HTTPS (la redirección de DonDominio solo admitía
+        `http://`). Lo sirve un repositorio público aparte, `fsancho/codicarium-es` (GitHub Pages con ese dominio:
+        `index.html` y `404.html` que reenvían a `https://codicarium.eu` + la ruta), con los mismos registros DNS que el
+        `.eu`. Las direcciones interiores responden 404 con la página de reenvío: el navegador redirige igual.
+      · En las dos zonas se conservan los registros de correo de DonDominio (`mail`, `imap`, `pop`, `smtp`, `webmail`,
+        `ftp`, `bbdd`, el TXT `spf`), por si algún día hay correo con el dominio.
+      · Si se cambia el dominio principal: `[portal] web` de `sistema.toml` (y propagarlo), el «Custom domain» de
+        Pages y el reenvío de `codicarium-es`.
 - [x] (30-11-2026) Ficha de cada libro: `libro.json` (actualizar_cursos.jl) con idioma, `portal` (área, palabras clave,
       portada: la sección `[portal]` nueva de `libro.toml`, en «Configuración») y `cifras` (capítulos, conceptos,
       bloques ejecutables, prácticas, imágenes); «recursos» solo con lo que el libro tiene.
