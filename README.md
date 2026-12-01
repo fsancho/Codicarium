@@ -49,7 +49,7 @@ servidor propio).
 
     julia --project=. -e "using Pkg; Pkg.instantiate()"     (una vez)
     julia herramientas/panel/panel.jl                      (el panel: http://127.0.0.1:8200)
-    julia Julia/Servidor/arrancar.jl                       (el servidor del códice: http://127.0.0.1:8100)
+    julia Julia/Servidor/arrancar.jl                       (el servidor del códice: http://127.0.0.1:8100, o el siguiente puerto libre)
 
 ## Los códices
 

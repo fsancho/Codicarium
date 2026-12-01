@@ -120,7 +120,8 @@ function pintarServidores(lista) {
                     p.copiar ? `se copia: ${(p.copiar || []).map(x => `<code>${esc(x)}</code>`).join(', ')}` : 'no va en el paquete';
     return `<div class="campo"><label>${esc(s.nombre || '¿sin nombre?')}</label><div>
       ${s.descripcion ? esc(s.descripcion) + '<br>' : ''}<span class="nota">en <code>${esc(s.carpeta)}</code>: <code>${esc((s.orden || []).join(' '))}</code>;
-      listo cuando responde <code>${esc(s.salud)}</code>; paquete: ${paquete}</span></div></div>`;
+      listo cuando responde <code>${esc(s.salud)}</code>${Array.isArray(s.puertos) ? ` (en el primer puerto libre del ${esc(s.puertos[0])} al ${esc(s.puertos[1])}` +
+        (s.reconocer ? `; se reconoce por «${esc(s.reconocer)}»` : '') + ')' : ''}; paquete: ${paquete}</span></div></div>`;
   };
   return `<div class="caja"><h3>Servidores acompañantes</h3>${ayuda}${lista.map(fila).join('')}</div>`;
 }

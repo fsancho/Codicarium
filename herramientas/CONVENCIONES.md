@@ -41,7 +41,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   se ve en la página «Configuración»). `arrancar.jl` (también desde el panel) lo lanza en segundo plano y lo cierra al
   parar, sin esperarlo nunca: si falla, el códice sigue sin él. `empaquetar.jl` lo mete en el paquete
   (`paquete = {orden = […]}` si el otro proyecto sabe preparar su versión para alumnos, o `{copiar = […]}`).
-  `IAJ_SIN_ACOMPANANTES=1` arranca el códice sin ellos.
+  `IAJ_SIN_ACOMPANANTES=1` arranca el códice sin ellos. PUERTOS: nunca uno fijo si se puede evitar (en algunos
+  ordenadores está ocupado, o Windows lo reserva): `puertos = [primero, último]` lo lanza en el primero libre, que
+  recibe con `{puerto}` (en `orden`, `entorno` y `salud`), con `reconocer` (un texto de su respuesta de salud) para
+  no confundirlo con otro programa; sus páginas tienen que buscarlo en ese rango, como `md/servidor.js` busca el
+  servidor del códice entre el 8100 y el 8119.
 - `llm.toml` (servidor y CLAVE del modelo de lenguaje) es de cada persona: nunca a git, nunca se muestra ni se copia.
 
 ## 2. Las páginas: markdeep 2 + markdeep-plus
@@ -81,7 +85,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - `~~~~ Julia live` (o con comillas): botones Ejecutar, Editar y Reiniciar; los bloques de una página comparten
   sesión, en orden. `~~~~ Julia live repl`: como la consola (expresión a expresión). `~~~~ Julia live interactivo`:
   figuras de Plots con plotly (girar, acercar); solo para 3D o figuras densas: pesan en el fichero de salidas.
-- Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, puerto 8100). Sin
+- Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, en el primer puerto
+  libre entre el 8100 y el 8119, que las páginas encuentran solas con `md/servidor.js`; nunca un puerto fijo). Sin
   servidor, cada bloque muestra el resultado guardado en `index.salidas.js`, que genera
   `julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Capítulo>/index.html` (el panel avisa cuando cambian
   los bloques o el código de las librerías que usan, y lo rehace con «Poner al día»).

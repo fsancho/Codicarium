@@ -12,7 +12,7 @@ mantenimiento que vigila que todo siga al día.
 3. **La configuración**: en el panel, página «Configuración»: título, autor, web… (`libro.toml`) y tu modelo de lenguaje
    (`llm.toml`, que es tuyo y no va a git).
 4. **El servidor del códice**, para que los bloques `~~~~ Julia live` se ejecuten: `julia Julia/Servidor/arrancar.jl`;
-   abre la portada en http://127.0.0.1:8100.
+   abre la portada en http://127.0.0.1:8100 (o en el siguiente puerto libre, hasta el 8119).
 
 ## Dónde está cada cosa
 
