@@ -88,6 +88,7 @@
     <button class="sec" id="deshacer" disabled>Deshacer los cambios</button>
     <button class="sec" id="nueva-parte">＋ Parte nueva</button>
     <button class="sec" id="nuevo-cap">＋ Capítulo nuevo</button>
+    <button class="sec" id="importar-latex" title="Capítulos nuevos a partir de un documento de LaTeX (.tex, o .zip con sus imágenes y su bibliografía)">＋ Importar de LaTeX…</button>
     <span class="nota" id="cambios"></span>
   </div>
   <div id="mensajes"></div>
@@ -109,6 +110,26 @@
   añade al final de la parte elegida. La carpeta es la dirección de la página: solo letras sin tilde, números y «_».</p>
   <div id="n-aviso"></div>
   <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="n-crear">Crear el capítulo</button></div>
+</dialog>
+
+<dialog id="d-latex">
+  <h2>Importar de LaTeX</h2>
+  <div class="rejilla">
+    <label for="l-fichero">Documento</label><input type="file" id="l-fichero" accept=".tex,.zip">
+    <label for="l-parte">Parte</label><select id="l-parte"></select>
+    <label for="l-dividir">Capítulos</label>
+    <span><label><input type="radio" name="l-dividir" value="si" checked> uno por cada <code>\chapter</code></label>
+      <label><input type="radio" name="l-dividir" value="no"> todo en uno</label></span>
+    <label for="l-titulo">Título</label><input type="text" id="l-titulo" placeholder="si no, el de \chapter o el de \title">
+  </div>
+  <p class="nota">Un <code>.tex</code>, o un <code>.zip</code> con el proyecto entero (el <code>.tex</code> principal, los que
+  incluye con <code>\input</code>, sus imágenes y su <code>.bib</code>). Se convierte lo habitual: secciones, enunciados
+  (también los de <code>\newtheorem</code>) y demostraciones, fórmulas y ecuaciones numeradas, listas, figuras y tablas con
+  su leyenda, notas al pie, citas y referencias cruzadas, y las macros de <code>\newcommand</code>. Los dibujos
+  <code>tikzpicture</code> se hacen SVG en segundo plano (pueden ser minutos). Las referencias van al registro y las
+  imágenes a sus créditos, sin revisar. No queda perfecto: después se repasa con el editor.</p>
+  <div id="l-aviso"></div>
+  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="l-importar">Importar</button></div>
 </dialog>
 
 <div id="consola">
@@ -375,6 +396,46 @@ $('n-crear').onclick = () => {
     trasCambio(`✓ Creado el capítulo <b>${esc(d.titulo)}</b> (Temas/${esc(r.carpeta)}/). <a href="/escribir?capitulo=${encodeURIComponent(r.carpeta)}">Escribirlo ✎</a>`);
   }).finally(() => { $('n-crear').disabled = false; });
 };
+// ── Importar de LaTeX (herramientas/importar/latex.jl) ─────────────────────────────────────────────────────────────────
+$('importar-latex').onclick = () => {
+  if (!sinCambiosPendientes()) return;
+  if (!INDICE.partes.length) { aviso('error', 'El índice no tiene partes: crea antes una con «＋ Parte nueva» y guarda.'); return; }
+  $('l-fichero').value = ''; $('l-titulo').value = ''; $('l-aviso').innerHTML = '';
+  $('l-parte').innerHTML = INDICE.partes.map((p, i) => `<option value="${i}" ${i === INDICE.partes.length - 1 ? 'selected' : ''}>${esc(p.titulo)}</option>`).join('');
+  $('d-latex').showModal();
+};
+$('l-importar').onclick = () => {
+  const f = $('l-fichero').files[0];
+  const avisoL = (tipo, t) => { $('l-aviso').innerHTML = `<div class="aviso ${tipo}">${t}</div>`; };
+  if (!f) return avisoL('error', 'Elige el documento (.tex o .zip).');
+  const lector = new FileReader();
+  lector.onload = () => {
+    const d = {accion: 'importar', nombre: f.name, datos: String(lector.result).split(',')[1], parte: +$('l-parte').value,
+               dividir: document.querySelector('input[name=l-dividir]:checked').value === 'si', titulo: $('l-titulo').value.trim()};
+    $('l-importar').disabled = true;
+    avisoL('info', 'Convirtiendo…');
+    api('latex', d).then(r => {
+      if (r.error) return avisoL('error', esc(r.error));
+      $('d-latex').close();
+      const caps = r.capitulos.map(c => `<a href="/escribir?capitulo=${encodeURIComponent(c.carpeta)}">${esc(c.titulo)} ✎</a>`).join(', ');
+      const informe = r.informe.length ? '<ul>' + r.informe.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
+      INFORME_LATEX = `✓ Importado de LaTeX: ${caps}.${informe}`;
+      trasCambio(INFORME_LATEX);
+      if (r.dibujos) setTimeout(vigilarDibujos, 3000);
+    }).finally(() => { $('l-importar').disabled = false; });
+  };
+  lector.readAsDataURL(f);
+};
+// (los dibujos TikZ se convierten en segundo plano: cómo van, debajo del informe)
+let INFORME_LATEX = '';
+function vigilarDibujos() {
+  api('latex').then(e => {
+    const cuenta = `${e.hechos} de ${e.total} hechos` + (e.fallidos ? `, ${e.fallidos} sin convertir` : '');
+    aviso('ok', INFORME_LATEX + (e.en_marcha ? `<p>Dibujos TikZ: ${cuenta}…</p>` :
+      `<p>Dibujos TikZ terminados: ${cuenta}.${e.fallidos ? ' Los que no han salido muestran «Dibujo TikZ sin convertir» en la página; su código está al lado (img/tikz-N.tex).' : ''}</p>`));
+    if (e.en_marcha) setTimeout(vigilarDibujos, 4000);
+  });
+}
 $('partes').addEventListener('click', e => {
   const r = e.target.closest('button[data-renombrar]'), q = e.target.closest('button[data-retirar]');
   if (!r && !q) return;

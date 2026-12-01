@@ -141,6 +141,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `nuevo_libro/`: crear un códice nuevo con este sistema (`nuevo_libro.jl`, su `esqueleto/` y, con `--ejemplo`, el códice de
   ejemplo de `ejemplo/`), ponerle al día el sistema (`actualizar_sistema.jl`) y traer de él los arreglos del sistema
   (`devolver_al_sistema.jl`).
+- `importar/`: traer material hecho en LaTeX (`latex.jl`, y `tikz.mjs` para los dibujos TikZ).
 - `tutorial/`: el tutorial para otros autores (`index.html`: hacer un códice con este sistema, con el códice de ejemplo) y
   los «Primeros pasos» de la página «Estado» del panel (`primeros_pasos.jl`: cada paso se marca solo, por lo que ya tiene
   el códice).
@@ -189,6 +190,30 @@ ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que e
 (`herramientas/imagenes/subir.jl`).
 
     julia --project=Julia/Servidor herramientas/editor/editor.jl comprobar <carpeta>    los avisos de un capítulo
+
+## Material hecho en LaTeX
+
+Para quien ya tiene apuntes o un libro en LaTeX: `herramientas/importar/latex.jl` lo convierte al markdeep de los códices.
+No pretende dejarlo perfecto, sino pasar lo gordo para repasarlo después en el editor; lo que no sabe convertir lo deja tal
+cual y lo dice en un informe. Convierte las secciones (`\chapter` parte en capítulos), los enunciados (theorem, lemma,
+proposition, corollary, definition, example, exercise, remark…, y los de `\newtheorem`, por su título) en bloques
+numerados con su etiqueta (`!!!teorema:#etiqueta`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!def`…), `proof` en
+`!!!demo`, las fórmulas (las ecuaciones con `\label` se numeran con `\tag` y `\eqref` las cita por su número), las listas,
+las figuras y las tablas con su leyenda, las notas al pie (al margen), las citas (`\cite`, `\citep`, `\citet`, con ids del
+registro en minúsculas), `\ref` (a bloques, figuras y tablas: `[[##etiqueta]]`; a secciones: un enlace con su título),
+las macros de `\newcommand`, los acentos y las comillas. La bibliografía (`.bib` o `thebibliography`) va al registro de
+referencias, y las imágenes a sus créditos, sin revisar. Los dibujos `tikzpicture` se hacen SVG con `tikz.mjs` (TikZJax
+en Chrome, sin instalar LaTeX; varios a la vez, con un límite de tiempo por dibujo; necesita Node 22+, Chrome e
+internet): su fuente queda al lado (`img/tikz-N.tex`) y los que no salen (los de miles de coordenadas, o con pgfplots)
+muestran un recuadro «Dibujo TikZ sin convertir».
+
+Desde el panel: «LaTeX…» en la barra de «Escribir» (pegar un trozo: se convierte y se inserta al cursor) y «＋ Importar
+de LaTeX…» en «Contenido» (un `.tex`, o un `.zip` con el proyecto entero: capítulos nuevos en la parte elegida; los
+dibujos, en segundo plano).
+
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex                     lo convierte (a la pantalla)
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex --importar <códice>  capítulos nuevos en un códice
+    julia --project=Julia/Servidor herramientas/importar/latex.jl --tikz <códice> <capítulo>        reintenta los dibujos sin convertir
 
 ## El índice del códice
 

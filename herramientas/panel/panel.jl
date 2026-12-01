@@ -25,7 +25,7 @@ paso_arranque("Preparando el entorno de Julia del panel…")
 Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
 Pkg.instantiate()
 paso_arranque("Cargando HTTP y JSON…")
-using HTTP, JSON, Random, Dates
+using HTTP, JSON, Random, Dates, Base64
 paso_arranque("Leyendo la configuración del códice…")
 include(joinpath(RAIZ, "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml (fase 6 bis)
 include(joinpath(@__DIR__, "huellas.jl"))      # huellas del código (sin comentarios) y su registro: PLAN_PANEL.md, fase 2
@@ -734,10 +734,28 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
           # (fase 3 de PLAN.md: la página «Publicar», GitHub Pages; publicar es una tarea, aquí solo su estado)
           "publicacion/github_pages.jl", "publicacion/portal.jl",
           # (y la tarjeta «Primeros pasos» de la página «Estado»: el tutorial del primer día)
-          "tutorial/primeros_pasos.jl")
+          "tutorial/primeros_pasos.jl",
+# (el importador de LaTeX: «LaTeX…» en «Escribir» y «＋ Importar de LaTeX…» en «Contenido»)
+"importar/latex.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 herramienta(f) = try f() catch e; error(sprint(showerror, e)) end
+"«Contenido → ＋ Importar de LaTeX…»: el fichero (.tex o .zip, en base64) a una carpeta temporal y, de él, capítulos nuevos."
+function importar_latex(datos)
+    nombre = basename(String(get(datos, "nombre", "documento.tex")))
+    ext = lowercase(splitext(nombre)[2])
+    ext in (".tex", ".zip") || error("tiene que ser un .tex o un .zip con el proyecto")
+    dir = mktempdir()
+    try
+        f = joinpath(dir, ext == ".zip" ? "proyecto.zip" : nombre)
+        write(f, base64decode(String(datos["datos"])))
+        parte = get(datos, "parte", nothing)
+        return ImportarLatex.importar(RAIZ, f; dividir = get(datos, "dividir", true) === true, titulo = String(get(datos, "titulo", "")),
+                                      parte = parte isa Integer ? parte : nothing, segundo_plano = true)
+    finally
+        rm(dir; recursive = true, force = true)
+    end
+end
 indice_del_libro() = herramienta(() -> Indice.leer(RAIZ))
 guardar_indice(datos) = herramienta(() -> Indice.guardar(RAIZ, datos))
 cursos_del_libro() = herramienta(() -> EditarCurso.leer(RAIZ))
@@ -938,7 +956,9 @@ function atender(req::HTTP.Request)
             z, d = joinpath(RAIZ, "publicar.zip"), joinpath(RAIZ, "publicar", Publicar.MARCA)
             return json(Dict("carpeta" => isfile(d) ? fecha(mtime(d)) : nothing, "zip" => isfile(z) ? fecha(mtime(z)) : nothing,
                              "zip_mb" => isfile(z) ? round(filesize(z) / 1e6; digits = 1) : 0))
-        elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya tiene un capítulo (su img/)
+        elseif ruta == "/api/latex" && req.method == "GET"        # cómo va la conversión de dibujos TikZ de una importación
+    return json(ImportarLatex.ESTADO)
+elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya tiene un capítulo (su img/)
             c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")
             return json(herramienta(() -> SubirImagen.del_capitulo(RAIZ, c)))
         elseif ruta == "/api/historial"                           # las versiones guardadas de un capítulo
@@ -992,7 +1012,13 @@ function atender(req::HTTP.Request)
                                                                                      aplicar = get(datos, "aplicar", false) === true)) :
                         accion == "retirar" ? herramienta(() -> Capitulos.retirar(RAIZ, String(datos["carpeta"]))) :
                         error("acción desconocida: $accion"))
-        elseif ruta == "/api/indice"                              # guardar el índice y reescribir la portada
+        elseif ruta == "/api/latex"                               # de LaTeX: un trozo (el editor) o un documento (capítulos nuevos)
+    accion = String(get(datos, "accion", ""))
+    accion == "convertir" && return json(herramienta(() -> ImportarLatex.fragmento(RAIZ, String(datos["carpeta"]), String(datos["tex"]))))
+    accion == "importar" || error("acción desconocida: $accion")
+    activa() && error("hay una tarea en marcha: espera a que termine")
+    return json(herramienta(() -> importar_latex(datos)))
+elseif ruta == "/api/indice"                              # guardar el índice y reescribir la portada
             return json(guardar_indice(datos))
         elseif ruta == "/api/configuracion"                       # guardar libro.toml o llm.toml
             return json(guardar_configuracion(datos))

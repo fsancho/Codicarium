@@ -1,0 +1,1110 @@
+#=
+latex.jl — DE LaTeX A UN CÓDICE (herramienta de autor; panel: «LaTeX…» en «Escribir» y «＋ Importar de LaTeX…» en
+«Contenido»). Convierte material hecho en LaTeX al markdeep ampliado de los códices: no tiene que quedar perfecto, sino
+pasar lo gordo para retocarlo después en el editor. Lo que no sabe convertir lo deja tal cual y lo dice en un INFORME.
+
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex            (convierte: a la salida)
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex --importar <códice>  (capítulos nuevos)
+    julia --project=Julia/Servidor herramientas/importar/latex.jl --tikz <códice> <capítulo> [bibliotecas] [preámbulo.tex]
+        (vuelve a intentar los dibujos TikZ que quedaron sin convertir en un capítulo, tras corregir su img/tikz-N.tex)
+
+Qué convierte:
+  · \chapter (un capítulo cada uno, al importar), \section → ##, \subsection → ###, \subsubsection → ####;
+  · los entornos de enunciados (theorem, lemma, proposition, corollary, definition, example, exercise, remark…, y los
+    de \newtheorem, por su título) → bloques !!!teorema:#etiqueta, !!!lema, !!!def…; proof → !!!demo;
+  · fórmulas ($…$, \[…\], equation, align, gather…): para MathJax; las que tienen \label se numeran (\tag) y \eqref
+    las cita por su número;
+  · \label/\ref/\eqref → etiquetas de los códices ([[##etiqueta]]) y enlaces a secciones;
+  · itemize, enumerate y description → listas (anidadas); quote → cita; abstract → nota;
+  · figure con \includegraphics, \caption y \label → ![Figura [etiqueta]: leyenda](img/…) (la imagen se copia al
+    capítulo y se registra en sus créditos, pendiente de revisar); tikzpicture → SVG (tikz.mjs, con TikZJax en Chrome),
+    con su fuente al lado; si no se puede, su código en un aviso;
+  · table/tabular sencillas → tablas con su leyenda; verbatim, lstlisting y minted → bloques de código;
+  · \footnote → nota al margen; \cite, \citep, \citet → citas [@clave] y {@clave}; el .bib, al registro de referencias
+    (pendiente de verificar);
+  · \textbf, \emph, \texttt, \href, \url…, los acentos y las comillas de LaTeX, y las macros simples de \newcommand.
+
+Desde el panel: ImportarLatex.fragmento(raiz, carpeta, tex) (para el editor: un trozo, al cursor) e
+ImportarLatex.importar(raiz, fichero; dividir, parte) (un .tex o un .zip con el proyecto: capítulos nuevos).
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+isdefined(Main, :ComunBibliografia) || Base.include(Main, joinpath(@__DIR__, "..", "bibliografia", "comun.jl"))
+isdefined(Main, :Capitulos) || Base.include(Main, joinpath(@__DIR__, "..", "indice", "capitulos.jl"))
+
+module ImportarLatex
+
+using Main.Comun
+import Main.Capitulos
+using JSON, Unicode
+
+# ══ Utilidades de lectura: grupos {…} y […] ═══════════════════════════════════════════════════════════════════════════
+"El grupo que empieza en `i` (que es `{`): (contenido, índice tras el `}`), con llaves anidadas y escapadas."
+function grupo(c::Vector{Char}, i, abre = '{', cierra = '}')
+    (i <= length(c) && c[i] == abre) || return nothing
+    nivel, j = 0, i
+    while j <= length(c)
+        if c[j] == '\\' && j < length(c)
+            j += 2; continue
+        elseif c[j] == abre
+            nivel += 1
+        elseif c[j] == cierra
+            nivel -= 1
+            nivel == 0 && return (String(c[i+1:j-1]), j + 1)
+        end
+        j += 1
+    end
+    return nothing
+end
+saltar_espacios(c, i) = (while i <= length(c) && c[i] in (' ', '\t', '\n'); i += 1; end; i)
+
+"Los argumentos de un comando desde `i`: [opcional] y n {obligatorios}: (opcional o nothing, [args], índice tras ellos)."
+function argumentos(c::Vector{Char}, i, n; opcional = true)
+    op = nothing
+    j = i
+    if opcional
+        k = saltar_espacios(c, j)
+        if k <= length(c) && c[k] == '['
+            g = grupo(c, k, '[', ']')
+            g === nothing || ((op, j) = g)
+        end
+    end
+    args = String[]
+    for _ in 1:n
+        k = saltar_espacios(c, j)
+        g = grupo(c, k)
+        g === nothing && return (op, args, j)
+        push!(args, g[1]); j = g[2]
+    end
+    return (op, args, j)
+end
+
+"""
+Cambia cada `\\nombre` (con su [opcional] y sus n {argumentos}) por lo que devuelva `f(opcional, args)`; `nothing`
+lo deja tal cual.
+"""
+function cambiar_comando(s::AbstractString, nombre, n, f; opcional = true)
+    c = collect(s)
+    pat = collect("\\" * nombre)
+    out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i + length(pat) - 1 <= length(c) && c[i:i+length(pat)-1] == pat &&
+           (i + length(pat) > length(c) || !isletter(c[i+length(pat)]))
+            op, args, j = argumentos(c, i + length(pat), n; opcional)
+            if length(args) == n
+                r = f(op, args)
+                if r !== nothing
+                    print(out, r); i = j; continue
+                end
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    return String(take!(out))
+end
+
+"El entorno \\begin{nombre}…\\end{nombre} que empieza en `i`: (nombre, cuerpo, índice tras \\end{…}), con anidados."
+function entorno(c::Vector{Char}, i)
+    m = match(r"^\\begin\{([^}]+)\}", String(c[i:min(end, i + 80)]))
+    m === nothing && return nothing
+    nombre = m[1]
+    abre, cierra = collect("\\begin{$nombre}"), collect("\\end{$nombre}")
+    nivel, j = 1, i + length(abre)
+    inicio = j
+    while j <= length(c)
+        if c[j] == '\\'
+            if j + length(abre) - 1 <= length(c) && c[j:j+length(abre)-1] == abre
+                nivel += 1; j += length(abre); continue
+            elseif j + length(cierra) - 1 <= length(c) && c[j:j+length(cierra)-1] == cierra
+                nivel -= 1
+                nivel == 0 && return (nombre, String(c[inicio:j-1]), j + length(cierra))
+                j += length(cierra); continue
+            end
+            j += 2; continue
+        end
+        j += 1
+    end
+    return nothing
+end
+
+# ══ El contexto de una conversión ═════════════════════════════════════════════════════════════════════════════════════
+mutable struct Contexto
+    reservado::Vector{String}             # lo apartado (fórmulas, código…): ⟦n⟧ en el texto
+    etiquetas::Dict{String, Any}          # etiqueta de LaTeX → (:bloque|:figura|:tabla, nombre) | (:ecuacion, n) | (:seccion, ancla, título)
+    ecuaciones::Int
+    tikz::Vector{Dict{String, String}}    # {codigo, nombre}
+    figuras::Vector{Dict{String, String}} # {origen (ruta en el proyecto), nombre (en img/)}
+    citas::Set{String}
+    teoremas::Dict{String, Tuple{String, String}}   # entorno → (tipo de bloque, título si no es el del tipo)
+    sinconvertir::Dict{String, Int}
+    avisos::Vector{String}
+    secciones::Vector{String}             # el camino de secciones abierto (para las anclas de las subsecciones)
+    base::Union{Nothing, String}          # la carpeta del proyecto (para las imágenes)
+    bibliotecas_tikz::String
+    preambulo_tikz::String                # lo del preámbulo que necesitan los dibujos (\definecolor, \tikzset…)
+    titulos::Dict{String, String}         # ancla de una sección → su título (para los enlaces de \ref)
+    bibitems::Dict{String, String}        # clave de \bibitem → su texto (de thebibliography)
+end
+Contexto(; base = nothing) = Contexto(String[], Dict(), 0, Dict{String, String}[], Dict{String, String}[], Set{String}(),
+                                      Dict(), Dict(), String[], String[], base, "", "", Dict(), Dict())
+
+const A0, A1 = '\ue000', '\ue001'                 # las marcas de lo apartado: ⟦n⟧
+apartar!(ctx, s) = (push!(ctx.reservado, s); "$(A0)$(length(ctx.reservado))$(A1)")
+function devolver(ctx, s)
+    for _ in 1:20                                   # (lo apartado puede contener a su vez marcas)
+        occursin(A0, s) || break
+        s = replace(s, Regex("$(A0)(\\d+)$(A1)") => m -> ctx.reservado[parse(Int, filter(isdigit, m))])
+    end
+    return s
+end
+
+"Una etiqueta de LaTeX como etiqueta de los códices (letras, cifras, - y _): «thm:main» → «thm-main»."
+etiqueta(l) = replace(strip(l), r"[^A-Za-z0-9_-]+" => "-")
+
+# ══ Los tipos de bloque ═══════════════════════════════════════════════════════════════════════════════════════════════
+const TIPOS = Dict(
+    "theorem" => "teorema", "teorema" => "teorema", "thm" => "teorema", "conjecture" => "teorema", "conjetura" => "teorema",
+    "lemma" => "lema", "lema" => "lema", "lem" => "lema",
+    "proposition" => "proposicion", "proposicion" => "proposicion", "prop" => "proposicion",
+    "corollary" => "corolario", "corolario" => "corolario", "cor" => "corolario",
+    "definition" => "def", "definicion" => "def", "defn" => "def", "def" => "def",
+    "example" => "ejemplo", "ejemplo" => "ejemplo", "ex" => "ejemplo", "eg" => "ejemplo",
+    "exercise" => "ejercicio", "ejercicio" => "ejercicio", "problem" => "ejercicio", "problema" => "ejercicio", "exer" => "ejercicio",
+    "trabajo" => "ejercicio", "project" => "ejercicio", "notacion" => "note", "notation" => "note", "comentario" => "note",
+    "remark" => "note", "observacion" => "note", "nota" => "note", "note" => "note", "rem" => "note", "obs" => "note",
+    "algorithm" => "alg", "algoritmo" => "alg",
+    "proof" => "demo", "demostracion" => "demo", "dem" => "demo", "prueba" => "demo")
+"El tipo de bloque de un entorno (o de su título, en \\newtheorem)."
+function tipo_de(nombre)
+    n = lowercase(Unicode.normalize(replace(nombre, "*" => ""); stripmark = true))
+    haskey(TIPOS, n) && return TIPOS[n]
+    for (k, v) in TIPOS
+        length(k) > 3 && startswith(n, k) && return v
+    end
+    return nothing
+end
+
+# ══ El preámbulo: macros y \newtheorem ═════════════════════════════════════════════════════════════════════════════════
+"Las macros de \\newcommand, \\renewcommand, \\def y \\DeclareMathOperator: nombre → (número de argumentos, definición)."
+function macros(texto; con_def = true)
+    m = Dict{String, Tuple{Int, String}}()
+    c = collect(texto)
+    for (pat, conn) in ((r"\\(?:re)?newcommand\*?\s*\{?\\([A-Za-z]+)\}?", true), (r"\\providecommand\*?\s*\{?\\([A-Za-z]+)\}?", true))
+        for x in eachmatch(pat, texto)
+            i = length(collect(texto[1:prevind(texto, x.offset + ncodeunits(x.match))])) + 1
+            op, args, _ = argumentos(c, i, 1)
+            isempty(args) && continue
+            n = op === nothing ? 0 : something(tryparse(Int, strip(op)), 0)
+            m[x[1]] = (n, args[1])
+        end
+    end
+    con_def && for x in eachmatch(r"\\def\\([A-Za-z]+)\s*\{", texto)
+        i = length(collect(texto[1:prevind(texto, x.offset + ncodeunits(x.match) - 1)])) + 1
+        g = grupo(c, i); g === nothing || (m[x[1]] = (0, g[1]))
+    end
+    for x in eachmatch(r"\\DeclareMathOperator\*?\s*\{?\\([A-Za-z]+)\}?\s*\{([^}]*)\}", texto)
+        m[x[1]] = (0, "\\operatorname{$(x[2])}")
+    end
+    return m
+end
+
+"Expande las macros del usuario (con sus argumentos #1…#9), varias pasadas por si se usan unas a otras."
+function expandir(s, ms)
+    isempty(ms) && return s
+    for _ in 1:5
+        antes = s
+        for (nombre, (n, def)) in ms
+            occursin("\\" * nombre, s) || continue
+            s = cambiar_comando(s, nombre, n, (op, args) -> begin
+                    r = def
+                    for (k, a) in enumerate(args); r = replace(r, "#$k" => a); end
+                    r
+                end; opcional = false)
+        end
+        s == antes && break
+    end
+    return s
+end
+
+"\\newtheorem{entorno}{Título}: entorno → (tipo de bloque, título)."
+function teoremas(texto)
+    t = Dict{String, Tuple{String, String}}()
+    for x in eachmatch(r"\\newtheorem\*?\{([^}]+)\}(?:\[[^\]]*\])?\{([^}]+)\}", texto)
+        tipo = something(tipo_de(x[2]), tipo_de(x[1]), "teorema")
+        t[x[1]] = (tipo, strip(x[2]))
+    end
+    return t
+end
+
+# ══ Texto: acentos, comillas, comandos de una línea ══════════════════════════════════════════════════════════════════
+const ACENTOS = Dict('\'' => '\u0301', '`' => '\u0300', '^' => '\u0302', '"' => '\u0308', '~' => '\u0303', 'c' => '\u0327',
+                     '=' => '\u0304', '.' => '\u0307', 'u' => '\u0306', 'v' => '\u030c', 'H' => '\u030b')
+"Los acentos de LaTeX (\\'a, \\'{a}, \\~n, \\c{c}…) como letras."
+function acentos(s)
+    s = replace(s, r"\\([`'^\"~=.])\s*\{?\\?([A-Za-z])\}?" => m -> begin
+            x = match(r"\\([`'^\"~=.])\s*\{?\\?([A-Za-z])\}?", m)
+            letra = x[2] == "i" && occursin("\\i", m) ? "i" : x[2]
+            Unicode.normalize(letra * ACENTOS[x[1][1]]; compose = true)
+        end)
+    s = replace(s, r"\\([cuvH])\{([A-Za-z])\}" => m -> (x = match(r"\\([cuvH])\{([A-Za-z])\}", m);
+                                                         Unicode.normalize(x[2] * ACENTOS[x[1][1]]; compose = true)))
+    for (a, b) in ("\\ss" => "ß", "\\o" => "ø", "\\O" => "Ø", "\\ae" => "æ", "\\l" => "ł", "?`" => "¿", "!`" => "¡",
+                   "\\textexclamdown" => "¡", "\\textquestiondown" => "¿")
+        s = replace(s, Regex(escape_string(a, "\\?") * "(?![A-Za-z])") => b)
+    end
+    return s
+end
+
+"Comillas, guiones, espacios y caracteres escapados de LaTeX, como texto."
+function tipografia(s)
+    s = replace(s, "``" => "“", "''" => "”", "---" => "—", "--" => "–", "<<" => "«", ">>" => "»")
+    s = replace(s, r"(?<![\\\w])`([^`']{1,80})'" => s"‘\1’")
+    s = replace(s, r"(?<!\\)~" => " ", "\\," => " ", "\\;" => " ", "\\:" => " ", "\\!" => "", "\\ " => " ", "\\@" => "")
+    s = replace(s, "\\%" => "%", "\\&" => "&", "\\_" => "_", "\\#" => "#", "\\{" => "&#123;", "\\}" => "&#125;", "\\\$" => "&#36;")
+    return s
+end
+
+# Comandos que se quitan (sin argumentos) y que se quitan con su argumento
+const QUITAR = ["maketitle", "tableofcontents", "listoffigures", "listoftables", "newpage", "clearpage", "cleardoublepage",
+                "noindent", "indent", "centering", "raggedright", "raggedleft", "medskip", "smallskip", "bigskip", "par",
+                "small", "footnotesize", "scriptsize", "tiny", "normalsize", "large", "Large", "LARGE", "huge", "Huge",
+                "bfseries", "itshape", "rmfamily", "sffamily", "ttfamily", "upshape", "mdseries", "normalfont",
+                "protect", "relax", "hfill", "vfill", "linebreak", "pagebreak", "nopagebreak", "frontmatter", "mainmatter",
+                "backmatter", "appendix", "printbibliography", "selectlanguage", "displaystyle", "nolinebreak", "sloppy"]
+const QUITAR_CON_ARGUMENTO = ["vspace", "hspace", "vspace*", "hspace*", "index", "pagestyle", "thispagestyle", "setlength",
+                              "addtocounter", "setcounter", "bibliographystyle", "bibliography", "addbibresource", "color",
+                              "label"]
+const RE_QUITAR = Regex(raw"\\(" * join(QUITAR, "|") * raw")(?![A-Za-z])\s*")
+
+# ══ La conversión ═════════════════════════════════════════════════════════════════════════════════════════════════════
+"Quita los comentarios (% sin escapar hasta el fin de línea)."
+sin_comentarios(s) = replace(s, r"(?<!\\)%[^\n]*" => "")
+
+"Aparta el código literal (verbatim, lstlisting, minted, \\verb) antes de tocar nada más."
+function apartar_codigo!(ctx, s)
+    s = replace(s, r"\\begin\{(verbatim|Verbatim|lstlisting|minted)\}(\[[^\]]*\])?(\{[^}]*\})?(.*?)\\end\{\1\}"s => m -> begin
+            x = match(r"\\begin\{(verbatim|Verbatim|lstlisting|minted)\}(\[[^\]]*\])?(\{[^}]*\})?(.*?)\\end\{\1\}"s, m)
+            leng = x[3] !== nothing ? strip(x[3], ['{', '}']) :
+                   x[2] !== nothing && occursin(r"language\s*=\s*(\w+)", x[2]) ? match(r"language\s*=\s*(\w+)", x[2])[1] : "none"
+            leng = lowercase(leng) == "julia" ? "Julia" : lowercase(leng)
+            "\n\n" * apartar!(ctx, "~~~~ $leng\n" * strip(x[4], '\n') * "\n~~~~") * "\n\n"
+        end)
+    s = replace(s, r"\\verb\*?(.)(.*?)\1" => m -> (x = match(r"\\verb\*?(.)(.*?)\1", m); apartar!(ctx, "`" * x[2] * "`")))
+    return s
+end
+
+"Aparta los dibujos TikZ (para hacerlos SVG) antes que las fórmulas: llevan sus propios \$…\$."
+function apartar_tikz!(ctx, s)
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && startswith(String(c[i:min(end, i + 25)]), "\\begin{tikzpicture}")
+            e = entorno(c, i)
+            if e !== nothing
+                push!(ctx.tikz, Dict("codigo" => "\\begin{tikzpicture}" * e[2] * "\\end{tikzpicture}",
+                                     "nombre" => "tikz-$(length(ctx.tikz) + 1)"))
+                print(out, "\ue002TIKZ$(length(ctx.tikz))\ue003"); i = e[3]; continue
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    return String(take!(out))
+end
+
+const ENTORNOS_MATES = ("equation", "equation*", "align", "align*", "gather", "gather*", "multline", "multline*",
+                        "eqnarray", "eqnarray*", "displaymath", "flalign", "flalign*", "alignat", "alignat*")
+"Aparta las fórmulas: las de línea, como \$…\$; las aparte, como \$\$…\$\$ (y si tienen \\label, numeradas con \\tag)."
+function apartar_mates!(ctx, s)
+    function aparte(cuerpo, entorno = "")
+        etiquetas = [m[1] for m in eachmatch(r"\\label\{([^}]*)\}", cuerpo)]
+        cuerpo = strip(replace(cuerpo, r"\\label\{[^}]*\}" => "", r"\\nonumber|\\notag" => ""))
+        base = replace(entorno, "*" => "")
+        if base in ("align", "flalign", "eqnarray", "alignat")
+            cuerpo = "\\begin{aligned}" * replace(cuerpo, "&=&" => "&=") * "\\end{aligned}"
+        elseif base == "gather"
+            cuerpo = "\\begin{gathered}" * cuerpo * "\\end{gathered}"
+        elseif base == "multline"
+            cuerpo = "\\begin{split}" * cuerpo * "\\end{split}"
+        end
+        if !isempty(etiquetas)
+            ctx.ecuaciones += 1
+            for l in etiquetas; ctx.etiquetas[l] = (:ecuacion, ctx.ecuaciones); end
+            cuerpo *= " \\tag{$(ctx.ecuaciones)}"
+        end
+        return "\n\n" * apartar!(ctx, "\$\$ " * cuerpo * " \$\$") * "\n\n"
+    end
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i < length(c) && c[i+1] == 'b'
+            e = startswith(String(c[i:min(end, i + 30)]), "\\begin{") ? entorno(c, i) : nothing
+            if e !== nothing && e[1] in ENTORNOS_MATES
+                print(out, aparte(e[2], e[1])); i = e[3]; continue
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    s = String(take!(out))
+    s = replace(s, r"\$\$(.+?)\$\$"s => m -> aparte(m[3:end-2]))
+    s = replace(s, r"\\\[(.+?)\\\]"s => m -> aparte(m[3:end-2]))
+    s = replace(s, r"\\\((.+?)\\\)"s => m -> apartar!(ctx, "\$" * strip(m[3:end-2]) * "\$"))
+    s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> apartar!(ctx, "\$" * strip(m[2:end-1]) * "\$"))
+    return s
+end
+
+sangrar(s, n = 4) = join([isempty(strip(l)) ? "" : " "^n * l for l in split(s, '\n')], "\n")
+limpiar_blancos(s) = strip(replace(s, r"[ \t]+\n" => "\n", r"\n{3,}" => "\n\n"))
+
+"Los \\item de una lista (al primer nivel): [(opcional, texto)]."
+function items(cuerpo)
+    c = collect(cuerpo); trozos = Tuple{Union{Nothing, String}, String}[]
+    nivel, i, inicio, op = 0, 1, 0, nothing
+    while i <= length(c)
+        if c[i] == '\\'
+            resto = String(c[i:min(end, i + 8)])
+            if startswith(resto, "\\begin{"); nivel += 1
+            elseif startswith(resto, "\\end{"); nivel -= 1
+            elseif nivel == 0 && startswith(resto, "\\item") && (i + 5 > length(c) || !isletter(c[i+5]))
+                inicio > 0 && push!(trozos, (op, String(c[inicio:i-1])))
+                o, _, j = argumentos(c, i + 5, 0)
+                op = o; inicio = j; i = j; continue
+            end
+            i += 2; continue
+        end
+        i += 1
+    end
+    inicio > 0 && push!(trozos, (op, String(c[inicio:end])))
+    return trozos
+end
+
+"Un entorno, convertido (su cuerpo, ya por dentro)."
+function convertir_entorno(ctx, nombre, cuerpo)
+    base = replace(nombre, "*" => "")
+    numerado = !endswith(nombre, "*")
+    if base in ("itemize", "enumerate", "description")
+        lineas = String[]
+        for (k, (op, t)) in enumerate(items(cuerpo))
+            texto = limpiar_blancos(convertir(ctx, t))
+            marca = base == "enumerate" ? "$k. " : "- "
+            base == "description" && op !== nothing && (texto = "**" * convertir(ctx, op) * "**: " * texto)
+            partes = split(texto, '\n')
+            push!(lineas, marca * partes[1])
+            for p in partes[2:end]; push!(lineas, isempty(strip(p)) ? "" : " "^length(marca) * p); end
+        end
+        return "\n\n" * join(lineas, "\n") * "\n\n"
+    elseif base in ("center", "flushleft", "flushright", "minipage", "document", "small", "footnotesize")
+        return convertir(ctx, replace(cuerpo, r"^\s*\{[^}]*\}" => ""))
+    elseif base in ("quote", "quotation", "verse")
+        return "\n\n" * join(["> " * l for l in split(limpiar_blancos(convertir(ctx, cuerpo)), '\n')], "\n") * "\n\n"
+    elseif base == "thebibliography"
+        for (op, t) in items(replace(cuerpo, r"\\bibitem(?![A-Za-z])" => "\\item"))
+            m = match(r"^\s*\{([^}]*)\}", t)
+            m === nothing && continue
+            ctx.bibitems[strip(m[1])] = strip(replace(convertir(ctx, t[nextind(t, 0, length(m.match) + 1):end]), r"\s+" => " "))
+        end
+        return ""
+    elseif base == "abstract"
+        return "\n\n!!!note: Resumen\n" * sangrar(limpiar_blancos(convertir(ctx, cuerpo))) * "\n\n"
+    elseif base in ("figure", "wrapfigure", "subfigure")
+        return figura(ctx, cuerpo)
+    elseif base in ("table", "tabular", "tabularx", "longtable")
+        return tabla(ctx, base, cuerpo)
+    elseif base in ("algorithmic", "algorithm2e")
+        return "\n\n" * apartar!(ctx, "```none\n" * strip(replace(cuerpo, r"\\(State|STATE|Statex)\s*" => "", r"\\(If|IF|For|FOR|While|WHILE|Return|RETURN|EndIf|ENDIF|EndFor|ENDFOR|EndWhile|ENDWHILE|Else|ELSE|Require|Ensure|REQUIRE|ENSURE)\b" => s -> lowercase(s[2:end]))) * "\n```") * "\n\n"
+    end
+    # enunciados (los de \newtheorem primero) y demostraciones
+    tipo, titulo_tipo = haskey(ctx.teoremas, base) ? ctx.teoremas[base] : (tipo_de(base), "")
+    if tipo !== nothing
+        c = collect(cuerpo)
+        op, _, j = argumentos(c, 1, 0)
+        resto = String(c[j:end])
+        l = match(r"^\s*\\label\{([^}]*)\}", resto)
+        etq = ""
+        if l !== nothing
+            etq = etiqueta(l[1]); ctx.etiquetas[l[1]] = (:bloque, etq)
+            resto = resto[nextind(resto, 0, length(l.match) + 1):end]
+        end
+        # (un cuerpo entero entre llaves, \begin{defn}{…} o \begin{defn}\upshape{…}: sin ellas)
+        resto = replace(resto, r"^\s*(\\(upshape|itshape|normalfont|rmfamily|slshape|em|it|rm|sl)(?![A-Za-z])\s*)+" => "")
+        let cc = collect(resto), k = saltar_espacios(collect(resto), 1)
+            g = grupo(cc, k)
+            g !== nothing && isempty(strip(String(cc[g[2]:end]))) && (resto = g[1])
+        end
+        for x in eachmatch(r"\\label\{([^}]*)\}", resto)          # (una etiqueta más adentro también es del bloque)
+            isempty(etq) && (etq = etiqueta(x[1]))
+            ctx.etiquetas[x[1]] = (:bloque, etq)
+        end
+        titulo = op === nothing ? "" : strip(convertir(ctx, op))
+        # (un tipo propio de \newtheorem con otro nombre: el nombre, delante del título)
+        if !isempty(titulo_tipo) && tipo_de(titulo_tipo) == tipo && lowercase(titulo_tipo) ∉ ("teorema", "theorem", "lema", "lemma", "definición", "definition", "ejemplo", "example", "ejercicio", "exercise", "proposición", "proposition", "corolario", "corollary", "nota", "remark", "observación")
+            titulo = isempty(titulo) ? titulo_tipo : "$titulo_tipo: $titulo"
+        end
+        marca = tipo == "demo" || tipo == "note" ? "" : numerado ? ":#$etq" : ""
+        cab = "!!!$tipo$marca" * (isempty(titulo) ? (marca == "" && tipo in ("note",) ? ": Observación" : "") : (marca == "" ? ": " : " ") * titulo)
+        return "\n\n" * cab * "\n" * sangrar(limpiar_blancos(convertir(ctx, resto))) * "\n\n"
+    end
+    ctx.sinconvertir["\\begin{$nombre}"] = get(ctx.sinconvertir, "\\begin{$nombre}", 0) + 1
+    return "\\begin{$nombre}" * convertir(ctx, cuerpo) * "\\end{$nombre}"
+end
+
+"La anchura de \\includegraphics[width=…] como porcentaje (0.5\\linewidth → 50%), o nada."
+function anchura(op)
+    op === nothing && return ""
+    m = match(r"width\s*=\s*([0-9.]*)\s*\\(?:line|text|column)width", op)
+    m !== nothing && return " width=$(round(Int, 100 * something(tryparse(Float64, isempty(m[1]) ? "1" : m[1]), 1.0)))%"
+    m = match(r"scale\s*=\s*([0-9.]+)", op)
+    m !== nothing && return " width=$(min(100, round(Int, 100 * something(tryparse(Float64, m[1]), 1.0))))%"
+    return ""
+end
+
+"Una imagen de \\includegraphics: la copia que se hará al capítulo y su ruta en él."
+function imagen!(ctx, fichero)
+    nombre = basename(fichero)
+    if ctx.base !== nothing
+        candidatos = [joinpath(ctx.base, fichero); [joinpath(ctx.base, fichero * e) for e in (".png", ".jpg", ".jpeg", ".svg", ".pdf", ".gif", ".eps")]]
+        i = findfirst(isfile, candidatos)
+        if i === nothing
+            push!(ctx.avisos, "No se encuentra la imagen «$fichero»: súbela al capítulo con el botón «Imagen».")
+        else
+            nombre = basename(candidatos[i])
+            push!(ctx.figuras, Dict("origen" => candidatos[i], "nombre" => nombre))
+        end
+    else
+        push!(ctx.avisos, "La imagen «$fichero» no viene con el texto: súbela al capítulo con el botón «Imagen».")
+    end
+    ext = lowercase(splitext(nombre)[2])
+    ext in (".pdf", ".eps") && push!(ctx.avisos, "La imagen «$nombre» es $(uppercase(ext[2:end])), que el navegador no muestra: conviértela a PNG o SVG.")
+    isempty(ext) && (nombre *= ".png")
+    return "img/" * nombre
+end
+
+"Una figura: sus imágenes (o sus dibujos TikZ), su leyenda y su etiqueta."
+function figura(ctx, cuerpo)
+    leyenda = ""
+    c = collect(cuerpo)
+    m = findfirst("\\caption", cuerpo)
+    if m !== nothing
+        i = length(collect(cuerpo[1:prevind(cuerpo, first(m))])) + 1
+        op, args, _ = argumentos(c, i + 8, 1)
+        isempty(args) || (leyenda = strip(convertir(ctx, args[1])))
+    end
+    l = match(r"\\label\{([^}]*)\}", cuerpo)
+    etq = l === nothing ? "" : etiqueta(l[1])
+    l === nothing || (ctx.etiquetas[l[1]] = (:figura, etq))
+    rutas = String[]
+    cambiar_comando(cuerpo, "includegraphics", 1, (op, args) -> (push!(rutas, imagen!(ctx, strip(args[1])) * anchura(op)); ""))
+    for x in eachmatch(r"\ue002TIKZ(\d+)\ue003", cuerpo)
+        push!(rutas, "img/" * ctx.tikz[parse(Int, x[1])]["nombre"] * ".svg")
+    end
+    isempty(rutas) && return convertir(ctx, cuerpo)
+    pie = isempty(leyenda) ? "" : isempty(etq) ? leyenda : "Figura [$etq]: $leyenda"
+    # (varias imágenes: una al lado de otra, y la leyenda en la última, que markdeep pone debajo)
+    return "\n\n" * join(["![$(k == length(rutas) ? pie : "")]($r)" for (k, r) in enumerate(rutas)], " ") * "\n\n"
+end
+
+"Una tabla (tabular sencilla): filas por \\\\, celdas por &, sin reglas; con su leyenda y su etiqueta."
+function tabla(ctx, base, cuerpo)
+    leyenda, etq = "", ""
+    m = match(r"\\caption\{((?:[^{}]|\{[^{}]*\})*)\}", cuerpo)
+    m === nothing || (leyenda = strip(convertir(ctx, m[1])))
+    l = match(r"\\label\{([^}]*)\}", cuerpo)
+    l === nothing || (etq = etiqueta(l[1]); ctx.etiquetas[l[1]] = (:tabla, etq))
+    t = match(r"\\begin\{(tabular\*?|tabularx|longtable)\}(?:\{[^}]*\})?\{((?:[^{}]|\{[^{}]*\})*)\}(.*?)\\end\{\1\}"s, cuerpo)
+    filas_txt = t !== nothing ? t[3] : base in ("tabular", "tabularx", "longtable") ? replace(cuerpo, r"^\s*(\{[^}]*\})?\{((?:[^{}]|\{[^{}]*\})*)\}" => "") : nothing
+    filas_txt === nothing && return convertir(ctx, cuerpo)
+    filas_txt = replace(filas_txt, r"\\(hline|toprule|midrule|bottomrule|cline\{[^}]*\}|cmidrule(\([^)]*\))?\{[^}]*\})" => "")
+    filas = [strip(f) for f in split(filas_txt, r"\\\\(\[[^\]]*\])?") if !isempty(strip(f))]
+    isempty(filas) && return ""
+    celdas = [[strip(replace(convertir(ctx, x), '\n' => ' ', "|" => "\\|")) for x in split(f, r"(?<!\\)&")] for f in filas]
+    celdas = [map(x -> replace(x, r"\\multicolumn\{\d+\}\{[^}]*\}\{(.*)\}" => s"\1"), f) for f in celdas]
+    n = maximum(length.(celdas))
+    linea(f) = "| " * join([k <= length(f) ? f[k] : "" for k in 1:n], " | ") * " |"
+    out = [linea(celdas[1]); "|" * repeat("---|", n); linea.(celdas[2:end])]
+    isempty(leyenda) || push!(out, isempty(etq) ? "[$leyenda]" : "[Tabla [$etq]: $leyenda]")
+    return "\n\n" * join(out, "\n") * "\n\n"
+end
+
+"La conversión de un trozo de texto (sin preámbulo): entornos, secciones y comandos."
+function convertir(ctx, s)
+    # 1. los entornos, del primero al último (cada uno se convierte por dentro)
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i + 6 <= length(c) && String(c[i:i+6]) == "\\begin{"
+            e = entorno(c, i)
+            if e !== nothing
+                print(out, convertir_entorno(ctx, e[1], e[2])); i = e[3]; continue
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    s = String(take!(out))
+    # 2. las secciones (\paragraph, en negrita)
+    # (en el orden del documento, para llevar el camino de secciones de las anclas)
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        m = c[i] == '\\' ? match(r"^\\((?:sub){0,2})section(\*?)(?![A-Za-z])", String(c[i:min(end, i + 20)])) : nothing
+        if m !== nothing
+            _, args, j = argumentos(c, i + length(m.match), 1)
+            if length(args) == 1
+                nivel = div(length(m[1]), 3) + 1
+                titulo = sin_punto(strip(inline(ctx, args[1])))
+                resize!(ctx.secciones, min(length(ctx.secciones), nivel - 1))
+                push!(ctx.secciones, ancla(titulo))
+                ctx.titulos[join(ctx.secciones, "/")] = titulo
+                print(out, "\n\n", "#"^(nivel + 1), " ", titulo, "\n\n\ue004", join(ctx.secciones, "/"), "\ue005")
+                i = j; continue
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    s = String(take!(out))
+    s = cambiar_comando(s, "paragraph", 1, (op, args) -> "\n\n**" * sin_punto(strip(inline(ctx, args[1]))) * ".** ")
+    s = cambiar_comando(s, "subparagraph", 1, (op, args) -> "\n\n*" * sin_punto(strip(inline(ctx, args[1]))) * ".* ")
+    # (un \label justo tras un título: la etiqueta de esa sección)
+    s = replace(s, r"\ue004([^\ue005]*)\ue005\s*\\label\{([^}]*)\}" => m -> begin
+            x = match(r"\ue004([^\ue005]*)\ue005\s*\\label\{([^}]*)\}", m)
+            ctx.etiquetas[x[2]] = (:seccion, x[1]); ""
+        end)
+    s = replace(s, r"\ue004[^\ue005]*\ue005" => "")
+    return inline(ctx, s)
+end
+
+"Un título sin su punto final («Introducción.» → «Introducción»; los «?» y «!», sí)."
+sin_punto(t) = replace(t, r"(?<!\.)\.\s*$" => "")
+
+"El ancla de markdeep de un título: minúsculas, _ por los espacios y los acentos codificados («Árbol B» → «%C3%A1rbol_b»)."
+function ancla(titulo)
+    t = lowercase(replace(titulo, r"[*`$\\{}]" => "", r"\s+" => "_"))
+    return join([isascii(ch) ? string(ch) : join(["%" * uppercase(string(b; base = 16, pad = 2)) for b in codeunits(string(ch))]) for ch in t])
+end
+
+"Los comandos del texto corrido: estilo, enlaces, notas, citas, referencias…"
+function inline(ctx, s)
+    s = acentos(s)
+    for (cmd, a, b) in (("textbf", "**", "**"), ("textit", "*", "*"), ("emph", "*", "*"), ("textsl", "*", "*"),
+                        ("texttt", "`", "`"), ("underline", "", ""), ("textsc", "", ""), ("textrm", "", ""),
+                        ("textsf", "", ""), ("textnormal", "", ""), ("mbox", "", ""), ("text", "", ""), ("textup", "", ""))
+        s = cambiar_comando(s, cmd, 1, (op, args) -> a * args[1] * b; opcional = false)
+    end
+    s = cambiar_comando(s, "textsuperscript", 1, (op, args) -> "<sup>" * args[1] * "</sup>"; opcional = false)
+    s = cambiar_comando(s, "textsubscript", 1, (op, args) -> "<sub>" * args[1] * "</sub>"; opcional = false)
+    s = replace(s, r"\\lq(?![A-Za-z])\s?" => "‘", r"\\rq(?![A-Za-z])\s?" => "’")
+    s = cambiar_comando(s, "textcolor", 2, (op, args) -> args[2]; opcional = false)
+    s = cambiar_comando(s, "colorbox", 2, (op, args) -> args[2]; opcional = false)
+    s = cambiar_comando(s, "foreignlanguage", 2, (op, args) -> args[2]; opcional = false)
+    s = cambiar_comando(s, "enquote", 1, (op, args) -> "«" * args[1] * "»"; opcional = false)
+    s = cambiar_comando(s, "url", 1, (op, args) -> "[$(args[1])]($(args[1]))"; opcional = false)
+    s = cambiar_comando(s, "href", 2, (op, args) -> "[$(args[2])]($(args[1]))"; opcional = false)
+    s = cambiar_comando(s, "footnote", 1, (op, args) -> " ^[" * strip(replace(args[1], r"\s*\n\s*" => " ")) * "]")
+    # las citas: \cite[p. 3]{a,b} → [@a; @b, p. 3]; \citet{a} → {@a}
+    function cita(op, args, en_texto)
+        claves = [strip(k) for k in split(args[1], ',') if !isempty(strip(k))]
+        foreach(k -> push!(ctx.citas, k), claves)
+        dentro = join(["@" * id_ref(k) for k in claves], "; ") * (op === nothing || isempty(strip(op)) ? "" : ", " * strip(op))
+        en_texto ? apartar!(ctx, "{" * dentro * "}") : "[" * dentro * "]"
+    end
+    for cmd in ("citep", "parencite", "cite", "autocite", "Cite", "citealp")
+        s = cambiar_comando(s, cmd, 1, (op, args) -> cita(op, args, false))
+    end
+    for cmd in ("citet", "textcite", "Citet", "citeauthor", "citeyear")
+        s = cambiar_comando(s, cmd, 1, (op, args) -> cita(op, args, true))
+    end
+    # las referencias: se resuelven al final (pueden ir hacia delante)
+    for cmd in ("eqref", "autoref", "cref", "Cref", "ref", "pageref", "vref")
+        s = cambiar_comando(s, cmd, 1, (op, args) -> "\ue006$(cmd == "eqref" ? "(" : "")$(strip(args[1]))\ue007"; opcional = false)
+    end
+    s = cambiar_comando(s, "addcontentsline", 3, (op, args) -> ""; opcional = false)
+    s = cambiar_comando(s, "rule", 2, (op, args) -> "")
+    s = replace(s, r"\\q?quad(?![A-Za-z])\s*" => " ")
+    for cmd in QUITAR_CON_ARGUMENTO
+        s = cambiar_comando(s, cmd, 1, (op, args) -> "")
+    end
+    s = replace(s, RE_QUITAR => "")
+    s = replace(s, r"\\(ldots|dots|textellipsis)(?![A-Za-z])(\{\})?" => "…", r"\\LaTeX(?![A-Za-z])(\{\})?" => "LaTeX",
+                r"\\TeX(?![A-Za-z])(\{\})?" => "TeX", r"\\today(?![A-Za-z])" => "", r"\\(\\|newline)(\[[^\]]*\])?\s*" => "<br>\n")
+    # {\bf …}, {\em …}…; y las llaves que solo agrupan (las de verdad, \{ \}, quedan como &#123; &#125;)
+    s = replace(s, r"\{\\(bf|bfseries)\s+([^{}]*)\}" => s"**\2**", r"\{\\(em|it|itshape|sl)\s+([^{}]*)\}" => s"*\2*",
+                r"\{\\tt\s+([^{}]*)\}" => s"`\1`")
+    s = replace(s, r"(?<!\\)[{}]" => "")
+    s = tipografia(s)
+    # lo que queda con aspecto de comando: sin convertir (se dice en el informe)
+    for m in eachmatch(r"\\([A-Za-z]+)", s)
+        ctx.sinconvertir["\\" * m[1]] = get(ctx.sinconvertir, "\\" * m[1], 0) + 1
+    end
+    return s
+end
+
+"Las referencias (\\ref, \\eqref…), ya con todas las etiquetas: [[##etiqueta]], (n) o un enlace a la sección."
+function resolver_referencias(ctx, s)
+    replace(s, r"\ue006(\(?)([^\ue007]*)\ue007" => m -> begin
+        x = match(r"\ue006(\(?)([^\ue007]*)\ue007", m)
+        l = x[2]
+        e = get(ctx.etiquetas, l, nothing)
+        if e === nothing
+            push!(ctx.avisos, "Referencia a una etiqueta que no está en el texto: «$l».")
+            return "[[##$(etiqueta(l))]]"
+        elseif e[1] == :ecuacion
+            return x[1] == "(" ? "($(e[2]))" : string(e[2])
+        elseif e[1] == :seccion
+            return "[" * get(ctx.titulos, e[2], "§") * "](#$(e[2]))"
+        else
+            return "[[##$(e[2])]]"
+        end
+    end)
+end
+
+"Los dibujos TikZ que quedan: imágenes (los de las figuras ya se pusieron con su leyenda)."
+tikz_sueltos(ctx, s) = replace(s, r"\ue002TIKZ(\d+)\ue003" => m -> "\n\n![](img/" * ctx.tikz[parse(Int, filter(isdigit, m))]["nombre"] * ".svg)\n\n")
+
+"""
+    convertir_documento(tex; base) -> (capitulos::Vector{(titulo, texto)}, ctx)
+
+Todo un documento (o un trozo): preámbulo (macros, \\newtheorem, título, librerías de TikZ) y cuerpo, partido por
+\\chapter. `base`: la carpeta del proyecto (para las imágenes); sin ella, las imágenes se avisan.
+"""
+function convertir_documento(tex; base = nothing)
+    ctx = Contexto(; base)
+    tex = replace(tex, "\r\n" => "\n")
+    tex = apartar_codigo!(ctx, tex)
+    tex = sin_comentarios(tex)
+    i = findfirst("\\begin{document}", tex)
+    preambulo, cuerpo = i === nothing ? ("", tex) : (tex[1:prevind(tex, first(i))], tex[nextind(tex, last(i)):end])
+    j = findfirst("\\end{document}", cuerpo)
+    j === nothing || (cuerpo = cuerpo[1:prevind(cuerpo, first(j))])
+    ms = merge(macros(cuerpo; con_def = false), macros(preambulo))   # (los def del cuerpo son locales: de un dibujo…)
+    ctx.teoremas = teoremas(preambulo * "\n" * cuerpo)
+    libs = [strip(x) for m in eachmatch(r"\\usetikzlibrary\{([^}]*)\}", preambulo) for x in split(m[1], ',')]
+    ctx.bibliotecas_tikz = join(libs, ",")
+    ctx.preambulo_tikz = preambulo_tikz(preambulo)
+    # (las definiciones del cuerpo no se convierten: ya se han recogido)
+    cuerpo = replace(cuerpo, r"\\(re)?newcommand\*?\s*\{?\\[A-Za-z]+\}?(\[\d\])?(\[[^\]]*\])?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}" => "",
+                     r"\\newtheorem\*?\{[^}]+\}(\[[^\]]*\])?\{[^}]+\}(\[[^\]]*\])?" => "", r"\\DeclareMathOperator\*?\s*\{?\\[A-Za-z]+\}?\s*\{[^}]*\}" => "")
+    cuerpo = expandir(cuerpo, ms)
+    cuerpo = apartar_tikz!(ctx, cuerpo)
+    cuerpo = apartar_mates!(ctx, cuerpo)
+    titulo_doc = let m = match(r"\\title(\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", preambulo * cuerpo)
+        # (en varias líneas, «Asignatura \ Tema 3. Título»: la última, sin «Tema 3.» ni el punto final)
+m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(inline(Contexto(), m[2]), r"<br>\n?"))))),
+                                       r"^(Tema|Cap[ií]tulo|Chapter|Lecci[oó]n|Unidad)\s+\w+[.:]?\s+"i => ""))
+    end
+    cuerpo = replace(cuerpo, r"\\(title|author|date|thanks)(\[[^\]]*\])?\{(?:[^{}]|\{[^{}]*\})*\}" => "")
+    # partir por \chapter
+    trozos = Tuple{String, String}[]
+    c = collect(cuerpo); actual = ""; ultimo = 1; i = 1
+    while i <= length(c)
+        if c[i] == '\\' && startswith(String(c[i:min(end, i + 9)]), "\\chapter")
+            k = i + 8
+            k <= length(c) && c[k] == '*' && (k += 1)
+            op, args, j = argumentos(c, k, 1)
+            if length(args) == 1
+                push!(trozos, (actual, String(c[ultimo:i-1])))
+                actual = strip(args[1]); ultimo = j
+                l = match(r"^\s*\\label\{([^}]*)\}", String(c[j:min(end, j + 120)]))
+                l === nothing || (ctx.etiquetas[l[1]] = (:seccion, ancla(actual)))
+                i = j; continue
+            end
+        end
+        i += 1
+    end
+    push!(trozos, (actual, String(c[ultimo:end])))
+    capitulos = Tuple{String, String}[]
+    for (t, texto) in trozos
+        empty!(ctx.secciones)
+        md = convertir(ctx, texto)
+        isempty(strip(replace(md, r"\s|<br>" => ""))) && continue
+        push!(capitulos, (isempty(t) ? titulo_doc : strip(inline(ctx, t)), md))
+    end
+    capitulos = [(t, limpiar_blancos(devolver(ctx, tikz_sueltos(ctx, resolver_referencias(ctx, md))))) for (t, md) in capitulos]
+    return capitulos, ctx
+end
+
+"La clave de una cita como id del registro (minúsculas, cifras, _ y -; empieza por letra): «Hausdorff1919» → «hausdorff1919»."
+function id_ref(k)
+    i = replace(lowercase(Unicode.normalize(strip(k); stripmark = true)), r"[^a-z0-9_-]+" => "-")
+    return occursin(r"^[a-z]", i) ? i : "r" * i
+end
+
+# ══ BibTeX → el registro de referencias (CSL-JSON) ═════════════════════════════════════════════════════════════════════
+const TIPOS_BIB = Dict("article" => "article-journal", "book" => "book", "inproceedings" => "paper-conference",
+                       "conference" => "paper-conference", "incollection" => "chapter", "inbook" => "chapter",
+                       "phdthesis" => "thesis", "mastersthesis" => "thesis", "techreport" => "report", "misc" => "article",
+                       "online" => "webpage", "manual" => "book", "unpublished" => "manuscript")
+limpiar_bib(s) = strip(replace(tipografia(acentos(s)), r"[{}]" => "", r"\s+" => " "))
+"Las entradas de un .bib: clave → (tipo, campos)."
+function leer_bib(texto)
+    entradas = Dict{String, Tuple{String, Dict{String, String}}}()
+    c = collect(texto)
+    for m in eachmatch(r"@(\w+)\s*\{\s*([^,\s]+)\s*,", texto)
+        lowercase(m[1]) in ("comment", "string", "preamble") && continue
+        i = length(collect(texto[1:prevind(texto, m.offset)])) + 1
+        k = i + length(collect(m.match)) - 1
+        while k > i && c[k] != '{'; k -= 1; end
+        g = grupo(c, k); g === nothing && continue
+        campos = Dict{String, String}()
+        resto = collect(g[1]); j = findfirst(==(','), resto); j === nothing && continue
+        j += 1
+        while j <= length(resto)
+            j = saltar_espacios(resto, j)
+            mm = match(r"^([A-Za-z_-]+)\s*=\s*", String(resto[j:min(end, j + 40)]))
+            mm === nothing && break
+            j += length(mm.match)
+            if resto[j] == '{'
+                gg = grupo(resto, j); gg === nothing && break
+                campos[lowercase(mm[1])] = gg[1]; j = gg[2]
+            elseif resto[j] == '"'
+                f = findnext(==('"'), resto, j + 1); f === nothing && break
+                campos[lowercase(mm[1])] = String(resto[j+1:f-1]); j = f + 1
+            else
+                f = something(findnext(==(','), resto, j), length(resto) + 1)
+                campos[lowercase(mm[1])] = strip(String(resto[j:f-1])); j = f
+            end
+            j = saltar_espacios(resto, j)
+            j <= length(resto) && resto[j] == ',' && (j += 1)
+        end
+        entradas[m[2]] = (lowercase(m[1]), campos)
+    end
+    return entradas
+end
+"«Apellido, Nombre and Nombre Apellido» → [{family, given}]."
+function autores(s)
+    lista = Dict{String, String}[]
+    for a in split(s, r"\s+and\s+")
+        a = limpiar_bib(a)
+        isempty(a) && continue
+        if occursin(',', a)
+            f, g = strip.(split(a, ','; limit = 2)); push!(lista, Dict("family" => f, "given" => g))
+        else
+            p = split(a); push!(lista, length(p) == 1 ? Dict("family" => p[1]) : Dict("family" => p[end], "given" => join(p[1:end-1], " ")))
+        end
+    end
+    return lista
+end
+"Una entrada de BibTeX como referencia del registro (sin revisar: la verifica el autor en «Referencias»)."
+function csl(clave, tipo, campos)
+    r = objeto("id" => id_ref(clave), "type" => get(TIPOS_BIB, tipo, "article"))
+    haskey(campos, "author") && (r["author"] = autores(campos["author"]))
+    haskey(campos, "editor") && (r["editor"] = autores(campos["editor"]))
+    haskey(campos, "title") && (r["title"] = limpiar_bib(campos["title"]))
+    for (b, k) in (("journal", "container-title"), ("journaltitle", "container-title"), ("booktitle", "container-title"),
+                   ("publisher", "publisher"), ("school", "publisher"), ("institution", "publisher"), ("volume", "volume"),
+                   ("number", "issue"), ("edition", "edition"), ("doi", "DOI"), ("url", "URL"), ("isbn", "ISBN"), ("note", "note"))
+        haskey(campos, b) && !haskey(r, k) && (r[k] = limpiar_bib(campos[b]))
+    end
+    haskey(campos, "pages") && (r["page"] = replace(limpiar_bib(campos["pages"]), r"\s*[–—-]+\s*" => "-"))
+    año = something(get(campos, "year", nothing), (d = get(campos, "date", ""); isempty(d) ? nothing : first(d, 4)), "")
+    m = match(r"\d{4}", año)
+    m === nothing || (r["issued"] = Dict("date-parts" => [[parse(Int, m.match)]]))
+    r["nota_revision"] = "Importada de BibTeX (clave «$clave»): verifícala."
+    r["revisado"] = false
+    return r
+end
+
+"""
+Una entrada de thebibliography («R. Cawley y R. D. Mauldin, *Título*, Adv. Math. 92 (1992), 196–236.») como referencia
+del registro: lo que se puede leer de ella (autores, título, año, páginas) y el texto entero en su nota, sin revisar.
+"""
+function csl_bibitem(clave, texto)
+    r = objeto("id" => id_ref(clave), "type" => "article")
+    m = match(r"^(.*?),\s*\*(.+?)\*\s*,?\s*(.*)$"s, texto)
+    if m !== nothing
+        r["author"] = [let p = split(strip(a)); length(p) == 1 ? Dict("family" => p[1]) : Dict("family" => p[end], "given" => join(p[1:end-1], " ")) end
+                       for a in split(replace(m[1], r"\s*\((?:eds?|coords?)\.?\)" => ""), r"\s*(?:,\s*|\s+y\s+|\s+and\s+|\s*&\s*)") if !isempty(strip(a))]
+        occursin(r"\((?:eds?|coords?)\.?\)", m[1]) && (r["editor"] = r["author"]; delete!(r, "author"))
+        r["title"] = strip(m[2])
+        resto = strip(m[3], [' ', '.'])
+        p = match(r"^(.*?)\s*\((\d{4})\)", resto)
+        if p !== nothing && !isempty(strip(p[1]))
+            r["type"] = "article-journal"
+            v = match(r"^(.*?)[,\s]+(\d+)$", strip(p[1]))           # «Adv. Math. 92» → revista y volumen
+            v === nothing ? (r["container-title"] = strip(p[1])) : (r["container-title"] = v[1]; r["volume"] = v[2])
+        elseif occursin(r"(?i)\b(ed\.|editorial|press|verlag|springer|wiley|cambridge|oxford|dover|academic)\b", resto)
+            r["type"] = "book"
+        end
+        pg = match(r"(\d+)\s*[–—-]+\s*(\d+)\s*$", resto)
+        pg === nothing || (r["page"] = pg[1] * "-" * pg[2])
+    end
+    a = match(r"\b(1[5-9]\d\d|20\d\d)\b", texto)
+    a === nothing || (r["issued"] = Dict("date-parts" => [[parse(Int, a[1])]]))
+    r["nota_revision"] = "Importada de LaTeX (thebibliography, clave «$clave»): «$texto». Verifícala."
+    r["revisado"] = false
+    return r
+end
+
+"Lo del preámbulo que necesitan los dibujos TikZ: colores (\\definecolor, \\colorlet) y estilos (\\tikzset, \\tikzstyle)."
+function preambulo_tikz(preambulo)
+    lineas = String[]
+    c = collect(preambulo)
+    for m in eachmatch(r"\\(definecolor|colorlet|tikzset|tikzstyle)\b", preambulo)
+        i = length(collect(preambulo[1:prevind(preambulo, m.offset)])) + 1
+        n = m[1] == "definecolor" ? 3 : m[1] == "colorlet" ? 2 : m[1] == "tikzset" ? 1 : 0
+        if n == 0
+            f = findnext(==('\n'), c, i); push!(lineas, String(c[i:something(f, length(c) + 1)-1]))
+        else
+            _, args, j = argumentos(c, i + length(m.match), n; opcional = false)
+            length(args) == n && push!(lineas, String(c[i:j-1]))
+        end
+    end
+    return join(unique(lineas), "\n")
+end
+
+# ══ TikZ → SVG (tikz.mjs: TikZJax en Chrome) ═══════════════════════════════════════════════════════════════════════════
+"El SVG que ocupa el sitio de un dibujo que no se ha podido convertir (con su número y su leyenda en la página)."
+svg_pendiente(nombre) = """<svg xmlns="http://www.w3.org/2000/svg" width="420" height="90" viewBox="0 0 420 90" data-sin-convertir="1">
+<rect x="1" y="1" width="418" height="88" rx="8" fill="#fff8e6" stroke="#c9a227" stroke-dasharray="6 4"/>
+<text x="210" y="38" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#6b5200">Dibujo TikZ sin convertir</text>
+<text x="210" y="62" text-anchor="middle" font-family="monospace" font-size="13" fill="#6b5200">su código: img/$(replace(nombre, ".svg" => ".tex"))</text>
+</svg>
+"""
+
+"Estado de la conversión de dibujos en segundo plano (para el panel): en_marcha, hechos, fallidos, total, capitulos."
+const ESTADO = Dict{String, Any}("en_marcha" => false, "hechos" => 0, "fallidos" => 0, "total" => 0, "capitulos" => String[])
+
+"""
+    hacer_tikz(trabajos, bibliotecas, preambulo) -> número de SVG hechos
+
+`trabajos`: [(código del tikzpicture, ruta del .svg)]. Escribe al lado de cada .svg su fuente (.tex), los convierte con
+tikz.mjs (varios a la vez) y, en el sitio de los que no salen, deja un SVG que lo dice. Lleva la cuenta en ESTADO.
+"""
+function hacer_tikz(trabajos, bibliotecas, preambulo)
+    isempty(trabajos) && return 0
+    for (codigo, svg) in trabajos
+        mkpath(dirname(svg)); write(replace(svg, r"\.svg$" => ".tex"), codigo * "\n")
+        rm(svg; force = true)
+    end
+    lista = tempname() * ".json"
+    write(lista, JSON.json([Dict("codigo" => c, "salida" => s, "bibliotecas" => bibliotecas, "preambulo" => preambulo) for (c, s) in trabajos]))
+    hechos = 0
+    try
+        open(`node $(joinpath(@__DIR__, "tikz.mjs")) $lista`) do io
+            for l in eachline(io)
+                if startswith(l, "✓")
+                    hechos += 1; ESTADO["hechos"] += 1
+                elseif startswith(l, "✗")
+                    ESTADO["fallidos"] += 1
+                end
+            end
+        end
+    catch
+    end
+    rm(lista; force = true)
+    for (_, s) in trabajos
+        isfile(s) || write(s, svg_pendiente(basename(s)))
+    end
+    return hechos
+end
+
+"""
+Los dibujos que quedaron SIN CONVERTIR en un capítulo (su SVG provisional), otra vez: p. ej., tras corregir su .tex.
+"""
+function rehacer_tikz(raiz, carpeta; bibliotecas = "calc", preambulo = "")
+    img = joinpath(raiz, "Temas", carpeta, "img")
+    pendientes = [(read(joinpath(img, f), String), joinpath(img, replace(f, ".tex" => ".svg"))) for f in readdir(img)
+                  if occursin(r"^tikz-\d+\.tex$", f) && (!isfile(joinpath(img, replace(f, ".tex" => ".svg"))) ||
+                                                        occursin("data-sin-convertir", read(joinpath(img, replace(f, ".tex" => ".svg")), String)))]
+    return (hechos = hacer_tikz(pendientes, bibliotecas, preambulo), total = length(pendientes))
+end
+
+"Lanza los dibujos en segundo plano (el panel responde enseguida; ESTADO dice cómo van)."
+function tikz_en_segundo_plano(trabajos, bibliotecas, preambulo, capitulos)
+    ESTADO["en_marcha"] && throw(ArgumentError("ya se están convirtiendo dibujos de otra importación: espera a que acabe"))
+    merge!(ESTADO, Dict("en_marcha" => true, "hechos" => 0, "fallidos" => 0, "total" => length(trabajos), "capitulos" => capitulos))
+    @async try
+        hacer_tikz(trabajos, bibliotecas, preambulo)
+    finally
+        ESTADO["en_marcha"] = false
+    end
+end
+
+"Lo que dice el informe de los dibujos convertidos ahora."
+function aviso_tikz!(ctx, hechos, total)
+    total == 0 && return
+    hechos == total && return push!(ctx.avisos, (total == 1 ? "El dibujo TikZ, convertido" : "Los $total dibujos TikZ, convertidos") *
+" a SVG (su código, al lado: img/tikz-N.tex).")
+    push!(ctx.avisos, "$hechos de $total dibujos TikZ convertidos a SVG. Los demás muestran «Dibujo TikZ sin convertir» " *
+                      "(muy grandes para TikZJax, o con algo que no tiene: pgfplots…; sin Node o Chrome, ninguno): su código está " *
+                      "en img/tikz-N.tex; corrígelo y vuelve a intentarlo, o haz la figura de otra forma.")
+end
+
+# ══ El informe ════════════════════════════════════════════════════════════════════════════════════════════════════════
+function informe(ctx)
+    r = copy(ctx.avisos)
+    if !isempty(ctx.sinconvertir)
+        lista = sort(collect(ctx.sinconvertir); by = x -> -x[2])
+        push!(r, "Sin convertir (se han dejado tal cual): " * join(["$(k)$(v > 1 ? " ×$v" : "")" for (k, v) in first(lista, 25)], ", ") *
+                 (length(lista) > 25 ? "…" : ""))
+    end
+    return unique(r)
+end
+
+# ══ Desde el panel ════════════════════════════════════════════════════════════════════════════════════════════════════
+"""
+Un TROZO de LaTeX para el editor (al cursor del capítulo `carpeta`): {texto, informe}. Sus dibujos TikZ se hacen SVG en
+la carpeta de imágenes del capítulo (con números que no choquen con los que ya tiene); sus imágenes, no (no vienen con el
+texto: se avisa).
+"""
+function fragmento(raiz, carpeta, tex)
+    occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$", carpeta) || throw(ArgumentError("capítulo no válido"))
+    isdir(joinpath(raiz, "Temas", carpeta)) || throw(ArgumentError("no existe el capítulo $carpeta"))
+    capitulos, ctx = convertir_documento(String(tex))
+    texto = join([isempty(t) ? md : "## $t\n\n$md" for (t, md) in capitulos], "\n\n")
+    img = joinpath(raiz, "Temas", carpeta, "img")
+    usados = isdir(img) ? [parse(Int, m[1]) for f in readdir(img) for m in (match(r"^tikz-(\d+)\.", f),) if m !== nothing] : Int[]
+    desde = isempty(usados) ? 0 : maximum(usados)
+    texto = replace(texto, r"img/tikz-(\d+)\.svg" => m -> "img/tikz-$(parse(Int, match(r"\d+", m).match) + desde).svg")
+    trabajos = [(t["codigo"], joinpath(img, "tikz-$(k + desde).svg")) for (k, t) in enumerate(ctx.tikz)]
+    hechos = hacer_tikz(trabajos, ctx.bibliotecas_tikz, ctx.preambulo_tikz)
+    aviso_tikz!(ctx, hechos, length(trabajos))
+    isempty(trabajos) || registrar_imagenes!(raiz, carpeta, last.(trabajos); tikz = true)
+    isempty(ctx.citas) || bib_al_registro!(raiz, ctx, nothing)
+    return objeto("texto" => texto, "informe" => informe(ctx))
+end
+
+"Registra en img/creditos.json las imágenes nuevas de un capítulo, pendientes de revisar (de dónde salen, su licencia)."
+function registrar_imagenes!(raiz, carpeta, ficheros; tikz = false)
+    f = joinpath(raiz, "img", "creditos.json")
+    reg = isfile(f) ? leer_json(f) : Objeto()
+    autor = string(dato(configuracion_libro(raiz), "libro", "autor", ""))
+    for p in ficheros
+        clave = "Temas/$carpeta/img/" * basename(p)
+        haskey(reg, clave) && continue
+        reg[clave] = objeto("tipo" => tikz ? "diagrama" : "figura_libro", "origen" => tikz ? "propia" : "", "autor" => tikz ? autor : "",
+                            "fuente" => tikz ? "img/" * replace(basename(p), ".svg" => ".tex") * " (TikZ)" : "importada de LaTeX",
+                            "licencia" => "", "accion" => tikz ? "mantener" : "", "nota" => tikz ? "Dibujo TikZ convertido a SVG al importar de LaTeX." :
+                            "Importada de LaTeX: di de dónde sale y su licencia.", "revisado" => tikz,
+                            "paginas" => ["Temas/$carpeta/index.html"], "contexto" => Any[])
+    end
+    mkpath(dirname(f))
+    escribir_texto(f * ".tmp", json_texto(reg; sangria = 1) * "\n"); reemplazar_fichero(f * ".tmp", f)
+end
+
+"Las citas del texto, al registro de referencias: las del .bib que no estén ya (sin revisar). Devuelve las que faltan."
+function bib_al_registro!(raiz, ctx, bib)
+    f = joinpath(raiz, "Bibliografia", "referencias.json")
+    reg = isfile(f) ? leer_json(f) : objeto("descripcion" => "Las referencias del libro, en CSL-JSON.", "referencias" => Any[])
+    hay = Set(string(r["id"]) for r in reg["referencias"])
+    faltan, nuevas = String[], 0
+    for k in sort(collect(ctx.citas))
+        id_ref(k) in hay && continue
+        if bib !== nothing && haskey(bib, k)
+            push!(reg["referencias"], csl(k, bib[k]...)); nuevas += 1
+        else
+            if haskey(ctx.bibitems, k)
+                push!(reg["referencias"], csl_bibitem(k, ctx.bibitems[k])); nuevas += 1
+            else
+                push!(faltan, k)
+            end
+        end
+    end
+    if nuevas > 0
+        mkpath(dirname(f))
+        Main.ComunBibliografia.escribir_json_bib(f, reg; io = devnull)
+        push!(ctx.avisos, "$nuevas referencias de la bibliografía añadidas al registro, sin revisar: verifícalas en «Herramientas → Referencias».")
+    end
+    isempty(faltan) || push!(ctx.avisos, "Citas sin referencia en el registro (añádelas en «Referencias»): " * join(["$k (@$(id_ref(k)))" for k in faltan], ", ") * ".")
+    return faltan
+end
+
+"El documento principal de un proyecto (el .tex con \\documentclass o \\begin{document}), con sus \\input e \\include dentro."
+function leer_proyecto(fichero)
+    carpeta = dirname(fichero)
+    function incluir(texto, profundidad = 0)
+        profundidad > 8 && return texto
+        replace(texto, r"\\(input|include|subfile)\{([^}]*)\}" => m -> begin
+            x = match(r"\\(input|include|subfile)\{([^}]*)\}", m)
+            p = joinpath(carpeta, x[2])
+            isfile(p) || (p *= ".tex")
+            isfile(p) ? incluir(replace(read(p, String), "\r\n" => "\n"), profundidad + 1) : m
+        end)
+    end
+    return incluir(read(fichero, String)), carpeta
+end
+
+"El .tex principal de una carpeta: el que tiene \\documentclass (o el único)."
+function principal(carpeta)
+    texs = [joinpath(d, f) for (d, _, fs) in walkdir(carpeta) for f in fs if endswith(lowercase(f), ".tex")]
+    isempty(texs) && throw(ArgumentError("no hay ningún .tex"))
+    i = findfirst(p -> occursin("\\documentclass", read(p, String)), texs)
+    return i === nothing ? (length(texs) == 1 ? texs[1] : texs[findfirst(p -> basename(p) == "principal.tex", texs) |> x -> x === nothing ? 1 : x]) : texs[i]
+end
+
+"""
+    importar(raiz, fichero; dividir = true, parte = nothing, titulo = "") -> {capitulos, informe}
+
+Un .tex (o un .zip con el proyecto: el .tex principal, sus \\input, imágenes y .bib) como capítulos NUEVOS del códice:
+uno por \\chapter (`dividir`) o todo en uno. Copia sus imágenes y hace SVG sus dibujos TikZ; sus referencias van al
+registro (las del .bib, sin revisar).
+"""
+function importar(raiz, fichero; dividir::Bool = true, parte = nothing, titulo = "", segundo_plano::Bool = false)
+    origen = fichero
+    tmp = nothing
+    if endswith(lowercase(fichero), ".zip")
+        tmp = mktempdir()
+        ok = success(pipeline(`tar -xf $fichero -C $tmp`; stdout = devnull, stderr = devnull)) ||
+             success(pipeline(`unzip -q $fichero -d $tmp`; stdout = devnull, stderr = devnull))
+        ok || throw(ArgumentError("no se ha podido abrir el zip"))
+        origen = principal(tmp)
+    end
+    try
+        tex, carpeta = leer_proyecto(origen)
+        capitulos, ctx = convertir_documento(tex; base = carpeta)
+        isempty(capitulos) && throw(ArgumentError("el documento no tiene texto que importar"))
+        dividir || (capitulos = [(isempty(titulo) ? capitulos[1][1] : titulo, join([(k == 1 || isempty(t)) ? md : "## $t\n\n$md" for (k, (t, md)) in enumerate(capitulos)], "\n\n"))])
+        bibs = [joinpath(d, f) for (d, _, fs) in walkdir(carpeta) for f in fs if endswith(lowercase(f), ".bib")]
+        bib = Dict{String, Tuple{String, Dict{String, String}}}()
+        for b in bibs; merge!(bib, leer_bib(read(b, String))); end
+        isempty(ctx.citas) || bib_al_registro!(raiz, ctx, bib)
+        creados, dibujos = Any[], Tuple{String, String}[]
+        nombre_doc = splitext(basename(origen))[1]
+        for (k, (t, md)) in enumerate(capitulos)
+            t = isempty(t) ? (isempty(titulo) ? nombre_doc : titulo) * (length(capitulos) > 1 ? " ($k)" : "") : t
+            datos = Dict{String, Any}("titulo" => t, "descripcion" => "Importado de LaTeX")
+            parte === nothing || (datos["parte"] = parte)
+            r = Capitulos.nuevo(raiz, datos)
+            c = r["carpeta"]
+            dir = joinpath(raiz, "Temas", c)
+            # las imágenes y los dibujos que usa ESTE capítulo
+            img = joinpath(dir, "img")
+            usadas = [f for f in ctx.figuras if occursin("img/" * f["nombre"], md)]
+            isempty(usadas) || mkpath(img)
+            foreach(f -> cp(f["origen"], joinpath(img, f["nombre"]); force = true), usadas)
+            isempty(usadas) || registrar_imagenes!(raiz, c, [joinpath(img, f["nombre"]) for f in usadas])
+            mios = [(x["codigo"], joinpath(img, x["nombre"] * ".svg")) for x in ctx.tikz if occursin("img/" * x["nombre"] * ".svg", md)]
+            append!(dibujos, mios)
+            isempty(mios) || registrar_imagenes!(raiz, c, last.(mios); tikz = true)
+            refs = occursin(r"[\[{]@", md) ? "\n\n## Referencias\n\n<div class=\"referencias\" data-lecturas=\"\"></div>\n" : "\n"
+            escribir_texto(joinpath(dir, "index.html"), Capitulos.cabecera(raiz) * "\n# $t\n\n" * md * refs)
+            push!(creados, objeto("carpeta" => c, "titulo" => t))
+        end
+        # los dibujos TikZ, al final (todos a la vez): ahora o, desde el panel, en segundo plano
+        if segundo_plano && !isempty(dibujos)
+            tikz_en_segundo_plano(dibujos, ctx.bibliotecas_tikz, ctx.preambulo_tikz, [c["carpeta"] for c in creados])
+            push!(ctx.avisos, "$(length(dibujos)) dibujos TikZ: se están convirtiendo a SVG en segundo plano (de unos segundos a " *
+                              "un par de minutos cada uno); mientras, la página muestra un hueco en su lugar.")
+        else
+            aviso_tikz!(ctx, hacer_tikz(dibujos, ctx.bibliotecas_tikz, ctx.preambulo_tikz), length(dibujos))
+        end
+        return objeto("ok" => true, "capitulos" => creados, "informe" => informe(ctx), "dibujos" => length(dibujos))
+    finally
+        tmp === nothing || rm(tmp; recursive = true, force = true)
+    end
+end
+
+end # module
+
+if abspath(PROGRAM_FILE) == (@__FILE__)
+    isempty(ARGS) && (println("uso: latex.jl documento.tex [--importar <códice>] | --tikz <códice> <capítulo>"); exit(2))
+    if ARGS[1] == "--tikz"                     # latex.jl --tikz <códice> <capítulo> [bibliotecas] [preámbulo.tex]
+        r = ImportarLatex.rehacer_tikz(abspath(ARGS[2]), ARGS[3]; bibliotecas = get(ARGS, 4, "calc"),
+                                       preambulo = length(ARGS) >= 5 ? read(ARGS[5], String) : "")
+        println("$(r.hechos) de $(r.total) dibujos convertidos")
+    elseif "--importar" in ARGS
+        k = findfirst(==("--importar"), ARGS)
+        r = ImportarLatex.importar(k < length(ARGS) ? abspath(ARGS[k+1]) : pwd(), ARGS[1])
+        println("Capítulos: ", join([c["titulo"] * " (" * c["carpeta"] * ")" for c in r["capitulos"]], ", "))
+        foreach(x -> println("  · ", x), r["informe"])
+    else
+        tex, carpeta = ImportarLatex.leer_proyecto(ARGS[1])
+        caps, ctx = ImportarLatex.convertir_documento(tex; base = carpeta)
+        for (t, md) in caps
+            println("═══ ", t, " ═══\n", md, "\n")
+        end
+        println("── Informe ──"); foreach(x -> println("  · ", x), ImportarLatex.informe(ctx))
+    end
+end

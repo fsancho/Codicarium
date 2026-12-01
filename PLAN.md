@@ -137,6 +137,16 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       mapa se conserva) y retirados (a `_antiguos/`; la unidad del mapa se quita si no tenía conceptos) desde «Índice».
       `herramientas/indice/capitulos.jl`. Probado de principio a fin con un libro nuevo: la validación del mapa y los
       cursos pasan después de cada operación.
+- [x] (01-12-2026) Material hecho en LATEX (pedido por el autor para quien ya tiene apuntes en LaTeX):
+      `herramientas/importar/latex.jl` convierte lo gordo (secciones, enunciados de `\newtheorem`, demostraciones,
+      fórmulas y ecuaciones numeradas, listas, figuras y tablas, notas, citas, referencias cruzadas, macros) y dice lo que
+      no; la bibliografía (`.bib` o `thebibliography`) al registro y las imágenes a los créditos, sin revisar; los dibujos
+      `tikzpicture`, a SVG con TikZJax en Chrome (`tikz.mjs`). En el panel: «LaTeX…» en «Escribir» (un trozo, al
+      cursor) y «＋ Importar de LaTeX…» en «Contenido» (un `.tex` o un `.zip`: capítulos nuevos; los dibujos, en
+      segundo plano). Bloques nuevos para ello: `lema`, `proposicion`, `corolario` (con el aspecto de `teorema`).
+      Probado con los cinco temas de unos apuntes de Fractales (el material de un códice nuevo): todos se
+      convierten (unos 6 s cada uno) y salen 0 errores en las referencias; dibujos: 10 de 10 en el tema 3 y 41 de 43
+      en el tema 1 (los dos que fallan tienen 150 y 280 KB de coordenadas).
 - [ ] Más adelante (el autor, 30-11-2026): colorear la sintaxis en «Texto y vista» y una barra de herramientas más
       estándar (iconos en lugar de palabras, como en los editores habituales).
 
