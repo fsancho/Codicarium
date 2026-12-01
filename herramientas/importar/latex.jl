@@ -311,6 +311,12 @@ end
 
 const ENTORNOS_MATES = ("equation", "equation*", "align", "align*", "gather", "gather*", "multline", "multline*",
                         "eqnarray", "eqnarray*", "displaymath", "flalign", "flalign*", "alignat", "alignat*")
+"""
+`<` y `>` con un espacio a cada lado: dentro de una fórmula, markdeep (y el navegador) toman «a<b» o «x>0»
+como el principio de una etiqueta HTML y rompen la fórmula, y a veces el párrafo entero.
+"""
+espaciar_comparaciones(f) = replace(f, r"[ \t]*([<>])[ \t]*" => s" \1 ")
+
 "Aparta las fórmulas: las de línea, como \$…\$; las aparte, como \$\$…\$\$ (y si tienen \\label, numeradas con \\tag)."
 function apartar_mates!(ctx, s)
     function aparte(cuerpo, entorno = "")
@@ -329,7 +335,7 @@ function apartar_mates!(ctx, s)
             for l in etiquetas; ctx.etiquetas[l] = (:ecuacion, ctx.ecuaciones); end
             cuerpo *= " \\tag{$(ctx.ecuaciones)}"
         end
-        return "\n\n" * apartar!(ctx, "\$\$ " * cuerpo * " \$\$") * "\n\n"
+        return "\n\n" * apartar!(ctx, "\$\$ " * espaciar_comparaciones(cuerpo) * " \$\$") * "\n\n"
     end
     c = collect(s); out = IOBuffer(); i = 1
     while i <= length(c)
@@ -344,8 +350,8 @@ function apartar_mates!(ctx, s)
     s = String(take!(out))
     s = replace(s, r"\$\$(.+?)\$\$"s => m -> aparte(m[3:end-2]))
     s = replace(s, r"\\\[(.+?)\\\]"s => m -> aparte(m[3:end-2]))
-    s = replace(s, r"\\\((.+?)\\\)"s => m -> apartar!(ctx, "\$" * strip(m[3:end-2]) * "\$"))
-    s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> apartar!(ctx, "\$" * strip(m[2:end-1]) * "\$"))
+    s = replace(s, r"\\\((.+?)\\\)"s => m -> apartar!(ctx, "\$" * espaciar_comparaciones(strip(m[3:end-2])) * "\$"))
+    s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> apartar!(ctx, "\$" * espaciar_comparaciones(strip(m[2:end-1])) * "\$"))
     return s
 end
 

@@ -76,7 +76,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   bloque ejecutable de ejemplo usa valla exterior `~~~~none` e interior con comillas. Markdeep convierte en un
   CALENDARIO (schedule) dos o más párrafos seguidos cuya primera línea lleva un año y, más adelante, «: » («…en 2020 …
   [@x]: un único modelo…»); markdeep-plus lo evita cambiando ese espacio por `&nbsp;` (opción `calendarios: true`
-  para usarlos a propósito), así que no hace falta reescribir el texto.
+  para usarlos a propósito), así que no hace falta reescribir el texto. Dentro de una fórmula (`$…$`, `$$…$$`), `<` y
+  `>` van SIEMPRE con un espacio a cada lado (`$0 < r < 1$`, no `$0<r<1$`): pegados a una letra, markdeep y el
+  navegador los toman por una etiqueta HTML y rompen la fórmula, y a veces el párrafo (el importador de LaTeX ya los
+  escribe así).
 - markdeep 2 solo llama a UN `postRenderCallback`: los scripts de `md/` comparten el despachador
   `window.libroTrasDibujar`; nunca registres otro directamente.
 
