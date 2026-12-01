@@ -803,6 +803,15 @@ del registro: lo que se puede leer de ella (autores, título, año, páginas) y 
 function csl_bibitem(clave, texto)
     r = objeto("id" => id_ref(clave), "type" => "article")
     m = match(r"^(.*?),\s*\*(.+?)\*\s*,?\s*(.*)$"s, texto)
+    if m === nothing
+        # Sin título en cursiva («P. G. Barrientos, F. H. Ghane y D. Malicet, On the chaos game…, preprint, …»): los
+        # autores son los trozos que empiezan por iniciales; el título, el trozo siguiente.
+        trozos = split(texto, r",\s+")
+        k = findfirst(t -> !occursin(r"^(?:\p{Lu}[\p{Ll}]?\.\s*-?\s*)+\p{L}", strip(t)), trozos)
+        if k !== nothing && k > 1 && k < length(trozos) + 1
+            m = (join(trozos[1:k-1], ", "), trozos[k], join(trozos[k+1:end], ", "))
+        end
+    end
     if m !== nothing
         r["author"] = [let p = split(strip(a)); length(p) == 1 ? Dict("family" => p[1]) : Dict("family" => p[end], "given" => join(p[1:end-1], " ")) end
                        for a in split(replace(m[1], r"\s*\((?:eds?|coords?)\.?\)" => ""), r"\s*(?:,\s*|\s+y\s+|\s+and\s+|\s*&\s*)") if !isempty(strip(a))]
@@ -820,7 +829,9 @@ function csl_bibitem(clave, texto)
         pg = match(r"(\d+)\s*[–—-]+\s*(\d+)\s*$", resto)
         pg === nothing || (r["page"] = pg[1] * "-" * pg[2])
     end
-    a = match(r"\b(1[5-9]\d\d|20\d\d)\b", texto)
+    a = something(match(r"\((1[5-9]\d\d|20\d\d)\)", texto),             # (el año entre paréntesis; si no, uno suelto,
+                  match(r"(?<![\d.:/])(1[5-9]\d\d|20\d\d)(?!\d|\.\d)", texto), # nunca el de «arXiv:1506.07101»)
+                  Some(nothing))
     a === nothing || (r["issued"] = Dict("date-parts" => [[parse(Int, a[1])]]))
     r["nota_revision"] = "Importada de LaTeX (thebibliography, clave «$clave»): «$texto». Verifícala."
     r["revisado"] = false
