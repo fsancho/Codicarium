@@ -754,6 +754,7 @@ function importar_latex(datos)
         dividir = dividir isa Bool ? dividir : string(dividir)
         (dividir isa Bool || dividir in ("capitulos", "secciones", "no")) || error("dividir: capitulos, secciones o no")
         return ImportarLatex.importar(RAIZ, f; dividir, titulo = String(get(datos, "titulo", "")),
+                                      prefijo = String(get(datos, "prefijo", "")),
                                       parte = parte isa Integer ? parte : nothing, segundo_plano = true)
     finally
         rm(dir; recursive = true, force = true)

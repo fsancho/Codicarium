@@ -755,7 +755,8 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
     end
     cuerpo = replace(cuerpo, r"\\(title|author|date|thanks)(\[[^\]]*\])?\{(?:[^{}]|\{[^{}]*\})*\}" => "")
     # Las PIEZAS (cada una, un capítulo del códice): (parte, título, texto en LaTeX, etiqueta del título, camino de secciones)
-    titulo_de(t) = sin_punto(strip(inline(ctx, t)))
+    # (con sus fórmulas: en el texto ya están apartadas, ⟦n⟧, y un título de capítulo o de parte no pasa por `devolver`)
+    titulo_de(t) = replace(devolver(ctx, sin_punto(strip(inline(ctx, t)))), r"\s+" => " ")
     capitulos_tex = partir_por(cuerpo, "chapter")
     piezas = Tuple{String, String, String, String, Vector{String}}[]
     if dividir == "secciones"
@@ -1131,7 +1132,7 @@ function bib_al_registro!(raiz, ctx, bib)
             push!(reg["referencias"], csl(k, bib[k]...)); nuevas += 1
         else
             if haskey(ctx.bibitems, k)
-                push!(reg["referencias"], csl_bibitem(k, ctx.bibitems[k])); nuevas += 1
+                push!(reg["referencias"], csl_bibitem(k, devolver(ctx, ctx.bibitems[k]))); nuevas += 1
             else
                 push!(faltan, k)
             end
@@ -1175,11 +1176,15 @@ end
 Un .tex (o un .zip con el proyecto: el .tex principal, sus \\input, imágenes y .bib) como capítulos NUEVOS del códice,
 en la parte `parte` (su número, desde 0; si no, la última). `dividir` (ver `convertir_documento`): "capitulos" (uno por
 \\chapter), "secciones" (uno por \\section; cada \\chapter, una parte NUEVA del índice, tras la elegida) o "no" (todo en
-uno); `true`/`false`, como "capitulos"/"no". Copia sus imágenes y hace SVG sus dibujos TikZ; sus referencias van al
+uno); `true`/`false`, como "capitulos"/"no". La carpeta de cada capítulo sale de su título, con `prefijo` delante (p.
+ej. "T1_"); si ya existe, numerada (_2, _3…). Copia sus imágenes y hace SVG sus dibujos TikZ; sus referencias van al
 registro (las del .bib, sin revisar).
 """
-function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo = "", segundo_plano::Bool = false)
+function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo = "", prefijo = "", segundo_plano::Bool = false)
     dividir = dividir === true ? "capitulos" : dividir === false ? "no" : String(dividir)
+    prefijo = String(strip(prefijo))
+    occursin(r"^([A-Za-z][A-Za-z0-9_]{0,19})?$", prefijo) ||
+        throw(ArgumentError("prefijo de las carpetas: hasta 20 letras sin tilde, números y «_», empezando por una letra"))
     origen = fichero
     tmp = nothing
     if endswith(lowercase(fichero), ".zip")
@@ -1208,15 +1213,31 @@ function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo 
         end
         isempty(nuevas) || Indice.guardar(raiz, indice)
         parte_de(c) = isempty(c.parte) ? p0 : p0 + findfirst(==(c.parte), nuevas)
-        # primero, todos los capítulos (para saber sus carpetas: las referencias de uno a otro las necesitan)
+        # primero, todos los capítulos (para saber sus carpetas: las referencias de uno a otro las necesitan). Cada carpeta,
+        # de su título (con el prefijo); si ya existe, o la lleva otro capítulo de esta importación (dos «Introducción»),
+        # numerada: Introduccion_2, _3… Todas se eligen antes de crear ninguna, así que una importación no se queda a medias.
         creados, dibujos = Any[], Tuple{String, String}[]
         nombre_doc = splitext(basename(origen))[1]
         carpetas = Dict{Int, String}()
         titulos = String[]
+        usadas = Set{String}()
         for (k, cap) in enumerate(capitulos)
             t = isempty(cap.titulo) ? (isempty(titulo) ? nombre_doc : titulo) * (length(capitulos) > 1 ? " ($k)" : "") : cap.titulo
-            r = Capitulos.nuevo(raiz, Dict{String, Any}("titulo" => t, "descripcion" => "Importado de LaTeX", "parte" => parte_de(cap)))
-            carpetas[cap.id] = r["carpeta"]; push!(titulos, t)
+            base = first(prefijo * Capitulos.carpeta_para(t), 56)
+            c, n = base, 2
+            while ispath(joinpath(raiz, "Temas", c)) || lowercase(c) in usadas
+                c = "$(base)_$n"; n += 1
+            end
+            Capitulos.comprobar_nombre(c)
+            push!(usadas, lowercase(c)); carpetas[cap.id] = c; push!(titulos, t)
+        end
+        renombradas = [carpetas[cap.id] for (k, cap) in enumerate(capitulos)
+                       if carpetas[cap.id] != first(prefijo * Capitulos.carpeta_para(titulos[k]), 56)]
+        isempty(renombradas) || push!(ctx.avisos, "Carpetas numeradas porque su nombre ya existía: $(join(renombradas, ", ")) " *
+                                                  "(se pueden cambiar en «Contenido», menú «⋯ → Renombrar la carpeta…»).")
+        for (k, cap) in enumerate(capitulos)
+            Capitulos.nuevo(raiz, Dict{String, Any}("titulo" => titulos[k], "carpeta" => carpetas[cap.id],
+                                                    "descripcion" => "Importado de LaTeX", "parte" => parte_de(cap)))
         end
         for (k, cap) in enumerate(capitulos)
             t, c = titulos[k], carpetas[cap.id]
@@ -1252,7 +1273,7 @@ end
 end # module
 
 if abspath(PROGRAM_FILE) == (@__FILE__)
-    isempty(ARGS) && (println("uso: latex.jl documento.tex [--dividir capitulos|secciones|no] [--importar <códice>] | --tikz <códice> <capítulo>"); exit(2))
+    isempty(ARGS) && (println("uso: latex.jl documento.tex [--dividir capitulos|secciones|no] [--prefijo T1_] [--importar <códice>] | --tikz <códice> <capítulo>"); exit(2))
     dividir = let k = findfirst(==("--dividir"), ARGS); k === nothing || k == length(ARGS) ? "capitulos" : ARGS[k+1] end
     if ARGS[1] == "--tikz"                     # latex.jl --tikz <códice> <capítulo> [bibliotecas] [preámbulo.tex]
         r = ImportarLatex.rehacer_tikz(abspath(ARGS[2]), ARGS[3]; bibliotecas = get(ARGS, 4, "calc"),
@@ -1260,7 +1281,9 @@ if abspath(PROGRAM_FILE) == (@__FILE__)
         println("$(r.hechos) de $(r.total) dibujos convertidos")
     elseif "--importar" in ARGS
         k = findfirst(==("--importar"), ARGS)
-        r = ImportarLatex.importar(k < length(ARGS) ? abspath(ARGS[k+1]) : pwd(), ARGS[1]; dividir)
+        kp = findfirst(==("--prefijo"), ARGS)
+        prefijo = kp === nothing || kp == length(ARGS) ? "" : ARGS[kp+1]
+        r = ImportarLatex.importar(k < length(ARGS) ? abspath(ARGS[k+1]) : pwd(), ARGS[1]; dividir, prefijo)
         isempty(r["partes"]) || println("Partes nuevas: ", join(r["partes"], ", "))
         println("Capítulos: ", join([c["titulo"] * " (" * c["carpeta"] * ")" for c in r["capitulos"]], ", "))
         foreach(x -> println("  · ", x), r["informe"])

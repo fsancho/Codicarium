@@ -98,7 +98,9 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
         elseif u["numero"] != num || u["bloque"] != id_de_bloque[bloque]
             push!(avisos, "unidad renumerada: $(u["titulo"]) $(u["numero"]) → $num")
         end
-        push!(nuevas_unidades, objeto("id" => u["id"], "titulo" => u["titulo"], "bloque" => id_de_bloque[bloque], "numero" => num,
+        # (el título, el del índice: si el capítulo se ha retitulado, la unidad lo sigue)
+        u["titulo"] == tit || push!(avisos, "unidad retitulada: «$(u["titulo"])» → «$tit»")
+        push!(nuevas_unidades, objeto("id" => u["id"], "titulo" => tit, "bloque" => id_de_bloque[bloque], "numero" => num,
                                       "orden" => orden - 1, "pagina" => pagina))
     end
     paginas_nuevas = Set(u["pagina"] for u in nuevas_unidades)

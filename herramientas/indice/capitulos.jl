@@ -50,7 +50,7 @@ function carpeta_para(titulo)
     palabras = split(replace(t, r"[^A-Za-z0-9]+" => " "))
     isempty(palabras) && return "Capitulo"
     c = join([i == 1 || length(p) > 3 ? uppercasefirst(lowercase(p)) : lowercase(p) for (i, p) in enumerate(palabras)], "_")
-    return occursin(r"^[A-Za-z]", c) ? first(c, 60) : "Cap_" * first(c, 56)
+    return rstrip(occursin(r"^[A-Za-z]", c) ? first(c, 60) : "Cap_" * first(c, 56), '_')   # (sin «_» al final, si se corta ahí)
 end
 
 "La cabecera técnica de un capítulo de este códice: la de uno que ya exista o, si no hay, la de libro.toml."

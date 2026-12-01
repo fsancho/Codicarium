@@ -124,6 +124,9 @@
         (la jerarquía sube un nivel); cada <code>\chapter</code>, una parte nueva tras la elegida</label><br>
       <label><input type="radio" name="l-dividir" value="no"> todo en un capítulo</label></span>
     <label for="l-titulo">Título</label><input type="text" id="l-titulo" placeholder="todo en uno: si no, el de \title">
+    <label for="l-prefijo">Carpetas</label><span><input type="text" id="l-prefijo" size="10" maxlength="20"
+      pattern="[A-Za-z][A-Za-z0-9_]*" placeholder="T1_"> prefijo de sus carpetas (opcional): <code>T1_Introduccion</code>…
+      Si una ya existe, se numera (<code>Introduccion_2</code>); después se pueden renombrar con «⋯».</span>
   </div>
   <p class="nota">Un <code>.tex</code>, o un <code>.zip</code> con el proyecto entero (el <code>.tex</code> principal, los que
   incluye con <code>\input</code>, sus imágenes y su <code>.bib</code>). Se convierte lo habitual: secciones, enunciados
@@ -414,7 +417,8 @@ $('l-importar').onclick = () => {
   const lector = new FileReader();
   lector.onload = () => {
     const d = {accion: 'importar', nombre: f.name, datos: String(lector.result).split(',')[1], parte: +$('l-parte').value,
-               dividir: document.querySelector('input[name=l-dividir]:checked').value, titulo: $('l-titulo').value.trim()};
+               dividir: document.querySelector('input[name=l-dividir]:checked').value, titulo: $('l-titulo').value.trim(),
+               prefijo: $('l-prefijo').value.trim()};
     $('l-importar').disabled = true;
     avisoL('info', 'Convirtiendo…');
     api('latex', d).then(r => {

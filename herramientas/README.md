@@ -216,13 +216,17 @@ muestran un recuadro «Dibujo TikZ sin convertir».
 - `no`: todo en un capítulo (los `\chapter`, `##`, y las `\section` un nivel por debajo).
 Al dividir, un `\ref` a otro capítulo es un enlace a su página, con el número que el bloque tendrá allí
 (`../Capitulo/index.html#mdp-etiqueta`); a una sección que es un capítulo entero, un enlace a su página con su título.
+La carpeta de cada capítulo sale de su título, con un **prefijo** opcional (`--prefijo T1_`; en el panel, «Carpetas»:
+`T1_Introduccion`); si ya existe, o se repite en el mismo documento (dos «Introducción»), se numera (`Introduccion_2`) y el
+informe lo dice. Todas se eligen antes de crear ninguna, y luego se pueden cambiar en «Contenido» («⋯ → Renombrar la
+carpeta…», que cambia sus rutas en todo el códice).
 
 Desde el panel: «LaTeX…» en la barra de «Escribir» (pegar un trozo: se convierte y se inserta al cursor) y «＋ Importar
 de LaTeX…» en «Contenido» (un `.tex`, o un `.zip` con el proyecto entero: capítulos nuevos en la parte elegida; los
 dibujos, en segundo plano).
 
     julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones]                     lo convierte (a la pantalla)
-    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones] --importar <códice>  capítulos nuevos en un códice
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones] [--prefijo T1_] --importar <códice>  capítulos nuevos en un códice
     julia --project=Julia/Servidor herramientas/importar/latex.jl --tikz <códice> <capítulo>        reintenta los dibujos sin convertir
 
 ## El índice del códice
