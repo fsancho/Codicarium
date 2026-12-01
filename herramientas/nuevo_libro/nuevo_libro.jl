@@ -202,6 +202,9 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
 
     if o["git"]
         run(pipeline(`git -C $destino init -q`; stdout = devnull, stderr = devnull))
+        # (la rama, «main», como en GitHub, sea cual sea la de git en este ordenador; así, y no con «init -b», vale
+        # también para un git anterior a 2.28)
+        run(pipeline(`git -C $destino symbolic-ref HEAD refs/heads/main`; stdout = devnull, stderr = devnull))
         run(pipeline(`git -C $destino add -A`; stdout = devnull, stderr = devnull))   # (sin los avisos de fin de línea)
         # (quien no ha configurado git —nombre y correo— también puede: el commit lleva entonces el autor del códice)
         tiene(k) = success(pipeline(`git -C $destino config $k`; stdout = devnull, stderr = devnull))
