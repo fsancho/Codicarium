@@ -19,6 +19,11 @@
     const TIPOS_POR_DEFECTO = {
         definicion: { nombre: 'Definición', forma: 'ellipse' },
         teorema:    { nombre: 'Teorema', forma: 'diamond' },
+        // (la familia del teorema, como los bloques !!!lema, !!!proposicion y !!!corolario de las páginas)
+        proposicion: { nombre: 'Proposición', forma: 'round-diamond' },
+        lema:       { nombre: 'Lema', forma: 'rhomboid' },
+        corolario:  { nombre: 'Corolario', forma: 'pentagon' },
+        ejemplo:    { nombre: 'Ejemplo', forma: 'star' },
         algoritmo:  { nombre: 'Algoritmo', forma: 'round-rectangle' },
         tecnica:    { nombre: 'Técnica', forma: 'round-tag' },
         modelo:     { nombre: 'Modelo', forma: 'barrel' },
@@ -200,6 +205,10 @@
         const formas = {
             'ellipse': '<ellipse cx="8" cy="7" rx="7" ry="5"/>',
             'diamond': '<polygon points="8,1 15,7 8,13 1,7"/>',
+            'round-diamond': '<polygon points="8,1 15,7 8,13 1,7" stroke-linejoin="round" stroke-width="2"/>',
+            'rhomboid': '<polygon points="4,2 15,2 12,12 1,12"/>',
+            'pentagon': '<polygon points="8,1 15,6 12,13 4,13 1,6"/>',
+            'star': '<polygon points="8,1 10,5 15,5.5 11,8.5 12.5,13 8,10.5 3.5,13 5,8.5 1,5.5 6,5"/>',
             'round-rectangle': '<rect x="1" y="2" width="14" height="10" rx="3"/>',
             'round-tag': '<polygon points="1,2 11,2 15,7 11,12 1,12"/>',
             'barrel': '<rect x="1" y="2" width="14" height="10" rx="6" ry="3"/>',

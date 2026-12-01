@@ -447,7 +447,11 @@ function convertir_entorno(ctx, nombre, cuerpo)
         if !isempty(titulo_tipo) && tipo_de(titulo_tipo) == tipo && lowercase(titulo_tipo) ∉ ("teorema", "theorem", "lema", "lemma", "definición", "definition", "ejemplo", "example", "ejercicio", "exercise", "proposición", "proposition", "corolario", "corollary", "nota", "remark", "observación")
             titulo = isempty(titulo) ? titulo_tipo : "$titulo_tipo: $titulo"
         end
-        marca = tipo == "demo" || tipo == "note" ? "" : numerado ? ":#$etq" : ""
+        # (una observación con \label se numera, para que se pueda citar: «Nota 2»; sin él, no)
+        if tipo == "note" && !isempty(etq)
+            titulo = op === nothing ? "" : strip(convertir(ctx, op))
+        end
+        marca = tipo == "demo" ? "" : tipo == "note" ? (isempty(etq) ? "" : ":#$etq") : numerado ? ":#$etq" : ""
         cab = "!!!$tipo$marca" * (isempty(titulo) ? (marca == "" && tipo in ("note",) ? ": Observación" : "") : (marca == "" ? ": " : " ") * titulo)
         return "\n\n" * cab * "\n" * sangrar(limpiar_blancos(convertir(ctx, resto))) * "\n\n"
     end
@@ -557,7 +561,7 @@ function convertir(ctx, s)
                 nivel = max(1, div(length(m[1]), 3) + 1 - ctx.desplazar)    # (\section → ##, o → # si suben)
                 titulo = sin_punto(strip(inline(ctx, args[1])))
                 resize!(ctx.secciones, min(length(ctx.secciones), nivel - 1))
-                push!(ctx.secciones, ancla(titulo))
+                push!(ctx.secciones, ancla(devolver(ctx, titulo)))    # (con sus fórmulas, no con su marca)
                 ctx.titulos["$(ctx.pieza)|" * join(ctx.secciones, "/")] = titulo
                 print(out, "\n\n", "#"^(nivel + 1), " ", titulo, "\n\n\ue004", join(ctx.secciones, "/"), "\ue005")
                 i = j; continue
@@ -580,9 +584,19 @@ end
 "Un título sin su punto final («Introducción.» → «Introducción»; los «?» y «!», sí)."
 sin_punto(t) = replace(t, r"(?<!\.)\.\s*$" => "")
 
-"El ancla de markdeep de un título: minúsculas, _ por los espacios y los acentos codificados («Árbol B» → «%C3%A1rbol_b»)."
+"""
+    ancla(titulo) -> String
+
+El ancla que markdeep da a un título (su función de las anclas, `F` en markdeep2.min.js): en minúsculas, sin lo que no
+sea letra, cifra, `_` o espacio («:», «|», «\$», «\\», paréntesis…), sin las palabras «the», «an» y «a», `_` por los
+espacios y los caracteres no ASCII codificados («Motivación: la curva de Koch» → «motivaci%C3%B3n_la_curva_de_koch»;
+«Convergencia en \$\\mathcal M(X)\$» → «convergencia_en_mathcal_mx»). El título, con sus fórmulas ya devueltas.
+"""
 function ancla(titulo)
-    t = lowercase(replace(titulo, r"[*`$\\{}]" => "", r"\s+" => "_"))
+    t = replace(lowercase(titulo), r"[^\p{L}\p{N}_\s]" => "")
+    sin = replace(t, r"(^|\s)(?:the|an|a)(?=\s|$)" => s"\1")
+    isempty(strip(sin)) || (t = sin)
+    t = replace(strip(t), r"\s+" => "_")
     return join([isascii(ch) ? string(ch) : join(["%" * uppercase(string(b; base = 16, pad = 2)) for b in codeunits(string(ch))]) for ch in t])
 end
 
@@ -673,7 +687,7 @@ function resolver_referencias(ctx, s, k = ctx.pieza, numeros = Dict())
             n = get(get(numeros, otra, Dict()), e[2], nothing)
             n === nothing && return "[[##$(e[2])]]"
             # (el ancla: la de markdeep-plus para un bloque; la de markdeep para una figura o una tabla)
-            a = n[3] ? n[1] * "_" * lowercase(filter(ch -> isletter(ch) || isdigit(ch), e[2])) : "mdp-" * e[2]
+            a = n[3] ? n[1] * "_" * ancla(e[2]) : "mdp-" * e[2]
             return "[$(n[2])]($pagina#$a)"
         end
     end)
@@ -698,6 +712,26 @@ function numeracion(md)
         end
     end
     return n
+end
+
+"""
+    refs_en_formulas(ctx, md, numeros) -> String
+
+Las referencias que quedan DENTRO de una fórmula (`\$\$… \\text{(ejercicio~\\ref{x})}\$\$`), que no pueden ser un
+enlace: su número, en texto (el de la ecuación, o el que markdeep-plus dará al bloque en su página); «?» si no se sabe.
+"""
+function refs_en_formulas(ctx, md, numeros)
+    numero(l, paren) = begin
+        e = get(ctx.etiquetas, l, nothing)
+        n = e === nothing ? "?" :
+            e[1] == :ecuacion ? string(e[2]) :
+            e[1] == :bloque ? string(get(get(numeros, get(ctx.donde, l, 0), Dict()), e[2], ("", "?", false))[2]) : "?"
+        n == "?" && push!(ctx.avisos, "Referencia dentro de una fórmula sin número: «$l».")
+        paren ? "($n)" : n
+    end
+    replace(md, r"\$\$.*?\$\$|\$[^$\n]+\$"s => f -> replace(f, r"\\(eq)?ref\{([^}]*)\}" => r -> begin
+        x = match(r"\\(eq)?ref\{([^}]*)\}", r); numero(strip(x[2]), x[1] !== nothing)
+    end))
 end
 
 "La marca de la página de otra pieza en un enlace (`../⟨pieza⟩/index.html`), hasta que se conoce su carpeta."
@@ -814,7 +848,7 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
     # las referencias, ya con los números de cada pieza (para las que van de una a otra)
     numeros = Dict(c.id => numeracion(devolver(ctx, c.texto)) for c in convertidas)
     capitulos = [(id = c.id, parte = c.parte, titulo = c.titulo,
-                  texto = limpiar_blancos(devolver(ctx, tikz_sueltos(ctx, resolver_referencias(ctx, c.texto, c.id, numeros)))))
+                  texto = limpiar_blancos(refs_en_formulas(ctx, devolver(ctx, tikz_sueltos(ctx, resolver_referencias(ctx, c.texto, c.id, numeros))), numeros)))
                  for c in convertidas]
     return capitulos, ctx
 end

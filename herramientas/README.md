@@ -200,7 +200,9 @@ proposition, corollary, definition, example, exercise, remark…, y los de `\new
 numerados con su etiqueta (`!!!teorema:#etiqueta`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!def`…), `proof` en
 `!!!demo`, las fórmulas (las ecuaciones con `\label` se numeran con `\tag` y `\eqref` las cita por su número), las listas,
 las figuras y las tablas con su leyenda, las notas al pie (al margen), las citas (`\cite`, `\citep`, `\citet`, con ids del
-registro en minúsculas), `\ref` (a bloques, figuras y tablas: `[[##etiqueta]]`; a secciones: un enlace con su título),
+registro en minúsculas), `\ref` (a bloques, figuras y tablas: `[[##etiqueta]]`; a secciones: un enlace con su título y
+el ancla que markdeep le da; dentro de una fórmula, donde no cabe un enlace, el número), las observaciones (`remark`,
+`rem`…: `!!!note`, numeradas, «Nota N», solo si llevan `\label`, para que se puedan citar),
 las macros de `\newcommand`, los acentos y las comillas. La bibliografía (`.bib` o `thebibliography`) va al registro de
 referencias, y las imágenes a sus créditos, sin revisar. Los dibujos `tikzpicture` se hacen SVG con `tikz.mjs` (TikZJax
 en Chrome, sin instalar LaTeX; varios a la vez, con un límite de tiempo por dibujo; necesita Node 22+, Chrome e

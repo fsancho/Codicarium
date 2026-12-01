@@ -40,7 +40,9 @@ julia --project=Julia/Servidor herramientas/mapa/actualizar_mapa.jl --sin-anclas
 - **Hacia delante:** un requisito de una unidad posterior solo se admite si el tema lo marca con `!!!avanzado`
   (norma de CLAUDE.md). Un anticipo ("como veremos en...") no es un requisito: es una aparición con rol "se anticipa".
 - `tipo`: definición, algoritmo, teorema, modelo, técnica, problema, herramienta... (la leyenda del mapa sale de
-  los tipos que haya).
+  los tipos que haya). Para un códice de matemáticas, además, `proposicion`, `lema`, `corolario` y `ejemplo` (los
+  tipos de bloque de las páginas), cada uno con su forma. En un mapa de matemáticas, los requisitos de un resultado
+  son sobre todo lo que USA SU DEMOSTRACIÓN (con el `por_que` diciendo para qué).
 
 ## Conceptos propuestos por un modelo de lenguaje (25-11-2026)
 
