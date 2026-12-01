@@ -1,0 +1,36 @@
+<!-- portal/paginas/bibliotheca.html — la pestaña BIBLIOTHECA (la portada): el catálogo de códices. {{filtros}} son los
+     botones de las áreas y {{catalogo}}, las tarjetas de los libros (las hace generar.jl a partir de sus fichas). -->
+<h2>Bibliotheca</h2>
+<p class="intro">Los códices publicados con {{sistema}}: libros abiertos que se leen en el navegador, de principio a fin o
+saltando por su mapa de conceptos, con código que se ejecuta en la propia página, itinerarios y cursos que los recorren,
+y un asistente para las dudas. <a href="de-codicibus.html">¿Qué es un códice?</a></p>
+
+<div class="buscador">
+  <input type="search" id="buscar" placeholder="Buscar por título, autor, tema, curso…" aria-label="Buscar códices">
+  {{filtros}}
+</div>
+
+{{catalogo}}
+
+<script>
+  // el buscador y los filtros por área, juntos: se ven los libros que tienen todas las palabras y el área elegida
+  (function () {
+    const buscar = document.getElementById('buscar'), botones = [...document.querySelectorAll('.filtros button')];
+    let area = '';
+    function filtrar() {
+      const palabras = buscar.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let vistos = 0;
+      document.querySelectorAll('.libro').forEach(l => {
+        const si = palabras.every(p => l.dataset.buscar.includes(p)) && (!area || l.dataset.areas.includes('|' + area + '|'));
+        l.hidden = !si; if (si) vistos++;
+      });
+      const ninguno = document.getElementById('ninguno'); if (ninguno) ninguno.hidden = vistos > 0;
+    }
+    buscar.addEventListener('input', filtrar);
+    botones.forEach(b => b.addEventListener('click', () => {
+      area = b.dataset.area;
+      botones.forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+      filtrar();
+    }));
+  })();
+</script>

@@ -19,7 +19,7 @@ reciben todos los libros que lo usan.
 | Qué | Dónde |
 |---|---|
 | La APLICACIÓN del autor, «Mis libros» (no se propaga: es la puerta de entrada) | `biblioteca/`, `biblioteca.bat`, `biblioteca.sh` |
-| El PORTAL de libros (no se propaga): la lista de fichas (`portal/libros.toml`), la página (`portal/plantilla.html`, que se edita a mano) y su generador | `portal/` (`julia --project=Julia/Servidor portal/generar.jl`; lo publica la acción «Portal» en https://codicarium.eu/) |
+| El PORTAL de libros (no se propaga): la lista de fichas (`portal/libros.toml`), las páginas (el marco, `portal/plantilla.html`; el contenido de cada pestaña, `portal/paginas/`; su lista, `portal/paginas.toml`: todo se edita a mano) y su generador | `portal/` (`julia --project=Julia/Servidor portal/generar.jl`; lo publica la acción «Portal» en https://codicarium.eu/) |
 | El SISTEMA (lo que se propaga a los libros) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
 | Las convenciones de un libro hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
 | Las herramientas y sus órdenes | [`herramientas/README.md`](herramientas/README.md) |

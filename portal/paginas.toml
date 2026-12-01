@@ -1,0 +1,23 @@
+# portal/paginas.toml — LAS PESTAÑAS DEL PORTAL, en el orden en que salen. Cada una:
+#   fichero  = su contenido, en portal/paginas/ (HTML; se edita a mano)
+#   salida   = la página que se publica (la primera, index.html: la portada)
+#   pestana  = el nombre en la barra de pestañas
+#   titulo   = el título en la pestaña del navegador
+
+[[pagina]]
+fichero = "bibliotheca.html"
+salida = "index.html"
+pestana = "Bibliotheca"
+titulo = "Bibliotheca: los códices"
+
+[[pagina]]
+fichero = "codicarium.html"
+salida = "codicarium.html"
+pestana = "Codicarium"
+titulo = "Codicarium: hacer un códice"
+
+[[pagina]]
+fichero = "de-codicibus.html"
+salida = "de-codicibus.html"
+pestana = "De codicibus"
+titulo = "De codicibus: qué es un códice"

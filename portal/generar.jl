@@ -1,20 +1,23 @@
 #=
-portal/generar.jl — EL PORTAL DE LIBROS, como web estática (PLAN.md §3, fase 4). Es de este repositorio, no del sistema:
-no viaja a los libros.
+portal/generar.jl — EL PORTAL (PLAN.md §3, fase 4), como web estática. Es de este repositorio, no del sistema: no viaja
+a los libros.
 
     julia --project=Julia/Servidor portal/generar.jl                       (lee portal/libros.toml)
     julia --project=Julia/Servidor portal/generar.jl otra_lista.toml       (otra lista, p. ej. para probar)
 
-Escribe portal/web/ (no va a git: se rehace entera): index.html con qué es el sistema, el CATÁLOGO de libros (una
-ficha por libro, agrupadas por área, con un buscador) y una sección para autores (cómo empezar un libro). Lo que se
-sube a la web del portal es el contenido de esa carpeta.
+Escribe portal/web/ (no va a git: se rehace entera), que es lo que se publica (la acción «Portal», en GitHub Pages):
+  · una página por PESTAÑA (portal/paginas.toml: su fichero, su nombre y su título): el MARCO común,
+    portal/plantilla.html (cabecera, pestañas, estilo, pie), con el CONTENIDO de cada una, portal/paginas/<fichero>.
+    Los dos se editan a mano; aquí solo se rellenan sus huecos ({{…}}, explicados en la cabecera de plantilla.html);
+  · libros.json (qué libros hay: el panel de cada libro lo mira para saber si ya está), la imagen de la cabecera
+    (portal/cabecera/cabecera.jpg) y las capturas de pantalla (portal/capturas/).
 
 De dónde salen las fichas: cada libro publica su libro.json (lo escribe actualizar_cursos.jl: título, autor,
-descripción, licencias, idioma, web, [portal] de su libro.toml y sus cifras) junto con su web. La lista
-portal/libros.toml dice dónde está cada una: `ficha` (su dirección en internet) o `carpeta` (un libro en este
-ordenador, para probar). Así el portal no recibe ni guarda nada de nadie: «publicar en el portal» es estar en la lista,
-y la ficha se pone al día sola cada vez que el libro se publica. Un libro que no se puede leer se salta, y se dice.
-El nombre del sistema se lee de sistema.toml (no se escribe en ningún otro sitio).
+descripción, licencias, idioma, web, [portal] de su libro.toml, sus cifras y sus recursos) junto con su web; de ahí se
+leen también sus cursos (el registro Cursos/cursos.json). La lista portal/libros.toml dice dónde está cada ficha:
+`ficha` (su dirección en internet) o `carpeta` (un libro en este ordenador, para probar). Así el portal no recibe ni
+guarda nada de nadie: entrar en él es estar en la lista, y la ficha se pone al día sola cada vez que el libro se
+publica. Un libro que no se puede leer se salta, y se dice. El nombre del sistema se lee de sistema.toml.
 =#
 import Pkg
 const RAIZ = normpath(joinpath(@__DIR__, ".."))
@@ -27,6 +30,16 @@ nombre_sistema() = get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "sist
 # (el repositorio del sistema, donde se descarga la aplicación y se pide entrar en el portal: [portal] de sistema.toml)
 repositorio() = rstrip(string(get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict()), "repositorio", "")), '/')
 
+"Un JSON de internet, o nothing."
+function leer_url(url)
+    try
+        r = HTTP.get(url; readtimeout = 20, retry = false, status_exception = false)
+        r.status == 200 ? JSON.parse(String(r.body)) : nothing
+    catch
+        nothing
+    end
+end
+
 "La ficha de un libro de la lista: (ficha, base para sus rutas relativas, carpeta local o nothing), o un error."
 function leer_ficha(e)
     if haskey(e, "carpeta")
@@ -37,11 +50,20 @@ function leer_ficha(e)
     elseif haskey(e, "ficha")
         url = String(e["ficha"])
         startswith(url, "https://") || error("la ficha tiene que ser una dirección https: $url")
-        r = HTTP.get(url; readtimeout = 20, retry = false, status_exception = false)
-        r.status == 200 || error("$url respondió $(r.status)")
-        return JSON.parse(String(r.body)), url[1:findlast('/', url)], nothing
+        f = leer_url(url)
+        f === nothing && error("no se puede leer $url")
+        return f, url[1:findlast('/', url)], nothing
     end
     error("cada libro necesita `ficha` (dirección de su libro.json) o `carpeta`")
+end
+
+"Los cursos del libro (su registro, Cursos/cursos.json, según sus recursos): una lista, quizá vacía."
+function cursos_de(f, base, carpeta)
+    rel = string(get(get(f, "recursos", Dict()), "cursos", ""))
+    (isempty(rel) || occursin("..", rel)) && return Any[]
+    reg = carpeta !== nothing ? (isfile(joinpath(carpeta, rel)) ? JSON.parsefile(joinpath(carpeta, rel)) : nothing) :
+          base !== nothing ? leer_url(base * rel) : nothing
+    reg === nothing ? Any[] : collect(get(reg, "cursos", Any[]))
 end
 
 cifra(n, uno, varios) = n == 1 ? "1 $uno" : "$n $varios"
@@ -53,43 +75,82 @@ function areas_de(f)
     return String.(filter(!isempty, lista))
 end
 
-function tarjeta(f, portada)
+"La TARJETA de un libro en la Bibliotheca: portada, datos, áreas, accesos a lo que el libro tiene y sus cursos."
+function tarjeta(f, portada, cursos)
     c = get(f, "cifras", Dict())
     p = get(f, "portal", Dict())
+    r = get(f, "recursos", Dict())
     web = string(get(f, "web", ""))
+    !isempty(web) && !endswith(web, "/") && (web *= "/")
+    enlace(href, texto; clase = "boton sec") = "<a class=\"$clase\" href=\"$(esc(href))\" target=\"_blank\" rel=\"noopener\">$texto</a>"
     datos = filter(!isempty, [
         haskey(c, "capitulos") ? cifra(c["capitulos"], "capítulo", "capítulos") : "",
         get(c, "bloques_ejecutables", 0) > 0 ? cifra(c["bloques_ejecutables"], "bloque ejecutable", "bloques ejecutables") : "",
         get(c, "conceptos", 0) > 0 ? cifra(c["conceptos"], "concepto", "conceptos") : "",
         get(c, "practicas", 0) > 0 ? cifra(c["practicas"], "práctica", "prácticas") : ""])
+    # (los accesos: solo lo que el libro tiene, según su ficha)
+    accesos = String[]
+    if !isempty(web)
+        push!(accesos, enlace(web, "Leer ↗"; clase = "boton"))
+        haskey(r, "empieza") && push!(accesos, enlace(web * r["empieza"], "▶ Empieza aquí"))
+        haskey(r, "mapa_conceptos") && push!(accesos, enlace(web * "Mapa/index.html", "⌘ Mapa de conceptos"))
+        haskey(r, "ejercicios") && push!(accesos, enlace(web * r["ejercicios"], "✎ Ejercicios"))
+    end
+    lista_cursos = isempty(cursos) || isempty(web) ? "" :
+        "<details class=\"cursos\"><summary>$(cifra(length(cursos), "curso lo usa", "cursos lo usan"))</summary><ul>" *
+        join(["<li><a href=\"$(esc(web * string(get(k, "pagina", ""))))\" target=\"_blank\" rel=\"noopener\">$(esc(get(k, "titulo", "")))</a>" *
+              "<span class=\"nota\"> · $(esc(join(filter(!isempty, [string(get(k, "titulacion", "")), string(get(k, "periodo", "")), string(get(k, "institucion", ""))]), " · ")))</span></li>"
+              for k in cursos], "") * "</ul></details>"
+    palabras = [string(x) for x in get(p, "palabras", Any[])]
     lic = get(f, "licencia", Dict())
     buscar = lowercase(join([get(f, "titulo", ""), get(f, "autor", ""), get(f, "descripcion", ""), join(areas_de(f), " "),
-                             join(get(p, "palabras", String[]), " ")], " "))
+                             join(palabras, " "), join([string(get(k, "titulo", "")) * " " * string(get(k, "corto", "")) for k in cursos], " ")], " "))
+    titulo = esc(get(f, "titulo", ""))
     return """
-    <article class="libro" data-buscar="$(esc(buscar))">
+    <article class="libro" data-buscar="$(esc(buscar))" data-areas="|$(esc(join(areas_de(f), "|")))|">
       $(portada === nothing ? "<div class=\"portada vacia\">$(esc(first(string(get(f, "titulo", "?")), 1)))</div>" :
                               (isempty(web) ? "<img class=\"portada\" src=\"$(esc(portada))\" alt=\"\">" :
                               "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"portada\" src=\"$(esc(portada))\" alt=\"\"></a>"))
       <div class="texto">
-        <h3>$(isempty(web) ? esc(get(f, "titulo", "")) : "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\">$(esc(get(f, "titulo", "")))</a>")</h3>
+        <h3>$(isempty(web) ? titulo : "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\">$titulo</a>")</h3>
         <div class="autor">$(esc(get(f, "autor", "")))</div>
+        <div class="etiquetas">$(join(["<span class=\"area-etq\">$(esc(a))</span>" for a in areas_de(f)], ""))</div>
         <p>$(esc(get(f, "descripcion", "")))</p>
         <div class="cifras">$(join(esc.(datos), " · "))</div>
+        <div class="acciones">$(join(accesos, ""))</div>
+        $lista_cursos
+        $(isempty(palabras) ? "" : "<div class=\"palabras\">" * join(["<span>$(esc(w))</span>" for w in palabras], "") * "</div>")
         <div class="pie">$(join(filter(!isempty, [esc(uppercase(string(get(f, "idioma", "")))), esc(get(lic, "textos", "")),
                                                 isempty(web) ? "<i>aún sin web</i>" : ""]), " · "))</div>
       </div>
     </article>"""
 end
 
+"Los botones para filtrar por área (con cuántos libros tiene cada una)."
+function filtros(cuenta)
+    isempty(cuenta) && return ""
+    areas = sort(collect(keys(cuenta)))
+    return "<div class=\"filtros\" role=\"group\" aria-label=\"Filtrar por área\">" *
+           "<button type=\"button\" data-area=\"\" aria-pressed=\"true\">Todas</button>" *
+           join(["<button type=\"button\" data-area=\"$(esc(a))\" aria-pressed=\"false\">$(esc(a)) <span>$(cuenta[a])</span></button>" for a in areas], "") *
+           "</div>"
+end
+
+# (sin los comentarios de instrucciones —los que empiezan por «portal/»—: no son para la web)
+sin_instrucciones(t) = replace(t, r"<!--\s*portal/.*?-->\s*"s => "")
+rellenar(t, huecos) = replace(t, r"\{\{(\w+)\}\}" => m -> get(huecos, m[3:end-2], m))
+
 function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
     entradas = get(TOML.parsefile(lista), "libro", Any[])
     isdir(SALIDA) && rm(SALIDA; recursive = true)
     mkpath(joinpath(SALIDA, "portadas"))
-    # (la imagen de la cabecera, que usa la plantilla)
+    # (la imagen de la cabecera y las capturas de pantalla, que usan las páginas)
     cab = joinpath(@__DIR__, "cabecera", "cabecera.jpg")
     isfile(cab) && cp(cab, joinpath(SALIDA, "cabecera.jpg"))
-    porarea = Dict{String, Vector{String}}()
-    n = 0
+    capturas = joinpath(@__DIR__, "capturas")
+    isdir(capturas) && cp(capturas, joinpath(SALIDA, "capturas"))
+    tarjetas = String[]
+    cuenta = Dict{String, Int}()
     en_portal = Any[]        # (libros.json: qué libros hay, para que el panel de cada libro sepa si ya está)
     for (i, e) in enumerate(entradas)
         f, base, carpeta = try
@@ -110,31 +171,35 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
                 portada = base * pr
             end
         end
-        # (en el grupo de CADA una de sus áreas; sin área, en «Otros»)
-        t = tarjeta(f, portada)
-        for area in (isempty(areas_de(f)) ? ["Otros"] : areas_de(f))
-            push!(get!(porarea, area, String[]), t)
+        push!(tarjetas, tarjeta(f, portada, cursos_de(f, base, carpeta)))
+        for a in areas_de(f)
+            cuenta[a] = get(cuenta, a, 0) + 1
         end
         haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
                                                     "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
-        n += 1
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end
-    areas = sort(collect(keys(porarea)); by = a -> (a == "Otros", a))
-    catalogo = isempty(areas) ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
-               join(["<section class=\"area\"><h2>$(esc(a))</h2><div class=\"libros\">$(join(porarea[a], ""))</div></section>" for a in areas], "\n")
-    # La PÁGINA es portal/plantilla.html (se edita a mano: textos, secciones, estilo); aquí solo se rellenan sus huecos
-    huecos = Dict("sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
-                  "fecha" => Dates.format(today(), "dd-mm-yyyy"), "n_libros" => n == 1 ? "1 libro" : "$n libros")
-    # (sin el comentario de instrucciones del principio, que nombra los huecos: no es para la web)
-    plantilla = replace(read(joinpath(@__DIR__, "plantilla.html"), String), r"<!--\s*portal/plantilla\.html.*?-->\s*"s => "")
-    html = replace(plantilla, r"\{\{(\w+)\}\}" => m -> get(huecos, m[3:end-2], m))
-    sobran = unique(m.match for m in eachmatch(r"\{\{\w+\}\}", html))
-    isempty(sobran) || println(io, "  ! huecos que no conoce generar.jl (se quedan tal cual): ", join(sobran, ", "))
-    write(joinpath(SALIDA, "index.html"), html)
+    n = length(tarjetas)
+    catalogo = n == 0 ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
+               "<div class=\"libros\">" * join(tarjetas, "\n") * "</div><p class=\"nota\" id=\"ninguno\" hidden>Ningún libro con eso.</p>"
+    comunes = Dict("sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
+                   "filtros" => filtros(cuenta), "fecha" => Dates.format(today(), "dd-mm-yyyy"),
+                   "n_libros" => n == 1 ? "1 libro" : "$n libros")
+    # Las PÁGINAS: el marco (plantilla.html) con el contenido de cada pestaña (paginas/), según paginas.toml
+    marco = sin_instrucciones(read(joinpath(@__DIR__, "plantilla.html"), String))
+    paginas = TOML.parsefile(joinpath(@__DIR__, "paginas.toml"))["pagina"]
+    for p in paginas
+        pestanas = join(["<a href=\"$(esc(q["salida"]))\"$(q === p ? " aria-current=\"page\"" : "")>$(esc(q["pestana"]))</a>" for q in paginas], "\n   ")
+        contenido = rellenar(sin_instrucciones(read(joinpath(@__DIR__, "paginas", p["fichero"]), String)), comunes)
+        huecos = merge(comunes, Dict("contenido" => contenido, "pestanas" => pestanas, "titulo_pagina" => esc(get(p, "titulo", p["pestana"]))))
+        html = rellenar(marco, huecos)
+        sobran = unique(m.match for m in eachmatch(r"\{\{\w+\}\}", html))
+        isempty(sobran) || println(io, "  ! $(p["fichero"]): huecos que no conoce generar.jl (se quedan tal cual): ", join(sobran, ", "))
+        write(joinpath(SALIDA, p["salida"]), html)
+    end
     write(joinpath(SALIDA, "libros.json"), JSON.json(Dict("generado" => string(today()), "libros" => en_portal), 1))
     touch(joinpath(SALIDA, ".nojekyll"))       # (GitHub Pages: servir tal cual, sin Jekyll)
-    println(io, "\nPortal: $n libro(s) en $(relpath(SALIDA, RAIZ))/index.html")
+    println(io, "\nPortal: $n libro(s), $(length(paginas)) páginas en $(relpath(SALIDA, RAIZ))/")
     return n
 end
 

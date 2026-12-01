@@ -1,55 +1,101 @@
 <!doctype html>
 <!--
-  portal/plantilla.html — LA PÁGINA DEL PORTAL de libros. Se edita a mano: textos, secciones, estilo… lo que se quiera.
-  portal/generar.jl la rellena (y la acción «Portal» de GitHub la publica en https://codicarium.eu/ al subir
-  un cambio de esta carpeta, y cada día). Los HUECOS que rellena, entre dobles llaves:
+  portal/plantilla.html — EL MARCO COMÚN de las páginas del portal: la cabecera, las pestañas, el estilo y el pie. El
+  CONTENIDO de cada pestaña está en portal/paginas/ y la lista de pestañas (fichero, nombre, título, orden), en
+  portal/paginas.toml. Todo se edita a mano. portal/generar.jl junta cada página (y la acción «Portal» de GitHub la
+  publica en https://codicarium.eu/ al subir un cambio de esta carpeta, y cada día). Los HUECOS, entre dobles llaves:
+    {{contenido}}     el contenido de la pestaña (portal/paginas/<fichero>)
+    {{pestanas}}      los enlaces de las pestañas (la actual, marcada)
+    {{titulo_pagina}} el título de la pestaña (paginas.toml), para la pestaña del navegador
     {{sistema}}       el nombre del sistema (de sistema.toml: no se escribe en ningún otro sitio)
-    {{repositorio}}   el repositorio del sistema en GitHub ([portal] de sistema.toml), para la descarga y las solicitudes
-    {{catalogo}}      los libros, una tarjeta por libro, agrupados por área (cada área, un <section class="area"> con su <h2>)
-    {{fecha}}         la fecha en que se generó
-    {{n_libros}}      «1 libro», «2 libros»…
-  Para verla al cambiarla: julia --project=Julia/Servidor portal/generar.jl  →  portal/web/index.html
-  Si se quita el buscador (#buscar), quítese también su script, al final.
+    {{repositorio}}   el repositorio del sistema en GitHub ([portal] de sistema.toml)
+    {{fecha}}, {{n_libros}}  la fecha en que se generó y «1 libro», «2 libros»…
+  En los contenidos valen además {{catalogo}} (las tarjetas de los libros) y {{filtros}} (los botones de las áreas).
+  Para verlo al cambiarlo: julia --project=Julia/Servidor portal/generar.jl  →  portal/web/index.html
 -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{sistema}} · códices</title>
+<title>{{titulo_pagina}} · {{sistema}}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap">
 <style>
-  :root { --acento: #1d3a5f; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; }
+  :root { --acento: #1d3a5f; --rojo: #8b1e1e; --oro: #b8862b; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; --papel: #f3efe6; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; color: #2b2b2b; background: #fff; line-height: 1.5; }
-  /* la cabecera: la imagen (portal/cabecera/cabecera.jpg; su original, cabecera.png) y, debajo, qué es un códice */
-  header.portada-sitio { background: #f3efe6; text-align: center; padding: 0 0 1.4em; border-bottom: 1px solid var(--borde); }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; color: #2b2b2b; background: #fff; line-height: 1.55; }
+  a { color: #1d5a8e; }
+  /* la cabecera: la imagen (portal/cabecera/cabecera.jpg; su original, cabecera.png) */
+  header.portada-sitio { background: var(--papel); text-align: center; }
   header.portada-sitio img.cabecera { display: block; width: 100%; max-width: 1600px; height: auto; margin: 0 auto; }
-  header.portada-sitio p { max-width: 46em; margin: 1em auto 0; padding: 0 16px; color: #2b2b2b; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  nav.secciones { display: flex; justify-content: center; gap: 1.5em; padding: .6em; border-bottom: 1px solid var(--borde); }
-  nav.secciones a { color: var(--acento); text-decoration: none; }
+  /* las pestañas */
+  nav.secciones { display: flex; justify-content: center; gap: .3em; flex-wrap: wrap; padding: 0 16px; background: var(--papel);
+                  border-bottom: 2px solid var(--acento); position: sticky; top: 0; z-index: 10; }
+  nav.secciones a { font-family: 'Uncial Antiqua', Georgia, serif; font-size: 1.15em; color: var(--acento); text-decoration: none;
+                    padding: .55em 1.2em .45em; border-radius: 8px 8px 0 0; }
+  nav.secciones a:hover { background: #e9e1cf; }
+  nav.secciones a[aria-current] { background: var(--acento); color: #fff; }
+  nav.secciones a:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
   main { max-width: 1100px; margin: 0 auto; padding: 1em 16px 3em; }
-  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.6em 0 .5em; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.6em 0 .5em; font-size: 1.7em; }
+  h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.4em 0 .4em; font-size: 1.25em; }
+  main > p, main section > p { max-width: 48em; }
+  .intro { font-size: 1.08em; max-width: 48em; }
   .nota { color: var(--gris); font-size: .92em; }
-  #buscar { width: 100%; max-width: 30em; font: inherit; padding: .45em .7em; border: 1px solid #ccd; border-radius: 6px; }
-  .libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30em), 1fr)); gap: 1em; }
-  .libro { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1em; border: 1px solid var(--borde); border-radius: 10px; padding: 1em; background: #fff; }
-  .portada { width: 6.5rem; height: 8.5rem; object-fit: cover; border-radius: 6px; border: 1px solid var(--borde); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f2f0ea; padding: 0 .25em; border-radius: 3px; }
+  /* la Bibliotheca: buscador, filtros y tarjetas */
+  .buscador { display: flex; gap: .8em; flex-wrap: wrap; align-items: center; margin: .8em 0 1.2em; }
+  #buscar { flex: 1; min-width: 16em; max-width: 30em; font: inherit; padding: .5em .8em; border: 1px solid #ccd; border-radius: 6px; }
+  .filtros { display: flex; gap: .4em; flex-wrap: wrap; }
+  .filtros button { font: inherit; font-size: .9em; padding: .3em .8em; border: 1px solid var(--acento); border-radius: 16px; background: #fff;
+                    color: var(--acento); cursor: pointer; }
+  .filtros button span { opacity: .65; font-size: .85em; }
+  .filtros button[aria-pressed="true"] { background: var(--acento); color: #fff; }
+  .libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 32em), 1fr)); gap: 1.2em; }
+  .libro { display: grid; grid-template-columns: 9rem 1fr; gap: 1.1em; border: 1px solid var(--borde); border-radius: 10px; padding: 1.1em;
+           background: #fff; box-shadow: 0 2px 8px rgba(40, 30, 10, .05); }
+  .portada { width: 9rem; height: 12rem; object-fit: cover; border-radius: 4px; border: 1px solid var(--borde);
+             box-shadow: 2px 3px 8px rgba(40, 30, 10, .25); }
   .portada.vacia { display: flex; align-items: center; justify-content: center; background: var(--suave); color: var(--acento);
-                   font-family: 'Playfair Display', Georgia, serif; font-size: 2.6em; }
-  .libro h3 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.25em; }
+                   font-family: 'Playfair Display', Georgia, serif; font-size: 3em; }
+  .libro h3 { margin: 0; font-size: 1.35em; }
   .libro h3 a { color: var(--acento); text-decoration: none; }
   .libro h3 a:hover { text-decoration: underline; }
   .libro .autor { color: var(--gris); font-size: .92em; }
-  .libro p { margin: .4em 0; font-size: .95em; }
+  .libro p { margin: .45em 0; font-size: .95em; }
+  .etiquetas { margin-top: .3em; }
+  .area-etq { display: inline-block; font-size: .75em; padding: .05em .6em; margin: 0 .3em .2em 0; border-radius: 10px; background: #efe6d2; color: #6b4a12; }
   .libro .cifras { font-size: .85em; color: #374151; }
+  .acciones { display: flex; gap: .4em; flex-wrap: wrap; margin: .6em 0 .2em; }
+  a.boton { display: inline-block; font-size: .85em; padding: .3em .8em; border: 1px solid var(--acento); border-radius: 5px; text-decoration: none;
+            background: var(--acento); color: #fff; }
+  a.boton.sec { background: #fff; color: var(--acento); }
+  a.boton:hover { filter: brightness(1.15); }
+  details.cursos { font-size: .88em; margin: .4em 0; }
+  details.cursos summary { cursor: pointer; color: var(--acento); }
+  details.cursos ul { margin: .3em 0; padding-left: 1.2em; }
+  .palabras { margin-top: .4em; }
+  .palabras span { display: inline-block; font-size: .72em; color: var(--gris); margin-right: .6em; }
+  .palabras span::before { content: '# '; opacity: .6; }
   .libro .pie { font-size: .8em; color: var(--gris); margin-top: .3em; }
+  /* Codicarium y De codicibus: pasos, tarjetas de partes, capturas y dos columnas */
   .pasos { counter-reset: paso; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: .8em; }
   .pasos li { border: 1px solid var(--borde); border-radius: 10px; padding: .8em 1em; background: var(--suave); }
   .pasos li::before { counter-increment: paso; content: counter(paso); display: inline-block; width: 1.6em; height: 1.6em; line-height: 1.6em;
                       text-align: center; border-radius: 50%; background: var(--acento); color: #fff; margin-right: .4em; font-size: .85em; }
-  footer { text-align: center; color: var(--gris); font-size: .85em; padding: 2em 1em; border-top: 1px solid var(--borde); }
-  @media (max-width: 520px) { .libro { grid-template-columns: 1fr; } .portada { width: 100%; height: 10em; } }
+  .partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr)); gap: .9em; margin: .8em 0; }
+  .parte { border: 1px solid var(--borde); border-left: 4px solid var(--oro); border-radius: 8px; padding: .7em 1em; background: #fff; }
+  .parte b { color: var(--acento); }
+  .parte p { margin: .3em 0 0; font-size: .93em; }
+  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24em), 1fr)); gap: 1.4em; }
+  figure.captura { margin: 1em 0; }
+  figure.captura img { width: 100%; height: auto; border: 1px solid #d6d0c2; border-radius: 6px; box-shadow: 0 4px 14px rgba(40, 30, 10, .12); }
+  figure.captura figcaption { font-size: .88em; color: var(--gris); margin-top: .4em; }
+  .indice-pagina { background: var(--suave); border-radius: 8px; padding: .6em 1em; font-size: .93em; }
+  .indice-pagina a { margin-right: 1em; white-space: nowrap; }
+  footer { text-align: center; color: var(--gris); font-size: .85em; padding: 2em 1em; border-top: 1px solid var(--borde); background: var(--papel); }
+  @media (max-width: 560px) { .libro { grid-template-columns: 1fr; } .portada { width: 100%; height: 14em; } nav.secciones a { padding: .5em .7em .4em; } }
 </style>
 </head>
 <body>
@@ -57,35 +103,16 @@
   <img class="cabecera" src="cabecera.jpg" width="1600" height="533"
        alt="{{sistema}}: una arcada que pasa de un scriptorium medieval, con un monje copiando, a un códice de hoy, con código, fórmulas, un mapa de conceptos y un asistente">
   <h1 class="sr">{{sistema}}</h1>
-  <p><b>Un códice es un libro que se puede recorrer de muchas formas.</b> Se lee en el navegador, de principio a fin o
-  saltando por su mapa de conceptos; propone itinerarios y cursos a medida; su código se ejecuta en la propia página; y
-  responde dudas con el modelo de lenguaje que elijas, al que da el contexto justo para que responda bien aunque sea
-  pequeño. {{sistema}} es el taller donde se escriben y se mantienen coherentes: referencias verificadas, imágenes con sus
-  créditos, librerías y prácticas al día.</p>
 </header>
-<nav class="secciones"><a href="#libros">Códices</a><a href="#autores">Para autores</a></nav>
-<main>
-  <h2 id="libros">Códices</h2>
-  <p><input type="search" id="buscar" placeholder="Buscar por título, autor, tema…" aria-label="Buscar libros"></p>
-  {{catalogo}}
 
-  <h2 id="autores">Para autores: hacer un códice</h2>
-  <p>No hace falta saber programar ni usar la terminal: se escribe en el navegador, en tu ordenador, y se publica con un botón.</p>
-  <ol class="pasos">
-    <li><b>Instala la aplicación</b> (<a href="{{repositorio}}">{{sistema}}</a>: <a href="{{repositorio}}/archive/refs/heads/main.zip">descárgala en un zip</a> y descomprímela) y abre «Mis libros» (doble clic en <code>biblioteca.bat</code>, o <code>biblioteca.sh</code> en Mac y Linux): si faltan Julia o git, te ofrece instalarlos.</li>
-    <li><b>Crea tu libro</b> con un formulario (título, autor). Puedes empezar con el libro de ejemplo, para ver cómo se hace cada cosa.</li>
-    <li><b>Escribe</b> en su panel: el texto a un lado y, al otro, la página tal como la verá el lector. Bloques numerados, fórmulas, código ejecutable, imágenes con sus créditos, citas.</li>
-    <li><b>Publícalo</b> en GitHub Pages (gratis) o en tu propio servidor, y <a href="{{repositorio}}/issues/new?template=anadir-libro.yml">pide que se añada al portal</a> (o desde la página «Publicar» de su panel, que la deja rellena): su ficha se pone al día sola cada vez que lo publicas.</li>
-  </ol>
+<nav class="secciones" aria-label="Secciones">
+   {{pestanas}}
+</nav>
+
+<main>
+{{contenido}}
 </main>
-<footer>Portal generado el {{fecha}} · {{n_libros}}</footer>
-<script>
-  // el buscador: oculta los libros que no tienen todas las palabras (y las áreas que se quedan vacías)
-  document.getElementById('buscar').addEventListener('input', e => {
-    const palabras = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
-    document.querySelectorAll('.libro').forEach(l => { l.hidden = !palabras.every(p => l.dataset.buscar.includes(p)); });
-    document.querySelectorAll('.area').forEach(a => { a.hidden = !a.querySelector('.libro:not([hidden])'); });
-  });
-</script>
+
+<footer>{{sistema}} · <a href="{{repositorio}}">código abierto en GitHub</a> · portal generado el {{fecha}} · {{n_libros}}</footer>
 </body>
 </html>
