@@ -35,6 +35,7 @@ module ImportarLatex
 
 using Main.Comun
 import Main.Capitulos
+import Main.Indice                            # (lo carga capitulos.jl)
 using JSON, Unicode
 
 # ══ Utilidades de lectura: grupos {…} y […] ═══════════════════════════════════════════════════════════════════════════
@@ -141,11 +142,15 @@ mutable struct Contexto
     base::Union{Nothing, String}          # la carpeta del proyecto (para las imágenes)
     bibliotecas_tikz::String
     preambulo_tikz::String                # lo del preámbulo que necesitan los dibujos (\definecolor, \tikzset…)
-    titulos::Dict{String, String}         # ancla de una sección → su título (para los enlaces de \ref)
+    titulos::Dict{String, String}         # «pieza|ancla» de una sección → su título (para los enlaces de \ref)
     bibitems::Dict{String, String}        # clave de \bibitem → su texto (de thebibliography)
+    desplazar::Int                        # niveles que suben las secciones (1 al dividir por secciones; -1, por capítulos en uno)
+    pieza::Int                            # la pieza (el capítulo del códice) que se está convirtiendo
+    donde::Dict{String, Int}              # etiqueta → la pieza en la que está (para las referencias entre capítulos)
+    titulos_cap::Dict{Int, String}        # pieza → su título
 end
 Contexto(; base = nothing) = Contexto(String[], Dict(), 0, Dict{String, String}[], Dict{String, String}[], Set{String}(),
-                                      Dict(), Dict(), String[], String[], base, "", "", Dict(), Dict())
+                                      Dict(), Dict(), String[], String[], base, "", "", Dict(), Dict(), 0, 1, Dict(), Dict())
 
 const A0, A1 = '\ue000', '\ue001'                 # las marcas de lo apartado: ⟦n⟧
 apartar!(ctx, s) = (push!(ctx.reservado, s); "$(A0)$(length(ctx.reservado))$(A1)")
@@ -549,11 +554,11 @@ function convertir(ctx, s)
         if m !== nothing
             _, args, j = argumentos(c, i + length(m.match), 1)
             if length(args) == 1
-                nivel = div(length(m[1]), 3) + 1
+                nivel = max(1, div(length(m[1]), 3) + 1 - ctx.desplazar)    # (\section → ##, o → # si suben)
                 titulo = sin_punto(strip(inline(ctx, args[1])))
                 resize!(ctx.secciones, min(length(ctx.secciones), nivel - 1))
                 push!(ctx.secciones, ancla(titulo))
-                ctx.titulos[join(ctx.secciones, "/")] = titulo
+                ctx.titulos["$(ctx.pieza)|" * join(ctx.secciones, "/")] = titulo
                 print(out, "\n\n", "#"^(nivel + 1), " ", titulo, "\n\n\ue004", join(ctx.secciones, "/"), "\ue005")
                 i = j; continue
             end
@@ -637,22 +642,73 @@ function inline(ctx, s)
     return s
 end
 
-"Las referencias (\\ref, \\eqref…), ya con todas las etiquetas: [[##etiqueta]], (n) o un enlace a la sección."
-function resolver_referencias(ctx, s)
+"""
+    resolver_referencias(ctx, s, k = ctx.pieza, numeros = Dict()) -> String
+
+Las referencias (\\ref, \\eqref…) de la pieza `k`, ya con todas las etiquetas. En la misma pieza: `[[##etiqueta]]`
+(markdeep-plus pone el número), (n) o el enlace a la sección. En OTRA pieza (al dividir el documento en capítulos), un
+enlace a su página con el número que tendrá allí (`numeros`: pieza → `numeracion` de su texto); la carpeta de esa página
+la pone `enlazar`, cuando se conoce. Una sección que es un capítulo entero: el enlace a su página, con su título.
+"""
+function resolver_referencias(ctx, s, k = ctx.pieza, numeros = Dict())
     replace(s, r"\ue006(\(?)([^\ue007]*)\ue007" => m -> begin
         x = match(r"\ue006(\(?)([^\ue007]*)\ue007", m)
         l = x[2]
         e = get(ctx.etiquetas, l, nothing)
+        otra = get(ctx.donde, l, k)
+        pagina = otra == k ? "" : "../" * MARCA_PIEZA[1] * string(otra) * MARCA_PIEZA[2] * "/index.html"
         if e === nothing
             push!(ctx.avisos, "Referencia a una etiqueta que no está en el texto: «$l».")
             return "[[##$(etiqueta(l))]]"
         elseif e[1] == :ecuacion
             return x[1] == "(" ? "($(e[2]))" : string(e[2])
+        elseif e[1] == :capitulo
+            t = get(ctx.titulos_cap, e[2], "§")
+            return e[2] == k ? t : "[$t](../" * MARCA_PIEZA[1] * string(e[2]) * MARCA_PIEZA[2] * "/index.html)"
         elseif e[1] == :seccion
-            return "[" * get(ctx.titulos, e[2], "§") * "](#$(e[2]))"
-        else
+            return "[" * get(ctx.titulos, "$otra|$(e[2])", "§") * "]($pagina#$(e[2]))"
+        elseif otra == k
             return "[[##$(e[2])]]"
+        else
+            n = get(get(numeros, otra, Dict()), e[2], nothing)
+            n === nothing && return "[[##$(e[2])]]"
+            # (el ancla: la de markdeep-plus para un bloque; la de markdeep para una figura o una tabla)
+            a = n[3] ? n[1] * "_" * lowercase(filter(ch -> isletter(ch) || isdigit(ch), e[2])) : "mdp-" * e[2]
+            return "[$(n[2])]($pagina#$a)"
         end
+    end)
+end
+
+"""
+    numeracion(md) -> Dict(etiqueta => (tipo, número, nativa))
+
+Los números que markdeep-plus dará en una página a sus bloques numerados (`!!!tipo:#etiqueta`, un contador por tipo)
+y markdeep a sus leyendas (`Figura [x]:`, `Tabla [x]:`…), en el orden en que aparecen.
+"""
+function numeracion(md)
+    n = Dict{String, Tuple{String, Int, Bool}}(); cuenta = Dict{String, Int}()
+    re = r"(?:^[ \t]*!!![ \t]*([A-Za-z][\w-]*)[ \t]*:[ \t]*#([\p{L}0-9_:\-]*))|(Figura|Tabla|Listado|Diagrama)\s+\[([^\]]+?)\]:"m
+    for m in eachmatch(re, md)
+        if m[1] !== nothing
+            t = lowercase(m[1]); cuenta[t] = get(cuenta, t, 0) + 1
+            isempty(m[2]) || (n[m[2]] = (t, cuenta[t], false))
+        else
+            t = lowercase(m[3]); cuenta["@" * t] = get(cuenta, "@" * t, 0) + 1
+            n[m[4]] = (t, cuenta["@" * t], true)
+        end
+    end
+    return n
+end
+
+"La marca de la página de otra pieza en un enlace (`../⟨pieza⟩/index.html`), hasta que se conoce su carpeta."
+const MARCA_PIEZA = ('', '')
+
+"Las páginas de los enlaces entre capítulos, con su carpeta (`carpetas`: pieza → carpeta); sin ella, la misma página."
+function enlazar(md, carpetas)
+    re = Regex("\\.\\./" * MARCA_PIEZA[1] * "(\\d+)" * MARCA_PIEZA[2] * "/index\\.html")
+    replace(md, re => m -> begin
+        c = get(carpetas, parse(Int, match(r"\d+", m).match), "")
+        isempty(c) ? "" : "../$c/index.html"
     end)
 end
 
@@ -660,12 +716,19 @@ end
 tikz_sueltos(ctx, s) = replace(s, r"\ue002TIKZ(\d+)\ue003" => m -> "\n\n![](img/" * ctx.tikz[parse(Int, filter(isdigit, m))]["nombre"] * ".svg)\n\n")
 
 """
-    convertir_documento(tex; base) -> (capitulos::Vector{(titulo, texto)}, ctx)
+    convertir_documento(tex; base, dividir = "capitulos") -> (capitulos::Vector{(id, parte, titulo, texto)}, ctx)
 
-Todo un documento (o un trozo): preámbulo (macros, \\newtheorem, título, librerías de TikZ) y cuerpo, partido por
-\\chapter. `base`: la carpeta del proyecto (para las imágenes); sin ella, las imágenes se avisan.
+Todo un documento (o un trozo): preámbulo (macros, \\newtheorem, título, librerías de TikZ) y cuerpo, partido en los
+capítulos del códice según `dividir`:
+  · "capitulos": uno por \\chapter (lo de antes del primero, otro, con el título del documento); \\section → ##.
+  · "secciones": uno por \\section, y la jerarquía sube un nivel (\\subsection → ##); cada \\chapter es una PARTE (su
+    `parte`), y lo que hay en él antes de su primera sección, un capítulo con su título.
+  · "no": todo en uno; los \\chapter, secciones ##, y las \\section un nivel por debajo.
+Las referencias de un capítulo a otro son enlaces a su página (con la marca de la pieza: `enlazar` pone su carpeta).
+`base`: la carpeta del proyecto (para las imágenes); sin ella, las imágenes se avisan.
 """
-function convertir_documento(tex; base = nothing)
+function convertir_documento(tex; base = nothing, dividir::AbstractString = "capitulos")
+    dividir in ("capitulos", "secciones", "no") || throw(ArgumentError("dividir: capitulos, secciones o no"))
     ctx = Contexto(; base)
     tex = replace(tex, "\r\n" => "\n")
     tex = apartar_codigo!(ctx, tex)
@@ -691,34 +754,99 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
                                        r"^(Tema|Cap[ií]tulo|Chapter|Lecci[oó]n|Unidad)\s+\w+[.:]?\s+"i => ""))
     end
     cuerpo = replace(cuerpo, r"\\(title|author|date|thanks)(\[[^\]]*\])?\{(?:[^{}]|\{[^{}]*\})*\}" => "")
-    # partir por \chapter
-    trozos = Tuple{String, String}[]
-    c = collect(cuerpo); actual = ""; ultimo = 1; i = 1
+    # Las PIEZAS (cada una, un capítulo del códice): (parte, título, texto en LaTeX, etiqueta del título, camino de secciones)
+    titulo_de(t) = sin_punto(strip(inline(ctx, t)))
+    capitulos_tex = partir_por(cuerpo, "chapter")
+    piezas = Tuple{String, String, String, String, Vector{String}}[]
+    if dividir == "secciones"
+        # cada \section, un capítulo; cada \chapter, una parte (lo de antes de su primera sección, un capítulo con su título)
+        ctx.desplazar = 1
+        for (tc, texto, etc) in capitulos_tex
+            parte = isempty(tc) ? "" : titulo_de(tc)
+            for (k, (ts, ttexto, ets)) in enumerate(partir_por(texto, "section"))
+                titulo = k > 1 ? titulo_de(ts) : isempty(parte) ? titulo_doc : parte
+                push!(piezas, (parte, titulo, ttexto, k == 1 ? etc : ets, String[]))
+            end
+        end
+    elseif dividir == "no"
+        # todo en uno: los \chapter, secciones (##), y las \section un nivel por debajo
+        ctx.desplazar = length(capitulos_tex) > 1 ? -1 : 0
+        for (tc, texto, etc) in capitulos_tex
+            t = isempty(tc) ? "" : titulo_de(tc)
+            camino = isempty(t) ? String[] : [ancla(t)]
+            isempty(t) || (ctx.titulos["1|" * ancla(t)] = t)
+            isempty(etc) || (ctx.etiquetas[etc] = (:seccion, ancla(t)))
+            push!(piezas, ("", t, texto, "", camino))
+        end
+    else
+        for (tc, texto, etc) in capitulos_tex
+            push!(piezas, ("", isempty(tc) ? titulo_doc : titulo_de(tc), texto, etc, String[]))
+        end
+    end
+    # convertir cada pieza (y apuntar en qué pieza está cada etiqueta)
+    convertidas = NamedTuple{(:id, :parte, :titulo, :texto), Tuple{Int, String, String, String}}[]
+    for (k, (parte, titulo, texto, etq, camino)) in enumerate(piezas)
+        id = dividir == "no" ? 1 : k
+        ctx.pieza = id; ctx.titulos_cap[id] = titulo
+        ctx.secciones = copy(camino)
+        isempty(etq) || dividir == "no" || (ctx.etiquetas[etq] = (:capitulo, id))
+        antes = Set(keys(ctx.etiquetas))
+        md = convertir(ctx, texto)
+        for l in setdiff(keys(ctx.etiquetas), antes); ctx.donde[l] = id; end
+        dividir == "no" && !isempty(titulo) && (md = "## $titulo\n\n" * md)
+        push!(convertidas, (id = id, parte = parte, titulo = titulo, texto = md))
+    end
+    if dividir == "no"
+        t1 = isempty(convertidas) ? titulo_doc : (isempty(convertidas[1].titulo) || length(convertidas) > 1 ? titulo_doc : convertidas[1].titulo)
+        convertidas = [(id = 1, parte = "", titulo = t1, texto = join([c.texto for c in convertidas], "\n\n"))]
+    end
+    # las piezas vacías (lo de antes de la primera sección, si no hay nada), fuera; quien enlazaba a una, a la siguiente
+    vacia(c) = isempty(strip(replace(devolver(ctx, c.texto), r"\s|<br>|\\label\{[^}]*\}" => "")))
+    vacias = Set(c.id for c in convertidas if vacia(c))
+    convertidas = [c for c in convertidas if !(c.id in vacias)]
+    for (l, e) in ctx.etiquetas
+        if e[1] == :capitulo && e[2] in vacias
+            siguiente = findfirst(c -> c.id > e[2], convertidas)
+            siguiente === nothing || (ctx.etiquetas[l] = (:capitulo, convertidas[siguiente].id))
+        end
+    end
+    # las referencias, ya con los números de cada pieza (para las que van de una a otra)
+    numeros = Dict(c.id => numeracion(devolver(ctx, c.texto)) for c in convertidas)
+    capitulos = [(id = c.id, parte = c.parte, titulo = c.titulo,
+                  texto = limpiar_blancos(devolver(ctx, tikz_sueltos(ctx, resolver_referencias(ctx, c.texto, c.id, numeros)))))
+                 for c in convertidas]
+    return capitulos, ctx
+end
+
+"""
+    partir_por(texto, comando) -> [(título, texto, etiqueta)]
+
+Un texto en LaTeX partido por un comando de título (`chapter`, `section`; con estrella o título corto): cada trozo, con
+el título de su comando y el `\\label` que lo sigue. El primero, sin título: lo de antes del primer comando.
+"""
+function partir_por(texto, comando)
+    trozos = Tuple{String, String, String}[]
+    c = collect(texto); actual = ""; etq = ""; ultimo = 1; i = 1
+    cmd = collect("\\" * comando); n = length(cmd)
     while i <= length(c)
-        if c[i] == '\\' && startswith(String(c[i:min(end, i + 9)]), "\\chapter")
-            k = i + 8
+        if c[i] == '\\' && i + n - 1 <= length(c) && c[i:i+n-1] == cmd && (i + n > length(c) || !isletter(c[i+n]))
+            k = i + n
             k <= length(c) && c[k] == '*' && (k += 1)
-            op, args, j = argumentos(c, k, 1)
+            _, args, j = argumentos(c, k, 1)
             if length(args) == 1
-                push!(trozos, (actual, String(c[ultimo:i-1])))
-                actual = strip(args[1]); ultimo = j
+                push!(trozos, (actual, String(c[ultimo:i-1]), etq))
+                actual = String(strip(args[1])); etq = ""
                 l = match(r"^\s*\\label\{([^}]*)\}", String(c[j:min(end, j + 120)]))
-                l === nothing || (ctx.etiquetas[l[1]] = (:seccion, ancla(actual)))
-                i = j; continue
+                if l !== nothing
+                    etq = l[1]; j += length(l.match)
+                end
+                ultimo = j; i = j; continue
             end
         end
         i += 1
     end
-    push!(trozos, (actual, String(c[ultimo:end])))
-    capitulos = Tuple{String, String}[]
-    for (t, texto) in trozos
-        empty!(ctx.secciones)
-        md = convertir(ctx, texto)
-        isempty(strip(replace(md, r"\s|<br>" => ""))) && continue
-        push!(capitulos, (isempty(t) ? titulo_doc : strip(inline(ctx, t)), md))
-    end
-    capitulos = [(t, limpiar_blancos(devolver(ctx, tikz_sueltos(ctx, resolver_referencias(ctx, md))))) for (t, md) in capitulos]
-    return capitulos, ctx
+    push!(trozos, (actual, String(c[ultimo:end]), etq))
+    return trozos
 end
 
 "La clave de una cita como id del registro (minúsculas, cifras, _ y -; empieza por letra): «Hausdorff1919» → «hausdorff1919»."
@@ -959,8 +1087,8 @@ texto: se avisa).
 function fragmento(raiz, carpeta, tex)
     occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$", carpeta) || throw(ArgumentError("capítulo no válido"))
     isdir(joinpath(raiz, "Temas", carpeta)) || throw(ArgumentError("no existe el capítulo $carpeta"))
-    capitulos, ctx = convertir_documento(String(tex))
-    texto = join([isempty(t) ? md : "## $t\n\n$md" for (t, md) in capitulos], "\n\n")
+    capitulos, ctx = convertir_documento(String(tex); dividir = "no")
+    texto = isempty(capitulos) ? "" : enlazar(capitulos[1].texto, Dict{Int, String}())
     img = joinpath(raiz, "Temas", carpeta, "img")
     usados = isdir(img) ? [parse(Int, m[1]) for f in readdir(img) for m in (match(r"^tikz-(\d+)\.", f),) if m !== nothing] : Int[]
     desde = isempty(usados) ? 0 : maximum(usados)
@@ -1042,13 +1170,16 @@ function principal(carpeta)
 end
 
 """
-    importar(raiz, fichero; dividir = true, parte = nothing, titulo = "") -> {capitulos, informe}
+    importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo = "") -> {capitulos, partes, informe}
 
-Un .tex (o un .zip con el proyecto: el .tex principal, sus \\input, imágenes y .bib) como capítulos NUEVOS del códice:
-uno por \\chapter (`dividir`) o todo en uno. Copia sus imágenes y hace SVG sus dibujos TikZ; sus referencias van al
+Un .tex (o un .zip con el proyecto: el .tex principal, sus \\input, imágenes y .bib) como capítulos NUEVOS del códice,
+en la parte `parte` (su número, desde 0; si no, la última). `dividir` (ver `convertir_documento`): "capitulos" (uno por
+\\chapter), "secciones" (uno por \\section; cada \\chapter, una parte NUEVA del índice, tras la elegida) o "no" (todo en
+uno); `true`/`false`, como "capitulos"/"no". Copia sus imágenes y hace SVG sus dibujos TikZ; sus referencias van al
 registro (las del .bib, sin revisar).
 """
-function importar(raiz, fichero; dividir::Bool = true, parte = nothing, titulo = "", segundo_plano::Bool = false)
+function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo = "", segundo_plano::Bool = false)
+    dividir = dividir === true ? "capitulos" : dividir === false ? "no" : String(dividir)
     origen = fichero
     tmp = nothing
     if endswith(lowercase(fichero), ".zip")
@@ -1060,21 +1191,36 @@ function importar(raiz, fichero; dividir::Bool = true, parte = nothing, titulo =
     end
     try
         tex, carpeta = leer_proyecto(origen)
-        capitulos, ctx = convertir_documento(tex; base = carpeta)
+        capitulos, ctx = convertir_documento(tex; base = carpeta, dividir)
         isempty(capitulos) && throw(ArgumentError("el documento no tiene texto que importar"))
-        dividir || (capitulos = [(isempty(titulo) ? capitulos[1][1] : titulo, join([(k == 1 || isempty(t)) ? md : "## $t\n\n$md" for (k, (t, md)) in enumerate(capitulos)], "\n\n"))])
+        dividir == "no" && !isempty(titulo) && (capitulos = [merge(capitulos[1], (titulo = titulo,))])
         bibs = [joinpath(d, f) for (d, _, fs) in walkdir(carpeta) for f in fs if endswith(lowercase(f), ".bib")]
         bib = Dict{String, Tuple{String, Dict{String, String}}}()
         for b in bibs; merge!(bib, leer_bib(read(b, String))); end
         isempty(ctx.citas) || bib_al_registro!(raiz, ctx, bib)
+        # las partes: la elegida (o la última) y, al dividir por secciones, una nueva por cada \chapter, tras ella
+        indice = Indice.leer_indice(raiz)
+        isempty(indice["partes"]) && throw(ArgumentError("el índice no tiene partes: crea antes una en la página «Contenido»"))
+        p0 = parte isa Integer && 0 <= parte < length(indice["partes"]) ? parte : length(indice["partes"]) - 1
+        nuevas = unique([c.parte for c in capitulos if !isempty(c.parte)])
+        for (k, t) in enumerate(nuevas)
+            insert!(indice["partes"], p0 + 1 + k, objeto("titulo" => t, "capitulos" => Any[]))
+        end
+        isempty(nuevas) || Indice.guardar(raiz, indice)
+        parte_de(c) = isempty(c.parte) ? p0 : p0 + findfirst(==(c.parte), nuevas)
+        # primero, todos los capítulos (para saber sus carpetas: las referencias de uno a otro las necesitan)
         creados, dibujos = Any[], Tuple{String, String}[]
         nombre_doc = splitext(basename(origen))[1]
-        for (k, (t, md)) in enumerate(capitulos)
-            t = isempty(t) ? (isempty(titulo) ? nombre_doc : titulo) * (length(capitulos) > 1 ? " ($k)" : "") : t
-            datos = Dict{String, Any}("titulo" => t, "descripcion" => "Importado de LaTeX")
-            parte === nothing || (datos["parte"] = parte)
-            r = Capitulos.nuevo(raiz, datos)
-            c = r["carpeta"]
+        carpetas = Dict{Int, String}()
+        titulos = String[]
+        for (k, cap) in enumerate(capitulos)
+            t = isempty(cap.titulo) ? (isempty(titulo) ? nombre_doc : titulo) * (length(capitulos) > 1 ? " ($k)" : "") : cap.titulo
+            r = Capitulos.nuevo(raiz, Dict{String, Any}("titulo" => t, "descripcion" => "Importado de LaTeX", "parte" => parte_de(cap)))
+            carpetas[cap.id] = r["carpeta"]; push!(titulos, t)
+        end
+        for (k, cap) in enumerate(capitulos)
+            t, c = titulos[k], carpetas[cap.id]
+            md = enlazar(cap.texto, carpetas)
             dir = joinpath(raiz, "Temas", c)
             # las imágenes y los dibujos que usa ESTE capítulo
             img = joinpath(dir, "img")
@@ -1097,7 +1243,7 @@ function importar(raiz, fichero; dividir::Bool = true, parte = nothing, titulo =
         else
             aviso_tikz!(ctx, hacer_tikz(dibujos, ctx.bibliotecas_tikz, ctx.preambulo_tikz), length(dibujos))
         end
-        return objeto("ok" => true, "capitulos" => creados, "informe" => informe(ctx), "dibujos" => length(dibujos))
+        return objeto("ok" => true, "capitulos" => creados, "partes" => nuevas, "informe" => informe(ctx), "dibujos" => length(dibujos))
     finally
         tmp === nothing || rm(tmp; recursive = true, force = true)
     end
@@ -1106,21 +1252,24 @@ end
 end # module
 
 if abspath(PROGRAM_FILE) == (@__FILE__)
-    isempty(ARGS) && (println("uso: latex.jl documento.tex [--importar <códice>] | --tikz <códice> <capítulo>"); exit(2))
+    isempty(ARGS) && (println("uso: latex.jl documento.tex [--dividir capitulos|secciones|no] [--importar <códice>] | --tikz <códice> <capítulo>"); exit(2))
+    dividir = let k = findfirst(==("--dividir"), ARGS); k === nothing || k == length(ARGS) ? "capitulos" : ARGS[k+1] end
     if ARGS[1] == "--tikz"                     # latex.jl --tikz <códice> <capítulo> [bibliotecas] [preámbulo.tex]
         r = ImportarLatex.rehacer_tikz(abspath(ARGS[2]), ARGS[3]; bibliotecas = get(ARGS, 4, "calc"),
                                        preambulo = length(ARGS) >= 5 ? read(ARGS[5], String) : "")
         println("$(r.hechos) de $(r.total) dibujos convertidos")
     elseif "--importar" in ARGS
         k = findfirst(==("--importar"), ARGS)
-        r = ImportarLatex.importar(k < length(ARGS) ? abspath(ARGS[k+1]) : pwd(), ARGS[1])
+        r = ImportarLatex.importar(k < length(ARGS) ? abspath(ARGS[k+1]) : pwd(), ARGS[1]; dividir)
+        isempty(r["partes"]) || println("Partes nuevas: ", join(r["partes"], ", "))
         println("Capítulos: ", join([c["titulo"] * " (" * c["carpeta"] * ")" for c in r["capitulos"]], ", "))
         foreach(x -> println("  · ", x), r["informe"])
     else
         tex, carpeta = ImportarLatex.leer_proyecto(ARGS[1])
-        caps, ctx = ImportarLatex.convertir_documento(tex; base = carpeta)
-        for (t, md) in caps
-            println("═══ ", t, " ═══\n", md, "\n")
+        caps, ctx = ImportarLatex.convertir_documento(tex; base = carpeta, dividir)
+        carpetas = Dict(c.id => "capitulo-$(c.id)" for c in caps)
+        for c in caps
+            println("═══ ", isempty(c.parte) ? "" : "[$(c.parte)] ", c.titulo, " (capitulo-$(c.id)) ═══\n", ImportarLatex.enlazar(c.texto, carpetas), "\n")
         end
         println("── Informe ──"); foreach(x -> println("  · ", x), ImportarLatex.informe(ctx))
     end

@@ -117,10 +117,13 @@
   <div class="rejilla">
     <label for="l-fichero">Documento</label><input type="file" id="l-fichero" accept=".tex,.zip">
     <label for="l-parte">Parte</label><select id="l-parte"></select>
-    <label for="l-dividir">Capítulos</label>
-    <span><label><input type="radio" name="l-dividir" value="si" checked> uno por cada <code>\chapter</code></label>
-      <label><input type="radio" name="l-dividir" value="no"> todo en uno</label></span>
-    <label for="l-titulo">Título</label><input type="text" id="l-titulo" placeholder="si no, el de \chapter o el de \title">
+    <label for="l-dividir">Dividir</label>
+    <span><label><input type="radio" name="l-dividir" value="capitulos" checked> por capítulos: uno por cada
+        <code>\chapter</code> (sus <code>\section</code>, secciones)</label><br>
+      <label><input type="radio" name="l-dividir" value="secciones"> por secciones: uno por cada <code>\section</code>
+        (la jerarquía sube un nivel); cada <code>\chapter</code>, una parte nueva tras la elegida</label><br>
+      <label><input type="radio" name="l-dividir" value="no"> todo en un capítulo</label></span>
+    <label for="l-titulo">Título</label><input type="text" id="l-titulo" placeholder="todo en uno: si no, el de \title">
   </div>
   <p class="nota">Un <code>.tex</code>, o un <code>.zip</code> con el proyecto entero (el <code>.tex</code> principal, los que
   incluye con <code>\input</code>, sus imágenes y su <code>.bib</code>). Se convierte lo habitual: secciones, enunciados
@@ -411,7 +414,7 @@ $('l-importar').onclick = () => {
   const lector = new FileReader();
   lector.onload = () => {
     const d = {accion: 'importar', nombre: f.name, datos: String(lector.result).split(',')[1], parte: +$('l-parte').value,
-               dividir: document.querySelector('input[name=l-dividir]:checked').value === 'si', titulo: $('l-titulo').value.trim()};
+               dividir: document.querySelector('input[name=l-dividir]:checked').value, titulo: $('l-titulo').value.trim()};
     $('l-importar').disabled = true;
     avisoL('info', 'Convirtiendo…');
     api('latex', d).then(r => {
@@ -419,7 +422,8 @@ $('l-importar').onclick = () => {
       $('d-latex').close();
       const caps = r.capitulos.map(c => `<a href="/escribir?capitulo=${encodeURIComponent(c.carpeta)}">${esc(c.titulo)} ✎</a>`).join(', ');
       const informe = r.informe.length ? '<ul>' + r.informe.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
-      INFORME_LATEX = `✓ Importado de LaTeX: ${caps}.${informe}`;
+      const partes = (r.partes || []).length ? ` Partes nuevas: ${r.partes.map(esc).join(', ')}.` : '';
+      INFORME_LATEX = `✓ Importado de LaTeX: ${caps}.${partes}${informe}`;
       trasCambio(INFORME_LATEX);
       if (r.dibujos) setTimeout(vigilarDibujos, 3000);
     }).finally(() => { $('l-importar').disabled = false; });

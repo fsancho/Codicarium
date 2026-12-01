@@ -750,7 +750,10 @@ function importar_latex(datos)
         f = joinpath(dir, ext == ".zip" ? "proyecto.zip" : nombre)
         write(f, base64decode(String(datos["datos"])))
         parte = get(datos, "parte", nothing)
-        return ImportarLatex.importar(RAIZ, f; dividir = get(datos, "dividir", true) === true, titulo = String(get(datos, "titulo", "")),
+        dividir = get(datos, "dividir", "capitulos")
+        dividir = dividir isa Bool ? dividir : string(dividir)
+        (dividir isa Bool || dividir in ("capitulos", "secciones", "no")) || error("dividir: capitulos, secciones o no")
+        return ImportarLatex.importar(RAIZ, f; dividir, titulo = String(get(datos, "titulo", "")),
                                       parte = parte isa Integer ? parte : nothing, segundo_plano = true)
     finally
         rm(dir; recursive = true, force = true)

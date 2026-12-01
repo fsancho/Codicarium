@@ -195,7 +195,7 @@ ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que e
 
 Para quien ya tiene apuntes o un libro en LaTeX: `herramientas/importar/latex.jl` lo convierte al markdeep de los códices.
 No pretende dejarlo perfecto, sino pasar lo gordo para repasarlo después en el editor; lo que no sabe convertir lo deja tal
-cual y lo dice en un informe. Convierte las secciones (`\chapter` parte en capítulos), los enunciados (theorem, lemma,
+cual y lo dice en un informe. Convierte las secciones (ver «Dividir», abajo), los enunciados (theorem, lemma,
 proposition, corollary, definition, example, exercise, remark…, y los de `\newtheorem`, por su título) en bloques
 numerados con su etiqueta (`!!!teorema:#etiqueta`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!def`…), `proof` en
 `!!!demo`, las fórmulas (las ecuaciones con `\label` se numeran con `\tag` y `\eqref` las cita por su número), las listas,
@@ -207,12 +207,22 @@ en Chrome, sin instalar LaTeX; varios a la vez, con un límite de tiempo por dib
 internet): su fuente queda al lado (`img/tikz-N.tex`) y los que no salen (los de miles de coordenadas, o con pgfplots)
 muestran un recuadro «Dibujo TikZ sin convertir».
 
+**Dividir** el documento en capítulos del códice (`--dividir`; en el panel, la opción «Dividir»):
+- `capitulos` (lo normal): un capítulo por cada `\chapter`, con la misma jerarquía (`\section` → `##`,
+  `\subsection` → `###`…); lo de antes del primer `\chapter`, otro con el título del documento.
+- `secciones`: un capítulo por cada `\section`, y la jerarquía sube un nivel (`\subsection` → `##`…). Si hay `\chapter`,
+  cada uno es una PARTE nueva del índice (tras la elegida) con sus secciones, y lo que tiene antes de su primera sección,
+  un capítulo con su título. Para unos apuntes `article` largos, un capítulo por sección.
+- `no`: todo en un capítulo (los `\chapter`, `##`, y las `\section` un nivel por debajo).
+Al dividir, un `\ref` a otro capítulo es un enlace a su página, con el número que el bloque tendrá allí
+(`../Capitulo/index.html#mdp-etiqueta`); a una sección que es un capítulo entero, un enlace a su página con su título.
+
 Desde el panel: «LaTeX…» en la barra de «Escribir» (pegar un trozo: se convierte y se inserta al cursor) y «＋ Importar
 de LaTeX…» en «Contenido» (un `.tex`, o un `.zip` con el proyecto entero: capítulos nuevos en la parte elegida; los
 dibujos, en segundo plano).
 
-    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex                     lo convierte (a la pantalla)
-    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex --importar <códice>  capítulos nuevos en un códice
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones]                     lo convierte (a la pantalla)
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones] --importar <códice>  capítulos nuevos en un códice
     julia --project=Julia/Servidor herramientas/importar/latex.jl --tikz <códice> <capítulo>        reintenta los dibujos sin convertir
 
 ## El índice del códice
