@@ -18,7 +18,7 @@ reciben todos los libros que lo usan.
 
 | Qué | Dónde |
 |---|---|
-| La APLICACIÓN del autor, «Mis libros» (no se propaga: es la puerta de entrada) | `biblioteca/`, `biblioteca.bat`, `biblioteca.sh` |
+| La APLICACIÓN del autor, «Mis libros» (no se propaga: es la puerta de entrada) | `biblioteca/`, `codicarium.bat`, `codicarium.sh` |
 | El PORTAL de libros (no se propaga): la lista de fichas (`portal/libros.toml`), las páginas (el marco, `portal/plantilla.html`; el contenido de cada pestaña, `portal/paginas/`; su lista, `portal/paginas.toml`: todo se edita a mano) y su generador | `portal/` (`julia --project=Julia/Servidor portal/generar.jl`; lo publica la acción «Portal» en https://codicarium.eu/) |
 | El SISTEMA (lo que se propaga a los libros) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
 | Las convenciones de un libro hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
@@ -33,7 +33,7 @@ que un cambio del sistema se prueba aquí antes de llevarlo a los libros.
 
 ## Para un autor: «Mis libros»
 
-Doble clic en `biblioteca.bat` (Windows; `biblioteca.sh` en Mac y Linux) abre en el navegador la lista de tus libros:
+Doble clic en `codicarium.bat` (Windows; `codicarium.sh` en Mac y Linux) abre en el navegador la lista de tus libros:
 crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code.
 Mientras arranca un panel (la primera vez, minutos: Julia descarga y compila), su pestaña enseña qué está haciendo
 (`biblioteca/esperando.html`: los pasos que anuncia el panel, lo que hace Pkg dentro de cada uno, el tiempo y consejos)

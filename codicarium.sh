@@ -1,5 +1,5 @@
 #!/bin/sh
-# MIS LIBROS: abre la biblioteca en el navegador (biblioteca/biblioteca.jl). En Mac, con doble clic, como biblioteca.command
+# MIS LIBROS: abre la biblioteca en el navegador (biblioteca/biblioteca.jl). En Mac, con doble clic, como codicarium.command
 # (es el mismo fichero: cópialo con ese nombre). Para cerrarla, cierra la ventana de la terminal o pulsa Ctrl+C.
 # Si falta Julia, ofrece instalarla (con juliaup, el instalador oficial); si falta git, dice cómo instalarlo.
 # (BIBLIOTECA_SOLO_COMPROBAR=1: solo dice dónde están Julia y git, sin abrir nada; para probar este fichero)

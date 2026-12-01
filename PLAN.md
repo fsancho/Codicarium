@@ -88,7 +88,7 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 
 **Fase 1. La biblioteca: arrancar sin terminal y varios libros**
 - [x] (29-11-2026) Un lanzador de doble clic en el repositorio del sistema (que es también la APLICACIÓN que se instala):
-      `biblioteca.bat` / `biblioteca.sh` (comprueban Julia y git) → `biblioteca/biblioteca.jl` (puertos 8090–8099).
+      `codicarium.bat` / `codicarium.sh` (antes `biblioteca.*`; comprueban Julia y git) → `biblioteca/biblioteca.jl` (puertos 8090–8099).
 - [x] «Mis libros» (`biblioteca/biblioteca.html`): los libros de este ordenador (registro personal,
       `~/.libros-vivos/biblioteca.json`), abrir el panel de cada uno (sigue siendo el de su libro, en su puerto; antes
       prepara el entorno de Julia del libro, `Pkg.instantiate()`, que antes había que hacer a mano), ver el libro
@@ -142,9 +142,9 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 
 **Fase 3. El ciclo completo sin terminal**
 - [x] (30-11-2026) Instalar: el lanzador comprueba Julia y git y, si faltan, ofrece instalarlos. Windows
-      (`biblioteca.bat`): con `winget` (Julia con juliaup, `Julialang.Juliaup`; `Git.Git`), sin winget abre la página
+      (`codicarium.bat`): con `winget` (Julia con juliaup, `Julialang.Juliaup`; `Git.Git`), sin winget abre la página
       de descarga; después los busca en sus sitios habituales y pone git en el PATH de la sesión, sin cerrar la
-      ventana. Mac/Linux (`biblioteca.sh`): Julia con el instalador oficial de juliaup; git, `xcode-select --install` en
+      ventana. Mac/Linux (`codicarium.sh`): Julia con el instalador oficial de juliaup; git, `xcode-select --install` en
       Mac y la orden del gestor de paquetes en Linux. `BIBLIOTECA_SOLO_COMPROBAR=1` para probarlos (probados con el
       PATH normal y sin Julia ni git en el PATH; la instalación de verdad, no: este ordenador ya los tiene).
       `.gitattributes`: los .bat con CRLF y los .sh con LF al clonar.

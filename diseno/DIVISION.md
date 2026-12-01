@@ -24,7 +24,7 @@ juntar a mano, para siempre. Que un libro necesite hacerlo indica que falta un p
 | **Contenido** | capítulos, código, registros (conceptos, referencias, imágenes, cursos…), portada | `Temas/`, `Julia/…` (salvo `Julia/Servidor`), `Mapa/*.json`, `Cursos/<id>/`, `Bibliografia/`, `img/`, `index.html` | no | el autor (y lo que propone un modelo, revisado) |
 | **Derivados** | lo que una herramienta genera a partir del contenido | `md/ayuda_julia.js`, `md/asistente_indice.js`, `Mapa/*.js`, `*.salidas.js`, registros de las herramientas… | no | las herramientas (panel, «Poner al día») |
 | **Personal** | la configuración de cada persona | `llm.toml`; la lista de sus libros, `~/.libros-vivos/biblioteca.json` | nunca (ni a git) | cada persona |
-| **Aplicación** | la puerta de entrada del autor: «Mis libros» (ver, crear y abrir libros, poner al día su sistema) | `biblioteca/`, `biblioteca.bat`, `biblioteca.sh` (solo en este repositorio, que es lo que se instala) | no (no es de ningún libro) | este repositorio |
+| **Aplicación** | la puerta de entrada del autor: «Mis libros» (ver, crear y abrir libros, poner al día su sistema) | `biblioteca/`, `codicarium.bat`, `codicarium.sh` (solo en este repositorio, que es lo que se instala) | no (no es de ningún libro) | este repositorio |
 | **Portal** | la web común de los libros: su catálogo (las fichas `libro.json` que publica cada libro) y la página para autores | `portal/` (`libros.toml`, la lista; `generar.jl`; la web generada, `portal/web/`, fuera de git) | no | este repositorio |
 
 La APLICACIÓN es este repositorio instalado en el ordenador del autor: de él salen los libros nuevos y las

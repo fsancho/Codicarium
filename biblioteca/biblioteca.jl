@@ -1,7 +1,7 @@
 #=
 biblioteca.jl — «MIS LIBROS»: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
 
-    biblioteca.bat (doble clic, en la raíz del repositorio del sistema)      o      julia biblioteca/biblioteca.jl
+    codicarium.bat (doble clic, en la raíz del repositorio del sistema; codicarium.sh en Mac y Linux)      o      julia biblioteca/biblioteca.jl
 
 Una página local con los libros de este ordenador: abrir el panel de cada uno, ver el libro, crear uno nuevo con un
 formulario (nuevo_libro.jl por dentro), añadir uno que ya existe y poner al día su sistema (actualizar_sistema.jl). Es
