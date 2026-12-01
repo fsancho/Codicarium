@@ -129,6 +129,7 @@ function procesar() {
     // Caracteres válidos en una etiqueta (letras con tilde incluidas)
     var ETIQ = '[A-Za-z0-9_:\\-\\u00C0-\\u024F]+';
     var RE_BLOQUE    = new RegExp('^!!![ \\t]*([A-Za-z][\\w-]*)[ \\t]*:[ \\t]*#(' + ETIQ + ')?[ \\t]*(.*)$');
+    var RE_DEMO      = /^([ \t]*)!!![ \t]*(demo)[ \t]*:?[ \t]*$/i;
     var RE_TITULO    = /^(#{1,6})[ \t]+\S/;
     var RE_VALLA     = /^[ \t]*(~{3,}|`{3,})/;
     // (con los espacios de delante: la llamada va pegada a la palabra)
@@ -463,6 +464,12 @@ function procesar() {
                 if (opciones.reiniciar && nivel <= opciones.reiniciar) { contadores = {}; }
                 return antes + linea;
             }
+            // Una demostración sin título («!!!demo» o «!!!demo:»): «Demostración.», en negrita, como en los libros
+            // (sin él, markdeep no pone la línea del título)
+            var d = RE_DEMO.exec(linea);
+            if (d) {
+                return antes + d[1] + '!!!' + d[2] + ':<span class="bloque-etiqueta">' + nombreDe('demo') + '</span>';
+            }
             var b = RE_BLOQUE.exec(linea);
             if (b) {
                 var tipoOriginal = b[1], tipo = tipoOriginal.toLowerCase();
@@ -751,6 +758,85 @@ trasDibujar(prepararNotas);
 trasDibujar(function () {
     document.querySelectorAll('.imagecaption > b:first-child, .tablecaption > b:first-child, .listingcaption > b:first-child')
         .forEach(function (b) { b.textContent = b.textContent.replace(/:\s*$/, '.'); });
+});
+
+// Las FIGURAS, centradas y con la leyenda de su ancho (01-12-2026).
+// 1. Varias imágenes en una línea con la leyenda en la última («![](a) ![](b) ![Figura…](c)», como las deja el
+//    importador de LaTeX): markdeep toma la última por una imagen «en el texto» y la hace flotar a la derecha (a veces
+//    dentro del bloque siguiente), y deja las demás en un párrafo alineado a la izquierda. Aquí se juntan en UNA figura:
+//    las imágenes en una fila centrada (que se parte si no cabe) y la leyenda debajo. Solo si el párrafo de antes no
+//    tiene más que imágenes: una imagen que flota de verdad junto al texto se queda como está.
+// 2. La leyenda, del ancho de la figura (la imagen o la fila), con un mínimo de 320 px para que una imagen pequeña no
+//    deje una columna estrecha de texto. Se mide al cargar las imágenes y al cambiar el ancho de la ventana.
+trasDibujar(function () {
+    document.querySelectorAll('.md div.image').forEach(function (fig) {
+        if (!/float\s*:\s*right/.test(fig.getAttribute('style') || '')) { return; }
+        var p = fig.previousElementSibling;
+        if (!p || p.tagName !== 'P') { return; }
+        var piezas = [], anclas = [], soloImagenes = true;
+        Array.prototype.forEach.call(p.childNodes, function (n) {
+            if (n.nodeType === 3) { if (n.textContent.trim()) { soloImagenes = false; } return; }
+            if (n.nodeType !== 1) { return; }
+            if (n.matches('a.target')) { anclas.push(n); }
+            else if (n.tagName === 'IMG' || n.querySelector('img')) { piezas.push(n); }
+            else if (n.tagName !== 'BR') { soloImagenes = false; }
+        });
+        if (!soloImagenes || !piezas.length) { return; }
+        var fila = document.createElement('div');
+        fila.className = 'figura-fila';
+        piezas.forEach(function (n) { fila.appendChild(n); });
+        var propia = Array.prototype.find.call(fig.children, function (n) {
+            return n.tagName !== 'CENTER' && (n.tagName === 'IMG' || n.querySelector('img'));
+        });
+        if (propia) { fila.appendChild(propia); }
+        var leyenda = fig.querySelector(':scope > center');
+        fig.insertBefore(fila, leyenda);                                   // (la fila, y la leyenda debajo)
+        anclas.forEach(function (a) { fig.insertBefore(a, fig.firstChild); });
+        fig.removeAttribute('style');
+        fig.classList.add('figura-grupo');
+        p.remove();
+    });
+
+    var medir = function (fig) {
+        var leyenda = fig.querySelector(':scope > center > .imagecaption');
+        var contenido = fig.querySelector(':scope > .figura-fila') || fig.querySelector('img');
+        if (!leyenda || !contenido) { return; }
+        var ancho = Math.max(contenido.getBoundingClientRect().width, 320);
+        leyenda.style.maxWidth = 'min(100%, ' + Math.ceil(ancho) + 'px)';
+    };
+    var figuras = Array.prototype.filter.call(document.querySelectorAll('.md div.image'), function (fig) {
+        return !/float\s*:/.test(fig.getAttribute('style') || '');        // (las que flotan junto al texto, no)
+    });
+    var observador = window.ResizeObserver ? new ResizeObserver(function (cambios) {
+        cambios.forEach(function (c) { var f = c.target.closest('div.image'); if (f) { medir(f); } });
+    }) : null;
+    figuras.forEach(function (fig) {
+        medir(fig);
+        var contenido = fig.querySelector(':scope > .figura-fila') || fig.querySelector('img');
+        if (observador && contenido) { observador.observe(contenido); }
+    });
+});
+
+// El final de cada demostración, para el cuadrado (□) del CSS: el último párrafo con contenido (markdeep deja uno
+// vacío al final), o el último punto de una lista; si acaba en otra cosa (una tabla, código), una línea propia. Si la
+// demostración ya acaba en un cuadrado escrito a mano (■, □, ∎…, también $\square$), no se pone otro.
+trasDibujar(function () {
+    document.querySelectorAll('.md .demo').forEach(function (demo) {
+        var ultimo = null;
+        for (var n = demo.lastElementChild; n; n = n.previousElementSibling) {
+            if (n.classList.contains('admonition-title')) { break; }
+            if (n.textContent.trim() || n.querySelector('img, svg, mjx-container')) { ultimo = n; break; }
+        }
+        if (ultimo && /[■□∎▪▫◻◼⬛⬜]\s*$/.test(ultimo.textContent)) { return; }
+        while (ultimo && /^(OL|UL)$/.test(ultimo.tagName) && ultimo.lastElementChild) { ultimo = ultimo.lastElementChild; }
+        if (!ultimo || !/^(P|LI)$/.test(ultimo.tagName)) {
+            var linea = document.createElement('p');
+            linea.className = 'fin-demo-solo';
+            demo.appendChild(linea);
+            ultimo = linea;
+        }
+        ultimo.classList.add('fin-demo');
+    });
 });
 
 // Apunta `fn` para cuando markdeep termine de dibujar la página. Markdeep solo llama a UNA
