@@ -1,21 +1,21 @@
 #=
 preparar_usb.jl — EL LIBRO EN UN USB: el paquete de prácticas con un Julia portable y todos sus paquetes ya instalados y
-compilados, para usar el libro (bloques ejecutables, servidores acompañantes…) en un ordenador ajeno —el de
+compilados, para usar el códice (bloques ejecutables, servidores acompañantes…) en un ordenador ajeno —el de
 una sala de clase— sin instalar nada en él.
 
     julia --project=Julia/Servidor herramientas/usb/preparar_usb.jl <carpeta> [--paginas]
 
   <carpeta>   donde se prepara (que no exista, o vacía): el propio USB (E:\Libro) o una carpeta que después se copia a
               él. Mejor FUERA de Nextcloud (ocupa unos gigas).
-  --paginas   lleva también las páginas del libro (lo mismo que se publica en la web): entonces arrancar.bat abre el
-              libro desde el USB y no hace falta internet. Sin ella, abre la web del libro ([web] url de libro.toml).
+  --paginas   lleva también las páginas del códice (lo mismo que se publica en la web): entonces arrancar.bat abre el
+              códice desde el USB y no hace falta internet. Sin ella, abre la web del códice ([web] url de libro.toml).
 
 Qué deja en <carpeta>:
   · el paquete de prácticas (empaquetar.jl, preparar_carpeta: Julia/, el entorno, mis_practicas/, los servidores
     acompañantes…) y, con --paginas, las páginas;
   · julia-portable/  una copia del Julia con el que se ejecuta esta herramienta (la misma versión de los Manifest; no
-                 «julia/»: en Windows sería la misma carpeta que Julia/, la del código del libro);
-  · depot/       los paquetes de los entornos (el del libro, Julia/Servidor y el de cada acompañante que tenga
+                 «julia/»: en Windows sería la misma carpeta que Julia/, la del código del códice);
+  · depot/       los paquetes de los entornos (el del códice, Julia/Servidor y el de cada acompañante que tenga
                  Project.toml), instalados y PRECOMPILADOS para un procesador genérico (JULIA_CPU_TARGET de las versiones
                  oficiales de Julia), para que en otro ordenador no se recompile nada;
   · arrancar.bat el lanzador del USB (sustituye al del paquete): Julia y los paquetes del USB (rutas relativas: vale con
@@ -28,7 +28,7 @@ paquetes se descargan) y tarda unos minutos (la precompilación). Lo que no se p
 ordenador de la sala deje ejecutar programas desde un USB (AppLocker, antivirus).
 =#
 
-# empaquetar.jl (en la raíz del libro): preparar_carpeta, la configuración (CONFIGURACION, CLAVE, TITULO, WEB_CURSO…)
+# empaquetar.jl (en la raíz del códice): preparar_carpeta, la configuración (CONFIGURACION, CLAVE, TITULO, WEB_CURSO…)
 include(joinpath(@__DIR__, "..", "..", "empaquetar.jl"))
 # lo que se publica (las páginas, con --paginas): la misma selección que publicar.jl
 include(joinpath(@__DIR__, "..", "publicacion", "publicar.jl"))
@@ -37,7 +37,7 @@ include(joinpath(@__DIR__, "..", "publicacion", "publicar.jl"))
 # el compilado sirve en cualquier PC y aprovecha los modernos)
 const CPU_GENERICO = "generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1);x86-64-v4,-rdrnd,base(1)"
 
-"Las páginas del libro: lo que está en git menos lo que no se publica (como publicar.jl)."
+"Las páginas del códice: lo que está en git menos lo que no se publica (como publicar.jl)."
 function paginas()
     c = CONFIGURACION
     excluir = vcat(Main.Publicar.EXCLUIR_SIEMPRE, String[string(x) for x in dato(c, "web", "excluir", String[])])
@@ -65,7 +65,7 @@ function preparar_usb(destino; con_paginas = false)
 
     # 2. Las páginas (opcional): sin pisar lo del paquete (que es lo mismo)
     if con_paginas
-        println("[2/5] Las páginas del libro…")
+        println("[2/5] Las páginas del códice…")
         n = 0
         for f in paginas()
             d = joinpath(destino, f)
@@ -76,7 +76,7 @@ function preparar_usb(destino; con_paginas = false)
         end
         println("      $n ficheros")
     else
-        println("[2/5] Sin las páginas (arrancar.bat abrirá la web del libro: $(isempty(WEB_CURSO) ? "¡libro.toml no tiene [web] url!" : WEB_CURSO))")
+        println("[2/5] Sin las páginas (arrancar.bat abrirá la web del códice: $(isempty(WEB_CURSO) ? "¡libro.toml no tiene [web] url!" : WEB_CURSO))")
         isempty(WEB_CURSO) && @warn "Sin --paginas y sin [web] url en libro.toml, el USB no sabrá qué abrir: usa --paginas"
     end
 
@@ -100,7 +100,7 @@ function preparar_usb(destino; con_paginas = false)
         end
     end
     for p in proyectos
-        println("      ", relpath(p, destino) == "." ? "(el libro)" : relpath(p, destino))
+        println("      ", relpath(p, destino) == "." ? "(el códice)" : relpath(p, destino))
         run(Cmd(`$julia_usb --startup-file=no --project=$p -e "import Pkg; Pkg.instantiate(); Pkg.precompile()"`;
                 env = entorno))
     end
@@ -116,7 +116,7 @@ function preparar_usb(destino; con_paginas = false)
         """
     escribir_crlf(joinpath(destino, "arrancar.bat"), """
         @echo off
-        rem $TITULO en un USB: arranca el servidor del libro con el Julia del USB (julia-portable\\) y sus paquetes (depot\\),
+        rem $TITULO en un USB: arranca el servidor del códice con el Julia del USB (julia-portable\\) y sus paquetes (depot\\),
         rem sin instalar nada en este ordenador. Para pararlo, cierra esta ventana o pulsa Ctrl+C.
         cd /d "%~dp0"
         $variables"%~dp0julia-portable\\bin\\julia.exe" --startup-file=no Julia\\Servidor\\arrancar.jl %*
@@ -133,13 +133,13 @@ function preparar_usb(destino; con_paginas = false)
     escribir_crlf(joinpath(destino, "LEEME_USB.txt"), """
         $TITULO en un USB (preparado el $(replace(VERSION_PAQUETE, "T" => " a las ")), con Julia $(VERSION))
 
-        Para usar el libro en un ordenador con Windows en el que no está instalado Julia (por ejemplo, el de
+        Para usar el códice en un ordenador con Windows en el que no está instalado Julia (por ejemplo, el de
         una sala de clase), sin instalar nada:
 
-        1. Doble clic en arrancar.bat. Se abre una ventana: es el servidor del libro (no la cierres mientras
+        1. Doble clic en arrancar.bat. Se abre una ventana: es el servidor del códice (no la cierres mientras
            lo uses). $(isempty(acompanantes) ? "" : "Lanza también " * join(acompanantes, ", ", " y ") * ", que tarda un poco más en estar listo. ")
-        2. $(con_paginas ? "El navegador abre el libro desde el USB: todo funciona sin internet." :
-                           "El navegador abre la web del libro ($WEB_CURSO): sus bloques de código usan este servidor.")
+        2. $(con_paginas ? "El navegador abre el códice desde el USB: todo funciona sin internet." :
+                           "El navegador abre la web del códice ($WEB_CURSO): sus bloques de código usan este servidor.")
         3. Para trabajar con las prácticas desde una consola de Julia: julia.bat.
 
         Guarda tu trabajo en mis_practicas (en el propio USB).

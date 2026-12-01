@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tareas</title>
 <style>
-  /* El estilo del libro (md/newsmag2.css): fondo blanco, cabecera blanca con línea fina y título en azul
+  /* El estilo del códice (md/newsmag2.css): fondo blanco, cabecera blanca con línea fina y título en azul
      tinta, rótulos en versalitas. Los colores de ESTADO (verde = al día, ámbar = aviso, rojo = error)
      tienen significado y se conservan. */
   :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --ok: #2e7d32; --gris: #777; --borde: #e1e3e8;
@@ -65,7 +65,7 @@
   <script src="/nav.js"></script>
 </header>
 <main>
-  <p class="meta">Cada tarea del libro por separado, con sus datos. Lo normal es no necesitarlas: el estado del libro y
+  <p class="meta">Cada tarea del códice por separado, con sus datos. Lo normal es no necesitarlas: el estado del códice y
   «⟳ Poner al día» están en <a href="/">Estado</a>, y publicar, en <a href="/publicar">Publicar</a>. Aquí están todas,
   por si hay que lanzar una a mano (una página concreta, una comprobación, un modelo de lenguaje…).</p>
 
@@ -98,13 +98,13 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 let PAGINAS = [], desde = 0, sondeo = null;
 
 const DOCS = [
-  ['CLAUDE.md', 'Contexto del proyecto (todo lo técnico)'], ['PROPUESTA_LIBRO.md', 'Propuesta y razón de ser del libro'],
+  ['CLAUDE.md', 'Contexto del proyecto (todo lo técnico)'], ['PROPUESTA_LIBRO.md', 'Propuesta y razón de ser del códice'],
   ['PLAN_ITINERARIOS.md', 'Plan de los itinerarios'], ['Cursos/README.md', 'Cursos: formato y API'],
-  ['herramientas/mapa/README.md', 'Mapa: criterios y mantenimiento'], ['Bibliografia/referencias.json', 'Referencias bibliográficas'], ['Julia/Servidor/README.md', 'Servidor del libro'],
+  ['herramientas/mapa/README.md', 'Mapa: criterios y mantenimiento'], ['Bibliografia/referencias.json', 'Referencias bibliográficas'], ['Julia/Servidor/README.md', 'Servidor del códice'],
   ['GIT_LEEME.md', 'Git entre casa y la universidad'], ['LICENCIA.md', 'Licencia'], ['REVISION_TEMAS.md', 'Revisión de los temas'],
   ['PLAN_PANEL.md', 'Plan del panel'], ['PLAN_ASISTENTE.md', 'Plan del asistente'], ['herramientas/README.md', 'Las herramientas y sus órdenes'],
-  ['libro.toml', 'Configuración del libro'], ['sistema.toml', 'Qué es sistema y qué es contenido'], ['Temas/indice.json', 'Índice del libro'],
-  ['libro.json', 'Manifiesto del libro'], ['Mapa/conceptos.json', 'Conceptos del mapa'], ['llm.toml.ejemplo', 'Plantilla de la configuración del LLM'],
+  ['libro.toml', 'Configuración del códice'], ['sistema.toml', 'Qué es sistema y qué es contenido'], ['Temas/indice.json', 'Índice del códice'],
+  ['libro.json', 'Manifiesto del códice'], ['Mapa/conceptos.json', 'Conceptos del mapa'], ['llm.toml.ejemplo', 'Plantilla de la configuración del LLM'],
 ];
 
 function pintarEstado(E) {

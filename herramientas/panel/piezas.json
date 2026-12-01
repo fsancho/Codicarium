@@ -1,5 +1,5 @@
 {
- "_comentario": "Las PIEZAS del libro y de qué depende cada una (PLAN_PANEL.md). Es la parte del panel propia de ESTE libro: otro libro con la misma metodología cambiaría este fichero, no el panel. capa: fuente (lo escribe el autor) | derivada (se rehace sola, sin revisión) | llm (la propone un modelo de lenguaje y la revisa el autor) | publicacion. tarea = id de una tarea del panel (lista cerrada de panel.jl); revision = página del panel donde se revisa. regla: cómo se calcula su ESTADO (reglas.jl, en el servidor): tipos genéricos, que sirven a cualquier libro (fuente; fechas: un fichero derivado frente a sus fuentes, con comodines * en las rutas) y propios de lo que tiene este libro (salidas, modelos, revision, resumenes, pegamento, preguntas, grabaciones, web, paquete, git). Lo PROPIO de este libro va en piezas_libro.json (misma forma: una pieza con un id de aquí le cambia campos; una nueva se añade). En las rutas, {librerias}, {practicas} y {proyectos} son las carpetas del código de libro.toml.",
+ "_comentario": "Las PIEZAS del códice y de qué depende cada una (PLAN_PANEL.md). Es la parte del panel propia de ESTE libro: otro códice con la misma metodología cambiaría este fichero, no el panel. capa: fuente (lo escribe el autor) | derivada (se rehace sola, sin revisión) | llm (la propone un modelo de lenguaje y la revisa el autor) | publicacion. tarea = id de una tarea del panel (lista cerrada de panel.jl); revision = página del panel donde se revisa. regla: cómo se calcula su ESTADO (reglas.jl, en el servidor): tipos genéricos, que sirven a cualquier códice (fuente; fechas: un fichero derivado frente a sus fuentes, con comodines * en las rutas) y propios de lo que tiene este códice (salidas, modelos, revision, resumenes, pegamento, preguntas, grabaciones, web, paquete, git). Lo PROPIO de este códice va en piezas_libro.json (misma forma: una pieza con un id de aquí le cambia campos; una nueva se añade). En las rutas, {librerias}, {practicas} y {proyectos} son las carpetas del código de libro.toml.",
  "capas": [
   {
    "id": "fuente",
@@ -26,9 +26,9 @@
   {
    "id": "configuracion",
    "capa": "fuente",
-   "nombre": "Configuración del libro",
-   "que": "Lo propio de este libro y no del sistema: título, autor, web, orígenes permitidos, carpetas del código y el modelo de lenguaje de cada herramienta.",
-   "por_que": "Un solo sitio para todo lo que cambia de un libro a otro: el servidor, el paquete y las herramientas lo leen de aquí. Lo que tiene que estar escrito en ficheros estáticos (el título en las páginas, el autor en la portada) lo aplica una tarea.",
+   "nombre": "Configuración del códice",
+   "que": "Lo propio de este códice y no del sistema: título, autor, web, orígenes permitidos, carpetas del código y el modelo de lenguaje de cada herramienta.",
+   "por_que": "Un solo sitio para todo lo que cambia de un códice a otro: el servidor, el paquete y las herramientas lo leen de aquí. Lo que tiene que estar escrito en ficheros estáticos (el título en las páginas, el autor en la portada) lo aplica una tarea.",
    "ficheros": "libro.toml (sin claves: el servidor y la clave del LLM, en llm.toml, de cada persona)",
    "depende_de": [],
    "se_publica": true,
@@ -41,7 +41,7 @@
    "id": "capitulos",
    "capa": "fuente",
    "nombre": "Capítulos",
-   "que": "El texto del libro: una página markdeep por capítulo, con fórmulas, figuras, bloques !!! y bloques de Julia ejecutables («live»).",
+   "que": "El texto del códice: una página markdeep por capítulo, con fórmulas, figuras, bloques !!! y bloques de Julia ejecutables («live»).",
    "por_que": "Es la fuente principal. Se escribe en un formato legible (Markdown dentro de HTML) que el navegador dibuja solo, sin compilar.",
    "ficheros": "Temas/<Capítulo>/index.html",
    "depende_de": [],
@@ -55,7 +55,7 @@
   {
    "id": "indice_libro",
    "capa": "fuente",
-   "nombre": "Índice del libro",
+   "nombre": "Índice del códice",
    "que": "Las partes y los capítulos, en orden: qué capítulo va en qué parte. De aquí sale la sección «Contenido» de la portada, con los números de los capítulos.",
    "por_que": "El orden es un dato, no algo escrito a mano en la portada: se cambia arrastrando en la página «Contenido» del panel, y el mapa, los cursos y el rótulo «Capítulo N · Parte X» de cada página lo siguen.",
    "ficheros": "Temas/indice.json → index.html (sección «Contenido»)",
@@ -74,7 +74,7 @@
    "capa": "fuente",
    "nombre": "Librerías de Julia",
    "que": "El código que acompaña a la teoría: una librería por tema, legible y comentada, que usan los capítulos, las prácticas y los proyectos.",
-   "por_que": "La teoría se entiende ejecutándola. Las librerías son la «implementación de referencia» de cada algoritmo del libro.",
+   "por_que": "La teoría se entiende ejecutándola. Las librerías son la «implementación de referencia» de cada algoritmo del códice.",
    "ficheros": "{librerias}/*.jl",
    "depende_de": [],
    "se_publica": true,
@@ -103,7 +103,7 @@
    "id": "conceptos",
    "capa": "fuente",
    "nombre": "Mapa de conceptos",
-   "que": "Los conceptos del libro, dónde se explican y qué requisitos tiene cada uno: un grafo de dependencias. Lo propone un modelo de lenguaje sección a sección y lo ACEPTA el autor (o lo escribe a mano).",
+   "que": "Los conceptos del códice, dónde se explican y qué requisitos tiene cada uno: un grafo de dependencias. Lo propone un modelo de lenguaje sección a sección y lo ACEPTA el autor (o lo escribe a mano).",
    "por_que": "Es lo que permite montar itinerarios y cursos a medida: el orden de estudio sale del grafo.",
    "ficheros": "Mapa/conceptos.json",
    "depende_de": [
@@ -120,7 +120,7 @@
    "capa": "fuente",
    "nombre": "Catálogo de itinerarios",
    "que": "Los itinerarios que se ofrecen a los lectores: temáticos y uno por proyecto integrador.",
-   "por_que": "Rutas recomendadas por el autor a través del libro.",
+   "por_que": "Rutas recomendadas por el autor a través del códice.",
    "ficheros": "Mapa/itinerarios.json",
    "depende_de": [
     "conceptos"
@@ -137,8 +137,8 @@
    "id": "cursos_fuente",
    "capa": "fuente",
    "nombre": "Cursos",
-   "que": "Cada asignatura que usa el libro: sus datos y su itinerario por capítulos.",
-   "por_que": "Un libro, varios cursos: un curso no copia el material, lo selecciona y ordena.",
+   "que": "Cada asignatura que usa el códice: sus datos y su itinerario por capítulos.",
+   "por_que": "Un códice, varios cursos: un curso no copia el material, lo selecciona y ordena.",
    "ficheros": "Cursos/<curso>/curso.json",
    "depende_de": [
     "conceptos"
@@ -239,7 +239,7 @@
    "id": "modelos",
    "capa": "derivada",
    "nombre": "Modelos entrenados",
-   "que": "Pesos ya entrenados que algunas páginas cargan para no entrenar en directo. Cada libro declara los suyos (en piezas_libro.json: pesos, librerías de las que dependen y la tarea que los entrena).",
+   "que": "Pesos ya entrenados que algunas páginas cargan para no entrenar en directo. Cada códice declara los suyos (en piezas_libro.json: pesos, librerías de las que dependen y la tarea que los entrena).",
    "por_que": "Entrenar tarda minutos; el capítulo analiza un modelo ya entrenado.",
    "ficheros": "{practicas}/modelos/*.bin",
    "depende_de": [
@@ -358,7 +358,7 @@
    "id": "cursos",
    "capa": "derivada",
    "nombre": "Cursos y manifiesto",
-   "que": "Las copias publicables de los cursos y libro.json, la «API» estática del libro (capítulos, partes, cursos).",
+   "que": "Las copias publicables de los cursos y libro.json, la «API» estática del códice (capítulos, partes, cursos).",
    "por_que": "Las páginas no pueden leer JSON desde el disco: leen estas copias.",
    "ficheros": "Cursos/*/curso.js, libro.json",
    "depende_de": [
@@ -395,7 +395,7 @@
    "id": "indice",
    "capa": "derivada",
    "nombre": "Índice del asistente",
-   "que": "Todo el libro troceado para buscar en el navegador: conceptos, secciones, funciones, ejercicios e itinerarios.",
+   "que": "Todo el códice troceado para buscar en el navegador: conceptos, secciones, funciones, ejercicios e itinerarios.",
    "por_que": "«Pregunta al libro» funciona sin servidor ni modelo: busca en este índice.",
    "ficheros": "md/asistente_indice.js",
    "depende_de": [
@@ -434,7 +434,7 @@
    "capa": "llm",
    "nombre": "Conceptos propuestos",
    "que": "Los conceptos que un modelo de lenguaje propone para el mapa, sección a sección (con sus requisitos y dónde aparecen); solo los que el autor acepta pasan al mapa.",
-   "por_que": "Construir el mapa a mano es lo más costoso de un libro nuevo; el modelo lo propone siguiendo los criterios del mapa y el autor decide. También avisa de las secciones nuevas o reescritas desde que se aceptaron sus conceptos.",
+   "por_que": "Construir el mapa a mano es lo más costoso de un códice nuevo; el modelo lo propone siguiendo los criterios del mapa y el autor decide. También avisa de las secciones nuevas o reescritas desde que se aceptaron sus conceptos.",
    "ficheros": "herramientas/mapa/propuestas/ → Mapa/conceptos.json",
    "depende_de": [
     "secciones"
@@ -560,7 +560,7 @@
    "capa": "publicacion",
    "nombre": "La web",
    "que": "Una copia de lo que se publica (todo lo anterior salvo los registros internos y las herramientas), lista para subir.",
-   "por_que": "El libro es una web estática: no hay base de datos ni servidor que mantener.",
+   "por_que": "El códice es una web estática: no hay base de datos ni servidor que mantener.",
    "ficheros": "publicar/",
    "depende_de": [
     "salidas",
@@ -585,8 +585,8 @@
    "id": "paquete",
    "capa": "publicacion",
    "nombre": "Paquete de prácticas",
-   "que": "El .zip que descarga el alumno: librerías, prácticas, datos, el servidor del libro y su entorno de Julia.",
-   "por_que": "Con él, el alumno ejecuta el libro en su ordenador; la web le avisa si hay uno más nuevo.",
+   "que": "El .zip que descarga el alumno: librerías, prácticas, datos, el servidor del códice y su entorno de Julia.",
+   "por_que": "Con él, el alumno ejecuta el códice en su ordenador; la web le avisa si hay uno más nuevo.",
    "ficheros": "descargas/<nombre en clave>-practicas.zip",
    "depende_de": [
     "librerias",

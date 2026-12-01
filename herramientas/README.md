@@ -1,14 +1,14 @@
-# Herramientas de mantenimiento del libro
+# Herramientas de mantenimiento del códice
 
 Todo lo que hay que hacer para mantener el sitio se puede lanzar desde el **panel de mantenimiento**:
 
     julia herramientas/panel/panel.jl [puerto]   (o doble clic en herramientas/panel/panel.bat; con IAJ_NO_NAVEGADOR=1 no abre el navegador)
 
-Abre en el navegador `http://127.0.0.1:8200` (o el primer puerto libre hasta el 8219: ver «Varios libros», abajo). Todas sus páginas llevan la misma barra (`panel/nav.js`), con el TÍTULO DEL
+Abre en el navegador `http://127.0.0.1:8200` (o el primer puerto libre hasta el 8219: ver «Varios códices», abajo). Todas sus páginas llevan la misma barra (`panel/nav.js`), con el TÍTULO DEL
 LIBRO encima del de la página y su nombre en clave en la pestaña del navegador (de `libro.toml`; panel.jl lo pone en nav.js al
-servirlo): con varios libros abiertos, se sabe de cuál es cada panel.
+servirlo): con varios códices abiertos, se sabe de cuál es cada panel.
 
-- **Estado** (la portada, `estado.html`): el libro como una cadena de piezas en cuatro capas (lo que escribe el autor,
+- **Estado** (la portada, `estado.html`): el códice como una cadena de piezas en cuatro capas (lo que escribe el autor,
   lo que se deriva solo, lo que propone un LLM y lo que se publica), con el estado de cada una, su ficha (qué es, de qué
   depende, cómo se rehace), «⟳ Poner al día», el modo «Explicar» y el recorrido «Cómo funciona». Las piezas y sus
   dependencias están en `panel/piezas.json` (y `piezas_libro.json`): al añadir una herramienta que genere algo nuevo,
@@ -24,28 +24,28 @@ servirlo): con varios libros abiertos, se sabe de cuál es cada panel.
 - **Herramientas ▾**: «Tareas» (`/tareas`, `herramientas.html`, el panel de antes: cada tarea por separado con sus datos,
   las páginas con bloques ejecutables una a una y la documentación, que se abre en VS Code) y los editores de cada registro
   (itinerarios, autoevaluación, referencias, imágenes).
-- **Ayuda ▾**: «Primeros pasos» (la tarjeta de «Estado»: `tutorial/primeros_pasos.jl`; mientras el libro solo tiene los
+- **Ayuda ▾**: «Primeros pasos» (la tarjeta de «Estado»: `tutorial/primeros_pasos.jl`; mientras el códice solo tiene los
   capítulos de ejemplo es una bienvenida completa que no se oculta), «Presentación», «Tutorial» y «Acerca de»
-  (`acerca.html`: el sistema, la versión que tiene el libro según `sistema_instalado.json`, sus licencias).
+  (`acerca.html`: el sistema, la versión que tiene el códice según `sistema_instalado.json`, sus licencias).
 - **«Trabajando…»** (`nav.js`, para todas las páginas): si una petición al panel tarda (la primera vez que se usa cada
   parte, Julia la compila), una línea que se mueve arriba y un aviso con qué está pidiendo la página y cuánto lleva
   (los lectores de pantalla oyen solo qué hace, cuando cambia). El panel anuncia los PASOS DE SU ARRANQUE en su salida
   (`paso_arranque`, líneas «· …»), y antes de decir «Panel listo» se hace a sí mismo la primera petición, la que compila.
 - **Ver ●** (antes «Libro ●», 26-11-2026): el SERVIDOR DEL LIBRO (`Julia/Servidor/arrancar.jl`, en el primer puerto libre desde el 8100) lanzado desde el panel, para
-  ver el libro con sus bloques ejecutables (y el asistente) mientras se mantiene, sin otra ventana: «▶ Arrancar» (con su
-  salida en directo mientras arranca), «Abrir el libro ↗», «⟳ Reiniciar» (hace falta si cambia el código del propio servidor;
+  ver el códice con sus bloques ejecutables (y el asistente) mientras se mantiene, sin otra ventana: «▶ Arrancar» (con su
+  salida en directo mientras arranca), «Abrir el códice ↗», «⟳ Reiniciar» (hace falta si cambia el código del propio servidor;
   las librerías y lo regenerado se ven recargando la página) y «■ Parar». La luz: verde en marcha, ámbar arrancando, gris
   parado. Es un proceso hijo del panel (`IAJ_PANEL=1`): se para con orden, con su proceso de trabajo, y se para solo si el
-  panel se cierra (aunque sea a la fuerza: se le acaba la entrada). Si ya hay un servidor de ESTE libro arrancado fuera
+  panel se cierra (aunque sea a la fuerza: se le acaba la entrada). Si ya hay un servidor de ESTE códice arrancado fuera
   del panel, se usa ese (no se puede parar desde aquí). Mientras está en marcha, los enlaces del panel a su copia de
   solo lectura (`/libro/…`) se abren en él. API `GET/POST /api/libro`; puerto fijo: `IAJ_PUERTO_LIBRO`.
-- **Varios libros en el mismo ordenador** (26-11-2026): cada panel y cada servidor del libro usan un puerto libre. Se
-  reconocen por un identificador de la carpeta del libro (`identificador_libro`, en `Julia/Servidor/src/configuracion.jl`;
+- **Varios códices en el mismo ordenador** (26-11-2026): cada panel y cada servidor del códice usan un puerto libre. Se
+  reconocen por un identificador de la carpeta del códice (`identificador_libro`, en `Julia/Servidor/src/configuracion.jl`;
   no enseña la ruta), que da el panel en `/quien` y el servidor en `/api/salud`. Al arrancar un panel sin puerto: si el de
-  ESTE libro ya está abierto (entre 8200 y 8219), abre ese y termina; si no, toma el primer puerto libre (el panel de
-  otro libro no se toca). El servidor del libro, igual entre 8100 y 8119. Los puertos libres se miran intentando escuchar
+  ESTE códice ya está abierto (entre 8200 y 8219), abre ese y termina; si no, toma el primer puerto libre (el panel de
+  otro códice no se toca). El servidor del códice, igual entre 8100 y 8119. Los puertos libres se miran intentando escuchar
   en ellos (inmediato); solo se pregunta a los ocupados. Un panel o servidor ANTERIOR a esto no dice de qué libro es: se
-  trata como de otro libro.
+  trata como de otro códice.
 
 LAS TAREAS DEL PANEL (24-11-2026) son datos: `herramientas/panel/tareas.json` (programa, script, argumentos y
 parámetros con su patrón de validación), interpretado por `tareas.jl`. Para añadir una herramienta al panel se añade
@@ -57,11 +57,11 @@ desfasado.
 
 LA CONFIGURACIÓN DEL LIBRO (25-11-2026) está en `libro.toml` (raíz): título, autor, web, orígenes, carpetas del código y
 el modelo de cada herramienta; sin claves (el servidor y la clave del LLM, en `llm.toml`). Tras cambiarla, la tarea
-«Aplicar la configuración del libro» (`julia --project=Julia/Servidor herramientas/configuracion/aplicar.jl`) escribe el título y el autor en
-las páginas (y los scripts propios del libro, `[web] scripts`, que `md/tema.js` carga en todas); lo demás la lee solo. Se edita en la página «Configuración» del panel (`/configuracion`), que también
+«Aplicar la configuración del códice» (`julia --project=Julia/Servidor herramientas/configuracion/aplicar.jl`) escribe el título y el autor en
+las páginas (y los scripts propios del códice, `[web] scripts`, que `md/tema.js` carga en todas); lo demás la lee solo. Se edita en la página «Configuración» del panel (`/configuracion`), que también
 crea, cambia y prueba tu `llm.toml` sin mostrar nunca la clave (`herramientas/configuracion/editar.jl` y `llm.jl`).
 
-El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (con los parámetros validados) y exige una clave que se genera al arrancar. No forma parte del paquete de los alumnos (que no lleva `herramientas/`). Usa el entorno del servidor del libro (`Julia/Servidor`: HTTP y JSON).
+El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (con los parámetros validados) y exige una clave que se genera al arrancar. No forma parte del paquete de los alumnos (que no lleva `herramientas/`). Usa el entorno del servidor del códice (`Julia/Servidor`: HTTP y JSON).
 
 ## Las tareas, y el comando de cada una (desde la raíz)
 
@@ -75,17 +75,17 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 | Ayuda | Regenerar el índice de la ayuda emergente | `julia --project=. herramientas/ayuda/generar_ayuda.jl` (`--faltan`: lo que no tiene docstring) | al cambiar docstrings (lo hacen solos guardar_resultados y empaquetar) |
 | Mapa | Actualizar el mapa | `julia --project=Julia/Servidor herramientas/mapa/actualizar_mapa.jl` (`--sin-anclas`: sin Chrome) | al añadir o renombrar temas o secciones; criterios en `mapa/README.md`. Al final regenera también `Mapa/secciones.json/.js` (el texto de los capítulos por secciones, con `mapa/secciones.jl`), que usa `Mapa/curso.html` para montar cursos a partir de itinerarios: repetirlo si cambia el TEXTO de un capítulo |
 | Mapa | Generar el pegamento de un itinerario | `julia --project=. herramientas/mapa/pegamento.jl "o=id1,id2"` (`--catalogo`: los del catálogo `Mapa/itinerarios.json` sin pegamento, `--forzar` para rehacerlos; `--pruebas`; `--elegir`; `--modelo=` (por defecto gemma4:31b); `--perfil=`; `--solo-entrada`) | introducción, transiciones y cierre del curso de un itinerario con el LLM de `llm.toml` → `Mapa/pegamentos.json/.js` (una versión por modelo; `curso.html#…&m=modelo` elige). Evaluación de modelos en `mapa/evaluacion_pegamento/EVALUACION.md`. Revisar antes de publicar |
-| Mapa | Gestionar los itinerarios | página **Itinerarios** del panel (`/itinerarios`) | el catálogo (`Mapa/itinerarios.json`: añadir, editar, ordenar, quitar) y sus textos de enlace (generar, elegir la versión publicada, retocar y marcar como revisado; `revisado` en `pegamentos.json`, lo quita `pegamento.jl` si regenera la publicada). Escribe `mapa/editar_itinerarios.jl` (conserva el formato). El panel sirve el libro en solo lectura en `/libro/…` para abrir el curso y el mapa (en modo autor) de cada itinerario |
+| Mapa | Gestionar los itinerarios | página **Itinerarios** del panel (`/itinerarios`) | el catálogo (`Mapa/itinerarios.json`: añadir, editar, ordenar, quitar) y sus textos de enlace (generar, elegir la versión publicada, retocar y marcar como revisado; `revisado` en `pegamentos.json`, lo quita `pegamento.jl` si regenera la publicada). Escribe `mapa/editar_itinerarios.jl` (conserva el formato). El panel sirve el códice en solo lectura en `/libro/…` para abrir el curso y el mapa (en modo autor) de cada itinerario |
 | Mapa | Generar los resúmenes de nivel 2 | `julia --project=. herramientas/mapa/resumenes.jl [ids…]` (`--capitulo=csp,busqueda` = por bloques: todos los requisitos de esos capítulos; `--desfasados`, `--forzar`, `--limite=N`, `--modelo=`; por defecto DeepSeek V4.1 Flash, respaldo `gemma4:31b`: ver `herramientas/mapa/evaluacion_resumenes/EVALUACION.md`) | «lo mínimo para usar» los conceptos que el catálogo recuerda en resumen (por defecto) → `Mapa/resumenes.json/.js`; una petición por sección, con su texto como fuente. Si se corta, relanzarlo: sigue donde lo dejó (reintenta y se para si LLAMUS cae). Se revisan en la página Itinerarios |
 | Cursos | Actualizar los cursos y el manifiesto | `julia --project=Julia/Servidor herramientas/cursos/actualizar_cursos.jl` | tras editar un `curso.json`, o un tema nuevo |
 | Cursos | Crear un curso nuevo | `julia --project=Julia/Servidor herramientas/cursos/nuevo_curso.jl <id> "Título" "CORTO"` | — (ver `Cursos/README.md`) |
-| Ayuda | Regenerar el índice del asistente del lector | `julia --project=Julia/Servidor herramientas/asistente/indice.jl` | «Pregunta al libro» (`md/asistente.js`, fase 1 de `PLAN_ASISTENTE.md`): escribe `md/asistente_indice.js` con los conceptos (y sus resúmenes y requisitos), el texto de las secciones, las funciones de las librerías y los enunciados de ejercicios y proyectos SIN las pistas; lo llama solo `herramientas/mapa/secciones.jl`; a mano tras regenerar la ayuda |
+| Ayuda | Regenerar el índice del asistente del lector | `julia --project=Julia/Servidor herramientas/asistente/indice.jl` | «Pregunta al códice» (`md/asistente.js`, fase 1 de `PLAN_ASISTENTE.md`): escribe `md/asistente_indice.js` con los conceptos (y sus resúmenes y requisitos), el texto de las secciones, las funciones de las librerías y los enunciados de ejercicios y proyectos SIN las pistas; lo llama solo `herramientas/mapa/secciones.jl`; a mano tras regenerar la ayuda |
 | Ayuda | Generar los usos de funciones y conceptos para el asistente (LLM) | `julia --project=. herramientas/asistente/usos.jl [--desfasados] [--forzar] [--solo=f o c]` | unas líneas por función de las librerías y por concepto (algoritmo, técnica, modelo, problema, herramienta, métrica) con los problemas en que se usan, en palabras corrientes, para que la búsqueda encuentre por el problema y no solo por el método → `herramientas/asistente/usos.json` (con la huella de lo que se le pasó: desfasado si cambia el docstring o la descripción); DeepSeek V4.1 Flash por defecto; a prueba de cortes; al acabar regenera el índice |
-| Ayuda | Evaluar el asistente del lector | `node herramientas/asistente/evaluar.mjs [--servidor=http://127.0.0.1:8100 --etiqueta=nombre]` | con el banco `herramientas/asistente/banco.json` (63 preguntas; las 15 «reservadas» de tipo plantear se escribieron ANTES de generar los usos y miden si la mejora se generaliza): la búsqueda (¿lo esperado entre los fragmentos?) y, con `--servidor` (el del libro en marcha, con llm.toml), las respuestas del modelo → `herramientas/asistente/evaluacion/<etiqueta>.json` para revisarlas a mano |
+| Ayuda | Evaluar el asistente del lector | `node herramientas/asistente/evaluar.mjs [--servidor=http://127.0.0.1:8100 --etiqueta=nombre]` | con el banco `herramientas/asistente/banco.json` (63 preguntas; las 15 «reservadas» de tipo plantear se escribieron ANTES de generar los usos y miden si la mejora se generaliza): la búsqueda (¿lo esperado entre los fragmentos?) y, con `--servidor` (el del códice en marcha, con llm.toml), las respuestas del modelo → `herramientas/asistente/evaluacion/<etiqueta>.json` para revisarlas a mano |
 | Ayuda | Generar preguntas de autoevaluación (LLM) | `julia --project=. herramientas/asistente/autoevaluacion.jl --capitulo=mdp [--seccion=texto] [--desfasados] [--forzar] [--comprobar]` | las preguntas «¿Lo has entendido?» del final de cada sección (fase 5 de `PLAN_ASISTENTE.md`): DeepSeek V4.1 Flash las redacta a partir del texto; las numéricas y de código se EJECUTAN con la librería del capítulo (`comprobar_codigo.jl`, en otro proceso con tiempo límite; si fallan, el modelo las corrige una vez) y las de opción múltiple las responde gemma4:31b sin ver la solución → registro `herramientas/asistente/preguntas/<carpeta>.json` (no se publica); `preguntas.jl` escribe el borrador `.js` (página en modo autor, `?autor`) y `Temas/<carpeta>/index.preguntas.js` con SOLO las revisadas. Se revisan en la página Autoevaluación del panel; `--comprobar` (sin modelo) vuelve a ejecutar el código de las editadas |
 | Paquete | Generar el paquete de prácticas | `julia empaquetar.jl` | al cambiar librerías, prácticas o datos; después, publicar `descargas/` |
-| Paquete | Preparar la publicación del libro | `julia --project=Julia/Servidor herramientas/publicacion/publicar.jl [--zip]` | antes de subir el libro a la web: copia a `publicar/` (en .gitignore; se rehace entera) solo lo que está en git, sin herramientas, exámenes, `_antiguos`, documentos de trabajo ni entorno (nunca `llm.toml`), más `descargas/`; avisa de cambios sin commit y de un paquete desfasado; `--zip`: también `publicar.zip`. Se sube el CONTENIDO de `publicar/` |
-| Paquete | Preparar el libro en un USB | `julia --project=Julia/Servidor herramientas/usb/preparar_usb.jl <carpeta> [--paginas]` | para usar el libro en un ordenador ajeno (una sala) sin instalar nada: el paquete de prácticas (con los acompañantes), una copia de este Julia en `julia-portable/` y los paquetes en `depot/`, instalados y precompilados para cualquier procesador, con su `arrancar.bat` (rutas relativas, sin conexión) y `julia.bat`; `--paginas`: también las páginas (sin internet). Solo Windows; carpeta fuera de Nextcloud (unos gigas); necesita internet al prepararlo |
+| Paquete | Preparar la publicación del códice | `julia --project=Julia/Servidor herramientas/publicacion/publicar.jl [--zip]` | antes de subir el códice a la web: copia a `publicar/` (en .gitignore; se rehace entera) solo lo que está en git, sin herramientas, exámenes, `_antiguos`, documentos de trabajo ni entorno (nunca `llm.toml`), más `descargas/`; avisa de cambios sin commit y de un paquete desfasado; `--zip`: también `publicar.zip`. Se sube el CONTENIDO de `publicar/` |
+| Paquete | Preparar el códice en un USB | `julia --project=Julia/Servidor herramientas/usb/preparar_usb.jl <carpeta> [--paginas]` | para usar el códice en un ordenador ajeno (una sala) sin instalar nada: el paquete de prácticas (con los acompañantes), una copia de este Julia en `julia-portable/` y los paquetes en `depot/`, instalados y precompilados para cualquier procesador, con su `arrancar.bat` (rutas relativas, sin conexión) y `julia.bat`; `--paginas`: también las páginas (sin internet). Solo Windows; carpeta fuera de Nextcloud (unos gigas); necesita internet al prepararlo |
 | LLM | Probar la conexión con el modelo | (usa `llm.toml`; no muestra la clave) | al cambiar la configuración |
 | Herramientas | Construir la extensión de VS Code | `julia herramientas/vscode-markdeep/construir.jl` | al cambiarla |
 | Bibliografía | Actualizar la bibliografía | `julia --project=Julia/Servidor herramientas/bibliografia/actualizar_bibliografia.jl` | tras editar `Bibliografia/referencias.json` o las citas de un capítulo (lo hace solo el guardado de la página Referencias) |
@@ -101,7 +101,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `herramientas/imagenes/editar.jl`: lo usa el panel para guardar (conserva el orden y el formato del fichero).
 - `node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada.jpg "siglas=…&l1=…&l2=…&l3=…&autor=…&anio=…" 300`:
   una PORTADA como un códice antiguo (pergamino, marco, capitular iluminada con las siglas, letras de la época), con
-  Chrome, para la ficha del libro en el portal: se publica la reducida (JPEG de 300×400, unos 20 KB) y el original
+  Chrome, para la ficha del códice en el portal: se publica la reducida (JPEG de 300×400, unos 20 KB) y el original
   (sin el ancho: PNG de 900×1200, `img/portada_original.png`) se guarda sin publicar (`[web] excluir`). Las dos, como
   propias en `img/creditos.json`, con los parámetros en su nota (así se pueden rehacer).
 - `julia --project=Julia/Servidor herramientas/imagenes/aplicar_cambios.jl`: tras sustituir imágenes, pasa el inventario y aplica los `herramientas/imagenes/cambios_*.json` (imágenes propias nuevas, atribuciones de las ajenas libres); los aplicados quedan en `imagenes/aplicados/`.
@@ -110,7 +110,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 
 ## Referencias bibliográficas
 
-`Bibliografia/referencias.json` es el registro de las referencias del libro, en **CSL-JSON** (el formato de Zotero, Pandoc y Quarto), con campos propios: `acceso` (abierto | pago), `url_abierta` (versión legal gratuita), `nota` (para el lector, en «Para saber más»; `notas_por_capitulo` = {carpeta del capítulo: nota} la cambia en un capítulo concreto) y, de la revisión, `revisado` y `nota_revision` (no se publican). En los capítulos se cita en estilo **autor-año**: `[@id]`, `[@id, cap. 7]`, `[@a; @b]` (entre paréntesis) y `{@id}`, `{@id, loc}` (en el texto); al final de cada capítulo, `## Referencias` + `<div class="referencias" data-lecturas="id1,id2"></div>` (las lecturas recomendadas). `md/markdeep-plus.js` marca las citas y `md/referencias.js` escribe el texto, los enlaces y las listas («Fuentes» = lo citado; «Para saber más» = las lecturas que no se citan).
+`Bibliografia/referencias.json` es el registro de las referencias del códice, en **CSL-JSON** (el formato de Zotero, Pandoc y Quarto), con campos propios: `acceso` (abierto | pago), `url_abierta` (versión legal gratuita), `nota` (para el lector, en «Para saber más»; `notas_por_capitulo` = {carpeta del capítulo: nota} la cambia en un capítulo concreto) y, de la revisión, `revisado` y `nota_revision` (no se publican). En los capítulos se cita en estilo **autor-año**: `[@id]`, `[@id, cap. 7]`, `[@a; @b]` (entre paréntesis) y `{@id}`, `{@id, loc}` (en el texto); al final de cada capítulo, `## Referencias` + `<div class="referencias" data-lecturas="id1,id2"></div>` (las lecturas recomendadas). `md/markdeep-plus.js` marca las citas y `md/referencias.js` escribe el texto, los enlaces y las listas («Fuentes» = lo citado; «Para saber más» = las lecturas que no se citan).
 
 - `julia --project=Julia/Servidor herramientas/bibliografia/actualizar_bibliografia.jl`: valida el registro, busca dónde se usa cada referencia y escribe `Bibliografia/referencias.js` (lo que leen las páginas; también las lecturas de cada página, para la lista de referencias de los cursos de los itinerarios) y, con `fuentes_mapa.jl`, `Mapa/fuentes.js` (las referencias citadas en la sección de cada concepto: «Fuentes» en su ficha del mapa; lo llama también `herramientas/mapa/secciones.jl`). Errores: ids mal formados o repetidos, citas a ids que no existen.
 - `julia --project=Julia/Servidor herramientas/bibliografia/verificar.jl`: compara cada referencia con Crossref (DOI), arXiv u OpenLibrary (ISBN o título) y, si ninguno la encuentra, con Semantic Scholar (que cubre artículos sin DOI, actas y preprints, y SUGIERE el DOI que falta o un PDF abierto; sin clave usa la API pública, de límite compartido: con una clave gratuita en `IAJ_S2_CLAVE` el límite es propio); comprueba también sus enlaces → `Bibliografia/verificacion.json`. Con `--completar`, rellena desde Crossref lo que falte (basta con poner el DOI): así los autores y las páginas no se escriben de memoria.
@@ -123,7 +123,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `panel/`: el panel (`panel.jl`, sus páginas `*.html` con la barra `nav.js`, y `panel.bat`).
 - `ayuda/`: el índice de la ayuda emergente de las librerías (`md/ayuda_julia.js`).
 - `mapa/`: el mantenimiento del mapa de conceptos (Julia; Node y Chrome para leer las anclas, opcionales).
-- `cursos/`: el registro de cursos y el manifiesto del libro, y el esqueleto de un curso nuevo.
+- `cursos/`: el registro de cursos y el manifiesto del códice, y el esqueleto de un curso nuevo.
 - LAS HERRAMIENTAS DEL SISTEMA ESTÁN EN JULIA (PLAN_SISTEMA_JULIA.md, terminado el 26-11-2026): cada una, en el entorno
   del sistema (`julia --project=Julia/Servidor …`); el sistema ya NO necesita Python (las versiones antiguas, en
   `herramientas/_antiguos/python/`, con el banco de pruebas de la migración). Ya en Julia (F1): configuración
@@ -138,14 +138,14 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `vscode-markdeep/`: la extensión de VS Code para editar las páginas.
 - `editor/`: el editor de capítulos de la página «Escribir» del panel (desde «Contenido», el ✎ de cada capítulo) (leer, guardar con cuidado, comprobar).
 - `configuracion/`: libro.toml (leerlo, editarlo y aplicar lo estático) y llm.toml (la página «Configuración»).
-- `nuevo_libro/`: crear un libro nuevo con este sistema (`nuevo_libro.jl`, su `esqueleto/` y, con `--ejemplo`, el libro de
+- `nuevo_libro/`: crear un códice nuevo con este sistema (`nuevo_libro.jl`, su `esqueleto/` y, con `--ejemplo`, el códice de
   ejemplo de `ejemplo/`), ponerle al día el sistema (`actualizar_sistema.jl`) y traer de él los arreglos del sistema
   (`devolver_al_sistema.jl`).
-- `tutorial/`: el tutorial para otros autores (`index.html`: hacer un libro con este sistema, con el libro de ejemplo) y
+- `tutorial/`: el tutorial para otros autores (`index.html`: hacer un códice con este sistema, con el códice de ejemplo) y
   los «Primeros pasos» de la página «Estado» del panel (`primeros_pasos.jl`: cada paso se marca solo, por lo que ya tiene
-  el libro).
-- `CONVENCIONES.md`: las convenciones generales de un libro hecho con este sistema (las importa el `CLAUDE.md` de cada
-  libro nuevo; cuando cambie una convención general, se cambia aquí).
+  el códice).
+- `CONVENCIONES.md`: las convenciones generales de un códice hecho con este sistema (las importa el `CLAUDE.md` de cada
+  códice nuevo; cuando cambie una convención general, se cambia aquí).
 
 ## Publicar, el repositorio y los cursos
 
@@ -154,13 +154,13 @@ La página «Publicar» del panel (`/publicar`) reúne la lista previa, GUARDAR 
 commits del otro ordenador; «Traer lo del otro ordenador» es el `git al-dia` de GIT_LEEME.md) y PUBLICAR, en uno de
 estos destinos:
 - **GitHub Pages** (tarea «github_pages», `herramientas/publicacion/github_pages.jl`): prepara `publicar/` y sube su
-  contenido a la rama `gh-pages` del repositorio del libro (con un repositorio de git temporal: el del libro no se toca;
+  contenido a la rama `gh-pages` del repositorio del códice (con un repositorio de git temporal: el del códice no se toca;
   solo sube lo que ha cambiado). La web queda en `https://<usuario>.github.io/<repositorio>/`; la primera vez hay que
   activar GitHub Pages en el repositorio (lo dice, con el enlace). Si la web de `libro.toml` no es esa, la página ofrece
   ponerla.
 - **Un servidor propio**: prepara `publicar/` (y su zip, que se descarga desde la página) para subirlo a mano.
-- **El portal** de libros (sin cuentas): la página «Publicar» dice si la ficha del libro (`libro.json`, en su web) se lee y
-  si el libro ya está en el portal (`[portal]` de `sistema.toml`); si no, deja rellena la solicitud para entrar
+- **El portal** de códices (sin cuentas): la página «Publicar» dice si la ficha del códice (`libro.json`, en su web) se lee y
+  si el códice ya está en el portal (`[portal]` de `sistema.toml`); si no, deja rellena la solicitud para entrar
   (`publicacion/portal.jl`). El portal lo genera y publica el repositorio del sistema (`portal/`).
 
 La zona «Cursos» (`/cursos`) edita los datos y el itinerario de cada curso (`herramientas/cursos/editar_curso.jl`)
@@ -170,19 +170,19 @@ y crea cursos nuevos; al guardar, actualiza el registro y el manifiesto.
 
 La página «Escribir» del panel (`/escribir`; desde «Contenido», el ✎ de cada capítulo) edita el texto de un capítulo con la
 VISTA PREVIA al lado (la página tal como la verá el lector, dibujada por markdeep en un iframe con el borrador: ruta
-`/vista/…` del panel; los bloques ejecutables usan el servidor del libro si está en marcha y, si no, sus resultados
+`/vista/…` del panel; los bloques ejecutables usan el servidor del códice si está en marcha y, si no, sus resultados
 guardados). La primera línea técnica del capítulo no se enseña: al guardar se le vuelve a poner. Botones para insertar
 secciones, bloques `!!!` (numerados o no), código ejecutable, notas al margen, citas (de `Bibliografia/referencias.json`)
 y referencias a las etiquetas del capítulo. Al escribir y al guardar, los AVISOS: escollos de markdeep (valla con un
 espacio al final, `<h1>`…`<h6>`, valla sin cerrar), citas que no están en las referencias y etiquetas que no existen.
 Guardar no pisa un capítulo que otro programa haya cambiado entre medias. «Guardar versión» es un commit LOCAL de todo el
-libro (sin subir nada; con las comprobaciones de secretos de «Publicar») y «Historial», las versiones del capítulo, para
+códice (sin subir nada; con las comprobaciones de secretos de «Publicar») y «Historial», las versiones del capítulo, para
 ver una y recuperarla. Por dentro: `herramientas/editor/editor.jl` (y, para las versiones, `repositorio.jl`).
 
 Dos modos: «Texto y vista» (el texto completo y la página al lado: para escribir y crear páginas) y «Sobre la página»
 (solo la página; doble clic en un párrafo, título, lista o bloque abre su fuente en una caja encima: para retocar). El
 segundo pide la vista con `?marcas=1`: cada bloque lleva una marca invisible con su línea (`Editor.marcar`), solo donde
-no cambia lo que se ve (comprobado con todos los capítulos de dos libros).
+no cambia lo que se ve (comprobado con todos los capítulos de dos códices).
 
 «Imagen»: sube una imagen a `Temas/<capítulo>/img/` y la apunta en `img/creditos.json` con lo que dice el autor (suya, o
 ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que el capítulo ya tiene
@@ -190,7 +190,7 @@ ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que e
 
     julia --project=Julia/Servidor herramientas/editor/editor.jl comprobar <carpeta>    los avisos de un capítulo
 
-## El índice del libro
+## El índice del códice
 
 El orden de las partes y de los capítulos está en `Temas/indice.json`; `julia --project=Julia/Servidor herramientas/indice/indice.jl` escribe con
 él la sección «Contenido» de la portada (las tarjetas, con los números de los capítulos). Lo normal es cambiarlo en la
@@ -204,35 +204,35 @@ tenía conceptos en el mapa). `herramientas/indice/capitulos.jl`. La primera y l
 última parte pueden ser franjas a todo el ancho (introducción; epílogo y apéndices), y un capítulo con `"letra"` (A, B…)
 es un apéndice: lleva su letra en vez de un número y no cuenta en la numeración.
 
-## Sistema y contenido; un libro nuevo
+## Sistema y contenido; un códice nuevo
 
-`sistema.toml` (raíz) dice qué ficheros son SISTEMA (lo que mantiene y publica cualquier libro: `md/`, el servidor,
-el motor del mapa, el panel y estas herramientas) y cuáles, dentro de esas carpetas, son de ESTE libro. Lo propio de
-este libro en el panel está en `panel/piezas_libro.json` y `panel/tareas_libro.json`. Las carpetas del código se leen
+`sistema.toml` (raíz) dice qué ficheros son SISTEMA (lo que mantiene y publica cualquier códice: `md/`, el servidor,
+el motor del mapa, el panel y estas herramientas) y cuáles, dentro de esas carpetas, son de ESTE códice. Lo propio de
+este códice en el panel está en `panel/piezas_libro.json` y `panel/tareas_libro.json`. Las carpetas del código se leen
 de libro.toml (`[codigo]`): ninguna herramienta debe escribir `Julia/IALib` a mano (usar `carpeta_codigo`).
 
     julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta vacía> --titulo "…" --autor "…" [--web URL] [--git]
 
 copia el sistema, pone el esqueleto (portada, un capítulo con un bloque ejecutable, una librería y una práctica de
-ejemplo, registros vacíos) y aplica la configuración. Para MIGRAR un libro anterior (la carpeta ya tiene sus capítulos
+ejemplo, registros vacíos) y aplica la configuración. Para MIGRAR un códice anterior (la carpeta ya tiene sus capítulos
 en `Temas/`): `--carpeta-existente` (no sobrescribe nada de lo que haya), `--sin-ejemplos` (sin capítulo, librería ni
 práctica de ejemplo; el índice, con los capítulos que encuentre) e `--ignorar "Carpeta1,Carpeta2"` (a `.gitignore`).
-Primer caso: «Lógica Computacional» (25-11-2026). Para ACTUALIZAR el sistema de un libro ya creado (desde el
+Primer caso: «Lógica Computacional» (25-11-2026). Para ACTUALIZAR el sistema de un códice ya creado (desde el
 repositorio del sistema):
 
-    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro libro>            (la lista)
-    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro libro> --aplicar  (hacerlo; exige git limpio)
+    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro códice>            (la lista)
+    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro códice> --aplicar  (hacerlo; exige git limpio)
 
-No toca el contenido ni lo que el autor de ese libro haya cambiado del sistema: si los dos han cambiado un fichero, deja
+No toca el contenido ni lo que el autor de ese códice haya cambiado del sistema: si los dos han cambiado un fichero, deja
 la versión nueva al lado (`*.sistema-nuevo`). Después, en esa carpeta: `julia --project=. -e "using Pkg;
-Pkg.instantiate()"` y el panel. El servidor del libro y las herramientas con modelo de lenguaje usan la copia de
-LLM.jl de `Julia/Servidor/llm/` (en este libro, igual que la de las librerías: la tarea «Copiar LLM.jl…»).
+Pkg.instantiate()"` y el panel. El servidor del códice y las herramientas con modelo de lenguaje usan la copia de
+LLM.jl de `Julia/Servidor/llm/` (en este códice, igual que la de las librerías: la tarea «Copiar LLM.jl…»).
 
-Al revés: si se ha arreglado algo del sistema trabajando en un libro, se DEVUELVE al repositorio del sistema (desde él):
+Al revés: si se ha arreglado algo del sistema trabajando en un códice, se DEVUELVE al repositorio del sistema (desde él):
 
-    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del libro>            (la lista)
-    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del libro> --aplicar  (hacerlo)
+    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del códice>            (la lista)
+    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del códice> --aplicar  (hacerlo)
 
-Trae los ficheros del sistema que el libro cambió y el sistema no (los que cambiaron los dos se dejan al lado, como
-`*.del-libro`, para juntarlos a mano) y apunta en el registro del libro que los tiene al día. Después, commit en el
+Trae los ficheros del sistema que el códice cambió y el sistema no (los que cambiaron los dos se dejan al lado, como
+`*.del-libro`, para juntarlos a mano) y apunta en el registro del códice que los tiene al día. Después, commit en el
 repositorio del sistema y `actualizar_sistema.jl` a los demás libros.

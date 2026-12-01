@@ -1,5 +1,5 @@
 #=
-nuevo_curso.jl — crea el esqueleto de un curso nuevo que usa el libro
+nuevo_curso.jl — crea el esqueleto de un curso nuevo que usa el códice
 (En Julia desde PLAN_SISTEMA_JULIA.md, F1: hace lo mismo que nuevo_curso.py.)
 
     julia --project=Julia/Servidor herramientas/cursos/nuevo_curso.jl <id> ["Título del curso"] ["CORTO"]
@@ -7,7 +7,7 @@ nuevo_curso.jl — crea el esqueleto de un curso nuevo que usa el libro
     p. ej.:  … nuevo_curso.jl asig-2026-27 "Asignatura" "ASIG 26/27"
 
 Crea Cursos/<id>/ con:
-  - curso.json: los datos del curso con valores de ejemplo y un itinerario de ejemplo (TODO el libro, bloque a bloque,
+  - curso.json: los datos del curso con valores de ejemplo y un itinerario de ejemplo (TODO el códice, bloque a bloque,
     para que solo haya que QUITAR capítulos);
   - index.html: la página del curso, con su itinerario y unas pestañas de información (objetivos, organización,
     evaluación) para rellenar.
@@ -37,7 +37,7 @@ function crear(raiz, id, titulo = "Título del curso", corto = uppercase(id); io
     carpeta = joinpath("Cursos", id)                        # (como os.path.join de Python: con «\» en Windows)
     ispath(joinpath(raiz, carpeta)) && throw(ErrorCurso("$carpeta ya existe: no se toca nada."))
 
-    # El itinerario de ejemplo: todo el libro, bloque a bloque (se quitan los capítulos que no entren)
+    # El itinerario de ejemplo: todo el códice, bloque a bloque (se quitan los capítulos que no entren)
     libro = leer_json(joinpath(raiz, "libro.json"))
     itinerario = [objeto("titulo" => b["titulo"], "unidades" => [u["id"] for u in libro["unidades"] if u["bloque"] == b["id"]])
                   for b in libro["bloques"]]
@@ -52,7 +52,7 @@ function crear(raiz, id, titulo = "Título del curso", corto = uppercase(id); io
 
 <div class="portada-sub">$(curso["titulacion"]) · $(curso["institucion"]) · $(curso["periodo"])</div>
 
-<div class="curso-libro">Este curso sigue un itinerario por el libro <a href="../../index.html"><em>$(libro["titulo"])</em></a>: los temas, las librerías, las prácticas, los ejercicios y los proyectos son los del libro. Aquí están el itinerario del curso y su información práctica.</div>
+<div class="curso-libro">Este curso sigue un itinerario por el códice <a href="../../index.html"><em>$(libro["titulo"])</em></a>: los temas, las librerías, las prácticas, los ejercicios y los proyectos son los del códice. Aquí están el itinerario del curso y su información práctica.</div>
 
 ## Itinerario
 
@@ -84,7 +84,7 @@ Cómo se evalúa el curso.
     println(io, "Creado $carpeta/ (curso.json e index.html).")
     println(io, "Ahora:")
     println(io, "  1. edita $carpeta/curso.json: datos del curso, estado (\"en curso\" para que salga bajo el título de la")
-    println(io, "     portada) y el itinerario (trae TODO el libro: quita los temas que no entren; ids en libro.json);")
+    println(io, "     portada) y el itinerario (trae TODO el códice: quita los temas que no entren; ids en libro.json);")
     println(io, "  2. edita $carpeta/index.html: título, subtítulo y las pestañas de información;")
     println(io, "  3. julia --project=Julia/Servidor herramientas/cursos/actualizar_cursos.jl")
     return carpeta

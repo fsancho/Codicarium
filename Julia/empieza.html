@@ -7,7 +7,7 @@ En este libro los algoritmos se programan en **Julia**. Las páginas de los cap�
 
 !!!note: Lo que vas a instalar
    1. **Julia**, el lenguaje (con `juliaup`, que lo mantiene actualizado).
-   2. El **paquete de prácticas**: una carpeta `LibroDeEjemplo` con las librerías del libro, los ejemplos, los datos y el servidor que ejecuta los bloques de las páginas.
+   2. El **paquete de prácticas**: una carpeta `CodiceDeEjemplo` con las librerías del libro, los ejemplos, los datos y el servidor que ejecuta los bloques de las páginas.
    3. **VS Code** con la extensión de Julia, el editor con el que trabajarás con los ejemplos (recomendado).
 
 ## Paso 1: instala Julia
@@ -28,7 +28,7 @@ Cierra la terminal, abre otra y comprueba que funciona con `julia --version` (la
 
 ## Paso 2: descarga el paquete de prácticas
 
-**[Descarga el paquete de prácticas](../descargas/LibroDeEjemplo-practicas.zip)** y descomprímelo donde quieras trabajar (por ejemplo, en tus Documentos). Obtendrás una carpeta `LibroDeEjemplo` con:
+**[Descarga el paquete de prácticas](../descargas/CodiceDeEjemplo-practicas.zip)** y descomprímelo donde quieras trabajar (por ejemplo, en tus Documentos). Obtendrás una carpeta `CodiceDeEjemplo` con:
 
 * `arrancar.bat` y `arrancar.sh`: arrancan el servidor del libro (paso 3);
 * `LEEME.txt`: un resumen de esta página;
@@ -43,8 +43,8 @@ Cierra la terminal, abre otra y comprueba que funciona con `julia --version` (la
 
 ## Paso 3: arranca el servidor del libro
 
-* **Windows**: doble clic en `arrancar.bat`, dentro de la carpeta `LibroDeEjemplo`.
-* **macOS y Linux**: en una terminal, dentro de la carpeta `LibroDeEjemplo`, ejecuta `sh arrancar.sh`.
+* **Windows**: doble clic en `arrancar.bat`, dentro de la carpeta `CodiceDeEjemplo`.
+* **macOS y Linux**: en una terminal, dentro de la carpeta `CodiceDeEjemplo`, ejecuta `sh arrancar.sh`.
 
 Se abre una ventana en la que el servidor va contando lo que hace (comprobar e instalar los paquetes, arrancar Julia…) y, cuando termina, abre la web del libro en el navegador.
 
@@ -69,7 +69,7 @@ Más detalles (y qué hacer si algo falla) en [Ejecutar el código de las págin
 Los ficheros de prácticas de cada capítulo (en `Julia/Practicas/`, una carpeta por capítulo) están pensados para recorrerlos **celda a celda** en VS Code:
 
 1. Instala [VS Code](https://code.visualstudio.com/) y, dentro de él, la extensión **Julia** (en el panel de extensiones, busca "Julia": es la primera).
-2. Abre la carpeta `LibroDeEjemplo` completa: **Archivo → Abrir carpeta**. Así VS Code usa el entorno del libro (en la barra inferior aparece `Julia env: LibroDeEjemplo`).
+2. Abre la carpeta `CodiceDeEjemplo` completa: **Archivo → Abrir carpeta**. Así VS Code usa el entorno del libro (en la barra inferior aparece `Julia env: CodiceDeEjemplo`).
 3. Abre un fichero de prácticas. Las celdas empiezan con `##`: sitúate en una y pulsa `Mayús+Enter` para ejecutarla (las figuras aparecen en un panel aparte). Cada fichero empieza con una cabecera "CÓMO USARLO EN VS CODE".
 
 Desde tus propios ficheros de `mis_practicas`, las librerías del libro se cargan con su ruta relativa:
@@ -85,8 +85,8 @@ include("../Julia/Librerias/Nombre.jl")     # (el nombre de la librería que qui
 Cuando haya un paquete nuevo, las páginas te avisarán (abajo a la derecha) al usar el servidor. Para actualizar:
 
 1. Para el servidor (cierra su ventana).
-2. Descarga el [paquete nuevo](../descargas/LibroDeEjemplo-practicas.zip) y descomprímelo.
-3. Copia tu carpeta `mis_practicas` a la nueva carpeta `LibroDeEjemplo` (o, al revés, sustituye en tu carpeta `LibroDeEjemplo` todo **excepto** `mis_practicas` por lo que trae el paquete nuevo).
+2. Descarga el [paquete nuevo](../descargas/CodiceDeEjemplo-practicas.zip) y descomprímelo.
+3. Copia tu carpeta `mis_practicas` a la nueva carpeta `CodiceDeEjemplo` (o, al revés, sustituye en tu carpeta `CodiceDeEjemplo` todo **excepto** `mis_practicas` por lo que trae el paquete nuevo).
 4. Vuelve a arrancar el servidor. Si el paquete trae paquetes de Julia nuevos, los instalará (de nuevo, solo esa vez).
 
 ## Problemas frecuentes

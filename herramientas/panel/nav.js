@@ -1,7 +1,7 @@
 /* nav.js — LA BARRA DE NAVEGACIÓN del panel, la misma en todas sus páginas (PLAN_PANEL.md, fase 7).
    Cada página la carga en su cabecera: <header><h1>…</h1> … <script src="/nav.js"></script></header>
    y aquí se pone, a la derecha, con la página actual marcada. Las zonas principales, a la vista; los editores de cada
-   registro y la lista de todas las tareas, bajo «Herramientas»; la ayuda, bajo «Ayuda»; y, al final, «Ver»: el libro
+   registro y la lista de todas las tareas, bajo «Herramientas»; la ayuda, bajo «Ayuda»; y, al final, «Ver»: el códice
    con su servidor. «Escribir» no está en la barra: se llega desde «Contenido» (el ✎ de cada capítulo), y cuenta como
    parte de ella. Cada zona es un ICONO con su nombre en una etiqueta emergente accesible (ponerGlobo); en los menús,
    icono, nombre y qué es. */
@@ -10,10 +10,10 @@
   // [ruta, nombre, qué es, icono]. En la barra, cada zona es un ICONO; su nombre y qué es salen en una etiqueta
   // emergente (al pasar el ratón o al llegar con el teclado) y los lectores de pantalla leen el nombre (texto oculto).
   const ZONAS = [
-    ['/', 'Estado', 'El libro como una cadena de piezas: qué está al día y qué no, y «Poner al día»', 'estado'],
+    ['/', 'Estado', 'El códice como una cadena de piezas: qué está al día y qué no, y «Poner al día»', 'estado'],
     ['/contenido', 'Contenido', 'Partes y capítulos, en orden; desde aquí se escribe cada capítulo (✎)', 'contenido'],
     ['/revisiones', 'Revisiones', 'Todo lo que espera tu revisión, en una cola', 'revisiones'],
-    ['/cursos', 'Cursos', 'Los cursos que usan el libro: datos e itinerario', 'cursos'],
+    ['/cursos', 'Cursos', 'Los cursos que usan el códice: datos e itinerario', 'cursos'],
     ['/publicar', 'Publicar', 'Lista previa, guardar en el repositorio y publicar la web', 'publicar'],
     ['/configuracion', 'Configuración', 'libro.toml y tu llm.toml', 'configuracion'],
   ];
@@ -27,9 +27,9 @@
     ]],
     ['Ayuda', 'Primeros pasos, presentación, tutorial, acerca de', 'ayuda', [
       ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado', 'primeros'],
-      ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este libro', 'presentacion'],
-      ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un libro con este sistema, paso a paso', 'tutorial'],
-      ['/acerca', 'Acerca de', 'El sistema, su versión en este libro y sus licencias', 'acerca'],
+      ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este códice', 'presentacion'],
+      ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un códice con este sistema, paso a paso', 'tutorial'],
+      ['/acerca', 'Acerca de', 'El sistema, su versión en este códice y sus licencias', 'acerca'],
     ]],
   ];
   // Los iconos: trazos propios en SVG (24×24, del color del texto), sin ninguna librería
@@ -122,13 +122,13 @@
      largas tienen además su consola, con la salida en directo. */
   function ponerTrabajando() {
     const QUE = {
-      piezas_estado: 'mirando qué está al día en el libro', estado: 'mirando el estado del libro', tareas: 'leyendo la lista de tareas',
-      primeros_pasos: 'mirando los primeros pasos', configuracion: 'leyendo la configuración del libro', indice: 'leyendo el índice del libro',
+      piezas_estado: 'mirando qué está al día en el códice', estado: 'mirando el estado del códice', tareas: 'leyendo la lista de tareas',
+      primeros_pasos: 'mirando los primeros pasos', configuracion: 'leyendo la configuración del códice', indice: 'leyendo el índice del códice',
       capitulo: 'leyendo el capítulo', capitulos: 'cambiando los capítulos', bandeja: 'reuniendo lo que espera tu revisión',
       cursos: 'leyendo los cursos', itinerarios: 'leyendo los itinerarios', preguntas: 'leyendo las preguntas',
       referencias: 'leyendo las referencias', verificar_referencia: 'comprobando la referencia en internet', imagenes: 'leyendo las imágenes',
       imagenes_capitulo: 'buscando las imágenes del capítulo', imagen_subir: 'guardando la imagen', historial: 'leyendo el historial',
-      version: 'guardando una versión del libro', repositorio: 'hablando con el repositorio (git)', github_pages: 'consultando GitHub',
+      version: 'guardando una versión del códice', repositorio: 'hablando con el repositorio (git)', github_pages: 'consultando GitHub',
       publicacion: 'mirando la publicación', plan_al_dia: 'calculando qué hay que poner al día', ejecutar: 'lanzando la tarea',
       acerca: 'leyendo los datos del sistema', resumenes: 'leyendo los resúmenes', huella: 'calculando las huellas del código',
     };
@@ -272,14 +272,14 @@
     document.head.append(est);
     const rotulo = document.createElement('div');
     rotulo.className = 'panel-libro';
-    rotulo.title = 'El libro que mantiene este panel (libro.toml)';
-    // (si el panel lo ha abierto «Mis libros», la vuelta a la lista de libros)
+    rotulo.title = 'El códice que mantiene este panel (libro.toml)';
+    // (si el panel lo ha abierto «Mis códices», la vuelta a la lista de códices)
     if (libro.biblioteca) {
       const v = document.createElement('a');
       v.href = libro.biblioteca;
       v.className = 'volver';
-      v.textContent = '← Mis libros';
-      v.title = 'La lista de tus libros';
+      v.textContent = '← Mis códices';
+      v.title = 'La lista de tus códices';
       rotulo.append(v);
       est.textContent += `.panel-libro a.volver { margin-right: .9em; color: #1d3a5f; text-decoration: none; letter-spacing: 0;
                                                   text-transform: none; font-weight: normal; }
@@ -297,7 +297,7 @@
 
   /* EL SERVIDOR DEL LIBRO, desde el panel: «Ver ●» en la barra (verde = en marcha, ámbar = arrancando, gris = parado),
      con un menú para abrirlo, arrancarlo, pararlo o reiniciarlo (panel.jl, /api/libro). Mientras está en marcha, los
-     enlaces del panel al libro (/libro/…, la copia de solo lectura) se abren en él, con los bloques ejecutables. */
+     enlaces del panel al códice (/libro/…, la copia de solo lectura) se abren en él, con los bloques ejecutables. */
   function ponerControlLibro(nav) {
     const clave = () => (typeof CLAVE !== 'undefined' ? CLAVE : '');     // (la declara cada página, tras esta barra)
     const pedir = (metodo, cuerpo) => fetch('/api/libro', {method: metodo, headers: {'X-Panel-Clave': clave(), 'Content-Type': 'application/json'},
@@ -317,7 +317,7 @@
                                       white-space: pre-wrap; }`;
     document.head.append(est);
     const d = document.createElement('details');
-    d.innerHTML = `<summary class="zona" data-nombre="Ver" data-que="Ver el libro: su servidor, con los bloques ejecutables">${icono('ver')}<span class="sr">Ver el libro</span><span class="sr estado-libro"></span><span class="libro-luz" aria-hidden="true"></span></summary>
+    d.innerHTML = `<summary class="zona" data-nombre="Ver" data-que="Ver el códice: su servidor, con los bloques ejecutables">${icono('ver')}<span class="sr">Ver el códice</span><span class="sr estado-libro"></span><span class="libro-luz" aria-hidden="true"></span></summary>
                    <div class="menu libro"></div>`;
     nav.append(d);
     const luz = d.querySelector('.libro-luz'), menu = d.querySelector('.menu'), resumen = d.querySelector('summary');
@@ -329,18 +329,18 @@
       // (el estado, también para quien no ve el color de la luz: en el texto oculto y en la etiqueta emergente)
       const como = e.en_marcha ? 'servidor en marcha' : e.arrancando ? 'servidor arrancando' : 'servidor parado';
       d.querySelector('.estado-libro').textContent = ` (${como})`;
-      resumen.dataset.que = `Ver el libro con sus bloques ejecutables: ${como}.`;
+      resumen.dataset.que = `Ver el códice con sus bloques ejecutables: ${como}.`;
       let texto, botones = '';
       if (e.en_marcha) {
         texto = `En marcha en <code>${e.url}</code>${e.propio ? ', arrancado desde el panel' : ', arrancado fuera del panel (se para en su ventana)'}` +
-                `${e.asistente ? '; con el modelo del asistente' : ''}. Tras regenerar algo, basta con recargar la página del libro.`;
-        botones = `<a class="abrir" href="${e.url}/index.html" target="_blank">Abrir el libro ↗</a>` +
+                `${e.asistente ? '; con el modelo del asistente' : ''}. Tras regenerar algo, basta con recargar la página del códice.`;
+        botones = `<a class="abrir" href="${e.url}/index.html" target="_blank">Abrir el códice ↗</a>` +
                   (e.propio ? '<button data-a="reiniciar" title="Hace falta si cambia el código del propio servidor (Julia/Servidor)">⟳ Reiniciar</button><button data-a="parar">■ Parar</button>' : '');
       } else if (e.arrancando) {
         texto = `Arrancando… (${e.segundos} s; suele tardar menos de un minuto, sobre todo en cargar Plots)`;
         botones = '<button data-a="parar">■ Cancelar</button>';
       } else {
-        texto = 'Parado. Arráncalo para ver el libro con sus bloques ejecutables (y el asistente, si tienes llm.toml); se para al cerrar el panel.' +
+        texto = 'Parado. Arráncalo para ver el códice con sus bloques ejecutables (y el asistente, si tienes llm.toml); se para al cerrar el panel.' +
                 (e.terminado !== null && e.terminado !== undefined && e.terminado !== 0 ? ` <b>La última vez terminó con error (${e.terminado}): mira su salida.</b>` : '');
         botones = '<button data-a="arrancar">▶ Arrancar</button>' +
                   '<a class="abrir sec" href="/libro/index.html" target="_blank" title="La copia de solo lectura que sirve el panel: los bloques muestran sus resultados guardados">Verlo sin servidor ↗</a>';
@@ -368,7 +368,7 @@
     d.addEventListener('toggle', () => { if (d.open) consultar(); });
     document.addEventListener('click', ev => { if (d.open && !d.contains(ev.target)) d.open = false; });
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') d.open = false; });
-    // Los enlaces del panel a su copia del libro (/libro/…) se abren en el servidor del libro si está en marcha
+    // Los enlaces del panel a su copia del códice (/libro/…) se abren en el servidor del códice si está en marcha
     document.addEventListener('click', ev => {
       const a = ev.target.closest('a[href^="/libro/"]');
       if (!a || !estado || !estado.en_marcha || a.closest('nav.panel-nav')) return;

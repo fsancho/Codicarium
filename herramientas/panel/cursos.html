@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cursos</title>
 <style>
-  /* CURSOS (PLAN_PANEL.md, fase 6): cada asignatura que usa el libro es un ITINERARIO sobre él (Cursos/<id>/curso.json) */
+  /* CURSOS (PLAN_PANEL.md, fase 6): cada asignatura que usa el códice es un ITINERARIO sobre él (Cursos/<id>/curso.json) */
   :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
           --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; --suave: #f6f8fb; }
   * { box-sizing: border-box; }
@@ -67,9 +67,9 @@
   <script src="/nav.js"></script>
 </header>
 <main>
-  <p class="nota">Cada asignatura que usa el libro es un CURSO: sus datos y su ITINERARIO (qué capítulos estudia, en qué
+  <p class="nota">Cada asignatura que usa el códice es un CURSO: sus datos y su ITINERARIO (qué capítulos estudia, en qué
   grupos y en qué orden), más los itinerarios del mapa que recomienda. Se guarda en <code>Cursos/&lt;id&gt;/curso.json</code>;
-  al guardar se actualizan solos el registro de cursos y el manifiesto del libro. La información práctica del curso
+  al guardar se actualizan solos el registro de cursos y el manifiesto del códice. La información práctica del curso
   (objetivos, evaluación…) está en su página, <code>Cursos/&lt;id&gt;/index.html</code>, que se edita como cualquier página.</p>
   <div class="pestanas" id="pestanas"></div>
   <div id="mensajes"></div>
@@ -159,7 +159,7 @@ function pintar() {
     </div>
     <h2>Itinerario</h2>
     <p class="nota">Los capítulos que estudia el curso, en grupos y en orden. Arrástralos (por <span class="asa">⠿</span>) desde la
-    columna de la derecha, entre grupos o de vuelta a ella; o usa ↑ ↓ y ✕. El número es el del capítulo en el libro.</p>
+    columna de la derecha, entre grupos o de vuelta a ella; o usa ↑ ↓ y ✕. El número es el del capítulo en el códice.</p>
     <div class="columnas">
       <div>
         ${C.itinerario.map((g, i) => `<div class="grupo" data-grupo="${i}">
@@ -172,9 +172,9 @@ function pintar() {
               <span><button class="mini" data-mover="-1">↑</button><button class="mini" data-mover="1">↓</button><button class="mini" data-sacar>✕</button></span></div>`).join('')
             : '<div class="vacia">(vacío: arrastra aquí capítulos)</div>'}</div></div>`).join('')}
         <div class="acciones" style="position:static;border:none"><button class="sec" id="grupo-nuevo">＋ Grupo</button>
-          <button class="sec" id="como-partes" title="Rehace el itinerario con un grupo por parte del libro, con los mismos capítulos">Agrupar como las partes del libro</button></div>
+          <button class="sec" id="como-partes" title="Rehace el itinerario con un grupo por parte del códice, con los mismos capítulos">Agrupar como las partes del códice</button></div>
       </div>
-      <div class="fuera lista" id="fuera"><h3>Capítulos del libro fuera del itinerario</h3>
+      <div class="fuera lista" id="fuera"><h3>Capítulos del códice fuera del itinerario</h3>
         ${D.bloques.map(b => { const us = D.unidades.filter(u => u.bloque === b.id && !usadas.has(u.id));
           return us.length ? `<div class="parte">${esc(b.titulo)}</div>` + us.map(u => `<div class="uni" draggable="true" data-libre="${esc(u.id)}">
             <span class="asa">⠿</span><span class="num">${esc(u.numero)}</span><span>${esc(u.titulo)}</span><span></span></div>`).join('') : ''; }).join('')
@@ -231,7 +231,7 @@ function enlazar() {
   });
   $('grupo-nuevo').onclick = () => { const t = prompt('Título del grupo nuevo:', ''); if (t && t.trim()) { C.itinerario.push({titulo: t.trim(), unidades: []}); pintar(); } };
   $('como-partes').onclick = () => {
-    if (!confirm('Se rehacen los grupos: uno por parte del libro, con los mismos capítulos (en el orden del libro). Los títulos y notas de los grupos actuales se pierden. ¿Seguir?')) return;
+    if (!confirm('Se rehacen los grupos: uno por parte del códice, con los mismos capítulos (en el orden del códice). Los títulos y notas de los grupos actuales se pierden. ¿Seguir?')) return;
     const usadas = new Set(C.itinerario.flatMap(g => g.unidades));
     C.itinerario = D.bloques.map(b => ({titulo: b.titulo, unidades: D.unidades.filter(u => u.bloque === b.id && usadas.has(u.id)).map(u => u.id)}))
       .filter(g => g.unidades.length);
@@ -297,7 +297,7 @@ function nuevoCurso() {
   const corto = prompt('Nombre corto (el de la barra de las páginas; p. ej. IA 27/28):', ''); if (!corto) return;
   ejecutar('nuevo_curso', {id, titulo, corto}, codigo => {
     if (codigo !== 0) { aviso('error', 'No se ha creado: mira la consola.'); return; }
-    ejecutar('cursos', {}, () => cargar(id, '✓ Curso creado con TODO el libro en su itinerario: quita lo que no entre, rellena sus datos y guarda. Su página (Cursos/' + esc(id) + '/index.html) trae pestañas de información para rellenar.'));
+    ejecutar('cursos', {}, () => cargar(id, '✓ Curso creado con TODO el códice en su itinerario: quita lo que no entre, rellena sus datos y guarda. Su página (Cursos/' + esc(id) + '/index.html) trae pestañas de información para rellenar.'));
   });
 }
 

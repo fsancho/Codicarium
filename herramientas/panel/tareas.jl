@@ -4,7 +4,7 @@ tareas.jl — las TAREAS del panel, leídas de herramientas/panel/tareas.json (P
 Antes cada tarea era código en panel.jl (una función que validaba los parámetros y montaba la orden). Ahora son DATOS y
 este fichero es su intérprete: valida el fichero al arrancar (si algo no es válido, el panel no arranca) y, al lanzar
 una tarea, valida los parámetros y monta la orden. La lista sigue siendo CERRADA: el panel solo ejecuta los programas y
-scripts de tareas.json, y los parámetros solo entran donde dice su descripción y tras cumplir su patrón. Para otro libro
+scripts de tareas.json, y los parámetros solo entran donde dice su descripción y tras cumplir su patrón. Para otro códice
 se cambia tareas.json, no el panel.
 =#
 
@@ -88,15 +88,15 @@ function orden_de(d, p)
     script = haskey(d, "script") ? [joinpath(split(d["script"], '/')...)] : String[]
     prog = d["programa"]
     cmd = prog == "julia_libro" ? `$JULIA --project=$RAIZ $script $args` :
-          # (las herramientas del SISTEMA: en su entorno, Julia/Servidor, no en el del libro; PLAN_SISTEMA_JULIA.md)
+          # (las herramientas del SISTEMA: en su entorno, Julia/Servidor, no en el del códice; PLAN_SISTEMA_JULIA.md)
           prog == "julia_sistema" ? `$JULIA --project=$(joinpath(RAIZ, "Julia", "Servidor")) --startup-file=no $script $args` :
           prog == "julia_sin_inicio" ? `$JULIA --startup-file=no $script $args` :
           prog == "julia" ? `$JULIA $script $args` : `git $args`
     return cmd, entorno
 end
 
-# Las tareas del SISTEMA (tareas.json) y las propias de ESTE libro (tareas_libro.json, si existe; p. ej. entrenar sus
-# modelos): un libro nuevo recibe el primero y empieza sin el segundo (PLAN_PANEL.md, 6 bis, punto 4)
+# Las tareas del SISTEMA (tareas.json) y las propias de ESTE códice (tareas_libro.json, si existe; p. ej. entrenar sus
+# modelos): un códice nuevo recibe el primero y empieza sin el segundo (PLAN_PANEL.md, 6 bis, punto 4)
 function leer_tareas_json(carpeta = @__DIR__)
     tareas = Any[JSON.parsefile(joinpath(carpeta, "tareas.json"))["tareas"]...]
     propio = joinpath(carpeta, "tareas_libro.json")

@@ -1,15 +1,15 @@
 #=
-actualizar_cursos.jl — el manifiesto del libro y el registro de los cursos que lo usan
+actualizar_cursos.jl — el manifiesto del códice y el registro de los cursos que lo usan
 (En Julia desde PLAN_SISTEMA_JULIA.md, F1: hace lo mismo que actualizar_cursos.py.)
 
-El libro es un recurso compartido; cada curso que lo usa es un ITINERARIO sobre él (Cursos/<id>/curso.json) con su
+El códice es un recurso compartido; cada curso que lo usa es un ITINERARIO sobre él (Cursos/<id>/curso.json) con su
 página (Cursos/<id>/index.html). Este programa:
 
-  1. escribe libro.json (raíz): el MANIFIESTO del libro, su «API» estática: título, edición, web, bloques y unidades
+  1. escribe libro.json (raíz): el MANIFIESTO del códice, su «API» estática: título, edición, web, bloques y unidades
      (con su página y su descripción) y dónde están el mapa de conceptos y el registro de cursos;
   2. valida cada Cursos/<id>/curso.json (campos obligatorios, unidades que existen) y escribe su copia
      Cursos/<id>/curso.js (las páginas abiertas como fichero no pueden leer un JSON con fetch);
-  3. escribe el REGISTRO Cursos/cursos.json (y cursos.js): los cursos que usan el libro.
+  3. escribe el REGISTRO Cursos/cursos.json (y cursos.js): los cursos que usan el códice.
 
     julia --project=Julia/Servidor herramientas/cursos/actualizar_cursos.jl
 
@@ -38,12 +38,12 @@ function escribir_json(raiz, ruta, datos, variable = nothing; tambien_json = tru
     end
 end
 
-"Las áreas del libro ([portal] area de libro.toml): una lista; un texto solo (como se escribía antes) vale por una."
+"Las áreas del códice ([portal] area de libro.toml): una lista; un texto solo (como se escribía antes) vale por una."
 areas(v) = v isa AbstractVector ? String[strip(string(x)) for x in v if !isempty(strip(string(x)))] :
            isempty(strip(string(v))) ? String[] : [String(strip(string(v)))]
 
 """
-Las cifras del libro, para su ficha: capítulos (unidades del mapa), conceptos, bloques ejecutables (las vallas
+Las cifras del códice, para su ficha: capítulos (unidades del mapa), conceptos, bloques ejecutables (las vallas
 `Julia live` de sus páginas), prácticas (ficheros .jl de la carpeta de prácticas) e imágenes registradas.
 """
 function cifras(raiz, mapa)
@@ -68,7 +68,7 @@ Escribe libro.json, la copia .js de cada curso y el registro de cursos; cuenta l
 """
 function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
     errores = String[]
-    # ── 1. El manifiesto del libro ──
+    # ── 1. El manifiesto del códice ──
     mapa = leer_json(joinpath(raiz, "Mapa", "conceptos.json"))
     c = configuracion_libro(raiz)
     d(s, k) = dato(c, s, k)
@@ -91,14 +91,14 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         "web" => d("web", "url"),
         "generado" => string(today()),
         "idioma" => string(dato(c, "libro", "idioma", "es")),
-        # (la FICHA del libro en el portal de libros —PLAN.md §3, fase 4—: lo que dice [portal] de libro.toml y sus cifras)
+        # (la FICHA del códice en el portal de códices —PLAN.md §3, fase 4—: lo que dice [portal] de libro.toml y sus cifras)
         "portal" => objeto("area" => areas(dato(c, "portal", "area", String[])),
                            "palabras" => String[string(x) for x in dato(c, "portal", "palabras", String[])],
                            "portada" => string(dato(c, "portal", "portada", ""))),
         "cifras" => cifras(raiz, mapa),
         "bloques" => mapa["bloques"],
         "unidades" => unidades,
-        # (solo los recursos que tiene ESTE libro: los demás, ni se nombran)
+        # (solo los recursos que tiene ESTE códice: los demás, ni se nombran)
         "recursos" => objeto([k => v for (k, v) in ("mapa_conceptos" => "Mapa/conceptos.json", "cursos" => "Cursos/cursos.json",
                                                     "ejercicios" => "Compl/Ejercicios/index.html",
                                                     "proyectos" => carpeta_relativa(raiz, "proyectos") * "/index.html",
@@ -128,7 +128,7 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
             push!(errores, "$f: el id (\"$(texto_python(get(cur, "id", nothing)))\") debe coincidir con el nombre de su carpeta (\"$carpeta\")")
         vistas = String[]
         for g in get(cur, "itinerario", []), u in get(g, "unidades", [])
-            u in ids || push!(errores, "$f: la unidad \"$u\" no existe en el libro (ver libro.json)")
+            u in ids || push!(errores, "$f: la unidad \"$u\" no existe en el códice (ver libro.json)")
             push!(vistas, u)
         end
         repetidas = sort(unique([u for u in vistas if count(==(u), vistas) > 1]))

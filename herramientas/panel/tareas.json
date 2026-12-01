@@ -1,5 +1,5 @@
 {
- "_comentario": "Las TAREAS del panel (PLAN_PANEL.md, fase 3): la lista CERRADA de lo único que el panel puede ejecutar. Antes estaban escritas como código en panel.jl; ahora son datos que panel.jl valida al arrancar (si algo no es válido, no arranca). programa: julia_libro (Julia con el entorno del libro) | julia_sistema (las herramientas del sistema, con su entorno, Julia/Servidor: PLAN_SISTEMA_JULIA.md) | julia_sin_inicio (sin startup.jl) | julia | git. script: ruta desde la raíz del libro. argumentos: en orden; una cadena es un argumento fijo; un objeto toma el valor de un parámetro: forma = posicional | opcion (prefijo + valor; con «lista», los elementos unidos con «unir») | bandera (si la casilla está marcada) | entorno (variable de entorno si la casilla está marcada) | pagina (una página con bloques ejecutables) | dinamico (paginas_desactualizadas, paginas_todas). patron: expresión regular que debe cumplir el valor (o cada elemento de la lista); obligatorio: no puede ir vacío; si_vacio: argumentos que se ponen si va vacío. llm: true si la tarea usa un modelo de lenguaje (en «Poner al día» va desmarcada y pide confirmación). poner_al_dia: false si no debe proponerse nunca para poner al día (publicar, comprobaciones, git…).",
+ "_comentario": "Las TAREAS del panel (PLAN_PANEL.md, fase 3): la lista CERRADA de lo único que el panel puede ejecutar. Antes estaban escritas como código en panel.jl; ahora son datos que panel.jl valida al arrancar (si algo no es válido, no arranca). programa: julia_libro (Julia con el entorno del códice) | julia_sistema (las herramientas del sistema, con su entorno, Julia/Servidor: PLAN_SISTEMA_JULIA.md) | julia_sin_inicio (sin startup.jl) | julia | git. script: ruta desde la raíz del códice. argumentos: en orden; una cadena es un argumento fijo; un objeto toma el valor de un parámetro: forma = posicional | opcion (prefijo + valor; con «lista», los elementos unidos con «unir») | bandera (si la casilla está marcada) | entorno (variable de entorno si la casilla está marcada) | pagina (una página con bloques ejecutables) | dinamico (paginas_desactualizadas, paginas_todas). patron: expresión regular que debe cumplir el valor (o cada elemento de la lista); obligatorio: no puede ir vacío; si_vacio: argumentos que se ponen si va vacío. llm: true si la tarea usa un modelo de lenguaje (en «Poner al día» va desmarcada y pide confirmación). poner_al_dia: false si no debe proponerse nunca para poner al día (publicar, comprobaciones, git…).",
  "tareas": [
   {
    "id": "salidas_pagina",
@@ -452,7 +452,7 @@
   {
    "id": "aplicar_configuracion",
    "seccion": "Cursos y libro",
-   "titulo": "Aplicar la configuración del libro",
+   "titulo": "Aplicar la configuración del códice",
    "cuando": "Tras cambiar libro.toml: escribe el título en md/tema.js y el título, el subtítulo y el autor en la portada (lo demás lee libro.toml solo).",
    "duracion": "un segundo",
    "parametros": [],
@@ -463,7 +463,7 @@
   {
    "id": "cursos",
    "seccion": "Cursos y libro",
-   "titulo": "Actualizar los cursos y el manifiesto del libro",
+   "titulo": "Actualizar los cursos y el manifiesto del códice",
    "cuando": "Tras editar un curso.json, o añadir o renombrar un tema (después del mapa).",
    "duracion": "un segundo",
    "parametros": [],
@@ -475,7 +475,7 @@
    "id": "nuevo_curso",
    "seccion": "Cursos y libro",
    "titulo": "Crear un curso nuevo",
-   "cuando": "Crea Cursos/<id>/ con un curso.json de ejemplo (con todo el libro) y su página. Después: edítalos y actualiza los cursos.",
+   "cuando": "Crea Cursos/<id>/ con un curso.json de ejemplo (con todo el códice) y su página. Después: edítalos y actualiza los cursos.",
    "duracion": "un segundo",
    "parametros": [
     {
@@ -536,7 +536,7 @@
   {
    "id": "publicar",
    "seccion": "Paquete de prácticas",
-   "titulo": "Preparar la publicación del libro (carpeta publicar/)",
+   "titulo": "Preparar la publicación del códice (carpeta publicar/)",
    "cuando": "Copia a publicar/ solo lo que está en git, sin lo que no es para la web (herramientas, exámenes, _antiguos, documentos de trabajo, entorno; nunca llm.toml), más descargas/. Avisa si hay cambios sin commit o si el paquete está desfasado (genéralo antes). Luego se sube el CONTENIDO de publicar/ al servidor web.",
    "duracion": "unos segundos (con zip, medio minuto)",
    "parametros": [
@@ -560,8 +560,8 @@
   {
    "id": "github_pages",
    "seccion": "Paquete de prácticas",
-   "titulo": "Publicar el libro en GitHub Pages",
-   "cuando": "Prepara publicar/ (como «Preparar la publicación») y sube su contenido a la rama gh-pages del repositorio del libro en GitHub (solo lo que ha cambiado). La web queda en https://<usuario>.github.io/<repositorio>/; la primera vez hay que activar GitHub Pages en el repositorio (lo dice al final, con el enlace).",
+   "titulo": "Publicar el códice en GitHub Pages",
+   "cuando": "Prepara publicar/ (como «Preparar la publicación») y sube su contenido a la rama gh-pages del repositorio del códice en GitHub (solo lo que ha cambiado). La web queda en https://<usuario>.github.io/<repositorio>/; la primera vez hay que activar GitHub Pages en el repositorio (lo dice al final, con el enlace).",
    "duracion": "de unos segundos a unos minutos (la primera vez lo sube todo)",
    "parametros": [],
    "programa": "julia_sistema",
@@ -572,8 +572,8 @@
   {
    "id": "usb",
    "seccion": "Paquete de prácticas",
-   "titulo": "Preparar el libro en un USB (con Julia portable)",
-   "cuando": "Para usar el libro en un ordenador ajeno (una sala de clase) sin instalar nada: el paquete de prácticas (con los servidores acompañantes), una copia de este Julia y todos los paquetes instalados y precompilados para cualquier procesador, con su arrancar.bat. Solo Windows. Mejor una carpeta FUERA de Nextcloud (ocupa unos gigas), que después se copia al USB. Necesita internet.",
+   "titulo": "Preparar el códice en un USB (con Julia portable)",
+   "cuando": "Para usar el códice en un ordenador ajeno (una sala de clase) sin instalar nada: el paquete de prácticas (con los servidores acompañantes), una copia de este Julia y todos los paquetes instalados y precompilados para cualquier procesador, con su arrancar.bat. Solo Windows. Mejor una carpeta FUERA de Nextcloud (ocupa unos gigas), que después se copia al USB. Necesita internet.",
    "duracion": "10–20 minutos",
    "parametros": [
     {
@@ -584,7 +584,7 @@
     {
      "nombre": "paginas",
      "tipo": "casilla",
-     "etiqueta": "con las páginas del libro (funciona sin internet)"
+     "etiqueta": "con las páginas del códice (funciona sin internet)"
     }
    ],
    "programa": "julia_sistema",

@@ -1,25 +1,25 @@
 #=
-devolver_al_sistema.jl — DEVOLVER AL REPOSITORIO DEL SISTEMA los arreglos del sistema hechos en un libro (lo contrario de
+devolver_al_sistema.jl — DEVOLVER AL REPOSITORIO DEL SISTEMA los arreglos del sistema hechos en un códice (lo contrario de
 actualizar_sistema.jl)
 
-    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del libro>            la LISTA
-    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del libro> --aplicar  y hacerlo
+    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del códice>            la LISTA
+    julia --project=Julia/Servidor herramientas/nuevo_libro/devolver_al_sistema.jl <carpeta del códice> --aplicar  y hacerlo
 
-Se ejecuta desde el REPOSITORIO DEL SISTEMA. Al trabajar en un libro a veces se arregla algo del sistema (una herramienta,
+Se ejecuta desde el REPOSITORIO DEL SISTEMA. Al trabajar en un códice a veces se arregla algo del sistema (una herramienta,
 un script de las páginas): esto lo trae aquí, para hacer el commit en el sistema y propagarlo luego a los demás libros
-con actualizar_sistema.jl. Usa el mismo registro que actualizar_sistema (herramientas/sistema_instalado.json del libro:
+con actualizar_sistema.jl. Usa el mismo registro que actualizar_sistema (herramientas/sistema_instalado.json del códice:
 la huella de cada fichero del sistema tal como lo recibió). Para cada fichero del sistema:
-  · el libro lo cambió y el sistema no          → se TRAE (con las líneas propias del libro —su título en md/tema.js…—
+  · el códice lo cambió y el sistema no          → se TRAE (con las líneas propias del códice —su título en md/tema.js…—
                                                    cambiadas por las del sistema)
-  · cambiaron los dos (o no hay registro)       → CONFLICTO: no se sobrescribe; la versión del libro se deja al lado,
+  · cambiaron los dos (o no hay registro)       → CONFLICTO: no se sobrescribe; la versión del códice se deja al lado,
                                                    como <fichero>.del-libro, para juntarlas a mano
-  · el sistema lo cambió y el libro no          → nada (eso lo lleva actualizar_sistema al libro)
-  · el libro lo cambió, pero ya no es sistema   → se avisa
-Los ficheros NUEVOS del libro dentro de las carpetas del sistema no se traen solos: se listan, y los que sean del sistema
-se copian a mano; los que sean del libro deberían estar en sus carpetas reservadas (md/libro/, herramientas/libro/), que
+  · el sistema lo cambió y el códice no          → nada (eso lo lleva actualizar_sistema al códice)
+  · el códice lo cambió, pero ya no es sistema   → se avisa
+Los ficheros NUEVOS del códice dentro de las carpetas del sistema no se traen solos: se listan, y los que sean del sistema
+se copian a mano; los que sean del códice deberían estar en sus carpetas reservadas (md/libro/, herramientas/libro/), que
 no se listan.
 Con --aplicar, el repositorio del sistema tiene que tener git y los ficheros que se escriben, ningún cambio sin guardar
-(así todo se puede deshacer); y en el libro se apunta en su registro que los ficheros traídos están al día.
+(así todo se puede deshacer); y en el códice se apunta en su registro que los ficheros traídos están al día.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
 isdefined(Main, :SistemaLibro) || Base.include(Main, joinpath(@__DIR__, "sistema_libro.jl"))
@@ -31,12 +31,12 @@ using Main.SistemaLibro
 using TOML
 
 const TIPOS = ["traer", "igual", "conflicto", "del_sistema", "ya_no", "nuevos"]
-const QUE = Dict("traer" => "Cambiados en el libro (no en el sistema): se traen",
-                 "conflicto" => "CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión del libro " *
+const QUE = Dict("traer" => "Cambiados en el códice (no en el sistema): se traen",
+                 "conflicto" => "CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión del códice " *
                                 "queda al lado, como <fichero>.del-libro",
-                 "del_sistema" => "Cambiados en el sistema (no en el libro): nada que traer (los lleva actualizar_sistema.jl)",
-                 "ya_no" => "Cambiados en el libro, pero ya no son del sistema: no se traen",
-                 "nuevos" => "Nuevos en el libro dentro de las carpetas del sistema: no se traen solos (si son del sistema, a mano)")
+                 "del_sistema" => "Cambiados en el sistema (no en el códice): nada que traer (los lleva actualizar_sistema.jl)",
+                 "ya_no" => "Cambiados en el códice, pero ya no son del sistema: no se traen",
+                 "nuevos" => "Nuevos en el códice dentro de las carpetas del sistema: no se traen solos (si son del sistema, a mano)")
 
 """
     ficheros_git(raiz) -> Vector{String}
@@ -54,8 +54,8 @@ end
 """
     texto_para_el_sistema(rel, libro, sistema, propias) -> Union{String, Nothing}
 
-El texto del fichero del libro tal como tiene que quedar en el sistema: con el fin de línea del sistema y, en los
-ficheros con líneas propias de cada libro (sistema.toml, [sistema.lineas_del_libro]), esas líneas cambiadas por las del
+El texto del fichero del códice tal como tiene que quedar en el sistema: con el fin de línea del sistema y, en los
+ficheros con líneas propias de cada códice (sistema.toml, [sistema.lineas_del_libro]), esas líneas cambiadas por las del
 sistema, en el mismo orden. `nothing` si no se puede (no hay las mismas líneas propias en los dos).
 """
 function texto_para_el_sistema(rel, libro, sistema, propias)
@@ -90,7 +90,7 @@ function plan(libro; raiz = RAIZ_SISTEMA)
     en_sistema = Set(sistema)
     for rel in sort(collect(union(en_sistema, keys(instalado))))
         t = huella_sistema(joinpath(libro, rel), rel, propias)
-        t === nothing && continue                                  # (el libro no lo tiene: lo pondrá actualizar_sistema)
+        t === nothing && continue                                  # (el códice no lo tiene: lo pondrá actualizar_sistema)
         o = rel in en_sistema ? huella_sistema(joinpath(raiz, rel), rel, propias) : nothing
         i = get(instalado, rel, nothing)
         if o === nothing
@@ -105,7 +105,7 @@ function plan(libro; raiz = RAIZ_SISTEMA)
             push!(p["conflicto"], rel)
         end
     end
-    # los nuevos del libro: en git, en las carpetas del sistema (incluir y no excluir), y ni en el sistema ni en el registro
+    # los nuevos del códice: en git, en las carpetas del sistema (incluir y no excluir), y ni en el sistema ni en el registro
     for rel in ficheros_git(libro)
         (rel in en_sistema || haskey(instalado, rel)) && continue
         casa_algun_comodin(rel, s["incluir"]) && !casa_algun_comodin(rel, get(s, "excluir", String[])) && push!(p["nuevos"], rel)
@@ -132,12 +132,12 @@ Cuenta en `io` lo que traería y, con `aplicar`, lo hace. Un ErrorLibro si no se
 function devolver(carpeta; aplicar::Bool = false, io = stdout, raiz = RAIZ_SISTEMA)
     libro = rstrip(abspath(carpeta), ['\\', '/'])
     lowercase(normpath(libro)) == lowercase(normpath(raiz)) &&
-        throw(ErrorLibro("Ese es el propio repositorio del sistema: se devuelve DESDE un libro, hacia aquí."))
-    isfile(joinpath(libro, "libro.toml")) || throw(ErrorLibro("$libro no parece un libro del sistema (no tiene libro.toml)."))
+        throw(ErrorLibro("Ese es el propio repositorio del sistema: se devuelve DESDE un códice, hacia aquí."))
+    isfile(joinpath(libro, "libro.toml")) || throw(ErrorLibro("$libro no parece un códice del sistema (no tiene libro.toml)."))
 
     p, con_registro = plan(libro; raiz)
     println(io, "Arreglos del sistema en $libro → sistema de $raiz")
-    con_registro || println(io, "  (ese libro no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)")
+    con_registro || println(io, "  (ese códice no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)")
     println(io, "  $(length(p["igual"])) ficheros iguales")
     for k in ("traer", "conflicto", "del_sistema", "ya_no", "nuevos")
         isempty(p[k]) && continue
@@ -147,7 +147,7 @@ function devolver(carpeta; aplicar::Bool = false, io = stdout, raiz = RAIZ_SISTE
     hay_algo = !isempty(p["traer"]) || !isempty(p["conflicto"])
     if !aplicar
         println(io, hay_algo ? "\nEs solo la LISTA. Para hacerlo, repite la orden con --aplicar." :
-                               "\nNada que traer: el libro no ha cambiado nada del sistema.")
+                               "\nNada que traer: el códice no ha cambiado nada del sistema.")
         return p
     end
     hay_algo || (println(io, "\nNada que traer."); return p)
@@ -175,8 +175,8 @@ function devolver(carpeta; aplicar::Bool = false, io = stdout, raiz = RAIZ_SISTE
     for rel in p["conflicto"]
         cp(joinpath(libro, rel), joinpath(raiz, rel * ".del-libro"); force = true)
     end
-    # en el registro del libro, los traídos cuentan ya como recibidos (si no, el próximo cambio del sistema en ellos
-    # saldría como conflicto al actualizar el libro)
+    # en el registro del códice, los traídos cuentan ya como recibidos (si no, el próximo cambio del sistema en ellos
+    # saldría como conflicto al actualizar el códice)
     if con_registro && !isempty(p["traer"])
         reg = leer_json(joinpath(libro, REGISTRO))
         for rel in p["traer"]
@@ -194,7 +194,7 @@ function main(args)
     posicionales = [a for a in args if !startswith(a, "--")]
     otras = [a for a in args if startswith(a, "--") && a != "--aplicar"]
     if length(posicionales) != 1 || !isempty(otras)
-        println(stderr, "uso: devolver_al_sistema.jl <carpeta del libro> [--aplicar]")
+        println(stderr, "uso: devolver_al_sistema.jl <carpeta del códice> [--aplicar]")
         return 2
     end
     try

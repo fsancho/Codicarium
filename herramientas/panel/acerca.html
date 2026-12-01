@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acerca de</title>
 <style>
-  /* ACERCA DE (menú «Ayuda»): el sistema que mantiene este libro, su versión aquí, el libro y las licencias */
+  /* ACERCA DE (menú «Ayuda»): el sistema que mantiene este códice, su versión aquí, el códice y las licencias */
   :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; }
@@ -35,27 +35,27 @@
   <p class="nombre" id="nombre"></p>
   <p>Un sistema para escribir y mantener <b>códices</b>, libros de ciencia que se recorren de muchas formas: capítulos en markdeep con bloques de código que el
   lector ejecuta, librerías y prácticas propias, un mapa de conceptos con sus requisitos, cursos como itinerarios sobre el
-  libro y este panel, que vigila que todo siga al día (y que nada de lo que propone un modelo de lenguaje se publique sin
+  códice y este panel, que vigila que todo siga al día (y que nada de lo que propone un modelo de lenguaje se publique sin
   tu revisión).</p>
 
-  <h2>En este libro</h2>
+  <h2>En este códice</h2>
   <dl id="datos"><dt>…</dt><dd></dd></dl>
   <p class="nota" id="version-nota"></p>
 
   <h2>Licencias</h2>
   <p>El sistema es software libre: su código, con licencia MIT. Lo que escribes con él es tuyo, con las licencias que
-  elijas en «Configuración» (las que dice el pie de cada página del libro). Usa, con sus propias licencias:</p>
+  elijas en «Configuración» (las que dice el pie de cada página del códice). Usa, con sus propias licencias:</p>
   <table>
     <tr><td><a href="https://casual-effects.com/markdeep/" target="_blank">Markdeep</a></td><td>Morgan McGuire. Licencia BSD 2-Clause. Dibuja las páginas en el navegador.</td></tr>
     <tr><td><a href="https://www.mathjax.org/" target="_blank">MathJax</a></td><td>Licencia Apache 2.0. Las fórmulas (lo carga markdeep).</td></tr>
     <tr><td><a href="https://plotly.com/javascript/" target="_blank">plotly.js</a></td><td>Licencia MIT. Las figuras interactivas de los bloques ejecutables.</td></tr>
     <tr><td><a href="https://js.cytoscape.org/" target="_blank">Cytoscape.js</a></td><td>Licencia MIT. El dibujo del mapa de conceptos.</td></tr>
-    <tr><td><a href="https://julialang.org/" target="_blank">Julia</a></td><td>Licencia MIT. El lenguaje del servidor del libro, del panel y de las herramientas.</td></tr>
+    <tr><td><a href="https://julialang.org/" target="_blank">Julia</a></td><td>Licencia MIT. El lenguaje del servidor del códice, del panel y de las herramientas.</td></tr>
     <tr><td>HTTP.jl, JSON.jl</td><td>Licencia MIT. Los paquetes de Julia del servidor y del panel.</td></tr>
   </table>
 
   <h2>Más</h2>
-  <p>Cómo se escribe un libro con el sistema: «Ayuda» → <a href="/libro/herramientas/tutorial/index.html" target="_blank">Tutorial</a>;
+  <p>Cómo se escribe un códice con el sistema: «Ayuda» → <a href="/libro/herramientas/tutorial/index.html" target="_blank">Tutorial</a>;
   las convenciones, en <code>herramientas/CONVENCIONES.md</code>; las órdenes de cada herramienta, en
   <code>herramientas/README.md</code>.</p>
 </main>
@@ -76,8 +76,8 @@ api('acerca').then(r => {
     fila('Carpeta', `<code>${esc(r.carpeta)}</code>`) +
     fila('Julia', esc(r.julia)) + fila('Panel', `puerto ${esc(r.puerto)}`);
   $('version-nota').textContent = r.repositorio_del_sistema
-    ? 'Este es el repositorio del propio sistema (con su libro de ejemplo): la versión es su último commit.'
-    : 'La versión es el commit del repositorio del sistema del que este libro recibió lo último («Mis libros» → «Poner al día el sistema»).';
+    ? 'Este es el repositorio del propio sistema (con su códice de ejemplo): la versión es su último commit.'
+    : 'La versión es el commit del repositorio del sistema del que este códice recibió lo último («Mis códices» → «Poner al día el sistema»).';
 });
 </script>
 </body>

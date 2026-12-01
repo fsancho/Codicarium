@@ -37,13 +37,13 @@ const ESQUEMA = [
         ("edicion", "texto", "Edición", "Para el manifiesto libro.json.", nothing)]),
     ("web", "Web", [
         ("url", "url", "Dónde se publica", "El paquete de prácticas abre esta web al arrancar el servidor.", URL),
-        ("publicar_en", "url", "Repositorio de la web (GitHub Pages)", "Si el repositorio del libro es PRIVADO (GitHub Pages pediría un plan de pago), la web se publica en ESTE otro repositorio de GitHub, público y solo para ella (p. ej. https://github.com/usuario/mi-libro-web): las fuentes siguen privadas. Vacío = en el propio repositorio del libro. Cambia la dirección de la web: ponla también en «Dónde se publica».", raw"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?(\.git)?/?$"),
-        ("origenes", "lista_url", "Orígenes permitidos", "Webs a las que el servidor del libro deja ejecutar código (además de él mismo), separadas por comas.", URL),
+        ("publicar_en", "url", "Repositorio de la web (GitHub Pages)", "Si el repositorio del códice es PRIVADO (GitHub Pages pediría un plan de pago), la web se publica en ESTE otro repositorio de GitHub, público y solo para ella (p. ej. https://github.com/usuario/mi-libro-web): las fuentes siguen privadas. Vacío = en el propio repositorio del códice. Cambia la dirección de la web: ponla también en «Dónde se publica».", raw"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?(\.git)?/?$"),
+        ("origenes", "lista_url", "Orígenes permitidos", "Webs a las que el servidor del códice deja ejecutar código (además de él mismo), separadas por comas.", URL),
         ("excluir", "lista", "Lo que no se publica", "Además de lo que nunca se publica (herramientas, notas de trabajo…): comodines desde la raíz, separados por comas.", raw"^[A-Za-z0-9_.*/ -]+$"),
-        ("scripts", "lista", "Scripts propios del libro", "Se cargan en TODAS las páginas, tras los del sistema (p. ej. los widgets de otro proyecto): rutas .js desde la raíz, separadas por comas. Después, «Aplicar la configuración del libro».", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.js$"),
-        ("estilos", "lista", "Estilos propios del libro", "Hojas de estilo que se cargan en TODAS las páginas, DESPUÉS de las del sistema: pueden cambiar sus variables (colores, anchos, letras) o cualquier regla. Rutas .css desde la raíz, en md/libro/ (la carpeta del libro que el sistema no toca), separadas por comas.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.css$")]),
+        ("scripts", "lista", "Scripts propios del códice", "Se cargan en TODAS las páginas, tras los del sistema (p. ej. los widgets de otro proyecto): rutas .js desde la raíz, separadas por comas. Después, «Aplicar la configuración del códice».", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.js$"),
+        ("estilos", "lista", "Estilos propios del códice", "Hojas de estilo que se cargan en TODAS las páginas, DESPUÉS de las del sistema: pueden cambiar sus variables (colores, anchos, letras) o cualquier regla. Rutas .css desde la raíz, en md/libro/ (la carpeta del códice que el sistema no toca), separadas por comas.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.css$")]),
     ("estilo", "Aspecto", [
-        ("acento", "texto", "Color de acento", "El de la barra superior, los títulos, los enlaces destacados, la portada y el mapa (p. ej. #1d3a5f, el del sistema). Vacío = el del sistema. Para cambiar más cosas, «Estilos propios del libro».", Aplicar.PATRON_COLOR),
+        ("acento", "texto", "Color de acento", "El de la barra superior, los títulos, los enlaces destacados, la portada y el mapa (p. ej. #1d3a5f, el del sistema). Vacío = el del sistema. Para cambiar más cosas, «Estilos propios del códice».", Aplicar.PATRON_COLOR),
         ("acento_suave", "texto", "Color de acento suave", "Líneas finas y bordes, del mismo tono. Vacío = el acento aclarado.", Aplicar.PATRON_COLOR)]),
     ("codigo", "Código", [
         ("lenguaje", "texto", "Lenguaje", "", raw"^[a-z]+$"),
@@ -56,11 +56,11 @@ const ESQUEMA = [
         ("pegamento", "modelo", "Textos de enlace", "De los itinerarios.", raw"^[A-Za-z0-9_.:/-]*$"),
         ("asistente", "modelo", "Asistente", "«Pregunta al libro» y «¿Por qué falla?» (la variable IAJ_ASISTENTE_MODELO manda).", raw"^[A-Za-z0-9_.:/-]*$")]),
     ("portal", "Ficha en el portal", [
-        ("area", "lista", "Áreas", "Las materias del libro, para agruparlo en el portal de libros: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave.", raw"^[^,\"\\]+$"),
+        ("area", "lista", "Áreas", "Las materias del códice, para agruparlo en el portal de códices: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave.", raw"^[^,\"\\]+$"),
         ("palabras", "lista", "Palabras clave", "Para buscarlo en el portal, separadas por comas.", raw"^[^,\"\\]+$"),
-        ("portada", "ruta", "Imagen de portada", "Una imagen del libro para su ficha (ruta desde la raíz, p. ej. img/portada.png). Vacío = sin imagen.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.(png|jpg|jpeg|webp|svg)$")]),
+        ("portada", "ruta", "Imagen de portada", "Una imagen del códice para su ficha (ruta desde la raíz, p. ej. img/portada.png). Vacío = sin imagen.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.(png|jpg|jpeg|webp|svg)$")]),
     ("asistente", "Asistente del lector", [
-        ("descripcion", "texto", "Cómo se presenta el libro", "«Eres el asistente del libro «<título>», <esto>.»", nothing),
+        ("descripcion", "texto", "Cómo se presenta el códice", "«Eres el asistente del libro «<título>», <esto>.»", nothing),
         ("lectores", "texto", "Sobre sus lectores", "Se añade a las instrucciones de «¿Por qué falla?».", nothing)]),
 ]
 
@@ -113,7 +113,7 @@ function escribir(raiz, cambios)
     fichero = joinpath(raiz, "libro.toml")
     # (como editar.py: se lee con los fines de línea convertidos a «\n», y así se escribe)
     texto = isfile(fichero) ? replace(read(fichero, String), "\r\n" => "\n", "\r" => "\n") :
-                              "# libro.toml — la configuración de este libro\n"
+                              "# libro.toml — la configuración de este códice\n"
     lineas = split(texto, '\n')
     for (seccion, valores) in cambios
         ini = findfirst(l -> strip(l) == "[$seccion]", lineas)

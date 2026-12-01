@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abriendo el panel…</title>
 <style>
-  /* ESPERANDO (biblioteca.jl, /esperando?id=…): lo que se ve mientras arranca el panel de un libro, en vez de una pestaña
+  /* ESPERANDO (biblioteca.jl, /esperando?id=…): lo que se ve mientras arranca el panel de un códice, en vez de una pestaña
      en blanco. Los PASOS son los que el panel anuncia en su salida (paso_arranque, en panel.jl); la última línea, la que
      ha escrito Julia; y, mientras tanto, consejos sobre el sistema. Cuando el panel responde, se va a él. */
   :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
@@ -61,7 +61,7 @@
     <p class="consejo" id="consejo"></p>
     <details><summary>Detalles (la salida del panel)</summary><pre id="salida">(todavía nada)</pre></details>
   </div>
-  <p style="font-size:.85em;color:#777;text-align:center">Esta pestaña se convertirá en el panel en cuanto esté listo. <a href="/">← Mis libros</a></p>
+  <p style="font-size:.85em;color:#777;text-align:center">Esta pestaña se convertirá en el panel en cuanto esté listo. <a href="/">← Mis códices</a></p>
 </main>
 <script>
 const CLAVE = '__CLAVE__';
@@ -73,10 +73,10 @@ const api = ruta => fetch(ruta, {headers: {'X-Biblioteca-Clave': CLAVE}}).then(r
 // rótulo]. El primero, arrancar Julia, empieza solo; el último anunciado es el que está en curso y los de antes, hechos.
 const PASOS = [
   [null, 'Arrancar Julia'],
-  ['Preparando el entorno de Julia del libro', 'Preparar el entorno de Julia del libro', true],    // (solo si el libro tiene Project.toml)
+  ['Preparando el entorno de Julia del códice', 'Preparar el entorno de Julia del códice', true],    // (solo si el códice tiene Project.toml)
   ['Preparando el entorno de Julia del panel', 'Preparar el entorno del panel'],
   ['Cargando HTTP y JSON', 'Cargar los paquetes (HTTP, JSON)'],
-  ['Leyendo la configuración del libro', 'Leer la configuración del libro'],
+  ['Leyendo la configuración del códice', 'Leer la configuración del códice'],
   ['Cargando las tareas', 'Cargar las tareas y las reglas del estado'],
   ['Cargando las herramientas', 'Cargar las herramientas'],
   ['Cargando el editor', 'Cargar el editor de capítulos'],
@@ -86,14 +86,14 @@ const PASOS = [
 // Mientras tanto, algo útil que leer (cambia cada pocos segundos)
 const CONSEJOS = [
   '<b>¿Por qué tarda?</b> La primera vez que se abre un panel, Julia compila su código. Las siguientes veces tarda mucho menos.',
-  'El panel vigila que todo lo que se deriva del libro (salidas de los bloques, mapa, portada, créditos…) siga al día con lo que escribes: mira la página <b>Estado</b>.',
+  'El panel vigila que todo lo que se deriva del códice (salidas de los bloques, mapa, portada, créditos…) siga al día con lo que escribes: mira la página <b>Estado</b>.',
   'Cada capítulo se escribe desde <b>Contenido</b>: el ✎ abre su texto con la vista al lado, o directamente sobre la página.',
   'Nada de lo que propone un modelo de lenguaje se publica sin pasar por <b>Revisiones</b>.',
   'Pasa el ratón (o el tabulador) por los iconos de la barra del panel para ver qué es cada zona.',
-  'Con <b>Ver ●</b> arrancas el servidor del libro y lo ves como el lector, con los bloques de código ejecutándose.',
-  '<b>Guardar versión…</b> hace una copia de todo el libro tal como está, a la que puedes volver desde el historial.',
-  'Cerrar la pestaña del panel no lo para: se cierra desde <b>Mis libros</b>.',
-  '¿No sabes qué puede llevar un capítulo? El libro de ejemplo tiene un apéndice, <b>Muestrario</b>, con un ejemplo de cada cosa.',
+  'Con <b>Ver ●</b> arrancas el servidor del códice y lo ves como el lector, con los bloques de código ejecutándose.',
+  '<b>Guardar versión…</b> hace una copia de todo el códice tal como está, a la que puedes volver desde el historial.',
+  'Cerrar la pestaña del panel no lo para: se cierra desde <b>Mis códices</b>.',
+  '¿No sabes qué puede llevar un capítulo? El códice de ejemplo tiene un apéndice, <b>Muestrario</b>, con un ejemplo de cada cosa.',
 ];
 let consejo = Math.floor(Math.random() * CONSEJOS.length);
 function cambiarConsejo() {
@@ -114,7 +114,7 @@ function pintar(r) {
   const vistos = r.pasos || [];
   const visto = p => p[0] === null || vistos.some(l => l.startsWith(p[0]));
   const ultimo = PASOS.reduce((k, p, i) => visto(p) ? i : k, -1);
-  const lista = PASOS.filter((p, i) => !(p[2] && !visto(p) && ultimo > i));   // (el entorno del libro, si no lo tiene)
+  const lista = PASOS.filter((p, i) => !(p[2] && !visto(p) && ultimo > i));   // (el entorno del códice, si no lo tiene)
   const actual = r.estado === 'abierto' ? lista.length : Math.max(0, lista.findIndex(p => p === PASOS[ultimo]));
   $('pasos').innerHTML = lista.map((p, i) => {
     const clase = i < actual ? 'hecho' : i === actual ? 'ahora' : '';
@@ -132,13 +132,13 @@ function pintar(r) {
   const quieto = Math.round((Date.now() - desdeCambio) / 1000);
   $('calma').hidden = !(r.estado === 'arrancando' && quieto > 25);
   $('calma').textContent = quieto > 180
-    ? `Lleva ${quieto} s sin escribir nada. Puede seguir compilando, pero si no avanza, mira los detalles o vuelve a «Mis libros» y ciérralo.`
+    ? `Lleva ${quieto} s sin escribir nada. Puede seguir compilando, pero si no avanza, mira los detalles o vuelve a «Mis códices» y ciérralo.`
     : `Sigue trabajando (lleva ${quieto} s compilando sin escribir nada: es normal la primera vez).`;
 }
 
 function consultar() {
   if (terminado) return;
-  if (!ID) { pintar({estado: 'creando'}); $('fase').textContent = 'Creando el libro…'; setTimeout(consultar, 1000); return; }
+  if (!ID) { pintar({estado: 'creando'}); $('fase').textContent = 'Creando el códice…'; setTimeout(consultar, 1000); return; }
   api('/api/panel?id=' + encodeURIComponent(ID)).then(r => {
     if (r.error) throw new Error(r.error);
     pintar(r);
@@ -152,18 +152,18 @@ function consultar() {
       terminado = true;
       $('titulo').textContent = 'El panel no ha podido arrancar';
       $('error').hidden = false;
-      $('error').textContent = 'Julia ha terminado con un error. Su salida está en los detalles; vuelve a «Mis libros» para intentarlo de nuevo.';
+      $('error').textContent = 'Julia ha terminado con un error. Su salida está en los detalles; vuelve a «Mis códices» para intentarlo de nuevo.';
       document.querySelector('details').open = true;
       return;
     }
     if (r.estado === 'parado' && ++sinArrancar > 15) {
       terminado = true;
       $('error').hidden = false;
-      $('error').textContent = 'El panel no está arrancando. Vuelve a «Mis libros» y pulsa «Abrir el panel».';
+      $('error').textContent = 'El panel no está arrancando. Vuelve a «Mis códices» y pulsa «Abrir el panel».';
       return;
     }
     setTimeout(consultar, 800);
-  }).catch(e => { $('ultima').textContent = 'No se puede consultar «Mis libros»: ' + e.message; setTimeout(consultar, 2000); });
+  }).catch(e => { $('ultima').textContent = 'No se puede consultar «Mis códices»: ' + e.message; setTimeout(consultar, 2000); });
 }
 consultar();
 </script>

@@ -6,7 +6,7 @@ daba falsos avisos: cambiar un comentario o un docstring no cambia lo que calcul
 
   - `huella_codigo(ficheros)`: una huella del CÓDIGO de unos ficheros de Julia, leído con el propio analizador de Julia
     (Meta.parseall), así que no cuentan los comentarios, los docstrings ni los números de línea;
-  - `librerias_de(texto)`: las librerías del libro que carga un texto con include("X.jl"), y las que estas cargan;
+  - `librerias_de(texto)`: las librerías del códice que carga un texto con include("X.jl"), y las que estas cargan;
   - un REGISTRO (herramientas/panel/huellas.json) con la huella del código cuando se rehízo cada cosa: lo apunta el panel
     al terminar bien la tarea que la rehace, o cuando el autor confirma que «sigue valiendo». Clave = «salidas:<página>»
     o «modelo:<nombre>».
@@ -141,5 +141,5 @@ end
 huella_registrada(clave) = get(get(leer_huellas(), clave, Dict()), "huella", nothing)
 
 # El código del que depende cada modelo entrenado: las librerías que declara la pieza «modelos» (MODELOS, en reglas.jl,
-# sale de piezas.json + piezas_libro.json: los modelos son propios de cada libro)
+# sale de piezas.json + piezas_libro.json: los modelos son propios de cada códice)
 codigo_modelo(m) = [joinpath(CARPETA_LIBRERIAS, f) for f in MODELOS[m].codigo]

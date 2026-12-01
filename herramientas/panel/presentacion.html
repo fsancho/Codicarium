@@ -8,7 +8,7 @@
 <script src="/guia.js"></script>
 <style>
   /* LA PRESENTACIÓN DEL SISTEMA (PLAN_PANEL.md, fase 8): el recorrido «Cómo funciona» como diapositivas, montadas con
-     los datos REALES del libro (sus piezas y su estado, su índice, sus cifras). Sirve para cualquier libro del sistema.
+     los datos REALES del códice (sus piezas y su estado, su índice, sus cifras). Sirve para cualquier códice del sistema.
      Teclas: → ← (o espacio, Re Pág, Av Pág), Inicio, Fin, F = pantalla completa. Se imprime una diapositiva por hoja. */
   :root { --acento: #1d3a5f; --gris: #6b7280; --borde: #d9dee6; --ok: #2e7d32; --ambar: #b7791f; --rojo: #c0392b;
           --fuente: #6b7280; --derivada: #3d6fa6; --llm: #6b55b0; --publicacion: #2f855a; }
@@ -68,7 +68,7 @@
 </style>
 </head>
 <body>
-<div id="cargando">Montando la presentación con los datos del libro…</div>
+<div id="cargando">Montando la presentación con los datos del códice…</div>
 <div id="escenario"></div>
 <div id="mandos">
   <button id="ant" title="Anterior (←)">←</button><span id="cuenta"></span><button id="sig" title="Siguiente (→)">→</button>
@@ -111,7 +111,7 @@ function esquema(ver) {
 }
 
 function montar() {
-  const titulo = LIBRO.titulo || 'El libro';
+  const titulo = LIBRO.titulo || 'El códice';
   const pie = `<div class="pie"><span>${esc(titulo)} · ${esc(new Date().toLocaleDateString('es-ES'))}</span></div>`;
   const capitulos = INDICE.partes.reduce((n, p) => n + p.capitulos.length, 0);
   const diapos = [];
@@ -121,9 +121,9 @@ function montar() {
     <h1>${esc(titulo)}</h1>
     ${LIBRO.subtitulo ? `<p class="sub">${esc(sinHtml(LIBRO.subtitulo))}</p>` : ''}
     <p class="autor">${esc(LIBRO.autor || '')}${LIBRO.afiliacion ? ' · ' + esc(LIBRO.afiliacion) : ''}</p>${pie}</section>`);
-  // 2. El libro en cifras
+  // 2. El códice en cifras
   const cifra = (n, que) => `<div class="cifra"><b>${n}</b><span>${que}</span></div>`;
-  diapos.push(`<section class="diapo"><h2>El libro, en cifras</h2>
+  diapos.push(`<section class="diapo"><h2>El códice, en cifras</h2>
     <div class="cifras">
       ${cifra(INDICE.partes.length, 'partes')}${cifra(capitulos, 'capítulos')}
       ${cifra(E.paginas.length, 'páginas con código que se ejecuta')}${cifra(E.cursos.length, 'cursos que lo usan')}
@@ -146,8 +146,8 @@ function montar() {
 </p>
     ${esquema(null)}${pie}</section>`);
   // 5. Pruébalo
-  diapos.push(`<section class="diapo"><h2>Pruébalo con un libro de ejemplo</h2>
-    <p class="texto">Un libro nuevo, con dos capítulos, una librería y un pequeño mapa de conceptos, en una carpeta vacía:</p>
+  diapos.push(`<section class="diapo"><h2>Pruébalo con un códice de ejemplo</h2>
+    <p class="texto">Un códice nuevo, con dos capítulos, una librería y un pequeño mapa de conceptos, en una carpeta vacía:</p>
     <pre class="orden">julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl ../MiLibro --titulo "Mi libro" --autor "Yo" --ejemplo
 cd ../MiLibro
 julia --project=. -e "using Pkg; Pkg.instantiate()"
@@ -155,7 +155,7 @@ julia herramientas/panel/panel.jl</pre>
     <ul class="lista-final">
       <li>El panel abre en «Estado»: «⟳ Poner al día» genera todo lo que se deriva del texto.</li>
       <li>El tutorial, paso a paso: <code>herramientas/tutorial/index.html</code> (en el panel: Ayuda ▾ → Tutorial).</li>
-      <li>Lo propio de cada libro está en <code>libro.toml</code> y <code>Temas/indice.json</code>; el sistema, en <code>sistema.toml</code>.</li>
+      <li>Lo propio de cada códice está en <code>libro.toml</code> y <code>Temas/indice.json</code>; el sistema, en <code>sistema.toml</code>.</li>
     </ul>${pie}</section>`);
   $('escenario').innerHTML = diapos.join('');
   $('cargando').remove();
@@ -192,7 +192,7 @@ Promise.all([api('piezas_estado'), api('configuracion'), api('indice'), api('est
   PIEZAS = pe.piezas; ESTADOS = pe.estados;
   LIBRO = (conf.libro && conf.libro.valores && conf.libro.valores.libro) || {};
   INDICE = ind.indice || {partes: []}; E = est; PLAN = plan;
-  document.title = 'Presentación · ' + (LIBRO.titulo || 'el libro');
+  document.title = 'Presentación · ' + (LIBRO.titulo || 'el códice');
   montar();
   ir((parseInt(location.hash.slice(1)) || 1) - 1);
 }).catch(err => { $('cargando').textContent = 'No se ha podido montar la presentación: ' + err; });

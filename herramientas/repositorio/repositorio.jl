@@ -136,7 +136,7 @@ function estado(raiz = RAIZ_SISTEMA; red::Bool = false)
     c = cuentas(raiz)
     rama = git_ok(raiz, "rev-parse", "--abbrev-ref", "HEAD")
     _, ultimo = git(raiz, "log", "-1", "--date=format:%d-%m-%Y %H:%M", "--format=%h|%cd|%s")
-    if count(==('|'), ultimo) >= 2                          # (el resumen, cortado: los mensajes de este libro son largos)
+    if count(==('|'), ultimo) >= 2                          # (el resumen, cortado: los mensajes de este códice son largos)
         h, fecha, asunto = split(ultimo, '|'; limit = 3)
         ultimo = "$h · $fecha · " * (length(asunto) > 140 ? first(asunto, 140) * "…" : asunto)
     end
@@ -217,12 +217,12 @@ end
 
 # ── VERSIONES (el editor del panel, «Guardar versión»): un commit en este ordenador, sin subir nada, para quien no sabe
 #    de git; y el historial de un fichero, para volver a una versión anterior ──
-"Si git no sabe quién es el autor (user.name / user.email), los del libro (libro.toml), para que el commit no falle."
+"Si git no sabe quién es el autor (user.name / user.email), los del códice (libro.toml), para que el commit no falle."
 function identidad(raiz)
     tiene(clave) = git(raiz, "config", clave)[1] == 0
     tiene("user.name") && tiene("user.email") && return String[]
     autor = string(dato(configuracion_libro(raiz), "libro", "autor", ""))
-    isempty(strip(autor)) && (autor = "Autor del libro")
+    isempty(strip(autor)) && (autor = "Autor del códice")
     return ["-c", "user.name=$autor", "-c", "user.email=autor@libro.local"]
 end
 
@@ -234,7 +234,7 @@ function guardar_version(raiz, mensaje)
     mensaje = String(strip(texto_python(mensaje)))
     isempty(mensaje) && throw(ErrorRepositorio("escribe qué has cambiado (unas palabras bastan)"))
     length(mensaje) > 5000 && throw(ErrorRepositorio("el mensaje es demasiado largo"))
-    isdir(joinpath(raiz, ".git")) || throw(ErrorRepositorio("este libro no tiene control de versiones (git): no se pueden guardar versiones"))
+    isdir(joinpath(raiz, ".git")) || throw(ErrorRepositorio("este códice no tiene control de versiones (git): no se pueden guardar versiones"))
     lista = ficheros(raiz)
     isempty(lista) && throw(ErrorRepositorio("no hay nada nuevo que guardar: la última versión ya lo tiene todo"))
     bloqueos, _ = revisar(raiz, lista)
@@ -268,7 +268,7 @@ function version(raiz, ruta, commit)
 end
 
 """
-CONECTAR el libro con un repositorio remoto vacío (p. ej. uno recién creado en github.com/new), sin terminal: lo pone
+CONECTAR el códice con un repositorio remoto vacío (p. ej. uno recién creado en github.com/new), sin terminal: lo pone
 como `origin` y sube la rama actual (`push -u`). Si la subida falla (sin permiso, sin red, el repositorio no está vacío),
 quita el remoto para poder volver a intentarlo, y lo dice.
 """
@@ -276,9 +276,9 @@ function conectar(raiz, url)
     url = String(strip(texto_python(url)))
     occursin(r"^(https://[\w.\-]+/[\w.\-]+/[\w.\-]+?(\.git)?/?|git@[\w.\-]+:[\w.\-]+/[\w.\-]+?(\.git)?)$", url) ||
         throw(ErrorRepositorio("eso no parece la dirección de un repositorio (p. ej. https://github.com/usuario/mi-libro.git)"))
-    isdir(joinpath(raiz, ".git")) || throw(ErrorRepositorio("este libro no tiene control de versiones (git)"))
+    isdir(joinpath(raiz, ".git")) || throw(ErrorRepositorio("este códice no tiene control de versiones (git)"))
     git(raiz, "config", "--get", "remote.origin.url")[1] == 0 &&
-        throw(ErrorRepositorio("el libro ya está conectado a un repositorio remoto (origin)"))
+        throw(ErrorRepositorio("el códice ya está conectado a un repositorio remoto (origin)"))
     git(raiz, "rev-parse", "HEAD")[1] == 0 || throw(ErrorRepositorio("guarda antes una primera versión: no hay nada que subir"))
     rama = git_ok(raiz, "rev-parse", "--abbrev-ref", "HEAD")
     git_ok(raiz, "remote", "add", "origin", url)

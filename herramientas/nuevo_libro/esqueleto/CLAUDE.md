@@ -7,12 +7,12 @@ actualiza con el sistema:
 
 @herramientas/CONVENCIONES.md
 
-Lo de abajo es lo PROPIO de este libro: complétalo y mantenlo al día. Si algo de aquí contradice las convenciones
+Lo de abajo es lo PROPIO de este códice: complétalo y mantenlo al día. Si algo de aquí contradice las convenciones
 generales, manda lo de aquí.
 
-## El libro
+## El códice
 
-- Tema y público: (qué cuenta el libro, para quién, en qué asignaturas se usa)
+- Tema y público: (qué cuenta el códice, para quién, en qué asignaturas se usa)
 - Idioma de trabajo: español (textos, comentarios y nombres nuevos)
 - Configuración: `libro.toml` (título, autor, web, carpetas del código: librerías en `{{librerias}}`, prácticas en
   `{{practicas}}`); se edita en el panel, página «Configuración».

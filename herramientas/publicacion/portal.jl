@@ -1,14 +1,14 @@
 #=
 portal.jl — EL LIBRO Y EL PORTAL DE LIBROS (página «Publicar» del panel; PLAN.md §3, fase 4).
 
-    julia --project=Julia/Servidor herramientas/publicacion/portal.jl          JSON: el estado del libro respecto al portal
+    julia --project=Julia/Servidor herramientas/publicacion/portal.jl          JSON: el estado del códice respecto al portal
 
-El portal es una web estática que reúne los libros hechos con el sistema (la genera portal/generar.jl, en el
+El portal es una web estática que reúne los códices hechos con el sistema (la genera portal/generar.jl, en el
 repositorio del sistema). No tiene cuentas ni recibe ficheros: es una LISTA de las direcciones de las fichas de los
-libros (el libro.json que cada libro publica con su web), que el portal lee cada día. «Publicar en el portal» es, por
-tanto: 1) publicar el libro (GitHub Pages o un servidor propio), con lo que su ficha queda en internet; 2) pedir una
+códices (el libro.json que cada códice publica con su web), que el portal lee cada día. «Publicar en el portal» es, por
+tanto: 1) publicar el códice (GitHub Pages o un servidor propio), con lo que su ficha queda en internet; 2) pedir una
 vez que se añada a la lista, con una solicitud en el repositorio del sistema (un formulario de GitHub ya relleno).
-Después, la ficha se pone al día sola cada vez que el libro se publica.
+Después, la ficha se pone al día sola cada vez que el códice se publica.
 
 Dónde están el portal y su repositorio: en `sistema.toml`, sección [portal] (`web`, `repositorio`), que viaja con el
 sistema. Desde el panel: `PortalLibros.estado(raiz)` → {portal, repositorio, web, ficha, ficha_ok, en_portal, pedir, …}.
@@ -48,7 +48,7 @@ function estado(raiz = RAIZ_SISTEMA)
     r = objeto("portal" => portal, "repositorio" => repo)
     isempty(portal) && return (r["problema"] = "sin_portal"; r)
     PaginasGitHub.es_sistema(raiz) && return (r["problema"] = "es_sistema"; r)      # (su web ES el portal)
-    # La web del libro: la de libro.toml o, si no la dice, la de GitHub Pages si ya se ha publicado allí
+    # La web del códice: la de libro.toml o, si no la dice, la de GitHub Pages si ya se ha publicado allí
     web = string(dato(configuracion_libro(raiz), "web", "url", ""))
     if isempty(web)
         g = try PaginasGitHub.estado(raiz) catch; Dict() end

@@ -4,10 +4,10 @@ no maneja carpetas a mano. Un capítulo es una carpeta de Temas/ con su index.ht
 carpeta del MISMO nombre dentro de la de prácticas de libro.toml).
 
   · NUEVO: la carpeta (un nombre sin espacios ni tildes, propuesto desde el título), su index.html con la cabecera de los
-    demás capítulos del libro, el título y un esqueleto (y «## Referencias»), y su sitio al final de una parte del índice.
+    demás capítulos del códice, el título y un esqueleto (y «## Referencias»), y su sitio al final de una parte del índice.
   · RENOMBRAR LA CARPETA (el título se cambia en el índice y en el propio capítulo; la carpeta es la dirección de la
     página): primero un PLAN (qué ficheros cambian y cuántas veces) y, con `aplicar`, se hace: en todos los ficheros de
-    texto del libro, las rutas con la carpeta (Temas/<a>/, ../<a>/, <prácticas>/<a>/ y «"carpeta": "<a>"» del índice) y
+    texto del códice, las rutas con la carpeta (Temas/<a>/, ../<a>/, <prácticas>/<a>/ y «"carpeta": "<a>"» del índice) y
     después se mueven las carpetas del capítulo y de sus prácticas. Los títulos y el texto no se tocan.
   · RETIRAR: lo saca del índice y mueve su carpeta (y la de sus prácticas) a _antiguos/ (CONVENCIONES §8: no se borra
     nada); dice qué capítulos lo enlazan, para arreglarlos.
@@ -53,7 +53,7 @@ function carpeta_para(titulo)
     return occursin(r"^[A-Za-z]", c) ? first(c, 60) : "Cap_" * first(c, 56)
 end
 
-"La cabecera técnica de un capítulo de este libro: la de uno que ya exista o, si no hay, la de libro.toml."
+"La cabecera técnica de un capítulo de este códice: la de uno que ya exista o, si no hay, la de libro.toml."
 function cabecera(raiz)
     for c in sort(readdir(temas(raiz)))
         p = joinpath(temas(raiz, c), "index.html")
@@ -101,9 +101,9 @@ const TEXTO = Set([".html", ".htm", ".md", ".json", ".js", ".jl", ".toml", ".css
 const FUERA = ("_antiguos", ".git", "publicar", "node_modules", "descargas", "archivar")
 
 """
-Los ficheros de texto del CONTENIDO del libro donde buscar las rutas: ni _antiguos, .git, publicar…, ni los del SISTEMA
-(sistema.toml: incluir menos excluir; p. ej. el libro de ejemplo de herramientas/nuevo_libro/ o el registro de lo
-instalado, que no son de este libro y no se tocan).
+Los ficheros de texto del CONTENIDO del códice donde buscar las rutas: ni _antiguos, .git, publicar…, ni los del SISTEMA
+(sistema.toml: incluir menos excluir; p. ej. el códice de ejemplo de herramientas/nuevo_libro/ o el registro de lo
+instalado, que no son de este códice y no se tocan).
 """
 function ficheros_texto(raiz)
     st = joinpath(raiz, "sistema.toml")

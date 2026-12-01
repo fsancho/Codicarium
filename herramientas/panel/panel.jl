@@ -1,5 +1,5 @@
 #=
-panel.jl — el PANEL DE MANTENIMIENTO del libro (solo para la copia del autor)
+panel.jl — el PANEL DE MANTENIMIENTO del códice (solo para la copia del autor)
 
     julia herramientas/panel/panel.jl          (puerto 8200; abre el navegador)
     julia herramientas/panel/panel.jl 8300     (otro puerto)
@@ -13,12 +13,12 @@ Seguridad: solo escucha en 127.0.0.1, solo acepta peticiones dirigidas a esa
 dirección, solo ejecuta las tareas de la lista TAREAS (con sus parámetros
 validados: nunca un comando libre) y cada petición a la API lleva una clave
 aleatoria que se genera al arrancar y que solo conoce la página del panel.
-Usa el entorno del servidor del libro (Julia/Servidor: HTTP y JSON).
+Usa el entorno del servidor del códice (Julia/Servidor: HTTP y JSON).
 =#
 
 import Pkg
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
-# Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera de «Mis libros» (biblioteca/esperando.html) para
+# Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera de «Mis códices» (biblioteca/esperando.html) para
 # decir qué está haciendo el panel mientras arranca (la primera vez, Julia compila todo y tarda)
 paso_arranque(texto) = (println("· ", texto); flush(stdout))
 paso_arranque("Preparando el entorno de Julia del panel…")
@@ -26,11 +26,11 @@ Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
 Pkg.instantiate()
 paso_arranque("Cargando HTTP y JSON…")
 using HTTP, JSON, Random, Dates
-paso_arranque("Leyendo la configuración del libro…")
+paso_arranque("Leyendo la configuración del códice…")
 include(joinpath(RAIZ, "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml (fase 6 bis)
 include(joinpath(@__DIR__, "huellas.jl"))      # huellas del código (sin comentarios) y su registro: PLAN_PANEL.md, fase 2
 
-# ── Los puertos: con varios libros en este ordenador, cada panel (y cada servidor del libro) en uno libre ──
+# ── Los puertos: con varios códices en este ordenador, cada panel (y cada servidor del códice) en uno libre ──
 import Sockets
 const ID_LIBRO = identificador_libro(RAIZ)     # (configuracion.jl: lo dan también /quien y el /api/salud del servidor)
 const PUERTOS_PANEL = 8200:8219
@@ -55,7 +55,7 @@ function preguntar_puerto(p, ruta)
         nothing
     end
 end
-"El puerto de los de `puertos` en que ya responde algo de ESTE libro (`ruta` → `libro` = ID_LIBRO), o `nothing`."
+"El puerto de los de `puertos` en que ya responde algo de ESTE códice (`ruta` → `libro` = ID_LIBRO), o `nothing`."
 function del_libro(puertos, ruta)
     for p in puertos
         puerto_libre(p) && continue
@@ -73,14 +73,14 @@ function primero_libre(puertos)
     return first(puertos)
 end
 
-# El del panel: el que se pida (panel.jl 8300); si no, el del panel de este libro que ya esté abierto (se abre ese) o el
-# primero libre desde 8200 (el panel de otro libro, abierto en otro puerto, no se toca)
+# El del panel: el que se pida (panel.jl 8300); si no, el del panel de este códice que ya esté abierto (se abre ese) o el
+# primero libre desde 8200 (el panel de otro códice, abierto en otro puerto, no se toca)
 const PUERTO = !isempty(ARGS) ? parse(Int, ARGS[1]) : something(del_libro(PUERTOS_PANEL, "/quien"), primero_libre(PUERTOS_PANEL))
 const CLAVE = randstring(32)
 const JULIA = Base.julia_cmd()
 
 # ── Utilidades de ficheros ─────────────────────────────────────────────────────
-const EXCLUIR = ("_antiguos", "archivar", "examenes", ".git", "descargas", "publicar", "node_modules", "nuevo_libro")   # (publicar: la copia para la web; nuevo_libro: el esqueleto y el ejemplo de un libro nuevo)
+const EXCLUIR = ("_antiguos", "archivar", "examenes", ".git", "descargas", "publicar", "node_modules", "nuevo_libro")   # (publicar: la copia para la web; nuevo_libro: el esqueleto y el ejemplo de un códice nuevo)
 rel(p) = replace(relpath(p, RAIZ), '\\' => '/')
 function ficheros(carpeta, pred)
     r = String[]
@@ -294,7 +294,7 @@ function estado()
                                    joinpath(homedir(), ".iajulia", "llm.toml")] if isfile(p)]
     git = try
         cambios = count(!isempty, split(read(Cmd(`git status --porcelain`; dir = RAIZ), String), '\n'))
-        # (frente a la rama remota que sigue la actual; un libro recién creado puede no tener ninguna)
+        # (frente a la rama remota que sigue la actual; un códice recién creado puede no tener ninguna)
         rango = "@{u}...HEAD"
         cuenta = try
             split(strip(read(pipeline(Cmd(`git rev-list --left-right --count $rango`; dir = RAIZ); stderr = devnull), String)))
@@ -318,7 +318,7 @@ function estado()
         "cursos" => cursos,
         "libro" => avisos(!isfile(libro) || mtime(conceptos_json) > mtime(libro) || mtime(portada) > mtime(libro),
                           "el mapa o la portada son más recientes que libro.json"),
-        # (sin_web: sin la web del libro en libro.toml no se puede hacer el paquete; reglas.jl lo dice en vez de lanzarlo)
+        # (sin_web: sin la web del códice en libro.toml no se puede hacer el paquete; reglas.jl lo dice en vez de lanzarlo)
         "paquete" => let sin_web = isempty(strip(string(dato(configuracion_libro(RAIZ), "web", "url", ""))))
                          isfile(version) ? Dict("fecha" => fecha(mtime(version)), "sin_web" => sin_web,
                                                 "aviso" => avisos(mas_reciente(julia_dist) > mtime(version),
@@ -367,10 +367,10 @@ end
 
 # Las tareas están en tareas.json (DATOS, validados al arrancar: si algo no es válido, el panel no arranca); tareas.jl es
 # su intérprete (PLAN_PANEL.md, fase 3). La lista sigue siendo cerrada: es lo único que el panel puede ejecutar
-paso_arranque("Cargando las tareas y las reglas del estado del libro…")
+paso_arranque("Cargando las tareas y las reglas del estado del códice…")
 include(joinpath(@__DIR__, "tareas.jl"))
 const TAREAS = cargar_tareas()
-# El estado de cada pieza del libro, según las reglas declaradas en piezas.json (reglas.jl; validadas al arrancar)
+# El estado de cada pieza del códice, según las reglas declaradas en piezas.json (reglas.jl; validadas al arrancar)
 include(joinpath(@__DIR__, "reglas.jl"))
 validar_piezas()
 # La bandeja de revisión (todo lo pendiente, en una cola; usa las funciones de guardar de cada editor)
@@ -424,11 +424,11 @@ function informe(desde::Int)
                 "segundos" => round(Int, (e.fin > 0 ? e.fin : time()) - e.inicio))
 end
 
-# ── El servidor del libro (Julia/Servidor/arrancar.jl), lanzado desde el panel ──
-# Para ver el libro con sus bloques ejecutables mientras se mantiene, sin otra ventana: el panel lo arranca como proceso
+# ── El servidor del códice (Julia/Servidor/arrancar.jl), lanzado desde el panel ──
+# Para ver el códice con sus bloques ejecutables mientras se mantiene, sin otra ventana: el panel lo arranca como proceso
 # hijo (IAJ_PANEL=1, sin navegador), lo para con orden escribiendo una línea en su entrada (arrancar.jl) y, si el panel
-# se cierra, se para con él. PUERTO: el primero libre desde 8100 (con varios libros, cada uno en el suyo; los servidores
-# dicen de qué libro son en /api/salud). Si ya hay uno de ESTE libro arrancado fuera del panel, se usa ese (no se puede
+# se cierra, se para con él. PUERTO: el primero libre desde 8100 (con varios códices, cada uno en el suyo; los servidores
+# dicen de qué libro son en /api/salud). Si ya hay uno de ESTE códice arrancado fuera del panel, se usa ese (no se puede
 # parar desde aquí). IAJ_PUERTO_LIBRO fija el puerto.
 const PUERTO_FIJO_LIBRO = haskey(ENV, "IAJ_PUERTO_LIBRO") ? parse(Int, ENV["IAJ_PUERTO_LIBRO"]) : nothing
 mutable struct ServidorHijo
@@ -440,7 +440,7 @@ end
 const LIBRO = Ref{Union{ServidorHijo, Nothing}}(nothing)
 libro_propio() = LIBRO[] !== nothing && process_running(LIBRO[].proceso)
 
-"""El puerto del servidor de este libro: el del que arrancó el panel o, si no, el de uno de este libro que ya esté en
+"""El puerto del servidor de este códice: el del que arrancó el panel o, si no, el de uno de este códice que ya esté en
 marcha (buscado entre 8100 y 8119; solo se pregunta en los puertos ocupados), o `nothing`."""
 function puerto_libro()
     libro_propio() && return LIBRO[].puerto
@@ -448,7 +448,7 @@ function puerto_libro()
     return del_libro(PUERTOS_LIBRO, "/api/salud")
 end
 
-"Lo que responde el servidor del libro a /api/salud, o `nothing` si no está en marcha."
+"Lo que responde el servidor del códice a /api/salud, o `nothing` si no está en marcha."
 function salud_libro(p = puerto_libro())
     p === nothing && return nothing
     s = preguntar_puerto(p, "/api/salud")
@@ -476,9 +476,9 @@ end
 
 function arrancar_libro()
     libro_propio() && return estado_libro()
-    salud_libro() === nothing || error("ya hay un servidor de este libro en marcha, arrancado fuera del panel: se usa ese")
+    salud_libro() === nothing || error("ya hay un servidor de este códice en marcha, arrancado fuera del panel: se usa ese")
     puerto = something(PUERTO_FIJO_LIBRO, primero_libre(PUERTOS_LIBRO))
-    puerto_libre(puerto) || error("el puerto $puerto está ocupado (por otro programa o el servidor de otro libro)")
+    puerto_libre(puerto) || error("el puerto $puerto está ocupado (por otro programa o el servidor de otro códice)")
     log = tempname() * ".log"
     salida = open(log, "w")
     entorno = merge(Dict(ENV), Dict("IAJ_PANEL" => "1", "IAJ_NO_NAVEGADOR" => "1", "GKSwstype" => "nul"))
@@ -504,8 +504,8 @@ function arrancar_libro()
 end
 
 function parar_libro()
-    libro_propio() || error(salud_libro() === nothing ? "el servidor del libro no está en marcha" :
-                            "el servidor del libro se arrancó fuera del panel: páralo en su ventana")
+    libro_propio() || error(salud_libro() === nothing ? "el servidor del códice no está en marcha" :
+                            "el servidor del códice se arrancó fuera del panel: páralo en su ventana")
     p = LIBRO[].proceso
     try println(p, "parar"); flush(p) catch end
     for _ in 1:150                      # hasta 15 s para que cierre con orden (con su proceso de trabajo)
@@ -521,7 +521,7 @@ reiniciar_libro() = (libro_propio() && parar_libro(); arrancar_libro())
 # Al cerrar el panel, se para también el servidor que arrancó (si no, se para solo al acabarse su entrada)
 atexit(() -> libro_propio() && try parar_libro() catch end)
 
-# ── Abrir un fichero del libro (en VS Code o con el programa del sistema) ───────
+# ── Abrir un fichero del códice (en VS Code o con el programa del sistema) ───────
 function abrir(ruta, con)
     p = normpath(joinpath(RAIZ, ruta))
     (startswith(p, RAIZ) && ispath(p)) || error("ruta no válida")
@@ -702,8 +702,8 @@ function datos_resumenes()
     return Dict("resumenes" => lista, "faltan" => faltan, "necesarios" => length(necesarios))
 end
 
-# El libro, en SOLO LECTURA, para abrir desde el panel el mapa y los cursos de los itinerarios
-# (/libro/Mapa/curso.html#o=…). Solo ficheros web de la carpeta del libro; nunca llm.toml ni nada
+# El códice, en SOLO LECTURA, para abrir desde el panel el mapa y los cursos de los itinerarios
+# (/libro/Mapa/curso.html#o=…). Solo ficheros web de la carpeta del códice; nunca llm.toml ni nada
 # de fuera (la ruta se normaliza y tiene que quedar dentro).
 const TIPOS_LIBRO = Dict(".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8",
                          ".css" => "text/css; charset=utf-8", ".json" => "application/json; charset=utf-8",
@@ -721,7 +721,7 @@ function fichero_libro(ruta)
 end
 
 # ── Las herramientas del sistema ya escritas en Julia (PLAN_SISTEMA_JULIA.md): se cargan UNA vez y se llaman en este
-# proceso, sin arrancar nada. Configuración (libro.toml y llm.toml, que NUNCA devuelve la clave), índice del libro y
+# proceso, sin arrancar nada. Configuración (libro.toml y llm.toml, que NUNCA devuelve la clave), índice del códice y
 # cursos. Un error de una herramienta llega a la página como su mensaje, igual que antes el de Python.
 paso_arranque("Cargando las herramientas (configuración, mapa, cursos, imágenes, publicación…)…")
 for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl", "configuracion/llm.jl",
@@ -745,8 +745,8 @@ guardar_curso(curso) = herramienta(() -> EditarCurso.guardar(RAIZ, curso))
 # El repositorio (commit + push y «traer lo del otro ordenador»): herramientas/repositorio/repositorio.jl, en este proceso
 include(joinpath(RAIZ, "herramientas", "repositorio", "repositorio.jl"))
 
-# ── «ACERCA DE» (menú «Ayuda»): el sistema que mantiene el libro (su nombre, de sistema.toml), qué versión tiene este
-#    libro (herramientas/sistema_instalado.json, que escriben nuevo_libro y actualizar_sistema), el libro y sus licencias ──
+# ── «ACERCA DE» (menú «Ayuda»): el sistema que mantiene el códice (su nombre, de sistema.toml), qué versión tiene este
+#    libro (herramientas/sistema_instalado.json, que escriben nuevo_libro y actualizar_sistema), el códice y sus licencias ──
 function acerca()
     conf = configuracion_libro(RAIZ)
     toml = joinpath(RAIZ, "sistema.toml")
@@ -767,7 +767,7 @@ end
 # ── EL EDITOR DE CAPÍTULOS (página «Escribir»; PLAN.md §3, fase 2): herramientas/editor/editor.jl, en este proceso ──
 paso_arranque("Cargando el editor de capítulos…")
 include(joinpath(RAIZ, "herramientas", "editor", "editor.jl"))
-# La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html, que es la página del libro (markdeep la dibuja en el
+# La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html, que es la página del códice (markdeep la dibuja en el
 # navegador) pero con el BORRADOR del editor en lugar del fichero; lo demás (md/, imágenes, salidas guardadas) se sirve
 # del disco, como en /libro/. Los borradores viven en memoria: ruta → página entera (cabecera + texto).
 const BORRADORES = Dict{String, String}()
@@ -787,7 +787,7 @@ function vista(objetivo)
         html = cabecera * Editor.marcar(cuerpo)
     end
     # (los bloques ejecutables buscan su servidor en el origen de la página si es local: aquí sería el panel. Se les
-    # dice el del libro; si no está en marcha, enseñan los resultados guardados)
+    # dice el del códice; si no está en marcha, enseñan los resultados guardados)
     p = puerto_libro()
     servidor = "<script>window.LIBRO_SERVIDOR = 'http://127.0.0.1:$(p === nothing ? 1 : p)';</script>"
     return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], servidor * html)
@@ -854,10 +854,10 @@ function atender(req::HTTP.Request)
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif haskey(SCRIPTS_PANEL, ruta)               # la barra de navegación y los pasos de «Cómo funciona»
         js = read(joinpath(@__DIR__, SCRIPTS_PANEL[ruta]), String)
-        # (la barra lleva el título del libro, de libro.toml: con varios libros, se sabe en cuál está cada panel)
+        # (la barra lleva el título del códice, de libro.toml: con varios códices, se sabe en cuál está cada panel)
         if occursin("\"__LIBRO__\"", js)
             conf = configuracion_libro(RAIZ)
-            # (y, si lo ha abierto «Mis libros» —biblioteca/biblioteca.jl, en el repositorio del sistema—, la vuelta a ella)
+            # (y, si lo ha abierto «Mis códices» —biblioteca/biblioteca.jl, en el repositorio del sistema—, la vuelta a ella)
             biblioteca = get(ENV, "BIBLIOTECA_URL", "")
             occursin(r"^http://127\.0\.0\.1:\d+/$", biblioteca) || (biblioteca = "")
             js = replace(js, "\"__LIBRO__\"" => JSON.json(Dict("titulo" => string(dato(conf, "libro", "titulo")),
@@ -865,11 +865,11 @@ function atender(req::HTTP.Request)
                                                                  "biblioteca" => biblioteca)))
         end
         return HTTP.Response(200, ["Content-Type" => "text/javascript; charset=utf-8", "Cache-Control" => "no-store"], js)
-    elseif ruta == "/quien"                          # de qué libro es este panel (para que otro panel del mismo libro lo encuentre)
-        # (y su proceso: «Mis libros» lo usa para CERRAR el panel, que no se para al cerrar su pestaña)
+    elseif ruta == "/quien"                          # de qué libro es este panel (para que otro panel del mismo códice lo encuentre)
+        # (y su proceso: «Mis códices» lo usa para CERRAR el panel, que no se para al cerrar su pestaña)
         return json(Dict("libro" => ID_LIBRO, "titulo" => string(dato(configuracion_libro(RAIZ), "libro", "titulo")),
                          "pid" => getpid()))
-    elseif startswith(ruta, "/libro")                # el libro, en solo lectura (mapa y cursos de los itinerarios)
+    elseif startswith(ruta, "/libro")                # el códice, en solo lectura (mapa y cursos de los itinerarios)
         return fichero_libro(ruta)
     elseif startswith(ruta, "/vista/")               # la vista previa del editor (con el borrador)
         return vista(req.target)
@@ -906,12 +906,12 @@ function atender(req::HTTP.Request)
             return json(datos_bandeja())
         elseif ruta == "/api/plan_al_dia"                         # «Poner al día»: las tareas que arreglan lo desfasado, en orden
             return json(plan_al_dia())
-        elseif ruta == "/api/piezas"                              # las piezas del libro y sus dependencias (maqueta)
+        elseif ruta == "/api/piezas"                              # las piezas del códice y sus dependencias (maqueta)
             return HTTP.Response(200, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(leer_piezas()))
         elseif ruta == "/api/preguntas" && req.method == "GET"      # (POST, más abajo: editar una)
             c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "capitulo", "")
             return json(isempty(c) ? estado_preguntas() : registro_preguntas(c))
-        elseif ruta == "/api/cursos" && req.method == "GET"         # los cursos, las unidades del libro y el catálogo
+        elseif ruta == "/api/cursos" && req.method == "GET"         # los cursos, las unidades del códice y el catálogo
             return json(cursos_del_libro())
         elseif ruta == "/api/repositorio" && req.method == "GET"    # qué se guardaría (?red=1: antes pregunta a GitHub)
             red = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "red", "") == "1"
@@ -920,15 +920,15 @@ function atender(req::HTTP.Request)
             return json(indice_del_libro())
         elseif ruta == "/api/configuracion" && req.method == "GET"  # libro.toml y llm.toml (sin la clave)
             return json(datos_configuracion())
-        elseif ruta == "/api/libro" && req.method == "GET"        # el servidor del libro: ¿en marcha?, su salida
+        elseif ruta == "/api/libro" && req.method == "GET"        # el servidor del códice: ¿en marcha?, su salida
             return json(estado_libro())
         elseif ruta == "/api/capitulo" && req.method == "GET"     # el editor: el texto de un capítulo (POST: borrador, guardar)
             return json(leer_capitulo(get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")))
-        elseif ruta == "/api/primeros_pasos"                      # «Estado»: los primeros pasos, marcados por lo que ya tiene el libro
+        elseif ruta == "/api/primeros_pasos"                      # «Estado»: los primeros pasos, marcados por lo que ya tiene el códice
             r = herramienta(() -> PrimerosPasos.estado(RAIZ))
             r["libro"] = ID_LIBRO
             return json(r)
-        elseif ruta == "/api/acerca"                              # «Acerca de»: el sistema, su versión en este libro, licencias
+        elseif ruta == "/api/acerca"                              # «Acerca de»: el sistema, su versión en este códice, licencias
             return json(acerca())
         elseif ruta == "/api/portal"                              # «Publicar»: ¿tiene ficha publicada?, ¿está en el portal?
             return json(herramienta(() -> PortalLibros.estado(RAIZ)))
@@ -1002,7 +1002,7 @@ function atender(req::HTTP.Request)
             return json(confirmar_huella(String(datos["clave"])))
         elseif ruta == "/api/verificar_referencia"
             return json(verificar_referencia(String(datos["id"]), get(datos, "completar", false) === true))
-        elseif ruta == "/api/libro"                               # arrancar, parar o reiniciar el servidor del libro
+        elseif ruta == "/api/libro"                               # arrancar, parar o reiniciar el servidor del códice
             accion = String(get(datos, "accion", ""))
             return json(accion == "arrancar" ? arrancar_libro() : accion == "parar" ? parar_libro() :
                         accion == "reiniciar" ? reiniciar_libro() : error("acción desconocida: $accion"))
@@ -1016,25 +1016,25 @@ function atender(req::HTTP.Request)
     end
 end
 
-# ¿Ya hay algo en el puerto? Sin puerto pedido, solo pasa si es el panel de ESTE libro, abierto en otra ventana (el de
-# otro libro se salta: este se abre en el siguiente libre). Se dice claro, en vez del error de HTTP
+# ¿Ya hay algo en el puerto? Sin puerto pedido, solo pasa si es el panel de ESTE códice, abierto en otra ventana (el de
+# otro códice se salta: este se abre en el siguiente libre). Se dice claro, en vez del error de HTTP
 if !puerto_libre(PUERTO)
     mio = something(preguntar_puerto(PUERTO, "/quien"), Dict())
     println(get(mio, "libro", "") == ID_LIBRO ? """
-        El panel de este libro ya está abierto en el puerto $PUERTO (busca su ventana).
+        El panel de este códice ya está abierto en el puerto $PUERTO (busca su ventana).
           · Se abre ahora en el navegador: http://127.0.0.1:$PUERTO
           · Si has actualizado el panel y quieres la versión nueva, cierra esa ventana y vuelve a arrancarlo.""" : """
-        Ya hay un programa escuchando en el puerto $PUERTO (¿el panel de otro libro, o uno anterior que no dice de qué
+        Ya hay un programa escuchando en el puerto $PUERTO (¿el panel de otro códice, o uno anterior que no dice de qué
         libro es?).
           · Arranca este sin puerto (busca uno libre) o en otro:  panel.bat 8201   (julia herramientas/panel/panel.jl 8201)""")
     get(mio, "libro", "") == ID_LIBRO && get(ENV, "IAJ_NO_NAVEGADOR", "") in ("", "0") && Sys.iswindows() &&
         run(`cmd /c start "" http://127.0.0.1:$PUERTO/`; wait = false)
     exit(1)
 end
-println("Panel de mantenimiento del libro en http://127.0.0.1:$PUERTO  (Ctrl+C para cerrarlo)")
+println("Panel de mantenimiento del códice en http://127.0.0.1:$PUERTO  (Ctrl+C para cerrarlo)")
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 # (la primera respuesta, aquí mismo: la primera vez, Julia compila todo lo que atiende una petición, y así no la paga
-#  la primera página que se abre ni «Mis libros», que pregunta /quien con poca paciencia y lo daría por no arrancado)
+#  la primera página que se abre ni «Mis códices», que pregunta /quien con poca paciencia y lo daría por no arrancado)
 paso_arranque("Preparando la primera respuesta del panel…")
 try
     HTTP.get("http://127.0.0.1:$PUERTO/quien"; readtimeout = 300, retry = false)
@@ -1043,7 +1043,7 @@ catch
 end
 paso_arranque("Panel listo.")
 try
-    # IAJ_NO_NAVEGADOR (como el servidor del libro): no abrir el navegador
+    # IAJ_NO_NAVEGADOR (como el servidor del códice): no abrir el navegador
     get(ENV, "IAJ_NO_NAVEGADOR", "") in ("", "0") || error("sin navegador")
     Sys.iswindows() ? run(`cmd /c start "" http://127.0.0.1:$PUERTO/`; wait = false) :
     Sys.isapple() ? run(`open http://127.0.0.1:$PUERTO/`; wait = false) : run(`xdg-open http://127.0.0.1:$PUERTO/`; wait = false)

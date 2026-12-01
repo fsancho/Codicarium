@@ -1,21 +1,21 @@
 #=
-biblioteca.jl — «MIS LIBROS»: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
+biblioteca.jl — «MIS CÓDICES»: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
 
     codicarium.bat (doble clic, en la raíz del repositorio del sistema; codicarium.sh en Mac y Linux)      o      julia biblioteca/biblioteca.jl
 
-Una página local con los libros de este ordenador: abrir el panel de cada uno, ver el libro, crear uno nuevo con un
+Una página local con los códices de este ordenador: abrir el panel de cada uno, ver el códice, crear uno nuevo con un
 formulario (nuevo_libro.jl por dentro), añadir uno que ya existe y poner al día su sistema (actualizar_sistema.jl). Es
 para quien no usa la terminal: todo lo que antes eran órdenes, aquí son botones.
 
-No es parte del SISTEMA de un libro (no está en sistema.toml: no viaja a los libros). Es de la APLICACIÓN, que es este
-repositorio instalado en el ordenador del autor: el sistema de donde salen los libros nuevos y las actualizaciones.
+No es parte del SISTEMA de un códice (no está en sistema.toml: no viaja a los códices). Es de la APLICACIÓN, que es este
+repositorio instalado en el ordenador del autor: el sistema de donde salen los códices nuevos y las actualizaciones.
 
-Cada libro sigue teniendo SU panel (herramientas/panel/panel.jl de su copia del sistema, en su puerto, 8200–8219): la
+Cada códice sigue teniendo SU panel (herramientas/panel/panel.jl de su copia del sistema, en su puerto, 8200–8219): la
 biblioteca solo lo arranca (sin abrir otra ventana del navegador) y lo encuentra preguntando a esos puertos de quién son
 (/quien). Los paneles arrancados desde aquí se cierran al cerrar la biblioteca.
 
-El registro de los libros (qué carpetas son libros de este autor) es PERSONAL: ~/.libros-vivos/biblioteca.json, fuera de
-git. Quitar un libro de la lista no borra nada.
+El registro de los códices (qué carpetas son códices de este autor) es PERSONAL: ~/.libros-vivos/biblioteca.json, fuera de
+git. Quitar un códice de la lista no borra nada.
 
 Seguridad, como el panel: solo escucha en 127.0.0.1, solo acepta peticiones dirigidas a esa dirección, cada petición a la
 API lleva una clave aleatoria que solo conoce la página, y no ejecuta órdenes libres: solo las acciones de aquí.
@@ -31,13 +31,13 @@ include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
 using .Comun, .SistemaLibro
 
 const PUERTOS = 8090:8099
-const PUERTOS_PANEL = 8200:8219                       # (los del panel de cada libro: panel.jl)
+const PUERTOS_PANEL = 8200:8219                       # (los del panel de cada códice: panel.jl)
 const CLAVE = randstring(32)
 const JULIA = Base.julia_cmd()
 const PERSONAL = joinpath(homedir(), ".libros-vivos")
 const REGISTRO_LIBROS = joinpath(PERSONAL, "biblioteca.json")
 
-# ── El registro personal de los libros ──────────────────────────────────────────────────────────────────────────────
+# ── El registro personal de los códices ──────────────────────────────────────────────────────────────────────────────
 normalizar(r) = rstrip(normpath(abspath(r)), ['\\', '/'])
 id_de(ruta) = Comun.identificador_libro(ruta)          # (el mismo que da el panel de ese libro en /quien)
 
@@ -65,7 +65,7 @@ function ruta_de(id)
     for r in rutas_registradas()
         id_de(r) == id && return r
     end
-    error("ese libro no está en la lista")
+    error("ese códice no está en la lista")
 end
 
 # ── Los paneles ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ function preguntar(p, ruta)
         nothing
     end
 end
-"Los paneles abiertos en este ordenador: id del libro → (puerto, pid; el pid, 0 si el panel es anterior a darlo)."
+"Los paneles abiertos en este ordenador: id del códice → (puerto, pid; el pid, 0 si el panel es anterior a darlo)."
 function paneles_abiertos()
     abiertos = Dict{String, NamedTuple{(:puerto, :pid), Tuple{Int, Int}}}()
     for p in PUERTOS_PANEL
@@ -110,8 +110,8 @@ function es_julia(pid)
 end
 
 """
-Cierra el panel de un libro (cerrar su pestaña no lo para: sigue en marcha hasta que se cierra aquí, en su ventana
-o al cerrar la biblioteca, si lo abrió ella). Con él se cierra lo que haya lanzado (el servidor del libro, una tarea).
+Cierra el panel de un códice (cerrar su pestaña no lo para: sigue en marcha hasta que se cierra aquí, en su ventana
+o al cerrar la biblioteca, si lo abrió ella). Con él se cierra lo que haya lanzado (el servidor del códice, una tarea).
 """
 function cerrar_panel(id)
     ruta_de(id)
@@ -122,7 +122,7 @@ function cerrar_panel(id)
     for _ in 1:2                                       # (el que siga abierto: lo arrancara la biblioteca o no)
         p = get(paneles_abiertos(), id, nothing)
         p === nothing && return Dict("ok" => true)
-        p.pid == 0 && error("Este panel no se puede cerrar desde aquí (su sistema es anterior a «Mis libros»: ponlo al día). " *
+        p.pid == 0 && error("Este panel no se puede cerrar desde aquí (su sistema es anterior a «Mis códices»: ponlo al día). " *
                             "Ciérralo en su ventana de la terminal.")
         es_julia(p.pid) || error("El proceso de ese panel no es de Julia: no se cierra.")
         matar(p.pid)
@@ -131,7 +131,7 @@ function cerrar_panel(id)
     get(paneles_abiertos(), id, nothing) === nothing || error("El panel no se ha cerrado.")
     return Dict("ok" => true)
 end
-# (en Windows, con todo lo que cuelga de él: el servidor del libro y las tareas en marcha)
+# (en Windows, con todo lo que cuelga de él: el servidor del códice y las tareas en marcha)
 matar(pid) = Sys.iswindows() ? run(Cmd(`taskkill /PID $pid /T /F`; ignorestatus = true), devnull, devnull, devnull) :
                                run(Cmd(`kill $pid`; ignorestatus = true))
 
@@ -147,7 +147,7 @@ function abrir_panel(id)
         a = get(ARRANCADOS, id, nothing)
         a !== nothing && process_running(a.proceso) && return Dict("arrancando" => true)
         panel = joinpath(ruta, "herramientas", "panel", "panel.jl")
-        isfile(panel) || error("ese libro no tiene panel (herramientas/panel/panel.jl)")
+        isfile(panel) || error("ese códice no tiene panel (herramientas/panel/panel.jl)")
         salida = IOBuffer()
         entorno = merge(Dict(ENV), Dict("IAJ_NO_NAVEGADOR" => "1", "BIBLIOTECA_URL" => "http://127.0.0.1:$PUERTO/"))
         # Antes que el panel, en el mismo proceso, el ENTORNO DE JULIA DEL LIBRO (su Project.toml: lo que usan sus bloques,
@@ -157,7 +157,7 @@ function abrir_panel(id)
             println("· Julia en marcha."); flush(stdout)
             import Pkg
             if isfile(joinpath($(repr(ruta)), "Project.toml"))
-                println("· Preparando el entorno de Julia del libro (la primera vez descarga paquetes: puede tardar unos minutos)…")
+                println("· Preparando el entorno de Julia del códice (la primera vez descarga paquetes: puede tardar unos minutos)…")
                 flush(stdout)
                 Pkg.activate($(repr(ruta))); Pkg.instantiate()
             end
@@ -170,7 +170,7 @@ function abrir_panel(id)
     end
 end
 
-"El estado del panel de un libro: abierto (con su dirección), arrancando, parado o con error (con su salida)."
+"El estado del panel de un códice: abierto (con su dirección), arrancando, parado o con error (con su salida)."
 function estado_panel(id, abiertos)
     haskey(abiertos, id) && return Dict("estado" => "abierto", "url" => "http://127.0.0.1:$(abiertos[id].puerto)/")
     a = get(ARRANCADOS, id, nothing)
@@ -216,7 +216,7 @@ function detalle_paso(lineas)
 end
 
 """
-Lo que lleva hecho el panel de un libro mientras arranca, para la página de espera (esperando.html): su estado, los
+Lo que lleva hecho el panel de un códice mientras arranca, para la página de espera (esperando.html): su estado, los
 segundos, los PASOS que el panel anuncia en su salida (las líneas «· …» de paso_arranque, en panel.jl), la última línea
 que ha escrito (la de Julia o de Pkg, sin colores) y las últimas líneas, limpias.
 """
@@ -241,7 +241,7 @@ function progreso_panel(id)
     return r
 end
 
-# ── Los libros ──────────────────────────────────────────────────────────────────────────────────────────────────────
+# ── Los códices ──────────────────────────────────────────────────────────────────────────────────────────────────────
 function git_cambios(ruta)
     salida = IOBuffer()
     p = run(pipeline(Cmd(`git -C $ruta status --porcelain`; ignorestatus = true); stdout = salida, stderr = devnull))
@@ -273,7 +273,7 @@ function libros()
                 "carpeta_libros" => r["carpeta_libros"], "sistema" => nombre_sistema(RAIZ), "commit" => commit_de(RAIZ))
 end
 
-"Qué cambiaría al poner al día el sistema de un libro (la lista de actualizar_sistema.jl, contada)."
+"Qué cambiaría al poner al día el sistema de un códice (la lista de actualizar_sistema.jl, contada)."
 function estado_sistema(id)
     ruta = ruta_de(id)
     lowercase(ruta) == lowercase(RAIZ) && return Dict("es_sistema" => true)
@@ -284,7 +284,7 @@ function estado_sistema(id)
                 "conflictos" => p["conflicto"], "propios" => p["local"])
 end
 
-"La identidad para un commit (la de git si la hay; si no, el autor del libro: así funciona sin configurar git)."
+"La identidad para un commit (la de git si la hay; si no, el autor del códice: así funciona sin configurar git)."
 function identidad(ruta)
     tiene(k) = success(pipeline(`git -C $ruta config $k`; stdout = devnull, stderr = devnull))
     tiene("user.email") && tiene("user.name") && return String[]
@@ -296,11 +296,11 @@ function guardar_version(ruta, mensaje)
     run(pipeline(`git -C $ruta $(identidad(ruta)) commit -q -m $mensaje`; stdout = devnull, stderr = devnull))
 end
 
-"Pone al día el sistema de un libro; con `guardar_antes`, guarda antes una versión de lo que tenga a medias."
+"Pone al día el sistema de un códice; con `guardar_antes`, guarda antes una versión de lo que tenga a medias."
 function actualizar(id, guardar_antes::Bool)
     ruta = ruta_de(id)
     cambios = git_cambios(ruta)
-    cambios === nothing && error("Ese libro no tiene git: sin él, la actualización no se podría deshacer.")
+    cambios === nothing && error("Ese códice no tiene git: sin él, la actualización no se podría deshacer.")
     if cambios > 0
         guardar_antes || return Dict("a_medias" => cambios)
         guardar_version(ruta, "Versión guardada antes de poner al día el sistema")
@@ -338,7 +338,7 @@ function crear(datos)
     salida = IOBuffer()
     destino = NuevoLibro.crear(o; io = salida)
     registrar!(destino)
-    # (la carpeta de los libros nuevos: la última usada)
+    # (la carpeta de los códices nuevos: la última usada)
     r = leer_registro(); r["carpeta_libros"] = dirname(normalizar(destino)); guardar_registro(r)
     id = id_de(normalizar(destino))
     abrir_panel(id)
@@ -347,9 +347,9 @@ end
 
 function anadir(datos)
     texto = strip(string(get(datos, "ruta", "")), [' ', '"', '\''])         # (con o sin comillas, como la copia el explorador)
-    (isempty(texto) || !isabspath(texto)) && error("Escribe la carpeta completa del libro (p. ej. $(joinpath(homedir(), "Libros", "MiLibro"))).")
+    (isempty(texto) || !isabspath(texto)) && error("Escribe la carpeta completa del códice (p. ej. $(joinpath(homedir(), "Libros", "MiLibro"))).")
     ruta = normalizar(texto)
-    isfile(joinpath(ruta, "libro.toml")) || error("En esa carpeta no hay un libro (falta libro.toml).")
+    isfile(joinpath(ruta, "libro.toml")) || error("En esa carpeta no hay un códice (falta libro.toml).")
     registrar!(ruta)
     return Dict("ok" => true, "id" => id_de(ruta))
 end
@@ -369,7 +369,7 @@ function abrir_carpeta(id)
     return Dict("ok" => true)
 end
 
-# ── Ver un libro (sus ficheros, en solo lectura; nunca llm.toml ni .git) ────────────────────────────────────────────
+# ── Ver un códice (sus ficheros, en solo lectura; nunca llm.toml ni .git) ────────────────────────────────────────────
 const TIPOS = Dict(".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8",
                    ".json" => "application/json; charset=utf-8", ".png" => "image/png", ".jpg" => "image/jpeg",
                    ".jpeg" => "image/jpeg", ".gif" => "image/gif", ".svg" => "image/svg+xml", ".webp" => "image/webp",
@@ -395,7 +395,7 @@ function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
     ruta = String(first(split(req.target, '?')))
     if ruta in ("/", "/index.html", "/esperando")
-        # (/esperando: la página que se ve mientras arranca el panel de un libro, en vez de una pestaña en blanco)
+        # (/esperando: la página que se ve mientras arranca el panel de un códice, en vez de una pestaña en blanco)
         pagina = ruta == "/esperando" ? "esperando.html" : "biblioteca.html"
         html = replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE)
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
@@ -438,7 +438,7 @@ end
 # ¿Ya está abierta? Entonces solo se abre en el navegador
 const YA = findfirst(p -> !puerto_libre(p) && get(something(preguntar(p, "/quien"), Dict()), "biblioteca", "") == RAIZ, collect(PUERTOS))
 if YA !== nothing
-    println("«Mis libros» ya está abierta: http://127.0.0.1:$(PUERTOS[YA])/")
+    println("«Mis códices» ya está abierta: http://127.0.0.1:$(PUERTOS[YA])/")
     abrir_navegador("http://127.0.0.1:$(PUERTOS[YA])/")
     exit(0)
 end
@@ -447,7 +447,7 @@ const PUERTO = let i = findfirst(puerto_libre, collect(PUERTOS)); i === nothing 
 # (los paneles arrancados desde aquí se cierran con la biblioteca)
 atexit(() -> foreach(a -> process_running(a.proceso) && matar(getpid(a.proceso)), values(ARRANCADOS)))
 
-println("«Mis libros» en http://127.0.0.1:$PUERTO/   (para cerrarla, cierra esta ventana o pulsa Ctrl+C)")
+println("«Mis códices» en http://127.0.0.1:$PUERTO/   (para cerrarla, cierra esta ventana o pulsa Ctrl+C)")
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 abrir_navegador("http://127.0.0.1:$PUERTO/")
 if !isinteractive()

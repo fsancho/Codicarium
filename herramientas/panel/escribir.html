@@ -133,7 +133,7 @@
   <button class="sec solo-pagina" id="b-deshacer" disabled title="Deshacer el último cambio hecho sobre la página">↶ Deshacer</button>
   <span class="nota solo-pagina">Doble clic en un párrafo, un título o un bloque para editarlo.</span>
   <div class="derecha">
-    <button class="sec" id="b-version" title="Guarda una versión de todo el libro, a la que podrás volver">Guardar versión…</button>
+    <button class="sec" id="b-version" title="Guarda una versión de todo el códice, a la que podrás volver">Guardar versión…</button>
     <button class="sec" id="b-historial" title="Las versiones guardadas de este capítulo">Historial…</button>
     <button class="sec solo-texto" id="b-vista" title="Enseñar u ocultar la vista previa">Ocultar la vista previa</button>
     <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank" title="Cómo se escribe un capítulo">Ayuda ↗</a>
@@ -156,7 +156,7 @@
   <button class="her" data-ins="margen" title="Una nota al margen, a la altura de esta línea">Nota al margen</button>
   <button class="her" id="b-imagen" title="Añadir una imagen (se guarda en el capítulo y se apunta en los créditos)">Imagen</button>
   <div class="menu-ins">
-    <button class="her" data-menu="m-cita" title="Citar una referencia de la bibliografía del libro">Cita ▾</button>
+    <button class="her" data-menu="m-cita" title="Citar una referencia de la bibliografía del códice">Cita ▾</button>
     <div class="desplegable" id="m-cita"></div>
   </div>
   <div class="menu-ins">
@@ -181,7 +181,7 @@
 
 <dialog id="d-version">
   <h2>Guardar una versión</h2>
-  <p class="nota">Guarda TODO el libro tal como está ahora (no solo este capítulo), en este ordenador. Podrás ver cualquier versión
+  <p class="nota">Guarda TODO el códice tal como está ahora (no solo este capítulo), en este ordenador. Podrás ver cualquier versión
   y volver a ella desde «Historial». Escribe en unas palabras qué has cambiado:</p>
   <textarea id="v-mensaje" rows="3" placeholder="p. ej. «Primer borrador de la sección de ejemplos»"></textarea>
   <div id="v-aviso"></div>
@@ -220,7 +220,7 @@
     <datalist id="licencias"><option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>CC BY-NC-SA 4.0</option><option>CC0 1.0</option>
       <option>Dominio público</option><option>Con permiso del autor</option></datalist>
     <p class="nota">Se guarda en la carpeta <code>img/</code> del capítulo y se apunta en el registro de créditos de las imágenes
-    (página <a href="/imagenes" target="_blank">Imágenes</a>), que el libro publica.</p>
+    (página <a href="/imagenes" target="_blank">Imágenes</a>), que el códice publica.</p>
   </div>
   <div id="p-existentes" style="display:none"><div class="existentes" id="i-lista"></div></div>
   <div id="i-aviso"></div>
@@ -267,7 +267,7 @@ function cargarCapitulos() {
     const primero = sel.options.length ? sel.options[0].value : null;
     const elegido = pedido && [...sel.options].some(o => o.value === pedido) ? pedido : primero;
     if (elegido) abrir(elegido);
-    else mensaje('info', 'Este libro no tiene capítulos todavía (cada uno es una carpeta de <code>Temas/</code>).');
+    else mensaje('info', 'Este códice no tiene capítulos todavía (cada uno es una carpeta de <code>Temas/</code>).');
   });
 }
 $('capitulo').addEventListener('change', e => {
@@ -492,7 +492,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenus(
 function pintarCitas(filtro) {
   const m = $('m-cita');
   if (!AYUDAS.referencias.length) {
-    m.innerHTML = `<div class="vacio">El libro aún no tiene referencias: se añaden en <a href="/referencias">Referencias</a> (pegando su BibTeX o su DOI).</div>`;
+    m.innerHTML = `<div class="vacio">El códice aún no tiene referencias: se añaden en <a href="/referencias">Referencias</a> (pegando su BibTeX o su DOI).</div>`;
     return;
   }
   if (!m.querySelector('input')) {
@@ -743,7 +743,7 @@ $('i-anadir').onclick = () => {
   const d = {carpeta: CAP, nombre: $('i-nombre').value.trim() || $('i-fichero').files[0].name, datos: DATOS_IMAGEN, origen,
              tipo: $('i-tipo').value, autor: $('i-autor').value, fuente: $('i-fuente').value, licencia: $('i-licencia').value, nota: $('i-nota').value};
   if (origen !== 'propia' && (!d.autor.trim() || !d.fuente.trim() || !d.licencia.trim()))
-    return aviso('Una imagen de otra persona necesita su autor, de dónde sale y su licencia: así se le atribuye en el libro.');
+    return aviso('Una imagen de otra persona necesita su autor, de dónde sale y su licencia: así se le atribuye en el códice.');
   $('i-anadir').disabled = true;
   api('imagen_subir', d).then(r => {
     $('d-imagen').close();
@@ -789,7 +789,7 @@ $('b-historial').onclick = () => {
       `<p class="nota">Las versiones guardadas en las que cambió este capítulo, de la más reciente a la más antigua.</p><div class="versiones">` +
       vs.map(v => `<div class="version"><span class="f">${esc(v.fecha)}</span><span class="m">${esc(v.mensaje)}</span>
         <button class="sec" data-commit="${esc(v.commit)}">Ver</button></div>`).join('') + '</div>' :
-      '<p class="nota">Este capítulo no está aún en ninguna versión guardada (o el libro no tiene git).</p>';
+      '<p class="nota">Este capítulo no está aún en ninguna versión guardada (o el códice no tiene git).</p>';
   }).catch(e => { $('h-cuerpo').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
 };
 $('h-cuerpo').addEventListener('click', e => {

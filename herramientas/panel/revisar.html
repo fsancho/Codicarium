@@ -78,7 +78,7 @@ const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {header
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const $ = id => document.getElementById(id);
 
-let B = {elementos: [], cuentas: {}, tipos: {}}, filtro = new URLSearchParams(location.search).get('tipo') || '', k = 0, hechos = [];   // (?tipo=pregunta… desde el estado del libro)
+let B = {elementos: [], cuentas: {}, tipos: {}}, filtro = new URLSearchParams(location.search).get('tipo') || '', k = 0, hechos = [];   // (?tipo=pregunta… desde el estado del códice)
 const lista = () => B.elementos.filter(x => !filtro || x.tipo === filtro);
 
 // ── Lo que se ve de cada tipo (sin MathJax: las fórmulas, tal cual entre $) ──

@@ -1,10 +1,10 @@
 #=
-reglas.jl — el ESTADO de cada pieza del libro, calculado en el servidor a partir de las reglas DECLARADAS en
+reglas.jl — el ESTADO de cada pieza del códice, calculado en el servidor a partir de las reglas DECLARADAS en
 herramientas/panel/piezas.json (PLAN_PANEL.md, fase 3). Antes lo calculaba la página de la maqueta (estado.html).
 
 Cada pieza dice en piezas.json qué TIPO de regla usa y con qué datos («regla»: {"tipo": …, …}). Los tipos son un
-catálogo: unos genéricos, que sirven a cualquier libro con esta metodología («fuente», «fechas»), y otros propios de
-lo que tiene este libro (salidas de los bloques, modelos entrenados, registros con revisión…). Cada regla devuelve:
+catálogo: unos genéricos, que sirven a cualquier códice con esta metodología («fuente», «fechas»), y otros propios de
+lo que tiene este códice (salidas de los bloques, modelos entrenados, registros con revisión…). Cada regla devuelve:
 
     estado     el del problema más grave, o el de base si no hay problemas
     detalle    una línea para la tarjeta
@@ -121,10 +121,10 @@ end
 
 function regla_paquete(r, E)
     p = E["paquete"]
-    # (sin la web del libro no se puede hacer: empaquetar.jl la necesita; eso no lo arregla una tarea, sino el autor)
+    # (sin la web del códice no se puede hacer: empaquetar.jl la necesita; eso no lo arregla una tarea, sino el autor)
     accion = get(p, "sin_web", false) === true ?
-             Dict{String, Any}("enlace" => "/configuracion", "rotulo" => "Pon la web del libro en Configuración →") : accion_tarea("paquete")
-    texto = get(p, "sin_web", false) === true ? p["aviso"] * " (y falta la web del libro, [web] url, que el paquete necesita)" : p["aviso"]
+             Dict{String, Any}("enlace" => "/configuracion", "rotulo" => "Pon la web del códice en Configuración →") : accion_tarea("paquete")
+    texto = get(p, "sin_web", false) === true ? p["aviso"] * " (y falta la web del códice, [web] url, que el paquete necesita)" : p["aviso"]
     Dict("base" => ["aldia", "generado " * p["fecha"]],
          "problemas" => isempty(p["aviso"]) ? [] : [problema(texto, "desfasada", accion)])
 end
@@ -182,7 +182,7 @@ function regla_git(r, E)
     Dict("base" => ["aldia", get(g, "remoto", true) === false ? "sin repositorio remoto (solo en este ordenador)" : "todo subido"], "problemas" => probs)
 end
 
-# La configuración del libro (libro.toml): ¿coinciden con ella los ficheros estáticos (título, autor…)?
+# La configuración del códice (libro.toml): ¿coinciden con ella los ficheros estáticos (título, autor…)?
 # (herramientas/configuracion/aplicar.jl, en este proceso: una línea por diferencia; la arregla la tarea)
 function regla_configuracion(r, E)
     lineas = try Aplicar.revisar(RAIZ; escribir = false) catch err; ["no se ha podido comprobar: " * sprint(showerror, err)] end
@@ -193,7 +193,7 @@ function regla_configuracion(r, E)
 end
 
 # Copias que tienen que ser IGUALES (regla genérica): «pares» = [[original, copia], …] desde la raíz (p. ej. la copia
-# de LLM.jl que usan el servidor y las herramientas, frente a la del libro). Un par puede ser de CARPETAS: se comparan
+# de LLM.jl que usan el servidor y las herramientas, frente a la del códice). Un par puede ser de CARPETAS: se comparan
 # fichero a fichero (los mismos ficheros, con el mismo contenido). La «tarea» las vuelve a copiar.
 function ficheros_de(carpeta)
     [relpath(joinpath(d, f), carpeta) for (d, _, fs) in walkdir(carpeta) for f in fs]
@@ -218,7 +218,7 @@ function regla_copias(r, E)
          "problemas" => [problema(d, "desfasada", accion) for d in distintas])
 end
 
-# El índice del libro (Temas/indice.json): ¿coincide con él la portada?, ¿hay capítulos (carpetas de Temas/) fuera del
+# El índice del códice (Temas/indice.json): ¿coincide con él la portada?, ¿hay capítulos (carpetas de Temas/) fuera del
 # índice o entradas del índice sin carpeta? (herramientas/indice/indice.py leer)
 function regla_indice(r, E)
     isfile(joinpath(RAIZ, "Temas", "indice.json")) ||
@@ -335,7 +335,7 @@ function plan_al_dia()
 end
 
 # ── Las piezas y su estado ──
-# Las del SISTEMA (piezas.json) y lo propio de ESTE libro (piezas_libro.json, si existe): una pieza con el id de una
+# Las del SISTEMA (piezas.json) y lo propio de ESTE códice (piezas_libro.json, si existe): una pieza con el id de una
 # del sistema le cambia los campos que diga (p. ej. la lista de modelos entrenados de «modelos»); una nueva se añade al
 # final, o tras la pieza que diga «despues_de» (PLAN_PANEL.md, 6 bis, punto 4)
 function leer_piezas(carpeta = @__DIR__)

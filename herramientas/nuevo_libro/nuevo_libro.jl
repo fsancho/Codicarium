@@ -8,19 +8,19 @@ Opciones: --subtitulo, --autor-url, --afiliacion, --anio, --clave (nombre en cla
 --web (dónde se publicará), --librerias / --practicas / --proyectos (carpetas del código, dentro de Julia/), --git
 (hace además «git init» y un primer commit), --ejemplo (el LIBRO DE EJEMPLO del tutorial, herramientas/tutorial: dos
 capítulos, una librería con dos funciones, tres conceptos con un requisito entre capítulos y un itinerario).
-Para MIGRAR un libro anterior: --carpeta-existente (la carpeta ya tiene contenido: se añade todo SIN sobrescribir nada),
+Para MIGRAR un códice anterior: --carpeta-existente (la carpeta ya tiene contenido: se añade todo SIN sobrescribir nada),
 --sin-ejemplos (sin capítulo, librería ni práctica de ejemplo; Temas/indice.json, con los capítulos que haya en Temas/) e
 --ignorar "A,B" (carpetas que git no debe ver, p. ej. una copia de otro proyecto).
 
 Qué hace:
-  1. Copia el SISTEMA de este libro: los ficheros que sistema.toml dice que son sistema, y solo los que git ve (nunca
+  1. Copia el SISTEMA de este códice: los ficheros que sistema.toml dice que son sistema, y solo los que git ve (nunca
      lo que .gitignore deja fuera, como llm.toml).
   2. Pone el ESQUELETO (herramientas/nuevo_libro/esqueleto): libro.toml con los datos dados, una portada, un capítulo
      de ejemplo con un bloque ejecutable, una librería y una práctica de ejemplo, y los registros vacíos (mapa,
      itinerarios, cursos, referencias, créditos de las imágenes). En el esqueleto, «{{dato}}» se sustituye por su
      valor («{{sistema}}», por el nombre del sistema, de sistema.toml) y las carpetas __librerias__ y __practicas__ toman el nombre que diga libro.toml.
-  3. Aplica la configuración (aplicar.jl del libro nuevo: título y datos en md/tema.js y la portada).
-Después: el entorno de Julia (Pkg.instantiate) y el panel del libro nuevo; lo dice al terminar (y su LEEME.md).
+  3. Aplica la configuración (aplicar.jl del códice nuevo: título y datos en md/tema.js y la portada).
+Después: el entorno de Julia (Pkg.instantiate) y el panel del códice nuevo; lo dice al terminar (y su LEEME.md).
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
 isdefined(Main, :SistemaLibro) || Base.include(Main, joinpath(@__DIR__, "sistema_libro.jl"))
@@ -79,15 +79,15 @@ function leer_argumentos(args)
     return o
 end
 
-"Crea el libro (todo lo de la cabecera) y lo cuenta en `io`."
+"Crea el códice (todo lo de la cabecera) y lo cuenta en `io`."
 function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     destino = abspath(o["carpeta"])
     dentro = relpath(destino, raiz)
     (dentro == "." || !(startswith(dentro, "..") || isabspath(dentro))) &&
-        throw(ErrorLibro("La carpeta del libro nuevo no puede estar dentro de este libro."))
+        throw(ErrorLibro("La carpeta del códice nuevo no puede estar dentro de este códice."))
     if ispath(destino) && !isempty(readdir(destino)) && !o["carpeta-existente"]
-        throw(ErrorLibro("$destino no está vacía: el libro nuevo se crea en una carpeta vacía (o que no exista); para añadir el " *
-                         "sistema a una carpeta con contenido (migrar un libro), --carpeta-existente."))
+        throw(ErrorLibro("$destino no está vacía: el códice nuevo se crea en una carpeta vacía (o que no exista); para añadir el " *
+                         "sistema a una carpeta con contenido (migrar un códice), --carpeta-existente."))
     end
     o["ejemplo"] && o["sin-ejemplos"] && throw(ErrorLibro("--ejemplo y --sin-ejemplos no van juntos."))
     # (en una carpeta existente, nada se sobrescribe: lo que ya esté se respeta y se avisa)
@@ -140,7 +140,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     escribir_registro(destino, sistema, raiz)
     println(io, "1. Sistema: $(length(sistema)) ficheros copiados (según sistema.toml).")
 
-    # 2. El esqueleto (y, con --ejemplo, el libro de ejemplo encima)
+    # 2. El esqueleto (y, con --ejemplo, el códice de ejemplo encima)
     function poner(carpeta)
         n = 0
         for (dir, _, ficheros) in recorrer(carpeta), f in ficheros
@@ -167,7 +167,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         # el índice, con los capítulos que ya haya en Temas/ (en orden alfabético: se ordenan luego en la página «Contenido»)
         temas = joinpath(destino, "Temas")
         caps = isdir(temas) ? sort([c for c in readdir(temas) if isfile(joinpath(temas, c, "index.html"))]) : String[]
-        indice = objeto("descripcion" => "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera " *
+        indice = objeto("descripcion" => "El ÍNDICE del códice: partes y capítulos, en orden. La sección «Contenido» de la portada se genera " *
                                          "desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
                         "partes" => [objeto("titulo" => "Capítulos", "capitulos" => [objeto("carpeta" => c, "titulo" => replace(c, '_' => ' '),
                                                                                          "descripcion" => "", "numerado" => true) for c in caps])])
@@ -177,7 +177,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     end
     if !isempty(o["ignorar"])
         open(joinpath(destino, ".gitignore"), "a") do f
-            write(f, "\n# Carpetas que no son del libro (copias de otros proyectos…)\n" *
+            write(f, "\n# Carpetas que no son del códice (copias de otros proyectos…)\n" *
                      join([strip(strip(x), '/') * "/\n" for x in split(o["ignorar"], ',') if !isempty(strip(x))]))
         end
     end
@@ -195,7 +195,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
                     (bien ? "" : "\n   ¡Ojo! indice.jl ha fallado:\n" * String(take!(salida))))
     end
 
-    # 3. La configuración aplicada (con las herramientas del libro nuevo)
+    # 3. La configuración aplicada (con las herramientas del códice nuevo)
     salida = IOBuffer()
     bien = herramienta_del_libro(destino, "herramientas", "configuracion", "aplicar.jl"; io = salida)
     println(io, bien ? "3. Configuración aplicada." : "3. ¡Ojo! aplicar.jl ha fallado:\n" * String(take!(salida)))
@@ -203,7 +203,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     if o["git"]
         run(pipeline(`git -C $destino init -q`; stdout = devnull, stderr = devnull))
         run(pipeline(`git -C $destino add -A`; stdout = devnull, stderr = devnull))   # (sin los avisos de fin de línea)
-        # (quien no ha configurado git —nombre y correo— también puede: el commit lleva entonces el autor del libro)
+        # (quien no ha configurado git —nombre y correo— también puede: el commit lleva entonces el autor del códice)
         tiene(k) = success(pipeline(`git -C $destino config $k`; stdout = devnull, stderr = devnull))
         quien = tiene("user.name") && tiene("user.email") ? String[] :
                 ["-c", "user.name=$(o["autor"])", "-c", "user.email=autor@libro.local"]

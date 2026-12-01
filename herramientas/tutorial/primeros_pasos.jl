@@ -1,20 +1,20 @@
 #=
-primeros_pasos.jl — LOS PRIMEROS PASOS de un libro, para la tarjeta de la página «Estado» del panel (PLAN.md §3, fase 3:
-el tutorial dentro del panel, para el primer día). Cada paso se marca SOLO, por lo que ya tiene el libro (no se guarda
+primeros_pasos.jl — LOS PRIMEROS PASOS de un códice, para la tarjeta de la página «Estado» del panel (PLAN.md §3, fase 3:
+el tutorial dentro del panel, para el primer día). Cada paso se marca SOLO, por lo que ya tiene el códice (no se guarda
 nada aparte):
   1. un capítulo propio: alguno que no sea el de ejemplo, o el de ejemplo ya cambiado (sin contar su cabecera ni la
      lista de referencias, que reescriben las herramientas);
-  2. una imagen: alguna en el registro de créditos (img/creditos.json) que no sea de las del libro de ejemplo;
-  3. una versión guardada: algún commit que no sea de los automáticos (crear el libro, la primera puesta al día, poner
+  2. una imagen: alguna en el registro de créditos (img/creditos.json) que no sea de las del códice de ejemplo;
+  3. una versión guardada: algún commit que no sea de los automáticos (crear el códice, la primera puesta al día, poner
      al día el sistema);
   4. conectado con GitHub: tiene repositorio remoto (origin);
   5. publicado: la rama gh-pages en GitHub, o al menos publicar/ preparada.
-Un libro que ya los ha dado todos no enseña la tarjeta. Mientras el libro no tenga ningún capítulo propio (solo los de
+Un códice que ya los ha dado todos no enseña la tarjeta. Mientras el códice no tenga ningún capítulo propio (solo los de
 ejemplo), la tarjeta es la BIENVENIDA: completa (cada paso con su explicación, cómo está organizado el panel y, si el
-libro lo tiene, el capítulo de muestra) y no se puede ocultar.
+códice lo tiene, el capítulo de muestra) y no se puede ocultar.
 
 Desde el panel: `PrimerosPasos.estado(raiz)` → {pasos: [{id, titulo, hecho, que, enlace, rotulo}], hechos, total,
-bienvenida, muestrario} (muestrario: la carpeta del capítulo de muestra del libro de ejemplo, si lo tiene; si no, "").
+bienvenida, muestrario} (muestrario: la carpeta del capítulo de muestra del códice de ejemplo, si lo tiene; si no, "").
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
 
@@ -37,14 +37,14 @@ function cuerpo(p)
     return replace(t, r"\s+" => " ")
 end
 
-"¿Es `texto` la plantilla con sus huecos ({{librerias}}…, que nuevo_libro.jl rellena al crear el libro) rellenados?"
+"¿Es `texto` la plantilla con sus huecos ({{librerias}}…, que nuevo_libro.jl rellena al crear el códice) rellenados?"
 function igual_a_plantilla(texto, plantilla)
     trozos = split(plantilla, r"\{\{\w+\}\}")
     esc(s) = replace(s, r"([\\.^$|?*+()\[\]{}])" => s"\\\1")
     return occursin(Regex("^" * join(esc.(trozos), ".*?") * "\$", "s"), texto)
 end
 
-"¿Tiene el libro un capítulo propio? (uno que no viene con el libro nuevo, o uno de esos ya cambiado)"
+"¿Tiene el códice un capítulo propio? (uno que no viene con el códice nuevo, o uno de esos ya cambiado)"
 function capitulo_propio(raiz)
     temas = joinpath(raiz, "Temas")
     isdir(temas) || return false
@@ -59,7 +59,7 @@ function capitulo_propio(raiz)
     return false
 end
 
-"La carpeta del capítulo de muestra del libro de ejemplo (herramientas/nuevo_libro/ejemplo/Temas/)."
+"La carpeta del capítulo de muestra del códice de ejemplo (herramientas/nuevo_libro/ejemplo/Temas/)."
 const MUESTRARIO = "Muestrario"
 
 const AUTOMATICOS = r": libro nuevo \(sistema \+ esqueleto\)$|^Libro nuevo, puesto al día$|^Sistema al día|^Versión guardada antes de poner al día"
@@ -67,7 +67,7 @@ const AUTOMATICOS = r": libro nuevo \(sistema \+ esqueleto\)$|^Libro nuevo, pues
 function estado(raiz = RAIZ_SISTEMA)
     hay_git = isdir(joinpath(raiz, ".git"))
     creditos = joinpath(raiz, "img", "creditos.json")
-    # (las imágenes que trae el libro de ejemplo no cuentan)
+    # (las imágenes que trae el códice de ejemplo no cuentan)
     del_ejemplo = joinpath(raiz, "herramientas", "nuevo_libro", "ejemplo", "img", "creditos.json")
     ajenas = isfile(del_ejemplo) ? Set(keys(leer_json(del_ejemplo))) : Set{String}()
     imagen = isfile(creditos) && any(k -> !(k in ajenas), keys(leer_json(creditos)))
@@ -84,10 +84,10 @@ function estado(raiz = RAIZ_SISTEMA)
                "que" => "Al escribir un capítulo (✎ en «Contenido»), el botón «Imagen»: se guarda en el capítulo y se apunta de quién es (sus créditos).",
                "enlace" => "/escribir", "rotulo" => "Escribir →"),
         objeto("id" => "version", "titulo" => "Guarda una versión", "hecho" => version,
-               "que" => "Al escribir un capítulo, «Guardar versión…»: una copia de todo el libro tal como está, a la que podrás volver desde «Historial».",
+               "que" => "Al escribir un capítulo, «Guardar versión…»: una copia de todo el códice tal como está, a la que podrás volver desde «Historial».",
                "enlace" => "/escribir", "rotulo" => "Escribir →"),
         objeto("id" => "github", "titulo" => "Conéctalo con GitHub", "hecho" => remoto,
-               "que" => "Una copia en internet de tu libro (y lo que permite publicarlo gratis). En «Publicar», «Conectar con GitHub».",
+               "que" => "Una copia en internet de tu códice (y lo que permite publicarlo gratis). En «Publicar», «Conectar con GitHub».",
                "enlace" => "/publicar#repositorio", "rotulo" => "Publicar →"),
         objeto("id" => "publicar", "titulo" => "Publícalo", "hecho" => publicado,
                "que" => "En «Publicar»: en GitHub Pages con un botón, o preparando la carpeta para tu propio servidor.",

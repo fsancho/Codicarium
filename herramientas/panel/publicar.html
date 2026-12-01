@@ -70,12 +70,12 @@
   <script src="/nav.js"></script>
 </header>
 <main>
-  <p class="nota">Publicar el libro son tres pasos: comprobar que todo está al día (la lista), guardar en el repositorio
+  <p class="nota">Publicar el códice son tres pasos: comprobar que todo está al día (la lista), guardar en el repositorio
   (commit + push: lo que se publica es lo que está en git) y publicarlo: en GitHub Pages con un botón, o preparando la
   carpeta <code>publicar/</code> (y su zip) para subirla a tu propio servidor.</p>
 
   <h2><span class="paso">1</span>Antes de publicar</h2>
-  <ul class="lista" id="lista"><li class="ojo"><span class="marca">…</span><span>Mirando el estado del libro…</span></li></ul>
+  <ul class="lista" id="lista"><li class="ojo"><span class="marca">…</span><span>Mirando el estado del códice…</span></li></ul>
 
   <h2 id="repositorio"><span class="paso">2</span>Guardar en el repositorio</h2>
   <div id="repo" class="caja"><p class="nota">Leyendo git…</p></div>
@@ -91,8 +91,8 @@
     </div>
     <div class="destino">
       <h3>En tu propio servidor</h3>
-      <p class="nota">Prepara la carpeta <code>publicar/</code> (y un zip con lo mismo) y sube su CONTENIDO a la carpeta del libro
-      en tu servidor web (<span id="web">la web del libro</span>), con el programa que uses para ello.</p>
+      <p class="nota">Prepara la carpeta <code>publicar/</code> (y un zip con lo mismo) y sube su CONTENIDO a la carpeta del códice
+      en tu servidor web (<span id="web">la web del códice</span>), con el programa que uses para ello.</p>
       <div class="acciones">
         <button id="preparar">Preparar la publicación</button>
         <label class="nota"><input type="checkbox" id="con-zip" checked> con el zip</label>
@@ -105,16 +105,16 @@
       <div id="msg-publicar"></div>
     </div>
     <div class="destino">
-      <h3>En el portal de libros <span class="etq">sin cuentas</span></h3>
-      <p class="nota">Un sitio común para los libros hechos con este sistema. No se sube nada: el portal lee la ficha que tu
-      libro publica con su web (<code>libro.json</code>) y la vuelve a leer cada día.</p>
+      <h3>En el portal de códices <span class="etq">sin cuentas</span></h3>
+      <p class="nota">Un sitio común para los códices hechos con este sistema. No se sube nada: el portal lee la ficha que tu
+      códice publica con su web (<code>libro.json</code>) y la vuelve a leer cada día.</p>
       <div id="portal"><p class="nota">Mirando el portal…</p></div>
     </div>
   </div>
 
-  <h2 id="usb">Además: el libro en un USB</h2>
+  <h2 id="usb">Además: el códice en un USB</h2>
   <div class="caja">
-    <p>Para usar el libro en un ordenador ajeno (el de una sala de clase) sin instalar nada en él: el paquete de prácticas
+    <p>Para usar el códice en un ordenador ajeno (el de una sala de clase) sin instalar nada en él: el paquete de prácticas
     con una copia de este Julia y todos los paquetes ya instalados y precompilados, y un <code>arrancar.bat</code> que lo
     lanza desde el USB (con cualquier letra de unidad). Con las páginas, funciona sin internet. Solo Windows; tarda
     10–20 minutos, necesita internet mientras se prepara y ocupa unos gigas: mejor una carpeta FUERA de Nextcloud, que
@@ -122,7 +122,7 @@
     <div class="acciones">
       <input type="text" id="usb-carpeta" placeholder="Carpeta nueva o vacía, p. ej. C:\Temp\LibroUSB o E:\Libro" style="flex: 1; min-width: 18em;
              font-family: inherit; font-size: .95em; padding: .3em .5em; border: 1px solid #ccd; border-radius: 4px;">
-      <label class="nota"><input type="checkbox" id="usb-paginas" checked> con las páginas del libro (sin internet)</label>
+      <label class="nota"><input type="checkbox" id="usb-paginas" checked> con las páginas del códice (sin internet)</label>
       <button id="preparar-usb">Preparar el USB</button>
     </div>
     <div id="msg-usb"></div>
@@ -150,7 +150,7 @@ function cargar(conRed) {
     .then(([pe, plan, repo, conf]) => {
       PIEZAS = pe; PLAN = plan; REPO = repo;
       WEB = (conf.libro && conf.libro.valores && conf.libro.valores.web && conf.libro.valores.web.url) || '';
-      $('web').innerHTML = WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web del libro (¡falta en la Configuración!)';
+      $('web').innerHTML = WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web del códice (¡falta en la Configuración!)';
       pintarLista(); pintarRepo();
     });
 }
@@ -159,12 +159,12 @@ function cargar(conRed) {
 function pintarLista() {
   const nombre = id => (PIEZAS.piezas.piezas.find(p => p.id === id) || {}).nombre || id;
   const items = [];
-  // las piezas del libro (salvo las de la publicación)
+  // las piezas del códice (salvo las de la publicación)
   const mal = Object.entries(PIEZAS.estados).filter(([id, e]) => !PROPIAS.includes(id) && ['desfasada', 'error'].includes(e.estado));
   items.push(mal.length
-    ? {c: 'mal', t: `${mal.length} pieza(s) del libro desfasadas o con error`, d: mal.map(([id, e]) => `<b>${esc(nombre(id))}</b>: ${esc(e.detalle)}`),
+    ? {c: 'mal', t: `${mal.length} pieza(s) del códice desfasadas o con error`, d: mal.map(([id, e]) => `<b>${esc(nombre(id))}</b>: ${esc(e.detalle)}`),
        b: '<a href="/estado">⟳ Poner al día →</a>'}
-    : {c: 'ok', t: 'Todas las piezas del libro, al día'});
+    : {c: 'ok', t: 'Todas las piezas del códice, al día'});
   // lo que espera revisión (no bloquea: lo no revisado no se publica)
   const rev = PLAN.para_el_autor || 0;
   items.push(rev ? {c: 'ojo', t: `${rev} cosa(s) esperan tu revisión`, d: ['No impide publicar: lo que no está revisado (preguntas, resúmenes, textos de enlace) no sale en la web.'],
@@ -227,7 +227,7 @@ function pintarRepo(mensaje) {
     </div>
     ${r.remoto ? '' : `<div class="caja" id="conectar-caja"><b>Conectar con GitHub</b> (para tener una copia en internet y publicar en GitHub Pages):
       <ol class="nota" style="margin:.3em 0"><li>Crea un repositorio VACÍO en <a href="https://github.com/new" target="_blank">github.com/new</a>
-      (sin README ni licencia: el libro ya los tiene).</li><li>Pega aquí su dirección y pulsa «Conectar»: se sube el libro.</li></ol>
+      (sin README ni licencia: el códice ya los tiene).</li><li>Pega aquí su dirección y pulsa «Conectar»: se sube el códice.</li></ol>
       <div class="acciones"><input type="text" id="url-remoto" placeholder="https://github.com/usuario/mi-libro.git" style="flex:1; min-width:16em;
         font-family:inherit; font-size:.95em; padding:.3em .5em; border:1px solid #ccd; border-radius:4px"><button id="conectar">Conectar</button></div></div>`}
     <p class="nota">Guardar pregunta antes a GitHub y se para si hay algo del otro ordenador sin traer; nunca fuerza nada. «Traer»
@@ -291,25 +291,25 @@ function pintarGitHub() {
   const e = GH;
   if (e.error) { $('gh').innerHTML = `<div class="bloqueo">${esc(e.error)}</div>`; return; }
   if (e.es_sistema) {
-    $('gh').innerHTML = `<p class="nota">Este es el repositorio del SISTEMA, con su libro de ejemplo para probar: su GitHub Pages es el
-      portal de libros (lo publica sola la acción «Portal» del repositorio), así que el libro de ejemplo no se publica aquí.</p>`;
+    $('gh').innerHTML = `<p class="nota">Este es el repositorio del SISTEMA, con su códice de ejemplo para probar: su GitHub Pages es el
+      portal de códices (lo publica sola la acción «Portal» del repositorio), así que el códice de ejemplo no se publica aquí.</p>`;
     return;
   }
   if (!e.remoto) {
-    $('gh').innerHTML = `<p class="nota">GitHub Pages publica gratis la web desde un repositorio de GitHub, pero este libro aún no
+    $('gh').innerHTML = `<p class="nota">GitHub Pages publica gratis la web desde un repositorio de GitHub, pero este códice aún no
       tiene repositorio en GitHub: <a href="#conectar-caja">conéctalo arriba, en «Guardar en el repositorio»</a>.</p>`;
     return;
   }
-  if (!e.github) { $('gh').innerHTML = `<p class="nota">El repositorio del libro no está en GitHub (<code>${esc(e.remoto)}</code>): GitHub Pages solo publica desde GitHub.</p>`; return; }
+  if (!e.github) { $('gh').innerHTML = `<p class="nota">El repositorio del códice no está en GitHub (<code>${esc(e.remoto)}</code>): GitHub Pages solo publica desde GitHub.</p>`; return; }
   const misma = (e.web_libro || '').replace(/\/$/, '') === e.web.replace(/\/$/, '');
-  // (dónde se publica: en el repositorio del libro o, si es privado, en otro PÚBLICO solo para la web: [web] publicar_en)
+  // (dónde se publica: en el repositorio del códice o, si es privado, en otro PÚBLICO solo para la web: [web] publicar_en)
   const aparte = e.aparte
-    ? `<p class="nota">Se publica en un repositorio APARTE, público y solo para la web; las fuentes del libro siguen en el suyo
+    ? `<p class="nota">Se publica en un repositorio APARTE, público y solo para la web; las fuentes del códice siguen en el suyo
        ${e.repo_libro ? `(<code>${esc(e.repo_libro.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''))}</code>)` : ''}.
        Se cambia en <a href="/configuracion">Configuración</a>, «Repositorio de la web».</p>`
-    : `<details class="nota"><summary>¿El repositorio del libro es privado?</summary>
+    : `<details class="nota"><summary>¿El repositorio del códice es privado?</summary>
        GitHub Pages solo publica gratis desde repositorios públicos. Crea en GitHub otro repositorio, PÚBLICO y vacío, solo para la
-       web (p. ej. <code>${esc(e.repositorio)}-web</code>), y publica allí: las fuentes del libro siguen privadas.
+       web (p. ej. <code>${esc(e.repositorio)}-web</code>), y publica allí: las fuentes del códice siguen privadas.
        <div class="acciones"><input type="text" id="aparte-url" placeholder="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}-web"
          style="flex:1; min-width:16em; font:inherit; padding:.25em .5em; border:1px solid #ccd; border-radius:4px">
          <button class="sec" id="usar-aparte">Publicar allí</button></div></details>`;
@@ -318,9 +318,9 @@ function pintarGitHub() {
     ${aparte}
     <p class="dato">La web: <a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a>
       ${e.publicado === true ? '<span class="etq">publicada</span>' : e.publicado === false ? '<span class="nota">(aún no publicada)</span>' : ''}</p>
-    ${misma ? '' : `<div class="avisito">! La web del libro en la Configuración es ${e.web_libro ? `«${esc(e.web_libro)}»` : '<b>(ninguna)</b>'}, no esta.
+    ${misma ? '' : `<div class="avisito">! La web del códice en la Configuración es ${e.web_libro ? `«${esc(e.web_libro)}»` : '<b>(ninguna)</b>'}, no esta.
       Si se publica aquí, conviene cambiarla (la abre el paquete de prácticas al arrancar; después, regenera el paquete).
-      <div class="acciones"><button class="sec" id="usar-web">Usar ${esc(e.web)} como la web del libro</button></div></div>`}
+      <div class="acciones"><button class="sec" id="usar-web">Usar ${esc(e.web)} como la web del códice</button></div></div>`}
     <div class="acciones"><button id="publicar-github">Publicar en GitHub Pages</button>
       <a href="${esc(e.ajustes)}" target="_blank" class="nota" title="Settings → Pages → Deploy from a branch → gh-pages, / (root)">Activar GitHub Pages (una vez) ↗</a></div>
     <p class="nota">Sube el contenido de <code>publicar/</code> (lo prepara antes) a la rama <code>gh-pages</code> del repositorio; solo
@@ -332,7 +332,7 @@ function pintarGitHub() {
     a.disabled = true;
     api('configuracion', {objeto: 'libro', cambios: {web: {publicar_en: url}}}).then(r => {
       if (r.error) { alert(r.error); a.disabled = false; return; }
-      $('msg-github').innerHTML = '<div class="hecho">✓ La web se publicará en ese repositorio. Usa su dirección como la web del libro (abajo) y publica.</div>';
+      $('msg-github').innerHTML = '<div class="hecho">✓ La web se publicará en ese repositorio. Usa su dirección como la web del códice (abajo) y publica.</div>';
       cargarGitHub();
     });
   };
@@ -341,7 +341,7 @@ function pintarGitHub() {
     u.disabled = true;
     api('configuracion', {objeto: 'libro', cambios: {web: {url: e.web}}}).then(r => {
       if (r.error) { alert(r.error); u.disabled = false; return; }
-      $('msg-github').innerHTML = '<div class="hecho">✓ Guardada como la web del libro. Regenera el paquete de prácticas (en la lista de arriba) antes de publicar.</div>';
+      $('msg-github').innerHTML = '<div class="hecho">✓ Guardada como la web del códice. Regenera el paquete de prácticas (en la lista de arriba) antes de publicar.</div>';
       cargar(); cargarGitHub();
     });
   };
@@ -365,20 +365,20 @@ function cargarPortal() {
     const caja = $('portal'), enlace = (u, t) => `<a href="${esc(u)}" target="_blank">${esc(t || u)}</a>`;
     const ficha = '<p class="nota">Lo que se ve en el portal (área, palabras clave, portada) se elige en <a href="/configuracion">Configuración</a>, «Ficha en el portal».</p>';
     if (r.error) { caja.innerHTML = `<div class="avisito">No se ha podido mirar: ${esc(r.error)}</div>`; return; }
-    if (r.problema === 'es_sistema') { caja.innerHTML = `<p class="nota">Este es el repositorio del sistema: su web ES el ${enlace(r.portal, 'portal')}, que lista los libros de <code>portal/libros.toml</code>.</p>`; return; }
+    if (r.problema === 'es_sistema') { caja.innerHTML = `<p class="nota">Este es el repositorio del sistema: su web ES el ${enlace(r.portal, 'portal')}, que lista los códices de <code>portal/libros.toml</code>.</p>`; return; }
     if (r.problema === 'sin_portal') { caja.innerHTML = '<p class="nota">Este sistema no tiene portal (falta [portal] en sistema.toml).</p>'; return; }
     if (r.problema === 'sin_web') {
-      caja.innerHTML = '<div class="avisito">Primero publica el libro (aquí al lado): el portal lee su ficha de su web. Si lo publicas en tu ' +
-                       'propio servidor, pon su dirección en <a href="/configuracion">Configuración</a> (la web del libro).</div>';
+      caja.innerHTML = '<div class="avisito">Primero publica el códice (aquí al lado): el portal lee su ficha de su web. Si lo publicas en tu ' +
+                       'propio servidor, pon su dirección en <a href="/configuracion">Configuración</a> (la web del códice).</div>';
       return;
     }
     if (!r.ficha_ok) {
-      caja.innerHTML = `<div class="avisito">Tu web (${enlace(r.web)}) aún no tiene la ficha del libro. Vuelve a publicarlo: la ficha `+
+      caja.innerHTML = `<div class="avisito">Tu web (${enlace(r.web)}) aún no tiene la ficha del códice. Vuelve a publicarlo: la ficha `+
                        `va con cada publicación (<code>${esc(r.ficha)}</code>).</div>` + ficha;
       return;
     }
     if (r.en_portal === true) {
-      caja.innerHTML = `<div class="hecho">✓ Tu libro está en el ${enlace(r.portal, 'portal')}. Su ficha se pone al día sola cada vez `+
+      caja.innerHTML = `<div class="hecho">✓ Tu códice está en el ${enlace(r.portal, 'portal')}. Su ficha se pone al día sola cada vez `+
                        `que lo publicas.</div>` + ficha;
       return;
     }
@@ -411,7 +411,7 @@ $('preparar').onclick = () => {
 };
 $('abrir-carpeta').onclick = () => api('abrir', {ruta: 'publicar', con: 'carpeta'}).then(r => { if (r.error) alert(r.error); });
 
-// ── Además: el libro en un USB (la tarea «usb»; la carpeta la valida el panel) ──
+// ── Además: el códice en un USB (la tarea «usb»; la carpeta la valida el panel) ──
 $('preparar-usb').onclick = () => {
   const carpeta = $('usb-carpeta').value.trim();
   if (!/^[A-Za-z]:[\\/][^"<>|?*;]+$/.test(carpeta)) {        // (el mismo patrón que la tarea en tareas.json)

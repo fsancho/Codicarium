@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estado del libro</title>
+<title>Estado del códice</title>
 <style>
-  /* MAQUETA (PLAN_PANEL.md): el estado del libro como una cadena de piezas. El estilo del panel (el del libro). */
+  /* MAQUETA (PLAN_PANEL.md): el estado del códice como una cadena de piezas. El estilo del panel (el del códice). */
   :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --gris: #777; --borde: #e1e3e8;
           --ok: #2e7d32; --ok-fondo: #eaf5eb; --ambar: #b7791f; --ambar-fondo: #fdf3e0; --revisar: #5b4b9a; --revisar-fondo: #efecf8;
           --rojo: #c0392b; --rojo-fondo: #fbe9e7; --neutro: #5c6670; --neutro-fondo: #f3f5f8; }
@@ -162,7 +162,7 @@
 </head>
 <body>
 <header>
-  <h1>Estado del libro</h1>
+  <h1>Estado del códice</h1>
   <span id="ahora" class="nota"></span>
   <script src="/nav.js"></script>
   <script src="/guia.js"></script>
@@ -412,10 +412,10 @@ function pintarAlDia(mensaje) {
       <span class="nota">(${esc(x.duracion)})</span><span class="por">${esc(x.nombre_pieza)}: ${esc(x.problema)}</span></li>`;
   const estadoHecho = h => h.codigo === 0 ? ['hecho', '✓'] : h.codigo === null ? ['en-marcha', '⏳'] : ['fallo', '✗'];
   $('aldia').innerHTML = `<button class="sec cerrar" style="float:right" onclick="cerrarAlDia()" ${AL_DIA.activo ? 'disabled' : ''}>✕</button>
-    <h3>${AL_DIA.bienvenida ? 'Tu libro nuevo' : 'Poner al día'}</h3>
+    <h3>${AL_DIA.bienvenida ? 'Tu códice nuevo' : 'Poner al día'}</h3>
     ${AL_DIA.bienvenida ? `<p>Ya está creado. Ahora se prepara lo que se deriva solo de lo que has escrito (el índice de la ayuda, las
       citas, el mapa, las salidas del código…), para que empiece al día. Tarda unos minutos la primera vez; puedes ir mirando el
-      panel mientras tanto. Después, mira la página <a href="/configuracion">Configuración</a>: ahí están los datos del libro.</p>` : ''}
+      panel mientras tanto. Después, mira la página <a href="/configuracion">Configuración</a>: ahí están los datos del códice.</p>` : ''}
     <p class="nota">Las tareas que arreglan lo desfasado, en el orden de la cadena (primero lo que necesitan las demás). Lo que usa un
     modelo de lenguaje va sin marcar: tarda y lo que genere habrá que revisarlo. Tras cada paso se vuelve a mirar el estado, por si
     algo más ha quedado desfasado.</p>
@@ -444,12 +444,12 @@ function siguientePaso() {
       AL_DIA.activo = false;
       const fallos = AL_DIA.hechos.filter(h => h.codigo !== 0).length;
       const final = fallos ? `Hecho, salvo ${fallos} paso${fallos > 1 ? 's' : ''} que ha${fallos > 1 ? 'n' : ''} fallado (✗): su salida, ` +
-                             'en la consola de abajo; el resto del libro funciona sin ellos.' : 'Hecho: no queda nada marcado por rehacer.';
+                             'en la consola de abajo; el resto del códice funciona sin ellos.' : 'Hecho: no queda nada marcado por rehacer.';
       pintarAlDia(final);
-      // (un libro nuevo: lo que se ha preparado, en su primera VERSIÓN guardada, para que empiece sin nada pendiente)
+      // (un códice nuevo: lo que se ha preparado, en su primera VERSIÓN guardada, para que empiece sin nada pendiente)
       if (AL_DIA.bienvenida)
         api('version', {mensaje: 'Libro nuevo, puesto al día'})
-          .then(r => pintarAlDia(final + (r.error ? '' : ' Guardado como la primera versión del libro.')))
+          .then(r => pintarAlDia(final + (r.error ? '' : ' Guardado como la primera versión del códice.')))
           .then(() => cargar && cargar());
       return;
     }
@@ -458,7 +458,7 @@ function siguientePaso() {
     pintarAlDia();
     alTerminar = codigo => {
       h.codigo = codigo;
-      // (en la primera puesta al día de un libro nuevo, un paso que falla —p. ej. el mapa con anclas, sin Node ni Chrome—
+      // (en la primera puesta al día de un códice nuevo, un paso que falla —p. ej. el mapa con anclas, sin Node ni Chrome—
       // no detiene los demás: al final se dice cuáles han fallado)
       if (codigo !== 0 && !AL_DIA.seguir) { AL_DIA.activo = false; pintarAlDia('El paso ha fallado: mira la consola de abajo.'); return; }
       siguientePaso();
@@ -470,13 +470,13 @@ function siguientePaso() {
   });
 }
 $('poner-al-dia').onclick = () => { AL_DIA.seguir = false; AL_DIA.bienvenida = false; abrirAlDia(); };
-// Un libro RECIÉN CREADO («Mis libros» abre su panel con ?primera=1): lo que se deriva solo se hace ya, sin preguntar, para
-// que el libro empiece al día (lo que usa un modelo de lenguaje, no: va sin marcar, como siempre)
+// Un códice RECIÉN CREADO («Mis códices» abre su panel con ?primera=1): lo que se deriva solo se hace ya, sin preguntar, para
+// que el códice empiece al día (lo que usa un modelo de lenguaje, no: va sin marcar, como siempre)
 if (new URLSearchParams(location.search).has('primera')) {
   history.replaceState(null, '', location.pathname);
   AL_DIA.seguir = true; AL_DIA.bienvenida = true;
   $('aldia').classList.add('abierta');
-  $('aldia').innerHTML = '<p class="nota">Preparando tu libro nuevo…</p>';
+  $('aldia').innerHTML = '<p class="nota">Preparando tu códice nuevo…</p>';
   api('plan_al_dia').then(plan => { AL_DIA.plan = plan; pintarAlDia(); empezarAlDia(); });
 }
 
@@ -524,7 +524,7 @@ window.addEventListener('resize', () => requestAnimationFrame(flechas));
 
 // ── Cargar ──
 // ── PRIMEROS PASOS (herramientas/tutorial/primeros_pasos.jl): lo que conviene hacer el primer día, marcado solo por lo que ya
-//    tiene el libro; se puede ocultar (en este navegador) y desaparece cuando están todos ──
+//    tiene el códice; se puede ocultar (en este navegador) y desaparece cuando están todos ──
 function primerosPasos() {
   api('primeros_pasos').then(r => {
     const caja = $('primeros'), clave = 'primeros-pasos.oculto.' + r.libro;
@@ -537,15 +537,15 @@ function primerosPasos() {
     if (r.error || (oculto && !r.bienvenida) || (r.hechos === r.total && !pedida)) { caja.style.display = 'none'; return; }
     const siguiente = r.pasos.find(p => !p.hecho) || r.pasos[r.pasos.length - 1];
     caja.style.display = '';
-    // (la BIENVENIDA: mientras el libro solo tiene los capítulos de ejemplo —o si se pide desde «Ayuda»—, completa y sin ✕)
+    // (la BIENVENIDA: mientras el códice solo tiene los capítulos de ejemplo —o si se pide desde «Ayuda»—, completa y sin ✕)
     if (r.bienvenida || pedida) {
       const ico = id => window.iconoPanel ? window.iconoPanel(id) : '';     // (los de la barra: nav.js)
       caja.innerHTML = `<div class="primeros completa">
-        <div class="primeros-cab"><b>${r.bienvenida ? 'Empieza tu libro' : 'Primeros pasos'}</b>
+        <div class="primeros-cab"><b>${r.bienvenida ? 'Empieza tu códice' : 'Primeros pasos'}</b>
           <span class="nota">${r.hechos} de ${r.total} · se marcan solos al hacerlos</span>
           <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">El tutorial completo ↗</a>
           ${r.bienvenida ? '' : '<button class="sec mini-x" id="ocultar-primeros" title="Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)">✕</button>'}</div>
-        ${r.bienvenida ? `<p>Tu libro tiene, de momento, solo los capítulos de ejemplo. Estos pasos lo llevan de aquí a publicado;
+        ${r.bienvenida ? `<p>Tu códice tiene, de momento, solo los capítulos de ejemplo. Estos pasos lo llevan de aquí a publicado;
           esta guía se queda aquí hasta que escribas el primer capítulo tuyo (luego se puede ocultar).</p>` : ''}
         <ol class="pasos-completos">${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
           <span class="marca">${p.hecho ? '✓' : i + 1}</span>
@@ -557,12 +557,12 @@ function primerosPasos() {
           <dt>${ico('estado')}Estado</dt><dd>esta página: qué está al día y qué no, y «Poner al día».</dd>
           <dt>${ico('contenido')}Contenido</dt><dd>las partes y los capítulos, en orden; el ✎ de cada uno lo abre para escribir.</dd>
           <dt>${ico('revisiones')}Revisiones</dt><dd>lo que espera tu revisión (lo que propone un modelo de lenguaje no se publica sin ella).</dd>
-          <dt>${ico('cursos')}Cursos</dt><dd>las asignaturas que usan el libro, cada una un itinerario por él.</dd>
-          <dt>${ico('publicar')}Publicar</dt><dd>guardar versiones, conectar con GitHub y poner el libro en internet.</dd>
+          <dt>${ico('cursos')}Cursos</dt><dd>las asignaturas que usan el códice, cada una un itinerario por él.</dd>
+          <dt>${ico('publicar')}Publicar</dt><dd>guardar versiones, conectar con GitHub y poner el códice en internet.</dd>
           <dt>${ico('configuracion')}Configuración</dt><dd>título, autor, licencias, aspecto… (libro.toml).</dd>
           <dt>${ico('herramientas')}Herramientas</dt><dd>las tareas sueltas y los registros: itinerarios, autoevaluación, referencias, imágenes.</dd>
           <dt>${ico('ayuda')}Ayuda</dt><dd>esta guía, la presentación del sistema, el tutorial.</dd>
-          <dt>${ico('ver')}Ver ●</dt><dd>el libro como lo verá el lector, con su servidor (los bloques de código se ejecutan).</dd></dl></details></div>`;
+          <dt>${ico('ver')}Ver ●</dt><dd>el códice como lo verá el lector, con su servidor (los bloques de código se ejecutan).</dd></dl></details></div>`;
       const x = $('ocultar-primeros');
       if (x) x.onclick = () => { try { localStorage.setItem(clave, '1'); } catch (e) {} caja.style.display = 'none'; };
       return;
@@ -595,7 +595,7 @@ function cargar() {
       const x = r.estados[p.id] || {estado: 'error', detalle: 'sin estado', problemas: [], posibles: []};
       estados[p.id] = [x.estado, x.detalle, x.problemas.map(q => Object.assign({pieza: p.id}, q)), x.posibles];
     });
-    // Todos los problemas del libro, en el orden del esquema (capa a capa, pieza a pieza), para recorrerlos
+    // Todos los problemas del códice, en el orden del esquema (capa a capa, pieza a pieza), para recorrerlos
     PROBLEMAS = [];
     P.capas.forEach(c => P.piezas.filter(p => p.capa === c.id).forEach(p =>
       estados[p.id][2].forEach((x, i) => PROBLEMAS.push({pieza: p.id, indice: i, texto: x.texto, estado: x.estado}))));

@@ -8,17 +8,17 @@ mantenimiento que vigila que todo siga al día.
 
 1. **El entorno de Julia** (una vez): `julia --project=. -e "using Pkg; Pkg.instantiate()"`
 2. **El panel**: `julia herramientas/panel/panel.jl` (o `herramientas/panel/panel.bat`). Se abre en el navegador, en
-   http://127.0.0.1:8200. Empieza por «Estado del libro» y su recorrido «Cómo funciona».
+   http://127.0.0.1:8200. Empieza por «Estado del códice» y su recorrido «Cómo funciona».
 3. **La configuración**: en el panel, página «Configuración»: título, autor, web… (`libro.toml`) y tu modelo de lenguaje
    (`llm.toml`, que es tuyo y no va a git).
-4. **El servidor del libro**, para que los bloques `~~~~ Julia live` se ejecuten: `julia Julia/Servidor/arrancar.jl`;
+4. **El servidor del códice**, para que los bloques `~~~~ Julia live` se ejecuten: `julia Julia/Servidor/arrancar.jl`;
    abre la portada en http://127.0.0.1:8100.
 
 ## Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
-| Configuración del libro | `libro.toml` |
+| Configuración del códice | `libro.toml` |
 | Portada | `index.html` (su sección «Contenido» se genera desde el índice) |
 | Índice: partes y capítulos, en orden | `Temas/indice.json` (en el panel, página «Contenido») |
 | Capítulos | `Temas/<Capítulo>/index.html` (con su carpeta `img/`) |
@@ -27,7 +27,7 @@ mantenimiento que vigila que todo siga al día.
 | Mapa de conceptos, itinerarios | `Mapa/conceptos.json`, `Mapa/itinerarios.json` |
 | Cursos | `Cursos/<curso>/curso.json` (uno nuevo: tarea «Crear un curso nuevo» del panel) |
 | Referencias, créditos de las imágenes | `Bibliografia/referencias.json`, `img/creditos.json` |
-| Las convenciones del sistema y lo propio de este libro, para Claude Code | `herramientas/CONVENCIONES.md` y `CLAUDE.md` |
+| Las convenciones del sistema y lo propio de este códice, para Claude Code | `herramientas/CONVENCIONES.md` y `CLAUDE.md` |
 | El sistema (no se edita aquí: viene del repositorio del sistema) | `md/`, `Julia/Servidor/`, `herramientas/`, el motor del mapa; la lista exacta, en `sistema.toml` |
 
 ## Un capítulo nuevo

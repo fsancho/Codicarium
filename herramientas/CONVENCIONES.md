@@ -1,34 +1,34 @@
-# Convenciones de un libro hecho con este sistema
+# Convenciones de un códice hecho con este sistema
 
-Este documento es del SISTEMA (viaja con `sistema.toml`: `nuevo_libro.jl` lo copia a cada libro nuevo y
-`actualizar_sistema.jl` lo pone al día). Recoge cómo se escribe y se mantiene un libro con él: lo aprendido al hacer los
-primeros. Lo propio de cada libro (su tema, sus capítulos, sus decisiones) va en el `CLAUDE.md` del libro, que importa
-este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL SISTEMA, y se propaga a los libros.
+Este documento es del SISTEMA (viaja con `sistema.toml`: `nuevo_libro.jl` lo copia a cada códice nuevo y
+`actualizar_sistema.jl` lo pone al día). Recoge cómo se escribe y se mantiene un códice con él: lo aprendido al hacer los
+primeros. Lo propio de cada códice (su tema, sus capítulos, sus decisiones) va en el `CLAUDE.md` del códice, que importa
+este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL SISTEMA, y se propaga a los códices.
 
 ## 1. Sistema y contenido
 
-- **Contenido** (de cada libro): `libro.toml` (título, autor, web, carpetas del código, modelos de lenguaje),
+- **Contenido** (de cada códice): `libro.toml` (título, autor, web, carpetas del código, modelos de lenguaje),
   `Temas/<Capítulo>/index.html` (+ su `img/`), `Temas/indice.json` (partes y capítulos, en orden), el código en
   `Julia/` (librerías, prácticas y proyectos, en las carpetas que diga `libro.toml`), `Mapa/*.json`, `Cursos/`,
-  `Bibliografia/referencias.json`, `img/creditos.json`, y lo que el libro añade al panel
+  `Bibliografia/referencias.json`, `img/creditos.json`, y lo que el códice añade al panel
   (`herramientas/panel/piezas_libro.json`, `tareas_libro.json`).
 - **Sistema** (lo que lista `sistema.toml`): `md/` (estilo y scripts de las páginas), `Julia/Servidor/` (el servidor
   que ejecuta los bloques), el motor de `Mapa/`, el panel y `herramientas/`. Vive en su PROPIO REPOSITORIO (que lleva
-  un libro de ejemplo para probarlo) y se propaga a cada libro desde allí con
+  un códice de ejemplo para probarlo) y se propaga a cada códice desde allí con
   `julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <libro> [--aplicar]` (respeta lo que
-  el libro haya cambiado; si ambos cambiaron un fichero, deja la versión nueva al lado, `*.sistema-nuevo`). Si un
-  arreglo del sistema se hace trabajando en un libro, se lleva al repositorio del sistema con
+  el códice haya cambiado; si ambos cambiaron un fichero, deja la versión nueva al lado, `*.sistema-nuevo`). Si un
+  arreglo del sistema se hace trabajando en un códice, se lleva al repositorio del sistema con
   `devolver_al_sistema.jl <libro> [--aplicar]`, desde allí, y se propaga a los demás libros.
-- **Nunca** se escribe en un fichero del sistema algo propio de un libro (rutas como `Julia/IALib`, el título, el
+- **Nunca** se escribe en un fichero del sistema algo propio de un códice (rutas como `Julia/IALib`, el título, el
   autor…): se lee de `libro.toml` (`carpeta_codigo`, `dato`; en el navegador, `window.LIBRO` de `md/tema.js`, que
   escribe `herramientas/configuracion/aplicar.jl`). En `piezas.json`, `{librerias}`, `{practicas}`, `{proyectos}`.
-- Un libro PERSONALIZA el sistema sin tocar sus ficheros: un fichero es del sistema o del libro, nunca de los dos (qué
-  va en cada sitio: `diseno/DIVISION.md`, en el repositorio del sistema). Si un libro necesita editar un fichero del
+- Un códice PERSONALIZA el sistema sin tocar sus ficheros: un fichero es del sistema o del códice, nunca de los dos (qué
+  va en cada sitio: `diseno/DIVISION.md`, en el repositorio del sistema). Si un códice necesita editar un fichero del
   sistema para ser distinto, falta un punto de personalización: se añade al sistema.
-- Los ficheros PROPIOS de las páginas de un libro (sus estilos, sus scripts, los widgets de otro proyecto con sus letras)
+- Los ficheros PROPIOS de las páginas de un códice (sus estilos, sus scripts, los widgets de otro proyecto con sus letras)
   van en `md/libro/`, que el sistema no toca (`excluir` de `sistema.toml`), nunca sueltos en `md/`.
 - **Scripts propios**: `libro.toml`, `[web] scripts = ["md/libro/x.js"]` (rutas desde la raíz; página «Configuración»
-  del panel); tras «Aplicar la configuración del libro», `tema.js` los carga en todas las páginas, después de los del
+  del panel); tras «Aplicar la configuración del códice», `tema.js` los carga en todas las páginas, después de los del
   sistema y antes de markdeep.
 - **Aspecto propio**: el color de acento, en `[estilo] acento` (y `acento_suave`); lo demás, con hojas de estilo propias,
   `[web] estilos = ["md/libro/estilo.css"]`, que `tema.js` carga en todas las páginas DESPUÉS de las del sistema (y
@@ -36,18 +36,18 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   `md/newsmag2.css` (`--acento`, `--color-enlace`, los colores de cada tipo de bloque `!!!`, los anchos) o cualquier
   regla. Por eso los CSS del sistema no llevan colores fijos del acento: `var(--acento)`, `var(--color-enlace)`.
 - Si las páginas usan OTRO SERVIDOR (p. ej. la aplicación de otro proyecto que calcula sus widgets), el lector no tiene
-  que arrancar dos cosas: el libro lo declara en `libro.toml` como SERVIDOR ACOMPAÑANTE (`[[servidores]]`: nombre,
+  que arrancar dos cosas: el códice lo declara en `libro.toml` como SERVIDOR ACOMPAÑANTE (`[[servidores]]`: nombre,
   carpeta, orden, entorno, dirección de salud y qué lleva el paquete; explicación en `Julia/Servidor/src/acompanantes.jl`;
   se ve en la página «Configuración»). `arrancar.jl` (también desde el panel) lo lanza en segundo plano y lo cierra al
-  parar, sin esperarlo nunca: si falla, el libro sigue sin él. `empaquetar.jl` lo mete en el paquete
+  parar, sin esperarlo nunca: si falla, el códice sigue sin él. `empaquetar.jl` lo mete en el paquete
   (`paquete = {orden = […]}` si el otro proyecto sabe preparar su versión para alumnos, o `{copiar = […]}`).
-  `IAJ_SIN_ACOMPANANTES=1` arranca el libro sin ellos.
+  `IAJ_SIN_ACOMPANANTES=1` arranca el códice sin ellos.
 - `llm.toml` (servidor y CLAVE del modelo de lenguaje) es de cada persona: nunca a git, nunca se muestra ni se copia.
 
 ## 2. Las páginas: markdeep 2 + markdeep-plus
 
 - Un capítulo = una carpeta de `Temas/` con su `index.html`. Primera línea (con la carpeta de las librerías del
-  libro, la de `[codigo] librerias` en `libro.toml`, donde se buscan los `include` de sus bloques ejecutables):
+  códice, la de `[codigo] librerias` en `libro.toml`, donde se buscan los `include` de sus bloques ejecutables):
 
       <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Libreria'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 
@@ -81,7 +81,7 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - `~~~~ Julia live` (o con comillas): botones Ejecutar, Editar y Reiniciar; los bloques de una página comparten
   sesión, en orden. `~~~~ Julia live repl`: como la consola (expresión a expresión). `~~~~ Julia live interactivo`:
   figuras de Plots con plotly (girar, acercar); solo para 3D o figuras densas: pesan en el fichero de salidas.
-- Los ejecuta el **servidor del libro** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, puerto 8100). Sin
+- Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, puerto 8100). Sin
   servidor, cada bloque muestra el resultado guardado en `index.salidas.js`, que genera
   `julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Capítulo>/index.html` (el panel avisa cuando cambian
   los bloques o el código de las librerías que usan, y lo rehace con «Poner al día»).
@@ -104,9 +104,9 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   `include(joinpath(@__DIR__, …))`; función `incluidos` de `Julia/Servidor/src/configuracion.jl`): otras formas de
   `include` no se ven. Si la librería es COPIA de otro proyecto, una pieza `copias` con pares de carpetas en
   `piezas_libro.json` y una tarea que la sincroniza (`herramientas/comprobar/copiar.jl original copia`, tipo de tarea `julia_sistema`).
-- **Principios** (los del autor del sistema; el `CLAUDE.md` de un libro puede cambiarlos): Julia lo más puro
+- **Principios** (los del autor del sistema; el `CLAUDE.md` de un códice puede cambiarlos): Julia lo más puro
   posible, mínimas dependencias (se consulta antes de añadir un paquete); la comprensión antes que la eficiencia:
-  código legible, nombres expresivos en el idioma del libro, pasos explícitos que reflejen el pseudocódigo del texto;
+  código legible, nombres expresivos en el idioma del códice, pasos explícitos que reflejen el pseudocódigo del texto;
   comentarios didácticos que conecten cada bloque con la teoría; interfaz con FUNCIONES COMO ARGUMENTO (vecinos,
   heurística, energía…); compatibilidad con Julia 1.10.
 - **Docstrings**: la primera línea sangrada es la FIRMA (`    f(x, y; k) -> Tipo`). De ellos sale la ayuda emergente
@@ -142,20 +142,20 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - **Índice**: `Temas/indice.json`; la sección «Contenido» de la portada se genera de él (no se editan esas tarjetas
   a mano). Un capítulo nuevo se crea en la página «Contenido» del panel («＋ Capítulo nuevo»; o, si se crea la carpeta a mano,
 aparece allí como «fuera del índice»); renombrar su carpeta o retirarlo, también ahí (menú «⋯»), nunca a mano: así se
-cambian sus rutas en todo el libro. La primera parte
+cambian sus rutas en todo el códice. La primera parte
   puede ser una franja a todo el ancho encima de las demás (una introducción) y la última, una franja debajo (un epílogo y
   los apéndices). Un capítulo con `"numerado": false` no lleva número; uno con `"letra": "A"` es un APÉNDICE: lleva la
   letra, no cuenta en la numeración y su página dice «Apéndice A» encima del título.
-- **Mapa de conceptos** (`Mapa/conceptos.json`): un concepto es una idea con nombre que el libro EXPLICA, definida en
+- **Mapa de conceptos** (`Mapa/conceptos.json`): un concepto es una idea con nombre que el códice EXPLICA, definida en
   UNA sección; si otra la usa, es una APARICIÓN. Requisitos solo DIRECTOS, con su fuerza (`necesario` o `recomendable`)
   y su porqué. Criterios completos en `herramientas/mapa/README.md`. Los propone un modelo sección a sección (tarea
   «Proponer los conceptos de un capítulo») y se ACEPTAN en la bandeja; al revisar, mirar sobre todo los requisitos.
-- **Cursos**: cada asignatura que usa el libro es un curso = un itinerario sobre él (`Cursos/<id>/curso.json`), en la
+- **Cursos**: cada asignatura que usa el códice es un curso = un itinerario sobre él (`Cursos/<id>/curso.json`), en la
   página «Cursos» del panel.
 
 ## 7. El panel y el mantenimiento
 
-- `julia herramientas/panel/panel.jl` (o `panel.bat`): `http://127.0.0.1:8200`. **Estado**: el libro como una cadena de
+- `julia herramientas/panel/panel.jl` (o `panel.bat`): `http://127.0.0.1:8200`. **Estado**: el códice como una cadena de
   piezas (lo que escribe el autor, lo que se deriva solo, lo que propone un modelo de lenguaje, lo que se publica), con
   el estado de cada una y «⟳ Poner al día» (rehace lo desfasado en orden; lo que usa un modelo, solo si se marca).
   **Revisar**: todo lo que espera al autor (nada de lo que propone un modelo se publica sin revisar). **Publicar**:
@@ -164,13 +164,13 @@ cambian sus rutas en todo el libro. La primera parte
   (tarea «Actualizar el mapa»), y lo que depende de ellas; bloques ejecutables o librerías → sus salidas; librerías →
   la ayuda y las prácticas; registros (referencias, créditos, cursos, índice) → su tarea de actualizar.
 - Una herramienta nueva de mantenimiento se declara en `herramientas/panel/tareas.json` (o `tareas_libro.json`, si
-  es propia del libro) y, si genera algo, su pieza en `piezas.json` (o `piezas_libro.json`). Las tareas son una lista
-  cerrada de datos validados: el panel no ejecuta órdenes libres. Una herramienta PROPIA de un libro (que solo tiene
-  sentido para él) va en `herramientas/libro/`, que `sistema.toml` excluye: no se propaga a otros libros.
+  es propia del códice) y, si genera algo, su pieza en `piezas.json` (o `piezas_libro.json`). Las tareas son una lista
+  cerrada de datos validados: el panel no ejecuta órdenes libres. Una herramienta PROPIA de un códice (que solo tiene
+  sentido para él) va en `herramientas/libro/`, que `sistema.toml` excluye: no se propaga a otros códices.
 - Las órdenes de cada herramienta: `herramientas/README.md`.
 - **Las herramientas del sistema están escritas en JULIA** (no hace falta Python): cada una es un `.jl` en
-  `herramientas/<carpeta>/`, un MÓDULO que usa la base común `herramientas/comun/Comun.jl` (configuración del libro,
-  JSON con orden, texto con su fin de línea, comodines…), y se ejecuta en el entorno del SISTEMA, no en el del libro:
+  `herramientas/<carpeta>/`, un MÓDULO que usa la base común `herramientas/comun/Comun.jl` (configuración del códice,
+  JSON con orden, texto con su fin de línea, comodines…), y se ejecuta en el entorno del SISTEMA, no en el del códice:
   `julia --project=Julia/Servidor herramientas/<carpeta>/<herramienta>.jl`; en el panel, tareas de tipo
   `julia_sistema`, o el panel la carga y la llama en su proceso (las páginas que editan registros). Una herramienta
   nueva, igual. Solo quedan fuera de Julia unos scripts de Node, opcionales (las anclas del mapa con Chrome, dos
@@ -181,7 +181,7 @@ cambian sus rutas en todo el libro. La primera parte
   (Nextcloud mientras lo sube, un editor), `mv` lo BORRA para reintentar y el registro desaparece (pasó al revisar
   imágenes, 26-11-2026). `reemplazar_fichero` reintenta sin borrar y, si no puede, avisa con el original intacto.
 
-## 8. Al trabajar con Claude Code en un libro
+## 8. Al trabajar con Claude Code en un códice
 
 - Commit y push solo cuando el autor lo pida.
 - Antes de borrar o sobrescribir algo, mirarlo; lo retirado va a una carpeta `_antiguos/`.

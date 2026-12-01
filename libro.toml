@@ -9,7 +9,7 @@
 # del libro» (herramientas/configuracion/aplicar.jl).
 
 [libro]
-titulo = "Libro de ejemplo"
+titulo = "Códice de ejemplo"
 # (se muestra bajo el título de la portada; puede llevar HTML sencillo)
 subtitulo = ""
 autor = "Fernando Sancho Caparrini"
@@ -19,7 +19,7 @@ anio = "2026"
 afiliacion = ""
 idioma = "es"
 # nombre en clave del proyecto: el del paquete de prácticas (carpeta y .zip)
-nombre_clave = "LibroDeEjemplo"
+nombre_clave = "CodiceDeEjemplo"
 licencia_textos = "CC BY-NC-SA 4.0"
 licencia_codigo = "MIT"
 # (en el manifiesto libro.json)

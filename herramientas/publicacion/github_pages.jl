@@ -5,10 +5,10 @@ github_pages.jl — PUBLICAR EL LIBRO EN GITHUB PAGES, sin terminal (página «P
     julia --project=Julia/Servidor herramientas/publicacion/github_pages.jl estado     JSON: repositorio, dirección…
 
 GitHub Pages sirve gratis una web desde una rama de un repositorio de GitHub. Aquí, la rama `gh-pages` del repositorio
-del libro (su `origin`), con el CONTENIDO de publicar/ (lo que prepara publicar.jl: solo lo que está en git y es para
+del códice (su `origin`), con el CONTENIDO de publicar/ (lo que prepara publicar.jl: solo lo que está en git y es para
 la web, más el paquete de prácticas; nunca llm.toml). La web queda en https://<usuario>.github.io/<repositorio>/.
 
-Cómo, sin tocar el repositorio del libro: un repositorio de git TEMPORAL cuyo árbol de trabajo es publicar/. Se trae la
+Cómo, sin tocar el repositorio del códice: un repositorio de git TEMPORAL cuyo árbol de trabajo es publicar/. Se trae la
 última publicación (solo su último commit) y la nueva va encima, así que solo se sube lo que ha cambiado; si no se puede
 (la primera vez, o la rama se ha rehecho), va como rama nueva. La rama gh-pages es solo para la web: su historia no
 importa, y por eso, si GitHub rechaza la subida, se fuerza (es lo normal en una rama de publicación; main NUNCA).
@@ -55,13 +55,13 @@ end
 "La dirección de la web en GitHub Pages: https://usuario.github.io/repo/ (o, si el repositorio es usuario.github.io, la raíz)."
 direccion(u, r) = lowercase(r) == lowercase("$u.github.io") ? "https://$(lowercase(u)).github.io/" : "https://$(lowercase(u)).github.io/$r/"
 
-"¿Es el repositorio del SISTEMA (el que lleva el portal)? Su GitHub Pages es el portal: su libro de ejemplo no se publica."
+"¿Es el repositorio del SISTEMA (el que lleva el portal)? Su GitHub Pages es el portal: su códice de ejemplo no se publica."
 es_sistema(raiz) = isfile(joinpath(raiz, "portal", "generar.jl"))
 
 """
 Lo que la página «Publicar» enseña: {remoto, aparte, repo_libro, github, usuario, repositorio, web, ajustes, publicado,
-web_libro}. `remoto` es el repositorio DONDE SE PUBLICA: el del libro (su `origin`) o, si libro.toml lo dice
-(`[web] publicar_en`), otro repositorio PÚBLICO solo para la web (`aparte`): así un libro con repositorio privado se
+web_libro}. `remoto` es el repositorio DONDE SE PUBLICA: el del códice (su `origin`) o, si libro.toml lo dice
+(`[web] publicar_en`), otro repositorio PÚBLICO solo para la web (`aparte`): así un códice con repositorio privado se
 publica gratis en GitHub Pages sin abrir sus fuentes.
 """
 function estado(raiz = RAIZ_SISTEMA)
@@ -84,18 +84,18 @@ function estado(raiz = RAIZ_SISTEMA)
                   "publicado" => c == 0 ? !isempty(s) : nothing, "web_libro" => web_libro)
 end
 
-"Si git no sabe quién es el autor, los del libro (libro.toml), para que el commit no falle."
+"Si git no sabe quién es el autor, los del códice (libro.toml), para que el commit no falle."
 function identidad(raiz)
     tiene(clave) = git("config", clave; raiz)[1] == 0
     tiene("user.name") && tiene("user.email") && return String[]
     autor = string(dato(configuracion_libro(raiz), "libro", "autor", ""))
-    return ["-c", "user.name=$(isempty(strip(autor)) ? "Autor del libro" : autor)", "-c", "user.email=autor@libro.local"]
+    return ["-c", "user.name=$(isempty(strip(autor)) ? "Autor del códice" : autor)", "-c", "user.email=autor@libro.local"]
 end
 
 function publicar(raiz = RAIZ_SISTEMA; io = stdout)
     e = estado(raiz)
-    get(e, "es_sistema", false) && throw(Alto("ALTO: este es el repositorio del sistema: su GitHub Pages es el portal de libros, y el libro de ejemplo no se publica en él."))
-    isempty(e["remoto"]) && throw(Alto("ALTO: el libro no tiene repositorio remoto (origin) ni otro donde publicar ([web] publicar_en): para GitHub Pages hace falta un repositorio en GitHub."))
+    get(e, "es_sistema", false) && throw(Alto("ALTO: este es el repositorio del sistema: su GitHub Pages es el portal de códices, y el códice de ejemplo no se publica en él."))
+    isempty(e["remoto"]) && throw(Alto("ALTO: el códice no tiene repositorio remoto (origin) ni otro donde publicar ([web] publicar_en): para GitHub Pages hace falta un repositorio en GitHub."))
     e["github"] || throw(Alto("ALTO: el repositorio remoto no es de GitHub ($(e["remoto"])): GitHub Pages solo publica desde GitHub."))
     url = e["remoto"]
     # 1. publicar/, al día (lo mismo que «Preparar la publicación»)
@@ -130,7 +130,7 @@ function publicar(raiz = RAIZ_SISTEMA; io = stdout)
             println(io, "  · nada ha cambiado desde la última publicación: no hay nada que subir")
         else
             fecha = Dates.format(now(), "yyyy-mm-dd HH:MM")
-            c, s = G(identidad(raiz)..., "commit", "-q", "-m", "Publicación del libro ($fecha)")
+            c, s = G(identidad(raiz)..., "commit", "-q", "-m", "Publicación del códice ($fecha)")
             c == 0 || throw(Alto("git commit: " * first(s, 300)))
             subido = false
             for (intento, forzar) in ((false, false), (true, false), (true, true))
@@ -159,7 +159,7 @@ function publicar(raiz = RAIZ_SISTEMA; io = stdout)
                     "para la web —«Repositorio de la web» en la Configuración— o hazlo público.)")
     end
     if rstrip(e["web_libro"], '/') != rstrip(e["web"], '/')
-        println(io, "\nOJO: la web del libro en la Configuración es «$(e["web_libro"])», no esta: si el libro se publica aquí, " *
+        println(io, "\nOJO: la web del códice en la Configuración es «$(e["web_libro"])», no esta: si el códice se publica aquí, " *
                     "cámbiala (la abre el paquete de prácticas al arrancar).")
     end
     return e["web"]

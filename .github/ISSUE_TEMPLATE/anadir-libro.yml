@@ -1,27 +1,27 @@
-name: Añadir un libro al portal
-description: Pide que tu códice aparezca en el portal (sin cuentas ni subidas: el portal lee la ficha que tu libro ya publica).
+name: Añadir un códice al portal
+description: Pide que tu códice aparezca en el portal (sin cuentas ni subidas: el portal lee la ficha que tu códice ya publica).
 title: "Añadir al portal: "
 labels: ["portal"]
 body:
   - type: markdown
     attributes:
       value: |
-        El portal reúne los libros hechos con este sistema. No guarda nada tuyo: lee la **ficha** que tu libro publica
-        con su web (`libro.json`) y la vuelve a leer cada día, así que lo que cambies en el libro (título, descripción,
+        El portal reúne los códices hechos con este sistema. No guarda nada tuyo: lee la **ficha** que tu códice publica
+        con su web (`libro.json`) y la vuelve a leer cada día, así que lo que cambies en el códice (título, descripción,
         área, portada…) aparece solo cuando lo vuelvas a publicar. Lo más cómodo es pedirlo desde la página «Publicar»
-        del panel de tu libro, que rellena este formulario.
+        del panel de tu códice, que rellena este formulario.
   - type: input
     id: ficha
     attributes:
-      label: Dirección de la ficha del libro
-      description: La de su libro.json, junto a la web del libro.
+      label: Dirección de la ficha del códice
+      description: La de su libro.json, junto a la web del códice.
       placeholder: https://usuario.github.io/mi-libro/libro.json
     validations:
       required: true
   - type: input
     id: web
     attributes:
-      label: Web del libro
+      label: Web del códice
       placeholder: https://usuario.github.io/mi-libro/
   - type: textarea
     id: nota
@@ -33,5 +33,5 @@ body:
     attributes:
       label: Antes de enviar
       options:
-        - label: El libro es mío (o lo publico con permiso de sus autores) y tiene una licencia abierta para leerlo.
+        - label: El códice es mío (o lo publico con permiso de sus autores) y tiene una licencia abierta para leerlo.
           required: true

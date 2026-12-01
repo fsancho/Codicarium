@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configuración</title>
 <style>
-  /* CONFIGURACIÓN (PLAN_PANEL.md, fase 6 bis, punto 2): libro.toml (lo del libro, en git) y llm.toml (lo de cada persona,
+  /* CONFIGURACIÓN (PLAN_PANEL.md, fase 6 bis, punto 2): libro.toml (lo del códice, en git) y llm.toml (lo de cada persona,
      fuera de git). La clave del modelo NUNCA llega a esta página: solo se puede escribir una nueva. */
   :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
           --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
@@ -51,12 +51,12 @@
   <script src="/nav.js"></script>
 </header>
 <main>
-  <p class="nota">Dos ficheros. <code>libro.toml</code> guarda lo propio de ESTE libro (título, autor, web, carpetas, el modelo de
+  <p class="nota">Dos ficheros. <code>libro.toml</code> guarda lo propio de ESTE códice (título, autor, web, carpetas, el modelo de
   cada herramienta): va en git y en el paquete, y no lleva claves. <code>llm.toml</code> guarda cómo se conecta CADA PERSONA a su
   modelo de lenguaje (servidor y clave): no va a git ni a la web. Al guardar, solo cambian las líneas de los datos tocados: los
   comentarios de los ficheros se conservan.</p>
 
-  <h2>El libro <span class="nota">(libro.toml)</span></h2>
+  <h2>El códice <span class="nota">(libro.toml)</span></h2>
   <div id="libro"></div>
   <div class="acciones">
     <button id="guardar-libro" disabled>Guardar libro.toml</button>
@@ -110,7 +110,7 @@ function pintarLibro() {
 }
 // Los servidores acompañantes ([[servidores]] de libro.toml): solo se muestran; se editan en el fichero
 function pintarServidores(lista) {
-  const ayuda = `<p class="nota">Otros programas que <code>Julia/Servidor/arrancar.jl</code> lanza junto al servidor del libro (también
+  const ayuda = `<p class="nota">Otros programas que <code>Julia/Servidor/arrancar.jl</code> lanza junto al servidor del códice (también
     desde el panel) y cierra al pararlo, y que <code>empaquetar.jl</code> mete en el paquete. Se declaran a mano en <code>libro.toml</code>,
     una tabla <code>[[servidores]]</code> por programa (explicación en <code>Julia/Servidor/src/acompanantes.jl</code>).</p>`;
   if (!Array.isArray(lista) || !lista.length) return `<div class="caja"><h3>Servidores acompañantes</h3>${ayuda}<p class="nota">Ninguno.</p></div>`;

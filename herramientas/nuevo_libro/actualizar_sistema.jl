@@ -1,17 +1,17 @@
 #=
-actualizar_sistema.jl — ACTUALIZAR EL SISTEMA de otro libro desde este (PLAN_PANEL.md, 6 bis, punto 4; en Julia desde
+actualizar_sistema.jl — ACTUALIZAR EL SISTEMA de otro códice desde este (PLAN_PANEL.md, 6 bis, punto 4; en Julia desde
 PLAN_SISTEMA_JULIA.md, F2: hace lo mismo que actualizar_sistema.py)
 
-    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro libro>            la LISTA
-    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro libro> --aplicar  y hacerlo
-    … --registrar   (la primera vez, con un libro que no tiene registro de lo instalado —p. ej. el que fue el origen del
-                     sistema antes de que este tuviera su repositorio—: lo que el libro tiene cuenta como lo recibido)
+    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro códice>            la LISTA
+    julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl <carpeta del otro códice> --aplicar  y hacerlo
+    … --registrar   (la primera vez, con un códice que no tiene registro de lo instalado —p. ej. el que fue el origen del
+                     sistema antes de que este tuviera su repositorio—: lo que el códice tiene cuenta como lo recibido)
 
 Se ejecuta desde el REPOSITORIO DEL SISTEMA (como nuevo_libro). El sistema es lo que dice su sistema.toml; el contenido
-del libro no se toca nunca. Lo que el libro haya cambiado del sistema (un arreglo hecho trabajando en él) se lleva antes
+del códice no se toca nunca. Lo que el códice haya cambiado del sistema (un arreglo hecho trabajando en él) se lleva antes
 al repositorio del sistema con devolver_al_sistema.jl.
 
-Para saber qué ha cambiado el autor del otro libro, cada libro guarda la huella de cada fichero del sistema tal como lo
+Para saber qué ha cambiado el autor del otro códice, cada códice guarda la huella de cada fichero del sistema tal como lo
 recibió (herramientas/sistema_instalado.json; lo escriben nuevo_libro y este programa). Para cada fichero:
   · nuevo en el sistema                         → se añade
   · el sistema lo cambió y el autor no          → se actualiza
@@ -19,9 +19,9 @@ recibió (herramientas/sistema_instalado.json; lo escriben nuevo_libro y este pr
   · cambiaron los dos (o no hay registro)       → CONFLICTO: no se sobrescribe; la versión nueva se deja al lado,
                                                    como <fichero>.sistema-nuevo, para juntarlas a mano
   · ya no es del sistema y el autor no lo tocó  → se borra
-Las líneas que cada libro escribe con su configuración (las de [sistema.lineas_del_libro] de sistema.toml: el título y
-los datos del libro en md/tema.js, el pie de licencia del mapa) no cuentan como cambios, y al terminar se reescriben
-con aplicar.jl del otro libro. Con --aplicar, el otro libro tiene que tener git y ningún cambio sin guardar: así todo
+Las líneas que cada códice escribe con su configuración (las de [sistema.lineas_del_libro] de sistema.toml: el título y
+los datos del códice en md/tema.js, el pie de licencia del mapa) no cuentan como cambios, y al terminar se reescriben
+con aplicar.jl del otro códice. Con --aplicar, el otro códice tiene que tener git y ningún cambio sin guardar: así todo
 se puede deshacer (git checkout / git clean).
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
@@ -34,17 +34,17 @@ using Main.SistemaLibro
 import Main.SistemaLibro: herramienta_del_libro
 
 const TIPOS = ["anadir", "actualizar", "igual", "local", "conflicto", "borrar", "ya_no"]
-const QUE = Dict("anadir" => "Nuevos en el sistema: se añaden", "actualizar" => "Cambiados en el sistema (no en el libro): se actualizan",
-                 "local" => "Cambiados en el libro (no en el sistema): se quedan como están",
+const QUE = Dict("anadir" => "Nuevos en el sistema: se añaden", "actualizar" => "Cambiados en el sistema (no en el códice): se actualizan",
+                 "local" => "Cambiados en el códice (no en el sistema): se quedan como están",
                  "conflicto" => "CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión nueva queda al lado, " *
                                 "como <fichero>.sistema-nuevo",
-                 "borrar" => "Ya no son del sistema y el libro no los tocó: se borran",
-                 "ya_no" => "Ya no son del sistema, pero el libro los cambió: se quedan")
+                 "borrar" => "Ya no son del sistema y el códice no los tocó: se borran",
+                 "ya_no" => "Ya no son del sistema, pero el códice los cambió: se quedan")
 
 """
     plan(destino; raiz = RAIZ_SISTEMA, registrar = false) -> (plan, sistema, con_registro)
 
-Qué pasaría con cada fichero del sistema en el otro libro (un Dict tipo => rutas). Con `registrar`, si el libro no tiene
+Qué pasaría con cada fichero del sistema en el otro códice (un Dict tipo => rutas). Con `registrar`, si el códice no tiene
 registro, lo que tiene ahora cuenta como lo recibido.
 """
 function plan(destino; raiz = RAIZ_SISTEMA, registrar = false)
@@ -84,15 +84,15 @@ Cuenta en `io` lo que cambiaría y, con `aplicar`, lo hace. Un ErrorLibro si no 
 function actualizar(carpeta; aplicar::Bool = false, registrar::Bool = false, io = stdout, raiz = RAIZ_SISTEMA)
     destino = rstrip(abspath(carpeta), ['\\', '/'])
     lowercase(normpath(destino)) == lowercase(normpath(raiz)) &&
-        throw(ErrorLibro("Ese es este mismo libro: el sistema se actualiza en OTRO libro, desde este."))
-    isfile(joinpath(destino, "libro.toml")) || throw(ErrorLibro("$destino no parece un libro del sistema (no tiene libro.toml)."))
+        throw(ErrorLibro("Ese es este mismo códice: el sistema se actualiza en OTRO libro, desde este."))
+    isfile(joinpath(destino, "libro.toml")) || throw(ErrorLibro("$destino no parece un códice del sistema (no tiene libro.toml)."))
 
     p, sistema, con_registro = plan(destino; raiz, registrar)
     registrar && !isfile(joinpath(destino, REGISTRO)) &&
-        println(io, "  (sin registro de lo instalado: --registrar toma lo que el libro tiene ahora como lo recibido)")
+        println(io, "  (sin registro de lo instalado: --registrar toma lo que el códice tiene ahora como lo recibido)")
     c = commit_de(raiz)
     println(io, "Sistema de $raiz (commit $(isempty(c) ? "?" : c)) → $destino")
-    con_registro || println(io, "  (ese libro no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)")
+    con_registro || println(io, "  (ese códice no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)")
     println(io, "  $(length(p["igual"])) ficheros iguales")
     for k in ("anadir", "actualizar", "borrar", "local", "ya_no", "conflicto")
         isempty(p[k]) && continue
@@ -109,9 +109,9 @@ function actualizar(carpeta; aplicar::Bool = false, registrar::Bool = false, io 
     # --aplicar: solo con git y sin cambios sin guardar (así todo se puede deshacer)
     salida = IOBuffer()
     r = run(pipeline(Cmd(`git -C $destino status --porcelain`; ignorestatus = true); stdout = salida, stderr = devnull))
-    r.exitcode == 0 || throw(ErrorLibro("\nALTO: ese libro no tiene git; sin él no se podría deshacer. Crea el repositorio y haz un commit antes."))
+    r.exitcode == 0 || throw(ErrorLibro("\nALTO: ese códice no tiene git; sin él no se podría deshacer. Crea el repositorio y haz un commit antes."))
     isempty(strip(String(take!(salida)))) ||
-        throw(ErrorLibro("\nALTO: ese libro tiene cambios sin guardar. Guárdalos (commit) antes de actualizar su sistema."))
+        throw(ErrorLibro("\nALTO: ese códice tiene cambios sin guardar. Guárdalos (commit) antes de actualizar su sistema."))
     for rel in vcat(p["anadir"], p["actualizar"])
         copiar_con_fecha(joinpath(raiz, rel), joinpath(destino, rel))
     end
@@ -121,14 +121,14 @@ function actualizar(carpeta; aplicar::Bool = false, registrar::Bool = false, io 
     for rel in p["borrar"]
         rm(joinpath(destino, rel))
     end
-    # las líneas propias del libro (título, datos, licencias), con SU configuración; y su portada, con SU índice
+    # las líneas propias del códice (título, datos, licencias), con SU configuración; y su portada, con SU índice
     herramienta_del_libro(destino, "herramientas", "configuracion", "aplicar.jl")
     herramienta_del_libro(destino, "herramientas", "indice", "indice.jl")
     # el registro: la versión del sistema entregada de cada fichero (también la de los conflictos, que queda al lado)
     escribir_registro(destino, sistema, raiz)
     println(io, "\nHecho: $(length(p["anadir"])) añadidos, $(length(p["actualizar"])) actualizados, $(length(p["borrar"])) borrados" *
                 (isempty(p["conflicto"]) ? "" : ", $(length(p["conflicto"])) conflictos (busca los *.sistema-nuevo)") * ".")
-    println(io, "En ese libro: revisa los cambios con git (git status, git diff), reinicia su panel y «Poner al día».")
+    println(io, "En ese códice: revisa los cambios con git (git status, git diff), reinicia su panel y «Poner al día».")
     return p
 end
 
@@ -136,7 +136,7 @@ function main(args)
     posicionales = [a for a in args if !startswith(a, "--")]
     otras = [a for a in args if startswith(a, "--") && !(a in ("--aplicar", "--registrar"))]
     if length(posicionales) != 1 || !isempty(otras)
-        println(stderr, "uso: actualizar_sistema.jl <carpeta del otro libro> [--aplicar] [--registrar]")
+        println(stderr, "uso: actualizar_sistema.jl <carpeta del otro códice> [--aplicar] [--registrar]")
         return 2
     end
     try
