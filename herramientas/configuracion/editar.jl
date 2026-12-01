@@ -29,7 +29,7 @@ const ESQUEMA = [
         ("autor", "texto", "Autor", "", nothing),
         ("autor_url", "url", "Enlace del autor", "", URL),
         ("anio", "texto", "Año", "El del © en el pie de todas las páginas.", raw"^[0-9]{4}(-[0-9]{2,4})?$"),
-        ("afiliacion", "texto", "Afiliación", "Bajo el autor, en la portada (se cambia a mano en index.html: aquí solo se comprueba).", nothing),
+        ("afiliacion", "texto", "Afiliación", "Bajo el autor, en la portada.", nothing),
         ("idioma", "texto", "Idioma", "Código del idioma (es, en…).", raw"^[a-z]{2}(-[A-Z]{2})?$"),
         ("nombre_clave", "texto", "Nombre en clave", "El del paquete de prácticas (carpeta y .zip) y el de las variables de entorno.", raw"^[A-Za-z][A-Za-z0-9_-]*$"),
         ("licencia_textos", "texto", "Licencia de los textos", "", nothing),

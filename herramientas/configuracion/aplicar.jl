@@ -44,7 +44,7 @@ end
     lineas_esperadas(raiz) -> (cambios, afiliacion)
 
 Lo que tiene que haber: una lista de (fichero, patrón de la línea, línea que debe haber, qué es), y la afiliación (que
-solo se comprueba).
+`revisar` pone en la línea de tras el autor: por su sitio, no por su forma).
 """
 function lineas_esperadas(raiz)
     c = configuracion_libro(raiz)
@@ -83,7 +83,7 @@ function lineas_esperadas(raiz)
          r"^<link rel=\"stylesheet\" href=\"mapa\.css\">"),
         ("index.html", r"^# .*$", "# $titulo", "título de la portada")]
     if !isempty(subtitulo)
-        push!(cambios, ("index.html", r"^<div class=\"portada-sub\">(?!Dpto)(?!.*afiliacion).*</div>\s*$",
+        push!(cambios, ("index.html", r"^<div class=\"portada-sub\">(?!.*afiliacion).*</div>\s*$",   # (la primera: la de la afiliación va tras el autor)
                         "<div class=\"portada-sub\">$subtitulo</div>", "subtítulo de la portada"))
     end
     if !isempty(autor)
@@ -137,10 +137,29 @@ function revisar(raiz = RAIZ_SISTEMA; escribir::Bool = true)
         end
         escribir && tocado && write(ruta, join(lineas, nl))
     end
-    # La afiliación (la segunda línea portada-sub, tras el autor): solo se avisa
-    portada = read(joinpath(raiz, "index.html"), String)
-    !isempty(afiliacion) && !occursin(afiliacion, portada) &&
-        push!(distintos, "index.html: la afiliación «$afiliacion» no aparece en la portada (cámbiala a mano)")
+    # La afiliación: la línea portada-sub JUSTO TRAS LA DEL AUTOR (la del subtítulo, con la misma clase, va antes); si
+    # no está, se añade ahí. (Por su sitio, no por su forma: las dos líneas son iguales salvo el texto.)
+    ruta = joinpath(raiz, "index.html")
+    if isfile(ruta)
+        texto = read(ruta, String)
+        nl = occursin("\r\n", texto) ? "\r\n" : "\n"
+        lineas = split(texto, nl)
+        a = findfirst(l -> occursin(r"^<div class=\"portada-autor\">", l), lineas)
+        linea = "<div class=\"portada-sub\">$afiliacion</div>"
+        tocado = false
+        if a === nothing
+            isempty(afiliacion) || push!(distintos, "index.html: no encuentro la línea del autor de la portada (la afiliación va tras ella)")
+        elseif a < length(lineas) && occursin(r"^<div class=\"portada-sub\">.*</div>\s*$", lineas[a + 1])
+            if rstrip(lineas[a + 1]) != linea
+                push!(distintos, "index.html: afiliación de la portada: «$(first(strip(lineas[a + 1]), 80))» → «$(first(linea, 80))»")
+                lineas[a + 1] = linea; tocado = true
+            end
+        elseif !isempty(afiliacion)
+            push!(distintos, "index.html: afiliación de la portada: falta la línea; se añade «$(first(linea, 80))»")
+            insert!(lineas, a + 1, linea); tocado = true
+        end
+        escribir && tocado && write(ruta, join(lineas, nl))
+    end
     return distintos
 end
 
