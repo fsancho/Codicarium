@@ -114,12 +114,12 @@ function tarjeta(f, portada, cursos)
       <div class="texto">
         <h3>$(isempty(web) ? titulo : "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\">$titulo</a>")</h3>
         <div class="autor">$(esc(get(f, "autor", "")))</div>
-        <div class="etiquetas">$(join(["<span class=\"area-etq\">$(esc(a))</span>" for a in areas_de(f)], ""))</div>
+        <div class="etiquetas">$(join(["<button type=\"button\" class=\"area-etq\" data-area=\"$(esc(a))\" title=\"Ver los códices de $(esc(a))\">$(esc(a))</button>" for a in areas_de(f)], ""))</div>
         <p>$(esc(get(f, "descripcion", "")))</p>
         <div class="cifras">$(join(esc.(datos), " · "))</div>
         <div class="acciones">$(join(accesos, ""))</div>
         $lista_cursos
-        $(isempty(palabras) ? "" : "<div class=\"palabras\">" * join(["<span>$(esc(w))</span>" for w in palabras], "") * "</div>")
+        $(isempty(palabras) ? "" : "<div class=\"palabras\">" * join(["<button type=\"button\" data-palabra=\"$(esc(w))\" title=\"Buscar «$(esc(w))»\">$(esc(w))</button>" for w in palabras], "") * "</div>")
         <div class="pie">$(join(filter(!isempty, [esc(uppercase(string(get(f, "idioma", "")))), esc(get(lic, "textos", "")),
                                                 isempty(web) ? "<i>aún sin web</i>" : ""]), " · "))</div>
       </div>

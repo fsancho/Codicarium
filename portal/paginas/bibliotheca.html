@@ -26,11 +26,19 @@ y un asistente para las dudas. <a href="de-codicibus.html">¿Qué es un códice?
       });
       const ninguno = document.getElementById('ninguno'); if (ninguno) ninguno.hidden = vistos > 0;
     }
-    buscar.addEventListener('input', filtrar);
-    botones.forEach(b => b.addEventListener('click', () => {
-      area = b.dataset.area;
-      botones.forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+    function elegirArea(a) {
+      area = a;
+      botones.forEach(o => o.setAttribute('aria-pressed', o.dataset.area === a ? 'true' : 'false'));
       filtrar();
+    }
+    buscar.addEventListener('input', filtrar);
+    botones.forEach(b => b.addEventListener('click', () => elegirArea(b.dataset.area)));
+    // las etiquetas de cada tarjeta también filtran: su área, como el botón de arriba; una palabra clave, al buscador
+    document.querySelectorAll('.libro .area-etq').forEach(b => b.addEventListener('click', () => {
+      elegirArea(b.dataset.area); document.querySelector('.buscador').scrollIntoView({behavior: 'smooth'});
+    }));
+    document.querySelectorAll('.libro .palabras button').forEach(b => b.addEventListener('click', () => {
+      buscar.value = b.dataset.palabra; filtrar(); document.querySelector('.buscador').scrollIntoView({behavior: 'smooth'});
     }));
   })();
 </script>

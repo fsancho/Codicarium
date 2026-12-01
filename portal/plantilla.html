@@ -65,7 +65,9 @@
   .libro .autor { color: var(--gris); font-size: .92em; }
   .libro p { margin: .45em 0; font-size: .95em; }
   .etiquetas { margin-top: .3em; }
-  .area-etq { display: inline-block; font-size: .75em; padding: .05em .6em; margin: 0 .3em .2em 0; border-radius: 10px; background: #efe6d2; color: #6b4a12; }
+  .area-etq { display: inline-block; font: inherit; font-size: .75em; padding: .05em .6em; margin: 0 .3em .2em 0; border-radius: 10px; border: 0;
+              background: #efe6d2; color: #6b4a12; cursor: pointer; }
+  .area-etq:hover { background: #e3d3ae; }
   .libro .cifras { font-size: .85em; color: #374151; }
   .acciones { display: flex; gap: .4em; flex-wrap: wrap; margin: .6em 0 .2em; }
   a.boton { display: inline-block; font-size: .85em; padding: .3em .8em; border: 1px solid var(--acento); border-radius: 5px; text-decoration: none;
@@ -76,8 +78,10 @@
   details.cursos summary { cursor: pointer; color: var(--acento); }
   details.cursos ul { margin: .3em 0; padding-left: 1.2em; }
   .palabras { margin-top: .4em; }
-  .palabras span { display: inline-block; font-size: .72em; color: var(--gris); margin-right: .6em; }
-  .palabras span::before { content: '# '; opacity: .6; }
+  .palabras button { display: inline-block; font: inherit; font-size: .72em; color: var(--gris); margin-right: .6em; padding: 0;
+                     border: 0; background: none; cursor: pointer; }
+  .palabras button:hover { color: var(--acento); text-decoration: underline; }
+  .palabras button::before { content: '# '; opacity: .6; }
   .libro .pie { font-size: .8em; color: var(--gris); margin-top: .3em; }
   /* Codicarium y De codicibus: pasos, tarjetas de partes, capturas y dos columnas */
   .pasos { counter-reset: paso; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: .8em; }
