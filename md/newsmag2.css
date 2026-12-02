@@ -361,6 +361,8 @@ img {
 .md .alg       { --color-bloque: rgba(60, 60, 60, .45); }
 .md .ejemplo   { --color-bloque: rgba(40, 140, 40, .5); }
 .md .demo      { --color-bloque: rgba(120, 120, 120, .35); }
+/* La demostración, un poco metida a la izquierda: se ve que depende del enunciado de antes */
+.md .demo      { margin-left: var(--sangria-demo, 1.2rem); }
 /* Los ejercicios de la hoja de ejercicios (markdeepPlusOptions.formales), como enunciados de
    libro: sin la caja de los recuadros ni su icono; el título, en letra normal */
 .md .ejercicio:has(> .admonition-title > .bloque-etiqueta) {
