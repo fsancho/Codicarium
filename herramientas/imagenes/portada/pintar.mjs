@@ -1,7 +1,7 @@
 // pintar.mjs — LA PORTADA DE UN LIBRO como un códice antiguo (portada.html, al lado), en PNG, con Chrome sin ventana.
 //   node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html <salida> "<parámetros>" [ancho]
 //   p. ej. … img/portada.jpg "siglas=IA&l1=Inteligencia&l2=Artificial&l3=en%20Julia&autor=…&anio=Anno%20MMXXVI" 300
-// Parámetros: siglas (la capitular), l1 y l2 (el título, en dos líneas), l3 (subtítulo, en cursiva), autor, anio. La
+// Parámetros: siglas (la capitular), l1 y l2 (el título, en dos líneas), l3 (subtítulo, en cursiva), autor (un %0A la parte en dos líneas), anio. La
 // salida, en PNG o, si acaba en .jpg, en JPEG; con `ancho`, reducida a ese ancho (la página es de 900×1200 px). Lo que
 // se PUBLICA es la reducida (la ficha del portal la enseña a unos 100 px de ancho: 300 basta, también en pantallas de
 // alta densidad); el original de 900×1200 se guarda en el libro sin publicar ([web] excluir). Necesita Chrome e internet
