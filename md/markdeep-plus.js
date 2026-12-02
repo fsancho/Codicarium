@@ -789,6 +789,15 @@ trasDibujar(function () {
             return n.tagName !== 'CENTER' && (n.tagName === 'IMG' || n.querySelector('img'));
         });
         if (propia) { fila.appendChild(propia); }
+        // El ancho de cada imagen («![](a.svg width=45%)») es su parte de la fila: en la fila, el porcentaje de la imagen
+        // se calcularía sobre su propia pieza (que mide lo que la imagen) y saldría siempre a su tamaño natural.
+        Array.prototype.forEach.call(fila.children, function (n) {
+            var img = n.tagName === 'IMG' ? n : n.querySelector('img');
+            var m = img && /^\s*([0-9.]+)\s*%\s*$/.exec(img.getAttribute('width') || '');
+            if (!m) { return; }
+            n.style.width = Math.min(100, parseFloat(m[1])) + '%';
+            if (n !== img) { img.style.width = '100%'; }
+        });
         var leyenda = fig.querySelector(':scope > center');
         fig.insertBefore(fila, leyenda);                                   // (la fila, y la leyenda debajo)
         anclas.forEach(function (a) { fig.insertBefore(a, fig.firstChild); });
