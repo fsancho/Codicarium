@@ -416,6 +416,32 @@ function items(cuerpo)
     return trozos
 end
 
+"""
+Las líneas de un texto, separadas en (las suyas, las de sus bloques !!!): un bloque empieza en una línea `!!!…` sin
+sangría y sigue con sus líneas sangradas (y las vacías entre ellas).
+"""
+function bloques_fuera(texto)
+    suyas, fuera = String[], String[]
+    lineas = split(texto, '\n')
+    i = 1
+    while i <= length(lineas)
+        if startswith(lineas[i], "!!!")
+            j = i + 1
+            while j <= length(lineas) && (isempty(strip(lineas[j])) ? j < length(lineas) && occursin(r"^[ \t]", lineas[j+1]) :
+                                                                      occursin(r"^[ \t]", lineas[j]))
+                j += 1
+            end
+            isempty(fuera) || push!(fuera, "")
+            append!(fuera, lineas[i:j-1]); i = j
+        else
+            push!(suyas, lineas[i]); i += 1
+        end
+    end
+    while length(suyas) > 1 && isempty(strip(suyas[end])); pop!(suyas); end
+    isempty(suyas) && push!(suyas, "")
+    return suyas, fuera
+end
+
 "Un entorno, convertido (su cuerpo, ya por dentro)."
 function convertir_entorno(ctx, nombre, cuerpo)
     base = replace(nombre, "*" => "")
@@ -426,9 +452,12 @@ function convertir_entorno(ctx, nombre, cuerpo)
             texto = limpiar_blancos(convertir(ctx, t))
             marca = base == "enumerate" ? "$k. " : "- "
             base == "description" && op !== nothing && (texto = "**" * convertir(ctx, op) * "**: " * texto)
-            partes = split(texto, '\n')
+            # (markdeep no admite un bloque !!! dentro de un elemento de lista —saldría «!!!actividad:#» como texto—:
+            # sus bloques salen detrás del elemento, y la lista sigue después, con su número)
+            partes, fuera = bloques_fuera(texto)
             push!(lineas, marca * partes[1])
             for p in partes[2:end]; push!(lineas, isempty(strip(p)) ? "" : " "^length(marca) * p); end
+            isempty(fuera) || append!(lineas, ["", fuera..., ""])
         end
         return "\n\n" * join(lineas, "\n") * "\n\n"
     elseif haskey(ctx.bloques, base)
@@ -642,6 +671,21 @@ function convertir(ctx, s)
 end
 
 """
+La negrita y la cursiva marcadas por `inline` (\\ue030…\\ue031, \\ue032…\\ue033), como markdown: `**…**` y `*…*`; pero
+pegadas a una letra o una cifra («\\textbf{R}ed» → «<b>R</b>ed»), en HTML, porque markdeep no las reconoce en mitad de
+una palabra y deja los asteriscos (y a veces estropea el resto de la línea).
+"""
+function estilos_en_palabra(s)
+    for (a, b, md, html) in (('', '', "**", "b"), ('', '', "*", "i"))
+        re = Regex("(?<=[\\p{L}\\p{N}])$(a)([^$(a)$(b)]*)$(b)|$(a)([^$(a)$(b)]*)$(b)(?=[\\p{L}\\p{N}])")
+        s = replace(s, re => m -> "<$html>" * m[nextind(m, 1):prevind(m, lastindex(m))] * "</$html>")
+        s = replace(s, Regex("$(a)([^$(a)$(b)]*)$(b)") => m -> md * m[nextind(m, 1):prevind(m, lastindex(m))] * md)
+    end
+    # (las que quedan sin pareja —una negrita partida entre dos trozos—, como markdown)
+    return replace(s, '' => "**", '' => "**", '' => "*", '' => "*")
+end
+
+"""
 Un término de \\index, apuntado en `ctx.terminos` para la pieza actual: sus niveles («random!random-poisson» →
 «random › random-poisson»), con lo que se ve y no la clave de orden («Koch@\\emph{Koch}» → «Koch») y sin su formato de
 página («…|textbf», «…|see{…}»); con las comillas de makeindex («"!» es un «!»).
@@ -652,7 +696,7 @@ function termino!(ctx, t)
     for n in split(t, r"(?<!\")!")
         n = occursin(r"(?<!\")@", n) ? split(n, r"(?<!\")@"; limit = 2)[2] : n
         n = replace(n, r"\"([!@|\"])" => s"\1")
-        n = strip(replace(inline(Contexto(), n), r"[`*]" => "", r"\s+" => " "))
+        n = strip(replace(inline(Contexto(), n), r"[`*]|</?[bi]>" => "", r"\s+" => " "))
         isempty(n) || push!(niveles, n)
     end
     isempty(niveles) || push!(ctx.terminos, (ctx.pieza, join(niveles, " › ")))
@@ -681,7 +725,8 @@ end
 "Los comandos del texto corrido: estilo, enlaces, notas, citas, referencias…"
 function inline(ctx, s)
     s = acentos(s)
-    for (cmd, a, b) in (("textbf", "**", "**"), ("textit", "*", "*"), ("emph", "*", "*"), ("textsl", "*", "*"),
+    # (la negrita y la cursiva, marcadas: al final, ** y * o, pegadas a una letra —\textbf{R}ed—, <b> e <i>)
+    for (cmd, a, b) in (("textbf", "", ""), ("textit", "", ""), ("emph", "", ""), ("textsl", "", ""),
                         ("texttt", "`", "`"), ("underline", "", ""), ("textsc", "", ""), ("textrm", "", ""),
                         ("textsf", "", ""), ("textnormal", "", ""), ("mbox", "", ""), ("text", "", ""), ("textup", "", ""))
         # (vacío, \textbf{ } —un espacio de maquetación—: nada; «** **» sería texto)
@@ -704,10 +749,16 @@ function inline(ctx, s)
     # las notas: al pie, y las de tufte-book (\marginnote, \sidenote) y \marginpar, al margen; con todos sus
     # [opcionales] (\footnote[][-.5cm]{…}). Una nota que lleva un BLOQUE (un recuadro: \marginnote{\act{…}}) no puede
     # ser una nota en línea: el bloque sale al texto, en su sitio
+    # \marginnote y \marginpar (las de tufte, SIN número) van marcadas: si la nota es un párrafo entero, es un bloque
+    # !!!side: sin número ni llamada, al margen; si va dentro de una frase, una nota en línea más (con número)
     for cmd in ("footnote", "marginnote", "sidenote", "marginpar")
+        sin_numero = cmd in ("marginnote", "marginpar")
         s = cambiar_comando(s, cmd, 1, (op, args) -> occursin(r"(^|\n)[ \t]*!!!", args[1]) ? "\n\n" * strip(args[1], '\n') * "\n\n" :
+                                                     sin_numero ? "" * strip(replace(args[1], r"\s*\n\s*" => " ")) * "" :
                                                      " ^[" * strip(replace(args[1], r"\s*\n\s*" => " ")) * "]"; varios = true)
     end
+    s = replace(s, r"(?:^|(?<=\n\n))[ \t]*([^]*)[ \t]*(?=\n\n|\n?$)" => m -> "!!!side:\n    " * strip(m, [' ', '\t', '', '']))
+    s = replace(s, r"([^]*)" => m -> " ^[" * m[nextind(m, 1):prevind(m, lastindex(m))] * "]")
     # los términos del índice (\index{…}): fuera del texto, pero apuntados (semilla del mapa de conceptos)
     s = cambiar_comando(s, "index", 1, (op, args) -> (termino!(ctx, args[1]); ""); opcional = false)
     s = cambiar_comando(s, "lstdefinelanguage", 2, (op, args) -> "")
@@ -744,6 +795,7 @@ function inline(ctx, s)
                 r"\{\\tt\s+([^{}]*)\}" => s"`\1`")
     s = replace(s, r"(?<!\\)[{}]" => "")
     s = tipografia(s)
+    s = estilos_en_palabra(s)
     # lo que queda con aspecto de comando: sin convertir (se dice en el informe)
     for m in eachmatch(r"\\([A-Za-z]+)", s)
         ctx.sinconvertir["\\" * m[1]] = get(ctx.sinconvertir, "\\" * m[1], 0) + 1

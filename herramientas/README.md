@@ -226,7 +226,12 @@ También (02-12-2026, al importar un libro hecho con tufte-book en latin9):
   aparecen, a `Mapa/terminos_importados.json`, por la página de cada capítulo (`Temas/<carpeta>/index.html`: así
   «Renombrar la carpeta» la cambia también allí); es la semilla del mapa de conceptos y no se publica;
 - `\chapter*` (un prólogo) y lo de antes del primer `\chapter`: capítulos sin número en el índice;
-- un listado o una fórmula de varias líneas dentro de una lista o de un bloque conserva la sangría en todas sus líneas.
+- un listado o una fórmula de varias líneas dentro de una lista o de un bloque conserva la sangría en todas sus líneas;
+- un bloque `!!!` dentro de un elemento de lista (una actividad en un `\item`) sale detrás del elemento y la lista
+  sigue con su número (markdeep no admite bloques en una lista: se veía «!!!actividad:#» como texto);
+- un `\marginnote` (o `\marginpar`) que es un párrafo entero, `!!!side:`: al margen, sin número ni llamada, como en
+  tufte; dentro de una frase, una nota en línea más;
+- la negrita o la cursiva pegadas a una letra (`\textbf{R}ed`), `<b>`/`<i>`: markdeep no reconoce `**R**ed`.
 
 **Dividir** el documento en capítulos del códice (`--dividir`; en el panel, la opción «Dividir»):
 - `capitulos` (lo normal): un capítulo por cada `\chapter`, con la misma jerarquía (`\section` → `##`,

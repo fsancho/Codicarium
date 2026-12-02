@@ -477,7 +477,10 @@ function procesar() {
 
     // Pasada 1
     recorrer(function (linea, alInicio) {
-        // Las notas en línea pendientes se escriben como bloque al acabar su párrafo (línea vacía);
+        // Las notas en línea pendientes se escriben como bloque al acabar su párrafo (línea vacía, o
+        // lo que empieza otra cosa: un título, un bloque !!!, una valla de código o una lista; NO la
+        // línea siguiente del mismo párrafo, que lo partiría: «…la etiqueta ^[nota]. Usando esta⏎misma
+        // ventana…», el texto de un párrafo escrito en varias líneas, como el que viene de LaTeX);
         // las de un párrafo sangrado (dentro de un bloque !!!) o de una lista, al acabar el bloque
         // o la lista (primera línea sin sangría que no es de la lista), para no partirlos.
         var antes = '';
@@ -485,8 +488,9 @@ function procesar() {
             var vacia = linea.trim() === '';
             var sinSangria = !vacia && !/^[ \t]/.test(linea);
             var esLista = RE_LISTA.test(linea);
+            var otraCosa = esLista || RE_TITULO.test(linea) || /^[ \t]*!!!/.test(linea) || RE_VALLA.test(linea);
             var listas = function (n) {      // ¿ya ha terminado el párrafo, bloque o lista de la nota?
-                if (!n.enBloque) { return vacia || sinSangria; }
+                if (!n.enBloque) { return vacia || otraCosa; }
                 if (n.enBloque === 'lista') { return sinSangria && !esLista; }
                 return sinSangria;           // bloque sangrado: termina con cualquier línea sin sangría
             };
