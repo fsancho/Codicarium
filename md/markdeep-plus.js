@@ -335,6 +335,46 @@ function procesar() {
         });
     })();
 
+    // ---------- Pasada 0 ter: filas de imágenes que bloquearían la página ----------
+    // Markdeep mira si cada línea es SOLO imágenes con una expresión regular que exige leyendas
+    // de 100 caracteres como mucho y sin «]». Una leyenda de figura citable («Figura [x]: …») o
+    // larga la hace fallar, pero antes prueba todas las maneras de repartir cada ruta entre sus
+    // partes: el tiempo se multiplica por ~20 con cada imagen (con ocho, la página se quedaba
+    // minuto y medio sin responder). En esas líneas (que markdeep dejaría igualmente como un
+    // párrafo, y la pasada de las figuras de más abajo junta en una fila), un espacio de anchura
+    // cero al principio hace que la expresión las descarte al instante.
+    (function filasDeImagenes() {
+        var IMAGEN = /[ \t]*!\[((?:[^\[\]\n]|\[[^\[\]\n]*\])*)\]\(([^)\n]*)\)/y;
+        var bloquearia = function (linea) {
+            var n = 0, mala = false, fin = 0;
+            IMAGEN.lastIndex = 0;
+            for (var m; (m = IMAGEN.exec(linea)); n++) {          // (al fallar, lastIndex vuelve a 0: fin guarda dónde iba)
+                fin = IMAGEN.lastIndex;
+                if (m[1].length > 100 || m[1].indexOf(']') >= 0) { mala = true; }
+            }
+            return n >= 2 && mala && /^[ \t]*$/.test(linea.slice(fin));
+        };
+        var valla = null, inicioDeLinea = true;
+        nodos.forEach(function (nodo) {
+            var texto = nodo.nodeValue, lineas = texto.split('\n');
+            for (var i = 0; i < lineas.length; i++) {
+                var linea = lineas[i];
+                if (!((i > 0) || inicioDeLinea)) { continue; }
+                var m = RE_VALLA.exec(linea);
+                if (m) {
+                    if (valla === null) { valla = m[1]; }
+                    else if (m[1].charAt(0) === valla.charAt(0) &&
+                             /^[ \t]*(~{3,}|`{3,})[ \t]*$/.test(linea)) { valla = null; }
+                } else if (valla === null && /^[ \t]*!\[/.test(linea) && bloquearia(linea)) {
+                    lineas[i] = '​' + linea;
+                }
+            }
+            var nuevo = lineas.join('\n');
+            if (nuevo !== texto) { nodo.nodeValue = nuevo; }
+            if (texto.length) { inicioDeLinea = texto.charAt(texto.length - 1) === '\n'; }
+        });
+    })();
+
     // Llamada a una nota al margen: el número, con el identificador de la nota para colocarla
     // a su altura (ver colocarNotas, al final de este fichero)
     function llamada(id, numero) {
@@ -775,7 +815,7 @@ trasDibujar(function () {
         if (!p || p.tagName !== 'P') { return; }
         var piezas = [], anclas = [], soloImagenes = true;
         Array.prototype.forEach.call(p.childNodes, function (n) {
-            if (n.nodeType === 3) { if (n.textContent.trim()) { soloImagenes = false; } return; }
+            if (n.nodeType === 3) { if (n.textContent.replace(/​/g, '').trim()) { soloImagenes = false; } return; }
             if (n.nodeType !== 1) { return; }
             if (n.matches('a.target')) { anclas.push(n); }
             else if (n.tagName === 'IMG' || n.querySelector('img')) { piezas.push(n); }
