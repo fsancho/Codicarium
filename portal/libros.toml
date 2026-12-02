@@ -17,3 +17,6 @@ ficha = "https://fsancho.github.io/Inteligencia-Artificial/libro.json"
 
 [[libro]]
 ficha = "https://fsancho.github.io/Logica-Informatica/libro.json"
+
+[[libro]]
+ficha = "https://fsancho.github.io/Fractales-y-Procesos-Iterados/libro.json"
