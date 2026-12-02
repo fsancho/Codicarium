@@ -655,7 +655,8 @@ function convertir(ctx, s)
             _, args, j = argumentos(c, i + length(m.match), 1)
             if length(args) == 1
                 nivel = max(1, div(length(m[1]), 3) + 1 - ctx.desplazar)    # (\section → ##, o → # si suben)
-                titulo = sin_punto(strip(inline(ctx, args[1])))
+                # (en una línea: «\section{… frente a la geometría de⏎coordenadas}» cortaba el título en «de»)
+                titulo = replace(sin_punto(strip(inline(ctx, args[1]))), r"\s*\n\s*" => " ")
                 resize!(ctx.secciones, min(length(ctx.secciones), nivel - 1))
                 push!(ctx.secciones, ancla(devolver(ctx, titulo)))    # (con sus fórmulas, no con su marca)
                 ctx.titulos["$(ctx.pieza)|" * join(ctx.secciones, "/")] = titulo
@@ -666,8 +667,9 @@ function convertir(ctx, s)
         print(out, c[i]); i += 1
     end
     s = String(take!(out))
-    s = cambiar_comando(s, "paragraph", 1, (op, args) -> "\n\n**" * sin_punto(strip(inline(ctx, args[1]))) * ".** ")
-    s = cambiar_comando(s, "subparagraph", 1, (op, args) -> "\n\n*" * sin_punto(strip(inline(ctx, args[1]))) * ".* ")
+    en_una_linea(t) = replace(t, r"\s*\n\s*" => " ")
+    s = cambiar_comando(s, "paragraph", 1, (op, args) -> "\n\n**" * en_una_linea(sin_punto(strip(inline(ctx, args[1])))) * ".** ")
+    s = cambiar_comando(s, "subparagraph", 1, (op, args) -> "\n\n*" * en_una_linea(sin_punto(strip(inline(ctx, args[1])))) * ".* ")
     # (un \label justo tras un título: la etiqueta de esa sección)
     s = replace(s, r"\ue004([^\ue005]*)\ue005\s*\\label\{([^}]*)\}" => m -> begin
             x = match(r"\ue004([^\ue005]*)\ue005\s*\\label\{([^}]*)\}", m)

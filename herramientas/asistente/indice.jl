@@ -42,7 +42,7 @@ function limpiar(texto)
     t = replace(texto, r"(?ms)^\s*(~{3,}|`{3,}).*?^\s*\1\s*$" => " ")          # bloques de código
     t = replace(t, r"(?s)<details.*?</details>" => " ")                       # desplegables (código, pistas)
     t = replace(t, r"<[^>]+>" => " ")                                          # etiquetas HTML
-    t = replace(t, r"!\[[^\]]*\]\([^)]*\)" => " ")                             # imágenes
+    t = replace(t, r"!\[(?:[^\[\]]|\[[^\[\]]*\])*\]\([^)]*\)" => " ")          # imágenes (también «![Figura [x]: …](…)»)
     t = replace(t, r"\[([^\]]*)\]\([^)]*\)" => s"\1")                          # enlaces: el texto
     t = replace(t, r"\{@[^}]*\}|\[@[^\]]*\]" => " ")                           # citas
     t = replace(t, r"\[\[#{1,2}[\w-]+\]\]" => " ")                             # referencias a bloques

@@ -30,7 +30,9 @@ module Inventario
 using Main.Comun
 
 const EXCLUIR = ("_antiguos", "archivar", "examenes", ".git", "herramientas", "descargas")
-const IMAGEN = r"!\[(.*?)\]\(([^)\s]+\.(?:png|jpe?g|gif|webp|svg))(?:\s[^)]*)?\)|<img[^>]*src=\"([^\"]+)\"[^>]*>"i
+# (el texto alternativo puede ocupar varias líneas y llevar corchetes: «![Figura [x]: una leyenda⏎larga](img/a.png)»;
+# con «.*?», una leyenda en dos líneas no se veía y su imagen salía «sin uso»)
+const IMAGEN = r"!\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\(([^)\s]+\.(?:png|jpe?g|gif|webp|svg))(?:\s[^)]*)?\)|<img[^>]*src=\"([^\"]+)\"[^>]*>"i
 const SEP = Sys.iswindows() ? "\\" : "/"
 
 # Como os.path.normpath + «/»: «Temas/X/../img/a.png» → «Temas/img/a.png»
@@ -75,9 +77,13 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
         any(x -> occursin(x, pagina), EXCLUIR) && continue
         bytes = read(joinpath(raiz, pagina))
         texto = isvalid(String, bytes) ? String(bytes) : String(filter(isvalid, collect(String(bytes))))   # (errors='ignore')
-        lineas = split(replace(texto, "\r\n" => "\n"), '\n')
-        for (n, linea) in enumerate(lineas)
-            for m in eachmatch(IMAGEN, linea)
+        texto = replace(texto, "\r\n" => "\n")
+        lineas = split(texto, '\n')
+        # (en el texto entero, no línea a línea: una imagen con la leyenda en dos líneas no se veía)
+        inicios = [1; [i + 1 for i in findall(==('\n'), texto)]]       # dónde empieza cada línea
+        for m in eachmatch(IMAGEN, texto)
+            n = searchsortedlast(inicios, m.offset); linea = lineas[n]
+            begin
                 alt, src = something(m[1], ""), something(m[2], m[3])
                 if startswith(src, "http:") || startswith(src, "https:") || startswith(src, "data:")
                     i = findfirst(p -> p.first == src, externas)
