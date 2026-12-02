@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { corregirLetras } from './letras_tex.mjs';
 
 const args = process.argv.slice(2);
 const opcion = (n, d) => { const i = args.indexOf(n); return i >= 0 ? Number(args[i + 1]) : d; };
@@ -84,13 +85,8 @@ ${esc(cuerpo)}
   return null;
 }
 
-// En las letras matemáticas de TeX (cmmi), el punto y la coma están en las posiciones de «:» y «;» (en las de «.» y «,»
-// hay ▷ y un gancho), pero TikZJax los escribe como «.» y «,»: con la letra incrustada, «0.5» salía «0▷5».
-const puntuacionMatematica = svg => svg.replace(/(font-family:\s*cmmi\d+;?"[^>]*>)([^<]*)/g,
-  (m, a, t) => a + t.replace(/\./g, ':').replace(/,/g, ';'));
-
 async function guardar(t, svg) {
-  svg = puntuacionMatematica(svg);
+  svg = await corregirLetras(svg);     // (cada signo de TeX en su casilla de la letra: letras_tex.mjs)
   const familias = [...new Set([...svg.matchAll(/font-family:\s*([A-Za-z0-9]+)/g)].map(m => m[1]))];
   const caras = [];
   for (const f of familias) { const u = await letra(f); if (u) caras.push(`@font-face{font-family:${f};src:url(${u}) format("truetype");}`); }

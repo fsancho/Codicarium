@@ -207,7 +207,9 @@ las macros de `\newcommand`, los acentos y las comillas. La bibliografía (`.bib
 referencias, y las imágenes a sus créditos, sin revisar. Los dibujos `tikzpicture` se hacen SVG con `tikz.mjs` (TikZJax
 en Chrome, sin instalar LaTeX; varios a la vez, con un límite de tiempo por dibujo; necesita Node 22+, Chrome e
 internet): su fuente queda al lado (`img/tikz-N.tex`) y los que no salen (los de miles de coordenadas, o con pgfplots)
-muestran un recuadro «Dibujo TikZ sin convertir».
+muestran un recuadro «Dibujo TikZ sin convertir». Al guardar cada SVG, `letras_tex.mjs` pone cada signo de TeX en su
+casilla de la letra incrustada (TikZJax los escribe en Unicode, y el navegador dibujaba otros: «0▷5» por «0.5», «`» por
+`\big(`…); los SVG hechos antes se reparan con `node herramientas/importar/letras_tex.mjs Temas/*/img/tikz-*.svg`.
 
 **Dividir** el documento en capítulos del códice (`--dividir`; en el panel, la opción «Dividir»):
 - `capitulos` (lo normal): un capítulo por cada `\chapter`, con la misma jerarquía (`\section` → `##`,
