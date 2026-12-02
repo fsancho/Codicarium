@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap">
 <style>
-  :root { --acento: #1d3a5f; --rojo: #8b1e1e; --oro: #b8862b; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; --papel: #f3efe6; }
+  :root { --acento: #1d3a5f; --rojo: #8b1e1e; --oro: #b8862b; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; --papel: #f3f3f2; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; color: #2b2b2b; background: #fff; line-height: 1.55; }
   a { color: #1d5a8e; }
@@ -34,7 +34,7 @@
                   border-bottom: 2px solid var(--acento); position: sticky; top: 0; z-index: 10; }
   nav.secciones a { font-family: 'Uncial Antiqua', Georgia, serif; font-size: 1.15em; color: var(--acento); text-decoration: none;
                     padding: .55em 1.2em .45em; border-radius: 8px 8px 0 0; }
-  nav.secciones a:hover { background: #e9e1cf; }
+  nav.secciones a:hover { background: #e4e4e2; }
   nav.secciones a[aria-current] { background: var(--acento); color: #fff; }
   nav.secciones a:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
   main { max-width: 1100px; margin: 0 auto; padding: 1em 16px 3em; }
@@ -43,7 +43,7 @@
   main > p, main section > p { max-width: 48em; }
   .intro { font-size: 1.08em; max-width: 48em; }
   .nota { color: var(--gris); font-size: .92em; }
-  code { font-family: Consolas, monospace; font-size: .88em; background: #f2f0ea; padding: 0 .25em; border-radius: 3px; }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f0f0ef; padding: 0 .25em; border-radius: 3px; }
   /* la Bibliotheca: buscador, filtros y tarjetas */
   .buscador { display: flex; gap: .8em; flex-wrap: wrap; align-items: center; margin: .8em 0 1.2em; }
   #buscar { flex: 1; min-width: 16em; max-width: 30em; font: inherit; padding: .5em .8em; border: 1px solid #ccd; border-radius: 6px; }
@@ -66,8 +66,8 @@
   .libro p { margin: .45em 0; font-size: .95em; }
   .etiquetas { margin-top: .3em; }
   .area-etq { display: inline-block; font: inherit; font-size: .75em; padding: .05em .6em; margin: 0 .3em .2em 0; border-radius: 10px; border: 0;
-              background: #efe6d2; color: #6b4a12; cursor: pointer; }
-  .area-etq:hover { background: #e3d3ae; }
+              background: #ebedf1; color: #1d3a5f; cursor: pointer; }
+  .area-etq:hover { background: #dde1e8; }
   .libro .cifras { font-size: .85em; color: #374151; }
   .acciones { display: flex; gap: .4em; flex-wrap: wrap; margin: .6em 0 .2em; }
   a.boton { display: inline-block; font-size: .85em; padding: .3em .8em; border: 1px solid var(--acento); border-radius: 5px; text-decoration: none;
@@ -104,7 +104,7 @@
 </head>
 <body>
 <header class="portada-sitio">
-  <img class="cabecera" src="cabecera.jpg" width="1600" height="533"
+  <img class="cabecera" src="cabecera.jpg" width="1600" height="335"
        alt="{{sistema}}: una arcada que pasa de un scriptorium medieval, con un monje copiando, a un códice de hoy, con código, fórmulas, un mapa de conceptos y un asistente">
   <h1 class="sr">{{sistema}}</h1>
 </header>
