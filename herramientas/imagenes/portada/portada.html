@@ -89,6 +89,12 @@
   const q = new URLSearchParams(location.search), pon = (id, v) => { if (v !== null) document.getElementById(id).textContent = v; };
   pon('siglas', q.get('siglas')); pon('autor', q.get('autor')); pon('anio', q.get('anio')); pon('subtitulo', q.get('l3'));
   document.getElementById('titulo').innerHTML = [q.get('l1'), q.get('l2')].filter(Boolean).map(s => s.replace(/[&<>]/g, '')).join('<br>');
+  // unas siglas largas (FyPI) se reducen hasta caber en la capitular, con su margen; las de dos letras no cambian
+  document.fonts.ready.then(() => {
+    const s = document.getElementById('siglas'), caja = s.parentElement, MAX = caja.clientWidth - 70;
+    let t = parseFloat(getComputedStyle(s).fontSize);
+    while (s.scrollWidth > MAX && t > 60) s.style.fontSize = (t -= 4) + 'px';
+  });
 </script>
 </body>
 </html>
