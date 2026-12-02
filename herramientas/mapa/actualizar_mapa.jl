@@ -113,7 +113,12 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
 
     # ── 2. Anclas ──
     cache = joinpath(raiz, "herramientas", "mapa", "anclas.json")
-    if anclas_chrome
+    if anclas_chrome && isempty(nuevas_unidades)
+        # (un códice sin capítulos todavía, p. ej. recién creado con --sin-ejemplos: no hay páginas que abrir en Chrome;
+        # anclas.mjs sin páginas no arranca, así que se deja el registro de anclas vacío y comprobado)
+        println(io, "Sin capítulos: no hay anclas que leer.")
+        isfile(cache) || escribir_texto(cache, json_texto(Objeto(); sangria = 1) * "\n")
+    elseif anclas_chrome
         println(io, "Leyendo las anclas de los temas en Chrome...")
         p = run(Cmd(`node $(joinpath(raiz, "herramientas", "mapa", "anclas.mjs")) $temas $cache $([u["pagina"] for u in nuevas_unidades])`; ignorestatus = true))
         p.exitcode == 0 || (println(stderr, "No se han podido leer las anclas (¿falta Node o Chrome?). Prueba con --sin-anclas."); return nothing)

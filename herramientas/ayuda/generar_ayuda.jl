@@ -219,7 +219,8 @@ open(SALIDA, "w") do io
     JSON.print(io, datos)
     println(io, ";")
 end
-n = sum(length, values(ENTRADAS))
-d = count(e -> !isempty(e["doc"]), vcat(values(ENTRADAS)...))
+# (un códice sin librerías, p. ej. recién migrado con --sin-ejemplos: ENTRADAS vacío, 0 definiciones)
+n = sum(length, values(ENTRADAS); init = 0)
+d = count(e -> !isempty(e["doc"]), Iterators.flatten(values(ENTRADAS)))
 println("Ayuda de las librerías: ", n, " definiciones (", d, " con docstring) → ", relpath(SALIDA, RAIZ),
         " (", round(filesize(SALIDA) / 1024, digits = 1), " KB)")
