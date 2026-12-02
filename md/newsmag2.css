@@ -510,6 +510,10 @@ img {
     color: #555;
     font-size: 13px;
     line-height: 1.4;
+    /* (a la izquierda también la nota sin número, !!!side: de un solo párrafo, que markdeep no mete en un <p> y
+       heredaba la justificación del texto: con lo estrecha que es la columna, quedaban huecos enormes) */
+    text-align: left;
+    hyphens: auto;
     vertical-align: baseline;
     transition: background-color .2s;
 }
