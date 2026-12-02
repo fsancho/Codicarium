@@ -115,9 +115,10 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     cache = joinpath(raiz, "herramientas", "mapa", "anclas.json")
     if anclas_chrome && isempty(nuevas_unidades)
         # (un códice sin capítulos todavía, p. ej. recién creado con --sin-ejemplos: no hay páginas que abrir en Chrome;
-        # anclas.mjs sin páginas no arranca, así que se deja el registro de anclas vacío y comprobado)
+        # anclas.mjs sin páginas no arranca, así que se deja el registro de anclas vacío y comprobado AHORA: su fecha es la
+        # de la comprobación, y si no se renueva el panel lo vería siempre desfasado ante la portada)
         println(io, "Sin capítulos: no hay anclas que leer.")
-        isfile(cache) || escribir_texto(cache, json_texto(Objeto(); sangria = 1) * "\n")
+        isfile(cache) ? touch(cache) : escribir_texto(cache, json_texto(Objeto(); sangria = 1) * "\n")
     elseif anclas_chrome
         println(io, "Leyendo las anclas de los temas en Chrome...")
         p = run(Cmd(`node $(joinpath(raiz, "herramientas", "mapa", "anclas.mjs")) $temas $cache $([u["pagina"] for u in nuevas_unidades])`; ignorestatus = true))
