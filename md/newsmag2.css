@@ -728,6 +728,9 @@ code:not(pre code) {
 .md div.image.figura-grupo { display: block; text-align: center; }
 .md .figura-fila { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .4em 1.2em; }
 .md .figura-fila > * { flex: 0 1 auto; min-width: 0; }
+/* una fila de imágenes sin leyenda (un párrafo con solo imágenes: markdeep-plus le pone la clase), centrada */
+.md p.fila-imagenes { text-align: center; }
+.md p.fila-imagenes img { margin: .2em .5em; vertical-align: bottom; }
 
 
 /* =====================================================================

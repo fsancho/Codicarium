@@ -150,6 +150,14 @@ function procesar() {
     var notasPendientes = []; // notas en línea ^[...] que se escriben como bloque al acabar su párrafo
     var seccion    = [0, 0, 0, 0, 0, 0, 0];
 
+    // Copia de la función con la que markdeep 2 nombra sus anclas (mangle, en markdeep2.min.js)
+    function anclaMarkdeep(texto) {
+        var t = texto.toLowerCase().replace(/[^\p{L}\p{N}_\s]/gu, '');
+        var sinArticulos = t.replace(/(^|\s)(?:the|an|a)(?=\s|$)/g, '$1');
+        if (sinArticulos.trim()) { t = sinArticulos; }
+        return encodeURI(t.trim().replace(/\s+/g, '_'));
+    }
+
     function escapar(s) {
         return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -556,8 +564,9 @@ function procesar() {
                 }
                 etiquetas[etiqueta] = {
                     tipo: tipo, numero: String(n), nativa: true,
-                    // mismo nombre de ancla que genera markdeep (función mangle)
-                    ancla: tipo + '_' + encodeURI(etiqueta.replace(/\s/g, '').toLowerCase())
+                    // mismo nombre de ancla que genera markdeep (su función mangle: quita lo que no es letra,
+                    // cifra o «_», como los guiones de «fig-uno», y los artículos ingleses sueltos)
+                    ancla: tipo + '_' + anclaMarkdeep(etiqueta)
                 };
                 return todo;
             });
@@ -848,6 +857,20 @@ trasDibujar(function () {
         fig.removeAttribute('style');
         fig.classList.add('figura-grupo');
         p.remove();
+    });
+
+    // 3. Un párrafo con SOLO imágenes sin leyenda («![](a) ![](b)», una fila), centrado como una imagen suelta
+    //    (markdeep centra la imagen sola de un párrafo, pero deja varias en un párrafo normal, a la izquierda).
+    document.querySelectorAll('.md p').forEach(function (p) {
+        var imagenes = 0, solo = true;
+        Array.prototype.forEach.call(p.childNodes, function (n) {
+            if (n.nodeType === 3) { if (n.textContent.replace(/​/g, '').trim()) { solo = false; } return; }
+            if (n.nodeType !== 1 || n.matches('a.target') || n.tagName === 'BR') { return; }
+            if (n.tagName === 'IMG' || (n.tagName === 'A' && n.children.length === 1 && n.firstElementChild.tagName === 'IMG')) {
+                imagenes++;
+            } else { solo = false; }
+        });
+        if (solo && imagenes > 1) { p.classList.add('fila-imagenes'); }
     });
 
     var medir = function (fig) {

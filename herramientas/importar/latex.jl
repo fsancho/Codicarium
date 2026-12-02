@@ -309,7 +309,8 @@ const QUITAR = ["maketitle", "tableofcontents", "listoffigures", "listoftables",
 const QUITAR_CON_ARGUMENTO = ["vspace", "hspace", "vspace*", "hspace*", "index", "pagestyle", "thispagestyle", "setlength",
                               "addtocounter", "setcounter", "bibliographystyle", "bibliography", "addbibresource", "color",
                               "label", "pagenumbering", "newgeometry", "lstset"]
-const RE_QUITAR = Regex(raw"\\(" * join(QUITAR, "|") * raw")(?![A-Za-z])\s*")
+# (solo los espacios de detrás, no los saltos de línea: «texto \newpage⏎⏎\begin{lstlisting}» pegaba el listado al texto)
+const RE_QUITAR = Regex(raw"\\(" * join(QUITAR, "|") * raw")(?![A-Za-z])[ \t]*")
 
 # ══ La conversión ═════════════════════════════════════════════════════════════════════════════════════════════════════
 "Quita los comentarios (% sin escapar hasta el fin de línea)."
@@ -386,13 +387,16 @@ function apartar_mates!(ctx, s)
     s = String(take!(out))
     s = replace(s, r"\$\$(.+?)\$\$"s => m -> aparte(m[3:end-2]))
     s = replace(s, r"\\\[(.+?)\\\]"s => m -> aparte(m[3:end-2]))
-    s = replace(s, r"\\\((.+?)\\\)"s => m -> apartar!(ctx, "\$" * espaciar_comparaciones(strip(m[3:end-2])) * "\$"))
-    s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> apartar!(ctx, "\$" * espaciar_comparaciones(strip(m[2:end-1])) * "\$"))
+    # las de línea, en UNA línea: partida en dos (como en el original) y dentro de una lista, markdeep no la reconoce
+    en_linea(f) = apartar!(ctx, "\$" * espaciar_comparaciones(replace(strip(f), r"\s*\n\s*" => " ")) * "\$")
+    s = replace(s, r"\\\((.+?)\\\)"s => m -> en_linea(m[3:end-2]))
+    s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> en_linea(m[2:end-1]))
     return s
 end
 
 sangrar(s, n = 4) = join([isempty(strip(l)) ? "" : " "^n * l for l in split(s, '\n')], "\n")
-limpiar_blancos(s) = strip(replace(s, r"[ \t]+\n" => "\n", r"\n{3,}" => "\n\n"))
+# (en dos pasadas: las líneas con solo espacios, vaciadas, también se juntan)
+limpiar_blancos(s) = strip(replace(replace(s, r"[ \t]+\n" => "\n"), r"\n{3,}" => "\n\n"))
 
 "Los \\item de una lista (al primer nivel): [(opcional, texto)]."
 function items(cuerpo)
@@ -639,6 +643,9 @@ function convertir(ctx, s)
         s = cambiar_comando(s, cmd, 1, (op, args) -> "\n\n" * strip(args[1]) * "\n\n"; opcional = false)
     end
     s = cambiar_comando(s, "includegraphics", 1, (op, args) -> "![](" * imagen!(ctx, strip(args[1])) * anchura(op) * ")")
+    # las de un mismo párrafo en líneas seguidas (en LaTeX, una al lado de otra; a veces con «\ » entre ellas), en una
+    # línea: markdeep hace de las líneas seguidas una rejilla de una imagen por fila, y de una línea, una fila
+    s = replace(s, r"(!\[\]\([^)\n]*\))[ \t]*\\?[ \t]*\n[ \t]*(?=!\[\]\()" => s"\1 ")
     # 2. las secciones (\paragraph, en negrita)
     # (en el orden del documento, para llevar el camino de secciones de las anclas)
     c = collect(s); out = IOBuffer(); i = 1
