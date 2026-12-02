@@ -4,7 +4,9 @@ proponer_conceptos.jl — un modelo de lenguaje PROPONE los conceptos del mapa, 
     julia --project=. herramientas/mapa/proponer_conceptos.jl --capitulo=<unidad o carpeta> [opciones]
 
 Opciones: --seccion=<parte del título> (solo esas), --desfasados (también las secciones reescritas desde que se
-propusieron o aceptaron sus conceptos), --forzar (todas), --limite=N, --modelo=…, --perfil=… (de llm.toml) y, para
+propusieron o aceptaron sus conceptos), --forzar (todas), --limite=N, --modelo=…, --perfil=… (de llm.toml),
+--pedir=<fichero> y --respuestas=<fichero> (sin API: un cuaderno con las peticiones, que responde una persona o un
+modelo en conversación; ver «sin modelo por la API», más abajo) y, para
 EVALUAR la herramienta en un libro que ya tiene mapa, --como-nuevo (el capítulo como si sus conceptos no estuvieran;
 las propuestas van a propuestas/_evaluacion/ y se comparan con los conceptos de verdad).
 
@@ -208,8 +210,10 @@ function validar!(r, unidad, existentes, definidos_aqui)
         any(d -> haskey(dep, d) && ciclo(d, vcat(camino, id)), get(dep, id, String[]))
     end
     any(c -> ciclo(c["id"], String[]), r.conceptos) && push!(problemas, "hay un ciclo entre los requisitos de los conceptos nuevos")
-    for a in r.apariciones
-        a["id"] in conocidos || (a["id"] = get(por_clave, clave_id(a["id"]), a["id"]))
+    for a in r.apariciones                     # (como los requisitos: un id sin capítulo puede ser de este capítulo)
+        a["id"] in conocidos && continue
+        a["id"] = (unidad * "." * a["id"]) in conocidos ? unidad * "." * a["id"] :
+                  get(por_clave, clave_id(a["id"]), get(por_clave, clave_id(unidad * "." * a["id"]), a["id"]))
     end
     filter!(a -> a["id"] in conocidos && !(a["id"] in definidos_aqui), r.apariciones)
     foreach(a -> (a["rol"] in ROLES || (a["rol"] = "usa"); a["revisado"] = false), r.apariciones)
@@ -218,18 +222,37 @@ function validar!(r, unidad, existentes, definidos_aqui)
 end
 
 # ---------------------------------------------------------------- una sección
+"Los ids de los conceptos que el mapa dice definidos en la sección `s` (ninguno con --como-nuevo)."
+definidos_en(unidad, s) = COMO_NUEVO[] ? String[] :
+    [c["id"] for c in DATOS["conceptos"] if c["definido_en"]["unidad"] == unidad &&
+                                            something(c["definido_en"]["ancla"], "") == something(get(s, "ancla", nothing), "")]
+titulos_de(pagina) = join(["  "^max(0, parse(Int, string(x["nivel"])) - 2) * "- " * x["titulo"] for x in SECCIONES[pagina]], "\n")
+lista_conceptos(existentes) = join(["$(x[1]): $(x[2])" * (isempty(x[3]) ? "" : " [" * join(x[3], ", ") * "]") for x in existentes], "\n")
+const ROTULO_LISTA = "CONCEPTOS QUE YA ESTÁN EN EL MAPA (id: nombre [alias]) — los únicos que valen como requisitos y apariciones:"
+rotulo_definidos(d) = "CONCEPTOS QUE EL MAPA DICE DEFINIDOS EN ESTA SECCIÓN: " * (isempty(d) ? "ninguno" : join(d, ", "))
+
+"Lo que se guarda en el registro de una sección (con lo que se ha leído en la respuesta, ya validado), y su informe."
+function registro_seccion(s, r, existentes, definidos_aqui, nombre_modelo, t0)
+    filter!(c -> !isempty(c["nombre"]) && !(c["id"] in Set(x[1] for x in existentes)), r.conceptos)
+    println("  ✓ «$(s["titulo"])»: $(length(r.conceptos)) conceptos nuevos" *
+            (isempty(r.conceptos) ? "" : " ($(join([c["nombre"] for c in r.conceptos], "; ")))") *
+            ", $(length(r.apariciones)) apariciones" * (isempty(r.ya_no) ? "" : ", ya no están: $(join(r.ya_no, ", "))") *
+            " · $(round(Int, time() - t0)) s"); flush(stdout)
+    return Dict{String, Any}("titulo" => s["titulo"], "huella" => s["huella"],
+                             "estado" => (isempty(r.conceptos) && isempty(r.apariciones)) ? "aceptada" : "propuesta",
+                             "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"), "modelo" => nombre_modelo,
+                             "definidos" => definidos_aqui, "conceptos" => r.conceptos, "apariciones" => r.apariciones,
+                             "ya_no_estan" => r.ya_no)
+end
+
 function proponer_seccion(modelo, nombre_modelo, unidad, pagina, s, propuestos)
     existentes = disponibles(unidad, propuestos)
-    ancla = get(s, "ancla", nothing)
-    definidos_aqui = COMO_NUEVO[] ? String[] :
-        [c["id"] for c in DATOS["conceptos"] if c["definido_en"]["unidad"] == unidad && something(c["definido_en"]["ancla"], "") == something(ancla, "")]
+    definidos_aqui = definidos_en(unidad, s)
     u = UNIDAD[unidad]
-    titulos = join(["  "^max(0, parse(Int, string(x["nivel"])) - 2) * "- " * x["titulo"] for x in SECCIONES[pagina]], "\n")
     peticion = INSTRUCCIONES *
-        "\n\nCAPÍTULO: «$(u["titulo"])» (id del capítulo: $unidad). Sus secciones:\n$titulos" *
-        "\n\nCONCEPTOS QUE YA ESTÁN EN EL MAPA (id: nombre [alias]) — los únicos que valen como requisitos y apariciones:\n" *
-        join(["$(x[1]): $(x[2])" * (isempty(x[3]) ? "" : " [" * join(x[3], ", ") * "]") for x in existentes], "\n") *
-        "\n\nCONCEPTOS QUE EL MAPA DICE DEFINIDOS EN ESTA SECCIÓN: " * (isempty(definidos_aqui) ? "ninguno" : join(definidos_aqui, ", ")) *
+        "\n\nCAPÍTULO: «$(u["titulo"])» (id del capítulo: $unidad). Sus secciones:\n$(titulos_de(pagina))" *
+        "\n\n$ROTULO_LISTA\n" * lista_conceptos(existentes) *
+        "\n\n" * rotulo_definidos(definidos_aqui) *
         "\n\nTEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n" * texto_seccion(pagina, s) * "\n>>>"
     mensajes = [sistema(FORMATO), usuario(peticion)]
     t0 = time()
@@ -247,16 +270,66 @@ function proponer_seccion(modelo, nombre_modelo, unidad, pagina, s, propuestos)
         intento == 2 && (println("    (quedan problemas: $(join(problemas, "; ")))"); break)
         push!(mensajes, usuario("Hay problemas: " * join(problemas, "; ") * ". Repite la respuesta COMPLETA, corregida, con el mismo formato."))
     end
-    filter!(c -> !isempty(c["nombre"]) && !(c["id"] in Set(x[1] for x in existentes)), r.conceptos)
-    println("  ✓ «$(s["titulo"])»: $(length(r.conceptos)) conceptos nuevos" *
-            (isempty(r.conceptos) ? "" : " ($(join([c["nombre"] for c in r.conceptos], "; ")))") *
-            ", $(length(r.apariciones)) apariciones" * (isempty(r.ya_no) ? "" : ", ya no están: $(join(r.ya_no, ", "))") *
-            " · $(round(Int, time() - t0)) s"); flush(stdout)
-    return Dict{String, Any}("titulo" => s["titulo"], "huella" => s["huella"],
-                             "estado" => (isempty(r.conceptos) && isempty(r.apariciones)) ? "aceptada" : "propuesta",
-                             "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"), "modelo" => nombre_modelo,
-                             "definidos" => definidos_aqui, "conceptos" => r.conceptos, "apariciones" => r.apariciones,
-                             "ya_no_estan" => r.ya_no)
+    return registro_seccion(s, r, existentes, definidos_aqui, nombre_modelo, t0)
+end
+
+# ---------------------------------------------------------------- sin modelo por la API: un CUADERNO
+# Las mismas peticiones, para quien no está detrás de una API: una persona, o un modelo en conversación (en los libros
+# del autor del sistema, Claude en su sesión). --pedir=<fichero> escribe el cuaderno del capítulo (instrucciones, formato
+# y conceptos del mapa, una vez; luego cada sección por proponer, con su marca, su texto y un hueco «RESPUESTA:»); quien
+# responde escribe debajo de cada sección; --respuestas=<fichero> lee esas respuestas, las valida como las del modelo
+# (los problemas se avisan: no hay a quién repreguntar) y las guarda en el registro, con --modelo=<quién responde>. Se
+# procesan en orden: los conceptos nuevos de una sección valen como requisitos en las siguientes.
+const MARCA = "##### SECCIÓN "
+
+function escribir_cuaderno(fichero, unidad, pagina, hacer, propuestos)
+    u = UNIDAD[unidad]
+    io = IOBuffer()
+    println(io, "# Cuaderno de conceptos: «$(u["titulo"])» (id del capítulo: $unidad)\n")
+    println(io, "Escribe la respuesta de cada sección DEBAJO de su «RESPUESTA:», con el formato de abajo. Los conceptos nuevos ",
+            "de una sección valen como requisitos y apariciones en las siguientes (con su id completo: $unidad.<id>). Después:\n",
+            "    proponer_conceptos.jl --capitulo=$unidad --respuestas=<este fichero> --modelo=<quién responde>\n")
+    println(io, INSTRUCCIONES, "\n", FORMATO)
+    println(io, "CAPÍTULO: «$(u["titulo"])» (id del capítulo: $unidad). Sus secciones:\n$(titulos_de(pagina))\n")
+    println(io, ROTULO_LISTA, "\n", lista_conceptos(disponibles(unidad, propuestos)))
+    for s in hacer
+        println(io, "\n\n", MARCA, clave_seccion(s), " — «", s["titulo"], "»\n")
+        println(io, rotulo_definidos(definidos_en(unidad, s)), "\n")
+        println(io, "TEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n", texto_seccion(pagina, s), "\n>>>\n\nRESPUESTA:\n")
+    end
+    write(fichero, String(take!(io)))
+    println("Cuaderno con $(length(hacer)) secciones: $fichero")
+end
+
+"Las respuestas de un cuaderno: clave de la sección → lo escrito tras su «RESPUESTA:» (hasta la marca siguiente)."
+function leer_cuaderno(fichero)
+    texto = replace(read(fichero, String), "\r" => "")
+    respuestas = Dict{String, String}()
+    for trozo in split(texto, MARCA)[2:end]
+        clave = strip(first(split(first(split(trozo, '\n')), " — ")))
+        k = findlast("\nRESPUESTA:", trozo)
+        respuestas[clave] = k === nothing ? "" : strip(trozo[last(k)+1:end])
+    end
+    return respuestas
+end
+
+function registrar_cuaderno(fichero, nombre_modelo, unidad, pagina, carpeta, hacer)
+    respuestas = leer_cuaderno(fichero)
+    for s in hacer
+        texto = get(respuestas, clave_seccion(s), "")
+        isempty(texto) && (println("  · «$(s["titulo"])»: sin respuesta en el cuaderno"); continue)
+        reg = leer_registro(carpeta, pagina, unidad)
+        propuestos = [c for (a, x) in reg["secciones"] if a != clave_seccion(s) for c in get(x, "conceptos", Any[]) if !get(c, "quitado", false)]
+        existentes = disponibles(unidad, propuestos)
+        definidos_aqui = definidos_en(unidad, s)
+        r = leer_respuesta(texto)
+        problemas = isempty(r.conceptos) && !r.ninguno && isempty(r.apariciones) ?
+            ["no encuentro ningún bloque «=== CONCEPTO n ===» ni «=== NINGUNO ===»"] : validar!(r, unidad, existentes, definidos_aqui)
+        isempty(problemas) || println("  ! «$(s["titulo"])»: $(join(problemas, "; "))")
+        foreach(c -> isempty(c["avisos"]) || println("  ! $(c["id"]): $(join(c["avisos"], "; "))"), r.conceptos)
+        reg["secciones"][clave_seccion(s)] = registro_seccion(s, r, existentes, definidos_aqui, nombre_modelo, time())
+        guardar_registro(carpeta, reg)
+    end
 end
 
 # ---------------------------------------------------------------- registro y orden principal
@@ -296,6 +369,16 @@ function main(args)
                 (forzar || !haskey(reg["secciones"], clave_seccion(s)) ||
                  (desfasados && reg["secciones"][clave_seccion(s)]["huella"] != s["huella"]))]
     hacer = first(hacer, limite)
+    pedir = opcion("pedir"); respuestas = opcion("respuestas")
+    if pedir !== nothing                                     # (el cuaderno, para responder sin la API)
+        propuestos = [c for x in values(reg["secciones"]) for c in get(x, "conceptos", Any[]) if !get(c, "quitado", false)]
+        return escribir_cuaderno(pedir, unidad, pagina, hacer, propuestos)
+    elseif respuestas !== nothing
+        println("«$(u["titulo"])»: $(length(hacer)) secciones por proponer · respuestas de $respuestas ($nombre_modelo)")
+        registrar_cuaderno(respuestas, nombre_modelo, unidad, pagina, carpeta, hacer)
+        todos = [c for x in values(leer_registro(carpeta, pagina, unidad)["secciones"]) for c in get(x, "conceptos", Any[])]
+        return println("\nEn el registro de «$(u["titulo"])»: $(count(c -> !get(c, "revisado", false) && !get(c, "quitado", false), todos)) conceptos por revisar.")
+    end
     println("«$(u["titulo"])»: $(length(hacer)) secciones por proponer · $nombre_modelo"); flush(stdout)
     isempty(hacer) && return
     paciente(m) = ModeloAPI(m.url, m.clave, m.modelo, m.modelo_embeddings, max(m.tiempo_limite, 900.0))
