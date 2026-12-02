@@ -298,6 +298,19 @@
    "llm": true
   },
   {
+   "id": "importar_conceptos",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Importar el registro de conceptos de un mapa ya hecho",
+   "cuando": "Si el mapa (Mapa/conceptos.json) se hizo sin las propuestas —a mano, o traído de otro sitio— y el panel dice que sus secciones no tienen conceptos propuestos ni aceptados: marca como ACEPTADAS todas las secciones que aún no están en el registro de propuestas, con la huella de su texto actual (desde entonces, avisa de las que se reescriban). No llama a ningún modelo ni cambia el mapa.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/mapa/conceptos_propuestos.jl",
+   "argumentos": [
+    "importar"
+   ]
+  },
+  {
    "id": "resumenes",
    "seccion": "Mapa de conceptos",
    "titulo": "Generar los resúmenes de nivel 2 (LLM)",

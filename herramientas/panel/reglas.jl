@@ -242,9 +242,18 @@ end
 function regla_conceptos(r, E)
     d = estado_conceptos()
     probs, posibles, total = Any[], Any[], 0
+    # (un mapa hecho sin las propuestas —a mano, o traído de otro sitio— no tiene registro: todas sus secciones saldrían
+    # «sin conceptos»; lo que toca es importarlo, no proponerlos de nuevo)
+    sin_registro = !isdir(joinpath(RAIZ, "herramientas", "mapa", "propuestas"))
+    total_mapa = sum(c["conceptos"] for c in d["capitulos"]; init = 0)
+    secciones_sin = sum(length(c["sin_revisar"]) for c in d["capitulos"]; init = 0)
+    if sin_registro && total_mapa > 0 && secciones_sin > 0
+        push!(probs, problema("El mapa tiene $total_mapa conceptos, pero no el registro de propuestas: sus $secciones_sin secciones salen sin conceptos propuestos ni aceptados",
+                              "desfasada", accion_tarea("importar_conceptos", Dict{String, Any}(), "Importar el registro")))
+    end
     for c in d["capitulos"]
         total += c["conceptos"]
-        if !isempty(c["sin_revisar"])
+        if !isempty(c["sin_revisar"]) && !(sin_registro && total_mapa > 0)
             push!(probs, problema("$(c["titulo"]): $(length(c["sin_revisar"])) secciones sin conceptos propuestos ni aceptados", "desfasada",
                                   accion_tarea("proponer_conceptos", Dict("capitulo" => c["unidad"]), "Proponerlos")))
         end

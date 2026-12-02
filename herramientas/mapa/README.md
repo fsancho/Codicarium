@@ -58,6 +58,10 @@ ve. Se validan solos (ids nuevos, requisitos que existen y no son de capítulos 
 `herramientas/mapa/propuestas/<carpeta>.json`, SIN PUBLICAR. Se revisan en la bandeja del panel («Conceptos
 propuestos»): «Aceptar» los pasa a `Mapa/conceptos.json` (`conceptos_propuestos.jl`), y después se valida el mapa.
 El registro guarda la huella del texto de cada sección: si se reescribe, el panel avisa («Volver a proponer»).
+Un mapa hecho SIN las propuestas (a mano, o traído de otro sitio) no tiene registro, y todas sus secciones saldrían «sin
+conceptos propuestos ni aceptados»: la tarea «Importar el registro de conceptos de un mapa ya hecho»
+(`conceptos_propuestos.jl importar`; el panel la ofrece en la ficha) las marca como aceptadas con la huella de su texto
+actual, sin llamar a ningún modelo ni cambiar el mapa.
 Para EVALUAR la herramienta en un libro con mapa: `--como-nuevo` (el capítulo como si sus conceptos no estuvieran;
 las propuestas, en `propuestas/_evaluacion/`). Lo que el modelo no hace (aún): los conceptos de capítulos POSTERIORES
 que pasan a depender de los nuevos; eso, al revisar.
