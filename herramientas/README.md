@@ -211,6 +211,22 @@ muestran un recuadro «Dibujo TikZ sin convertir». Al guardar cada SVG, `letras
 casilla de la letra incrustada (TikZJax los escribe en Unicode, y el navegador dibujaba otros: «0▷5» por «0.5», «`» por
 `\big(`…); los SVG hechos antes se reparan con `node herramientas/importar/letras_tex.mjs Temas/*/img/tikz-*.svg`.
 
+También (02-12-2026, al importar un libro hecho con tufte-book en latin9):
+- los `.tex` que no están en UTF-8 se leen como latin1 (o latin9, si su `inputenc` lo dice), y el informe lo avisa;
+- las notas de tufte-book (`\marginnote`, `\sidenote`, con todos sus `[opcionales]`, como `\footnote[][-.5cm]{…}`) y
+  `\marginpar`, al margen; una nota que lleva un recuadro deja el recuadro en el texto; `marginfigure` es una figura
+  (su `\linewidth`, el del margen, en px) y `fullwidth`, su texto;
+- las imágenes sueltas (`\includegraphics` fuera de una figura, también en `\centerline{…}` o `\center{…}`), sin
+  extensión en el `.tex` (se busca la suya); `width=4cm` (cm, mm, in, pt) → px; cada capítulo copia SOLO sus imágenes,
+  y si en uno dos de carpetas distintas se llaman igual, la segunda lleva delante el nombre de su carpeta;
+- las **macros o entornos de recuadro** propios de un libro, como bloques: `--bloque act=actividad` (o, para el panel,
+  `[importar] bloques = { act = "actividad" }` en `libro.toml`): `\act{…}` → `!!!actividad:#` («Actividad 3», con su
+  contador; un tipo nuevo necesita su estilo en `md/libro/`); `"note: Actividad"`, sin número;
+- `\index`: fuera del texto, y sus términos por capítulo, con sus niveles («control › slider») y las veces que
+  aparecen, a `Mapa/terminos_importados.json` (semilla del mapa de conceptos; no se publica);
+- `\chapter*` (un prólogo) y lo de antes del primer `\chapter`: capítulos sin número en el índice;
+- un listado o una fórmula de varias líneas dentro de una lista o de un bloque conserva la sangría en todas sus líneas.
+
 **Dividir** el documento en capítulos del códice (`--dividir`; en el panel, la opción «Dividir»):
 - `capitulos` (lo normal): un capítulo por cada `\chapter`, con la misma jerarquía (`\section` → `##`,
   `\subsection` → `###`…); lo de antes del primer `\chapter`, otro con el título del documento.
@@ -230,7 +246,7 @@ de LaTeX…» en «Contenido» (un `.tex`, o un `.zip` con el proyecto entero: c
 dibujos, en segundo plano).
 
     julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones]                     lo convierte (a la pantalla)
-    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones] [--prefijo T1_] --importar <códice>  capítulos nuevos en un códice
+    julia --project=Julia/Servidor herramientas/importar/latex.jl documento.tex [--dividir secciones] [--prefijo T1_] [--bloque act=actividad]… --importar <códice>  capítulos nuevos en un códice
     julia --project=Julia/Servidor herramientas/importar/latex.jl --tikz <códice> <capítulo>        reintenta los dibujos sin convertir
 
 ## El índice del códice

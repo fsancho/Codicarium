@@ -35,7 +35,8 @@ const EXCLUIR_SIEMPRE = [
     "CLAUDE.md", "LEEME.md", "sistema.toml", "PLAN_*.md", "PROPUESTA_*.md", "REVISION_*.md", "GIT_LEEME.md",
     "Project.toml", "Manifest.toml", "empaquetar.jl", "llm.toml.ejemplo", "*.code-workspace",
     ".gitignore", ".sync-exclude.lst",
-    "Bibliografia/referencias.json", "Bibliografia/verificacion.json"]
+    "Bibliografia/referencias.json", "Bibliografia/verificacion.json",
+    "Mapa/terminos_importados.json"]          # (los \index de LaTeX: semilla del mapa, del autor)
 
 struct Alto <: Exception
     mensaje::String

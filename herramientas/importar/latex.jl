@@ -20,9 +20,18 @@ Qué convierte:
     capítulo y se registra en sus créditos, pendiente de revisar); tikzpicture → SVG (tikz.mjs, con TikZJax en Chrome),
     con su fuente al lado; si no se puede, su código en un aviso;
   · table/tabular sencillas → tablas con su leyenda; verbatim, lstlisting y minted → bloques de código;
-  · \footnote → nota al margen; \cite, \citep, \citet → citas [@clave] y {@clave}; el .bib, al registro de referencias
-    (pendiente de verificar);
-  · \textbf, \emph, \texttt, \href, \url…, los acentos y las comillas de LaTeX, y las macros simples de \newcommand.
+  · \footnote → nota al margen, y las de tufte-book (\marginnote, \sidenote, con sus [opcionales]) y \marginpar; una
+    nota que lleva un recuadro deja el recuadro en el texto; marginfigure (tufte) → figura; fullwidth → su texto;
+  · las imágenes sueltas (\includegraphics fuera de una figura, en \centerline{…} o \center{…}), sin extensión en el
+    .tex: se busca la suya; width en cm, mm, in o pt → px; cada capítulo copia solo las suyas;
+  · \cite, \citep, \citet → citas [@clave] y {@clave}; el .bib, al registro de referencias (pendiente de verificar);
+  · las MACROS O ENTORNOS DE RECUADRO de cada libro → bloques: `--bloque act=actividad` o, en libro.toml,
+    `[importar] bloques = { act = "actividad" }` (\act{…} → !!!actividad:#, «Actividad 3»; «note: Título», sin número);
+  · \index → fuera del texto, y sus términos, por capítulo, a Mapa/terminos_importados.json (semilla del mapa de
+    conceptos; no se publica);
+  · \chapter* → capítulo sin número en el índice (como lo de antes del primer \chapter);
+  · \textbf, \emph, \texttt, \href, \url…, los acentos y las comillas de LaTeX, y las macros simples de \newcommand;
+  · los .tex que no están en UTF-8 se leen como latin1 (o latin9, si lo declara su inputenc).
 
 Desde el panel: ImportarLatex.fragmento(raiz, carpeta, tex) (para el editor: un trozo, al cursor) e
 ImportarLatex.importar(raiz, fichero; dividir, parte) (un .tex o un .zip con el proyecto: capítulos nuevos).
@@ -58,16 +67,22 @@ function grupo(c::Vector{Char}, i, abre = '{', cierra = '}')
 end
 saltar_espacios(c, i) = (while i <= length(c) && c[i] in (' ', '\t', '\n'); i += 1; end; i)
 
-"Los argumentos de un comando desde `i`: [opcional] y n {obligatorios}: (opcional o nothing, [args], índice tras ellos)."
-function argumentos(c::Vector{Char}, i, n; opcional = true)
+"""
+Los argumentos de un comando desde `i`: [opcional] y n {obligatorios}: (opcional o nothing, [args], índice tras ellos).
+Con `varios`, se saltan todos los [opcionales] seguidos (tufte: `\\footnote[][-1cm]{…}`, `\\sidenote[][2cm]{…}`) y
+`opcional` es el último que no está vacío.
+"""
+function argumentos(c::Vector{Char}, i, n; opcional = true, varios = false)
     op = nothing
     j = i
-    if opcional
+    while opcional
         k = saltar_espacios(c, j)
-        if k <= length(c) && c[k] == '['
-            g = grupo(c, k, '[', ']')
-            g === nothing || ((op, j) = g)
-        end
+        (k <= length(c) && c[k] == '[') || break
+        g = grupo(c, k, '[', ']')
+        g === nothing && break
+        isempty(strip(g[1])) && op !== nothing || (op = g[1])
+        j = g[2]
+        varios || break
     end
     args = String[]
     for _ in 1:n
@@ -83,14 +98,14 @@ end
 Cambia cada `\\nombre` (con su [opcional] y sus n {argumentos}) por lo que devuelva `f(opcional, args)`; `nothing`
 lo deja tal cual.
 """
-function cambiar_comando(s::AbstractString, nombre, n, f; opcional = true)
+function cambiar_comando(s::AbstractString, nombre, n, f; opcional = true, varios = false)
     c = collect(s)
     pat = collect("\\" * nombre)
     out = IOBuffer(); i = 1
     while i <= length(c)
         if c[i] == '\\' && i + length(pat) - 1 <= length(c) && c[i:i+length(pat)-1] == pat &&
            (i + length(pat) > length(c) || !isletter(c[i+length(pat)]))
-            op, args, j = argumentos(c, i + length(pat), n; opcional)
+            op, args, j = argumentos(c, i + length(pat), n; opcional, varios)
             if length(args) == n
                 r = f(op, args)
                 if r !== nothing
@@ -148,15 +163,30 @@ mutable struct Contexto
     pieza::Int                            # la pieza (el capítulo del códice) que se está convirtiendo
     donde::Dict{String, Int}              # etiqueta → la pieza en la que está (para las referencias entre capítulos)
     titulos_cap::Dict{Int, String}        # pieza → su título
+    bloques::Dict{String, String}         # macro o entorno de recuadro → cabecera del bloque («act» → «actividad:#»)
+    terminos::Vector{Tuple{Int, String}}  # los términos de \index, (pieza, término), en el orden del texto
 end
-Contexto(; base = nothing) = Contexto(String[], Dict(), 0, Dict{String, String}[], Dict{String, String}[], Set{String}(),
-                                      Dict(), Dict(), String[], String[], base, "", "", Dict(), Dict(), 0, 1, Dict(), Dict())
+Contexto(; base = nothing, bloques = Dict{String, String}()) =
+    Contexto(String[], Dict(), 0, Dict{String, String}[], Dict{String, String}[], Set{String}(), Dict(), Dict(), String[],
+             String[], base, "", "", Dict(), Dict(), 0, 1, Dict(), Dict(), Dict{String, String}(bloques), Tuple{Int, String}[])
+
+"""
+La cabecera de un bloque de recuadro (`--bloque nombre=cabecera`, o `[importar] bloques` en libro.toml): «actividad»
+→ «actividad:#» (numerado, con su contador: «Actividad 3»); «note: Actividad», tal cual (sin número, con título).
+"""
+cabecera_bloque(spec) = occursin(':', spec) ? strip(spec) : strip(spec) * ":#"
 
 const A0, A1 = '\ue000', '\ue001'                 # las marcas de lo apartado: ⟦n⟧
 apartar!(ctx, s) = (push!(ctx.reservado, s); "$(A0)$(length(ctx.reservado))$(A1)")
 function devolver(ctx, s)
     for _ in 1:20                                   # (lo apartado puede contener a su vez marcas)
         occursin(A0, s) || break
+        # (una marca sangrada, al principio de su línea —un listado en un elemento de una lista o en un bloque !!!—:
+        # TODAS las líneas de lo apartado, con su sangría, para que no se salgan de la lista o del bloque)
+        s = replace(s, Regex("(?m)^([ \\t]+)$(A0)(\\d+)$(A1)") => m -> begin
+                x = match(Regex("^([ \\t]+)$(A0)(\\d+)$(A1)"), m)
+                x[1] * replace(ctx.reservado[parse(Int, x[2])], "\n" => "\n" * x[1])
+            end)
         s = replace(s, Regex("$(A0)(\\d+)$(A1)") => m -> ctx.reservado[parse(Int, filter(isdigit, m))])
     end
     return s
@@ -274,10 +304,11 @@ const QUITAR = ["maketitle", "tableofcontents", "listoffigures", "listoftables",
                 "small", "footnotesize", "scriptsize", "tiny", "normalsize", "large", "Large", "LARGE", "huge", "Huge",
                 "bfseries", "itshape", "rmfamily", "sffamily", "ttfamily", "upshape", "mdseries", "normalfont",
                 "protect", "relax", "hfill", "vfill", "linebreak", "pagebreak", "nopagebreak", "frontmatter", "mainmatter",
-                "backmatter", "appendix", "printbibliography", "selectlanguage", "displaystyle", "nolinebreak", "sloppy"]
+                "backmatter", "appendix", "printbibliography", "selectlanguage", "displaystyle", "nolinebreak", "sloppy",
+                "printindex", "makeindex", "makeatletter", "makeatother"]
 const QUITAR_CON_ARGUMENTO = ["vspace", "hspace", "vspace*", "hspace*", "index", "pagestyle", "thispagestyle", "setlength",
                               "addtocounter", "setcounter", "bibliographystyle", "bibliography", "addbibresource", "color",
-                              "label"]
+                              "label", "pagenumbering", "newgeometry", "lstset"]
 const RE_QUITAR = Regex(raw"\\(" * join(QUITAR, "|") * raw")(?![A-Za-z])\s*")
 
 # ══ La conversión ═════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -400,7 +431,10 @@ function convertir_entorno(ctx, nombre, cuerpo)
             for p in partes[2:end]; push!(lineas, isempty(strip(p)) ? "" : " "^length(marca) * p); end
         end
         return "\n\n" * join(lineas, "\n") * "\n\n"
-    elseif base in ("center", "flushleft", "flushright", "minipage", "document", "small", "footnotesize")
+    elseif haskey(ctx.bloques, base)
+        # una macro o un entorno de recuadro (\act{…} de un libro → !!!actividad:#): las macros se pasan a entorno antes
+        return "\n\n!!!" * cabecera_bloque(ctx.bloques[base]) * "\n" * sangrar(limpiar_blancos(convertir(ctx, cuerpo))) * "\n\n"
+    elseif base in ("center", "flushleft", "flushright", "minipage", "document", "small", "footnotesize", "fullwidth")
         return convertir(ctx, replace(cuerpo, r"^\s*\{[^}]*\}" => ""))
     elseif base in ("quote", "quotation", "verse")
         return "\n\n" * join(["> " * l for l in split(limpiar_blancos(convertir(ctx, cuerpo)), '\n')], "\n") * "\n\n"
@@ -415,6 +449,10 @@ function convertir_entorno(ctx, nombre, cuerpo)
         return "\n\n!!!note: Resumen\n" * sangrar(limpiar_blancos(convertir(ctx, cuerpo))) * "\n\n"
     elseif base in ("figure", "wrapfigure", "subfigure")
         return figura(ctx, cuerpo)
+    elseif base == "marginfigure"             # (la de tufte, al margen: su \linewidth, el del margen, 1.955in ≈ 188 px)
+        return figura(ctx, cuerpo; linea_px = 188)
+    elseif base == "margintable"
+        return tabla(ctx, "table", cuerpo)
     elseif base in ("table", "tabular", "tabularx", "longtable")
         return tabla(ctx, base, cuerpo)
     elseif base in ("algorithmic", "algorithm2e")
@@ -459,13 +497,24 @@ function convertir_entorno(ctx, nombre, cuerpo)
     return "\\begin{$nombre}" * convertir(ctx, cuerpo) * "\\end{$nombre}"
 end
 
-"La anchura de \\includegraphics[width=…] como porcentaje (0.5\\linewidth → 50%), o nada."
-function anchura(op)
+"""
+La anchura de \\includegraphics[width=…] como porcentaje (0.5\\linewidth → 50%), o nada. Con `linea_px` (una figura al
+margen, donde \\linewidth es el ancho del margen y no el del texto), \\linewidth en píxeles.
+"""
+function anchura(op; linea_px = nothing)
     op === nothing && return ""
     m = match(r"width\s*=\s*([0-9.]*)\s*\\(?:line|text|column)width", op)
-    m !== nothing && return " width=$(round(Int, 100 * something(tryparse(Float64, isempty(m[1]) ? "1" : m[1]), 1.0)))%"
+    f = m === nothing ? 1.0 : something(tryparse(Float64, isempty(m[1]) ? "1" : m[1]), 1.0)
+    m !== nothing && linea_px !== nothing && return " width=$(round(Int, f * linea_px))px"
+    m !== nothing && return " width=$(round(Int, 100 * f))%"
     m = match(r"scale\s*=\s*([0-9.]+)", op)
     m !== nothing && return " width=$(min(100, round(Int, 100 * something(tryparse(Float64, m[1]), 1.0))))%"
+    # (una medida física, width=4cm: en píxeles de pantalla, 96 por pulgada)
+    m = match(r"width\s*=\s*([0-9]*\.?[0-9]+)\s*(cm|mm|in|pt|bp)", op)
+    if m !== nothing
+        px = something(tryparse(Float64, m[1]), 0.0) * Dict("cm" => 96 / 2.54, "mm" => 96 / 25.4, "in" => 96.0, "pt" => 96 / 72.27, "bp" => 96 / 72)[m[2]]
+        px > 0 && return " width=$(round(Int, px))px"
+    end
     return ""
 end
 
@@ -479,7 +528,12 @@ function imagen!(ctx, fichero)
             push!(ctx.avisos, "No se encuentra la imagen «$fichero»: súbela al capítulo con el botón «Imagen».")
         else
             nombre = basename(candidatos[i])
-            push!(ctx.figuras, Dict("origen" => candidatos[i], "nombre" => nombre))
+            # (cada capítulo copia SOLO las suyas; si en él dos imágenes de carpetas distintas se llaman igual,
+            # C2-imagenes/image1 y C3-imagenes/image1, la segunda lleva delante el nombre de su carpeta)
+            pieza = string(ctx.pieza)
+            otra = findfirst(f -> f["pieza"] == pieza && f["nombre"] == nombre && f["origen"] != candidatos[i], ctx.figuras)
+            otra === nothing || (nombre = replace(basename(dirname(candidatos[i])), r"[^A-Za-z0-9_-]+" => "_") * "-" * nombre)
+            push!(ctx.figuras, Dict("origen" => candidatos[i], "nombre" => nombre, "pieza" => pieza))
         end
     else
         push!(ctx.avisos, "La imagen «$fichero» no viene con el texto: súbela al capítulo con el botón «Imagen».")
@@ -490,8 +544,8 @@ function imagen!(ctx, fichero)
     return "img/" * nombre
 end
 
-"Una figura: sus imágenes (o sus dibujos TikZ), su leyenda y su etiqueta."
-function figura(ctx, cuerpo)
+"Una figura: sus imágenes (o sus dibujos TikZ), su leyenda y su etiqueta (`linea_px`: ver `anchura`)."
+function figura(ctx, cuerpo; linea_px = nothing)
     leyenda = ""
     c = collect(cuerpo)
     m = findfirst("\\caption", cuerpo)
@@ -504,7 +558,7 @@ function figura(ctx, cuerpo)
     etq = l === nothing ? "" : etiqueta(l[1])
     l === nothing || (ctx.etiquetas[l[1]] = (:figura, etq))
     rutas = String[]
-    cambiar_comando(cuerpo, "includegraphics", 1, (op, args) -> (push!(rutas, imagen!(ctx, strip(args[1])) * anchura(op)); ""))
+    cambiar_comando(cuerpo, "includegraphics", 1, (op, args) -> (push!(rutas, imagen!(ctx, strip(args[1])) * anchura(op; linea_px)); ""))
     for x in eachmatch(r"\ue002TIKZ(\d+)\ue003", cuerpo)
         push!(rutas, "img/" * ctx.tikz[parse(Int, x[1])]["nombre"] * ".svg")
     end
@@ -550,6 +604,12 @@ function convertir(ctx, s)
         print(out, c[i]); i += 1
     end
     s = String(take!(out))
+    # 1b. las imágenes sueltas (fuera de una figura), y lo que solo las centra o las alinea: \centerline{…}, \center{…}
+    # (el comando del entorno, usado con llaves) y \flushright{…}; cada una, en su párrafo
+    for cmd in ("centerline", "center", "flushright", "flushleft")
+        s = cambiar_comando(s, cmd, 1, (op, args) -> "\n\n" * strip(args[1]) * "\n\n"; opcional = false)
+    end
+    s = cambiar_comando(s, "includegraphics", 1, (op, args) -> "![](" * imagen!(ctx, strip(args[1])) * anchura(op) * ")")
     # 2. las secciones (\paragraph, en negrita)
     # (en el orden del documento, para llevar el camino de secciones de las anclas)
     c = collect(s); out = IOBuffer(); i = 1
@@ -581,6 +641,24 @@ function convertir(ctx, s)
     return inline(ctx, s)
 end
 
+"""
+Un término de \\index, apuntado en `ctx.terminos` para la pieza actual: sus niveles («random!random-poisson» →
+«random › random-poisson»), con lo que se ve y no la clave de orden («Koch@\\emph{Koch}» → «Koch») y sin su formato de
+página («…|textbf», «…|see{…}»); con las comillas de makeindex («"!» es un «!»).
+"""
+function termino!(ctx, t)
+    t = replace(t, r"(?<!\")\|.*$"s => "")
+    niveles = String[]
+    for n in split(t, r"(?<!\")!")
+        n = occursin(r"(?<!\")@", n) ? split(n, r"(?<!\")@"; limit = 2)[2] : n
+        n = replace(n, r"\"([!@|\"])" => s"\1")
+        n = strip(replace(inline(Contexto(), n), r"[`*]" => "", r"\s+" => " "))
+        isempty(n) || push!(niveles, n)
+    end
+    isempty(niveles) || push!(ctx.terminos, (ctx.pieza, join(niveles, " › ")))
+    return nothing
+end
+
 "Un título sin su punto final («Introducción.» → «Introducción»; los «?» y «!», sí)."
 sin_punto(t) = replace(t, r"(?<!\.)\.\s*$" => "")
 
@@ -606,18 +684,35 @@ function inline(ctx, s)
     for (cmd, a, b) in (("textbf", "**", "**"), ("textit", "*", "*"), ("emph", "*", "*"), ("textsl", "*", "*"),
                         ("texttt", "`", "`"), ("underline", "", ""), ("textsc", "", ""), ("textrm", "", ""),
                         ("textsf", "", ""), ("textnormal", "", ""), ("mbox", "", ""), ("text", "", ""), ("textup", "", ""))
-        s = cambiar_comando(s, cmd, 1, (op, args) -> a * args[1] * b; opcional = false)
+        # (vacío, \textbf{ } —un espacio de maquetación—: nada; «** **» sería texto)
+        s = cambiar_comando(s, cmd, 1, (op, args) -> isempty(strip(args[1])) ? args[1] : a * args[1] * b; opcional = false)
     end
     s = cambiar_comando(s, "textsuperscript", 1, (op, args) -> "<sup>" * args[1] * "</sup>"; opcional = false)
     s = cambiar_comando(s, "textsubscript", 1, (op, args) -> "<sub>" * args[1] * "</sub>"; opcional = false)
+    # (la barra invertida literal, apartada: si no, parecería un comando)
+    s = replace(s, r"\\textbackslash(?![A-Za-z])(?:\{\}|[ \t]*)" => _ -> apartar!(ctx, "\\"))
+    s = replace(s, r"\\lq\s*\\lq(?![A-Za-z])\s?" => "“", r"\\rq\s*\\rq(?![A-Za-z])\s?" => "”")
     s = replace(s, r"\\lq(?![A-Za-z])\s?" => "‘", r"\\rq(?![A-Za-z])\s?" => "’")
-    s = cambiar_comando(s, "textcolor", 2, (op, args) -> args[2]; opcional = false)
+    s = replace(s, r"\\textquotedblleft(?![A-Za-z])(\{\})?\s?" => "“", r"\\textquotedblright(?![A-Za-z])(\{\})?\s?" => "”",
+                r"\\textquotedbl(?![A-Za-z])(\{\})?\s?" => "\"")
+    s = cambiar_comando(s, "textcolor", 2, (op, args) -> args[2])      # (\textcolor[rgb]{1,0,0}{…}, con su modelo)
     s = cambiar_comando(s, "colorbox", 2, (op, args) -> args[2]; opcional = false)
     s = cambiar_comando(s, "foreignlanguage", 2, (op, args) -> args[2]; opcional = false)
     s = cambiar_comando(s, "enquote", 1, (op, args) -> "«" * args[1] * "»"; opcional = false)
     s = cambiar_comando(s, "url", 1, (op, args) -> "[$(args[1])]($(args[1]))"; opcional = false)
     s = cambiar_comando(s, "href", 2, (op, args) -> "[$(args[2])]($(args[1]))"; opcional = false)
-    s = cambiar_comando(s, "footnote", 1, (op, args) -> " ^[" * strip(replace(args[1], r"\s*\n\s*" => " ")) * "]")
+    # las notas: al pie, y las de tufte-book (\marginnote, \sidenote) y \marginpar, al margen; con todos sus
+    # [opcionales] (\footnote[][-.5cm]{…}). Una nota que lleva un BLOQUE (un recuadro: \marginnote{\act{…}}) no puede
+    # ser una nota en línea: el bloque sale al texto, en su sitio
+    for cmd in ("footnote", "marginnote", "sidenote", "marginpar")
+        s = cambiar_comando(s, cmd, 1, (op, args) -> occursin(r"(^|\n)[ \t]*!!!", args[1]) ? "\n\n" * strip(args[1], '\n') * "\n\n" :
+                                                     " ^[" * strip(replace(args[1], r"\s*\n\s*" => " ")) * "]"; varios = true)
+    end
+    # los términos del índice (\index{…}): fuera del texto, pero apuntados (semilla del mapa de conceptos)
+    s = cambiar_comando(s, "index", 1, (op, args) -> (termino!(ctx, args[1]); ""); opcional = false)
+    s = cambiar_comando(s, "lstdefinelanguage", 2, (op, args) -> "")
+    s = replace(s, r"\\[vh]skip\s*[-+]?\d*\.?\d+\s*(cm|mm|pt|in|em|ex|bp|pc|sp)(\s*plus\s*[-+]?\d*\.?\d+\s*[a-z]+)?(\s*minus\s*[-+]?\d*\.?\d+\s*[a-z]+)?" => "",
+                r"\\[vh](skip|space)\s*\\fill(?![A-Za-z])" => "")
     # las citas: \cite[p. 3]{a,b} → [@a; @b, p. 3]; \citet{a} → {@a}
     function cita(op, args, en_texto)
         claves = [strip(k) for k in split(args[1], ',') if !isempty(strip(k))]
@@ -761,9 +856,9 @@ capítulos del códice según `dividir`:
 Las referencias de un capítulo a otro son enlaces a su página (con la marca de la pieza: `enlazar` pone su carpeta).
 `base`: la carpeta del proyecto (para las imágenes); sin ella, las imágenes se avisan.
 """
-function convertir_documento(tex; base = nothing, dividir::AbstractString = "capitulos")
+function convertir_documento(tex; base = nothing, dividir::AbstractString = "capitulos", bloques = Dict{String, String}())
     dividir in ("capitulos", "secciones", "no") || throw(ArgumentError("dividir: capitulos, secciones o no"))
-    ctx = Contexto(; base)
+    ctx = Contexto(; base, bloques)
     tex = replace(tex, "\r\n" => "\n")
     tex = apartar_codigo!(ctx, tex)
     tex = sin_comentarios(tex)
@@ -779,6 +874,12 @@ function convertir_documento(tex; base = nothing, dividir::AbstractString = "cap
     # (las definiciones del cuerpo no se convierten: ya se han recogido)
     cuerpo = replace(cuerpo, r"\\(re)?newcommand\*?\s*\{?\\[A-Za-z]+\}?(\[\d\])?(\[[^\]]*\])?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}" => "",
                      r"\\newtheorem\*?\{[^}]+\}(\[[^\]]*\])?\{[^}]+\}(\[[^\]]*\])?" => "", r"\\DeclareMathOperator\*?\s*\{?\\[A-Za-z]+\}?\s*\{[^}]*\}" => "")
+    # las macros de recuadro (`bloques`), antes de expandir las demás: \act{…} → \begin{act}…\end{act} (y ese entorno, un
+    # bloque !!!); su definición no se usa
+    for nombre in keys(ctx.bloques)
+        delete!(ms, nombre)
+        cuerpo = cambiar_comando(cuerpo, nombre, 1, (op, args) -> "\n\n\\begin{$nombre}" * args[1] * "\\end{$nombre}\n\n"; opcional = false)
+    end
     cuerpo = expandir(cuerpo, ms)
     cuerpo = apartar_tikz!(ctx, cuerpo)
     cuerpo = apartar_mates!(ctx, cuerpo)
@@ -792,35 +893,37 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
     # (con sus fórmulas: en el texto ya están apartadas, ⟦n⟧, y un título de capítulo o de parte no pasa por `devolver`)
     titulo_de(t) = replace(devolver(ctx, sin_punto(strip(inline(ctx, t)))), r"\s+" => " ")
     capitulos_tex = partir_por(cuerpo, "chapter")
-    piezas = Tuple{String, String, String, String, Vector{String}}[]
+    # (y si el capítulo va numerado: no, el de \chapter* —un prólogo— ni lo de antes del primer \chapter, si los hay)
+    piezas = Tuple{String, String, String, String, Vector{String}, Bool}[]
     if dividir == "secciones"
         # cada \section, un capítulo; cada \chapter, una parte (lo de antes de su primera sección, un capítulo con su título)
         ctx.desplazar = 1
-        for (tc, texto, etc) in capitulos_tex
+        for (tc, texto, etc, ec) in capitulos_tex
             parte = isempty(tc) ? "" : titulo_de(tc)
-            for (k, (ts, ttexto, ets)) in enumerate(partir_por(texto, "section"))
+            for (k, (ts, ttexto, ets, es)) in enumerate(partir_por(texto, "section"))
                 titulo = k > 1 ? titulo_de(ts) : isempty(parte) ? titulo_doc : parte
-                push!(piezas, (parte, titulo, ttexto, k == 1 ? etc : ets, String[]))
+                push!(piezas, (parte, titulo, ttexto, k == 1 ? etc : ets, String[], !(k == 1 ? ec : es)))
             end
         end
     elseif dividir == "no"
         # todo en uno: los \chapter, secciones (##), y las \section un nivel por debajo
         ctx.desplazar = length(capitulos_tex) > 1 ? -1 : 0
-        for (tc, texto, etc) in capitulos_tex
+        for (tc, texto, etc, _) in capitulos_tex
             t = isempty(tc) ? "" : titulo_de(tc)
             camino = isempty(t) ? String[] : [ancla(t)]
             isempty(t) || (ctx.titulos["1|" * ancla(t)] = t)
             isempty(etc) || (ctx.etiquetas[etc] = (:seccion, ancla(t)))
-            push!(piezas, ("", t, texto, "", camino))
+            push!(piezas, ("", t, texto, "", camino, true))
         end
     else
-        for (tc, texto, etc) in capitulos_tex
-            push!(piezas, ("", isempty(tc) ? titulo_doc : titulo_de(tc), texto, etc, String[]))
+        for (tc, texto, etc, ec) in capitulos_tex
+            numerado = !ec && !(isempty(tc) && length(capitulos_tex) > 1)
+            push!(piezas, ("", isempty(tc) ? titulo_doc : titulo_de(tc), texto, etc, String[], numerado))
         end
     end
     # convertir cada pieza (y apuntar en qué pieza está cada etiqueta)
-    convertidas = NamedTuple{(:id, :parte, :titulo, :texto), Tuple{Int, String, String, String}}[]
-    for (k, (parte, titulo, texto, etq, camino)) in enumerate(piezas)
+    convertidas = NamedTuple{(:id, :parte, :titulo, :texto, :numerado), Tuple{Int, String, String, String, Bool}}[]
+    for (k, (parte, titulo, texto, etq, camino, numerado)) in enumerate(piezas)
         id = dividir == "no" ? 1 : k
         ctx.pieza = id; ctx.titulos_cap[id] = titulo
         ctx.secciones = copy(camino)
@@ -829,11 +932,11 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
         md = convertir(ctx, texto)
         for l in setdiff(keys(ctx.etiquetas), antes); ctx.donde[l] = id; end
         dividir == "no" && !isempty(titulo) && (md = "## $titulo\n\n" * md)
-        push!(convertidas, (id = id, parte = parte, titulo = titulo, texto = md))
+        push!(convertidas, (id = id, parte = parte, titulo = titulo, texto = md, numerado = numerado))
     end
     if dividir == "no"
         t1 = isempty(convertidas) ? titulo_doc : (isempty(convertidas[1].titulo) || length(convertidas) > 1 ? titulo_doc : convertidas[1].titulo)
-        convertidas = [(id = 1, parte = "", titulo = t1, texto = join([c.texto for c in convertidas], "\n\n"))]
+        convertidas = [(id = 1, parte = "", titulo = t1, texto = join([c.texto for c in convertidas], "\n\n"), numerado = true)]
     end
     # las piezas vacías (lo de antes de la primera sección, si no hay nada), fuera; quien enlazaba a una, a la siguiente
     vacia(c) = isempty(strip(replace(devolver(ctx, c.texto), r"\s|<br>|\\label\{[^}]*\}" => "")))
@@ -847,30 +950,32 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
     end
     # las referencias, ya con los números de cada pieza (para las que van de una a otra)
     numeros = Dict(c.id => numeracion(devolver(ctx, c.texto)) for c in convertidas)
-    capitulos = [(id = c.id, parte = c.parte, titulo = c.titulo,
+    capitulos = [(id = c.id, parte = c.parte, titulo = c.titulo, numerado = c.numerado,
                   texto = limpiar_blancos(refs_en_formulas(ctx, devolver(ctx, tikz_sueltos(ctx, resolver_referencias(ctx, c.texto, c.id, numeros))), numeros)))
                  for c in convertidas]
     return capitulos, ctx
 end
 
 """
-    partir_por(texto, comando) -> [(título, texto, etiqueta)]
+    partir_por(texto, comando) -> [(título, texto, etiqueta, estrella)]
 
 Un texto en LaTeX partido por un comando de título (`chapter`, `section`; con estrella o título corto): cada trozo, con
-el título de su comando y el `\\label` que lo sigue. El primero, sin título: lo de antes del primer comando.
+el título de su comando, el `\\label` que lo sigue y si llevaba estrella (`\\chapter*{Prólogo}`: sin número). El
+primero, sin título: lo de antes del primer comando.
 """
 function partir_por(texto, comando)
-    trozos = Tuple{String, String, String}[]
-    c = collect(texto); actual = ""; etq = ""; ultimo = 1; i = 1
+    trozos = Tuple{String, String, String, Bool}[]
+    c = collect(texto); actual = ""; etq = ""; ultimo = 1; i = 1; estrella = false
     cmd = collect("\\" * comando); n = length(cmd)
     while i <= length(c)
         if c[i] == '\\' && i + n - 1 <= length(c) && c[i:i+n-1] == cmd && (i + n > length(c) || !isletter(c[i+n]))
             k = i + n
-            k <= length(c) && c[k] == '*' && (k += 1)
+            con_estrella = k <= length(c) && c[k] == '*'
+            con_estrella && (k += 1)
             _, args, j = argumentos(c, k, 1)
             if length(args) == 1
-                push!(trozos, (actual, String(c[ultimo:i-1]), etq))
-                actual = String(strip(args[1])); etq = ""
+                push!(trozos, (actual, String(c[ultimo:i-1]), etq, estrella))
+                actual = String(strip(args[1])); etq = ""; estrella = con_estrella
                 l = match(r"^\s*\\label\{([^}]*)\}", String(c[j:min(end, j + 120)]))
                 if l !== nothing
                     etq = l[1]; j += length(l.match)
@@ -880,7 +985,7 @@ function partir_por(texto, comando)
         end
         i += 1
     end
-    push!(trozos, (actual, String(c[ultimo:end]), etq))
+    push!(trozos, (actual, String(c[ultimo:end]), etq, estrella))
     return trozos
 end
 
@@ -1181,27 +1286,106 @@ function bib_al_registro!(raiz, ctx, bib)
     return faltan
 end
 
-"El documento principal de un proyecto (el .tex con \\documentclass o \\begin{document}), con sus \\input e \\include dentro."
-function leer_proyecto(fichero)
+"Los caracteres en que latin9 (ISO-8859-15) difiere de latin1 (ISO-8859-1)."
+const LATIN9 = Dict{UInt8, Char}(0xA4 => '€', 0xA6 => 'Š', 0xA8 => 'š', 0xB4 => 'Ž', 0xB8 => 'ž', 0xBC => 'Œ', 0xBD => 'œ', 0xBE => 'Ÿ')
+
+"""
+    leer_tex(fichero; latin9 = false) -> (texto, convertido)
+
+Un .tex como texto: en UTF-8 si lo es; si no, leído como latin1 (o latin9: los .tex antiguos con
+`\\usepackage[latin1]{inputenc}` o `[latin9]`), y `convertido` lo dice.
+"""
+function leer_tex(fichero; latin9::Bool = false)
+    b = read(fichero)
+    s = String(copy(b))
+    isvalid(s) && return (s, false)
+    return (String([latin9 && haskey(LATIN9, x) ? LATIN9[x] : Char(x) for x in b]), true)
+end
+
+"""
+El documento principal de un proyecto (el .tex con \\documentclass o \\begin{document}), con sus \\input e \\include dentro.
+Los ficheros que no están en UTF-8 se leen como latin1 (o latin9, si el documento lo declara en inputenc) y se apuntan
+en `convertidos`.
+"""
+function leer_proyecto(fichero; convertidos = String[])
     carpeta = dirname(fichero)
+    principal_txt, conv = leer_tex(fichero)
+    latin9 = occursin(r"\\usepackage\[[^\]]*\b(latin9|latin0|iso-8859-15)\b[^\]]*\]\{inputenc\}"i, principal_txt)
+    latin9 && conv && ((principal_txt, conv) = leer_tex(fichero; latin9))
+    conv && push!(convertidos, basename(fichero))
     function incluir(texto, profundidad = 0)
         profundidad > 8 && return texto
         replace(texto, r"\\(input|include|subfile)\{([^}]*)\}" => m -> begin
             x = match(r"\\(input|include|subfile)\{([^}]*)\}", m)
             p = joinpath(carpeta, x[2])
             isfile(p) || (p *= ".tex")
-            isfile(p) ? incluir(replace(read(p, String), "\r\n" => "\n"), profundidad + 1) : m
+            isfile(p) || return m
+            t, c = leer_tex(p; latin9)
+            c && push!(convertidos, relpath(p, carpeta))
+            incluir(replace(t, "\r\n" => "\n"), profundidad + 1)
         end)
     end
-    return incluir(read(fichero, String)), carpeta
+    return incluir(principal_txt), carpeta
 end
+"El aviso del informe de los ficheros leídos como latin1/latin9."
+aviso_codificacion(convertidos) = isempty(convertidos) ? nothing :
+    "$(length(convertidos)) ficheros no estaban en UTF-8 y se han leído como latin1 (ISO-8859-1/15): " *
+    join(first(convertidos, 8), ", ") * (length(convertidos) > 8 ? "…" : ".") * " Comprueba las tildes en el resultado."
 
 "El .tex principal de una carpeta: el que tiene \\documentclass (o el único)."
 function principal(carpeta)
     texs = [joinpath(d, f) for (d, _, fs) in walkdir(carpeta) for f in fs if endswith(lowercase(f), ".tex")]
     isempty(texs) && throw(ArgumentError("no hay ningún .tex"))
-    i = findfirst(p -> occursin("\\documentclass", read(p, String)), texs)
+    i = findfirst(p -> occursin("\\documentclass", leer_tex(p)[1]), texs)
     return i === nothing ? (length(texs) == 1 ? texs[1] : texs[findfirst(p -> basename(p) == "principal.tex", texs) |> x -> x === nothing ? 1 : x]) : texs[i]
+end
+
+"""
+Las macros y entornos de recuadro del códice que se importan como bloques: `[importar] bloques` en libro.toml (p. ej.
+`bloques = { act = "actividad" }`: \\act{…} → `!!!actividad:#`, «Actividad 3»). Ninguno si no lo dice.
+"""
+function bloques_del_libro(raiz)
+    b = try
+        dato(configuracion_libro(raiz), "importar", "bloques", Dict())
+    catch
+        Dict()
+    end
+    return Dict{String, String}(string(k) => string(v) for (k, v) in b)
+end
+
+"Los términos de \\index de cada pieza: [(término, veces)], en el orden en que aparecen por primera vez."
+function terminos_por_pieza(ctx)
+    r = Dict{Int, Vector{Pair{String, Int}}}()
+    for (p, t) in ctx.terminos
+        l = get!(r, p, Pair{String, Int}[])
+        i = findfirst(x -> x.first == t, l)
+        i === nothing ? push!(l, t => 1) : (l[i] = t => l[i].second + 1)
+    end
+    return r
+end
+
+"""
+Los términos de \\index de los capítulos importados, a `Mapa/terminos_importados.json` (carpeta → [{termino, veces}]):
+la semilla del mapa de conceptos (no se publica). Un capítulo ya apuntado se sustituye.
+"""
+function terminos_al_registro!(raiz, ctx, carpetas)
+    isempty(ctx.terminos) && return
+    f = joinpath(raiz, "Mapa", "terminos_importados.json")
+    reg = isfile(f) ? leer_json(f) :
+          objeto("descripcion" => "Los términos del índice (\\index) de los capítulos importados de LaTeX, con las veces que " *
+                                  "aparecen: semilla para el mapa de conceptos. Lo escribe herramientas/importar/latex.jl; no se publica.",
+                 "capitulos" => Objeto())
+    n = 0
+    for (p, l) in sort(collect(terminos_por_pieza(ctx)); by = first)
+        haskey(carpetas, p) || continue
+        reg["capitulos"][carpetas[p]] = [objeto("termino" => t, "veces" => v) for (t, v) in l]
+        n += length(l)
+    end
+    n == 0 && return
+    mkpath(dirname(f))
+    escribir_texto(f * ".tmp", json_texto(reg; sangria = 1) * "\n"); reemplazar_fichero(f * ".tmp", f)
+    push!(ctx.avisos, "$n términos del índice (\\index) apuntados en Mapa/terminos_importados.json, por capítulo: una semilla " *
+                      "para el mapa de conceptos.")
 end
 
 """
@@ -1214,8 +1398,11 @@ uno); `true`/`false`, como "capitulos"/"no". La carpeta de cada capítulo sale d
 ej. "T1_"); si ya existe, numerada (_2, _3…). Copia sus imágenes y hace SVG sus dibujos TikZ; sus referencias van al
 registro (las del .bib, sin revisar).
 """
-function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo = "", prefijo = "", segundo_plano::Bool = false)
+function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo = "", prefijo = "", segundo_plano::Bool = false,
+                  bloques = nothing)
     dividir = dividir === true ? "capitulos" : dividir === false ? "no" : String(dividir)
+    # (las macros y entornos de recuadro → bloques: los dados o, si no, los de libro.toml, [importar] bloques)
+    bloques = bloques !== nothing ? bloques : bloques_del_libro(raiz)
     prefijo = String(strip(prefijo))
     occursin(r"^([A-Za-z][A-Za-z0-9_]{0,19})?$", prefijo) ||
         throw(ArgumentError("prefijo de las carpetas: hasta 20 letras sin tilde, números y «_», empezando por una letra"))
@@ -1229,8 +1416,10 @@ function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo 
         origen = principal(tmp)
     end
     try
-        tex, carpeta = leer_proyecto(origen)
-        capitulos, ctx = convertir_documento(tex; base = carpeta, dividir)
+        convertidos = String[]
+        tex, carpeta = leer_proyecto(origen; convertidos)
+        capitulos, ctx = convertir_documento(tex; base = carpeta, dividir, bloques)
+        a = aviso_codificacion(convertidos); a === nothing || pushfirst!(ctx.avisos, a)
         isempty(capitulos) && throw(ArgumentError("el documento no tiene texto que importar"))
         dividir == "no" && !isempty(titulo) && (capitulos = [merge(capitulos[1], (titulo = titulo,))])
         bibs = [joinpath(d, f) for (d, _, fs) in walkdir(carpeta) for f in fs if endswith(lowercase(f), ".bib")]
@@ -1271,15 +1460,21 @@ function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo 
                                                   "(se pueden cambiar en «Contenido», menú «⋯ → Renombrar la carpeta…»).")
         for (k, cap) in enumerate(capitulos)
             Capitulos.nuevo(raiz, Dict{String, Any}("titulo" => titulos[k], "carpeta" => carpetas[cap.id],
-                                                    "descripcion" => "Importado de LaTeX", "parte" => parte_de(cap)))
+                                                    "descripcion" => "Importado de LaTeX", "parte" => parte_de(cap),
+                                                    "numerado" => cap.numerado))
         end
+        sin_numero = [titulos[k] for (k, cap) in enumerate(capitulos) if !cap.numerado]
+        isempty(sin_numero) || push!(ctx.avisos, "Sin número en el índice (\\chapter* o lo de antes del primer capítulo): " *
+                                                 join(sin_numero, ", ") * ".")
+        terminos_al_registro!(raiz, ctx, carpetas)
         for (k, cap) in enumerate(capitulos)
             t, c = titulos[k], carpetas[cap.id]
             md = enlazar(cap.texto, carpetas)
             dir = joinpath(raiz, "Temas", c)
             # las imágenes y los dibujos que usa ESTE capítulo
             img = joinpath(dir, "img")
-            usadas = [f for f in ctx.figuras if occursin("img/" * f["nombre"], md)]
+            usadas = unique(f -> f["nombre"], [f for f in ctx.figuras if get(f, "pieza", string(cap.id)) == string(cap.id) &&
+                                                                       occursin("img/" * f["nombre"], md)])
             isempty(usadas) || mkpath(img)
             foreach(f -> cp(f["origen"], joinpath(img, f["nombre"]); force = true), usadas)
             isempty(usadas) || registrar_imagenes!(raiz, c, [joinpath(img, f["nombre"]) for f in usadas])
@@ -1307,8 +1502,11 @@ end
 end # module
 
 if abspath(PROGRAM_FILE) == (@__FILE__)
-    isempty(ARGS) && (println("uso: latex.jl documento.tex [--dividir capitulos|secciones|no] [--prefijo T1_] [--importar <códice>] | --tikz <códice> <capítulo>"); exit(2))
+    isempty(ARGS) && (println("uso: latex.jl documento.tex [--dividir capitulos|secciones|no] [--prefijo T1_] [--bloque macro=tipo]… [--importar <códice>] | --tikz <códice> <capítulo>"); exit(2))
     dividir = let k = findfirst(==("--dividir"), ARGS); k === nothing || k == length(ARGS) ? "capitulos" : ARGS[k+1] end
+    # --bloque act=actividad (varias veces): la macro o el entorno de recuadro \act{…} → !!!actividad:#
+    bloques_arg = Dict{String, String}(split(ARGS[k+1], '='; limit = 2)[1] => split(ARGS[k+1], '='; limit = 2)[2]
+                                       for k in findall(==("--bloque"), ARGS) if k < length(ARGS) && occursin('=', ARGS[k+1]))
     if ARGS[1] == "--tikz"                     # latex.jl --tikz <códice> <capítulo> [bibliotecas] [preámbulo.tex]
         r = ImportarLatex.rehacer_tikz(abspath(ARGS[2]), ARGS[3]; bibliotecas = get(ARGS, 4, "calc"),
                                        preambulo = length(ARGS) >= 5 ? read(ARGS[5], String) : "")
@@ -1317,17 +1515,23 @@ if abspath(PROGRAM_FILE) == (@__FILE__)
         k = findfirst(==("--importar"), ARGS)
         kp = findfirst(==("--prefijo"), ARGS)
         prefijo = kp === nothing || kp == length(ARGS) ? "" : ARGS[kp+1]
-        r = ImportarLatex.importar(k < length(ARGS) ? abspath(ARGS[k+1]) : pwd(), ARGS[1]; dividir, prefijo)
+        r = ImportarLatex.importar(k < length(ARGS) ? abspath(ARGS[k+1]) : pwd(), ARGS[1]; dividir, prefijo,
+                                   bloques = isempty(bloques_arg) ? nothing : bloques_arg)
         isempty(r["partes"]) || println("Partes nuevas: ", join(r["partes"], ", "))
         println("Capítulos: ", join([c["titulo"] * " (" * c["carpeta"] * ")" for c in r["capitulos"]], ", "))
         foreach(x -> println("  · ", x), r["informe"])
     else
-        tex, carpeta = ImportarLatex.leer_proyecto(ARGS[1])
-        caps, ctx = ImportarLatex.convertir_documento(tex; base = carpeta, dividir)
+        convertidos = String[]
+        tex, carpeta = ImportarLatex.leer_proyecto(ARGS[1]; convertidos)
+        caps, ctx = ImportarLatex.convertir_documento(tex; base = carpeta, dividir, bloques = bloques_arg)
+        a = ImportarLatex.aviso_codificacion(convertidos); a === nothing || pushfirst!(ctx.avisos, a)
         carpetas = Dict(c.id => "capitulo-$(c.id)" for c in caps)
         for c in caps
-            println("═══ ", isempty(c.parte) ? "" : "[$(c.parte)] ", c.titulo, " (capitulo-$(c.id)) ═══\n", ImportarLatex.enlazar(c.texto, carpetas), "\n")
+            println("═══ ", isempty(c.parte) ? "" : "[$(c.parte)] ", c.titulo, c.numerado ? "" : " (sin número)",
+                    " (capitulo-$(c.id)) ═══\n", ImportarLatex.enlazar(c.texto, carpetas), "\n")
         end
+        isempty(ctx.terminos) || push!(ctx.avisos, "$(length(unique(last.(ctx.terminos)))) términos distintos del índice (\\index); " *
+                                                   "al importar, se apuntan en Mapa/terminos_importados.json.")
         println("── Informe ──"); foreach(x -> println("  · ", x), ImportarLatex.informe(ctx))
     end
 end
