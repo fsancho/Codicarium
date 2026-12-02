@@ -223,7 +223,8 @@ También (02-12-2026, al importar un libro hecho con tufte-book en latin9):
   `[importar] bloques = { act = "actividad" }` en `libro.toml`): `\act{…}` → `!!!actividad:#` («Actividad 3», con su
   contador; un tipo nuevo necesita su estilo en `md/libro/`); `"note: Actividad"`, sin número;
 - `\index`: fuera del texto, y sus términos por capítulo, con sus niveles («control › slider») y las veces que
-  aparecen, a `Mapa/terminos_importados.json` (semilla del mapa de conceptos; no se publica);
+  aparecen, a `Mapa/terminos_importados.json`, por la página de cada capítulo (`Temas/<carpeta>/index.html`: así
+  «Renombrar la carpeta» la cambia también allí); es la semilla del mapa de conceptos y no se publica;
 - `\chapter*` (un prólogo) y lo de antes del primer `\chapter`: capítulos sin número en el índice;
 - un listado o una fórmula de varias líneas dentro de una lista o de un bloque conserva la sangría en todas sus líneas.
 

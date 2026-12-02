@@ -1365,20 +1365,22 @@ function terminos_por_pieza(ctx)
 end
 
 """
-Los términos de \\index de los capítulos importados, a `Mapa/terminos_importados.json` (carpeta → [{termino, veces}]):
-la semilla del mapa de conceptos (no se publica). Un capítulo ya apuntado se sustituye.
+Los términos de \\index de los capítulos importados, a `Mapa/terminos_importados.json` (página del capítulo,
+`Temas/<carpeta>/index.html` → [{termino, veces}]: con la ruta, «Renombrar la carpeta» de «Contenido» la cambia también
+aquí): la semilla del mapa de conceptos (no se publica). Un capítulo ya apuntado se sustituye.
 """
 function terminos_al_registro!(raiz, ctx, carpetas)
     isempty(ctx.terminos) && return
     f = joinpath(raiz, "Mapa", "terminos_importados.json")
     reg = isfile(f) ? leer_json(f) :
           objeto("descripcion" => "Los términos del índice (\\index) de los capítulos importados de LaTeX, con las veces que " *
-                                  "aparecen: semilla para el mapa de conceptos. Lo escribe herramientas/importar/latex.jl; no se publica.",
+                                  "aparecen, por la página de cada capítulo: semilla para el mapa de conceptos. Lo escribe " *
+                                  "herramientas/importar/latex.jl; no se publica.",
                  "capitulos" => Objeto())
     n = 0
     for (p, l) in sort(collect(terminos_por_pieza(ctx)); by = first)
         haskey(carpetas, p) || continue
-        reg["capitulos"][carpetas[p]] = [objeto("termino" => t, "veces" => v) for (t, v) in l]
+        reg["capitulos"]["Temas/$(carpetas[p])/index.html"] = [objeto("termino" => t, "veces" => v) for (t, v) in l]
         n += length(l)
     end
     n == 0 && return
