@@ -282,10 +282,13 @@ function acentos(s)
         end)
     s = replace(s, r"\\([cuvH])\{([A-Za-z])\}" => m -> (x = match(r"\\([cuvH])\{([A-Za-z])\}", m);
                                                          Unicode.normalize(x[2] * ACENTOS[x[1][1]]; compose = true)))
-    for (a, b) in ("\\ss" => "ß", "\\o" => "ø", "\\O" => "Ø", "\\ae" => "æ", "\\l" => "ł", "?`" => "¿", "!`" => "¡",
+    for (a, b) in ("\\ss" => "ß", "\\o" => "ø", "\\O" => "Ø", "\\ae" => "æ", "\\l" => "ł",
                    "\\textexclamdown" => "¡", "\\textquestiondown" => "¿")
         s = replace(s, Regex(escape_string(a, "\\?") * "(?![A-Za-z])") => b)
     end
+    # (las ligaduras ?` y !` de TeX, también seguidas de una letra, «?`Qué»; pero NO tras una comilla de código: el
+    # `?` de \texttt{?}, ya convertido, no es una ligadura)
+    s = replace(s, r"(?<!`)\?`" => "¿", r"(?<!`)!`" => "¡")
     return s
 end
 

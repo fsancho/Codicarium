@@ -47,9 +47,18 @@
   .desplegable label { font-size: .82em; color: var(--gris); display: block; padding: .2em .5em .4em; }
   .desplegable .vacio { font-size: .85em; color: var(--gris); padding: .4em .5em; }
   /* el editor y la vista previa */
-  #zona { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  #zona { flex: 1; display: grid; grid-template-columns: var(--ancho-texto, 1fr) 16px 1fr; min-height: 0; }
   #zona.sin-vista { grid-template-columns: 1fr; }
-  #zona.sin-vista #lado-vista { display: none; }
+  #zona.sin-vista #lado-vista, #zona.sin-vista #division { display: none; }
+  /* la DIVISIÓN entre el texto y la vista: se arrastra para repartir el ancho; sus flechas sincronizan las dos partes */
+  #division { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5em; cursor: col-resize;
+              background: #f3f3f7; border-left: 1px solid var(--borde); border-right: 1px solid var(--borde); user-select: none;
+              touch-action: none; }
+  #division:hover, #division.arrastrando { background: #e8e8f2; }
+  #division button { width: 22px; height: 30px; padding: 0; border-radius: 4px; font-size: 14px; line-height: 1; cursor: pointer;
+                     background: #fff; color: var(--acento); border: 1px solid var(--borde); }
+  #division button:hover { background: var(--acento); color: #fff; }
+  #zona.arrastrando iframe { pointer-events: none; }
   #lado-texto { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--borde); }
   #texto { flex: 1; width: 100%; border: none; resize: none; outline: none; padding: .8em 1em; font-family: Consolas, 'Courier New', monospace;
            font-size: 14px; line-height: 1.5; color: #222; tab-size: 4; min-height: 0; }
@@ -96,7 +105,7 @@
   /* EDITAR SOBRE LA PÁGINA (prototipo): solo la página; doble clic en un trozo → su texto, encima, en una caja */
   #zona.modo-pagina { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
   #zona.modo-pagina #lado-vista { order: -1; }
-  #zona.modo-pagina #editor { display: none; }
+  #zona.modo-pagina #editor, #zona.modo-pagina #division { display: none; }
   #zona.modo-pagina #lado-texto { border-right: none; border-top: 1px solid var(--borde); }
   .modos { display: inline-flex; }
   .modos button { background: #fff; color: var(--acento); border-radius: 0; }
@@ -123,7 +132,7 @@
   .solo-pagina { display: none; }
   body.pagina .solo-pagina { display: inline-block; }
   body.pagina .solo-texto { display: none; }
-  @media (max-width: 900px) { #zona { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } #lado-texto { border-right: none; border-bottom: 1px solid var(--borde); } }
+  @media (max-width: 900px) { #zona { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } #division { display: none; } #lado-texto { border-right: none; border-bottom: 1px solid var(--borde); } }
 </style>
 </head>
 <body>
@@ -184,6 +193,10 @@
     <div id="espejo" aria-hidden="true"></div>
     <div id="avisos"></div>
     <div id="pie"><span id="pos">—</span><span id="cuenta"></span></div>
+  </div>
+  <div id="division" title="Arrastra para cambiar el ancho del texto y de la vista (doble clic: mitad y mitad)">
+    <button id="b-a-texto" title="Llevar el texto a lo que se ve en la vista">&larr;</button>
+    <button id="b-a-vista" title="Llevar la vista a lo que se ve en el texto">&rarr;</button>
   </div>
   <div id="lado-vista">
     <iframe id="vista" title="Vista previa del capítulo"></iframe>
@@ -466,6 +479,93 @@ texto.addEventListener('input', pintarNumeros);
 ['keyup', 'click', 'select'].forEach(ev => texto.addEventListener(ev, marcarLinea));
 new ResizeObserver(pintarNumeros).observe(texto);
 setInterval(() => { pintarNumeros(); marcarLinea(); }, 500);
+
+// ── La división entre el texto y la vista ────────────────────────────────────────────────────────────────────────────
+// Se ARRASTRA para repartir el ancho (se recuerda, como fracción del total; doble clic: mitad y mitad). Sus dos flechas
+// SINCRONIZAN las partes con las marcas invisibles de la vista (<span data-l="N">, una al principio de cada bloque, con su
+// línea en el texto; ?marcas=1): ← lleva el texto a lo que se ve arriba en la vista, → lleva la vista a lo que se ve
+// arriba en el texto. Entre dos marcas se interpola: la posición es aproximada, al párrafo.
+const division = $('division'), zona = $('zona');
+function ponerAncho(fraccion) {
+  if (!(fraccion > 0)) { zona.style.removeProperty('--ancho-texto'); return; }
+  const f = Math.min(0.85, Math.max(0.15, fraccion));
+  zona.style.setProperty('--ancho-texto', `calc((100% - 16px) * ${f.toFixed(4)})`);
+}
+try { ponerAncho(parseFloat(localStorage.getItem('escribir.ancho'))); } catch (e) {}
+division.addEventListener('pointerdown', e => {
+  if (e.target.closest('button') || e.button !== 0) return;
+  e.preventDefault();
+  division.setPointerCapture(e.pointerId);
+  division.classList.add('arrastrando'); zona.classList.add('arrastrando');
+  const r = zona.getBoundingClientRect();
+  let f = null;
+  const mover = ev => { f = (ev.clientX - r.left - 8) / (r.width - 16); ponerAncho(f); };
+  const soltar = () => {
+    division.removeEventListener('pointermove', mover); division.removeEventListener('pointerup', soltar);
+    division.classList.remove('arrastrando'); zona.classList.remove('arrastrando');
+    if (f !== null) try { localStorage.setItem('escribir.ancho', String(Math.min(0.85, Math.max(0.15, f)))); } catch (e) {}
+  };
+  division.addEventListener('pointermove', mover); division.addEventListener('pointerup', soltar);
+});
+division.addEventListener('dblclick', e => {
+  if (e.target.closest('button')) return;
+  ponerAncho(NaN); try { localStorage.removeItem('escribir.ancho'); } catch (e) {}
+});
+
+// Las marcas de la vista que se ven (no las del índice lateral ni las de las notas al margen, ni las ocultas), con su
+// línea y su altura en la página, ordenadas por línea
+function marcasVisibles() {
+  const d = vista.contentDocument, w = vista.contentWindow;
+  if (!d) return [];
+  return [...d.querySelectorAll('span[data-l]')]
+    .filter(m => !m.closest('[class*="TOC"], .side, .nota-margen') && m.getClientRects().length)
+    .map(m => ({l: +m.dataset.l, y: m.getBoundingClientRect().top + w.scrollY}))
+    .sort((a, b) => a.l - b.l);
+}
+// La línea (con decimales) que se ve arriba en el área de texto, y la altura en el área de texto de una línea (con decimales)
+function lineaArribaDelTexto() {
+  const ns = numeros.children, y = texto.scrollTop + parseFloat(getComputedStyle(texto).paddingTop);
+  let base = parseFloat(getComputedStyle(texto).paddingTop);
+  for (let i = 0; i < ns.length; i++) {
+    const h = ns[i].getBoundingClientRect().height;
+    if (base + h > y) return i + 1 + (y - base) / (h || 1);
+    base += h;
+  }
+  return ns.length || 1;
+}
+function alturaDeLinea(l) {
+  const ns = numeros.children, i = Math.max(1, Math.min(Math.floor(l), ns.length || 1));
+  let y = 0;
+  for (let k = 0; k < i - 1 && k < ns.length; k++) y += ns[k].getBoundingClientRect().height;
+  return y + (ns[i - 1] ? ns[i - 1].getBoundingClientRect().height * (l - i) : 0);
+}
+// →: la vista, a la altura del texto que se ve arriba en el área de texto
+$('b-a-vista').onclick = () => {
+  try {
+    const ms = marcasVisibles(), w = vista.contentWindow;
+    if (!ms.length) { const s = seccionDelCursor(); if (s) irASeccion(s); return; }
+    const l = lineaArribaDelTexto();
+    let a = ms[0], b = null;
+    for (const m of ms) { if (m.l <= l) a = m; else { b = m; break; } }
+    let y = a.y;
+    if (b && l > a.l && b.y > a.y) y = a.y + (b.y - a.y) * (l - a.l) / (b.l - a.l);
+    w.scrollTo(0, Math.max(0, y - 20));
+  } catch (e) { mensaje('error', 'No se puede sincronizar la vista: ' + esc(e.message)); }
+};
+// ←: el texto, a la altura de lo que se ve arriba en la vista
+$('b-a-texto').onclick = () => {
+  try {
+    const ms = marcasVisibles().sort((a, b) => a.y - b.y), w = vista.contentWindow;
+    if (!ms.length) return;
+    const y = w.scrollY + 20;
+    let a = ms[0], b = null;
+    for (const m of ms) { if (m.y <= y) a = m; else { b = m; break; } }
+    let l = a.l;
+    if (b && y > a.y && b.l > a.l && b.y > a.y) l = a.l + (b.l - a.l) * (y - a.y) / (b.y - a.y);
+    texto.scrollTop = Math.max(0, alturaDeLinea(l));
+    numeros.scrollTop = texto.scrollTop;
+  } catch (e) { mensaje('error', 'No se puede sincronizar el texto: ' + esc(e.message)); }
+};
 function irALinea(n) {
   const lineas = texto.value.split('\n');
   const inicio = lineas.slice(0, n - 1).reduce((s, l) => s + l.length + 1, 0);
@@ -606,7 +706,8 @@ texto.addEventListener('keydown', sangrar);
 // área de texto (oculta): guardar, versiones y avisos funcionan igual.
 let MODO = 'texto', TROZO = null;
 const DESHACER = [];
-const urlVista = () => '/vista/Temas/' + encodeURIComponent(CAP) + '/index.html' + (MODO === 'pagina' ? '?marcas=1' : '');
+// (con marcas también en «Texto y vista»: las usan las flechas de la división para sincronizar el texto y la vista)
+const urlVista = () => '/vista/Temas/' + encodeURIComponent(CAP) + '/index.html?marcas=1';
 // Los dos modos: «Texto y vista» (para escribir y crear páginas) y «Sobre la página» (para retocar)
 function ponerModo(nuevo) {
   if (nuevo === MODO) return;
