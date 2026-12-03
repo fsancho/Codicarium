@@ -53,6 +53,16 @@
   #lado-texto { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--borde); }
   #texto { flex: 1; width: 100%; border: none; resize: none; outline: none; padding: .8em 1em; font-family: Consolas, 'Courier New', monospace;
            font-size: 14px; line-height: 1.5; color: #222; tab-size: 4; min-height: 0; }
+  /* los números de línea, a la izquierda del texto (cada número, con la altura de su línea: las largas se parten);
+     el relleno de arriba, el mismo que el del texto (.8em de 14px) */
+  #editor { flex: 1; display: flex; min-height: 0; }
+  #numeros { flex: none; min-width: 3.2em; overflow: hidden; padding: 11.2px .5em 3em .6em; background: #f6f6f9;
+             border-right: 1px solid var(--borde); color: #9a9aa8; text-align: right; user-select: none;
+             font-family: Consolas, 'Courier New', monospace; font-size: 12px; line-height: 21px; }
+  #numeros div { overflow: hidden; }
+  #numeros div.actual { color: var(--acento); font-weight: bold; }
+  #espejo { position: absolute; visibility: hidden; left: -9999px; top: 0; white-space: pre-wrap; overflow-wrap: break-word;
+            word-wrap: break-word; font-family: Consolas, 'Courier New', monospace; font-size: 14px; line-height: 1.5; tab-size: 4; }
   #lado-vista { position: relative; min-height: 0; }
   #vista { width: 100%; height: 100%; border: none; background: #fff; }
   #vista-actualizando { position: absolute; top: .4em; right: .8em; font-size: .78em; color: var(--gris); background: rgba(255,255,255,.9);
@@ -86,7 +96,7 @@
   /* EDITAR SOBRE LA PÁGINA (prototipo): solo la página; doble clic en un trozo → su texto, encima, en una caja */
   #zona.modo-pagina { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
   #zona.modo-pagina #lado-vista { order: -1; }
-  #zona.modo-pagina #texto { display: none; }
+  #zona.modo-pagina #editor { display: none; }
   #zona.modo-pagina #lado-texto { border-right: none; border-top: 1px solid var(--borde); }
   .modos { display: inline-flex; }
   .modos button { background: #fff; color: var(--acento); border-radius: 0; }
@@ -170,7 +180,8 @@
 
 <div id="zona">
   <div id="lado-texto">
-    <textarea id="texto" spellcheck="true" lang="es" disabled placeholder="Elige un capítulo…"></textarea>
+    <div id="editor"><div id="numeros" aria-hidden="true"></div><textarea id="texto" spellcheck="true" lang="es" disabled placeholder="Elige un capítulo…"></textarea></div>
+    <div id="espejo" aria-hidden="true"></div>
     <div id="avisos"></div>
     <div id="pie"><span id="pos">—</span><span id="cuenta"></span></div>
   </div>
@@ -418,6 +429,43 @@ function posicion() {
   $('cuenta').textContent = CAP ? `${palabras.toLocaleString('es')} palabras` : '';
 }
 ['keyup', 'click', 'input'].forEach(ev => texto.addEventListener(ev, posicion));
+
+// ── Los números de línea ─────────────────────────────────────────────────────────────────────────────────────────────
+// Una columna a la izquierda del texto, que se desplaza con él. Como las líneas largas se parten en varias filas, la
+// altura de cada número se mide en un ESPEJO oculto (#espejo) con el mismo ancho, letra y forma de partir que el área de
+// texto: un div por línea. El texto cambia también desde el código (al abrir un capítulo, deshacer, retocar sobre la
+// página…), sin evento «input»: por eso, además, se mira cada medio segundo si han cambiado el texto o el ancho.
+const numeros = $('numeros'), espejo = $('espejo');
+let firmaNumeros = '', lineaActual = 0;
+function pintarNumeros() {
+  const cs = getComputedStyle(texto);
+  const ancho = texto.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const valor = texto.value;
+  const firma = ancho + '|' + texto.disabled + '|' + valor;
+  if (firma === firmaNumeros) return;
+  firmaNumeros = firma;
+  if (texto.disabled || ancho <= 0) { numeros.innerHTML = ''; lineaActual = 0; return; }
+  const lineas = valor.split('\n');
+  espejo.style.width = ancho + 'px';
+  espejo.innerHTML = lineas.map(l => '<div>' + (l ? esc(l) : '&#8203;') + '</div>').join('');
+  const altos = [...espejo.children].map(d => d.getBoundingClientRect().height);
+  espejo.innerHTML = '';
+  numeros.innerHTML = altos.map((h, i) => `<div style="height:${h}px">${i + 1}</div>`).join('');
+  lineaActual = 0; marcarLinea();
+  numeros.scrollTop = texto.scrollTop;
+}
+function marcarLinea() {          // (el número de la línea del cursor, resaltado)
+  const n = texto.value.slice(0, texto.selectionStart).split('\n').length;
+  if (n === lineaActual) return;
+  numeros.children[lineaActual - 1]?.classList.remove('actual');
+  numeros.children[n - 1]?.classList.add('actual');
+  lineaActual = n;
+}
+texto.addEventListener('scroll', () => { numeros.scrollTop = texto.scrollTop; });
+texto.addEventListener('input', pintarNumeros);
+['keyup', 'click', 'select'].forEach(ev => texto.addEventListener(ev, marcarLinea));
+new ResizeObserver(pintarNumeros).observe(texto);
+setInterval(() => { pintarNumeros(); marcarLinea(); }, 500);
 function irALinea(n) {
   const lineas = texto.value.split('\n');
   const inicio = lineas.slice(0, n - 1).reduce((s, l) => s + l.length + 1, 0);
