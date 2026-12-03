@@ -70,8 +70,40 @@
              font-family: Consolas, 'Courier New', monospace; font-size: 12px; line-height: 21px; }
   #numeros div { overflow: hidden; }
   #numeros div.actual { color: var(--acento); font-weight: bold; }
-  #espejo { position: absolute; visibility: hidden; left: -9999px; top: 0; white-space: pre-wrap; overflow-wrap: break-word;
-            word-wrap: break-word; font-family: Consolas, 'Courier New', monospace; font-size: 14px; line-height: 1.5; tab-size: 4; }
+  /* el COLOREADO: el área de texto es transparente (solo se ve su cursor y la selección) y, debajo, #resaltado repite el
+     texto con colores, línea a línea, con la misma letra, relleno y forma de partir las líneas (solo colores y negrita,
+     que en una letra de ancho fijo no cambian el ancho). Con el coloreado apagado, el área de texto se ve como siempre. */
+  #capas { flex: 1; position: relative; display: flex; min-width: 0; min-height: 0; }
+  #resaltado { position: absolute; left: 0; top: 0; bottom: 0; margin: 0; overflow: hidden; pointer-events: none;
+               padding: .8em 1em; font-family: Consolas, 'Courier New', monospace; font-size: 14px; line-height: 1.5; tab-size: 4;
+               white-space: pre-wrap; overflow-wrap: break-word; word-wrap: break-word; color: #222; }
+  #resaltado .relleno { height: 100vh; }
+  #editor.coloreado #texto { background: transparent; color: transparent; caret-color: #222; position: relative; z-index: 1; }
+  #editor.coloreado #texto::selection { background: rgba(70, 130, 220, .28); color: transparent; }
+  #editor:not(.coloreado) #resaltado { visibility: hidden; }   /* (oculto, pero medido: da la altura de los números) */
+  #resaltado .ca { color: #9a9aa8; }                                       /* la cabecera <meta…><plaintext> */
+  #resaltado .ti { color: #0b4f8a; font-weight: bold; }                    /* # títulos */
+  #resaltado .bq { font-weight: bold; color: var(--color-bloque, #1d3a5f); background: color-mix(in srgb, var(--color-bloque, #1d3a5f) 10%, transparent); }
+  #resaltado .et { color: #a0522d; }                                       /* #etiqueta */
+  #resaltado .tb { color: #333; font-weight: bold; }                       /* el título de un bloque !!! */
+  #resaltado .pe { color: #6a1b9a; font-weight: bold; }                    /* :::tabs, :::tab: */
+  #resaltado .ma { color: #7b3f9e; }                                       /* $fórmulas$ */
+  #resaltado .ma .lx { color: #b0307a; }                                   /*   \comandos */
+  #resaltado .cl { color: #a31515; background: #f3f2f0; }                  /* `código` */
+  #resaltado .va { color: #8a8a96; }                                       /* ~~~~ vallas */
+  #resaltado .co { color: #2a4d69; background: #f6f7fa; display: block; }  /* líneas de código */
+  #resaltado .co .cm { color: #2e7d32; }                                   /*   ; comentarios */
+  #resaltado .co .st { color: #b35900; }                                   /*   "cadenas" */
+  #resaltado .en { color: #1a5fb4; }                                       /* [enlaces] */
+  #resaltado .ur { color: #8a8a96; }                                       /*   (direcciones) */
+  #resaltado .rf { color: #b35900; }                                       /* [[#ref]], [@cita], $^#$ */
+  #resaltado .nm { color: #00796b; }                                       /* ^[notas al margen] */
+  #resaltado .ht { color: #8b1a1a; }                                       /* <etiquetas html> */
+  #resaltado .cm { color: #8a8a96; }                                       /* <!-- comentarios --> */
+  #resaltado .ng { font-weight: bold; color: #111; }                       /* **negrita** */
+  #resaltado .cu { color: #444; font-style: italic; }                      /* *cursiva* */
+  #resaltado .li { color: #c25e00; font-weight: bold; }                    /* - listas, > citas */
+  #resaltado .tp { color: #a8a8b4; }                                       /* | tablas */
   #lado-vista { position: relative; min-height: 0; }
   #vista { width: 100%; height: 100%; border: none; background: #fff; }
   #vista-actualizando { position: absolute; top: .4em; right: .8em; font-size: .78em; color: var(--gris); background: rgba(255,255,255,.9);
@@ -154,6 +186,7 @@
   <div class="derecha">
     <button class="sec" id="b-version" title="Guarda una versión de todo el códice, a la que podrás volver">Guardar versión…</button>
     <button class="sec" id="b-historial" title="Las versiones guardadas de este capítulo">Historial…</button>
+    <button class="sec solo-texto" id="b-colores" title="Colorear el texto (títulos, bloques, fórmulas, código…) o verlo sin colores">Sin colores</button>
     <button class="sec solo-texto" id="b-vista" title="Enseñar u ocultar la vista previa">Ocultar la vista previa</button>
     <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank" title="Cómo se escribe un capítulo">Ayuda ↗</a>
   </div>
@@ -189,8 +222,8 @@
 
 <div id="zona">
   <div id="lado-texto">
-    <div id="editor"><div id="numeros" aria-hidden="true"></div><textarea id="texto" spellcheck="true" lang="es" disabled placeholder="Elige un capítulo…"></textarea></div>
-    <div id="espejo" aria-hidden="true"></div>
+    <div id="editor" class="coloreado"><div id="numeros" aria-hidden="true"></div><div id="capas"><pre id="resaltado" aria-hidden="true"></pre><textarea
+      id="texto" spellcheck="true" lang="es" disabled placeholder="Elige un capítulo…"></textarea></div></div>
     <div id="avisos"></div>
     <div id="pie"><span id="pos">—</span><span id="cuenta"></span></div>
   </div>
@@ -443,29 +476,153 @@ function posicion() {
 }
 ['keyup', 'click', 'input'].forEach(ev => texto.addEventListener(ev, posicion));
 
-// ── Los números de línea ─────────────────────────────────────────────────────────────────────────────────────────────
-// Una columna a la izquierda del texto, que se desplaza con él. Como las líneas largas se parten en varias filas, la
-// altura de cada número se mide en un ESPEJO oculto (#espejo) con el mismo ancho, letra y forma de partir que el área de
-// texto: un div por línea. El texto cambia también desde el código (al abrir un capítulo, deshacer, retocar sobre la
-// página…), sin evento «input»: por eso, además, se mira cada medio segundo si han cambiado el texto o el ancho.
-const numeros = $('numeros'), espejo = $('espejo');
-let firmaNumeros = '', lineaActual = 0;
-function pintarNumeros() {
-  const cs = getComputedStyle(texto);
-  const ancho = texto.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  const valor = texto.value;
+// ── El coloreado y los números de línea ──────────────────────────────────────────────────────────────────────────────
+// El área de texto es transparente y, debajo, #resaltado repite el texto con colores, un div por línea, con el mismo
+// ancho, letra y forma de partir las líneas: las reglas son las de la extensión de VS Code (herramientas/vscode-markdeep):
+// títulos, bloques !!! (un color por tipo), pestañas, fórmulas, código, enlaces, referencias, notas al margen, HTML.
+// Cada línea se colorea sola, con el estado que arrastra de las anteriores (dentro de una valla de código, de una fórmula
+// $$ o de un comentario <!-- -->), y solo se cambian en la página las líneas cuyo color ha cambiado. Esos mismos divs dan
+// la altura de cada número de línea (las líneas largas se parten en varias filas). El texto cambia también desde el
+// código (al abrir un capítulo, deshacer, retocar sobre la página…), sin evento «input»: por eso, además, se mira cada
+// medio segundo si han cambiado el texto o el ancho.
+const numeros = $('numeros'), resaltado = $('resaltado'), editor = $('editor');
+resaltado.innerHTML = '<div id="lineas"></div><div class="relleno"></div>';
+const lineasColor = $('lineas');
+const COLOR_BLOQUE = {def: '#1565c0', teorema: '#6a1b9a', lema: '#6a1b9a', proposicion: '#6a1b9a', corolario: '#6a1b9a',
+  alg: '#00695c', ejemplo: '#2e7d32', ejercicio: '#d35400', demo: '#5d4037', note: '#0277bd', warn: '#c62828', att: '#c62828',
+  code: '#455a64', avanzado: '#4527a0', side: '#795548'};
+const COMENTARIO_CODIGO = {netlogo: ';', julia: '#', python: '#', r: '#', bash: '#', sh: '#', toml: '#', javascript: '//', js: '//'};
+const span = (clase, html) => `<span class="${clase}">${html}</span>`;
+// (una fórmula: los \comandos de LaTeX, con su color)
+const formula = t => t.split(/(\\(?:[A-Za-z]+|.))/).map((p, i) => i % 2 ? span('lx', esc(p)) : esc(p)).join('');
+// Lo que va dentro de una línea de texto (en el orden en que se prueba, en una sola expresión)
+const RE_EN_LINEA = new RegExp([
+  '(?<cl>(?<tics>`+)[^`].*?\\k<tics>(?!`))',                                       // `código`
+  '(?<ll>\\$\\^(?:#|\\{#[\\w-]*\\}|\\d+|\\{\\d+\\})\\$)',                          // $^#$ (llamada a una nota)
+  '(?<mb>\\$\\$.*?\\$\\$|\\\\\\[.*?\\\\\\])',                                      // $$fórmula$$ en una línea
+  '(?<ma>(?<![\\\\$\\w])\\$(?=[^\\s$])(?:[^$\\\\]|\\\\.)+?(?<=[^\\s\\\\])\\$(?![\\w$])|\\\\\\(.*?\\\\\\))',  // $fórmula$
+  '(?<rf>\\[\\[##?[\\w-]+\\]\\]|\\[@[^\\]]*\\]|\\{@[\\w:.-]+\\})',                 // [[#ref]], [@cita], {@cita}
+  '(?<nm>\\^\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\])',                               // ^[nota al margen]
+  '(?<en>(?<ex>!?)\\[(?<tx>(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*)\\]\\((?<ur>[^)]*)\\))',  // [enlace](dirección), ![Figura [x]: …](…)
+  '(?<au><https?:[^>\\s]+>)',                                                      // <https://…>
+  '(?<cm><!--.*?-->)',                                                             // <!-- comentario -->
+  '(?<ht></?[A-Za-z][\\w-]*(?:\\s[^<>]*)?/?>)',                                    // <etiqueta>
+  '(?<ng>\\*\\*(?=\\S).+?(?<=\\S)\\*\\*|__(?=\\S).+?(?<=\\S)__)',                  // **negrita**
+  '(?<cu>(?<![\\w*])\\*(?=[^\\s*]).*?(?<=[^\\s*])\\*(?![\\w*])|(?<![\\w_])_(?=[^\\s_]).*?(?<=[^\\s_])_(?![\\w_]))',  // *cursiva*
+].join('|'), 'g');
+function enLinea(s) {
+  let html = '', i = 0;
+  for (const m of s.matchAll(RE_EN_LINEA)) {
+    const g = m.groups, t = m[0];
+    html += esc(s.slice(i, m.index));
+    if (g.cl) html += span('cl', esc(t));
+    else if (g.ll || g.rf) html += span('rf', esc(t));
+    else if (g.mb || g.ma) html += span('ma', formula(t));
+    else if (g.nm) html += span('nm', '^[' + enLinea(t.slice(2, -1)) + ']');
+    else if (g.en) html += span('en', esc(g.ex) + '[' + enLinea(g.tx) + ']') + span('ur', '(' + esc(g.ur) + ')');
+    else if (g.au) html += span('en', esc(t));
+    else if (g.cm) html += span('cm', esc(t));
+    else if (g.ht) html += span('ht', esc(t));
+    else if (g.ng) html += span('ng', esc(t.slice(0, 2)) + enLinea(t.slice(2, -2)) + esc(t.slice(-2)));
+    else if (g.cu) html += span('cu', esc(t[0]) + enLinea(t.slice(1, -1)) + esc(t.slice(-1)));
+    i = m.index + t.length;
+  }
+  return html + esc(s.slice(i));
+}
+// Una línea de código: sus "cadenas" y su comentario (según el lenguaje de la valla)
+function lineaDeCodigo(l, lenguaje) {
+  const c = COMENTARIO_CODIGO[lenguaje];
+  const re = new RegExp('("(?:[^"\\\\]|\\\\.)*"?)' + (c ? '|(' + c.replace(/\//g, '\\/') + '.*)' : ''), 'g');
+  let html = '', i = 0;
+  for (const m of l.matchAll(re)) {
+    html += esc(l.slice(i, m.index)) + span(m[1] !== undefined ? 'st' : 'cm', esc(m[0]));
+    i = m.index + m[0].length;
+  }
+  return span('co', (html + esc(l.slice(i))) || '&#8203;');
+}
+// El resto de una línea de texto, con lo que puede seguir en la línea siguiente: una fórmula $$ o un comentario sin cerrar
+function textoConSiguiente(l, estado) {
+  const abreC = l.lastIndexOf('<!--');
+  if (abreC >= 0 && l.indexOf('-->', abreC) < 0) { estado.comentario = true; return enLinea(l.slice(0, abreC)) + span('cm', esc(l.slice(abreC))); }
+  if (l.split('$$').length % 2 === 0) {        // un $$ sin cerrar: la fórmula sigue en la línea siguiente
+    const k = l.lastIndexOf('$$');
+    estado.formula = true;
+    return enLinea(l.slice(0, k)) + span('ma', formula(l.slice(k)));
+  }
+  return enLinea(l);
+}
+function colorearLineas(lineas) {
+  const estado = {valla: null, lenguaje: '', formula: false, comentario: false};
+  return lineas.map((l, k) => {
+    let m, h;
+    if (estado.valla) {
+      m = l.match(/^\s*(~{3,}|`{3,})\s*$/);
+      if (m && m[1][0] === estado.valla[0] && m[1].length >= estado.valla.length) { estado.valla = null; h = span('va', esc(l)); }
+      else h = lineaDeCodigo(l, estado.lenguaje);
+    } else if (estado.comentario) {
+      const f = l.indexOf('-->');
+      if (f < 0) h = span('cm', esc(l));
+      else { estado.comentario = false; h = span('cm', esc(l.slice(0, f + 3))) + textoConSiguiente(l.slice(f + 3), estado); }
+    } else if (estado.formula) {
+      const f = l.indexOf('$$');
+      if (f < 0) h = span('ma', formula(l));
+      else { estado.formula = false; h = span('ma', formula(l.slice(0, f + 2))) + textoConSiguiente(l.slice(f + 2), estado); }
+    } else if (k === 0 && /^\s*<(?:meta|!doctype|html)\b/i.test(l)) {
+      h = span('ca', esc(l));
+    } else if ((m = l.match(/^(\s*)(~{3,}|`{3,})(.*)$/))) {
+      estado.valla = m[2]; estado.lenguaje = (m[3].trim().split(/\s+/)[0] || '').toLowerCase();
+      h = span('va', esc(l));
+    } else if ((m = l.match(/^(\s*)(#{1,6}\s.*)$/))) {
+      h = esc(m[1]) + span('ti', enLinea(m[2]));
+    } else if ((m = l.match(/^(\s*)!!!\s*([A-Za-z][\w-]*)(?:(\s*:\s*)(#[\w-]*)?(.*))?$/))) {
+      const color = COLOR_BLOQUE[m[2]];
+      h = esc(m[1]) + `<span class="bq"${color ? ` style="--color-bloque:${color}"` : ''}>!!!${esc(m[2])}</span>` +
+          esc(m[3] || '') + (m[4] ? span('et', esc(m[4])) : '') + (m[5] ? span('tb', enLinea(m[5])) : '');
+    } else if ((m = l.match(/^(\s*)(:::(?:tabs|tab)\b:?)(.*)$/))) {
+      h = esc(m[1]) + span('pe', esc(m[2])) + span('tb', enLinea(m[3]));
+    } else if (/^\s*(?:={3,}|-{3,}|\*{3,})\s*$/.test(l)) {
+      h = span('tp', esc(l));
+    } else {
+      m = l.match(/^(\s*)((?:>\s?)+|[-*+](?=\s)|\d+[.)](?=\s))?(.*)$/);
+      h = esc(m[1]) + (m[2] ? span('li', esc(m[2])) : '') + textoConSiguiente(m[3], estado);
+      if (/^\s*\|/.test(l)) h = h.replace(/\|/g, span('tp', '|'));
+    }
+    return '<div>' + (h || '&#8203;') + '</div>';
+  });
+}
+let firmaEditor = '', lineasPrevias = [], altos = [], anchoPrevio = 0, lineaActual = 0;
+function pintarEditor() {
+  const ancho = texto.clientWidth, valor = texto.value;
   const firma = ancho + '|' + texto.disabled + '|' + valor;
-  if (firma === firmaNumeros) return;
-  firmaNumeros = firma;
-  if (texto.disabled || ancho <= 0) { numeros.innerHTML = ''; lineaActual = 0; return; }
-  const lineas = valor.split('\n');
-  espejo.style.width = ancho + 'px';
-  espejo.innerHTML = lineas.map(l => '<div>' + (l ? esc(l) : '&#8203;') + '</div>').join('');
-  const altos = [...espejo.children].map(d => d.getBoundingClientRect().height);
-  espejo.innerHTML = '';
-  numeros.innerHTML = altos.map((h, i) => `<div style="height:${h}px">${i + 1}</div>`).join('');
-  lineaActual = 0; marcarLinea();
-  numeros.scrollTop = texto.scrollTop;
+  if (firma === firmaEditor) return;
+  firmaEditor = firma;
+  if (texto.disabled || ancho <= 0) {
+    lineasColor.innerHTML = ''; lineasPrevias = []; numeros.innerHTML = ''; altos = []; lineaActual = 0; return;
+  }
+  resaltado.style.width = ancho + 'px';
+  // las líneas que cambian: lo que hay entre el principio y el final comunes con lo que ya estaba pintado
+  const nuevas = colorearLineas(valor.split('\n')), previas = lineasPrevias;
+  let p = 0, s = 0;
+  while (p < nuevas.length && p < previas.length && nuevas[p] === previas[p]) p++;
+  while (s < nuevas.length - p && s < previas.length - p && nuevas[nuevas.length - 1 - s] === previas[previas.length - 1 - s]) s++;
+  const hijos = lineasColor.children;
+  for (let k = previas.length - s - 1; k >= p; k--) hijos[k].remove();
+  const t = document.createElement('template');
+  t.innerHTML = nuevas.slice(p, nuevas.length - s).join('');
+  lineasColor.insertBefore(t.content, hijos[p] || null);
+  lineasPrevias = nuevas;
+  // los números de línea, con la altura de cada línea (con el mismo ancho, solo se miden las líneas cambiadas)
+  const antes = altos, medir = d => d.getBoundingClientRect().height;
+  altos = ancho === anchoPrevio
+    ? [...antes.slice(0, p), ...[...hijos].slice(p, nuevas.length - s).map(medir), ...antes.slice(antes.length - s)]
+    : [...hijos].map(medir);
+  anchoPrevio = ancho;
+  if (altos.length !== antes.length || altos.some((h, i) => h !== antes[i])) {
+    numeros.innerHTML = altos.map((h, i) => `<div style="height:${h}px">${i + 1}</div>`).join('');
+    lineaActual = 0;
+  }
+  marcarLinea();
+  numeros.scrollTop = resaltado.scrollTop = texto.scrollTop;
 }
 function marcarLinea() {          // (el número de la línea del cursor, resaltado)
   const n = texto.value.slice(0, texto.selectionStart).split('\n').length;
@@ -474,11 +631,19 @@ function marcarLinea() {          // (el número de la línea del cursor, resalt
   numeros.children[n - 1]?.classList.add('actual');
   lineaActual = n;
 }
-texto.addEventListener('scroll', () => { numeros.scrollTop = texto.scrollTop; });
-texto.addEventListener('input', pintarNumeros);
+// Con colores o sin ellos (se recuerda)
+function ponerColores(si) {
+  editor.classList.toggle('coloreado', si);
+  $('b-colores').textContent = si ? 'Sin colores' : 'Con colores';
+  try { localStorage.setItem('escribir.colores', si ? '1' : '0'); } catch (e) {}
+}
+$('b-colores').onclick = () => ponerColores(!editor.classList.contains('coloreado'));
+try { ponerColores(localStorage.getItem('escribir.colores') !== '0'); } catch (e) {}
+texto.addEventListener('scroll', () => { numeros.scrollTop = resaltado.scrollTop = texto.scrollTop; });
+texto.addEventListener('input', pintarEditor);
 ['keyup', 'click', 'select'].forEach(ev => texto.addEventListener(ev, marcarLinea));
-new ResizeObserver(pintarNumeros).observe(texto);
-setInterval(() => { pintarNumeros(); marcarLinea(); }, 500);
+new ResizeObserver(pintarEditor).observe(texto);
+setInterval(() => { pintarEditor(); marcarLinea(); }, 500);
 
 // ── La división entre el texto y la vista ────────────────────────────────────────────────────────────────────────────
 // Se ARRASTRA para repartir el ancho (se recuerda, como fracción del total; doble clic: mitad y mitad). Sus dos flechas
