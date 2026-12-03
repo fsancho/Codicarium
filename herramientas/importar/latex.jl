@@ -286,9 +286,10 @@ function acentos(s)
                    "\\textexclamdown" => "¡", "\\textquestiondown" => "¿")
         s = replace(s, Regex(escape_string(a, "\\?") * "(?![A-Za-z])") => b)
     end
-    # (las ligaduras ?` y !` de TeX, también seguidas de una letra, «?`Qué»; pero NO tras una comilla de código: el
-    # `?` de \texttt{?}, ya convertido, no es una ligadura)
-    s = replace(s, r"(?<!`)\?`" => "¿", r"(?<!`)!`" => "¡")
+    # (las ligaduras ?` y !` de TeX, también seguidas de una letra, «?`Qué»; pero NO tras una comilla de código —el
+    # `?` de \texttt{?}, ya convertido— ni tras una letra o una cifra: el cierre de \texttt{visitado?}, ya convertido en
+    # `visitado?`, no es una ligadura, y un ¿ de verdad nunca va pegado a la palabra anterior)
+    s = replace(s, r"(?<![`\w])\?`" => "¿", r"(?<![`\w])!`" => "¡")
     return s
 end
 
@@ -734,6 +735,19 @@ function ancla(titulo)
     return join([isascii(ch) ? string(ch) : join(["%" * uppercase(string(b; base = 16, pad = 2)) for b in codeunits(string(ch))]) for ch in t])
 end
 
+"""
+Un \\texttt{…} como `código`. Dentro del código, markdeep no aplica la negrita ni la cursiva: la que envuelve TODO el
+código (\\texttt{\\textbf{to}}, ya marcada por `inline`) sale fuera, **`to`** (y no `**to**`, con los asteriscos a la
+vista); la que solo cubre una parte se pierde.
+"""
+const ESTILO_ENTERO = Regex("^([]+)([^]*)([]+)\$")
+const MARCA_ESTILO = Regex("[]")
+function codigo_en_linea(x)
+    m = match(ESTILO_ENTERO, x)
+    m !== nothing && length(m[1]) == length(m[3]) && return m[1] * "`" * m[2] * "`" * m[3]
+    return "`" * replace(x, MARCA_ESTILO => "") * "`"
+end
+
 "Los comandos del texto corrido: estilo, enlaces, notas, citas, referencias…"
 function inline(ctx, s)
     s = acentos(s)
@@ -742,7 +756,8 @@ function inline(ctx, s)
                         ("texttt", "`", "`"), ("underline", "", ""), ("textsc", "", ""), ("textrm", "", ""),
                         ("textsf", "", ""), ("textnormal", "", ""), ("mbox", "", ""), ("text", "", ""), ("textup", "", ""))
         # (vacío, \textbf{ } —un espacio de maquetación—: nada; «** **» sería texto)
-        s = cambiar_comando(s, cmd, 1, (op, args) -> isempty(strip(args[1])) ? args[1] : a * args[1] * b; opcional = false)
+        s = cambiar_comando(s, cmd, 1, (op, args) -> isempty(strip(args[1])) ? args[1] :
+                                                     cmd == "texttt" ? codigo_en_linea(args[1]) : a * args[1] * b; opcional = false)
     end
     s = cambiar_comando(s, "textsuperscript", 1, (op, args) -> "<sup>" * args[1] * "</sup>"; opcional = false)
     s = cambiar_comando(s, "textsubscript", 1, (op, args) -> "<sub>" * args[1] * "</sub>"; opcional = false)
