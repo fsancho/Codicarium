@@ -25,6 +25,11 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
     29-11-2026 tiene su registro de lo instalado, como cualquier otro libro). Para un libro sin registro, la primera
     vez: `actualizar_sistema.jl <libro> --registrar`.
   - *Lógica Informática*: `C:\Users\fsancho\Nextcloud\KGBooks\LogicaInformatica`.
+  - *Fractales y Procesos Iterados* (FYPI): `C:\Users\fsancho\Proyectos\FYPI` (importado de LaTeX; fuentes en un
+    repositorio privado y la web en otro público).
+  - *NetLogo. Una herramienta de modelado*: `C:\Users\fsancho\Proyectos\NetLogo` (en migración desde LaTeX, desde el
+    02-12-2026).
+  Al propagar, SIEMPRE a todos los de esta lista.
   Al cambiar el sistema: probarlo aquí, `actualizar_sistema.jl <libro>` (la lista) en cada libro y, con permiso del
   autor, `--aplicar` (exige git limpio en el libro: si tiene trabajo a medias, se deja para más tarde).
 - **Arreglos hechos en un libro**: se traen con `devolver_al_sistema.jl <libro> [--aplicar]` (deja los conflictos como
