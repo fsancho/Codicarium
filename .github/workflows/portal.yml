@@ -24,16 +24,16 @@ jobs:
   generar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: julia-actions/setup-julia@v2
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
         with:
           version: "1.10"
-      - uses: julia-actions/cache@v2
+      - uses: julia-actions/cache@v3
       - name: Entorno de Julia
         run: julia --project=Julia/Servidor -e "using Pkg; Pkg.instantiate()"
       - name: Generar el portal
         run: julia --project=Julia/Servidor portal/generar.jl
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: portal/web
   publicar:
@@ -44,4 +44,4 @@ jobs:
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - id: despliegue
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
