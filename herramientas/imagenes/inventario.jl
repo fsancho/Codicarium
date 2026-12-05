@@ -69,12 +69,33 @@ function paginas(raiz)
     return sort(res)
 end
 
+# Las páginas que otra INCRUSTA (<div class="incrustado" data-src="…">, md/incrustados.js): un simulador, una
+# aplicación… son páginas ajenas, no texto del libro (la de NetLogo Web lleva todo su JavaScript, con textos que
+# parecían imágenes). Rutas normalizadas desde la raíz, como las de las imágenes.
+const INCRUSTADO = r"<div\b[^>]*\bclass=\"incrustado\"[^>]*>"
+function incrustadas(raiz, lista)
+    res = Set{String}()
+    for pagina in lista
+        texto = read(joinpath(raiz, pagina), String)
+        for m in eachmatch(INCRUSTADO, texto)
+            s = match(r"\bdata-src=\"([^\"]+)\"", m.match)
+            s === nothing && continue
+            src = s[1]
+            (startswith(src, "http:") || startswith(src, "https:") || startswith(src, "//")) && continue
+            push!(res, norm(joinpath(dirname(replace(pagina, '\\' => '/')), split(src, ['?', '#'])[1])))
+        end
+    end
+    return res
+end
+
 function inventario(raiz = RAIZ_SISTEMA; io = stdout)
     usos = Pair{String, Any}[]                         # ruta => {paginas, contexto, vistazo, alt} (en orden de aparición)
     indice_usos = Dict{String, Int}()
     externas = Pair{String, Vector{String}}[]
-    for pagina in paginas(raiz)
-        any(x -> occursin(x, pagina), EXCLUIR) && continue
+    lista = [p for p in paginas(raiz) if !any(x -> occursin(x, p), EXCLUIR)]
+    ajenas = incrustadas(raiz, lista)
+    for pagina in lista
+        norm(pagina) in ajenas && continue
         bytes = read(joinpath(raiz, pagina))
         texto = isvalid(String, bytes) ? String(bytes) : String(filter(isvalid, collect(String(bytes))))   # (errors='ignore')
         texto = replace(texto, "\r\n" => "\n")

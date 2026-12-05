@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Números triangulares</title>
+<style>
+  body { margin: 0; padding: 12px 16px; font-family: Palatino, Georgia, serif; color: #2b2b2b; }
+  label { display: flex; gap: .8em; align-items: center; }
+  input { flex: 1; accent-color: #1d3a5f; }
+  svg { display: block; margin: 10px auto 0; max-width: 100%; }
+  p { margin: .4em 0 0; text-align: center; }
+</style>
+</head>
+<body>
+<!-- Página de ejemplo para md/incrustados.js: un número triangular, con sus puntos. Avisa de su alto a la
+     página que la incrusta con parent.postMessage({alto}), al cargar y cada vez que cambia. -->
+<label>n = <span id="n">4</span><input id="d" type="range" min="1" max="12" value="4"></label>
+<svg id="s" width="320"></svg>
+<p id="t"></p>
+<script>
+  var d = document.getElementById('d'), s = document.getElementById('s');
+  function dibujar() {
+    var n = +d.value, r = 10, h = n * 2 * r + 4, puntos = '';
+    for (var fila = 1; fila <= n; fila++) {
+      for (var k = 0; k < fila; k++) {
+        puntos += '<circle cx="' + (160 + (k - (fila - 1) / 2) * 2 * r) + '" cy="' + (fila * 2 * r - r + 2) +
+                  '" r="' + (r - 2) + '" fill="#1d3a5f"/>';
+      }
+    }
+    s.setAttribute('height', h); s.innerHTML = puntos;
+    document.getElementById('n').textContent = n;
+    document.getElementById('t').textContent = 'T(' + n + ') = ' + n * (n + 1) / 2;
+  }
+  function avisar() {
+    // el alto del CONTENIDO (el del documento nunca baja del alto del iframe)
+    if (window.parent !== window) { parent.postMessage({alto: Math.ceil(document.body.getBoundingClientRect().bottom)}, '*'); }
+  }
+  d.addEventListener('input', dibujar);
+  new ResizeObserver(avisar).observe(document.body);
+  dibujar();
+</script>
+</body>
+</html>

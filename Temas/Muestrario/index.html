@@ -127,6 +127,18 @@ Un diagrama se dibuja con caracteres, en un bloque de tres comillas invertidas c
 +-------+        +-------+        +--------+
 ```
 
+Una página aparte que el lector puede usar sin salir del capítulo (un simulador, una aplicación) se
+INCRUSTA: no se carga hasta que se pulsa su botón y, si la página avisa de su alto, se ajusta a él.
+Con `data-sobre-imagen` ocupa el sitio de la imagen que la sigue, que hace de cartel:
+
+```none
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Probarlo aquí" data-titulo="Números triangulares" data-nota="Página de ejemplo"></div>
+```
+
+(todo en UNA línea: markdeep no reconoce una etiqueta partida en dos)
+
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Probarlo aquí" data-titulo="Números triangulares" data-nota="Página de ejemplo"></div>
+
 ## Pestañas
 
 :::tabs

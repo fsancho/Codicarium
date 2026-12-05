@@ -67,6 +67,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   ocupar varias líneas del párrafo y llevar `código` (sus corchetes no cuentan). Ambas valen también en el título de un
   bloque: `!!!ejercicio:# Logaritmos ^[la nota]`.
 - **Pestañas**: `:::tabs` y `:::tab:Título`, con el contenido sangrado.
+- **Páginas incrustadas** (un simulador, una aplicación que el lector usa sin salir del capítulo):
+  `<div class="incrustado" data-src="ruta.html" data-boton="…" data-sobre-imagen></div>`, en UNA línea. No se cargan
+  hasta que se pulsa el botón; con `data-sobre-imagen` ocupan el sitio de la imagen que las sigue, que hace de cartel
+  (y queda sin JavaScript o al imprimir). Si la página avisa de su alto (`parent.postMessage({alto: px}, '*')`), el
+  iframe se ajusta a él. Opciones y detalles: `md/incrustados.js`.
 - **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,
   `## Referencias` y `<div class="referencias" data-lecturas="id1,id2"></div>` (lecturas recomendadas no citadas).
 - **Escollos conocidos de markdeep 2.01**: una valla `~~~~Julia ` con un espacio al final NO se reconoce; un bloque
