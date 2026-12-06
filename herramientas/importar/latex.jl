@@ -1575,6 +1575,16 @@ function csl(clave, tipo, campos)
         haskey(campos, b) && !haskey(r, k) && (r[k] = limpiar_bib(campos[b]))
     end
     haskey(campos, "pages") && (r["page"] = replace(limpiar_bib(campos["pages"]), r"\s*[–—-]+\s*" => "-"))
+    # (la edición, en CSL, es el número: «2nd», «Second», «2.ª» → «2»; el estilo pone «2.ª ed.». Lo que no es un ordinal,
+    # «Summer 2021» de una enciclopedia, se queda)
+    if haskey(r, "edition")
+        e = lowercase(strip(r["edition"]))
+        palabras = Dict("first" => "1", "second" => "2", "third" => "3", "fourth" => "4", "fifth" => "5", "sixth" => "6",
+                        "primera" => "1", "segunda" => "2", "tercera" => "3", "cuarta" => "4", "quinta" => "5")
+        m = match(r"^(\d+)\s*(st|nd|rd|th|\.?\s*ª|\.?\s*º|\.?\s*a|\.?\s*o|\.)?(\s*(ed\.?|edition|edición))?$", e)
+        p = match(r"^(\w+)(\s*(ed\.?|edition|edición))?$", e)
+        r["edition"] = m !== nothing ? String(m[1]) : p !== nothing && haskey(palabras, p[1]) ? palabras[p[1]] : r["edition"]
+    end
     año = something(get(campos, "year", nothing), (d = get(campos, "date", ""); isempty(d) ? nothing : first(d, 4)), "")
     m = match(r"\d{4}", año)
     m === nothing || (r["issued"] = Dict("date-parts" => [[parse(Int, m.match)]]))
