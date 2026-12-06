@@ -962,6 +962,9 @@ function tabla(ctx, base, cuerpo)
     # (la cabecera: con booktabs, las filas de antes del primer \midrule —o \hline— que sigue a alguna fila; si no, la
     # primera)
     reglas = r"\\(hline|toprule|midrule|bottomrule|cline\{[^}]*\}|cmidrule(\([^)]*\))?\{[^}]*\})"
+    # (sin ninguna raya y con la primera fila sin negrita, no tiene cabecera: la de markdeep, que la exige, vacía; no
+    # se ve, markdeep-plus.js la esconde)
+    sin_cabecera = !occursin(reglas, filas_txt) && !occursin(r"\\(textbf|bfseries|bf)(?![A-Za-z])", get(filas_en(filas_txt), 1, ""))
     filas_txt = replace(filas_txt, r"^\s*\\(toprule|hline)" => "")
     m_cab = match(r"\\(midrule|hline)", filas_txt)
     n_cab = 1
@@ -988,7 +991,8 @@ function tabla(ctx, base, cuerpo)
     alin = alineaciones(spec)
     marca_col(a) = a == "c" ? ":-:" : a == "r" ? "--:" : a == "l" ? ":--" : "---"
     sep = "|" * join([marca_col(get(alin, k, "")) * "|" for k in 1:n])
-    out = [linea(celdas[1]); apartar!(ctx, sep); linea.(celdas[2:end])]
+    out = sin_cabecera ? [linea(fill("", n)); apartar!(ctx, sep); linea.(celdas)] :
+                         [linea(celdas[1]); apartar!(ctx, sep); linea.(celdas[2:end])]
     isempty(leyenda) || push!(out, isempty(etq) ? "[$leyenda]" : "[Tabla [$etq]: $leyenda]")
     return "\n\n" * join(out, "\n") * "\n\n"
 end

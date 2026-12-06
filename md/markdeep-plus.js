@@ -953,6 +953,17 @@ function trasDibujar(fn) {
     window.libroTrasDibujar.push(fn);
 }
 
+// Una tabla sin cabecera: markdeep la exige, así que se escribe vacía (`|  |  |` antes de la raya, como hace el
+// importador de LaTeX con un tabular sin rayas); esa fila no se ve (clase «sin-cabecera», en newsmag2.css).
+trasDibujar(function () {
+    document.querySelectorAll('table tr').forEach(function (tr) {
+        var th = tr.querySelectorAll(':scope > th');
+        if (th.length && Array.prototype.every.call(th, function (c) { return !c.textContent.trim(); })) {
+            tr.classList.add('sin-cabecera');
+        }
+    });
+});
+
 // La señal para MathJax (su configuración, en markdeep2.min.js, espera a window.libroPaginaLista): cuando el
 // despachador ha llamado a TODAS las funciones apuntadas (las de los scripts que se registran después, también: el
 // setTimeout corre al acabar la vuelta entera). Si MathJax dibujaba antes, los retoques de esos scripts (numerar,

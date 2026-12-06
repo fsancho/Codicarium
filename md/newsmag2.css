@@ -785,6 +785,9 @@ code:not(pre code) {
     padding: .45em .9em .35em;
     vertical-align: bottom;
 }
+/* Una tabla sin cabecera (markdeep la exige: `|  |  |` vacía antes de la raya; markdeep-plus.js marca la fila): no se ve,
+   y la raya gruesa de arriba queda sola */
+.md table tr.sin-cabecera { display: none; }
 .md table.table td {
     border: none;
     padding: .3em .9em;
