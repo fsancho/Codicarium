@@ -1064,6 +1064,20 @@ function convertir(ctx, s)
             x = match(r"\ue004([^\ue005]*)\ue005\s*\\label\{([^}]*)\}", m)
             ctx.etiquetas[x[2]] = (:seccion, x[1]); ""
         end)
+    # (un \label suelto m\u00e1s abajo \u2014delante de un enunciado, en mitad de un p\u00e1rrafo\u2014: en LaTeX es el de lo \u00faltimo que se
+    # numer\u00f3, que aqu\u00ed, fuera de los entornos, ya convertidos con los suyos, es la secci\u00f3n en la que est\u00e1. Antes se perd\u00eda:
+    # \u00abReferencia a una etiqueta que no est\u00e1 en el texto\u00bb)
+    let ultima = nothing
+        for m in eachmatch(r"\ue004([^\ue005]*)\ue005|\\label\{([^}]*)\}", s)
+            if m[1] !== nothing
+                ultima = String(m[1])
+            elseif ultima !== nothing && !haskey(ctx.etiquetas, m[2])
+                ctx.etiquetas[m[2]] = (:seccion, ultima)
+            end
+        end
+        ultima === nothing || (s = replace(s, r"\\label\{([^}]*)\}[ \t]*\n?" => m -> (x = match(r"\\label\{([^}]*)\}", m);
+                                           get(ctx.etiquetas, x[1], (:nada,))[1] == :seccion ? "" : m)))
+    end
     s = replace(s, r"\ue004[^\ue005]*\ue005" => "")
     return inline(ctx, s)
 end
