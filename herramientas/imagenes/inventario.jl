@@ -8,6 +8,7 @@ Recorre las páginas del libro, apunta cada imagen que usan (local; las externas
 y su CONTEXTO (texto alternativo y líneas cercanas), y la añade al registro si no estaba. Lo ya clasificado NO se toca:
 se puede ejecutar cuantas veces haga falta. Las imágenes que ya no usa ninguna página se marcan con "sin_uso": true.
 Se salta lo que git ignora (.gitignore): p. ej. la copia de otro proyecto dentro del libro, o publicar/.
+La portada del códice (`[portal] portada` de libro.toml) y su original (`…_original.png`) cuentan como en uso.
 
 Cada entrada (clave = ruta desde la raíz):
   paginas, contexto              dónde se usa (lo rellena este programa)
@@ -159,9 +160,18 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
         e["existe"] = ispath(joinpath(raiz, ruta))
         haskey(e, "sin_uso") && delete!(e, "sin_uso")
     end
+    # La portada del códice (la ficha del portal, `[portal] portada` de libro.toml) y su original sin reducir
+    # (`img/portada_original.png`, que se guarda sin publicar) no salen en ninguna página, pero se usan: nunca «sin uso»
+    portada = String(dato(cfg, "portal", "portada", ""))
+    del_libro = isempty(portada) ? String[] :
+                [norm(portada), norm(joinpath(dirname(portada), splitext(basename(portada))[1] * "_original.png"))]
     sin_uso, borradas = 0, String[]
     for ruta in collect(keys(registro))
         haskey(indice_usos, ruta) && continue
+        if ruta in del_libro && ispath(joinpath(raiz, ruta))
+            haskey(registro[ruta], "sin_uso") && delete!(registro[ruta], "sin_uso")
+            continue
+        end
         if !ispath(joinpath(raiz, ruta))                    # el fichero ya no existe: fuera del registro
             push!(borradas, ruta); delete!(registro, ruta)
         else
