@@ -119,6 +119,21 @@ function cambiar_comando(s::AbstractString, nombre, n, f; opcional = true, vario
     return String(take!(out))
 end
 
+"Un texto sin los entornos que lleva dentro (\\begin{…}…\\end{…}, enteros): lo que es suyo y no de ellos."
+function sin_entornos(s)
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i + 6 <= length(c) && String(c[i:i+6]) == "\\begin{"
+            e = entorno(c, i)
+            if e !== nothing
+                i = e[3]; continue
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    return String(take!(out))
+end
+
 "El entorno \\begin{nombre}…\\end{nombre} que empieza en `i`: (nombre, cuerpo, índice tras \\end{…}), con anidados."
 function entorno(c::Vector{Char}, i)
     m = match(r"^\\begin\{([^}]+)\}", String(c[i:min(end, i + 80)]))
@@ -206,7 +221,9 @@ const TIPOS = Dict(
     "example" => "ejemplo", "ejemplo" => "ejemplo", "ex" => "ejemplo", "eg" => "ejemplo",
     "exercise" => "ejercicio", "ejercicio" => "ejercicio", "problem" => "ejercicio", "problema" => "ejercicio", "exer" => "ejercicio",
     "trabajo" => "ejercicio", "project" => "ejercicio", "notacion" => "note", "notation" => "note", "comentario" => "note",
-    "remark" => "note", "observacion" => "note", "nota" => "note", "note" => "note", "rem" => "note", "obs" => "note",
+    "nota" => "note", "note" => "note",
+    "remark" => "observacion", "observacion" => "observacion", "rem" => "observacion", "obs" => "observacion",
+    "principle" => "principio", "principio" => "principio",
     "algorithm" => "alg", "algoritmo" => "alg",
     "proof" => "demo", "demostracion" => "demo", "dem" => "demo", "prueba" => "demo")
 "El tipo de bloque de un entorno (o de su título, en \\newtheorem)."
@@ -268,11 +285,18 @@ function expandir(s, ms)
     return s
 end
 
-"\\newtheorem{entorno}{Título}: entorno → (tipo de bloque, título)."
+"""
+\\newtheorem{entorno}{Título}: entorno → (tipo de bloque, título). Uno que no es de ningún tipo conocido (por su título ni
+por su nombre), «\\newtheorem{hyp}{Hipótesis}», es un tipo de bloque PROPIO con el nombre de su título, sin tildes y en
+minúsculas («!!!hipotesis:#», «Hipotesis 2»: markdeep-plus lo escribe con mayúscula; su nombre bien escrito y su
+aspecto, con `nombres`/`formales` de markdeepPlusOptions y el estilo del códice).
+"""
 function teoremas(texto)
     t = Dict{String, Tuple{String, String}}()
+    propio(titulo) = (n = lowercase(Unicode.normalize(acentos(titulo); stripmark = true)); n = replace(n, r"[^a-z]" => "");
+                      isempty(n) ? "teorema" : n)
     for x in eachmatch(r"\\newtheorem\*?\{([^}]+)\}(?:\[[^\]]*\])?\{([^}]+)\}", texto)
-        tipo = something(tipo_de(x[2]), tipo_de(x[1]), "teorema")
+        tipo = something(tipo_de(acentos(x[2])), tipo_de(x[1]), propio(x[2]))
         t[x[1]] = (tipo, strip(x[2]))
     end
     return t
@@ -532,13 +556,15 @@ function convertir_entorno(ctx, nombre, cuerpo)
             g = grupo(cc, k)
             g !== nothing && isempty(strip(String(cc[g[2]:end]))) && (resto = g[1])
         end
-        for x in eachmatch(r"\\label\{([^}]*)\}", resto)          # (una etiqueta más adentro también es del bloque)
+        # (una etiqueta más adentro también es del bloque, pero no la de un entorno de dentro: la de una figura es de la
+        # figura; si el bloque no tiene la suya, se quedaba con ella, «!!!ejemplo:#fig-…», y la etiqueta salía repetida)
+        for x in eachmatch(r"\\label\{([^}]*)\}", sin_entornos(resto))
             isempty(etq) && (etq = etiqueta(x[1]))
             ctx.etiquetas[x[1]] = (:bloque, etq)
         end
         titulo = op === nothing ? "" : strip(convertir(ctx, op))
         # (un tipo propio de \newtheorem con otro nombre: el nombre, delante del título)
-        if !isempty(titulo_tipo) && tipo_de(titulo_tipo) == tipo && lowercase(titulo_tipo) ∉ ("teorema", "theorem", "lema", "lemma", "definición", "definition", "ejemplo", "example", "ejercicio", "exercise", "proposición", "proposition", "corolario", "corollary", "nota", "remark", "observación")
+        if !isempty(titulo_tipo) && tipo_de(titulo_tipo) == tipo && lowercase(titulo_tipo) ∉ ("teorema", "theorem", "lema", "lemma", "definición", "definition", "ejemplo", "example", "ejercicio", "exercise", "proposición", "proposition", "corolario", "corollary", "nota", "remark", "observación", "principio", "principle")
             titulo = isempty(titulo) ? titulo_tipo : "$titulo_tipo: $titulo"
         end
         # (una observación con \label se numera, para que se pueda citar: «Nota 2»; sin él, no)
@@ -547,7 +573,10 @@ function convertir_entorno(ctx, nombre, cuerpo)
         end
         marca = tipo == "demo" ? "" : tipo == "note" ? (isempty(etq) ? "" : ":#$etq") : numerado ? ":#$etq" : ""
         cab = "!!!$tipo$marca" * (isempty(titulo) ? (marca == "" && tipo in ("note",) ? ": Observación" : "") : (marca == "" ? ": " : " ") * titulo)
-        return "\n\n" * cab * "\n" * sangrar(limpiar_blancos(convertir(ctx, resto))) * "\n\n"
+        # (una cita, \begin{quote}, dentro del bloque: su texto, sin «> »; markdeep no hace citas dentro de un bloque !!!
+        # y dejaba el «>» a la vista, y el bloque ya aparta el enunciado)
+        texto = replace(limpiar_blancos(convertir(ctx, resto)), r"(?m)^> ?" => "")
+        return "\n\n" * cab * "\n" * sangrar(texto) * "\n\n"
     end
     ctx.sinconvertir["\\begin{$nombre}"] = get(ctx.sinconvertir, "\\begin{$nombre}", 0) + 1
     return "\\begin{$nombre}" * convertir(ctx, cuerpo) * "\\end{$nombre}"

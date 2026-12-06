@@ -57,8 +57,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 
   Después, `# Título` y las secciones desde `##`. Opciones propias de una página, antes de `tema.js`
   (p. ej. `(window.markdeepOptions ||=[]).push({main_nav: {align: 'none'}})` o `markdeepPlusOptions`).
-- **Bloques `!!!`** (cada tipo con su color): `def`, `teorema` (y, con su aspecto, `lema`, `proposicion` y
-  `corolario`), `alg`, `ejemplo`, `ejercicio`, `demo`, `note`, `warn`, `att`, `code`, `avanzado`, `side` (nota al margen). Con `#` se NUMERAN solos, cada tipo con su contador:
+- **Bloques `!!!`** (cada tipo con su color): `def`, `teorema` (y, con su aspecto, `lema`, `proposicion`,
+  `corolario` y `principio`), `observacion` (enunciado formal, sin cursiva), `alg`, `ejemplo`, `ejercicio`, `demo`, `note`, `warn`, `att`, `code`, `avanzado`, `side` (nota al margen). Con `#` se NUMERAN solos, cada tipo con su contador:
   `!!!def:# Título`, `!!!ejercicio:#etiqueta Título`, `!!!code:# Julia` («Código N»). Sin `#`, no se numeran.
   NUNCA se escriben números a mano: se cita por etiqueta, `[[#etiqueta]]` («Definición 4») o `[[##etiqueta]]` («4»).
   Las leyendas nativas de markdeep (`[Listado [x]: …]`, `Figura`, `Tabla`, en español) también se citan así.

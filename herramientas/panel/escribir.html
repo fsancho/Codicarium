@@ -489,6 +489,7 @@ const numeros = $('numeros'), resaltado = $('resaltado'), editor = $('editor');
 resaltado.innerHTML = '<div id="lineas"></div><div class="relleno"></div>';
 const lineasColor = $('lineas');
 const COLOR_BLOQUE = {def: '#1565c0', teorema: '#6a1b9a', lema: '#6a1b9a', proposicion: '#6a1b9a', corolario: '#6a1b9a',
+  principio: '#6a1b9a', observacion: '#0277bd',
   alg: '#00695c', ejemplo: '#2e7d32', ejercicio: '#d35400', demo: '#5d4037', note: '#0277bd', warn: '#c62828', att: '#c62828',
   code: '#455a64', avanzado: '#4527a0', side: '#795548'};
 const COMENTARIO_CODIGO = {netlogo: ';', julia: '#', python: '#', r: '#', bash: '#', sh: '#', toml: '#', javascript: '//', js: '//'};
@@ -772,6 +773,7 @@ function enLineaPropia(bloque, selDesde, selHasta) {
 }
 const BLOQUES = [
   ['def', 'Definición'], ['teorema', 'Teorema'], ['lema', 'Lema'], ['proposicion', 'Proposición'], ['corolario', 'Corolario'],
+  ['principio', 'Principio'], ['observacion', 'Observación'],
   ['alg', 'Algoritmo'], ['ejemplo', 'Ejemplo'], ['ejercicio', 'Ejercicio'],
   ['demo', 'Demostración'], ['note', 'Nota'], ['warn', 'Advertencia'], ['att', 'Atención'], ['avanzado', 'Avanzado'],
   ['code', 'Código (listado)'], ['side', 'Nota al margen (bloque)'],

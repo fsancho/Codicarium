@@ -219,8 +219,9 @@ migración desde la página.
 Para quien ya tiene apuntes o un libro en LaTeX: `herramientas/importar/latex.jl` lo convierte al markdeep de los códices.
 No pretende dejarlo perfecto, sino pasar lo gordo para repasarlo después en el editor; lo que no sabe convertir lo deja tal
 cual y lo dice en un informe. Convierte las secciones (ver «Dividir», abajo), los enunciados (theorem, lemma,
-proposition, corollary, definition, example, exercise, remark…, y los de `\newtheorem`, por su título) en bloques
-numerados con su etiqueta (`!!!teorema:#etiqueta`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!def`…), `proof` en
+proposition, corollary, definition, example, exercise, remark, principle…, y los de `\newtheorem`, por su título; uno de
+tipo desconocido, como un tipo propio con el nombre de su título) en bloques numerados con su etiqueta
+(`!!!teorema:#etiqueta`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!principio`, `!!!observacion`, `!!!def`…), `proof` en
 `!!!demo`, las fórmulas (las ecuaciones con `\label` se numeran con `\tag` y `\eqref` las cita por su número), las listas,
 las figuras y las tablas con su leyenda, las notas al pie (al margen), las citas (`\cite`, `\citep`, `\citet`, con ids del
 registro en minúsculas), `\ref` (a bloques, figuras y tablas: `[[##etiqueta]]`; a secciones: un enlace con su título y
