@@ -433,7 +433,10 @@
         if (window.MathJax && MathJax.typesetPromise) { return Promise.resolve(); }
         if (mathjax) { return mathjax; }
         mathjax = new Promise(function (ok, mal) {
-            if (!window.MathJax || !window.MathJax.startup) {
+            // Solo se carga si NADIE lo ha pedido: si markdeep ya ha puesto su configuración (window.MathJax sin
+            // startup) o su <script>, está en camino y basta con esperarlo. Cargarlo dos veces rompía MathJax
+            // («Cannot set property Package…») y las extensiones que carga solo (\boldsymbol, \color) salían en rojo.
+            if (!window.MathJax && !document.querySelector('script[src*="mathjax"]')) {
                 window.MathJax = {loader: {load: ['input/tex', 'output/chtml', '[tex]/mathtools']},
                                   tex: {packages: {'[+]': ['mathtools']}, tags: 'ams'}};
                 var s = document.createElement('script');

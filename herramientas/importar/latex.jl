@@ -358,11 +358,14 @@ como el principio de una etiqueta HTML y rompen la fórmula, y a veces el párra
 """
 espaciar_comparaciones(f) = replace(f, r"[ \t]*([<>])[ \t]*" => s" \1 ")
 
+"MathJax no conoce `\\vspace` (en LaTeX, un espacio tras una tabla dentro de una fórmula): saldría en rojo. Se quita."
+sin_vspace(f) = replace(f, r"[ \t]*\\vspace\*?\{[^}]*\}" => "")
+
 "Aparta las fórmulas: las de línea, como \$…\$; las aparte, como \$\$…\$\$ (y si tienen \\label, numeradas con \\tag)."
 function apartar_mates!(ctx, s)
     function aparte(cuerpo, entorno = "")
         etiquetas = [m[1] for m in eachmatch(r"\\label\{([^}]*)\}", cuerpo)]
-        cuerpo = strip(replace(cuerpo, r"\\label\{[^}]*\}" => "", r"\\nonumber|\\notag" => ""))
+        cuerpo = strip(sin_vspace(replace(cuerpo, r"\\label\{[^}]*\}" => "", r"\\nonumber|\\notag" => "")))
         base = replace(entorno, "*" => "")
         if base in ("align", "flalign", "eqnarray", "alignat")
             cuerpo = "\\begin{aligned}" * replace(cuerpo, "&=&" => "&=") * "\\end{aligned}"
@@ -392,7 +395,7 @@ function apartar_mates!(ctx, s)
     s = replace(s, r"\$\$(.+?)\$\$"s => m -> aparte(m[3:end-2]))
     s = replace(s, r"\\\[(.+?)\\\]"s => m -> aparte(m[3:end-2]))
     # las de línea, en UNA línea: partida en dos (como en el original) y dentro de una lista, markdeep no la reconoce
-    en_linea(f) = apartar!(ctx, "\$" * espaciar_comparaciones(replace(strip(f), r"\s*\n\s*" => " ")) * "\$")
+    en_linea(f) = apartar!(ctx, "\$" * espaciar_comparaciones(replace(strip(sin_vspace(f)),r"\s*\n\s*" => " ")) * "\$")
     s = replace(s, r"\\\((.+?)\\\)"s => m -> en_linea(m[3:end-2]))
     s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> en_linea(m[2:end-1]))
     return s

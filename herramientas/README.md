@@ -71,6 +71,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 | Páginas | … las desactualizadas / todas | lo mismo, con varias páginas | tras cambiar librerías |
 | Páginas | Ejecutar todas las prácticas | `julia --project=. herramientas/comprobar/ejecutar_practicas.jl [filtro]` | tras tocar una librería |
 | Páginas | Comprobaciones mecánicas del texto | `julia --project=Julia/Servidor herramientas/comprobar/revision_texto.jl [filtro]` | antes de una revisión a fondo: candidatos (no corrige): cifras del texto que no salen en las salidas ni en el código (redondeadas), funciones citadas que no existen, capítulos por número, punto decimal, «satisfacible» |
+| Páginas | Comprobar las páginas en el navegador | `julia --project=Julia/Servidor herramientas/comprobar/paginas.jl [carpeta]` (Node 22+ y Chrome; `paginas.mjs` hace el trabajo) | tras importar de LaTeX o un cambio grande: abre cada página DIBUJADA en Chrome sin ventana y avisa de imágenes que no cargan, referencias (`??etiqueta`, `\ref` con «???») y citas sin resolver, enlaces rotos (anclas de la misma página o de otra revisada, páginas que no existen), fórmulas que MathJax no entiende (en rojo, con la orden), marcado sin convertir en el texto visible (`!!!`, órdenes de LaTeX, `^[`, vallas) y errores y excepciones de la consola; no corrige nada; código 1 si hay avisos |
 | Páginas | Buscar choques de nombres entre las librerías | `julia herramientas/comprobar/choques.jl` | al crear o ampliar una librería: tipos repetidos, métodos con la misma firma y lo que exportan los módulos (las funciones con el mismo nombre y argumentos distintos no chocan); código 1 si hay errores |
 | Ayuda | Regenerar el índice de la ayuda emergente | `julia --project=. herramientas/ayuda/generar_ayuda.jl` (`--faltan`: lo que no tiene docstring) | al cambiar docstrings (lo hacen solos guardar_resultados y empaquetar) |
 | Mapa | Actualizar el mapa | `julia --project=Julia/Servidor herramientas/mapa/actualizar_mapa.jl` (`--sin-anclas`: sin Chrome) | al añadir o renombrar temas o secciones; criterios en `mapa/README.md`. Al final regenera también `Mapa/secciones.json/.js` (el texto de los capítulos por secciones, con `mapa/secciones.jl`), que usa `Mapa/curso.html` para montar cursos a partir de itinerarios: repetirlo si cambia el TEXTO de un capítulo |
@@ -131,7 +132,8 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
   (`actualizar_cursos.jl`, `nuevo_curso.jl`, `editar_curso.jl`); el panel las carga en su proceso.
 - `comun/`: la base común de las herramientas del sistema en Julia (`Comun.jl`: configuración, JSON igual que el de
   Python, texto con su fin de línea, comodines, HTML). PLAN_SISTEMA_JULIA.md.
-- `comprobar/`: ejecutar todas las prácticas. `comprobar/equivalencia/`: el banco de pruebas de la migración a Julia
+- `comprobar/`: ejecutar todas las prácticas, las comprobaciones mecánicas del texto, los choques de nombres y las
+  páginas dibujadas en el navegador (`paginas.jl` + `paginas.mjs`). `comprobar/equivalencia/`: el banco de pruebas de la migración a Julia
   (`equivalencia.jl <casos.json>`: la herramienta nueva hace lo mismo que la antigua en tres libros de prueba).
 - `imagenes/`: el registro de créditos de las imágenes.
 - `bibliografia/`: el registro de referencias bibliográficas, su verificación y su validación.
@@ -193,6 +195,10 @@ ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que e
 
 ## Material hecho en LaTeX
 
+El camino entero, de un libro en LaTeX a un códice publicado (crear el códice, importar, comprobar, registros, mapa,
+portada y publicación), con las órdenes y lo aprendido con los primeros, está en
+[`importar/DE_LATEX_A_CODICE.md`](importar/DE_LATEX_A_CODICE.md). Aquí, el importador.
+
 Para quien ya tiene apuntes o un libro en LaTeX: `herramientas/importar/latex.jl` lo convierte al markdeep de los códices.
 No pretende dejarlo perfecto, sino pasar lo gordo para repasarlo después en el editor; lo que no sabe convertir lo deja tal
 cual y lo dice en un informe. Convierte las secciones (ver «Dividir», abajo), los enunciados (theorem, lemma,
@@ -231,7 +237,9 @@ También (02-12-2026, al importar un libro hecho con tufte-book en latin9):
   sigue con su número (markdeep no admite bloques en una lista: se veía «!!!actividad:#» como texto);
 - un `\marginnote` (o `\marginpar`) que es un párrafo entero, `!!!side:`: al margen, sin número ni llamada, como en
   tufte; dentro de una frase, una nota en línea más;
-- la negrita o la cursiva pegadas a una letra (`\textbf{R}ed`), `<b>`/`<i>`: markdeep no reconoce `**R**ed`.
+- la negrita o la cursiva pegadas a una letra (`\textbf{R}ed`), `<b>`/`<i>`: markdeep no reconoce `**R**ed`;
+- (06-12-2026) un `\vspace{…}` DENTRO de una fórmula (tras una tabla `array`) se quita: MathJax no lo conoce y lo
+  escribía en rojo (lo encontró `comprobar/paginas.jl`).
 
 **Dividir** el documento en capítulos del códice (`--dividir`; en el panel, la opción «Dividir»):
 - `capitulos` (lo normal): un capítulo por cada `\chapter`, con la misma jerarquía (`\section` → `##`,

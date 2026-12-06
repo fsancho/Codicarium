@@ -117,6 +117,31 @@
    "poner_al_dia": false
   },
   {
+   "id": "comprobar_paginas",
+   "seccion": "Páginas",
+   "titulo": "Comprobar las páginas en el navegador",
+   "cuando": "Tras importar de LaTeX o tras un cambio grande: abre cada página en Chrome sin ventana y avisa de imágenes que no cargan, referencias y citas sin resolver, enlaces rotos, fórmulas que MathJax no entiende, marcado sin convertir y errores de JavaScript (no corrige nada). Necesita Node 22+ y Chrome. Filtro opcional por carpeta.",
+   "duracion": "unos segundos por página",
+   "parametros": [
+    {
+     "nombre": "filtro",
+     "tipo": "texto",
+     "etiqueta": "Solo los capítulos cuya carpeta contenga (vacío = la portada y todos)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/comprobar/paginas.jl",
+   "argumentos": [
+    {
+     "param": "filtro",
+     "forma": "posicional",
+     "patron": "^[A-Za-z0-9_-]+$",
+     "error": "filtro no válido"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
    "id": "asistente",
    "seccion": "Ayuda de las librerías",
    "titulo": "Regenerar el índice del asistente del lector",

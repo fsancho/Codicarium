@@ -464,7 +464,8 @@
         if (window.MathJax && MathJax.typesetPromise) return Promise.resolve();
         if (mathjax) return mathjax;
         mathjax = new Promise(function (ok, mal) {
-            if (!window.MathJax || !window.MathJax.startup) {
+            // Solo se carga si NADIE lo ha pedido (ver autoevaluacion.js: cargarlo dos veces rompía MathJax)
+            if (!window.MathJax && !document.querySelector('script[src*="mathjax"]')) {
                 window.MathJax = {loader: {load: ['input/tex', 'output/chtml', '[tex]/mathtools']},
                                   tex: {packages: {'[+]': ['mathtools']}, tags: 'ams'}};
                 var s = document.createElement('script');
