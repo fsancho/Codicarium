@@ -466,8 +466,8 @@
         mathjax = new Promise(function (ok, mal) {
             // Solo se carga si NADIE lo ha pedido (ver autoevaluacion.js: cargarlo dos veces rompía MathJax)
             if (!window.MathJax && !document.querySelector('script[src*="mathjax"]')) {
-                window.MathJax = {loader: {load: ['input/tex', 'output/chtml', '[tex]/mathtools']},
-                                  tex: {packages: {'[+]': ['mathtools']}, tags: 'ams'}};
+                window.MathJax = {loader: {load: ['input/tex', 'output/chtml', '[tex]/mathtools', '[tex]/boldsymbol', '[tex]/color', '[tex]/cancel']},
+                                  tex: {packages: {'[+]': ['mathtools', 'boldsymbol', 'color', 'cancel']}, tags: 'ams'}};
                 var s = document.createElement('script');
                 s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js';     // el mismo que markdeep
                 s.onerror = mal;

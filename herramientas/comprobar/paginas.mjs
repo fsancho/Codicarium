@@ -142,7 +142,13 @@ const REVISAR = `(async () => {
 
 // espera a que la página termine de dibujarse: el cuerpo deja de cambiar (y MathJax, si lo hay, termina); máx. 40 s
 const ESTADO = `(() => { const md = document.querySelector('.md'); return md ? document.body.innerHTML.length : -1; })()`;
-const MATHJAX = `(window.MathJax && MathJax.startup && MathJax.startup.promise ? MathJax.startup.promise.then(() => 1) : 1)`;
+// (si la página tiene fórmulas, window.MathJax es primero solo la configuración, mientras se descarga: se espera a que
+// arranque y a que termine su primer dibujo, startup.promise)
+const MATHJAX = `new Promise(ok => { const t = Date.now(); (function esperar() {
+  if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(() => ok(1), () => ok(0));
+  else if (!window.MathJax || Date.now() - t > 30000) ok(0);
+  else setTimeout(esperar, 100);
+})(); })`;
 
 async function quieta() {                // el cuerpo no cambia en 1 s (máx. 40 s)
   let anterior = -2, estable = 0;
@@ -162,7 +168,7 @@ for (const p of paginas) {
   consola = [];
   await cmd('Page.navigate', { url: pathToFileURL(fichero).href });
   if (!(await quieta())) consola.push('la página no ha terminado de dibujarse en 40 s');
-  await Promise.race([ev(MATHJAX, true), espera(20000)]);
+  await Promise.race([ev(MATHJAX, true), espera(35000)]);
   await quieta();                        // (MathJax carga algunas extensiones después y vuelve a dibujar esas fórmulas)
   let r = (await ev(REVISAR, true)) || { avisos: [['página', 'no se ha podido revisar: ' + ultimoError]], anclas: [], fuera: [] };
   if (r.avisos.some(([tipo]) => tipo === 'fórmula')) {     // un aviso de fórmula se confirma con una segunda mirada
