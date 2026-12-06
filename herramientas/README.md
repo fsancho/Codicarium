@@ -224,7 +224,9 @@ tipo desconocido, como un tipo propio con el nombre de su título) en bloques nu
 (`!!!teorema:#etiqueta`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!principio`, `!!!observacion`, `!!!def`…), `proof` en
 `!!!demo`, `algorithm` en `!!!alg` (el pseudocódigo de algorithm2e, como texto sangrado en español: «**para cada** …
 **hacer**»), las fórmulas (las ecuaciones con `\label` se numeran con `\tag` y `\eqref` las cita por su número), las listas,
-las figuras y las tablas con su leyenda, las notas al pie (al margen), las citas (`\cite`, `\citep`, `\citet`, con ids del
+las figuras (con sus subfiguras: las imágenes una al lado de otra y sus leyendas, «(a) …; (b) …», en la de la figura) y
+las tablas (booktabs, `\multicolumn`, `\makecell`, `\parbox`; con su cabecera y la alineación de sus columnas) con su
+leyenda, las notas al pie (al margen), las citas (`\cite`, `\citep`, `\citet`, con ids del
 registro en minúsculas), `\ref` (a bloques, figuras y tablas: `[[##etiqueta]]`; a secciones: un enlace con su título y
 el ancla que markdeep le da; dentro de una fórmula, donde no cabe un enlace, el número), las observaciones (`remark`,
 `rem`…: `!!!note`, numeradas, «Nota N», solo si llevan `\label`, para que se puedan citar),

@@ -20,8 +20,12 @@ Qué convierte:
   · itemize, enumerate y description → listas (anidadas); quote → cita; abstract → nota;
   · figure con \includegraphics, \caption y \label → ![Figura [etiqueta]: leyenda](img/…) (la imagen se copia al
     capítulo y se registra en sus créditos, pendiente de revisar); tikzpicture → SVG (tikz.mjs, con TikZJax en Chrome),
-    con su fuente al lado; si no se puede, su código en un aviso;
-  · table/tabular sencillas → tablas con su leyenda; verbatim, lstlisting y minted → bloques de código;
+    con su fuente al lado; si no se puede, su código en un aviso; las subfiguras (subfigure, \subfloat, una minipage
+    con su \caption o con una leyenda escrita a mano): sus imágenes, a la escala de su ancho, una al lado de otra, y
+    sus leyendas, «(a) …; (b) …», delante de la de la figura; sus etiquetas citan la figura; el texto que una figura
+    lleva además de sus imágenes (fórmulas en una minipage), delante de ellas;
+  · table/tabular (booktabs, \hline, \multicolumn, \makecell, \parbox; la cabecera, las filas antes de la primera
+    raya, y la alineación de cada columna) → tablas con su leyenda; verbatim, lstlisting y minted → bloques de código;
   · \footnote → nota al margen, y las de tufte-book (\marginnote, \sidenote, con sus [opcionales]) y \marginpar; una
     nota que lleva un recuadro deja el recuadro en el texto; marginfigure (tufte) → figura; fullwidth → su texto;
   · las imágenes sueltas (\includegraphics fuera de una figura, en \centerline{…} o \center{…}), sin extensión en el
@@ -715,31 +719,237 @@ function imagen!(ctx, fichero)
     return "img/" * nombre
 end
 
+const ENTORNOS_SUBFIGURA = ("subfigure", "subfigure*", "subtable", "subtable*", "minipage")
+
+"""
+El texto de una subfigura o una minipage que no es de maquetación ni una imagen (la leyenda escrita a mano debajo de un
+dibujo, «\\small (a) …»), en LaTeX, o "".
+"""
+function texto_suelto(t)
+    x = cambiar_comando(t, "includegraphics", 1, (op, args) -> "")
+    x = cambiar_comando(x, "caption", 1, (op, args) -> "")
+    x = replace(x, TIKZ_RESERVADO => "", r"^\s*(\[[^\]]*\]\s*)*\{[^}]*\}" => "", r"\\label\{[^}]*\}" => "",
+                r"\\(vspace|hspace)\*?\{[^}]*\}" => "", r"\\\\(\[[^\]]*\])?" => " ",
+                r"\\(centering|raggedright|raggedleft|hfill|vfill|noindent|par|tiny|scriptsize|footnotesize|small|normalsize|large|Large)(?![A-Za-z])" => "")
+    x = strip(replace(x, r"\s+" => " "))
+    return occursin(r"[\p{L}\p{N}\p{Co}]", replace(x, r"\\[A-Za-z]+\*?" => "")) ? String(x) : ""
+end
+
+"""
+¿Es una subfigura? Un entorno subfigure, o una minipage con su \\caption o con una imagen y una leyenda escrita a mano.
+"""
+function es_subfigura(nombre, t)
+    nombre in ENTORNOS_SUBFIGURA || return false
+    nombre == "minipage" || return true
+    occursin("\\caption", t) && return true
+    imagen = occursin("\\includegraphics", t) || occursin(TIKZ_RESERVADO, t)
+    return imagen && !isempty(texto_suelto(t))
+end
+
+"""
+Las subfiguras de una figura, en orden: (leyenda, etiqueta) de cada una (ver `es_subfigura`) y de cada
+\\subfloat[leyenda]{…}; las vacías, con "".
+"""
+function subfiguras(cuerpo)
+    subs = Tuple{String,String}[]
+    de(t) = (m = match(r"\\label\{([^}]*)\}", t); m === nothing ? "" : String(m[1]))
+    function leyenda_de(t)
+        k = findfirst("\\caption", t)
+        k === nothing && return ""
+        local ct = collect(t)
+        local it = length(collect(t[1:prevind(t, first(k))])) + 1
+        _, args, _ = argumentos(ct, it + 8, 1)
+        return isempty(args) ? "" : String(args[1])
+    end
+    c = collect(cuerpo); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i + 6 <= length(c) && String(c[i:i+6]) == "\\begin{"
+            e = entorno(c, i)
+            if e !== nothing
+                if es_subfigura(e[1], e[2])
+                    l = leyenda_de(e[2])
+                    push!(subs, (isempty(strip(l)) ? texto_suelto(e[2]) : l, de(e[2])))
+                else
+                    append!(subs, subfiguras(e[2]))   # (dentro de un center, un tabular de maquetación…)
+                end
+                i = e[3]; continue
+            end
+        end
+        i += 1
+    end
+    cambiar_comando(cuerpo, "subfloat", 1, (op, args) -> (push!(subs, (something(op, ""), de(args[1]))); ""))
+    return subs
+end
+
+"Una figura sin sus subfiguras (lo que es de ella: su \\caption y su \\label)."
+function sin_subfiguras(cuerpo)
+    s = cambiar_comando(cuerpo, "subfloat", 1, (op, args) -> "")
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i + 6 <= length(c) && String(c[i:i+6]) == "\\begin{"
+            e = entorno(c, i)
+            if e !== nothing
+                if es_subfigura(e[1], e[2])
+                    i = e[3]; continue
+                end
+                print(out, "\\begin{$(e[1])}", sin_subfiguras(e[2]), "\\end{$(e[1])}"); i = e[3]; continue
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    return String(take!(out))
+end
+
 "Una figura: sus imágenes (o sus dibujos TikZ), su leyenda y su etiqueta (`linea_px`: ver `anchura`)."
 function figura(ctx, cuerpo; linea_px = nothing)
     leyenda = ""
-    c = collect(cuerpo)
-    m = findfirst("\\caption", cuerpo)
+    # (las subfiguras —subfigure, \subfloat—: markdeep no las tiene. La leyenda y la etiqueta de la figura son las de
+    # FUERA de ellas (antes se tomaban la primera \caption y la primera \label, las de la primera subfigura: la leyenda
+    # se perdía); las leyendas de las subfiguras que las tienen van delante, «(a) …; (b) …», y sus etiquetas, a la figura)
+    subs = subfiguras(cuerpo)
+    propio = isempty(subs) ? cuerpo : sin_subfiguras(cuerpo)
+    c = collect(propio)
+    m = findfirst("\\caption", propio)
     if m !== nothing
-        i = length(collect(cuerpo[1:prevind(cuerpo, first(m))])) + 1
+        i = length(collect(propio[1:prevind(propio, first(m))])) + 1
         op, args, _ = argumentos(c, i + 8, 1)
         isempty(args) || (leyenda = strip(convertir(ctx, args[1])))
     end
-    l = match(r"\\label\{([^}]*)\}", cuerpo)
-    etq = l === nothing ? "" : etiqueta(l[1])
-    l === nothing || (ctx.etiquetas[l[1]] = (:figura, etq))
+    l = match(r"\\label\{([^}]*)\}", propio)
+    etiquetas_sub = [s[2] for s in subs if !isempty(s[2])]
+    nombre_etq = l !== nothing ? l[1] : isempty(etiquetas_sub) ? nothing : etiquetas_sub[1]
+    etq = nombre_etq === nothing ? "" : etiqueta(nombre_etq)
+    nombre_etq === nothing || (ctx.etiquetas[nombre_etq] = (:figura, etq))
+    for s in etiquetas_sub; ctx.etiquetas[s] = (:figura, etq); end
     rutas = String[]
-    cambiar_comando(cuerpo, "includegraphics", 1, (op, args) -> (push!(rutas, imagen!(ctx, strip(args[1])) * anchura(op; linea_px)); ""))
-    for x in eachmatch(r"\ue002TIKZ(\d+)\ue003", cuerpo)
+    cambiar_comando(a_escala(cuerpo), "includegraphics", 1, (op, args) -> (push!(rutas, imagen!(ctx, strip(args[1])) * anchura(op; linea_px)); ""))
+    for x in eachmatch(TIKZ_NUMERO, cuerpo)
         push!(rutas, "img/" * ctx.tikz[parse(Int, x[1])]["nombre"] * ".svg")
     end
     isempty(rutas) && return convertir(ctx, cuerpo)
+    # (lo que la figura lleva además de sus imágenes —unas fórmulas y una lista junto al dibujo, en una minipage o un
+    # tabular de maquetación—: delante de ellas; antes se perdía. Un párrafo suelto que empieza por «(c) …», en una
+    # figura de varias imágenes, es la leyenda de una de ellas escrita a mano)
+    otro = cambiar_comando(sin_subfiguras(replace(cuerpo, r"^\s*\[[^\]]*\]" => "")), "includegraphics", 1, (op, args) -> "")
+    otro = cambiar_comando(otro, "caption", 1, (op, args) -> "")
+    otro = replace(otro, r"\\label\{[^}]*\}" => "", TIKZ_RESERVADO => "", r"\\makebox(\[[^\]]*\])*" => "",
+                   r"\\(begin|end)\{(minipage|tabular\*?|tabularx|center)\}(\[[^\]]*\])*(\{[^}]*\})*" => "\n\n",
+                   r"(?<!\\)&" => "\n\n", r"\\\\(\[[^\]]*\])?" => "\n\n")
+    parrafos = [String(strip(p)) for p in split(limpiar_blancos(convertir(ctx, otro)), r"\n\s*\n") if occursin(r"[\p{L}\p{N}\p{Co}]", p)]
+    sueltas = length(rutas) > 1 ? filter(p -> occursin(r"^\(\p{L}\)\s", p), parrafos) : String[]
+    delante = join(filter(p -> p ∉ sueltas, parrafos), "\n\n")
+    isempty(delante) || (delante *= "\n\n")
+    # (la letra, si la leyenda no la lleva ya: «(a) …» escrita a mano; sin el punto final, que pone el «;»)
+    con_letra(k, t) = occursin(r"^\(\p{L}\)", t) ? t : "($(Char('a' + k - 1))) " * t
+    subleyendas = [con_letra(k, strip(replace(strip(convertir(ctx, s[1])), r"\s*<br>\s*|\s*\n\s*" => " ")))
+                   for (k, s) in enumerate(subs) if !isempty(strip(s[1]))]
+    append!(subleyendas, [replace(p, r"\s*\n\s*" => " ") for p in sueltas])
+    subleyendas = [replace(t, r"[\s.;,]+$" => "") for t in subleyendas]
+    isempty(subleyendas) || (leyenda = join(subleyendas, "; ") * (isempty(leyenda) ? "" : ". " * leyenda))
+    # (una figura de subfiguras sin leyenda pero con etiqueta, para que se pueda citar: «Figura 3»)
+    isempty(leyenda) && !isempty(subs) && !isempty(etq) && (leyenda = " ")
     pie = isempty(leyenda) ? "" : isempty(etq) ? leyenda : "Figura [$etq]: $leyenda"
     # (varias imágenes: una al lado de otra, y la leyenda en la última, que markdeep pone debajo)
-    return "\n\n" * join(["![$(k == length(rutas) ? pie : "")]($r)" for (k, r) in enumerate(rutas)], " ") * "\n\n"
+    return "\n\n" * delante * join(["![$(k == length(rutas) ? pie : "")]($r)" for (k, r) in enumerate(rutas)], " ") * "\n\n"
+end
+const TIKZ_RESERVADO = Regex(string(Char(0xe002), "TIKZ\\d+", Char(0xe003)))
+const TIKZ_NUMERO = Regex(string(Char(0xe002), "TIKZ(\\d+)", Char(0xe003)))
+
+"""
+Las imágenes de una subfigura o una minipage de ancho `f\\linewidth`, a esa escala: su `width=g\\linewidth` es, en la
+figura, f·g (dos imágenes al 48 % una al lado de otra, no al 100 % una debajo de otra); sin anchura, la de la subfigura.
+"""
+function a_escala(s, f = 1.0)
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i + 6 <= length(c) && String(c[i:i+6]) == "\\begin{"
+            e = entorno(c, i)
+            if e !== nothing
+                g = f; cuerpo = e[2]
+                if e[1] in ENTORNOS_SUBFIGURA
+                    m = match(r"^\s*(?:\[[^\]]*\]\s*)*\{\s*([0-9]*\.?[0-9]*)\s*\\(?:line|text|column)width\s*\}", cuerpo)
+                    m === nothing || (g = f * something(tryparse(Float64, isempty(m[1]) ? "1" : m[1]), 1.0))
+                end
+                print(out, "\\begin{$(e[1])}", a_escala(cuerpo, g), "\\end{$(e[1])}"); i = e[3]; continue
+            end
+        end
+        print(out, c[i]); i += 1
+    end
+    t = String(take!(out))
+    f == 1.0 && return t
+    redondo(x) = string(round(x; digits = 3))
+    return cambiar_comando(t, "includegraphics", 1, (op, args) -> begin
+        op === nothing && return "\\includegraphics[width=$(redondo(f))\\linewidth]{$(args[1])}"
+        m = match(r"width\s*=\s*([0-9]*\.?[0-9]*)\s*\\(?:line|text|column)width", op)
+        m === nothing && return nothing
+        h = something(tryparse(Float64, isempty(m[1]) ? "1" : m[1]), 1.0)
+        "\\includegraphics[" * replace(op, m.match => "width=$(redondo(f * h))\\linewidth") * "]{$(args[1])}"
+    end)
 end
 
-"Una tabla (tabular sencilla): filas por \\\\, celdas por &, sin reglas; con su leyenda y su etiqueta."
+"""
+Un texto partido por `sep` (un carácter, `&`, o `\\\\`, con su [espacio] opcional, cuando `sep == '\\\\'`) solo donde no está
+dentro de llaves: la `\\\\` de un \\makecell{a\\\\b} o un \\parbox{…}{…} no parte la fila, ni el `&` escapado la celda.
+"""
+function partir_fuera_de_llaves(s, sep)
+    c = collect(s); trozos = String[]; actual = IOBuffer(); nivel = 0; i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i < length(c)
+            if sep == '\\' && c[i+1] == '\\' && nivel == 0
+                push!(trozos, String(take!(actual))); i += 2
+                k = saltar_espacios(c, i)
+                if k <= length(c) && c[k] == '['
+                    g = grupo(c, k, '[', ']'); g === nothing || (i = g[2])
+                end
+                continue
+            end
+            print(actual, c[i], c[i+1]); i += 2; continue
+        end
+        c[i] == '{' && (nivel += 1)
+        c[i] == '}' && (nivel -= 1)
+        if c[i] == sep && nivel == 0 && sep != '\\'
+            push!(trozos, String(take!(actual))); i += 1; continue
+        end
+        print(actual, c[i]); i += 1
+    end
+    push!(trozos, String(take!(actual)))
+    return trozos
+end
+"Las filas de una tabla (sin las vacías)."
+filas_en(s) = [String(strip(f)) for f in partir_fuera_de_llaves(s, '\\') if !isempty(strip(f))]
+
+"""
+Las celdas de una fila, convertidas: \\multicolumn{n}{…}{x} → x y n-1 celdas vacías; \\makecell[…]{…}, \\parbox[…]{…}{…} y
+\\shortstack[…]{…}, su texto (sus `\\\\`, saltos de línea, <br>); el `|` escapado (sería el borde de una celda).
+"""
+function celdas_de(ctx, fila)
+    r = String[]
+    for x in partir_fuera_de_llaves(fila, '&')
+        n = 1
+        x = cambiar_comando(x, "multicolumn", 3, (op, a) -> (n = something(tryparse(Int, strip(a[1])), 1); a[3]); opcional = false)
+        x = cambiar_comando(x, "makecell", 1, (op, a) -> a[1])
+        x = cambiar_comando(x, "shortstack", 1, (op, a) -> a[1])
+        x = cambiar_comando(x, "parbox", 2, (op, a) -> a[2]; varios = true)
+        push!(r, strip(replace(convertir(ctx, x), r"\s*\n\s*" => " ", "|" => "\\|")))
+        append!(r, fill("", n - 1))
+    end
+    return r
+end
+
+"""
+La alineación de cada columna de una especificación de tabular («lccc», «@{}lll@{}», «|l|p{3cm}|», «*{3}{c}», «X»):
+"l", "c" o "r" (p, m, b y X, a la izquierda).
+"""
+function alineaciones(spec)
+    s = spec
+    for _ in 1:5                                  # (*{3}{c} → ccc, también anidados)
+        s = replace(s, r"\*\{(\d+)\}\{([^{}]*)\}" => m -> (x = match(r"\*\{(\d+)\}\{([^{}]*)\}", m); repeat(x[2], parse(Int, x[1]))))
+    end
+    s = replace(s, r"[@!<>]\{(?:[^{}]|\{[^{}]*\})*\}" => "", r"[pmb]\{[^}]*\}" => "l", r"[|\s]" => "")
+    return [ch == 'c' ? "c" : ch == 'r' ? "r" : "l" for ch in s if ch in ('l', 'c', 'r', 'X')]
+end
+
+"Una tabla (tabular): filas por \\\\, celdas por &, sin reglas; con su leyenda y su etiqueta."
 function tabla(ctx, base, cuerpo)
     leyenda, etq = "", ""
     m = match(r"\\caption\{((?:[^{}]|\{[^{}]*\})*)\}", cuerpo)
@@ -749,14 +959,36 @@ function tabla(ctx, base, cuerpo)
     t = match(r"\\begin\{(tabular\*?|tabularx|longtable)\}(?:\{[^}]*\})?\{((?:[^{}]|\{[^{}]*\})*)\}(.*?)\\end\{\1\}"s, cuerpo)
     filas_txt = t !== nothing ? t[3] : base in ("tabular", "tabularx", "longtable") ? replace(cuerpo, r"^\s*(\{[^}]*\})?\{((?:[^{}]|\{[^{}]*\})*)\}" => "") : nothing
     filas_txt === nothing && return convertir(ctx, cuerpo)
-    filas_txt = replace(filas_txt, r"\\(hline|toprule|midrule|bottomrule|cline\{[^}]*\}|cmidrule(\([^)]*\))?\{[^}]*\})" => "")
-    filas = [strip(f) for f in split(filas_txt, r"\\\\(\[[^\]]*\])?") if !isempty(strip(f))]
+    # (la cabecera: con booktabs, las filas de antes del primer \midrule —o \hline— que sigue a alguna fila; si no, la
+    # primera)
+    reglas = r"\\(hline|toprule|midrule|bottomrule|cline\{[^}]*\}|cmidrule(\([^)]*\))?\{[^}]*\})"
+    filas_txt = replace(filas_txt, r"^\s*\\(toprule|hline)" => "")
+    m_cab = match(r"\\(midrule|hline)", filas_txt)
+    n_cab = 1
+    if m_cab !== nothing
+        antes = filas_en(filas_txt[1:prevind(filas_txt, m_cab.offset)])
+        isempty(antes) || (n_cab = length(antes))
+    end
+    filas = filas_en(replace(filas_txt, reglas => ""))
     isempty(filas) && return ""
-    celdas = [[strip(replace(convertir(ctx, x), '\n' => ' ', "|" => "\\|")) for x in split(f, r"(?<!\\)&")] for f in filas]
-    celdas = [map(x -> replace(x, r"\\multicolumn\{\d+\}\{[^}]*\}\{(.*)\}" => s"\1"), f) for f in celdas]
+    celdas = [celdas_de(ctx, f) for f in filas]
     n = maximum(length.(celdas))
-    linea(f) = "| " * join([k <= length(f) ? f[k] : "" for k in 1:n], " | ") * " |"
-    out = [linea(celdas[1]); "|" * repeat("---|", n); linea.(celdas[2:end])]
+    completa(f) = [k <= length(f) ? f[k] : "" for k in 1:n]
+    # (una cabecera de varias filas, una sola: sus líneas, con <br>)
+    if 1 < n_cab < length(celdas)
+        cab = [join(filter(!isempty, [completa(f)[k] for f in celdas[1:n_cab]]), "<br>") for k in 1:n]
+        celdas = [[cab]; celdas[n_cab+1:end]]
+    end
+    linea(f) = "| " * join(completa(f), " | ") * " |"
+    # la línea de la cabecera, con la alineación de cada columna (la de \begin{tabular}{lcr}); apartada: el texto de
+    # alrededor pasa por `tipografia`, que hacía de «---» una raya, «|—|», y markdeep no veía la tabla
+    spec = t !== nothing ? t[2] : let e = match(r"^\s*(?:\{[^}]*\})?\{((?:[^{}]|\{[^{}]*\})*)\}", cuerpo)
+        e === nothing ? "" : e[1]                  # (un tabular suelto: su especificación, al principio del cuerpo)
+    end
+    alin = alineaciones(spec)
+    marca_col(a) = a == "c" ? ":-:" : a == "r" ? "--:" : a == "l" ? ":--" : "---"
+    sep = "|" * join([marca_col(get(alin, k, "")) * "|" for k in 1:n])
+    out = [linea(celdas[1]); apartar!(ctx, sep); linea.(celdas[2:end])]
     isempty(leyenda) || push!(out, isempty(etq) ? "[$leyenda]" : "[Tabla [$etq]: $leyenda]")
     return "\n\n" * join(out, "\n") * "\n\n"
 end
