@@ -8,6 +8,14 @@ No es un script único, y no debe serlo. Las herramientas hacen lo mecánico, pe
 autor: qué hacer con el código, qué imágenes son suyas, qué conceptos acepta, cuándo publicar. Cada paso se cierra con su
 visto bueno antes de pasar al siguiente.
 
+**Desde la web, paso a paso.** Este camino es también un proceso guiado.
+1. En «Mis códices», «＋ Crear un códice nuevo» con «A partir de un libro en LaTeX». Eso hace los pasos 1 y 2: crea el
+   códice, copia las fuentes a `LaTeX/` y las guarda en git.
+2. En su panel, «Herramientas» → «Migración desde LaTeX». Allí están todos los pasos de esta guía, cada uno con su
+   estado y sus botones: probar, importar, regenerar, comprobar las páginas y los enlaces a cada página del panel.
+
+Lo que sigue explica cada paso y da las órdenes, por si se prefiere la terminal.
+
 Todas las órdenes se lanzan desde la raíz del códice, salvo que se diga otra cosa. Las herramientas del sistema van
 siempre con `julia --project=Julia/Servidor herramientas/<carpeta>/<x>.jl`. Las órdenes concretas y sus opciones están
 en [`herramientas/README.md`](../README.md).

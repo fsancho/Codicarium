@@ -335,8 +335,27 @@ function crear(datos)
                           "practicas" => "Julia/Practicas", "proyectos" => "Julia/Proyectos", "ignorar" => "",
                           "git" => true, "ejemplo" => get(datos, "ejemplo", false) === true, "carpeta-existente" => false,
                           "sin-ejemplos" => false)
+    # «A partir de un libro en LaTeX»: sin ejemplos, y sus fuentes COPIADAS a LaTeX/ (herramientas/importar/migracion.jl)
+    latex = strip(string(get(datos, "latex", "")), [' ', '"', '\''])
+    if !isempty(latex)
+        (isabspath(latex) && isdir(latex)) ||
+            error("La carpeta de las fuentes en LaTeX tiene que existir y escribirse completa (p. ej. $(joinpath(homedir(), "Libros", "MiLibroLaTeX"))).")
+        any(f -> endswith(lowercase(f), ".tex"), (f for (_, _, fs) in walkdir(latex) for f in fs)) ||
+            error("En la carpeta de las fuentes no hay ningún .tex.")
+        lowercase(normalizar(latex)) == lowercase(normalizar(carpeta)) &&
+            error("El códice va en una carpeta NUEVA: las fuentes se copian a su LaTeX/, nunca se mueven.")
+        o["ejemplo"], o["sin-ejemplos"] = false, true
+    end
     salida = IOBuffer()
     destino = NuevoLibro.crear(o; io = salida)
+    if !isempty(latex)
+        # (el módulo de la migración, solo cuando hace falta: trae el importador)
+        isdefined(Main, :MigracionLatex) || Base.include(Main, joinpath(RAIZ, "herramientas", "importar", "migracion.jl"))
+        doc = Base.invokelatest(Main.MigracionLatex.preparar, destino, latex)
+        guardar_version(destino, "Las fuentes en LaTeX, tal cual (LaTeX/)")
+        println(salida, "5. Las fuentes en LaTeX, copiadas a LaTeX/ y guardadas en git (documento principal: $doc). " *
+                        "Sigue en el panel: «Herramientas» → «Migración desde LaTeX».")
+    end
     registrar!(destino)
     # (la carpeta de los códices nuevos: la última usada)
     r = leer_registro(); r["carpeta_libros"] = dirname(normalizar(destino)); guardar_registro(r)

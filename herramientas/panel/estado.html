@@ -580,7 +580,22 @@ function primerosPasos() {
     };
   }).catch(() => {});
 }
-primerosPasos();
+// ── LA MIGRACIÓN DESDE LATEX (herramientas/importar/migracion.jl): en un códice que se está migrando, en vez de los
+//    primeros pasos (que son para empezar de cero), una tarjeta con el paso en que va y el enlace a su página ──
+function migracionOPrimeros() {
+  api('migracion_resumen').then(m => {
+    if (m.error || !m.activa || m.terminada) { primerosPasos(); return; }
+    const p = m.pasos[m.actual] || m.pasos[m.pasos.length - 1];
+    const caja = $('primeros');
+    caja.style.display = '';
+    caja.innerHTML = `<div class="primeros"><div class="primeros-cab"><b>Migración desde LaTeX</b>
+      <span class="nota">${m.hechos} de ${m.total} pasos hechos</span></div>
+      <ol>${m.pasos.map((x, i) => `<li class="${x.hecho ? 'hecho' : x === p ? 'siguiente' : ''}"><span class="marca">${x.hecho ? '✓' : i}</span>
+        <a href="/migracion#p-${esc(x.id)}">${esc(x.titulo)}</a></li>`).join('')}</ol>
+      <div class="ahora">Ahora: <a href="/migracion#p-${esc(p.id)}"><b>${esc(p.titulo)}</b> →</a></div></div>`;
+  }).catch(primerosPasos);
+}
+migracionOPrimeros();
 
 function cargar() {
   return Promise.all([api('piezas_estado'), api('tareas')]).then(([r, tareas]) => {

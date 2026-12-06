@@ -410,6 +410,9 @@ function lanzar(id, parametros)
         e.fin = time()
         e.codigo = proceso.exitcode
         e.codigo == 0 && try apuntar_tras_tarea(id, e.inicio) catch err; @warn "no se ha podido apuntar la huella" err end
+        # (la comprobación de TODAS las páginas, para la migración desde LaTeX: con avisos o sin ellos)
+        id == "comprobar_paginas" && isempty(strip(string(get(parametros, "filtro", "")))) &&
+            try MigracionLatex.apuntar_comprobacion(RAIZ, e.codigo) catch err; @warn "no se ha podido apuntar la comprobación" err end
     end
     return e
 end
@@ -735,11 +738,20 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
           "publicacion/github_pages.jl", "publicacion/portal.jl",
           # (y la tarjeta «Primeros pasos» de la página «Estado»: el tutorial del primer día)
           "tutorial/primeros_pasos.jl",
-# (el importador de LaTeX: «LaTeX…» en «Escribir» y «＋ Importar de LaTeX…» en «Contenido»)
-"importar/latex.jl")
+# (el importador de LaTeX: «LaTeX…» en «Escribir» y «＋ Importar de LaTeX…» en «Contenido»; y la migración de un libro
+#  entero, paso a paso: la página «Migración desde LaTeX»)
+"importar/latex.jl", "importar/migracion.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 herramienta(f) = try f() catch e; error(sprint(showerror, e)) end
+"«Migración desde LaTeX»: los pasos y su estado (con lo que solo sabe el panel: piezas desfasadas, bandeja y git)."
+function estado_migracion()
+    E = estado()
+    piezas = try estado_piezas(E)["estados"] catch; nothing end
+    desfasadas = piezas === nothing ? nothing : count(((k, v),) -> !(k in ("git", "web")) && !(v["estado"] in ("aldia", "fuente")), piezas)
+    bandeja = try length(datos_bandeja()["elementos"]) catch; nothing end
+    return herramienta(() -> MigracionLatex.estado(RAIZ; desfasadas, bandeja, git_cambios = get(E["git"], "cambios", nothing)))
+end
 "«Contenido → ＋ Importar de LaTeX…»: el fichero (.tex o .zip, en base64) a una carpeta temporal y, de él, capítulos nuevos."
 function importar_latex(datos)
     nombre = basename(String(get(datos, "nombre", "documento.tex")))
@@ -861,6 +873,7 @@ const PAGINAS_PANEL = Dict("/" => "estado.html", "/index.html" => "estado.html",
                            "/itinerarios" => "itinerarios.html", "/autoevaluacion" => "autoevaluacion.html",
                            "/referencias" => "referencias.html", "/imagenes" => "imagenes.html",
                            "/presentacion" => "presentacion.html", "/escribir" => "escribir.html", "/acerca" => "acerca.html",
+                           "/migracion" => "migracion.html",
                            # (los nombres de antes de reordenar la barra, 30-11-2026: siguen valiendo)
                            "/herramientas" => "herramientas.html", "/revisar" => "revisar.html", "/indice" => "indice.html")
 # Los scripts comunes de las páginas (sin clave: no llevan datos)
@@ -960,6 +973,10 @@ function atender(req::HTTP.Request)
             z, d = joinpath(RAIZ, "publicar.zip"), joinpath(RAIZ, "publicar", Publicar.MARCA)
             return json(Dict("carpeta" => isfile(d) ? fecha(mtime(d)) : nothing, "zip" => isfile(z) ? fecha(mtime(z)) : nothing,
                              "zip_mb" => isfile(z) ? round(filesize(z) / 1e6; digits = 1) : 0))
+        elseif ruta == "/api/migracion" && req.method == "GET"    # «Migración desde LaTeX»: los pasos y su estado
+            return json(estado_migracion())
+        elseif ruta == "/api/migracion_resumen"                   # (la tarjeta de «Estado»: sin las piezas, que ya calcula ella)
+            return json(herramienta(() -> MigracionLatex.estado(RAIZ)))
         elseif ruta == "/api/latex" && req.method == "GET"        # cómo va la conversión de dibujos TikZ de una importación
     return json(ImportarLatex.ESTADO)
 elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya tiene un capítulo (su img/)
@@ -1016,6 +1033,10 @@ elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya
                                                                                      aplicar = get(datos, "aplicar", false) === true)) :
                         accion == "retirar" ? herramienta(() -> Capitulos.retirar(RAIZ, String(datos["carpeta"]))) :
                         error("acción desconocida: $accion"))
+        elseif ruta == "/api/migracion"                           # «Migración desde LaTeX»: confirmar un paso, probar, importar…
+            accion = String(get(datos, "accion", ""))
+            accion in ("probar", "importar", "regenerar") && activa() && error("hay una tarea en marcha: espera a que termine")
+            return json(herramienta(() -> MigracionLatex.editar(RAIZ, datos)))
         elseif ruta == "/api/latex"                               # de LaTeX: un trozo (el editor) o un documento (capítulos nuevos)
     accion = String(get(datos, "accion", ""))
     accion == "convertir" && return json(herramienta(() -> ImportarLatex.fragmento(RAIZ, String(datos["carpeta"]), String(datos["tex"]))))

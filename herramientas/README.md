@@ -199,6 +199,23 @@ El camino entero, de un libro en LaTeX a un códice publicado (crear el códice,
 portada y publicación), con las órdenes y lo aprendido con los primeros, está en
 [`importar/DE_LATEX_A_CODICE.md`](importar/DE_LATEX_A_CODICE.md). Aquí, el importador.
 
+**Como proceso guiado.** «Mis códices» → «＋ Crear un códice nuevo» → «A partir de un libro en LaTeX» crea el códice sin
+ejemplos, COPIA las fuentes a `LaTeX/` (el original no se toca), las excluye de la web y las guarda en git. Después, en
+el panel, «Herramientas» → «Migración desde LaTeX» (`/migracion`; en «Estado», mientras dura, una tarjeta en lugar de
+los primeros pasos) recorre los pasos de la guía. Cada paso se marca solo por lo que ya tiene el códice; los que son una
+decisión del autor se confirman. Lleva sus propias acciones:
+- el análisis de las fuentes: documento principal, clase, codificación, recuento, macros propias y ficheros que engañan;
+- las opciones del importador (documento, cómo dividir, prefijo, las macros de recuadro en `[importar] bloques`);
+- «Probar» (la conversión sin escribir nada, con su informe) e «Importar» (una sola vez);
+- «Regenerar», que reescribe los capítulos importados con el importador de ahora, aunque se hayan renombrado, y deja los
+  textos de antes en `_antiguos/`;
+- «Cerrar la regeneración», que es el primer arreglo a mano;
+- botones para las tareas que ya existían.
+
+La comprobación de TODAS las páginas se apunta sola al terminar. Por dentro, `importar/migracion.jl` y su registro en el
+códice, `herramientas/libro/migracion_latex.json`, que no se publica. Un códice que ya tenía `LaTeX/` puede empezar la
+migración desde la página.
+
 Para quien ya tiene apuntes o un libro en LaTeX: `herramientas/importar/latex.jl` lo convierte al markdeep de los códices.
 No pretende dejarlo perfecto, sino pasar lo gordo para repasarlo después en el editor; lo que no sabe convertir lo deja tal
 cual y lo dice en un informe. Convierte las secciones (ver «Dividir», abajo), los enunciados (theorem, lemma,

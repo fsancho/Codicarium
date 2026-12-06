@@ -84,6 +84,11 @@
       <div class="ayuda">Dónde se guarda el códice en tu ordenador (una carpeta nueva o vacía).</div></div>
     <div class="campo"><span></span><label style="padding:0"><input type="checkbox" id="c-ejemplo">
       Con el códice de ejemplo: dos capítulos ya escritos, para ver cómo se hace cada cosa (luego se cambian o se borran).</label></div>
+    <div class="campo"><span></span><label style="padding:0"><input type="checkbox" id="c-latex">
+      A partir de un libro en LaTeX: sus fuentes se copian al códice y su panel te guía, paso a paso, hasta publicarlo.</label></div>
+    <div class="campo" id="c-latex-campo" hidden><label for="c-latex-carpeta">Fuentes en LaTeX</label><input type="text" id="c-latex-carpeta" placeholder="C:\Users\…\MiLibroLaTeX">
+      <div class="ayuda">La carpeta con el .tex principal, sus capítulos e imágenes. Se COPIA a <code>LaTeX/</code> dentro del códice
+      (el original no se toca) y se guarda en git tal cual. El códice se crea sin ejemplos.</div></div>
     <div class="barra"><button id="c-ir">Crear el códice</button><button class="sec" id="c-cancelar">Cancelar</button></div>
     <div id="c-aviso"></div>
   </section>
@@ -272,12 +277,21 @@ function proponerCarpeta() {
   $('#c-carpeta').value = datos.carpeta_libros.replace(/[\\/]+$/, '') + sep + carpetaPara($('#c-titulo').value);
 }
 $('#c-titulo').addEventListener('input', proponerCarpeta);
+// (a partir de un LaTeX: la carpeta de sus fuentes; y sin el códice de ejemplo, que no van juntos)
+$('#c-latex').addEventListener('change', () => {
+  $('#c-latex-campo').hidden = !$('#c-latex').checked;
+  if ($('#c-latex').checked) { $('#c-ejemplo').checked = false; $('#c-latex-carpeta').focus(); }
+  $('#c-ejemplo').disabled = $('#c-latex').checked;
+});
 $('#c-carpeta').addEventListener('input', () => carpetaTocada = true);
 
 $('#c-ir').onclick = () => {
   const d = {titulo: $('#c-titulo').value.trim(), subtitulo: $('#c-subtitulo').value.trim(), autor: $('#c-autor').value.trim(),
-             carpeta: $('#c-carpeta').value.trim(), ejemplo: $('#c-ejemplo').checked};
+             carpeta: $('#c-carpeta').value.trim(), ejemplo: $('#c-ejemplo').checked,
+             latex: $('#c-latex').checked ? $('#c-latex-carpeta').value.trim() : ''};
   if (!d.titulo || !d.autor) { aviso('#c-aviso', 'error', 'Hace falta al menos el título y el autor.'); return; }
+  if ($('#c-latex').checked && !d.latex) { aviso('#c-aviso', 'error', 'Escribe la carpeta de las fuentes en LaTeX.'); return; }
+  if (d.latex) d.ejemplo = false;
   $('#c-ir').disabled = true;
   aviso('#c-aviso', 'info', 'Creando el códice… (unos segundos)');
   // (la ventana del panel, ya: si no, el navegador la bloquearía)

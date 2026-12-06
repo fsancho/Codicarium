@@ -18,12 +18,13 @@
     ['/configuracion', 'Configuración', 'libro.toml y tu llm.toml', 'configuracion'],
   ];
   const MENUS = [
-    ['Herramientas', 'Tareas, itinerarios, autoevaluación, referencias, imágenes', 'herramientas', [
+    ['Herramientas', 'Tareas, itinerarios, autoevaluación, referencias, imágenes, migración desde LaTeX', 'herramientas', [
       ['/tareas', 'Tareas', 'Cada tarea por separado, con sus datos; las páginas con bloques ejecutables; la documentación', 'tareas'],
       ['/itinerarios', 'Itinerarios', 'El catálogo de itinerarios y sus textos de enlace', 'itinerarios'],
       ['/autoevaluacion', 'Autoevaluación', 'Las preguntas de autoevaluación, capítulo a capítulo', 'autoevaluacion'],
       ['/referencias', 'Referencias', 'El registro de referencias: verificar, pegar BibTeX', 'referencias'],
       ['/imagenes', 'Imágenes', 'Los créditos de las imágenes', 'imagenes'],
+      ['/migracion', 'Migración desde LaTeX', 'De un libro en LaTeX a un códice publicado, paso a paso', 'migracion'],
     ]],
     ['Ayuda', 'Primeros pasos, presentación, tutorial, acerca de', 'ayuda', [
       ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado', 'primeros'],
@@ -52,6 +53,7 @@
     presentacion: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v3M8 21l4-2 4 2M2 4h20"/>',
     tutorial: '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>',
     acerca: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
+    migracion: '<path d="M4 4h7l3 3v13H4z"/><path d="M11 4v3h3"/><path d="M14 14h6M17.5 11.5L20 14l-2.5 2.5"/><path d="M7 11h4M7 14h4"/>',
     escribir: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3M4 20h16"/>',
   };
   const icono = id => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONOS[id] || ''}</svg>`;

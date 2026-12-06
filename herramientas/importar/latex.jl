@@ -1583,6 +1583,89 @@ function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo 
     end
 end
 
+"""
+    regenerar(raiz, fichero, carpetas; dividir = "capitulos", bloques = nothing, segundo_plano = false) -> {capitulos, informe}
+
+VUELVE A IMPORTAR un documento ya importado, con el importador corregido, SOBRE los capítulos que creó: `carpetas`, en el
+orden en que salieron (aunque se hayan renombrado después en «Contenido»). Es el paso «mejorar el importador y regenerar»
+de una migración (herramientas/importar/DE_LATEX_A_CODICE.md), mientras nadie haya editado los textos a mano. Cada texto
+anterior va a `_antiguos/Temas/<carpeta>/`; el título de la página (su línea «# …») se conserva; las imágenes se copian de
+nuevo y las nuevas entran en el registro; el índice, las carpetas y los demás registros no se tocan. Si el documento da
+ahora otro número de capítulos, no se toca nada.
+"""
+function regenerar(raiz, fichero, carpetas::AbstractVector; dividir = "capitulos", bloques = nothing, segundo_plano::Bool = false)
+    bloques = bloques !== nothing ? bloques : bloques_del_libro(raiz)
+    convertidos = String[]
+    tex, carpeta = leer_proyecto(fichero; convertidos)
+    capitulos, ctx = convertir_documento(tex; base = carpeta, dividir = String(dividir), bloques)
+    a = aviso_codificacion(convertidos); a === nothing || pushfirst!(ctx.avisos, a)
+    length(capitulos) == length(carpetas) ||
+        throw(ArgumentError("el documento da ahora $(length(capitulos)) capítulos y se importaron $(length(carpetas)): " *
+                            "no se puede regenerar sobre ellos (retíralos en «Contenido» e impórtalo de nuevo)"))
+    for c in carpetas
+        isfile(joinpath(raiz, "Temas", c, "index.html")) || throw(ArgumentError("no existe el capítulo Temas/$c"))
+    end
+    nombres = Dict{Int, String}(cap.id => String(carpetas[k]) for (k, cap) in enumerate(capitulos))
+    if !isempty(ctx.citas)
+        bib = Dict{String, Tuple{String, Dict{String, String}}}()
+        for b in [joinpath(d, f) for (d, _, fs) in walkdir(carpeta) for f in fs if endswith(lowercase(f), ".bib")]
+            merge!(bib, leer_bib(read(b, String)))
+        end
+        bib_al_registro!(raiz, ctx, bib)
+    end
+    terminos_al_registro!(raiz, ctx, nombres)
+    hechos, dibujos = Any[], Tuple{String, String}[]
+    for cap in capitulos
+        c = nombres[cap.id]
+        dir = joinpath(raiz, "Temas", c)
+        pagina = joinpath(dir, "index.html")
+        antes = read(pagina, String)
+        m = match(r"^# .*$"m, antes)
+        titulo = m === nothing ? "# " * cap.titulo : String(m.match)
+        cp(pagina, Capitulos.en_antiguos(raiz, joinpath("Temas", c, "index.html")))
+        md = enlazar(cap.texto, nombres)
+        img = joinpath(dir, "img")
+        usadas = unique(f -> f["nombre"], [f for f in ctx.figuras if get(f, "pieza", string(cap.id)) == string(cap.id) &&
+                                                                   occursin("img/" * f["nombre"], md)])
+        isempty(usadas) || mkpath(img)
+        foreach(f -> cp(f["origen"], joinpath(img, f["nombre"]); force = true), usadas)
+        isempty(usadas) || registrar_imagenes!(raiz, c, [joinpath(img, f["nombre"]) for f in usadas])
+        mios = [(x["codigo"], joinpath(img, x["nombre"] * ".svg")) for x in ctx.tikz if occursin("img/" * x["nombre"] * ".svg", md)]
+        append!(dibujos, mios)
+        isempty(mios) || registrar_imagenes!(raiz, c, last.(mios); tikz = true)
+        refs = occursin(r"[\[{]@", md) ? "\n\n## Referencias\n\n<div class=\"referencias\" data-lecturas=\"\"></div>\n" : "\n"
+        escribir_texto(pagina * ".tmp", Capitulos.cabecera(raiz) * "\n" * titulo * "\n\n" * md * refs)
+        reemplazar_fichero(pagina * ".tmp", pagina)
+        push!(hechos, objeto("carpeta" => c, "titulo" => cap.titulo))
+    end
+    push!(ctx.avisos, "Textos regenerados sobre los $(length(hechos)) capítulos; los anteriores, en _antiguos/Temas/<carpeta>/.")
+    if segundo_plano && !isempty(dibujos)
+        tikz_en_segundo_plano(dibujos, ctx.bibliotecas_tikz, ctx.preambulo_tikz, [h["carpeta"] for h in hechos])
+        push!(ctx.avisos, "$(length(dibujos)) dibujos TikZ: se están convirtiendo a SVG en segundo plano.")
+    else
+        aviso_tikz!(ctx, hacer_tikz(dibujos, ctx.bibliotecas_tikz, ctx.preambulo_tikz), length(dibujos))
+    end
+    return objeto("ok" => true, "capitulos" => hechos, "informe" => informe(ctx), "dibujos" => length(dibujos))
+end
+
+"""
+    probar(fichero; dividir = "capitulos", bloques = Dict()) -> {capitulos: [{titulo, numerado, parte, lineas}], informe}
+
+La conversión SIN escribir nada (como `latex.jl documento.tex` sin `--importar`), para el paso «Probar el importador» de
+una migración: qué capítulos saldrían y el informe de lo que no ha sabido convertir.
+"""
+function probar(fichero; dividir = "capitulos", bloques = Dict{String, String}())
+    convertidos = String[]
+    tex, carpeta = leer_proyecto(fichero; convertidos)
+    caps, ctx = convertir_documento(tex; base = carpeta, dividir = String(dividir), bloques)
+    a = aviso_codificacion(convertidos); a === nothing || pushfirst!(ctx.avisos, a)
+    isempty(ctx.terminos) || push!(ctx.avisos, "$(length(unique(last.(ctx.terminos)))) términos distintos del índice (\\index); " *
+                                               "al importar, se apuntan en Mapa/terminos_importados.json.")
+    return objeto("capitulos" => [objeto("titulo" => c.titulo, "numerado" => c.numerado, "parte" => c.parte,
+                                         "lineas" => count(==('\n'), c.texto) + 1) for c in caps],
+                  "informe" => informe(ctx))
+end
+
 end # module
 
 if abspath(PROGRAM_FILE) == (@__FILE__)

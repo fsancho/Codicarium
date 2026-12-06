@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migración desde LaTeX</title>
+<style>
+  /* MIGRACIÓN DESDE LATEX (menú «Herramientas»): de un libro en LaTeX a un códice publicado, paso a paso
+     (herramientas/importar/migracion.jl; la guía, herramientas/importar/DE_LATEX_A_CODICE.md). Cada paso se marca solo
+     por lo que ya tiene el códice; los que son una decisión del autor, se confirman. */
+  :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --ok: #2e7d32; --gris: #777; --borde: #e1e3e8;
+          --rojo: #c0392b; --ambar: #b7791f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header .sub { color: #888; font-size: .9em; }
+  a { color: var(--enlace); }
+  main { max-width: 980px; margin: 0 auto; padding: 1em 1.2em 16em; }
+  .meta, .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .86em; background: #f5f7fa; padding: 0 .25em; border-radius: 3px; }
+  button { font-family: inherit; font-size: .88em; padding: .3em .8em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #2a4e78; border-color: #2a4e78; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.sec:hover:not(:disabled) { background: rgba(29, 58, 95, .07); }
+  button:disabled { opacity: .45; cursor: default; }
+  a.boton { display: inline-block; font-size: .88em; padding: .3em .8em; border: 1px solid var(--acento-suave); border-radius: 4px;
+            text-decoration: none; color: var(--acento); }
+  a.boton:hover { background: rgba(29, 58, 95, .07); }
+  input[type=text], select { font-family: inherit; font-size: .9em; padding: .25em .4em; border: 1px solid #ccc; border-radius: 3px; }
+
+  /* la cinta de pasos */
+  .cinta { list-style: none; padding: 0; margin: .8em 0 1.2em; display: flex; flex-wrap: wrap; gap: .35em; }
+  .cinta li a { display: flex; align-items: center; gap: .35em; font-size: .85em; padding: .2em .65em .2em .25em; border-radius: 14px;
+                border: 1px solid var(--borde); color: #445; text-decoration: none; }
+  .cinta .marca { display: inline-block; width: 1.45em; height: 1.45em; line-height: 1.45em; text-align: center; border-radius: 50%;
+                  background: #e6eaf0; font-size: .85em; }
+  .cinta li.hecho .marca { background: var(--ok); color: #fff; }
+  .cinta li.hecho a { color: #6a7; }
+  .cinta li.actual a { border-color: var(--acento); color: var(--acento); font-weight: bold; }
+  .cinta li.actual .marca { background: var(--acento); color: #fff; }
+
+  /* cada paso */
+  .paso { border: 1px solid var(--borde); border-left: 4px solid var(--borde); border-radius: 6px; margin: .7em 0; background: #fff; }
+  .paso.hecho { border-left-color: var(--ok); }
+  .paso.actual { border-left-color: var(--acento); box-shadow: 0 1px 6px rgba(29, 58, 95, .12); }
+  .paso > summary { cursor: pointer; padding: .55em .9em; display: flex; align-items: baseline; gap: .7em; list-style: none; }
+  .paso > summary::-webkit-details-marker { display: none; }
+  .paso > summary .num { font-family: 'Playfair Display', Georgia, serif; color: var(--acento); font-size: 1.25em; min-width: 1.4em; }
+  .paso > summary .tit { font-size: 1.05em; color: var(--acento); flex: 1; }
+  .paso > summary .est { font-size: .82em; }
+  .paso.hecho > summary .tit { color: #4b6b4f; }
+  .paso .cuerpo { padding: 0 .9em .8em 3em; }
+  .paso .que { margin: .1em 0 .6em; color: #444; font-size: .95em; line-height: 1.45; }
+  ul.comp { list-style: none; padding: 0; margin: .3em 0 .7em; font-size: .92em; }
+  ul.comp li { display: flex; gap: .5em; margin: .2em 0; }
+  ul.comp li .i { flex: none; width: 1.2em; text-align: center; }
+  ul.comp li.ok .i { color: var(--ok); } ul.comp li.falta .i { color: var(--rojo); } ul.comp li.aviso .i { color: var(--ambar); }
+  ul.comp li.info .i { color: var(--gris); } ul.comp li.info { color: #555; }
+  .botones { display: flex; flex-wrap: wrap; gap: .45em; align-items: center; margin: .4em 0; }
+  .confirma { margin: .6em 0 .1em; font-size: .92em; display: flex; align-items: center; gap: .4em; }
+  .confirma .cuando { color: var(--gris); font-size: .88em; }
+  .ok { color: var(--ok); } .mal { color: var(--ambar); } .muy-mal { color: var(--rojo); }
+
+  /* el análisis de las fuentes, las opciones y los informes */
+  table.datos { border-collapse: collapse; font-size: .88em; margin: .3em 0 .6em; }
+  table.datos td { padding: .15em .8em .15em 0; vertical-align: top; }
+  table.datos td:first-child { color: var(--gris); white-space: nowrap; }
+  .opciones { display: grid; grid-template-columns: max-content 1fr; gap: .35em .8em; align-items: center; font-size: .92em;
+              background: #f7f9fc; border-radius: 6px; padding: .6em .8em; margin: .4em 0 .6em; }
+  .opciones .ayuda { grid-column: 2; font-size: .82em; color: var(--gris); margin-top: -.2em; }
+  .informe { background: #fbfbf7; border: 1px solid #ece9da; border-radius: 6px; padding: .4em .8em; font-size: .88em; margin: .4em 0; }
+  .informe ul { margin: .3em 0; padding-left: 1.2em; }
+  .informe ol { margin: .3em 0; padding-left: 2em; columns: 2; column-gap: 3.5em; }
+  .informe ol li { break-inside: avoid; }
+  .aviso-caja { padding: .5em .8em; border-radius: 6px; margin: .6em 0; font-size: .92em; }
+  .aviso-caja.error { background: #fbeaea; color: #8a2a20; }
+  .aviso-caja.info { background: #eef3f9; color: #1d3a5f; }
+  .aviso-caja.ok { background: #eaf5ec; color: #23502a; }
+  .inicio { border: 1px solid #cfdcec; background: #f4f8fd; border-radius: 8px; padding: .8em 1.1em; }
+
+  #consola { position: fixed; left: 0; right: 0; bottom: 0; height: 11em; background: #1e1e1e; color: #ddd; display: none;
+             flex-direction: column; box-shadow: 0 -4px 14px rgba(0,0,0,.25); }
+  #consola.vista { display: flex; }
+  #consola .barra { display: flex; align-items: center; gap: 1em; padding: .35em 1em; background: #2c2c2c; font-size: .85em; }
+  #consola .barra .titulo { flex: 1; }
+  #consola pre { margin: 0; padding: .5em 1em; overflow: auto; flex: 1; font-size: 12.5px; line-height: 1.35; white-space: pre-wrap; }
+  #consola.grande { height: 60vh; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Migración desde LaTeX</h1>
+  <span class="sub" id="sub"></span>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <p class="meta">De un libro escrito en LaTeX a un códice publicado, paso a paso. Cada paso se marca solo por lo que ya tiene
+  el códice; los que son una decisión tuya, los confirmas tú. No es un proceso automático, ni debe serlo: las herramientas
+  hacen lo mecánico y tú decides. La guía completa, con las órdenes de cada paso:
+  <a href="#" onclick="abrir('herramientas/importar/DE_LATEX_A_CODICE.md'); return false">De un libro en LaTeX a un códice</a>.</p>
+  <div id="aviso"></div>
+  <div id="contenido"><p class="meta">Cargando…</p></div>
+</main>
+
+<div id="consola">
+  <div class="barra">
+    <span class="titulo" id="consola-titulo"></span>
+    <span id="consola-tiempo"></span>
+    <button id="detener" class="sec" disabled>■ Detener</button>
+    <button id="agrandar" class="sec">↕</button>
+    <button id="cerrar-consola" class="sec">✕</button>
+  </div>
+  <pre id="salida"></pre>
+</div>
+
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const $ = s => document.querySelector(s);
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+    {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)})
+  .then(r => r.json()).then(d => { if (d && d.error) throw new Error(d.error); return d; });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const ICONO = {ok: '✓', falta: '✗', aviso: '⚠', info: 'ℹ'};
+let M = null, abiertos = new Set(), ultimo = {}, desde = 0, sondeo = null, tikz = null;
+
+function aviso(tipo, html) { $('#aviso').innerHTML = html ? `<div class="aviso-caja ${tipo}">${html}</div>` : ''; }
+function abrir(ruta) { api('abrir', {ruta, con: 'code'}).catch(e => aviso('error', esc(e.message))); }
+
+// ── Pintar ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+function pintar() {
+  const c = $('#contenido');
+  if (!M.activa) {
+    c.innerHTML = `<div class="inicio">` + (M.latex
+      ? `<p>Este códice tiene sus fuentes en <code>LaTeX/</code>, pero la migración no se ha empezado aquí.</p>
+         <p><button onclick="orden({accion: 'empezar'})">Empezar la migración</button></p>
+         <p class="nota">Se crea su registro (<code>herramientas/libro/migracion_latex.json</code>) y desde entonces esta página
+         lleva la cuenta de los pasos. Si el códice ya se migró antes, verás qué está hecho y qué no.</p>`
+      : `<p>Para migrar un libro en LaTeX, lo más cómodo es crear el códice desde <b>Mis códices</b> con «A partir de un libro
+         en LaTeX»: copia las fuentes a <code>LaTeX/</code>, las guarda en git y abre esta página.</p>
+         <p>En un códice que ya existe, copia las fuentes a una carpeta <code>LaTeX/</code> en su raíz, guárdalas en git tal
+         cual y vuelve aquí.</p>`) + `</div>`;
+    $('#sub').textContent = '';
+    return;
+  }
+  $('#sub').textContent = M.terminada ? `terminada el ${M.terminada}` : `${M.hechos} de ${M.total} pasos hechos`;
+  if (!abiertos.size) abiertos.add(M.pasos[M.actual] ? M.pasos[M.actual].id : '');
+  const cinta = `<ol class="cinta">` + M.pasos.map((p, k) =>
+    `<li class="${p.hecho ? 'hecho' : ''} ${k === M.actual ? 'actual' : ''}"><a href="#p-${p.id}" onclick="desplegar('${p.id}')">` +
+    `<span class="marca">${p.hecho ? '✓' : k}</span>${esc(p.titulo)}</a></li>`).join('') + `</ol>`;
+  c.innerHTML = (M.terminada ? `<div class="aviso-caja ok">La migración está terminada. Lo que queda es mantener el códice
+    desde «Estado» y «Revisiones».</div>` : '') + cinta + M.pasos.map((p, k) => pintarPaso(p, k)).join('');
+  c.querySelectorAll('details.paso').forEach(d => d.addEventListener('toggle', () =>
+    d.open ? abiertos.add(d.dataset.id) : abiertos.delete(d.dataset.id)));
+}
+
+function pintarPaso(p, k) {
+  const est = p.hecho ? '<span class="ok">✓ hecho</span>' :
+    p.comprobaciones.some(x => x.estado === 'falta') ? '<span class="meta">por hacer</span>' :
+    p.confirmar && !p.confirmado ? '<span class="mal">falta tu confirmación</span>' : '';
+  const comp = p.comprobaciones.length ? `<ul class="comp">` + p.comprobaciones.map(x =>
+    `<li class="${x.estado}"><span class="i">${ICONO[x.estado] || '·'}</span><span>${esc(x.texto)}</span></li>`).join('') + `</ul>` : '';
+  const acc = p.acciones.map(a =>
+    a.tipo === 'enlace' ? `<a class="boton" href="${esc(a.href)}">${esc(a.rotulo)}</a>` :
+    a.tipo === 'tarea' ? `<button onclick="tarea('${a.id}')">▶ ${esc(a.rotulo)}</button>` :
+    `<button onclick="accion('${a.accion}', '${p.id}')" data-aviso="${esc(a.aviso)}" id="a-${a.accion}">${esc(a.rotulo)}</button>`).join('');
+  const conf = p.confirmar ? `<label class="confirma"><input type="checkbox" ${p.confirmado ? 'checked' : ''}
+      onchange="confirmar('${p.id}', this)"> ${esc(p.confirmar)}
+      ${p.confirmado ? `<span class="cuando">(${esc(p.confirmado)})</span>` : ''}</label>` : '';
+  return `<details class="paso ${p.hecho ? 'hecho' : ''} ${k === M.actual ? 'actual' : ''}" id="p-${p.id}" data-id="${p.id}" ${abiertos.has(p.id) ? 'open' : ''}>
+    <summary><span class="num">${k}</span><span class="tit">${esc(p.titulo)}</span><span class="est">${est}</span></summary>
+    <div class="cuerpo"><p class="que">${esc(p.que)}</p>${extra(p)}${comp}
+      ${acc ? `<div class="botones">${acc}</div>` : ''}${resultado(p.id)}${conf}</div></details>`;
+}
+
+// Lo propio de algunos pasos: el análisis de las fuentes (0), las opciones y la última prueba (3)
+function extra(p) {
+  const A = M.analisis, R = M.registro;
+  if (p.id === 'fuentes' && A && A.documento) {
+    const cu = A.cuentas || {};
+    return `<table class="datos">
+      <tr><td>Documento principal</td><td><code>${esc(A.documento)}</code> (${A.texs.length} .tex en LaTeX/, ${A.ficheros} ficheros)</td></tr>
+      <tr><td>Clase</td><td>${esc(A.clase || '—')}${A.clase && /tufte/.test(A.clase) ? ' <span class="meta">(notas y figuras al margen)</span>' : ''}</td></tr>
+      <tr><td>Codificación</td><td>${A.inputenc ? 'inputenc: ' + esc(A.inputenc) : '—'}${A.no_utf8 ? ` · <span class="mal">${A.no_utf8} ficheros no están en UTF-8</span> (el importador los lee como latin1/latin9)` : ' · UTF-8'}</td></tr>
+      <tr><td>Recuento</td><td>${Object.entries(cu).filter(([, v]) => v).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ')}</td></tr>
+      <tr><td>Imágenes</td><td>${A.imagenes}${A.bib.length ? ` · bibliografía: ${A.bib.map(esc).join(', ')}` : ' · sin .bib'}</td></tr>
+      <tr><td>Macros propias</td><td>${A.macros.length ? A.macros.map(m => '<code>\\' + esc(m) + '</code>').join(' ') : '—'}
+        ${A.entornos.length ? ' · entornos: ' + A.entornos.map(m => '<code>' + esc(m) + '</code>').join(' ') : ''}
+        <div class="meta">Las de RECUADRO (una actividad, un aviso) se importan como bloques: lo dices en el paso 3.</div></td></tr>
+    </table>`;
+  }
+  if (p.id === 'probar' && A) {
+    const bloques = Object.entries(R.bloques || {}).map(([k, v]) => `${k}=${v}`).join(', ');
+    const pr = R.prueba;
+    return `<div class="opciones">
+      <label for="o-doc">Documento</label><select id="o-doc">${A.texs.map(t => `<option ${t === R.documento ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+      <label for="o-div">Un capítulo por</label><select id="o-div">${[['capitulos', '\\chapter'], ['secciones', '\\section (cada \\chapter, una parte)'], ['no', 'todo en uno']]
+        .map(([v, t]) => `<option value="${v}" ${v === R.dividir ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+      ${A.dividir_propuesto && A.dividir_propuesto !== R.dividir ? `<div class="ayuda mal">Por lo que tiene el documento, quizá mejor «${A.dividir_propuesto === 'capitulos' ? '\\chapter' : '\\section'}».</div>` : ''}
+      <label for="o-pre">Prefijo de las carpetas</label><input type="text" id="o-pre" value="${esc(R.prefijo)}" placeholder="(ninguno; p. ej. T1_)" size="12">
+      <label for="o-blo">Macros de recuadro</label><input type="text" id="o-blo" value="${esc(bloques)}" placeholder="act=actividad, aviso=warn">
+      <div class="ayuda">macro=tipo de bloque, separados por comas: <code>\\act{…}</code> → <code>!!!actividad:#</code> («Actividad 3»). Su estilo, en <code>md/libro/</code>.</div>
+      <span></span><span><button class="sec" onclick="guardarOpciones()">Guardar las opciones</button></span>
+    </div>` + (pr ? `<div class="informe"><b>Última prueba</b> (${esc(pr.fecha)}): ${pr.capitulos} capítulos
+      <ol>${(pr.titulos || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      <b>Informe</b>${pr.informe.length ? `<ul>${pr.informe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ' <span class="ok">sin avisos</span>'}
+      <div class="meta">Lo general, en el importador (<code>herramientas/importar/latex.jl</code>, en el repositorio del sistema);
+      lo propio del libro, con estas opciones. Y otra prueba.</div></div>` : '');
+  }
+  return '';
+}
+
+// El resultado de la última orden de un paso (importar, regenerar…), mientras no se recargue la página
+function resultado(id) {
+  const r = ultimo[id];
+  if (!r) return '';
+  if (r.informe) return `<div class="informe"><b>${r.capitulos ? r.capitulos.length + ' capítulos' : 'Hecho'}</b>` +
+    (r.informe.length ? `<ul>${r.informe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + `</div>`;
+  return '';
+}
+
+function desplegar(id) { abiertos.add(id); const d = document.getElementById('p-' + id); if (d) d.open = true; }
+
+// ── Órdenes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+function cargar() {
+  return api('migracion').then(m => { M = m; pintar(); vigilarTikz(); }).catch(e => aviso('error', esc(e.message)));
+}
+function orden(datos) {
+  aviso();
+  return api('migracion', datos).then(r => { cargar(); return r; }).catch(e => { aviso('error', esc(e.message)); cargar(); });
+}
+// (dar la migración por terminada con pasos sin hacer: se puede, pero se pregunta)
+function confirmar(paso, caja) {
+  const quedan = M.pasos.filter(p => !p.hecho && p.id !== 'cerrar').map(p => p.numero);
+  if (caja.checked && paso === 'cerrar' && quedan.length &&
+      !confirm(`Quedan pasos sin hacer (${quedan.join(', ')}). ¿Dar la migración por terminada de todos modos?`)) {
+    caja.checked = false; return;
+  }
+  orden({accion: caja.checked ? 'confirmar' : 'desconfirmar', paso});
+}
+function guardarOpciones() {
+  return orden({accion: 'opciones', documento: $('#o-doc').value, dividir: $('#o-div').value, prefijo: $('#o-pre').value,
+                bloques: $('#o-blo').value}).then(r => { if (r) aviso('ok', 'Opciones guardadas.'); });
+}
+const EN_CURSO = {probar: 'Probando el importador… (unos segundos)', importar: 'Importando el libro… (puede tardar un poco)',
+                  regenerar: 'Regenerando los textos…'};
+function accion(a, paso) {
+  const b = document.getElementById('a-' + a);
+  if (b && b.dataset.aviso && !confirm(b.dataset.aviso)) return;
+  const antes = a === 'probar' && $('#o-doc') ? guardarOpciones() : Promise.resolve(true);
+  antes.then(() => {
+    document.querySelectorAll('.botones button').forEach(x => x.disabled = true);
+    if (EN_CURSO[a]) aviso('info', EN_CURSO[a]);
+    return api('migracion', {accion: a});
+  }).then(r => {
+    if (!r) return;
+    if (r.informe || r.prueba) ultimo[paso] = r.prueba ? null : r;
+    aviso('ok', a === 'probar' ? 'Prueba hecha: su informe, en el paso 3.' :
+      a === 'importar' ? 'Libro importado. Ahora, en «Contenido», nombres cortos para las carpetas y los capítulos en partes.' :
+      a === 'regenerar' ? 'Textos regenerados. Comprueba las páginas otra vez (paso 5).' : 'Hecho.');
+    desplegar(paso);
+    return cargar();
+  }).catch(e => { aviso('error', esc(e.message)); cargar(); });
+}
+
+// Las tareas del panel (la misma ejecución que la página «Tareas»), con su salida abajo
+function tarea(id) {
+  aviso();
+  api('ejecutar', {id, parametros: {}}).then(() => { desde = 0; $('#salida').textContent = ''; seguir(); })
+    .catch(e => aviso('error', esc(e.message)));
+}
+function seguir() {
+  clearTimeout(sondeo);
+  api('salida?desde=' + desde).then(r => {
+    if (!r.tarea) return;
+    $('#consola').classList.add('vista');
+    const pre = $('#salida');
+    const abajo = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 10;
+    pre.textContent += r.texto;
+    if (abajo) pre.scrollTop = pre.scrollHeight;
+    desde = r.desde;
+    $('#consola-titulo').textContent = (r.activa ? '⏳ ' : r.codigo === 0 ? '✓ ' : '✗ ') + r.titulo +
+      (r.activa ? '' : r.codigo === 0 ? ' — terminada' : ` — terminada (código ${r.codigo})`);
+    $('#consola-tiempo').textContent = r.segundos + ' s';
+    $('#detener').disabled = !r.activa;
+    if (r.activa) sondeo = setTimeout(seguir, 800); else cargar();
+  });
+}
+// (los dibujos TikZ de una importación se convierten en segundo plano: mientras, se vuelve a mirar)
+function vigilarTikz() {
+  clearTimeout(tikz);
+  if (M && M.tikz && M.tikz.en_marcha) tikz = setTimeout(cargar, 4000);
+}
+$('#detener').onclick = () => api('detener', {});
+$('#agrandar').onclick = () => $('#consola').classList.toggle('grande');
+$('#cerrar-consola').onclick = () => $('#consola').classList.remove('vista');
+
+cargar().then(() => {
+  const h = location.hash.replace(/^#p-/, '');
+  if (h && M && M.pasos && M.pasos.some(p => p.id === h)) { desplegar(h); document.getElementById('p-' + h).scrollIntoView(); }
+});
+</script>
+</body>
+</html>
