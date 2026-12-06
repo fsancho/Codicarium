@@ -364,6 +364,19 @@ const RE_QUITAR = Regex(raw"\\(" * join(QUITAR, "|") * raw")(?![A-Za-z])[ \t]*")
 "Quita los comentarios (% sin escapar hasta el fin de línea)."
 sin_comentarios(s) = replace(s, r"(?<!\\)%[^\n]*" => "")
 
+"""
+Un código sin la sangría que comparten todas sus líneas (la del entorno en el .tex: un minted dentro de un ejemplo,
+con cuatro espacios delante de cada línea) y sin las líneas en blanco del principio y del final.
+"""
+function sin_sangria(codigo)
+    lineas = split(replace(codigo, "\r\n" => "\n"), '\n')
+    while !isempty(lineas) && isempty(strip(first(lineas))); popfirst!(lineas); end
+    while !isempty(lineas) && isempty(strip(last(lineas))); pop!(lineas); end
+    isempty(lineas) && return ""
+    n = minimum(length(l) - length(lstrip(l)) for l in lineas if !isempty(strip(l)))
+    return join([isempty(strip(l)) ? "" : rstrip(l[nextind(l, 0, n + 1):end]) for l in lineas], "\n")
+end
+
 "Aparta el código literal (verbatim, lstlisting, minted, \\verb) antes de tocar nada más."
 function apartar_codigo!(ctx, s)
     s = replace(s, r"\\begin\{(verbatim|Verbatim|lstlisting|minted)\}(\[[^\]]*\])?(\{[^}]*\})?(.*?)\\end\{\1\}"s => m -> begin
@@ -371,7 +384,7 @@ function apartar_codigo!(ctx, s)
             leng = x[3] !== nothing ? strip(x[3], ['{', '}']) :
                    x[2] !== nothing && occursin(r"language\s*=\s*(\w+)", x[2]) ? match(r"language\s*=\s*(\w+)", x[2])[1] : "none"
             leng = lowercase(leng) == "julia" ? "Julia" : lowercase(leng)
-            "\n\n" * apartar!(ctx, "~~~~ $leng\n" * strip(x[4], '\n') * "\n~~~~") * "\n\n"
+            "\n\n" * apartar!(ctx, "~~~~ $leng\n" * sin_sangria(x[4]) * "\n~~~~") * "\n\n"
         end)
     s = replace(s, r"\\verb\*?(.)(.*?)\1" => m -> (x = match(r"\\verb\*?(.)(.*?)\1", m); apartar!(ctx, "`" * x[2] * "`")))
     return s
