@@ -69,7 +69,8 @@ end
 # ── NUEVO ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 """
 Crea un capítulo: {titulo, carpeta (opcional: se propone), descripcion, parte (su número en el índice, desde 0),
-numerado (opcional: false, sin número en el índice, como un prólogo)}. Devuelve {carpeta}.
+numerado (opcional: false, sin número en el índice, como un prólogo), letra (opcional: "A", un apéndice)}. Devuelve
+{carpeta}.
 """
 function nuevo(raiz, datos)
     titulo = String(strip(texto_python(get(datos, "titulo", ""))))
@@ -89,9 +90,12 @@ function nuevo(raiz, datos)
             "## Referencias\n\n<div class=\"referencias\" data-lecturas=\"\"></div>\n"
     mkpath(temas(raiz, c))
     escribir_texto(joinpath(temas(raiz, c), "index.html"), texto)
-    push!(partes[i + 1]["capitulos"], objeto("carpeta" => c, "titulo" => titulo,
-                                             "descripcion" => String(strip(texto_python(get(datos, "descripcion", "")))),
-                                             "numerado" => get(datos, "numerado", true) != false))
+    cap = objeto("carpeta" => c, "titulo" => titulo,
+                 "descripcion" => String(strip(texto_python(get(datos, "descripcion", "")))),
+                 "numerado" => get(datos, "numerado", true) != false)
+    letra = String(strip(texto_python(something(get(datos, "letra", ""), ""))))
+    isempty(letra) || (cap["letra"] = letra)
+    push!(partes[i + 1]["capitulos"], cap)
     Indice.guardar(raiz, indice)
     return objeto("ok" => true, "carpeta" => c)
 end

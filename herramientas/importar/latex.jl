@@ -30,6 +30,7 @@ Qué convierte:
   · \index → fuera del texto, y sus términos, por capítulo, a Mapa/terminos_importados.json (semilla del mapa de
     conceptos; no se publica);
   · \chapter* → capítulo sin número en el índice (como lo de antes del primer \chapter);
+  · \part → una parte del índice con los capítulos que la siguen; tras \appendix, los capítulos son apéndices (A, B…);
   · \textbf, \emph, \texttt, \href, \url…, los acentos y las comillas de LaTeX, y las macros simples de \newcommand;
   · los .tex que no están en UTF-8 se leen como latin1 (o latin9, si lo declara su inputenc).
 
@@ -232,9 +233,16 @@ function macros(texto; con_def = true)
             m[x[1]] = (n, args[1])
         end
     end
-    con_def && for x in eachmatch(r"\\def\\([A-Za-z]+)\s*\{", texto)
-        i = length(collect(texto[1:prevind(texto, x.offset + ncodeunits(x.match) - 1)])) + 1
-        g = grupo(c, i); g === nothing || (m[x[1]] = (0, g[1]))
+    if con_def
+        # (las macros que definen otras, \newcommand{\setTitle}[1]{\def\tfmTitle{#1}}: sus llamadas, \setTitle{…},
+        # expandidas, dan los \def de verdad; el \def de su cuerpo, con #1, no es una macro)
+        definidoras = Dict(k => v for (k, v) in m if occursin(r"\\[gex]?def\\[A-Za-z]", v[2]))
+        texto_d = isempty(definidoras) ? texto : expandir(texto, definidoras)
+        cd = collect(texto_d)
+        for x in eachmatch(r"\\def\\([A-Za-z]+)\s*\{", texto_d)
+            i = length(collect(texto_d[1:prevind(texto_d, x.offset + ncodeunits(x.match) - 1)])) + 1
+            g = grupo(cd, i); g === nothing || occursin('#', g[1]) || (m[x[1]] = (0, g[1]))
+        end
     end
     for x in eachmatch(r"\\DeclareMathOperator\*?\s*\{?\\([A-Za-z]+)\}?\s*\{([^}]*)\}", texto)
         m[x[1]] = (0, "\\operatorname{$(x[2])}")
@@ -393,10 +401,12 @@ function apartar_mates!(ctx, s)
     end
     s = String(take!(out))
     s = replace(s, r"\$\$(.+?)\$\$"s => m -> aparte(m[3:end-2]))
-    s = replace(s, r"\\\[(.+?)\\\]"s => m -> aparte(m[3:end-2]))
+    # (\[ y \( solo si su barra no va escapada: «\\[7pt]» es un salto de línea con espacio, y tomado por fórmula se tragaba
+    # todo hasta el siguiente \], capítulos enteros incluidos; los \\ de delante, una cantidad par, se dejan donde estaban)
+    s = replace(s, r"(?<!\\)((?:\\\\)*)\\\[(.+?)\\\]"s => m -> (x = match(r"^((?:\\\\)*)\\\[(.*)\\\]$"s, m); x[1] * aparte(x[2])))
     # las de línea, en UNA línea: partida en dos (como en el original) y dentro de una lista, markdeep no la reconoce
     en_linea(f) = apartar!(ctx, "\$" * espaciar_comparaciones(replace(strip(sin_vspace(f)),r"\s*\n\s*" => " ")) * "\$")
-    s = replace(s, r"\\\((.+?)\\\)"s => m -> en_linea(m[3:end-2]))
+    s = replace(s, r"(?<!\\)((?:\\\\)*)\\\((.+?)\\\)"s => m -> (x = match(r"^((?:\\\\)*)\\\((.*)\\\)$"s, m); x[1] * en_linea(x[2])))
     s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> en_linea(m[2:end-1]))
     return s
 end
@@ -974,9 +984,12 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
     # Las PIEZAS (cada una, un capítulo del códice): (parte, título, texto en LaTeX, etiqueta del título, camino de secciones)
     # (con sus fórmulas: en el texto ya están apartadas, ⟦n⟧, y un título de capítulo o de parte no pasa por `devolver`)
     titulo_de(t) = replace(devolver(ctx, sin_punto(strip(inline(ctx, t)))), r"\s+" => " ")
+    # (las \part solo cuentan al partir por capítulos —cada una, una parte del índice—; si no, se quitan)
+    dividir == "capitulos" || (cuerpo = cambiar_comando(cuerpo, "part", 1, (op, args) -> ""; opcional = true))
     capitulos_tex = partir_por(cuerpo, "chapter")
     # (y si el capítulo va numerado: no, el de \chapter* —un prólogo— ni lo de antes del primer \chapter, si los hay)
     piezas = Tuple{String, String, String, String, Vector{String}, Bool}[]
+    letras = Dict{Int, String}()                   # los apéndices (los capítulos tras \appendix): pieza → su letra
     if dividir == "secciones"
         # cada \section, un capítulo; cada \chapter, una parte (lo de antes de su primera sección, un capítulo con su título)
         ctx.desplazar = 1
@@ -998,9 +1011,20 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
             push!(piezas, ("", t, texto, "", camino, true))
         end
     else
-        for (tc, texto, etc, ec) in capitulos_tex
-            numerado = !ec && !(isempty(tc) && length(capitulos_tex) > 1)
-            push!(piezas, ("", isempty(tc) ? titulo_doc : titulo_de(tc), texto, etc, String[], numerado))
+        # cada \part, una parte (la de sus capítulos; lo que lleva antes del primero, un capítulo sin número con su título);
+        # tras \appendix, los capítulos son apéndices: A, B…
+        partes_tex = partir_por(cuerpo, "part")
+        apendice = false
+        for (tp, ptexto, _, _) in partes_tex
+            parte = isempty(tp) ? "" : titulo_de(tp)
+            caps = partir_por(ptexto, "chapter")
+            for (tc, texto, etc, ec) in caps
+                numerado = !ec && !(isempty(tc) && (length(caps) > 1 || length(partes_tex) > 1))
+                titulo = !isempty(tc) ? titulo_de(tc) : isempty(parte) ? titulo_doc : parte
+                push!(piezas, (parte, titulo, texto, etc, String[], numerado))
+                apendice && !isempty(tc) && !ec && (letras[length(piezas)] = string('A' + length(letras)))
+                occursin(r"\\appendix(?![A-Za-z])", texto) && (apendice = true)
+            end
         end
     end
     # convertir cada pieza (y apuntar en qué pieza está cada etiqueta)
@@ -1032,7 +1056,7 @@ m === nothing ? "" : sin_punto(replace(strip(last(filter(!isempty, strip.(split(
     end
     # las referencias, ya con los números de cada pieza (para las que van de una a otra)
     numeros = Dict(c.id => numeracion(devolver(ctx, c.texto)) for c in convertidas)
-    capitulos = [(id = c.id, parte = c.parte, titulo = c.titulo, numerado = c.numerado,
+    capitulos = [(id = c.id, parte = c.parte, titulo = c.titulo, numerado = c.numerado, letra = get(letras, c.id, ""),
                   texto = limpiar_blancos(refs_en_formulas(ctx, devolver(ctx, tikz_sueltos(ctx, resolver_referencias(ctx, c.texto, c.id, numeros))), numeros)))
                  for c in convertidas]
     return capitulos, ctx
@@ -1477,8 +1501,9 @@ end
 
 Un .tex (o un .zip con el proyecto: el .tex principal, sus \\input, imágenes y .bib) como capítulos NUEVOS del códice,
 en la parte `parte` (su número, desde 0; si no, la última). `dividir` (ver `convertir_documento`): "capitulos" (uno por
-\\chapter), "secciones" (uno por \\section; cada \\chapter, una parte NUEVA del índice, tras la elegida) o "no" (todo en
-uno); `true`/`false`, como "capitulos"/"no". La carpeta de cada capítulo sale de su título, con `prefijo` delante (p.
+\\chapter; cada \\part, una parte NUEVA del índice, tras la elegida; los de tras \\appendix, apéndices con su letra),
+"secciones" (uno por \\section; cada \\chapter, una parte NUEVA del índice, tras la elegida) o "no" (todo en uno);
+`true`/`false`, como "capitulos"/"no". La carpeta de cada capítulo sale de su título, con `prefijo` delante (p.
 ej. "T1_"); si ya existe, numerada (_2, _3…). Copia sus imágenes y hace SVG sus dibujos TikZ; sus referencias van al
 registro (las del .bib, sin revisar).
 """
@@ -1510,7 +1535,8 @@ function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo 
         bib = Dict{String, Tuple{String, Dict{String, String}}}()
         for b in bibs; merge!(bib, leer_bib(read(b, String))); end
         isempty(ctx.citas) || bib_al_registro!(raiz, ctx, bib)
-        # las partes: la elegida (o la última) y, al dividir por secciones, una nueva por cada \chapter, tras ella
+        # las partes: la elegida (o la última) y, tras ella, una nueva por cada \part (al dividir por capítulos) o cada
+        # \chapter (al dividir por secciones)
         indice = Indice.leer_indice(raiz)
         isempty(indice["partes"]) && throw(ArgumentError("el índice no tiene partes: crea antes una en la página «Contenido»"))
         p0 = parte isa Integer && 0 <= parte < length(indice["partes"]) ? parte : length(indice["partes"]) - 1
@@ -1545,7 +1571,7 @@ function importar(raiz, fichero; dividir = "capitulos", parte = nothing, titulo 
         for (k, cap) in enumerate(capitulos)
             Capitulos.nuevo(raiz, Dict{String, Any}("titulo" => titulos[k], "carpeta" => carpetas[cap.id],
                                                     "descripcion" => "Importado de LaTeX", "parte" => parte_de(cap),
-                                                    "numerado" => cap.numerado))
+                                                    "numerado" => cap.numerado, "letra" => cap.letra))
         end
         sin_numero = [titulos[k] for (k, cap) in enumerate(capitulos) if !cap.numerado]
         isempty(sin_numero) || push!(ctx.avisos, "Sin número en el índice (\\chapter* o lo de antes del primer capítulo): " *
@@ -1649,7 +1675,7 @@ function regenerar(raiz, fichero, carpetas::AbstractVector; dividir = "capitulos
 end
 
 """
-    probar(fichero; dividir = "capitulos", bloques = Dict()) -> {capitulos: [{titulo, numerado, parte, lineas}], informe}
+    probar(fichero; dividir = "capitulos", bloques = Dict()) -> {capitulos: [{titulo, numerado, parte, letra, lineas}], informe}
 
 La conversión SIN escribir nada (como `latex.jl documento.tex` sin `--importar`), para el paso «Probar el importador» de
 una migración: qué capítulos saldrían y el informe de lo que no ha sabido convertir.
@@ -1661,7 +1687,7 @@ function probar(fichero; dividir = "capitulos", bloques = Dict{String, String}()
     a = aviso_codificacion(convertidos); a === nothing || pushfirst!(ctx.avisos, a)
     isempty(ctx.terminos) || push!(ctx.avisos, "$(length(unique(last.(ctx.terminos)))) términos distintos del índice (\\index); " *
                                                "al importar, se apuntan en Mapa/terminos_importados.json.")
-    return objeto("capitulos" => [objeto("titulo" => c.titulo, "numerado" => c.numerado, "parte" => c.parte,
+    return objeto("capitulos" => [objeto("titulo" => c.titulo, "numerado" => c.numerado, "parte" => c.parte, "letra" => c.letra,
                                          "lineas" => count(==('\n'), c.texto) + 1) for c in caps],
                   "informe" => informe(ctx))
 end
@@ -1694,7 +1720,7 @@ if abspath(PROGRAM_FILE) == (@__FILE__)
         a = ImportarLatex.aviso_codificacion(convertidos); a === nothing || pushfirst!(ctx.avisos, a)
         carpetas = Dict(c.id => "capitulo-$(c.id)" for c in caps)
         for c in caps
-            println("═══ ", isempty(c.parte) ? "" : "[$(c.parte)] ", c.titulo, c.numerado ? "" : " (sin número)",
+            println("═══ ", isempty(c.parte) ? "" : "[$(c.parte)] ", c.titulo, isempty(c.letra) ? "" : " (apéndice $(c.letra))", c.numerado ? "" : " (sin número)",
                     " (capitulo-$(c.id)) ═══\n", ImportarLatex.enlazar(c.texto, carpetas), "\n")
         end
         isempty(ctx.terminos) || push!(ctx.avisos, "$(length(unique(last.(ctx.terminos)))) términos distintos del índice (\\index); " *
