@@ -31,7 +31,9 @@
    Se cambia por la llamada y la nota se escribe como bloque !!!side al acabar
    el párrafo (o el bloque !!! o la lista en la que está, que no se parten).
    También en el título de un bloque (!!!ejercicio:# Logaritmos ^[nota]), igual
-   que $^#$ y $^{#etiqueta}$: la nota sale al acabar el bloque.
+   que $^#$ y $^{#etiqueta}$: la nota sale al acabar el bloque. Y en el título
+   de una sección (## Título ^[nota]): la nota, a su altura; el ancla de la
+   sección y los índices, sin el número de la llamada.
 
    Colocación: en pantallas anchas, cada nota sale del texto y se coloca en la
    columna de notas a la altura de su llamada, sin solaparse con la anterior
@@ -528,6 +530,14 @@ function procesar() {
                 seccion[nivel]++;
                 for (var j = nivel + 1; j < seccion.length; j++) { seccion[j] = 0; }
                 if (opciones.reiniciar && nivel <= opciones.reiniciar) { contadores = {}; }
+                // (una nota en el título de una sección, «## Título ^[nota]», como en el texto: la llamada en el
+                // título y la nota al margen, a su altura. La llamada, vacía: markdeep hace el ancla de la sección con
+                // el texto del título, y con el número dentro cambiaba («…objetivo1…»); lo pone llamadasDeTitulos, al
+                // acabar, solo en el título, no en los índices que lo copian)
+                if (linea.indexOf('^[') >= 0) {
+                    linea = notasEnLinea(linea, false).replace(/(<sup class="nota-llamada" data-nota="\d+")>([^<]*)<\/sup>/g,
+                                                               '$1 data-numero="$2"></sup>');
+                }
                 return antes + linea;
             }
             // Una demostración sin título («!!!demo» o «!!!demo:»): «Demostración.», en negrita, como en los libros
@@ -952,6 +962,15 @@ function trasDibujar(fn) {
     }
     window.libroTrasDibujar.push(fn);
 }
+
+// Las llamadas de las notas de un título (vacías, con su número en data-numero: ver la pasada 1): el número, en el
+// título; en los índices que copian el título (el del lado, el de la página), fuera.
+trasDibujar(function llamadasDeTitulos() {
+    document.querySelectorAll('sup.nota-llamada[data-numero]').forEach(function (s) {
+        if (s.closest('h1, h2, h3, h4, h5, h6') && !s.closest('.tocTitle')) { s.textContent = s.getAttribute('data-numero'); }
+        else { s.remove(); }
+    });
+});
 
 // Una tabla sin cabecera: markdeep la exige, así que se escribe vacía (`|  |  |` antes de la raya, como hace el
 // importador de LaTeX con un tabular sin rayas); esa fila no se ve (clase «sin-cabecera», en newsmag2.css).

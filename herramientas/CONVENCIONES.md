@@ -65,7 +65,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - **Notas al margen**: en línea, `texto ^[la nota, con $fórmulas$ y [enlaces](url)]`; o `!!!side:#` (y la llamada
   `$^#$`, o `!!!side:#etiq` + `$^{#etiq}$`). Se colocan solas a la altura de su llamada. La nota en línea puede
   ocupar varias líneas del párrafo y llevar `código` (sus corchetes no cuentan). Ambas valen también en el título de un
-  bloque: `!!!ejercicio:# Logaritmos ^[la nota]`.
+  bloque: `!!!ejercicio:# Logaritmos ^[la nota]`. La nota en línea, también en el título de una sección
+  (`## Título ^[la nota]`): ni su ancla ni los índices llevan el número de la llamada.
 - **Pestañas**: `:::tabs` y `:::tab:Título`, con el contenido sangrado.
 - **Páginas incrustadas** (un simulador, una aplicación que el lector usa sin salir del capítulo):
   `<div class="incrustado" data-src="ruta.html" data-boton="…" data-sobre-imagen></div>`, en UNA línea. No se cargan
