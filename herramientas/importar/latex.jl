@@ -12,6 +12,8 @@ Qué convierte:
   · \chapter (un capítulo cada uno, al importar), \section → ##, \subsection → ###, \subsubsection → ####;
   · los entornos de enunciados (theorem, lemma, proposition, corollary, definition, example, exercise, remark…, y los
     de \newtheorem, por su título) → bloques !!!teorema:#etiqueta, !!!lema, !!!def…; proof → !!!demo;
+  · algorithm → !!!alg:# con su \caption por título; su pseudocódigo de algorithm2e (\KwIn, \ForEach, \If, \Repeat…),
+    como texto con sangrías y en español («**para cada** … **hacer**»); algorithmic → bloque de código;
   · fórmulas ($…$, \[…\], equation, align, gather…): para MathJax; las que tienen \label se numeran (\tag) y \eqref
     las cita por su número;
   · \label/\ref/\eqref → etiquetas de los códices ([[##etiqueta]]) y enlaces a secciones;
@@ -494,6 +496,81 @@ function bloques_fuera(texto)
 end
 
 "Un entorno, convertido (su cuerpo, ya por dentro)."
+# ── El pseudocódigo de algorithm2e ──
+const SANGRIA_ALG = '\ue012'                  # (un nivel de sangría del pseudocódigo: al final, &emsp;)
+const ALG2E_ENTRADAS = Dict("KwIn" => "Entrada", "KwOut" => "Salida", "KwData" => "Datos", "KwResult" => "Resultado")
+# (las estructuras con condición y cuerpo: las palabras de antes y de después de la condición)
+const ALG2E_BLOQUES = Dict("ForEach" => ("para cada", "hacer"), "For" => ("para", "hacer"), "ForAll" => ("para todo", "hacer"),
+                           "While" => ("mientras", "hacer"), "If" => ("si", "entonces"), "uIf" => ("si", "entonces"),
+                           "ElseIf" => ("si no, si", "entonces"), "uElseIf" => ("si no, si", "entonces"))
+
+"""
+    algoritmo2e(s, nivel = 0) -> String
+
+El pseudocódigo de algorithm2e (\\KwIn, \\KwOut, \\ForEach, \\If, \\Else, \\eIf, \\While, \\Repeat, \\KwRet, \\tcp…, y sus
+variantes de una línea, \\lIf…) como texto en LaTeX que `convertir` termina: «**Entrada:** …», «**para cada** … **hacer**»
+con su cuerpo debajo, una instrucción por línea (las separa `\\\\` o `\\;`) y cada nivel sangrado con SANGRIA_ALG (que
+el bloque cambia por &emsp;, porque una sangría de espacios sería código para markdeep). En español, como el códice; sin
+las líneas «fin» (la sangría ya las dice). Los entornos de dentro (una lista, un algorithmic) quedan tal cual.
+"""
+function algoritmo2e(s, nivel = 0)
+    c = collect(s); out = IOBuffer(); texto = IOBuffer(); i = 1
+    sangria(n) = string(SANGRIA_ALG)^(2n)
+    linea(n, t) = sangria(n) * t * "\\\\\n"
+    # el texto suelto: arriba, tal cual (párrafos); dentro de una estructura, una instrucción por línea, con su sangría
+    function volcar!()
+        t = String(take!(texto))
+        # (arriba, entre dos órdenes seguidas —\KwIn⏎\KwOut—, el salto de línea no es texto: van en el mismo párrafo)
+        nivel == 0 && isempty(strip(t)) && !occursin(r"\n[ \t]*\n", t) && return
+        nivel == 0 && return print(out, t)
+        for l in split(t, r"\\\\(\[[^\]]*\])?|\\;|\n[ \t]*\n")
+            l = strip(replace(l, r"\s+" => " "))
+            isempty(l) || print(out, linea(nivel, l))
+        end
+    end
+    function estructura(nombre, j)
+        base = startswith(nombre, "l") && (haskey(ALG2E_BLOQUES, nombre[2:end]) || nombre[2:end] in ("Else", "eIf", "Repeat")) ?
+               nombre[2:end] : nombre
+        n = haskey(ALG2E_ENTRADAS, base) || base in ("KwRet", "Return", "tcp", "tcc", "Else") ? 1 :
+            haskey(ALG2E_BLOQUES, base) || base == "Repeat" ? 2 : base == "eIf" ? 3 : 0
+        n == 0 && return nothing
+        _, a, k = argumentos(c, j, n)
+        length(a) == n || return nothing
+        cuerpo(x) = algoritmo2e(x, nivel + 1)
+        r = haskey(ALG2E_ENTRADAS, base) ? linea(nivel, "\\textbf{$(ALG2E_ENTRADAS[base]):} " * strip(a[1])) :
+            base in ("KwRet", "Return") ? linea(nivel, "\\textbf{devolver} " * strip(a[1])) :
+            base in ("tcp", "tcc") ? linea(nivel, "▹ \\emph{" * strip(a[1]) * "}") :
+            base == "Else" ? linea(nivel, "\\textbf{si no}") * cuerpo(a[1]) :
+            base == "eIf" ? linea(nivel, "\\textbf{si} " * strip(a[1]) * " \\textbf{entonces}") * cuerpo(a[2]) *
+                            linea(nivel, "\\textbf{si no}") * cuerpo(a[3]) :
+            base == "Repeat" ? linea(nivel, "\\textbf{repetir}") * cuerpo(a[2]) * linea(nivel, "\\textbf{hasta que} " * strip(a[1])) :
+            linea(nivel, "\\textbf{$(ALG2E_BLOQUES[base][1])} " * strip(a[1]) * " \\textbf{$(ALG2E_BLOQUES[base][2])}") * cuerpo(a[2])
+        return (r, k)
+    end
+    while i <= length(c)
+        if c[i] == '\\' && i < length(c) && isletter(c[i+1])
+            j = i + 1
+            while j <= length(c) && isletter(c[j]); j += 1; end
+            nombre = String(c[i+1:j-1])
+            if nombre == "begin"
+                e = entorno(c, i)
+                if e !== nothing
+                    print(texto, String(c[i:e[3]-1])); i = e[3]; continue
+                end
+            end
+            r = estructura(nombre, j)
+            if r !== nothing
+                volcar!(); print(out, r[1]); i = r[2]; continue
+            end
+            print(texto, String(c[i:j-1])); i = j; continue
+        end
+        print(texto, c[i]); i += 1
+    end
+    volcar!()
+    # (sin el salto de la última línea antes de un párrafo nuevo: el «<br>» se comía la línea en blanco y lo pegaba)
+    return replace(String(take!(out)), r"\\\\\n([ \t]*\n)" => s"\n\1")
+end
+
 function convertir_entorno(ctx, nombre, cuerpo)
     base = replace(nombre, "*" => "")
     numerado = !endswith(nombre, "*")
@@ -544,6 +621,15 @@ function convertir_entorno(ctx, nombre, cuerpo)
         c = collect(cuerpo)
         op, _, j = argumentos(c, 1, 0)
         resto = String(c[j:end])
+        if tipo == "alg"
+            # (un flotante algorithm: su [H] es su colocación, no un título; el título, su \caption; y su pseudocódigo
+            # de algorithm2e, como texto con sangrías)
+            op !== nothing && occursin(r"^\s*[htbpH!]*\s*$", op) && (op = nothing)
+            leyenda = nothing
+            resto = cambiar_comando(resto, "caption", 1, (o, a) -> (leyenda === nothing && (leyenda = a[1]); ""); opcional = false)
+            op === nothing && leyenda !== nothing && (op = leyenda)
+            resto = algoritmo2e(resto)
+        end
         l = match(r"^\s*\\label\{([^}]*)\}", resto)
         etq = ""
         if l !== nothing
@@ -575,7 +661,7 @@ function convertir_entorno(ctx, nombre, cuerpo)
         cab = "!!!$tipo$marca" * (isempty(titulo) ? (marca == "" && tipo in ("note",) ? ": Observación" : "") : (marca == "" ? ": " : " ") * titulo)
         # (una cita, \begin{quote}, dentro del bloque: su texto, sin «> »; markdeep no hace citas dentro de un bloque !!!
         # y dejaba el «>» a la vista, y el bloque ya aparta el enunciado)
-        texto = replace(limpiar_blancos(convertir(ctx, resto)), r"(?m)^> ?" => "")
+        texto = replace(limpiar_blancos(convertir(ctx, resto)), r"(?m)^> ?" => "", SANGRIA_ALG => "&emsp;")
         return "\n\n" * cab * "\n" * sangrar(texto) * "\n\n"
     end
     ctx.sinconvertir["\\begin{$nombre}"] = get(ctx.sinconvertir, "\\begin{$nombre}", 0) + 1
@@ -798,7 +884,7 @@ function codigo_en_linea(x)
     return "`" * replace(x, MARCA_ESTILO => "") * "`"
 end
 
-const LLAVE_ABRE, LLAVE_CIERRA = '', ''     # (las llaves de lo que queda sin convertir, a salvo)
+const LLAVE_ABRE, LLAVE_CIERRA = '\ue010', '\ue011'     # (las llaves de lo que queda sin convertir, a salvo)
 """
 Las llaves de los argumentos de lo que queda sin convertir (`\\orden{…}[…]{…}`, también `\\begin{x}` y `\\end{x}` de un
 entorno desconocido), cambiadas por LLAVE_ABRE y LLAVE_CIERRA: la limpieza final de `inline` quita las llaves que solo

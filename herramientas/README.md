@@ -222,7 +222,8 @@ cual y lo dice en un informe. Convierte las secciones (ver «Dividir», abajo), 
 proposition, corollary, definition, example, exercise, remark, principle…, y los de `\newtheorem`, por su título; uno de
 tipo desconocido, como un tipo propio con el nombre de su título) en bloques numerados con su etiqueta
 (`!!!teorema:#etiqueta`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!principio`, `!!!observacion`, `!!!def`…), `proof` en
-`!!!demo`, las fórmulas (las ecuaciones con `\label` se numeran con `\tag` y `\eqref` las cita por su número), las listas,
+`!!!demo`, `algorithm` en `!!!alg` (el pseudocódigo de algorithm2e, como texto sangrado en español: «**para cada** …
+**hacer**»), las fórmulas (las ecuaciones con `\label` se numeran con `\tag` y `\eqref` las cita por su número), las listas,
 las figuras y las tablas con su leyenda, las notas al pie (al margen), las citas (`\cite`, `\citep`, `\citet`, con ids del
 registro en minúsculas), `\ref` (a bloques, figuras y tablas: `[[##etiqueta]]`; a secciones: un enlace con su título y
 el ancla que markdeep le da; dentro de una fórmula, donde no cabe un enlace, el número), las observaciones (`remark`,
