@@ -317,10 +317,16 @@ const QUITAR = ["maketitle", "tableofcontents", "listoffigures", "listoftables",
                 "bfseries", "itshape", "rmfamily", "sffamily", "ttfamily", "upshape", "mdseries", "normalfont",
                 "protect", "relax", "hfill", "vfill", "linebreak", "pagebreak", "nopagebreak", "frontmatter", "mainmatter",
                 "backmatter", "appendix", "printbibliography", "selectlanguage", "displaystyle", "nolinebreak", "sloppy",
-                "printindex", "makeindex", "makeatletter", "makeatother"]
-const QUITAR_CON_ARGUMENTO = ["vspace", "hspace", "vspace*", "hspace*", "index", "pagestyle", "thispagestyle", "setlength",
-                              "addtocounter", "setcounter", "bibliographystyle", "bibliography", "addbibresource", "color",
-                              "label", "pagenumbering", "newgeometry", "lstset"]
+                "printindex", "makeindex", "makeatletter", "makeatother", "leavevmode", "null", "begingroup", "endgroup",
+                "selectfont"]
+const QUITAR_CON_ARGUMENTO = ["vspace", "hspace", "vspace*", "hspace*", "index", "pagestyle", "thispagestyle",
+                              "bibliographystyle", "bibliography", "addbibresource", "color",
+                              "label", "pagenumbering", "newgeometry", "lstset", "hypersetup"]
+# (con DOS argumentos: con uno solo, el segundo quedaba en el texto, «\setcounter{page}{1}» → «1»)
+const QUITAR_CON_DOS = ["setlength", "addtolength", "setcounter", "addtocounter", "fontsize"]
+# (los tamaños de letra como entornos, \begin{large}…\end{large}: su contenido, como el de center)
+const ENTORNOS_FORMATO = ["center", "flushleft", "flushright", "minipage", "document", "small", "footnotesize", "fullwidth",
+                          "scriptsize", "tiny", "normalsize", "large", "Large", "LARGE", "huge", "Huge"]
 # (solo los espacios de detrás, no los saltos de línea: «texto \newpage⏎⏎\begin{lstlisting}» pegaba el listado al texto)
 const RE_QUITAR = Regex(raw"\\(" * join(QUITAR, "|") * raw")(?![A-Za-z])[ \t]*")
 
@@ -484,7 +490,7 @@ function convertir_entorno(ctx, nombre, cuerpo)
     elseif haskey(ctx.bloques, base)
         # una macro o un entorno de recuadro (\act{…} de un libro → !!!actividad:#): las macros se pasan a entorno antes
         return "\n\n!!!" * cabecera_bloque(ctx.bloques[base]) * "\n" * sangrar(limpiar_blancos(convertir(ctx, cuerpo))) * "\n\n"
-    elseif base in ("center", "flushleft", "flushright", "minipage", "document", "small", "footnotesize", "fullwidth")
+    elseif base in ENTORNOS_FORMATO
         return convertir(ctx, replace(cuerpo, r"^\s*\{[^}]*\}" => ""))
     elseif base in ("quote", "quotation", "verse")
         return "\n\n" * join(["> " * l for l in split(limpiar_blancos(convertir(ctx, cuerpo)), '\n')], "\n") * "\n\n"
@@ -685,8 +691,10 @@ function convertir(ctx, s)
     end
     s = String(take!(out))
     en_una_linea(t) = replace(t, r"\s*\n\s*" => " ")
-    s = cambiar_comando(s, "paragraph", 1, (op, args) -> "\n\n**" * en_una_linea(sin_punto(strip(inline(ctx, args[1])))) * ".** ")
-    s = cambiar_comando(s, "subparagraph", 1, (op, args) -> "\n\n*" * en_una_linea(sin_punto(strip(inline(ctx, args[1])))) * ".* ")
+    for estrella in ("", "*")              # (\paragraph*{…}, igual: en un códice no se numeran)
+        s = cambiar_comando(s, "paragraph" * estrella, 1, (op, args) -> "\n\n**" * en_una_linea(sin_punto(strip(inline(ctx, args[1])))) * ".** ")
+        s = cambiar_comando(s, "subparagraph" * estrella, 1, (op, args) -> "\n\n*" * en_una_linea(sin_punto(strip(inline(ctx, args[1])))) * ".* ")
+    end
     # (un \label justo tras un título: la etiqueta de esa sección)
     s = replace(s, r"\ue004([^\ue005]*)\ue005\s*\\label\{([^}]*)\}" => m -> begin
             x = match(r"\ue004([^\ue005]*)\ue005\s*\\label\{([^}]*)\}", m)
@@ -761,6 +769,35 @@ function codigo_en_linea(x)
     return "`" * replace(x, MARCA_ESTILO => "") * "`"
 end
 
+const LLAVE_ABRE, LLAVE_CIERRA = '', ''     # (las llaves de lo que queda sin convertir, a salvo)
+"""
+Las llaves de los argumentos de lo que queda sin convertir (`\\orden{…}[…]{…}`, también `\\begin{x}` y `\\end{x}` de un
+entorno desconocido), cambiadas por LLAVE_ABRE y LLAVE_CIERRA: la limpieza final de `inline` quita las llaves que solo
+agrupan, y sin esto dejaba «\\beginlarge» o «\\multicolumn1l». Lo desconocido queda tal cual, para arreglarlo a mano.
+"""
+function proteger_desconocidos(s)
+    c = collect(s); out = IOBuffer(); i = 1
+    while i <= length(c)
+        if c[i] == '\\' && i < length(c) && isletter(c[i+1])
+            j = i + 1
+            while j <= length(c) && isletter(c[j]); j += 1; end
+            j <= length(c) && c[j] == '*' && (j += 1)
+            print(out, String(c[i:j-1]))
+            # (sus argumentos, pegados a la orden: […] y {…}, con lo desconocido de dentro también a salvo)
+            while j <= length(c) && c[j] in ('{', '[')
+                g = c[j] == '{' ? grupo(c, j) : grupo(c, j, '[', ']')
+                g === nothing && break
+                dentro = proteger_desconocidos(g[1])
+                print(out, c[j] == '{' ? LLAVE_ABRE * dentro * LLAVE_CIERRA : "[" * dentro * "]")
+                j = g[2]
+            end
+            i = j; continue
+        end
+        print(out, c[i]); i += 1
+    end
+    return String(take!(out))
+end
+
 "Los comandos del texto corrido: estilo, enlaces, notas, citas, referencias…"
 function inline(ctx, s)
     s = acentos(s)
@@ -824,6 +861,9 @@ function inline(ctx, s)
     s = cambiar_comando(s, "addcontentsline", 3, (op, args) -> ""; opcional = false)
     s = cambiar_comando(s, "rule", 2, (op, args) -> "")
     s = replace(s, r"\\q?quad(?![A-Za-z])\s*" => " ")
+    for cmd in QUITAR_CON_DOS
+        s = cambiar_comando(s, cmd, 2, (op, args) -> "")
+    end
     for cmd in QUITAR_CON_ARGUMENTO
         s = cambiar_comando(s, cmd, 1, (op, args) -> "")
     end
@@ -833,9 +873,12 @@ function inline(ctx, s)
     # {\bf …}, {\em …}…; y las llaves que solo agrupan (las de verdad, \{ \}, quedan como &#123; &#125;)
     s = replace(s, r"\{\\(bf|bfseries)\s+([^{}]*)\}" => s"**\2**", r"\{\\(em|it|itshape|sl)\s+([^{}]*)\}" => s"*\2*",
                 r"\{\\tt\s+([^{}]*)\}" => s"`\1`")
+    # (lo que queda sin convertir, con las llaves de sus argumentos: «\begin{large}», no «\beginlarge»)
+    s = proteger_desconocidos(s)
     s = replace(s, r"(?<!\\)[{}]" => "")
     s = tipografia(s)
     s = estilos_en_palabra(s)
+    s = replace(s, LLAVE_ABRE => "{", LLAVE_CIERRA => "}")
     # lo que queda con aspecto de comando: sin convertir (se dice en el informe)
     for m in eachmatch(r"\\([A-Za-z]+)", s)
         ctx.sinconvertir["\\" * m[1]] = get(ctx.sinconvertir, "\\" * m[1], 0) + 1
