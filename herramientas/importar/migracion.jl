@@ -239,16 +239,22 @@ function estado(raiz; desfasadas = nothing, bandeja = nothing, git_cambios = not
     indice = try Indice.leer_indice(raiz) catch; objeto("partes" => []) end
     en_indice = [x["carpeta"] for p in indice["partes"] for x in p["capitulos"]]
     cerrada = !isempty(get(reg, "regeneracion_cerrada", ""))
+    # Cerrada la regeneración, los capítulos se trabajan a mano: retirar uno (una portada, un resumen que pasa a otro
+    # capítulo) es una decisión del autor, no un fallo. Se dice, pero no frena el paso.
+    retirados = cerrada ? faltan : String[]
+    cerrada && (faltan = String[])
+    caps_vivos = setdiff(caps, retirados)
     importado = !isempty(caps) && isempty(faltan)
     paso("importar", "Importar",
          "Un capítulo por cada \\chapter (o \\section), con sus imágenes (al registro de créditos, sin revisar), su bibliografía y " *
          "los términos de \\index como semilla del mapa. Luego, en «Contenido»: nombres cortos para las carpetas (⋯ → Renombrar) " *
          "y los capítulos repartidos en partes.",
          vcat(isempty(caps) ? [c("Todavía no se ha importado.", "falta")] :
-                  [ok(isempty(faltan), "$(length(caps)) capítulos importados ($(reg["importado"])" *
+                  [ok(isempty(faltan), "$(length(caps_vivos)) capítulos importados ($(reg["importado"])" *
                                        (isempty(get(reg, "regenerado", "")) ? "" : "; regenerados el $(reg["regenerado"])") * ").",
                       "Faltan capítulos importados: " * join(faltan, ", ") * " (¿retirados?).")],
-              importado && any(x -> !(x in en_indice), caps) ? [c("Hay capítulos importados fuera del índice.", "aviso")] : Any[],
+              isempty(retirados) ? Any[] : [c("Retirados después de cerrar la regeneración: " * join(retirados, ", ") * ".", "info")],
+              importado && any(x -> !(x in en_indice), caps_vivos) ? [c("Hay capítulos importados fuera del índice.", "aviso")] : Any[],
               cerrada ? [c("Regeneración cerrada ($(reg["regeneracion_cerrada"])): los textos ya no se regeneran.", "info")] : Any[],
               ImportarLatex.ESTADO["en_marcha"] ? [c("Convirtiendo dibujos TikZ: $(ImportarLatex.ESTADO["hechos"]) de $(ImportarLatex.ESTADO["total"]).", "info")] : Any[]),
          vcat(isempty(caps) ? [accion("importar", "Importar el libro")] :

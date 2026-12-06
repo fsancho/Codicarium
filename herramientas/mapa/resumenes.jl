@@ -12,6 +12,8 @@ de la sección en que se explica cada concepto, para los recuadros «Antes de se
     opciones: --forzar (rehacer los que ya tienen)   --desfasados (rehacer solo aquellos cuya sección ha cambiado)
               --limite=N (como mucho N secciones: para probar)   --modelo=… (por defecto DeepSeek V4.1 Flash; respaldo: --modelo=gemma4:31b)   --perfil=…
               --salida=fichero.json (escribir ahí en vez de en Mapa/resumenes.json: para evaluar otros modelos)
+              --pedir=fichero.md y --respuestas=fichero.md (sin API: un CUADERNO con las peticiones, que responde una
+              persona o un modelo en conversación; ver «sin modelo por la API», más abajo)
 
 Una petición POR SECCIÓN (los conceptos que se explican en la misma sección se resumen juntos, con el mismo texto de
 fuente). Se guarda en Mapa/resumenes.json (+ .js) con la HUELLA de la sección: si cambia el texto del capítulo, el
@@ -133,6 +135,85 @@ function guardar_resumenes(r)
     end)
 end
 
+# Los resúmenes de una sección, para el registro (con la huella de su texto: si cambia, quedan desfasados)
+function resumenes_de(ids, valor, huella, nombre_modelo)
+    nuevos = Dict{String, Any}()
+    for (i, id) in enumerate(ids)
+        t = valor[i]
+        np = n_palabras(t)
+        (LONGITUD[1] ≤ np ≤ LONGITUD[2]) || println("  ⚠ $(id): $np palabras")
+        nuevos[id] = Dict{String, Any}("texto" => t, "modelo" => nombre_modelo, "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"),
+                                       "huella" => huella, "revisado" => false)
+    end
+    return nuevos
+end
+
+# ---------------------------------------------------------------- sin modelo por la API: un CUADERNO
+# Las mismas peticiones, para quien no está detrás de una API: una persona, o un modelo en conversación (en los libros
+# del autor del sistema, Claude en su sesión). --pedir=<fichero> escribe el cuaderno (las instrucciones, una vez; luego
+# cada sección por resumir, con su marca, su huella, sus conceptos, su texto y un hueco «RESPUESTA:»); quien responde
+# escribe debajo de cada sección sus resúmenes, cada uno tras su línea «=== RESUMEN n ===»; --respuestas=<fichero> los
+# lee, los valida (que estén todos; la longitud, con un aviso) y los guarda con --modelo=<quién responde>. Las secciones
+# se eligen igual en las dos llamadas: hay que repetir los mismos ids o --capitulo=. Si el texto de una sección ha
+# cambiado entre una y otra (su huella), no se guarda: hay que pedirla de nuevo.
+const MARCA = "##### SECCIÓN "
+clave_cuaderno((pagina, k)) = pagina * " :: " * something(SECCIONES[pagina][k]["ancla"], SECCIONES[pagina][k]["titulo"])
+
+function escribir_cuaderno(fichero, orden, grupos, argumentos)
+    io = IOBuffer()
+    println(io, "# Cuaderno de resúmenes de nivel 2\n")
+    println(io, "Escribe DEBAJO de cada «RESPUESTA:» los resúmenes de esa sección, cada uno precedido de su línea ",
+            "«=== RESUMEN n ===» (n, el número del concepto en su lista). Después:\n",
+            "    resumenes.jl $(join(argumentos, ' ')) --respuestas=<este fichero> --modelo=<quién responde>\n")
+    println(io, INSTRUCCIONES)
+    for s in orden
+        texto, huella = texto_seccion(s...)
+        titulo = SECCIONES[s[1]][s[2]]["titulo"]
+        println(io, "\n\n", MARCA, clave_cuaderno(s), " — «", titulo, "»\n")
+        println(io, "HUELLA: ", huella, "\n\nCONCEPTOS:")
+        for (i, id) in enumerate(grupos[s])
+            println(io, "  $i. $(POR_ID[id]["nombre"]) ($id): $(get(POR_ID[id], "descripcion", ""))")
+        end
+        println(io, "\nTEXTO DE LA SECCIÓN «$titulo»:\n<<<\n", texto, "\n>>>\n\nRESPUESTA:\n")
+    end
+    write(fichero, String(take!(io)))
+    println("Cuaderno con $(length(orden)) secciones ($(sum(length(grupos[s]) for s in orden; init = 0)) conceptos): $fichero")
+end
+
+"Las respuestas de un cuaderno: clave de la sección → (huella, lo escrito tras su «RESPUESTA:»)."
+function leer_cuaderno(fichero)
+    texto = replace(read(fichero, String), "\r" => "")
+    respuestas = Dict{String, Tuple{String, String}}()
+    for trozo in split(texto, MARCA)[2:end]
+        clave = strip(first(split(first(split(trozo, '\n')), " — ")))
+        h = match(r"(?m)^HUELLA: *(\S*)", trozo)
+        k = findlast("\nRESPUESTA:", trozo)
+        respuestas[clave] = (h === nothing ? "" : String(h.captures[1]), k === nothing ? "" : String(strip(trozo[last(k)+1:end])))
+    end
+    return respuestas
+end
+
+function registrar_cuaderno(fichero, orden, grupos, nombre_modelo)
+    respuestas = leer_cuaderno(fichero)
+    hechas = 0
+    for s in orden
+        titulo = SECCIONES[s[1]][s[2]]["titulo"]
+        huella_pedida, texto = get(respuestas, clave_cuaderno(s), ("", ""))
+        isempty(texto) && (println("  · «$titulo»: sin respuesta en el cuaderno"); continue)
+        _, huella = texto_seccion(s...)
+        huella_pedida == huella || (println("  ✗ «$titulo»: su texto ha cambiado desde que se pidió (pídela de nuevo)"); continue)
+        ids = grupos[s]
+        valor = leer_marcadores(texto, length(ids))
+        valor === nothing && (println("  ✗ «$titulo»: faltan resúmenes o marcadores ($(length(ids)) esperados)"); continue)
+        r = leer_resumenes()
+        merge!(r, resumenes_de(ids, valor, huella, nombre_modelo))
+        guardar_resumenes(r)
+        hechas += 1
+        println("  ✓ «$titulo» ($(length(ids)) concepto(s))")
+    end
+    println("\nGuardadas: $hechas de $(length(orden)) secciones · resúmenes en total: $(length(leer_resumenes()))")
+end
+
 # ---------------------------------------------------------------- generar los de una sección
 function generar_seccion(modelo, nombre_modelo, (pagina, k), ids)
     texto, huella = texto_seccion(pagina, k)
@@ -160,14 +241,7 @@ function generar_seccion(modelo, nombre_modelo, (pagina, k), ids)
     end
     segundos = round(time() - t0; digits = 1)
     valor === nothing && (println("  ✗ «$titulo»: respuesta sin los $(length(ids)) resúmenes tras $intentos intentos"); return Dict{String, Any}())
-    nuevos = Dict{String, Any}()
-    for (i, id) in enumerate(ids)
-        t = valor[i]
-        np = n_palabras(t)
-        (LONGITUD[1] ≤ np ≤ LONGITUD[2]) || println("  ⚠ $(id): $np palabras")
-        nuevos[id] = Dict{String, Any}("texto" => t, "modelo" => nombre_modelo, "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"),
-                                       "huella" => huella, "revisado" => false)
-    end
+    nuevos = resumenes_de(ids, valor, huella, nombre_modelo)
     println("  ✓ «$titulo» ($(length(ids)) concepto(s)): $(segundos) s, $intentos intento(s)")
     flush(stdout)
     return nuevos
@@ -177,6 +251,7 @@ function main(args)
     forzar = "--forzar" in args
     desfasados = "--desfasados" in args
     limite = typemax(Int); perfil = nothing; nombre_modelo = MODELO_POR_DEFECTO
+    pedir = nothing; respuestas = nothing
     capitulos = String[]
     for a in args
         startswith(a, "--capitulo=") && append!(capitulos, split(a[12:end], ','; keepempty = false))
@@ -184,6 +259,8 @@ function main(args)
         startswith(a, "--perfil=") && (perfil = a[10:end])
         startswith(a, "--modelo=") && (nombre_modelo = a[10:end])
         startswith(a, "--salida=") && (RESUMENES[] = abspath(a[10:end]))      # (p. ej. para comparar modelos)
+        startswith(a, "--pedir=") && (pedir = a[9:end])
+        startswith(a, "--respuestas=") && (respuestas = a[14:end])
     end
     ids = filter(a -> !startswith(a, "--"), args)
     if !isempty(capitulos)
@@ -221,6 +298,10 @@ function main(args)
     println("Secciones por resumir: ", length(orden), " (", sum(length(grupos[s]) for s in orden; init = 0), " conceptos) con ", nombre_modelo,
             pendientes > length(orden) ? " · pendientes en total: $pendientes secciones, $(sum(length, values(grupos))) conceptos" : "")
     isempty(orden) && return
+    # Sin API: el cuaderno (las mismas secciones, con los mismos argumentos salvo --pedir, --respuestas y --modelo)
+    argumentos = filter(a -> !any(p -> startswith(a, p), ("--pedir=", "--respuestas=", "--modelo=")), args)
+    pedir === nothing || return escribir_cuaderno(pedir, orden, grupos, argumentos)
+    respuestas === nothing || return registrar_cuaderno(respuestas, orden, grupos, nombre_modelo)
     modelo = ModeloAPI(; perfil, modelo = nombre_modelo)
     # A PRUEBA DE CORTES: cada sección se guarda en cuanto termina (y una nueva ejecución salta lo ya hecho, así que
     # basta con volver a lanzarla); si falla la conexión, se reintenta con esperas crecientes; y si fallan
