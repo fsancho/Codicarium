@@ -31,8 +31,9 @@ using Main.Comun
 
 const EXCLUIR = ("_antiguos", "archivar", "examenes", ".git", "herramientas", "descargas")
 # (el texto alternativo puede ocupar varias líneas y llevar corchetes: «![Figura [x]: una leyenda⏎larga](img/a.png)»;
-# con «.*?», una leyenda en dos líneas no se veía y su imagen salía «sin uso»)
-const IMAGEN = r"!\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\(([^)\s]+\.(?:png|jpe?g|gif|webp|svg))(?:\s[^)]*)?\)|<img[^>]*src=\"([^\"]+)\"[^>]*>"i
+# con «.*?», una leyenda en dos líneas no se veía y su imagen salía «sin uso»; hasta dos niveles de corchetes: una cita
+# a un bloque en la leyenda, «…según el Ejemplo [[##ex-x]]», también)
+const IMAGEN = r"!\[((?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*)\]\(([^)\s]+\.(?:png|jpe?g|gif|webp|svg))(?:\s[^)]*)?\)|<img[^>]*src=\"([^\"]+)\"[^>]*>"i
 const SEP = Sys.iswindows() ? "\\" : "/"
 
 # Como os.path.normpath + «/»: «Temas/X/../img/a.png» → «Temas/img/a.png»
