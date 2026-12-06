@@ -456,7 +456,12 @@ function apartar_mates!(ctx, s)
     # las de línea, en UNA línea: partida en dos (como en el original) y dentro de una lista, markdeep no la reconoce
     en_linea(f) = apartar!(ctx, "\$" * espaciar_comparaciones(replace(strip(sin_vspace(f)),r"\s*\n\s*" => " ")) * "\$")
     s = replace(s, r"(?<!\\)((?:\\\\)*)\\\((.+?)\\\)"s => m -> (x = match(r"^((?:\\\\)*)\\\((.*)\\\)$"s, m); x[1] * en_linea(x[2])))
-    s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$" => m -> en_linea(m[2:end-1]))
+    # (una fórmula pegada a la letra que la sigue, «$10\,^{\circ}\mathrm{C}$más»: markdeep no la toma por fórmula y deja
+    # los $ a la vista; con un espacio, sí)
+    s = replace(s, r"(?<![\\$])\$([^$]+?)(?<!\\)\$(\p{L}?)" => m -> begin
+            x = match(r"^\$(.+)\$(\p{L}?)$"s, m)
+            en_linea(x[1]) * (isempty(x[2]) ? "" : " " * x[2])
+        end)
     return s
 end
 
