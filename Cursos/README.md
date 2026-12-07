@@ -23,6 +23,7 @@ Cursos/<id>/
 | `estado` | sí | `en curso`, `terminado`, `en preparación`... (los `en curso` salen bajo el título de la portada) |
 | `itinerario` | sí | lista de grupos `{"titulo": ..., "unidades": [ids], "nota": opcional}`; los ids son los de las unidades del libro (`libro.json`) |
 | `profesores`, `descripcion`, `anterior` | no | información adicional |
+| `sin` | no | las secciones que el curso QUITA de sus capítulos: `{"<unidad>": ["<ancla>", …]}`, con las anclas de `Mapa/secciones.json` (codificadas, `l%C3%B3gica_proposicional/formas_normales`, o como se leen, `lógica proposicional/formas normales`). Solo secciones y subsecciones (`##` y `###`); quitar una sección quita sus subsecciones; un capítulo entero se quita del itinerario. `actualizar_cursos.jl` comprueba que la unidad está en el itinerario y que las anclas existen, y AVISA si una sección que entra necesita (requisito `necesario` del mapa de conceptos) un concepto que solo se explica en una sección quitada |
 | `itinerarios` | no | ids de itinerarios del catálogo del mapa (`Mapa/itinerarios.json`) que el curso recomienda: la página los muestra bajo su itinerario, cada uno con un enlace a su curso montado (`Mapa/curso.html`); `actualizar_cursos.jl` comprueba que existen |
 
 ## Cómo se da de alta o se cambia un curso

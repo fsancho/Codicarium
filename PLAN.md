@@ -243,3 +243,39 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       cláusulas de Horn, coloreado de mapas, despacho múltiple) y algunas por alias demasiado genéricos.
 - [ ] Mapa de conceptos entre libros: con la lista revisada, unir los conceptos (un registro de equivalencias del
       portal, sin tocar los mapas de cada libro) e itinerarios que crucen libros (decidir el formato con el autor).
+
+## 4. Cursos que no usan capítulos enteros (decidido el 07-12-2026)
+
+Un curso (`Cursos/<id>/curso.json`) es una lista de CAPÍTULOS; pero un capítulo puede tener secciones más avanzadas que
+no entran en todos los cursos. Decidido con el autor:
+- El curso sigue siendo por capítulos, con EXCEPCIONES dentro de cada uno (exclusiones, no inclusiones: si el autor
+  escribe una sección nueva, los cursos la incluyen solos; con una lista de incluidas, lo nuevo se quedaría fuera sin
+  que nadie lo note). Solo secciones y subsecciones (`##` y `###`, las de `Mapa/secciones.json`); quitar una sección
+  quita sus subsecciones; un capítulo entero se quita del itinerario, no con excepciones.
+- Lo excluido NO se esconde: el lector que llega desde el curso lo ve marcado («No entra en ASIG 26/27 · puedes leerla
+  igualmente»), plegado o atenuado, también en el índice lateral. El códice es un recurso compartido.
+- El MAPA DE CONCEPTOS comprueba el curso: si una sección que entra necesita (requisito `necesario`) un concepto que solo
+  se explica en una sección quitada, aviso.
+- El AUTOR marca el NIVEL de dificultad de las secciones (le gustó la idea): el profesor parte de esa propuesta
+  («quitar todo lo avanzado» de un capítulo, o de todos) y decide sección a sección.
+
+**Fase 1. El formato y la validación**
+- [x] (07-12-2026; probado con una copia de los cursos de IA: un ancla sin codificar, sus subsecciones, cuatro avisos
+      del mapa y los errores de unidad fuera del curso y ancla inexistente) `curso.json`, campo opcional `sin`: `{"<unidad>": ["<ancla>", …]}` (anclas como las de `Mapa/secciones.json`,
+      codificadas o no; las de una subsección, `seccion/subseccion`). Campo aparte (no objetos en `unidades`): lo que ya
+      lee el itinerario no cambia. `actualizar_cursos.jl` comprueba que la unidad está en el itinerario y que cada ancla
+      existe (y no es el capítulo entero), y AVISA de los requisitos `necesario` rotos por lo quitado; el registro de
+      cursos cuenta las secciones quitadas. Documentado en `Cursos/README.md`.
+
+**Fase 2. Los niveles y la marca en las páginas**
+- [ ] Nivel de una sección, en su título (formato por decidir: p. ej. `## Título {avanzado}`, que markdeep-plus quita
+      del texto y convierte en una clase y una etiqueta discreta junto al título; un nivel por defecto para lo no
+      marcado); `actualizar_mapa` lo lleva a `secciones.json`. Ojo: el ancla no puede cambiar al marcarla.
+- [ ] Desde un curso (`sessionStorage`, como ya hace la barra superior), las secciones quitadas, marcadas en la página
+      y en el índice lateral (`md/cursos.js`); la página del curso dice qué se quita de cada capítulo.
+
+**Fase 3. El editor en el panel**
+- [ ] Página «Cursos»: cada capítulo del itinerario se despliega con sus secciones (y su nivel) y una casilla en cada
+      una; «quitar lo avanzado»; los avisos del mapa, a la vista.
+- [ ] Anclas que cambian: al renombrar una sección, `actualizar_mapa` (que ya detecta los renombrados) corrige los
+      `sin` de los cursos, o el panel avisa de una exclusión que ya no existe.
