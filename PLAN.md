@@ -279,7 +279,13 @@ no entran en todos los cursos. Decidido con el autor:
       de cada capítulo en la página del curso dice «Sin: …». Probado con un curso de prueba sobre el libro de ejemplo.
 
 **Fase 3. El editor en el panel**
-- [ ] Página «Cursos»: cada capítulo del itinerario se despliega con sus secciones (y su nivel) y una casilla en cada
-      una; «quitar lo avanzado»; los avisos del mapa, a la vista.
-- [ ] Anclas que cambian: al renombrar una sección, `actualizar_mapa` (que ya detecta los renombrados) corrige los
-      `sin` de los cursos, o el panel avisa de una exclusión que ya no existe.
+- [x] (07-12-2026) Página «Cursos»: cada capítulo del itinerario tiene un botón con sus secciones («▸ 11 secciones», o
+      «sin 2 de 11 secciones»), que se despliegan con una casilla cada una (marcada = entra; las subsecciones de una
+      sección quitada, quitadas con ella) y la etiqueta de las avanzadas; «Quitar las avanzadas» por capítulo y «Quitar
+      lo avanzado de todo el itinerario». Los avisos del mapa, a la vista mientras se edita (`EditarCurso.comprobar`,
+      la misma `comprobar_sin` de `actualizar_cursos`, sin guardar). Al guardar se valida `sin` y lo de un capítulo que
+      sale del itinerario se descarta. Probado con un curso de prueba sobre el libro de ejemplo (y guardado).
+- [x] (07-12-2026) Anclas que cambian: tras escribir `Mapa/secciones.json`, `actualizar_mapa` busca cada ancla de un
+      `sin` que ya no existe por su título de ANTES entre las secciones nuevas del mismo nivel (igual o muy parecido):
+      si la encuentra, corrige el `curso.json` y avisa; si no, avisa, y la página «Cursos» la muestra con «⚠ … ya no
+      existe» y un botón «Olvidar». Probado renombrando una sección quitada (corregida) y cambiándola del todo (aviso).

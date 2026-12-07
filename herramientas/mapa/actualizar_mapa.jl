@@ -22,12 +22,14 @@ acepta el autor). Esto solo sincroniza unidades y anclas, valida y regenera los 
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
 isdefined(Main, :ComunBibliografia) || Base.include(Main, joinpath(@__DIR__, "..", "bibliografia", "comun.jl"))
 isdefined(Main, :Secciones) || Base.include(Main, joinpath(@__DIR__, "secciones.jl"))
+isdefined(Main, :ActualizarCursos) || Base.include(Main, joinpath(@__DIR__, "..", "cursos", "actualizar_cursos.jl"))
 
 module ActualizarMapa
 
 using Main.Comun
 import Main.ComunBibliografia: ratio_secuencias
 import Main.Secciones
+import Main.ActualizarCursos: ancla_comparable
 using Unicode, Printf
 
 norm(s) = String(strip(replace(lowercase(String(filter(isascii, Unicode.normalize(s === nothing ? "" : String(s), :NFD)))), r"[^a-z0-9]+" => " ")))
@@ -271,8 +273,12 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     end
     # El texto de los capítulos por secciones (para montar cursos a partir de itinerarios: Mapa/curso.html)
     println(io)
+    f_secciones = joinpath(raiz, "Mapa", "secciones.json")
+    secciones_antes = isfile(f_secciones) ? leer_json(f_secciones) : Objeto()
     try
         Secciones.principal(raiz; io)
+        # (y las secciones que quitan los cursos —campo «sin»—, al día si alguna cambió de título y, con él, de ancla)
+        corregir_cursos(raiz, secciones_antes, leer_json(f_secciones), nuevas_unidades, avisos; io)
     catch err
         println(io, sprint(showerror, err))
         push!(errores, "secciones.jl ha fallado (arriba, el motivo)")
@@ -280,6 +286,67 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     println(io, "\nAVISOS ($(length(avisos)))"); foreach(a -> println(io, "  - ", a), avisos)
     println(io, "\nERRORES ($(length(errores)))"); foreach(e -> println(io, "  - ", e), errores)
     return errores
+end
+
+"""
+    corregir_cursos(raiz, antes, ahora, unidades, avisos; io)
+
+Las ANCLAS QUE CAMBIAN (PLAN.md §4, fase 3): un curso quita secciones por su ancla (`sin` de `curso.json`), y el ancla
+sale del título. Si una que quita ya no existe, se busca su título de ANTES (en el `Mapa/secciones.json` anterior) entre
+las secciones de AHORA del mismo nivel (igual, o muy parecido): si está, se corrige el `curso.json` y se avisa; si no, se
+avisa de que el curso quita algo que ya no existe (se arregla en la página «Cursos» del panel).
+"""
+function corregir_cursos(raiz, antes, ahora, unidades, avisos; io = stdout)
+    carpeta = joinpath(raiz, "Cursos")
+    isdir(carpeta) || return
+    pagina = Dict(u["id"] => u["pagina"] for u in unidades)
+    for c in sort(readdir(carpeta))
+        f = joinpath(carpeta, c, "curso.json")
+        isfile(f) || continue
+        texto = read(f, String)
+        curso = try leer_json(f) catch; continue end
+        sin = get(curso, "sin", nothing)
+        sin isa AbstractDict || continue
+        cambiado = false
+        for (u, anclas) in sin
+            anclas isa AbstractVector || continue
+            secs(d) = [s for s in get(d, get(pagina, u, ""), []) if s["ancla"] !== nothing && get(s, "nivel", 0) in (2, 3)]
+            nuevas, viejas = secs(ahora), secs(antes)
+            existen = Set(ancla_comparable(s["ancla"]) for s in nuevas)
+            habia = Set(ancla_comparable(s["ancla"]) for s in viejas)
+            for (i, a) in enumerate(anclas)
+                ancla_comparable(a) in existen && continue
+                vieja = findfirst(s -> ancla_comparable(s["ancla"]) == ancla_comparable(a), viejas)
+                titulo = vieja === nothing ? nothing : viejas[vieja]["titulo"]
+                # (candidatas: las secciones NUEVAS del mismo nivel; primero, el mismo título; si no, el más parecido)
+                candidatas = [s for s in nuevas if !(ancla_comparable(s["ancla"]) in habia) &&
+                                                   (vieja === nothing || s["nivel"] == viejas[vieja]["nivel"])]
+                nueva = nothing
+                if titulo !== nothing && !isempty(candidatas)
+                    k = findfirst(s -> norm(s["titulo"]) == norm(titulo), candidatas)
+                    if k === nothing
+                        p = el_mas_parecido(norm(titulo), [norm(s["titulo"]) for s in candidatas], 0.8)
+                        p === nothing || (k = findfirst(s -> norm(s["titulo"]) == p, candidatas))
+                    end
+                    k === nothing || (nueva = candidatas[k])
+                end
+                if nueva !== nothing
+                    anclas[i] = nueva["ancla"]; cambiado = true
+                    push!(avisos, "curso $c: quitaba «$titulo» ($u), que ahora es «$(nueva["titulo"])»: su «sin» se ha corregido " *
+                                  "(actualiza los cursos)")
+                else
+                    push!(avisos, "curso $c: quita «$(something(titulo, replace(ancla_comparable(a), '_' => ' ')))» ($u), que ya no existe: revisa lo que quita en la " *
+                                  "página «Cursos» del panel")
+                end
+            end
+        end
+        cambiado || continue
+        nl = occursin("\r\n", texto) ? "\r\n" : "\n"
+        tmp = f * ".tmp"
+        write(tmp, replace(json_texto(curso; sangria = 1) * "\n", "\n" => nl))
+        reemplazar_fichero(tmp, f)
+        println(io, "Cursos/$c/curso.json: corregidas las anclas de las secciones que quita")
+    end
 end
 
 function main(args)

@@ -49,6 +49,18 @@
   .asa { cursor: grab; color: #99a; text-align: center; user-select: none; }
   .num { text-align: right; color: var(--acento); font-weight: bold; }
   .vacia { color: var(--gris); font-size: .85em; padding: .4em; }
+  /* (las secciones de un capítulo del itinerario: cuáles entran en el curso —campo «sin»—; PLAN.md §4, fase 3) */
+  button.secciones { font-size: .75em; padding: 0 .45em; margin-left: .5em; background: #fff; color: var(--gris); border-color: #d6dbe3; }
+  button.secciones.con-quitadas { color: var(--ambar); border-color: #e8c98f; background: var(--ambar-fondo); }
+  .secs { margin: 0 0 .3em 3.7em; padding: .25em .6em; border-left: 2px solid var(--borde); font-size: .86em; }
+  .secs label { display: block; margin: .08em 0; cursor: pointer; }
+  .secs label.sub { margin-left: 1.6em; }
+  .secs label.fuera-del-curso { color: #999; text-decoration: line-through; text-decoration-color: #ccc; }
+  .secs .botones { margin-top: .25em; display: flex; gap: .4em; }
+  .etiqueta-avanzada { font-size: .7em; text-transform: uppercase; letter-spacing: .05em; color: #8a5a12; border: 1px solid #e0c48f;
+                       border-radius: 1em; padding: 0 .5em; margin-left: .4em; text-decoration: none; display: inline-block; }
+  #avisos-sin .aviso { background: var(--ambar-fondo); color: #7a5410; white-space: normal; }
+  #avisos-sin ul { margin: .3em 0 0; padding-left: 1.3em; }
   .fuera { border: 1px solid var(--borde); border-radius: 6px; padding: .4em .6em; position: sticky; top: 4em; max-height: 80vh; overflow: auto; }
   .fuera h3 { margin: .2em 0 .4em; font-size: 1em; color: var(--acento); }
   .fuera .parte { font-size: .78em; color: var(--gris); margin: .6em 0 .2em; font-variant: small-caps; letter-spacing: .04em; }
@@ -102,6 +114,7 @@ let C = null;            // el curso que se edita (copia)
 let ORIGINAL = '';       // su JSON al cargarlo
 let ELEGIDO = null;      // su id
 const UNI = {};          // id de unidad → {titulo, numero, bloque}
+const ABIERTOS = new Set();  // los capítulos del itinerario con sus secciones desplegadas
 
 function cargar(elegir, mensaje) {
   return api('cursos').then(d => {
@@ -130,11 +143,71 @@ function elegir_(id) {
   C = JSON.parse(JSON.stringify(c));
   C.itinerario ||= []; C.itinerarios ||= []; C.profesores ||= [];
   ORIGINAL = JSON.stringify(C);
+  ABIERTOS.clear(); AVISOS_SIN = '';
   pintar();
+}
+
+// ── Las secciones que quita el curso (campo «sin»: {unidad: [anclas]}; PLAN.md §4) ──
+// (un ancla se compara como en actualizar_cursos: sin codificar, en minúsculas y con «_» por espacios; quitar una sección
+// quita sus subsecciones)
+const comparable = a => { let t = String(a); try { t = decodeURIComponent(t); } catch (e) {} return t.toLowerCase().replace(/ /g, '_'); };
+const SECS = u => (D.secciones || {})[u] || [];
+const quitadasDe = u => ((C.sin || {})[u] || []).map(comparable);
+// 'propia': quitada ella; 'padre': la quita su sección; null: entra
+function estadoSeccion(u, s) {
+  const a = comparable(s.ancla), q = quitadasDe(u);
+  return q.includes(a) ? 'propia' : q.some(x => a.startsWith(x + '/')) ? 'padre' : null;
+}
+const fueraDe = u => SECS(u).filter(s => estadoSeccion(u, s)).length;
+// (las que el curso quita y ya no existen: el título cambió y actualizar_mapa no supo a cuál)
+const perdidasDe = u => ((C.sin || {})[u] || []).filter(a => !SECS(u).some(s => comparable(s.ancla) === comparable(a)));
+function ponerSeccion(u, ancla, entra) {
+  const a = comparable(ancla);
+  let lista = (C.sin || {})[u] || [];
+  lista = lista.filter(x => comparable(x) !== a && !comparable(x).startsWith(a + '/'));   // (ella y sus subsecciones)
+  if (!entra) lista.push(ancla);
+  C.sin ||= {};
+  lista.length ? C.sin[u] = lista : delete C.sin[u];
+  if (!Object.keys(C.sin).length) delete C.sin;
+}
+// (lo de capítulos que ya no están en el itinerario no vale: fuera)
+function limpiarSin() {
+  if (!C.sin) return;
+  const usadas = new Set(C.itinerario.flatMap(g => g.unidades));
+  Object.keys(C.sin).forEach(u => { if (!usadas.has(u)) delete C.sin[u]; });
+  if (!Object.keys(C.sin).length) delete C.sin;
+}
+function pintarSecciones(u) {
+  const ss = SECS(u);
+  const perdidas = perdidasDe(u);
+  return `<div class="secs" data-secs="${esc(u)}">` +
+    (ss.length ? '' : '<div class="nota">Sin secciones en <code>Mapa/secciones.json</code> (¿falta «Actualizar el mapa»?).</div>') +
+    perdidas.map(a => `<label class="fuera-del-curso" style="text-decoration:none">⚠ «${esc(comparable(a).replace(/_/g, ' '))}»: el curso la quita, pero ya no existe (¿cambió su título?)
+        <button class="mini" data-olvidar="${esc(a)}">Olvidar</button></label>`).join('') + ss.map(s => {
+      const e = estadoSeccion(u, s);
+      return `<label class="${s.nivel === 3 ? 'sub' : ''} ${e ? 'fuera-del-curso' : ''}"><input type="checkbox" data-seccion="${esc(s.ancla)}" ${e ? '' : 'checked'} ${e === 'padre' ? 'disabled title="La quita su sección"' : ''}>
+        ${formula(s.titulo)}${s.avanzada ? '<span class="etiqueta-avanzada">avanzada</span>' : ''}</label>`; }).join('') +
+    `<div class="botones" ${ss.length ? '' : 'hidden'}>${ss.some(s => s.avanzada) ? '<button class="mini" data-avanzadas>Quitar las avanzadas</button>' : ''}
+       <button class="mini" data-todas>Todas</button></div></div>`;
+}
+let AVISOS_SIN = '', comprobando = null;
+function comprobarSin() {
+  clearTimeout(comprobando);
+  comprobando = setTimeout(() => {
+    if (!C || !C.sin) { AVISOS_SIN = ''; const x = $('avisos-sin'); if (x) x.innerHTML = ''; return; }
+    api('cursos', {accion: 'comprobar', curso: C}).then(r => {
+      const lista = (t, xs) => xs.length ? `<div class="aviso ${t === 'error' ? 'error' : ''}">${t === 'error' ? 'Errores en lo que quita el curso:' :
+          'Avisos del mapa de conceptos: lo que entra necesita algo que solo se explica en una sección quitada (si se ve en otra asignatura, no pasa nada):'}
+          <ul>${xs.map(a => '<li>' + esc(a.replace(/\(([\w-]+), «/g, (m, u) => '(' + (UNI[u] ? UNI[u].titulo : u) + ', «')) + '</li>').join('')}</ul></div>` : '';
+      AVISOS_SIN = r.error ? `<div class="aviso error">${esc(r.error)}</div>` : lista('error', r.errores) + lista('aviso', r.avisos);
+      const x = $('avisos-sin'); if (x) x.innerHTML = AVISOS_SIN;
+    });
+  }, 250);
 }
 
 // ── Pintar el editor ──
 function pintar() {
+  limpiarSin();
   const campo = (k, et, ancho) => `<label for="c-${k}">${et}</label><input type="text" id="c-${k}" data-dato="${k}" value="${esc(C[k])}" ${ancho ? 'class="ancho"' : ''}>`;
   const estados = D.estados.includes(C.estado) ? D.estados : [...D.estados, C.estado];
   const usadas = new Set(C.itinerario.flatMap(g => g.unidades));
@@ -159,7 +232,14 @@ function pintar() {
     </div>
     <h2>Itinerario</h2>
     <p class="nota">Los capítulos que estudia el curso, en grupos y en orden. Arrástralos (por <span class="asa">⠿</span>) desde la
-    columna de la derecha, entre grupos o de vuelta a ella; o usa ↑ ↓ y ✕. El número es el del capítulo en el códice.</p>
+    columna de la derecha, entre grupos o de vuelta a ella; o usa ↑ ↓ y ✕. El número es el del capítulo en el códice.
+    Con el botón de las secciones de un capítulo se eligen las que ENTRAN (las quitadas se ven atenuadas en el capítulo
+    al leerlo desde el curso); las que el autor marcó como <span class="etiqueta-avanzada">avanzada</span> se pueden quitar de una vez.</p>
+    <div class="acciones" style="position:static;border:none;margin-top:0">
+      <button class="sec" id="quitar-avanzadas" title="Quita del curso todas las secciones avanzadas de los capítulos del itinerario">Quitar lo avanzado de todo el itinerario</button>
+      <button class="sec" id="poner-todo" ${C.sin ? '' : 'disabled'} title="Vuelve a poner todas las secciones de todos los capítulos">Todas las secciones</button>
+    </div>
+    <div id="avisos-sin">${AVISOS_SIN}</div>
     <div class="columnas">
       <div>
         ${C.itinerario.map((g, i) => `<div class="grupo" data-grupo="${i}">
@@ -168,8 +248,10 @@ function pintar() {
             <span><button class="mini" data-mover-grupo="-1" ${i === 0 ? 'disabled' : ''}>↑</button><button class="mini" data-mover-grupo="1" ${i === C.itinerario.length - 1 ? 'disabled' : ''}>↓</button><button class="mini" data-quitar-grupo ${g.unidades.length ? 'disabled title="Solo un grupo vacío"' : ''}>✕</button></span></div>
           <div class="lista" data-lista="${i}">${g.unidades.length ? g.unidades.map((u, j) => `
             <div class="uni" draggable="true" data-grupo="${i}" data-uni="${j}"><span class="asa">⠿</span><span class="num">${esc(UNI[u] ? UNI[u].numero : '?')}</span>
-              <span>${esc(UNI[u] ? UNI[u].titulo : u + ' (¡no existe!)')}</span>
-              <span><button class="mini" data-mover="-1">↑</button><button class="mini" data-mover="1">↓</button><button class="mini" data-sacar>✕</button></span></div>`).join('')
+              <span>${esc(UNI[u] ? UNI[u].titulo : u + ' (¡no existe!)')}${SECS(u).length || perdidasDe(u).length ? `<button class="secciones ${fueraDe(u) || perdidasDe(u).length ? 'con-quitadas' : ''}" data-desplegar="${esc(u)}"
+                title="Elegir qué secciones de este capítulo entran en el curso">${ABIERTOS.has(u) ? '▾' : '▸'} ${perdidasDe(u).length ? '⚠ ' : ''}${fueraDe(u) ? `sin ${fueraDe(u)} de ${SECS(u).length} secciones` : SECS(u).length + ' secciones'}</button>` : ''}</span>
+              <span><button class="mini" data-mover="-1">↑</button><button class="mini" data-mover="1">↓</button><button class="mini" data-sacar>✕</button></span></div>
+            ${ABIERTOS.has(u) ? pintarSecciones(u) : ''}`).join('')
             : '<div class="vacia">(vacío: arrastra aquí capítulos)</div>'}</div></div>`).join('')}
         <div class="acciones" style="position:static;border:none"><button class="sec" id="grupo-nuevo">＋ Grupo</button>
           <button class="sec" id="como-partes" title="Rehace el itinerario con un grupo por parte del códice, con los mismos capítulos">Agrupar como las partes del códice</button></div>
@@ -186,7 +268,7 @@ function pintar() {
     ${[['', 'Temáticos'], ['proyectos', 'Para los proyectos']].map(([g, t]) => { const its = D.catalogo.filter(i => (i.grupo || '') === g);
       return its.length ? `<h4 class="nota" style="font-variant:small-caps;margin:.8em 0 .2em">${t}</h4><div class="catalogo">` +
         its.map(i => `<label><input type="checkbox" data-itinerario="${esc(i.id)}" ${C.itinerarios.includes(i.id) ? 'checked' : ''}> ${formula(i.titulo)}</label>`).join('') + '</div>' : ''; }).join('')}`;
-  enlazar(); contar();
+  enlazar(); contar(); comprobarSin();
 }
 function contar() {
   const cambiado = JSON.stringify(C) !== ORIGINAL;
@@ -215,7 +297,29 @@ function enlazar() {
     C.itinerarios = x.checked ? [...C.itinerarios, id] : C.itinerarios.filter(i => i !== id);
     contar();
   });
-  ed.querySelectorAll('.grupo button').forEach(b => b.onclick = () => {
+  ed.querySelectorAll('[data-desplegar]').forEach(b => b.onclick = () => {
+    const u = b.dataset.desplegar; ABIERTOS.has(u) ? ABIERTOS.delete(u) : ABIERTOS.add(u); pintar();
+  });
+  ed.querySelectorAll('[data-secs]').forEach(caja => {
+    const u = caja.dataset.secs;
+    caja.querySelectorAll('[data-seccion]').forEach(x => x.onchange = () => { ponerSeccion(u, x.dataset.seccion, x.checked); pintar(); });
+    caja.querySelectorAll('[data-olvidar]').forEach(b => b.onclick = e => {
+      e.preventDefault();
+      C.sin[u] = C.sin[u].filter(a => a !== b.dataset.olvidar); if (!C.sin[u].length) delete C.sin[u]; limpiarVacio(); pintar();
+    });
+    const av = caja.querySelector('[data-avanzadas]');
+    if (av) av.onclick = () => { SECS(u).filter(s => s.avanzada).forEach(s => ponerSeccion(u, s.ancla, false)); pintar(); };
+    caja.querySelector('[data-todas]').onclick = () => { if (C.sin) { delete C.sin[u]; } limpiarVacio(); pintar(); };
+  });
+  $('quitar-avanzadas').onclick = () => {
+    let n = 0;
+    C.itinerario.flatMap(g => g.unidades).forEach(u => SECS(u).filter(s => s.avanzada && !estadoSeccion(u, s))
+      .forEach(s => { ponerSeccion(u, s.ancla, false); n++; ABIERTOS.add(u); }));
+    aviso('ok', n ? (n === 1 ? 'Quitada 1 sección avanzada' : `Quitadas ${n} secciones avanzadas`) + ' (sin guardar todavía).' : 'No hay secciones avanzadas que quitar en los capítulos del itinerario.');
+    pintar();
+  };
+  $('poner-todo').onclick = () => { delete C.sin; pintar(); };
+  ed.querySelectorAll('.grupo .uni button:not(.secciones), .grupo-cab button').forEach(b => b.onclick = () => {
     const i = +b.closest('.grupo').dataset.grupo;
     if (b.dataset.moverGrupo) { const k = i + +b.dataset.moverGrupo; [C.itinerario[i], C.itinerario[k]] = [C.itinerario[k], C.itinerario[i]]; }
     else if (b.hasAttribute('data-quitar-grupo')) C.itinerario.splice(i, 1);
@@ -240,6 +344,8 @@ function enlazar() {
   $('deshacer').onclick = () => { aviso(); elegir_(ELEGIDO); };
   $('guardar').onclick = guardar;
 }
+
+function limpiarVacio() { if (C.sin && !Object.keys(C.sin).length) delete C.sin; }
 
 // ── Arrastrar: un capítulo del itinerario o uno de fuera, a un grupo (antes del que hay debajo) o fuera ──
 let ARR = null;

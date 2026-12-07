@@ -12,14 +12,16 @@ también su página). Conserva el orden de los campos y los que no conoce. Desde
 `EditarCurso.guardar(raiz, curso)`.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+isdefined(Main, :ActualizarCursos) || Base.include(Main, joinpath(@__DIR__, "actualizar_cursos.jl"))
 
 module EditarCurso
 
 using Main.Comun
+import Main.ActualizarCursos
 using JSON
 
 const ORDEN = ["id", "titulo", "corto", "titulacion", "institucion", "periodo", "estado", "profesores", "anterior",
-               "descripcion", "itinerario", "itinerarios"]
+               "descripcion", "itinerario", "sin", "itinerarios"]
 const ESTADOS = ["en preparación", "en curso", "terminado"]
 
 struct ErrorCurso <: Exception
@@ -44,10 +46,43 @@ function leer(raiz = RAIZ_SISTEMA)
     end
     libro = leer_o(raiz, "libro.json", Objeto())
     catalogo = get(leer_o(raiz, joinpath("Mapa", "itinerarios.json"), Objeto()), "itinerarios", [])
-    return objeto("cursos" => cursos, "estados" => ESTADOS,
+    return objeto("cursos" => cursos, "estados" => ESTADOS, "secciones" => secciones_por_unidad(raiz),
                   "unidades" => [objeto([k => get(u, k, "") for k in ("id", "titulo", "numero", "bloque")]...) for u in get(libro, "unidades", [])],
                   "bloques" => get(libro, "bloques", []),
                   "catalogo" => [objeto("id" => i["id"], "titulo" => get(i, "titulo", i["id"]), "grupo" => get(i, "grupo", "")) for i in catalogo])
+end
+
+"""
+    secciones_por_unidad(raiz) -> Objeto
+
+Las secciones y subsecciones (`##` y `###`) de cada unidad, {unidad: [{ancla, titulo, nivel, avanzada}]}, de
+`Mapa/secciones.json` (para elegir en el panel qué quita un curso de cada capítulo: campo `sin`; PLAN.md §4, fase 3).
+"""
+function secciones_por_unidad(raiz)
+    secciones = leer_o(raiz, joinpath("Mapa", "secciones.json"), Objeto())
+    sale = Objeto()
+    for u in get(leer_o(raiz, joinpath("Mapa", "conceptos.json"), Objeto()), "unidades", [])
+        sale[u["id"]] = [objeto("ancla" => s["ancla"], "titulo" => s["titulo"], "nivel" => s["nivel"],
+                                "avanzada" => get(s, "avanzada", false))
+                         for s in get(secciones, u["pagina"], []) if s["ancla"] !== nothing && get(s, "nivel", 0) in (2, 3)]
+    end
+    return sale
+end
+
+"""
+    comprobar(raiz, curso) -> Objeto
+
+Lo que diría `actualizar_cursos` del campo `sin` del curso tal como está en el panel, SIN guardarlo: {errores, avisos}
+(los avisos, del mapa de conceptos: lo que una sección que entra necesita y solo se explica en una quitada).
+"""
+function comprobar(raiz, c)
+    mapa = leer_o(raiz, joinpath("Mapa", "conceptos.json"), Objeto("unidades" => [], "conceptos" => []))
+    secciones = leer_o(raiz, joinpath("Mapa", "secciones.json"), Objeto())
+    vistas = String[u for g in get(c, "itinerario", []) for u in get(g, "unidades", [])]
+    errores, avisos = String[], String[]
+    ActualizarCursos.comprobar_sin(c, "curso", vistas, mapa, secciones, errores, avisos)
+    quitar(m) = replace(m, r"^curso: " => "")
+    return objeto("errores" => quitar.(errores), "avisos" => quitar.(avisos))
 end
 
 function texto(v, campo; obligatorio = true)
@@ -98,6 +133,23 @@ function validar(raiz, c)
     end
     any(g -> !isempty(g["unidades"]), grupos) || throw(ErrorCurso("el itinerario no tiene ningún capítulo"))
     limpio["itinerario"] = grupos
+    # Las secciones que quita (opcional): solo de unidades del itinerario y con anclas que existen; sin listas vacías
+    sin = get(c, "sin", nothing)
+    if sin !== nothing
+        sin isa AbstractDict || throw(ErrorCurso("«sin» tiene que ser un objeto {unidad: [anclas]}"))
+        limpio_sin = Objeto()
+        for (u, anclas) in sin
+            anclas isa AbstractVector || throw(ErrorCurso("«sin» de «$u» tiene que ser una lista de anclas"))
+            isempty(anclas) && continue
+            u in vistas || throw(ErrorCurso("«sin» quita secciones de «$u», que no está en el itinerario"))
+            limpio_sin[u] = unique(String[texto(a, "sin") for a in anclas])
+        end
+        if !isempty(limpio_sin)
+            r = comprobar(raiz, objeto("itinerario" => grupos, "sin" => limpio_sin))
+            isempty(r["errores"]) || throw(ErrorCurso(join(r["errores"], "\n")))
+            limpio["sin"] = limpio_sin
+        end
+    end
     its = collect(get(c, "itinerarios", []))
     for i in its
         i in ids_catalogo || throw(ErrorCurso("el itinerario «$i» no está en el catálogo del mapa"))
@@ -117,7 +169,7 @@ function guardar(raiz, c)
     for k in vcat(ORDEN, [k for k in keys(viejo) if !(k in ORDEN)])
         v = haskey(nuevo, k) ? nuevo[k] : get(viejo, k, nothing)
         (v === nothing || (k in ("profesores", "itinerarios", "descripcion") && !verdadero(v) && !haskey(viejo, k))) && continue
-        k == "anterior" && !haskey(nuevo, k) && continue
+        k in ("anterior", "sin") && !haskey(nuevo, k) && continue
         final[k] = v
     end
     nl = occursin("\r\n", viejo_texto) ? "\r\n" : "\n"

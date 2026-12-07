@@ -1009,7 +1009,9 @@ elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya
         elseif ruta == "/api/preguntas"
             return json(editar_pregunta(datos))
         elseif ruta == "/api/cursos"                              # guardar un curso.json (después, la tarea «cursos»)
-            String(get(datos, "accion", "")) == "guardar" || error("acción desconocida")
+            accion = String(get(datos, "accion", ""))
+            accion == "comprobar" && return json(herramienta(() -> EditarCurso.comprobar(RAIZ, datos["curso"])))   # (lo que quita: avisos del mapa)
+            accion == "guardar" || error("acción desconocida")
             return json(guardar_curso(datos["curso"]))
         elseif ruta == "/api/repositorio"                         # guardar (commit + push) o traer (git al-dia)
             activa() && error("hay una tarea en marcha: espera a que termine antes de tocar el repositorio")
