@@ -47,7 +47,7 @@ function encabezados(lineas)
         end
         if valla === nothing
             e = match(ENCABEZADO, linea)
-            e === nothing || push!(salida, (i, length(e[1]), String(e[2])))
+            e === nothing || push!(salida, (i, length(e[1]), String(e[2])))   # (con su marca de nivel, si la lleva)
         end
     end
     return salida
@@ -74,16 +74,21 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
             push!(avisos, "$pagina: $(length(enc)) encabezados en el texto y $(length(lista)) anclas: se emparejan por título")
             pares = Any[]
             for e in enc
-                i = findfirst(x -> x["nivel"] == e[2] && limpio(x["texto"]) == limpio(e[3]), lista)
-                push!(pares, (e, i === nothing ? objeto("nivel" => e[2], "texto" => limpio(e[3]), "ancla" => nothing) : lista[i]))
+                t = titulo_sin_nivel(e[3])
+                i = findfirst(x -> x["nivel"] == e[2] && limpio(x["texto"]) == limpio(t), lista)
+                push!(pares, (e, i === nothing ? objeto("nivel" => e[2], "texto" => limpio(t), "ancla" => nothing) : lista[i]))
             end
         end
         secciones = Any[]
-        for (k, ((i, nivel, _), a)) in enumerate(pares)
+        for (k, ((i, nivel, texto), a)) in enumerate(pares)
             fin = k < length(pares) ? pares[k+1][1][1] - 1 : length(lineas)
             cuerpo = strip(join(lineas[i+1:fin], "\n"), '\n')
-            push!(secciones, objeto("ancla" => get(a, "ancla", nothing), "titulo" => a["texto"], "nivel" => nivel,
-                                    "cuerpo" => cuerpo, "huella" => bytes2hex(sha1(cuerpo))[1:12]))
+            s = objeto("ancla" => get(a, "ancla", nothing), "titulo" => a["texto"], "nivel" => nivel,
+                       "cuerpo" => cuerpo, "huella" => bytes2hex(sha1(cuerpo))[1:12])
+            # (el nivel, solo en las secciones marcadas: lo demás de secciones.json no cambia; la huella es la del
+            # CUERPO, así que marcar una sección no desfasa sus conceptos ni sus resúmenes)
+            seccion_avanzada(texto) && (s["avanzada"] = true)
+            push!(secciones, s)
         end
         salida[pagina] = secciones
         # ¿Se encuentran todas las secciones en las que el mapa dice que se explica algo?

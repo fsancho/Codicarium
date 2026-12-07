@@ -91,6 +91,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Una sección avanzada",
+   "ancla": "una_secci%C3%B3n_avanzada"
+  },
+  {
+   "nivel": 2,
    "texto": "Citas",
    "ancla": "citas"
   },

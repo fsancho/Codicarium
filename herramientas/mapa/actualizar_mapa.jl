@@ -210,7 +210,7 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
             m = match(r"^#+\s+(.*)$", linea)
             if m !== nothing
                 dentro && return false
-                dentro = norm(m[1]) == objetivo
+                dentro = norm(titulo_sin_nivel(m[1])) == objetivo
             elseif dentro && startswith(linea, "!!!avanzado")
                 return true
             end

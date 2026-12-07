@@ -106,8 +106,8 @@
    "ancla": "figuras_y_diagramas",
    "titulo": "Figuras y diagramas",
    "nivel": 2,
-   "cuerpo": "![Figura [fig-triangulares]: Los cuatro primeros números triangulares. La dibuja `img/figuras.jl`, que la vuelve a\ngenerar; está, como toda imagen, en el registro de créditos.](img/triangulares.svg)\n\nUn diagrama se dibuja con caracteres, en un bloque de tres comillas invertidas con la palabra `diagram`:\n\n```diagram\n+-------+        +-------+        +--------+\n| T(1)  +------->| T(2)  +------->|  T(3)  |\n|   1   |  +2    |   3   |  +3    |   6    |\n+-------+        +-------+        +--------+\n```",
-   "huella": "c7c242509a62"
+   "cuerpo": "![Figura [fig-triangulares]: Los cuatro primeros números triangulares. La dibuja `img/figuras.jl`, que la vuelve a\ngenerar; está, como toda imagen, en el registro de créditos.](img/triangulares.svg)\n\nUn diagrama se dibuja con caracteres, en un bloque de tres comillas invertidas con la palabra `diagram`:\n\n```diagram\n+-------+        +-------+        +--------+\n| T(1)  +------->| T(2)  +------->|  T(3)  |\n|   1   |  +2    |   3   |  +3    |   6    |\n+-------+        +-------+        +--------+\n```\n\nUna página aparte que el lector puede usar sin salir del capítulo (un simulador, una aplicación) se\nINCRUSTA: no se carga hasta que se pulsa su botón y, si la página avisa de su alto, se ajusta a él.\nCon `data-sobre-imagen` ocupa el sitio de la imagen que la sigue, que hace de cartel:\n\n```none\n<div class=\"incrustado\" data-src=\"incrustado/triangulares.html\" data-boton=\"Probarlo aquí\" data-titulo=\"Números triangulares\" data-nota=\"Página de ejemplo\"></div>\n```\n\n(todo en UNA línea: markdeep no reconoce una etiqueta partida en dos)\n\n<div class=\"incrustado\" data-src=\"incrustado/triangulares.html\" data-boton=\"Probarlo aquí\" data-titulo=\"Números triangulares\" data-nota=\"Página de ejemplo\"></div>",
+   "huella": "925cfbbe8fd7"
   },
   {
    "ancla": "pesta%C3%B1as",
@@ -122,6 +122,14 @@
    "nivel": 2,
    "cuerpo": "Además de las notas en línea, una nota puede escribirse aparte, como bloque, y llamarse por su\netiqueta$^{#nota-bloque}$.\n\n!!!side:#nota-bloque\n    Una nota escrita como bloque `!!!side:#etiqueta` y llamada con `$^{#etiqueta}$`: útil para las notas largas.",
    "huella": "e8cc54fef27c"
+  },
+  {
+   "ancla": "una_secci%C3%B3n_avanzada",
+   "titulo": "Una sección avanzada",
+   "nivel": 2,
+   "cuerpo": "Al final del título de una sección, `{avanzado}` la marca como AVANZADA: se puede dejar para una segunda lectura, y un\ncurso puede quitarla sin quitar el resto del capítulo. La marca no sale en el texto ni cambia el ancla de la sección: en\nsu lugar, una etiqueta junto al título (también en el índice).",
+   "huella": "70a4acdfb7b1",
+   "avanzada": true
   },
   {
    "ancla": "citas",

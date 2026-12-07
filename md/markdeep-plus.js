@@ -138,6 +138,7 @@ function procesar() {
     var RE_BLOQUE    = new RegExp('^!!![ \\t]*([A-Za-z][\\w-]*)[ \\t]*:[ \\t]*#(' + ETIQ + ')?[ \\t]*(.*)$');
     var RE_DEMO      = /^([ \t]*)!!![ \t]*(demo)[ \t]*:?[ \t]*$/i;
     var RE_TITULO    = /^(#{1,6})[ \t]+\S/;
+    var RE_AVANZADO  = /[ \t]*\{avanzad[oa]\}[ \t]*$/i;     // la marca de nivel al final de un título
     var RE_VALLA     = /^[ \t]*(~{3,}|`{3,})/;
     // (con los espacios de delante: la llamada va pegada a la palabra)
     var RE_NOTA_ULT  = /[ \t]*\$\^\{?#\}?\$/g;
@@ -530,6 +531,13 @@ function procesar() {
                 seccion[nivel]++;
                 for (var j = nivel + 1; j < seccion.length; j++) { seccion[j] = 0; }
                 if (opciones.reiniciar && nivel <= opciones.reiniciar) { contadores = {}; }
+                // (una sección AVANZADA, «## Título {avanzado}» —PLAN.md §4—: la marca sale del texto y queda un <span>
+                // VACÍO, que no cambia el ancla —como la llamada de una nota—; la etiqueta la pone el CSS, con ::after,
+                // así que tampoco entra en el texto que leen el índice, las anclas o el mapa)
+                if (RE_AVANZADO.test(linea)) {
+                    linea = linea.replace(RE_AVANZADO, '') +
+                            ' <span class="nivel-avanzado" title="Sección avanzada: se puede dejar para una segunda lectura"></span>';
+                }
                 // (una nota en el título de una sección, «## Título ^[nota]», como en el texto: la llamada en el
                 // título y la nota al margen, a su altura. La llamada, vacía: markdeep hace el ancla de la sección con
                 // el texto del título, y con el número dentro cambiaba («…objetivo1…»); lo pone llamadasDeTitulos, al

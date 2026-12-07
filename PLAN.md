@@ -268,11 +268,15 @@ no entran en todos los cursos. Decidido con el autor:
       cursos cuenta las secciones quitadas. Documentado en `Cursos/README.md`.
 
 **Fase 2. Los niveles y la marca en las páginas**
-- [ ] Nivel de una sección, en su título (formato por decidir: p. ej. `## Título {avanzado}`, que markdeep-plus quita
-      del texto y convierte en una clase y una etiqueta discreta junto al título; un nivel por defecto para lo no
-      marcado); `actualizar_mapa` lo lleva a `secciones.json`. Ojo: el ancla no puede cambiar al marcarla.
-- [ ] Desde un curso (`sessionStorage`, como ya hace la barra superior), las secciones quitadas, marcadas en la página
-      y en el índice lateral (`md/cursos.js`); la página del curso dice qué se quita de cada capítulo.
+- [x] (07-12-2026) Un solo nivel, `## Título {avanzado}` (el autor: solo «avanzado»; lo no marcado es lo normal).
+      markdeep-plus lo cambia por un `<span class="nivel-avanzado">` vacío y la etiqueta la pone el CSS (`::after`):
+      el ancla no cambia (comprobado) ni la etiqueta entra en los índices. `Comun.titulo_sin_nivel` quita la marca en
+      las herramientas (`secciones.jl`, `actualizar_mapa.jl`, el índice del asistente) y `secciones.json` lleva
+      `"avanzada": true`; la huella de la sección es la de su cuerpo, así que marcarla no deja nada desfasado. En
+      «Escribir», el botón «Avanzada» marca o desmarca la sección del cursor. Ejemplo en el Muestrario.
+- [x] (07-12-2026) Desde un curso, las secciones quitadas se atenúan en la página (aviso «No entra en …») y en el
+      índice lateral (`md/cursos.js`, con el `sin_detalle` que `actualizar_cursos` escribe en `curso.js`); la tarjeta
+      de cada capítulo en la página del curso dice «Sin: …». Probado con un curso de prueba sobre el libro de ejemplo.
 
 **Fase 3. El editor en el panel**
 - [ ] Página «Cursos»: cada capítulo del itinerario se despliega con sus secciones (y su nivel) y una casilla en cada

@@ -195,6 +195,7 @@
 <div class="barra insertar" id="insertar">
   <span class="nota">Insertar:</span>
   <button class="her" data-ins="seccion" title="Una sección nueva (## Título)">Sección</button>
+  <button class="her" data-ins="avanzada" title="Marcar (o desmarcar) como AVANZADA la sección en la que está el cursor: «{avanzado}» al final de su título. Se ve como una etiqueta junto al título, y los cursos pueden quitar lo avanzado">Avanzada</button>
   <button class="her" data-ins="negrita" title="Negrita (**texto**)"><b>N</b></button>
   <button class="her" data-ins="cursiva" title="Cursiva (*texto*)"><i>C</i></button>
   <button class="her" data-ins="enlace" title="Un enlace [texto](dirección)">Enlace</button>
@@ -790,8 +791,44 @@ $('m-bloque').addEventListener('click', e => {
   enLineaPropia(cab + titulo + '\n' + cuerpo, cab.length, cab.length + titulo.length);
   cerrarMenus();
 });
+// (marca o desmarca como AVANZADA la sección del cursor —PLAN.md §4—: «{avanzado}» al final de su título, el último «## » o
+// «### » antes del cursor fuera del código; el título del capítulo, «# », no: un capítulo entero se quita de un curso)
+const RE_AVANZADO = /[ \t]*\{avanzad[oa]\}[ \t]*$/i;
+function marcarAvanzada() {
+  const el = campo(), v = el.value, hasta = el.selectionStart;
+  let valla = null, titulo = null, pos = 0;
+  for (const l of v.split('\n')) {
+    if (pos > hasta) break;
+    const f = /^[ \t]*(~{3,}|`{3,})/.exec(l);
+    if (f) { if (valla === null) valla = f[1][0]; else if (valla === f[1][0]) valla = null; }
+    else if (valla === null && /^#{2,3}[ \t]+\S/.test(l)) titulo = {ini: pos, fin: pos + l.length, linea: l};
+    pos += l.length + 1;
+  }
+  if (!titulo) {
+    mensaje('info', 'Pon el cursor dentro de la sección que quieres marcar (bajo su título «## …» o «### …»).');
+    return;
+  }
+  const m = RE_AVANZADO.exec(titulo.linea);
+  el.focus();
+  let cambio;
+  if (m) {           // (ya lo estaba: se desmarca)
+    el.setSelectionRange(titulo.ini + m.index, titulo.fin);
+    if (!el.ownerDocument.execCommand('delete')) poner('');
+    cambio = -(titulo.fin - titulo.ini - m.index);
+    mensaje('ok', 'La sección ya no está marcada como avanzada.');
+  } else {
+    el.setSelectionRange(titulo.fin, titulo.fin);
+    poner(' {avanzado}');
+    cambio = ' {avanzado}'.length;
+    mensaje('ok', 'Sección marcada como avanzada: se verá una etiqueta junto a su título.');
+  }
+  // (el cursor, donde estaba)
+  const c = hasta > titulo.fin ? hasta + cambio : Math.min(hasta, titulo.fin + Math.min(cambio, 0));
+  el.setSelectionRange(c, c);
+}
 const INSERTAR = {
   seccion: () => enLineaPropia('## Título de la sección', 3, 23),
+  avanzada: marcarAvanzada,
   negrita: () => { const s = seleccion() || 'texto'; poner(`**${s}**`, 2, 2 + s.length); },
   cursiva: () => { const s = seleccion() || 'texto'; poner(`*${s}*`, 1, 1 + s.length); },
   enlace: () => { const s = seleccion() || 'texto del enlace'; poner(`[${s}](https://)`, s.length + 3, s.length + 11); },

@@ -148,6 +148,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   va en futuro («lo veremos en…»), nunca «como ya vimos» de algo posterior. Si una sección o un bloque NECESITA un
   capítulo posterior: al principio, `!!!avanzado: ⏭ Requiere el capítulo de <Nombre>` (se puede saltar y volver), y
   en el capítulo posterior, `!!!note: ⏮ Ahora puedes volver a…` con el enlace a esa sección.
+- **Secciones avanzadas**: `{avanzado}` al final del título de una sección o subsección (`## Título {avanzado}`; en
+  el panel, «Escribir», botón «Avanzada», que la marca o la desmarca) la señala como prescindible en una primera
+  lectura. No sale en el texto ni cambia el ancla: se ve como una etiqueta junto al título (y en el índice) y llega a
+  `Mapa/secciones.json` (`"avanzada": true`), donde la ven los cursos que quieran quitarla (`sin` de `curso.json`).
+  No confundirla con el bloque `!!!avanzado`, que avisa de una dependencia hacia delante.
 - **Referencias**: ninguna escrita de memoria sin verificar (tarea «Verificar todas las referencias»: Crossref, arXiv,
   OpenLibrary); preferir DOI/ISBN y versiones de acceso abierto; un ejemplo o un dato que no procede de una fuente no
   se le atribuye.

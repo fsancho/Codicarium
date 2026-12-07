@@ -86,19 +86,21 @@ end
 dentro_de(a, q) = a == q || startswith(a, q * "/")
 
 """
-    comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos) -> Int
+    comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos) -> (Int, Objeto)
 
 Las secciones que el curso QUITA de sus capítulos (campo opcional `sin`: {unidad: [anclas]}; PLAN.md §4): cada unidad tiene
 que estar en el itinerario y cada ancla, existir en `Mapa/secciones.json` como sección o subsección (no el capítulo
 entero: ese se quita del itinerario). Después, el mapa de conceptos: un concepto que se explica en una sección que SÍ
 entra y necesita (requisito `necesario`) uno que solo se explica en una sección quitada es un AVISO (el curso puede
-contar con que se vea en otra asignatura). Devuelve cuántas secciones quita.
+contar con que se vea en otra asignatura). Devuelve cuántas secciones quita y su DETALLE, {unidad: [{ancla, titulo}]}
+con el ancla como la escribe markdeep (codificada), para las páginas (va en la copia curso.js, no en curso.json).
 """
 function comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
+    detalle = Objeto()
     sin = get(cur, "sin", nothing)
-    sin === nothing && return 0
+    sin === nothing && return (0, detalle)
     if !(sin isa AbstractDict)
-        push!(errores, "$f: \"sin\" tiene que ser un objeto {unidad: [anclas de sus secciones]}"); return 0
+        push!(errores, "$f: \"sin\" tiene que ser un objeto {unidad: [anclas de sus secciones]}"); return (0, detalle)
     end
     pagina = Dict(u["id"] => u["pagina"] for u in mapa["unidades"])
     quitadas = Dict{String, Vector{String}}()           # unidad → anclas comparables quitadas
@@ -121,6 +123,7 @@ function comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
                 push!(errores, "$f: \"sin\" de \"$u\": \"$a\" no es una sección ni una subsección (solo se quitan las de ## y ###)")
             else
                 push!(get!(quitadas, u, String[]), c); n += 1
+                push!(get!(detalle, u, Any[]), objeto("ancla" => s["ancla"], "titulo" => s["titulo"]))
             end
         end
     end
@@ -141,7 +144,7 @@ function comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
             end
         end
     end
-    return n
+    return (n, detalle)
 end
 
 """
@@ -224,9 +227,14 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
             it in catalogo || push!(errores, "$f: el itinerario \"$it\" no está en el catálogo (Mapa/itinerarios.json)")
         end
         # Las secciones que quita de sus capítulos (opcional) y lo que eso rompe en el mapa de conceptos
-        quitadas = comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
+        quitadas, detalle = comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
         isfile(joinpath(cursos, carpeta, "index.html")) || push!(errores, "Cursos/$carpeta/index.html: falta la página del curso")
-        escribir_json(raiz, f, cur, "LIBRO_CURSO"; tambien_json = false)
+        # (la copia para las páginas lleva además el detalle de lo quitado: su ancla en la página y su título)
+        copia = cur
+        if !isempty(detalle)
+            copia = Objeto(); foreach(((k, v),) -> copia[k] = v, cur); copia["sin_detalle"] = detalle
+        end
+        escribir_json(raiz, f, copia, "LIBRO_CURSO"; tambien_json = false)
         r = Objeto()
         for k in ["id", "titulo", "corto", "titulacion", "institucion", "periodo", "estado", "profesores", "descripcion"]
             r[k] = get(cur, k, nothing)

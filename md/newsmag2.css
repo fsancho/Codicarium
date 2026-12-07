@@ -587,6 +587,40 @@ img {
     }
 }
 
+/* Una sección AVANZADA («## Título {avanzado}»; markdeep-plus deja un <span class="nivel-avanzado"> vacío): una
+   etiqueta discreta junto al título, también en los índices que lo copian. El texto lo pone el CSS (::after), así que
+   no entra en el título que leen las anclas y el mapa. Un códice la cambia con --texto-avanzado y --color-avanzado. */
+.md .nivel-avanzado::after {
+    content: var(--texto-avanzado, "avanzado");
+    display: inline-block;
+    margin-left: .55em;
+    padding: .08em .5em .1em;
+    border: 1px solid currentColor;
+    border-radius: 1em;
+    color: var(--color-avanzado, #8a5a12);
+    font: 600 .5em/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    vertical-align: .35em;
+    opacity: .85;
+}
+
+/* Una sección que el CURSO del lector quita de este capítulo (md/cursos.js, campo «sin» de curso.json): atenuada, con un
+   rótulo bajo su título, y su entrada del índice lateral, también. No se esconde: se puede leer igualmente. */
+.md .fuera-del-curso > :not(h2):not(h3):not(.aviso-fuera-del-curso) { opacity: .5; transition: opacity .2s; }
+.md .fuera-del-curso:hover > :not(h2):not(h3):not(.aviso-fuera-del-curso) { opacity: .85; }
+.md .fuera-del-curso > h2, .md .fuera-del-curso > h3 { opacity: .7; }
+.md .aviso-fuera-del-curso {
+    display: inline-block;
+    margin: -.3em 0 .6em;
+    padding: .15em .7em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--color-avanzado, #8a5a12) 10%, transparent);
+    color: var(--color-avanzado, #8a5a12);
+    font: .78em/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.fuera-del-curso-indice { opacity: .5; }
+
 
 /* =====================================================================
    9. Código

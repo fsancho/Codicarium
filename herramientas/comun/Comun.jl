@@ -28,7 +28,16 @@ include(joinpath(@__DIR__, "reemplazar.jl"))
 export RAIZ_SISTEMA, configuracion_libro, dato, carpeta_codigo, carpeta_relativa, incluidos, ficheros_julia,
        ruta_libreria, leer_json, json_texto, leer_texto, escribir_texto, casa_comodin, casa_algun_comodin,
        ruta_desde, desescapar_html, objeto, texto_python, verdadero, Objeto, copiar_con_fecha, recorrer, sustituir_con, FIN_TEXTO_PYTHON, lineas_python, codificar_url,
-       reemplazar_fichero
+       reemplazar_fichero, titulo_sin_nivel, seccion_avanzada
+
+# ───────────────────── el NIVEL de una sección (PLAN.md §4): «## Título {avanzado}» ─────────────────────
+# El autor marca una sección como avanzada al final de su título; markdeep-plus quita la marca del texto (el ancla no
+# cambia) y la convierte en una etiqueta. Las herramientas que leen los títulos del texto fuente la quitan con esto.
+const MARCA_AVANZADO = r"[ \t]*\{avanzad[oa]\}[ \t]*$"i
+"El título de una sección sin su marca de nivel (`Búsqueda bidireccional {avanzado}` → `Búsqueda bidireccional`)."
+titulo_sin_nivel(t) = replace(String(t), MARCA_AVANZADO => "")
+"¿Lleva el título de la sección la marca `{avanzado}`?"
+seccion_avanzada(t) = occursin(MARCA_AVANZADO, String(t))
 
 "La raíz del libro en el que está este sistema (herramientas/comun/ → ../..), sin separador final (como en Python)."
 const RAIZ_SISTEMA = rstrip(normpath(joinpath(@__DIR__, "..", "..")), ['\\', '/'])

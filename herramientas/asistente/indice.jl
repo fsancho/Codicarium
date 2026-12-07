@@ -198,9 +198,9 @@ function docs_ejercicios(raiz, ruta_pagina, tipo, nombre_pagina)
         elseif h !== nothing && !startswith(l, "    ")
             cerrar(); actual = nothing
             if length(h[1]) == 2
-                seccion, sub = limpiar(h[2]), ""
+                seccion, sub = limpiar(titulo_sin_nivel(h[2])), ""
             else
-                sub = limpiar(h[2])
+                sub = limpiar(titulo_sin_nivel(h[2]))
             end
         elseif actual !== nothing
             if !isempty(strip(l)) && !(startswith(l, " ") || startswith(l, "\t"))
