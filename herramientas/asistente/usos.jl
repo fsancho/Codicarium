@@ -12,6 +12,8 @@ léxica, sin modelo, pero ahora también encuentra por el problema.
     opciones: --solo=f | --solo=c (solo funciones o solo conceptos)   --forzar (rehacerlo todo)
               --desfasados (rehacer aquellos cuyo docstring o descripción ha cambiado)   --limite=N (como mucho N grupos)
               --modelo=… (por defecto DeepSeek V4.1 Flash, como los resúmenes)   --perfil=…
+              --pedir=f.md y --respuestas=f.md (sin API: un CUADERNO con los grupos, que responde una persona o un
+                           modelo en conversación; mismos argumentos en las dos llamadas)
 
 Una petición por GRUPO: hasta 20 funciones de la misma librería (con la cabecera de la librería) o 20 conceptos del
 mismo capítulo. Cada uso guarda la HUELLA de lo que se le pasó (docstring o descripción): si cambia, queda desfasado.
@@ -113,11 +115,63 @@ function leer_marcadores(texto, n)
     return [partes[i] for i in 1:n]
 end
 
+formato_grupo(elems) = "Responde SOLO con los usos, cada uno precedido de una línea con su marcador y sin nada más:\n" *
+    join(["=== USO $i ===\n(usos de «$(e.nombre)»)" for (i, e) in enumerate(elems)], "\n")
+peticion_grupo(elems, contexto) =
+    contexto * "\n\nELEMENTOS:\n\n" * join(["$i. $(e.nombre): $(e.texto)" for (i, e) in enumerate(elems)], "\n\n")
+usos_de(elems, valor, nombre_modelo) = let fecha = Dates.format(now(), "yyyy-mm-dd HH:MM")
+    Dict{String, Any}(e.clave => Dict{String, Any}("texto" => valor[i], "modelo" => nombre_modelo, "fecha" => fecha,
+                                                  "huella" => huella(e.texto), "revisado" => false)
+                      for (i, e) in enumerate(elems))
+end
+
+# ---------------------------------------------------------------- sin modelo por la API: un CUADERNO
+# Como en resumenes.jl: --pedir=<fichero> escribe las instrucciones (una vez) y cada grupo con su marca, su huella (la de
+# lo que se le pasa), su lista y un hueco «RESPUESTA:», bajo el que se escriben los usos tras sus líneas «=== USO n ===»;
+# --respuestas=<fichero> --modelo=<quién responde> los lee y los guarda. Los grupos se forman igual en las dos llamadas
+# (mismos argumentos); si lo que se le pasó de un grupo ha cambiado entre una y otra, no se guarda.
+const MARCA = "##### GRUPO "
+huella_grupo(elems) = huella(join((e.clave * "\n" * e.texto for e in elems), "\n"))
+
+function escribir_cuaderno(fichero, grupos, argumentos)
+    io = IOBuffer()
+    println(io, "# Cuaderno de usos\n\nEscribe DEBAJO de cada «RESPUESTA:» los usos de ese grupo, cada uno tras su línea ",
+            "«=== USO n ===». Después:\n    usos.jl $(join(argumentos, ' ')) --respuestas=<este fichero> --modelo=<quién responde>\n")
+    println(io, INSTRUCCIONES)
+    for (g, es, contexto) in grupos
+        println(io, "\n\n", MARCA, g, "\n\nHUELLA: ", huella_grupo(es), "\n\n", peticion_grupo(es, contexto), "\n\nRESPUESTA:\n")
+    end
+    write(fichero, String(take!(io)))
+    println("Cuaderno con $(length(grupos)) grupos ($(sum(length(x[2]) for x in grupos)) elementos): $fichero")
+end
+
+function registrar_cuaderno(fichero, grupos, nombre_modelo)
+    texto = replace(read(fichero, String), "\r" => "")
+    respuestas = Dict{String, Tuple{String, String}}()
+    for trozo in split(texto, MARCA)[2:end]
+        h = match(r"(?m)^HUELLA: *(\S*)", trozo)
+        k = findlast("\nRESPUESTA:", trozo)
+        respuestas[strip(first(split(trozo, '\n')))] =
+            (h === nothing ? "" : String(h.captures[1]), k === nothing ? "" : String(strip(trozo[last(k)+1:end])))
+    end
+    hechos_n = 0
+    for (g, es, _) in grupos
+        h, r = get(respuestas, g, ("", ""))
+        isempty(r) && (println("  · $g: sin respuesta en el cuaderno"); continue)
+        h == huella_grupo(es) || (println("  ✗ $g: ha cambiado desde que se pidió (pídelo de nuevo)"); continue)
+        valor = leer_marcadores(r, length(es))
+        valor === nothing && (println("  ✗ $g: faltan usos o marcadores ($(length(es)) esperados)"); continue)
+        u = leer_usos(); merge!(u, usos_de(es, valor, nombre_modelo)); guardar_usos(u)
+        hechos_n += 1
+        println("  ✓ $g ($(length(es)))")
+    end
+    println("\nGrupos guardados: $hechos_n de $(length(grupos)) · usos en total: $(length(leer_usos())).")
+    return hechos_n
+end
+
 function generar_grupo(modelo, nombre_modelo, grupo, elems, contexto)
-    lista = join(["$i. $(e.nombre): $(e.texto)" for (i, e) in enumerate(elems)], "\n\n")
-    formato = "Responde SOLO con los usos, cada uno precedido de una línea con su marcador y sin nada más:\n" *
-              join(["=== USO $i ===\n(usos de «$(e.nombre)»)" for (i, e) in enumerate(elems)], "\n")
-    peticion = INSTRUCCIONES * "\n" * contexto * "\n\nELEMENTOS:\n\n" * lista
+    formato = formato_grupo(elems)
+    peticion = INSTRUCCIONES * "\n" * peticion_grupo(elems, contexto)
     mensajes = [sistema(formato), usuario(peticion)]
     t0 = time(); valor = nothing; intentos = 0
     for intento in 1:3
@@ -131,10 +185,15 @@ function generar_grupo(modelo, nombre_modelo, grupo, elems, contexto)
     end
     valor === nothing && (println("  ✗ $grupo: respuesta incompleta tras $intentos intentos"); return Dict{String, Any}())
     println("  ✓ $grupo ($(length(elems))): $(round(time() - t0; digits = 1)) s"); flush(stdout)
-    fecha = Dates.format(now(), "yyyy-mm-dd HH:MM")
-    return Dict{String, Any}(e.clave => Dict{String, Any}("texto" => valor[i], "modelo" => nombre_modelo, "fecha" => fecha,
-                                                         "huella" => huella(e.texto), "revisado" => false)
-                             for (i, e) in enumerate(elems))
+    return usos_de(elems, valor, nombre_modelo)
+end
+
+function regenerar_indice()
+    try
+        run(`$(Base.julia_cmd()) --project=$(joinpath(@__DIR__, "..", "..", "Julia", "Servidor")) --startup-file=no $(joinpath(@__DIR__, "indice.jl"))`)
+    catch
+        println("No he podido regenerar el índice: julia --project=Julia/Servidor herramientas/asistente/indice.jl")
+    end
 end
 
 function main(args)
@@ -146,6 +205,7 @@ function main(args)
         startswith(a, "--modelo=") && (nombre_modelo = a[10:end])
         startswith(a, "--solo=") && (solo = a[8:end])
     end
+    opcion(n) = (a = findfirst(x -> startswith(x, "--$n="), args); a === nothing ? nothing : split(args[a], '='; limit = 2)[2])
     funciones, cabeceras = elementos_funciones()
     todos = vcat(solo == "c" ? Elemento[] : funciones, solo == "f" ? Elemento[] : elementos_conceptos())
     hechos = leer_usos()
@@ -167,6 +227,13 @@ function main(args)
     println("Por hacer: $(length(hacer)) de $(length(todos)) ($(length(grupos)) grupos) con $nombre_modelo")
     grupos = first(grupos, min(limite, length(grupos)))
     isempty(grupos) && return
+    # Sin API: el cuaderno (los mismos grupos, con los mismos argumentos salvo --pedir, --respuestas y --modelo)
+    argumentos = filter(a -> !any(p -> startswith(a, p), ("--pedir=", "--respuestas=", "--modelo=")), args)
+    opcion("pedir") === nothing || return escribir_cuaderno(opcion("pedir"), grupos, argumentos)
+    if opcion("respuestas") !== nothing
+        registrar_cuaderno(opcion("respuestas"), grupos, nombre_modelo) > 0 && regenerar_indice()
+        return
+    end
     modelo = ModeloAPI(; perfil, modelo = nombre_modelo)
     ESPERAS = (30, 120, 300); MAX_FALLOS = 4
     fallos_seguidos = 0; hechos_n = 0
@@ -192,13 +259,7 @@ function main(args)
     end
     println("\nGrupos hechos: $hechos_n · usos guardados en total: $(length(leer_usos())).")
     # El índice del asistente, con los usos nuevos
-    if hechos_n > 0
-        try
-            run(`$(Base.julia_cmd()) --project=$(joinpath(@__DIR__, "..", "..", "Julia", "Servidor")) --startup-file=no $(joinpath(@__DIR__, "indice.jl"))`)
-        catch
-            println("No he podido regenerar el índice: julia --project=Julia/Servidor herramientas/asistente/indice.jl")
-        end
-    end
+    hechos_n > 0 && regenerar_indice()
 end
 
 main(ARGS)

@@ -17,6 +17,10 @@ publicable, Temas/<carpeta>/index.preguntas.js (solo las REVISADAS por el autor,
               --modelo=… (genera; por defecto DeepSeek V4.1 Flash)   --juez=… (segunda opinión; gpt-oss:120b)   --perfil=…
               --comprobar (SIN modelo: vuelve a ejecutar el código de las preguntas editadas en el panel; con --forzar,
                            el de todas las numéricas y de código)
+              --pedir=f.md y --respuestas=f.md (sin API: un CUADERNO con las peticiones, que responde una persona o un
+                           modelo en conversación; las de código se ejecutan al registrarlas)
+              --pedir-juez=f.md y --respuestas-juez=f.md (sin API: la segunda opinión de las de opción múltiple, que
+                           debe dar OTRO, sin ver las soluciones)
 
 A prueba de cortes, como resumenes.jl: cada sección se guarda al terminar y una nueva ejecución salta lo ya hecho.
 =#
@@ -348,12 +352,17 @@ function juzgar_pregunta(juez, texto, titulo, p)
         join(["$(c)) $(o)" for (c, o) in zip('A':'D', p["opciones"])], "\n")
     msj = [sistema(INSTRUCCIONES_JUEZ), usuario("TEXTO DE LA SECCIÓN «$titulo»:\n<<<\n$texto\n>>>\n\nPREGUNTA:\n$q")]
     r = responder(juez, msj; temperatura = 0.0)
-    letra = match(r"RESPUESTA\W*([A-D])\b"i, r.texto)
+    return leer_juicio(r.texto, p)
+end
+
+# El veredicto del juez (sus líneas RESPUESTA, AMBIGUA y MOTIVO) sobre la pregunta p
+function leer_juicio(texto, p)
+    letra = match(r"RESPUESTA\W*([A-D])\b"i, texto)
     # (a veces escribe «RESPUESTA: la opción C» o solo «C)»)
-    letra === nothing && (letra = match(r"RESPUESTA[^\n]*?\b(?:opci[oó]n\s+)?([A-D])\b", r.texto))
-    letra === nothing && (letra = match(r"(?m)^\W*([A-D])\)", r.texto))
-    ambigua = match(r"AMBIGUA\W*(s[ií]|no)"i, r.texto)
-    motivo = match(r"MOTIVO\W*(.*)"is, r.texto)
+    letra === nothing && (letra = match(r"RESPUESTA[^\n]*?\b(?:opci[oó]n\s+)?([A-D])\b", texto))
+    letra === nothing && (letra = match(r"(?m)^\W*([A-D])\)", texto))
+    ambigua = match(r"AMBIGUA\W*(s[ií]|no)"i, texto)
+    motivo = match(r"MOTIVO\W*(.*)"is, texto)
     letra === nothing && return (ok = false, nota = "el juez no dio una letra")
     elegida = uppercase(letra.captures[1])[1] - 'A' + 1
     amb = ambigua !== nothing && lowercase(ambigua.captures[1])[1] == 's'
@@ -375,18 +384,26 @@ function barajar!(p)
     return p
 end
 
-function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas, ejercicios)
+# Lo que se le pide al modelo para una sección (sin las INSTRUCCIONES generales): cuántas preguntas, los conceptos, la
+# librería, los ejercicios y el texto
+function peticion(unidad, pagina, k, libs, firmas, ejercicios)
     s = SECCIONES[pagina][k]
-    texto = texto_seccion(pagina, k)
     n = n_palabras(s["cuerpo"]) < 400 ? 2 : 3
     conceptos = conceptos_de(unidad, pagina, k)
-    ids_validos = Set(c["id"] for c in conceptos)
-    instruccion = INSTRUCCIONES *
-        "\nESCRIBE $n PREGUNTAS.\n\nCONCEPTOS (id: nombre — descripción):\n" *
+    texto = "ESCRIBE $n PREGUNTAS.\n\nCONCEPTOS (id: nombre — descripción):\n" *
         join(["- $(c["id"]): $(c["nombre"]) — $(get(c, "descripcion", ""))" for c in conceptos], "\n") *
         "\n\nLIBRERÍA ($(join(libs, ", ")); solo estas funciones y Julia básica):\n" * firmas *
         "\n\nEJERCICIOS DEL CAPÍTULO (no los repitas):\n" * join(["- " * e for e in ejercicios], "\n") *
-        "\n\nTEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n" * texto * "\n>>>"
+        "\n\nTEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n" * texto_seccion(pagina, k) * "\n>>>"
+    return (n = n, texto = texto, ids_validos = Set(c["id"] for c in conceptos))
+end
+
+function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas, ejercicios)
+    s = SECCIONES[pagina][k]
+    texto = texto_seccion(pagina, k)
+    pet = peticion(unidad, pagina, k, libs, firmas, ejercicios)
+    n, ids_validos = pet.n, pet.ids_validos
+    instruccion = INSTRUCCIONES * "\n" * pet.texto
     mensajes = [sistema(FORMATO), usuario(instruccion)]
     t0 = time()
     preguntas = Dict{Int, Any}()
@@ -464,6 +481,161 @@ function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas,
                              "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"), "preguntas" => lista)
 end
 
+# ---------------------------------------------------------------- sin modelo por la API: CUADERNOS
+# Las mismas peticiones, para quien no está detrás de una API (una persona, o un modelo en conversación), como en
+# resumenes.jl. Dos cuadernos, porque la segunda opinión tiene que darla OTRO, sin ver las soluciones:
+#  - --pedir=<fichero>: las instrucciones y el formato (una vez) y, por cada sección por hacer, su marca, su huella, lo
+#    que se pide y un hueco «RESPUESTA:», debajo del cual se escriben las preguntas con sus marcadores «=== PREGUNTA n ===».
+#    --respuestas=<fichero> --modelo=<quién responde> las lee, EJECUTA el código de las numéricas y de código (las que
+#    fallan quedan como «fallo», con lo que dio, para corregirlas en el panel o pedirlas de nuevo) y las guarda; las de
+#    opción múltiple, «sin comprobar» hasta el juez.
+#  - --pedir-juez=<fichero>: las de opción múltiple «sin comprobar», con el texto de su sección y SIN la solución; quien
+#    juzga escribe bajo cada «=== PREGUNTA id ===» sus líneas RESPUESTA, AMBIGUA y MOTIVO. --respuestas-juez=<fichero>
+#    --juez=<quién juzga> las da por buenas («ok») o «dudosas», como el juez por la API.
+# Si el texto de una sección cambia entre la petición y la respuesta (su huella), no se guarda: hay que pedirla de nuevo.
+const MARCA = "##### SECCIÓN "
+const RX_MARCA_PREGUNTA = r"(?m)^[ \t*#]*=+\s*PREGUNTA\s+([0-9a-f]+)\s*=+[ \t*]*$"
+
+function trozos_cuaderno(fichero)
+    texto = replace(read(fichero, String), "\r" => "")
+    d = Dict{String, Tuple{String, String}}()
+    for trozo in split(texto, MARCA)[2:end]
+        ancla = strip(first(split(first(split(trozo, '\n')), " — ")))
+        h = match(r"(?m)^HUELLA: *(\S*)", trozo)
+        # el hueco es la PRIMERA línea «RESPUESTA:» vacía (la de una numérica, «RESPUESTA: 0.34», o la del juez, no)
+        k = findfirst(r"(?m)^RESPUESTA:[ \t]*$", trozo)
+        d[ancla] = (h === nothing ? "" : String(h.captures[1]), k === nothing ? "" : String(strip(trozo[last(k)+1:end])))
+    end
+    return d
+end
+
+function escribir_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, argumentos)
+    pagina = u["pagina"]
+    io = IOBuffer()
+    println(io, "# Cuaderno de preguntas de autoevaluación: «$(u["titulo"])»\n")
+    println(io, "Escribe DEBAJO de cada «RESPUESTA:» las preguntas de esa sección, en el formato de abajo. Después:\n",
+            "    autoevaluacion.jl $(join(argumentos, ' ')) --respuestas=<este fichero> --modelo=<quién responde>\n")
+    println(io, "## Formato\n\n", FORMATO, "\n## Instrucciones\n\n", INSTRUCCIONES)
+    for k in hacer
+        s = SECCIONES[pagina][k]
+        println(io, "\n\n", MARCA, s["ancla"], " — «", s["titulo"], "»\n")
+        println(io, "HUELLA: ", s["huella"], "\n\n", peticion(u["id"], pagina, k, libs, firmas, ejercicios).texto, "\n\nRESPUESTA:\n")
+    end
+    write(fichero, String(take!(io)))
+    println("Cuaderno con $(length(hacer)) secciones: $fichero")
+end
+
+function registrar_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, nombre_modelo)
+    pagina = u["pagina"]; carpeta = dirname(pagina)
+    respuestas = trozos_cuaderno(fichero)
+    hechas = 0
+    for k in hacer
+        s = SECCIONES[pagina][k]
+        huella_pedida, texto = get(respuestas, s["ancla"], ("", ""))
+        isempty(texto) && (println("  · «$(s["titulo"])»: sin respuesta en el cuaderno"); continue)
+        huella_pedida == s["huella"] || (println("  ✗ «$(s["titulo"])»: su texto ha cambiado desde que se pidió (pídela de nuevo)"); continue)
+        pet = peticion(u["id"], pagina, k, libs, firmas, ejercicios)
+        bloques = bloques_preguntas(texto)
+        preguntas = Any[]
+        problemas = String[]
+        for i in sort(collect(keys(bloques)))
+            p = leer_pregunta(bloques[i])
+            p isa String && (push!(problemas, "pregunta $i: $p"); continue)
+            p["id"] = id_pregunta(p)
+            p["conceptos"] = filter(in(pet.ids_validos), p["conceptos"])
+            push!(preguntas, p)
+        end
+        isempty(problemas) || println("  ✗ «$(s["titulo"])»: ", join(problemas, "; "))
+        isempty(preguntas) && continue
+        length(preguntas) == pet.n || println("  · «$(s["titulo"])»: $(length(preguntas)) preguntas (se pedían $(pet.n))")
+        res = ejecutar_codigo(preguntas, libs)
+        for p in preguntas
+            if haskey(res, p["id"])
+                r = res[p["id"]]
+                p["comprobacion_estado"] = r["ok"] ? "ok" : "fallo"
+                p["comprobacion_nota"] = r["ok"] ? "comprobada ejecutándola (da $(get(r, "obtenido", "")))" : describir_fallo(p, r)
+            else
+                p["comprobacion_estado"] = "sin_comprobar"
+                p["comprobacion_nota"] = "falta la segunda opinión (cuaderno del juez: --pedir-juez)"
+            end
+            p["revisado"] = false
+            barajar!(p)
+            p["comprobacion_estado"] in ("ok", "sin_comprobar") ||
+                println("      $(p["comprobacion_estado"]) · $(p["tipo"]): $(first(p["comprobacion_nota"], 200))")
+        end
+        reg = leer_registro(carpeta, pagina)
+        reg["secciones"][s["ancla"]] = Dict{String, Any}("titulo" => s["titulo"], "nivel" => s["nivel"], "huella" => s["huella"],
+            "modelo" => nombre_modelo, "juez" => "", "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"), "preguntas" => preguntas)
+        guardar_registro(carpeta, reg)
+        hechas += 1
+        println("  ✓ «$(s["titulo"])»: $(length(preguntas)) preguntas ($(join([p["comprobacion_estado"] for p in preguntas], ", ")))")
+        flush(stdout)
+    end
+    println("\nGuardadas: $hechas de $(length(hacer)) secciones")
+end
+
+# Las de opción múltiple que esperan al juez, en secciones que no han cambiado: (ancla, sección del registro, k, preguntas)
+function pendientes_de_juez(reg, pagina)
+    por_ancla = Dict(s["ancla"] => k for (k, s) in enumerate(SECCIONES[pagina]) if s["ancla"] !== nothing)
+    lista = Any[]
+    for (ancla, s) in sort(collect(reg["secciones"]); by = x -> get(por_ancla, x[1], 0))
+        k = get(por_ancla, ancla, nothing)
+        (k === nothing || SECCIONES[pagina][k]["huella"] != s["huella"]) && continue
+        ps = [p for p in s["preguntas"] if p["tipo"] == "opcion" && get(p, "comprobacion_estado", "") == "sin_comprobar" &&
+                                            !get(p, "quitada", false)]
+        isempty(ps) || push!(lista, (ancla, s, k, ps))
+    end
+    return lista
+end
+
+function escribir_cuaderno_juez(fichero, u, reg, argumentos)
+    pagina = u["pagina"]
+    pend = pendientes_de_juez(reg, pagina)
+    io = IOBuffer()
+    println(io, "# Cuaderno del juez: «$(u["titulo"])»\n")
+    println(io, "Bajo cada «RESPUESTA:», para cada pregunta de esa sección, su línea «=== PREGUNTA id ===» y debajo:\n\n",
+            INSTRUCCIONES_JUEZ, "\nDespués:\n    autoevaluacion.jl $(join(argumentos, ' ')) --respuestas-juez=<este fichero> --juez=<quién juzga>\n")
+    for (ancla, s, k, ps) in pend
+        println(io, "\n\n", MARCA, ancla, " — «", s["titulo"], "»\n\nHUELLA: ", s["huella"], "\n")
+        println(io, "TEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n", texto_seccion(pagina, k), "\n>>>\n")
+        for p in ps
+            println(io, "=== PREGUNTA ", p["id"], " ===\n", p["enunciado"])
+            haskey(p, "codigo") && println(io, "```julia\n", p["codigo"], "\n```")
+            println(io, join(["$(c)) $(o)" for (c, o) in zip('A':'D', p["opciones"])], "\n"), "\n")
+        end
+        println(io, "RESPUESTA:\n")
+    end
+    write(fichero, String(take!(io)))
+    println("Cuaderno del juez con $(sum(length(x[4]) for x in pend; init = 0)) preguntas de $(length(pend)) secciones: $fichero")
+end
+
+function registrar_cuaderno_juez(fichero, u, nombre_juez)
+    pagina = u["pagina"]; carpeta = dirname(pagina)
+    reg = leer_registro(carpeta, pagina)
+    respuestas = trozos_cuaderno(fichero)
+    juzgadas = 0; dudosas = 0
+    for (ancla, s, k, ps) in pendientes_de_juez(reg, pagina)
+        huella_pedida, texto = get(respuestas, ancla, ("", ""))
+        isempty(texto) && continue
+        huella_pedida == s["huella"] || (println("  ✗ «$(s["titulo"])»: su texto ha cambiado desde que se pidió"); continue)
+        marcas = collect(eachmatch(RX_MARCA_PREGUNTA, texto))
+        for (j, m) in enumerate(marcas)
+            p = findfirst(q -> q["id"] == m.captures[1], ps)
+            p === nothing && continue
+            p = ps[p]
+            fin = j < length(marcas) ? marcas[j + 1].offset - 1 : lastindex(texto)
+            juicio = leer_juicio(texto[m.offset + ncodeunits(m.match):fin], p)
+            p["comprobacion_estado"] = juicio.ok ? "ok" : "dudosa"
+            p["comprobacion_nota"] = juicio.ok ? "el juez ($nombre_juez) la responde bien" : juicio.nota
+            juzgadas += 1
+            juicio.ok || (dudosas += 1; println("  ⚠ «$(s["titulo"])»: $(first(p["enunciado"], 70))… — $(first(juicio.nota, 200))"))
+        end
+        s["juez"] = nombre_juez
+    end
+    juzgadas > 0 && guardar_registro(carpeta, reg)
+    println("Juzgadas: $juzgadas · dudosas: $dudosas")
+end
+
 # ---------------------------------------------------------------- registro
 ruta_registro(carpeta) = joinpath(CARPETA_PREGUNTAS, carpeta * ".json")
 function leer_registro(carpeta, pagina)
@@ -526,9 +698,15 @@ function main(args)
         (ya === nothing || forzar || (desfasados && ya["huella"] != s["huella"])) && push!(hacer, k)
     end
     hacer = first(hacer, limite)
+    # Sin API: los cuadernos (con los mismos argumentos salvo los de los cuadernos, --modelo y --juez)
+    argumentos = filter(a -> !any(p -> startswith(a, p), ("--pedir", "--respuestas", "--modelo=", "--juez=")), args)
+    opcion("pedir-juez") === nothing || return escribir_cuaderno_juez(opcion("pedir-juez"), u, reg, argumentos)
+    opcion("respuestas-juez") === nothing || return registrar_cuaderno_juez(opcion("respuestas-juez"), u, nombres.juez)
     println("«$(u["titulo"])»: $(length(hacer)) secciones por hacer · librerías: $(join(libs, ", ")) · ",
             "$(length(ejercicios)) ejercicios · $(nombres.modelo) (juez: $(nombres.juez))"); flush(stdout)
     isempty(hacer) && return
+    opcion("pedir") === nothing || return escribir_cuaderno(opcion("pedir"), u, hacer, libs, firmas, ejercicios, argumentos)
+    opcion("respuestas") === nothing || return registrar_cuaderno(opcion("respuestas"), u, hacer, libs, firmas, ejercicios, nombres.modelo)
     # Con un límite de espera más largo que el de llm.toml (180 s): redactar tres preguntas con código, pensando antes,
     # puede tardar varios minutos sin mandar ni un byte (la respuesta llega entera al final)
     paciente(m) = ModeloAPI(m.url, m.clave, m.modelo, m.modelo_embeddings, max(m.tiempo_limite, 900.0))
