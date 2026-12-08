@@ -152,7 +152,7 @@ Las pestañas también pueden ir DENTRO de un bloque `!!!`, con su sangría, y l
 !!!ejemplo:# Una suma, en dos lenguajes
     El mismo cálculo en Python, para leerlo, y en Julia, para ejecutarlo:
 
-    :::tabs
+    :::tabs sincronizadas
        :::tab:Python
           ~~~~ python
           sum(range(1, 101))
@@ -162,10 +162,11 @@ Las pestañas también pueden ir DENTRO de un bloque `!!!`, con su sangría, y l
           sum(1:100)
           ~~~~
 
-    Las pestañas van SINCRONIZADAS: al elegir una, se elige la del mismo título en los demás bloques de pestañas de
-    la página (como este, que viene a continuación), y el navegador lo recuerda en las demás páginas.
+    Con `:::tabs sincronizadas`, las pestañas van SINCRONIZADAS: al elegir una, se elige la del mismo título en los
+    demás bloques sincronizados de la página (como este, que viene a continuación), y el navegador lo recuerda en las
+    demás páginas. Sin esa palabra (como el primero), cada bloque es independiente.
 
-:::tabs
+:::tabs sincronizadas
    :::tab:Python
       ~~~~ python
       [n * (n + 1) // 2 for n in range(1, 7)]

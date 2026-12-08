@@ -76,9 +76,11 @@
    El bloque termina en la primera línea no vacía con menos de 3 espacios
    de sangría (más la del propio :::tabs, que puede ir sangrado dentro de un
    bloque !!!). Estilo en newsmag2.css (.md .tabs). Funciona con cualquier
-   versión de markdeep. Las pestañas van SINCRONIZADAS: elegir una (p. ej.
-   «Julia») elige la del mismo título en los demás bloques de la página, y
-   el navegador lo recuerda en las demás páginas.
+   versión de markdeep. Con `:::tabs sincronizadas`, el bloque va SINCRONIZADO:
+   elegir una pestaña (p. ej. «Julia») elige la del mismo título en los demás
+   bloques sincronizados de la página, y el navegador lo recuerda en las demás
+   páginas (para elegir una vez, p. ej., el lenguaje de los fragmentos de
+   código). Sin esa palabra, cada bloque es independiente.
 
    OPCIONES (opcionales, antes de cargar este script):
        <script>markdeepPlusOptions = {
@@ -258,7 +260,7 @@ function procesar() {
         var grupo = 0, indice = 0;
         var enPestanas = false, enPestana = false, sangria = null, base = '';
         var valla = null, inicioDeLinea = true, ultimoNodo = null;
-        var RE_INICIO = /^([ \t]*):::tabs[ \t]*$/;
+        var RE_INICIO = /^([ \t]*):::tabs(?:[ \t]+(sincronizadas))?[ \t]*$/;
 
         function conBase(html) {
             return html.split('\n').map(function (l) { return l === '' ? '' : base + l; }).join('\n');
@@ -270,7 +272,7 @@ function procesar() {
         }
         function abrir(m) {
             grupo++; indice = 0; enPestanas = true; base = m[1];
-            return base + '<div class="tabs">';
+            return base + '<div class="tabs' + (m[2] ? ' sincronizadas' : '') + '">';
         }
 
         nodos.forEach(function (nodo) {
@@ -1000,8 +1002,9 @@ trasDibujar(function () {
     });
 });
 
-// Pestañas SINCRONIZADAS: al elegir una pestaña (p. ej. «Julia»), las de los demás bloques de pestañas de la página que
-// tengan otra con ese mismo título pasan también a ella, y el navegador lo recuerda (localStorage) para las demás
+// Pestañas SINCRONIZADAS (solo los bloques `:::tabs sincronizadas`: en los demás, unas «Ejemplo 1», «Ejemplo 2»… de
+// bloques distintos no tienen nada que ver): al elegir una pestaña (p. ej. «Julia»), las de los demás bloques
+// sincronizados de la página que tengan otra con ese mismo título pasan también a ella, y el navegador lo recuerda (localStorage) para las demás
 // páginas del códice: el lector elige una vez, por ejemplo, el lenguaje en que quiere ver los fragmentos de código.
 trasDibujar(function pestanasSincronizadas() {
     var CLAVE = 'codice.pestana';
@@ -1009,7 +1012,7 @@ trasDibujar(function pestanasSincronizadas() {
         var l = document.querySelector('label[for="' + input.id + '"]');
         return l ? l.textContent.trim() : '';
     };
-    var grupos = Array.prototype.slice.call(document.querySelectorAll('.md .tabs'));
+    var grupos = Array.prototype.slice.call(document.querySelectorAll('.md .tabs.sincronizadas'));
     if (grupos.length < 1) { return; }
     var elegir = function (nombre) {
         grupos.forEach(function (g) {
