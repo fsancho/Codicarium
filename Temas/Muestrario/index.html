@@ -147,6 +147,34 @@ Con `data-sobre-imagen` ocupa el sitio de la imagen que la sigue, que hace de ca
    :::tab:Sumando
       $1 + 2 + \dots + 100 = 5050$, sumando uno a uno (es lo que hace `suma_hasta`).
 
+Las pestañas también pueden ir DENTRO de un bloque `!!!`, con su sangría, y llevar bloques ejecutables:
+
+!!!ejemplo:# Una suma, en dos lenguajes
+    El mismo cálculo en Python, para leerlo, y en Julia, para ejecutarlo:
+
+    :::tabs
+       :::tab:Python
+          ~~~~ python
+          sum(range(1, 101))
+          ~~~~
+       :::tab:Julia
+          ~~~~ Julia live
+          sum(1:100)
+          ~~~~
+
+    Las pestañas van SINCRONIZADAS: al elegir una, se elige la del mismo título en los demás bloques de pestañas de
+    la página (como este, que viene a continuación), y el navegador lo recuerda en las demás páginas.
+
+:::tabs
+   :::tab:Python
+      ~~~~ python
+      [n * (n + 1) // 2 for n in range(1, 7)]
+      ~~~~
+   :::tab:Julia
+      ~~~~ Julia live
+      [suma_hasta(n) for n in 1:6]
+      ~~~~
+
 ## Notas al margen
 
 Además de las notas en línea, una nota puede escribirse aparte, como bloque, y llamarse por su

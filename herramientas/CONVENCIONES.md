@@ -67,7 +67,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   ocupar varias líneas del párrafo y llevar `código` (sus corchetes no cuentan). Ambas valen también en el título de un
   bloque: `!!!ejercicio:# Logaritmos ^[la nota]`. La nota en línea, también en el título de una sección
   (`## Título ^[la nota]`): ni su ancla ni los índices llevan el número de la llamada.
-- **Pestañas**: `:::tabs` y `:::tab:Título`, con el contenido sangrado.
+- **Pestañas**: `:::tabs` y `:::tab:Título`, con el contenido sangrado. Pueden ir dentro de un bloque `!!!` (con su
+  sangría) y llevar bloques ejecutables. Van SINCRONIZADAS: elegir una pestaña elige la del mismo título en los demás
+  bloques de pestañas de la página, y el navegador lo recuerda en las demás páginas (p. ej. `:::tab:Python` y
+  `:::tab:Julia` para mostrar un mismo fragmento en dos lenguajes: el lector elige el suyo una vez).
 - **Páginas incrustadas** (un simulador, una aplicación que el lector usa sin salir del capítulo):
   `<div class="incrustado" data-src="ruta.html" data-boton="…" data-sobre-imagen></div>`, en UNA línea. No se cargan
   hasta que se pulsa el botón; con `data-sobre-imagen` ocupan el sitio de la imagen que las sigue, que hace de cartel
