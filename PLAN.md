@@ -15,7 +15,7 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 - [x] `actualizar_sistema.jl --registrar`: para un libro sin registro de lo instalado (el de IA, que era el origen).
 - [x] Los documentos de diseño del libro de IA (`PLAN_PANEL`, `PLAN_SISTEMA_JULIA`, `PLAN_ITINERARIOS`,
       `PLAN_ASISTENTE`), copiados a `diseno/` (en IA se quedan como historia).
-- [x] Primer commit (29-11-2026). [ ] Repositorio en GitHub (cuando lo diga el autor; ¿cuenta y visibilidad?).
+- [x] Primer commit (29-11-2026). [x] Repositorio en GitHub (30-11-2026: `fsancho/Codicarium`, público; §3, fase 3).
 - [x] Llevar los cambios de hoy a los dos libros: Lógica (29-11-2026, con su `CLAUDE.md`); IA (29-11-2026, `--registrar
       --aplicar`, y su `CLAUDE.md` dice ya que el sistema viene de aquí). Antes, lo que IA había cambiado del sistema
       después de separarlo (base `21b5c39` → `c90c4e5`: apéndices con letra y franja final en `indice.jl`,
@@ -147,8 +147,10 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       Probado con los cinco temas de unos apuntes de Fractales (el material de un códice nuevo): todos se
       convierten (unos 6 s cada uno) y salen 0 errores en las referencias; dibujos: 10 de 10 en el tema 3 y 41 de 43
       en el tema 1 (los dos que fallan tienen 150 y 280 KB de coordenadas).
-- [ ] Más adelante (el autor, 30-11-2026): colorear la sintaxis en «Texto y vista» y una barra de herramientas más
-      estándar (iconos en lugar de palabras, como en los editores habituales).
+- [x] (03-12-2026) Colorear la sintaxis en «Texto y vista» (pedido por el autor el 30-11-2026): con las reglas de la
+      extensión de VS Code y el botón «Sin colores» para apagarlo (`escribir.html`, commit ff49583).
+- [ ] Más adelante (el autor, 30-11-2026): una barra de herramientas más estándar en «Escribir» (iconos en lugar de
+      palabras, como en los editores habituales; la barra del panel ya los tiene, `nav.js`).
 
 **Fase 3. El ciclo completo sin terminal**
 - [x] (30-11-2026) Instalar: el lanzador comprueba Julia y git y, si faltan, ofrece instalarlos. Windows
