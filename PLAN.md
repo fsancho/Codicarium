@@ -38,9 +38,10 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       libros». `herramientas/README.md` lo explica.
       En el libro de IA, su `Julia/IALib/LLM.jl` (el ORIGINAL que su tarea «Copiar LLM.jl…» copia al sistema) lleva el
       mismo cambio desde el 09-12-2026, así que la copia no lo deshace.
-- [ ] Pendiente en el libro de IA (en su sesión; todo sigue funcionando con los nombres antiguos): nombran `IAJ_*` su
-      capítulo «Sistemas de Agentes LLM» (y sus salidas), `SistemasLLM.jl`, `libro.toml` y su `CLAUDE.md`; y Lógica, su
-      `PLAN_MIGRACION.md` (histórico).
+- [x] (09-12-2026) En el libro de IA, `CODICE_*` también en su capítulo «Sistemas de Agentes LLM» (y sus salidas),
+      `SistemasLLM.jl` (filtra `CODICE_LLM` e `IAJ_LLM`), `libro.toml` y su `CLAUDE.md` (commit 67ca9bb del libro).
+- [ ] Pendiente en Lógica (todo sigue funcionando con los nombres antiguos): nombra `IAJ_*` su `PLAN_MIGRACION.md`
+      (histórico).
 - [x] (29-11-2026) Restos del libro de IA en el sistema, quitados: los valores por defecto (`Julia/IALib` → `Julia/Librerias`
       en `configuracion.jl`, el servidor, `ayuda.js` y `ejecutable.js`; `IAJulia` → `Libro`), la preferencia por `Search.jl`
       y la exclusión de `Julia/Guias` en `empaquetar.jl`, «libro de Inteligencia Artificial» en los prompts de
