@@ -16,6 +16,8 @@ aleatoria que se genera al arrancar y que solo conoce la página del panel.
 Usa el entorno del servidor del códice (Julia/Servidor: HTTP y JSON).
 =#
 
+# (las variables de entorno se llamaban IAJ_*: las que haya se copian a CODICE_*, que es lo que se lee, si no está ya)
+for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
 import Pkg
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 # Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera de «Mis códices» (biblioteca/esperando.html) para
@@ -291,7 +293,7 @@ function estado()
         Dict("fichero" => basename(f), "respuestas" => length(JSON.parsefile(f)), "fecha" => fecha(mtime(f)))
     end
     config_llm = [rel(p) for p in [joinpath(RAIZ, "mis_practicas", "llm.toml"), joinpath(RAIZ, "llm.toml"),
-                                   joinpath(homedir(), ".iajulia", "llm.toml")] if isfile(p)]
+                                   joinpath(homedir(), ".codice", "llm.toml"), joinpath(homedir(), ".iajulia", "llm.toml")] if isfile(p)]
     git = try
         cambios = count(!isempty, split(read(Cmd(`git status --porcelain`; dir = RAIZ), String), '\n'))
         # (frente a la rama remota que sigue la actual; un códice recién creado puede no tener ninguna)
@@ -429,11 +431,11 @@ end
 
 # ── El servidor del códice (Julia/Servidor/arrancar.jl), lanzado desde el panel ──
 # Para ver el códice con sus bloques ejecutables mientras se mantiene, sin otra ventana: el panel lo arranca como proceso
-# hijo (IAJ_PANEL=1, sin navegador), lo para con orden escribiendo una línea en su entrada (arrancar.jl) y, si el panel
+# hijo (CODICE_PANEL=1, sin navegador), lo para con orden escribiendo una línea en su entrada (arrancar.jl) y, si el panel
 # se cierra, se para con él. PUERTO: el primero libre desde 8100 (con varios códices, cada uno en el suyo; los servidores
 # dicen de qué libro son en /api/salud). Si ya hay uno de ESTE códice arrancado fuera del panel, se usa ese (no se puede
-# parar desde aquí). IAJ_PUERTO_LIBRO fija el puerto.
-const PUERTO_FIJO_LIBRO = haskey(ENV, "IAJ_PUERTO_LIBRO") ? parse(Int, ENV["IAJ_PUERTO_LIBRO"]) : nothing
+# parar desde aquí). CODICE_PUERTO_LIBRO fija el puerto.
+const PUERTO_FIJO_LIBRO = haskey(ENV, "CODICE_PUERTO_LIBRO") ? parse(Int, ENV["CODICE_PUERTO_LIBRO"]) : nothing
 mutable struct ServidorHijo
     proceso::Base.Process
     puerto::Int
@@ -484,9 +486,9 @@ function arrancar_libro()
     puerto_libre(puerto) || error("el puerto $puerto está ocupado (por otro programa o el servidor de otro códice)")
     log = tempname() * ".log"
     salida = open(log, "w")
-    entorno = merge(Dict(ENV), Dict("IAJ_PANEL" => "1", "IAJ_NO_NAVEGADOR" => "1", "GKSwstype" => "nul"))
+    entorno = merge(Dict(ENV), Dict("CODICE_PANEL" => "1", "CODICE_NO_NAVEGADOR" => "1", "GKSwstype" => "nul"))
     # (y que acepte las peticiones de la VISTA PREVIA del editor, que es una página del panel: su origen)
-    entorno["IAJ_ORIGENES"] = join(filter(!isempty, [get(ENV, "IAJ_ORIGENES", ""), "http://127.0.0.1:$PUERTO"]), ",")
+    entorno["CODICE_ORIGENES"] = join(filter(!isempty, [get(ENV, "CODICE_ORIGENES", ""), "http://127.0.0.1:$PUERTO"]), ",")
     delete!(entorno, "JULIA_PROJECT")
     cmd = Cmd(`$JULIA --startup-file=no $(joinpath(RAIZ, "Julia", "Servidor", "arrancar.jl")) $puerto`;
               dir = RAIZ, env = entorno, ignorestatus = true)
@@ -1080,7 +1082,7 @@ if !puerto_libre(PUERTO)
         Ya hay un programa escuchando en el puerto $PUERTO (¿el panel de otro códice, o uno anterior que no dice de qué
         libro es?).
           · Arranca este sin puerto (busca uno libre) o en otro:  panel.bat 8201   (julia herramientas/panel/panel.jl 8201)""")
-    get(mio, "libro", "") == ID_LIBRO && get(ENV, "IAJ_NO_NAVEGADOR", "") in ("", "0") && Sys.iswindows() &&
+    get(mio, "libro", "") == ID_LIBRO && get(ENV, "CODICE_NO_NAVEGADOR", "") in ("", "0") && Sys.iswindows() &&
         run(`cmd /c start "" http://127.0.0.1:$PUERTO/`; wait = false)
     exit(1)
 end
@@ -1096,8 +1098,8 @@ catch
 end
 paso_arranque("Panel listo.")
 try
-    # IAJ_NO_NAVEGADOR (como el servidor del códice): no abrir el navegador
-    get(ENV, "IAJ_NO_NAVEGADOR", "") in ("", "0") || error("sin navegador")
+    # CODICE_NO_NAVEGADOR (como el servidor del códice): no abrir el navegador
+    get(ENV, "CODICE_NO_NAVEGADOR", "") in ("", "0") || error("sin navegador")
     Sys.iswindows() ? run(`cmd /c start "" http://127.0.0.1:$PUERTO/`; wait = false) :
     Sys.isapple() ? run(`open http://127.0.0.1:$PUERTO/`; wait = false) : run(`xdg-open http://127.0.0.1:$PUERTO/`; wait = false)
 catch

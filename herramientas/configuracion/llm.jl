@@ -3,7 +3,7 @@ llm.jl — ver y cambiar la configuración del MODELO DE LENGUAJE (llm.toml) des
 (página «Configuración»; PLAN_PANEL.md, fase 6 bis; en Julia desde PLAN_SISTEMA_JULIA.md, F1: hace lo mismo que llm.py)
 
 llm.toml es de cada persona (servidor, clave, modelo) y está en .gitignore. Se busca en el MISMO orden que LLM.jl:
-IAJ_LLM_CONFIG → mis_practicas/llm.toml → llm.toml (raíz) → ~/.iajulia/llm.toml; se usa el primero que exista.
+CODICE_LLM_CONFIG → mis_practicas/llm.toml → llm.toml (raíz) → ~/.codice/llm.toml → ~/.iajulia/llm.toml (la carpeta antigua, que sigue valiendo); se usa el primero que exista.
 
     julia --project=Julia/Servidor herramientas/configuracion/llm.jl estado            → JSON: fichero, perfil activo y
                                                     perfiles, SIN la clave (solo «definida (n caracteres)» o «sin definir»)
@@ -22,9 +22,9 @@ module ConfiguracionLLM
 using Main.Comun
 using TOML, JSON
 
-const VARIABLES = ["url" => ["IAJ_LLM_URL", "LLAMUS_URL"], "clave" => ["IAJ_LLM_CLAVE", "LLAMUS_API_KEY"],
-                   "modelo" => ["IAJ_LLM_MODELO", "LLAMUS_MODEL", "LLAMUS_CHAT_MODEL"],
-                   "modelo_embeddings" => ["IAJ_LLM_MODELO_EMBEDDINGS", "LLAMUS_EMBED_MODEL"]]
+const VARIABLES = ["url" => ["CODICE_LLM_URL", "LLAMUS_URL"], "clave" => ["CODICE_LLM_CLAVE", "LLAMUS_API_KEY"],
+                   "modelo" => ["CODICE_LLM_MODELO", "LLAMUS_MODEL", "LLAMUS_CHAT_MODEL"],
+                   "modelo_embeddings" => ["CODICE_LLM_MODELO_EMBEDDINGS", "LLAMUS_EMBED_MODEL"]]
 
 "Un error para la página: NUNCA lleva la clave."
 struct ErrorValidacion <: Exception
@@ -34,8 +34,8 @@ Base.showerror(io::IO, e::ErrorValidacion) = print(io, e.mensaje)
 
 function candidatos(raiz)
     c = String[]
-    isempty(get(ENV, "IAJ_LLM_CONFIG", "")) || push!(c, ENV["IAJ_LLM_CONFIG"])
-    append!(c, [joinpath(raiz, "mis_practicas", "llm.toml"), joinpath(raiz, "llm.toml"), joinpath(homedir(), ".iajulia", "llm.toml")])
+    isempty(get(ENV, "CODICE_LLM_CONFIG", "")) || push!(c, ENV["CODICE_LLM_CONFIG"])
+    append!(c, [joinpath(raiz, "mis_practicas", "llm.toml"), joinpath(raiz, "llm.toml"), joinpath(homedir(), ".codice", "llm.toml"), joinpath(homedir(), ".iajulia", "llm.toml")])
     return c
 end
 en_uso(raiz) = (i = findfirst(isfile, candidatos(raiz)); i === nothing ? nothing : candidatos(raiz)[i])
@@ -51,7 +51,7 @@ end
 function estado(raiz = RAIZ_SISTEMA)
     f = en_uso(raiz)
     entorno = sort(unique(vcat([v for (_, vs) in VARIABLES for v in vs if !isempty(get(ENV, v, ""))],
-                               isempty(get(ENV, "IAJ_LLM_PERFIL", "")) ? String[] : ["IAJ_LLM_PERFIL"])))
+                               isempty(get(ENV, "CODICE_LLM_PERFIL", "")) ? String[] : ["CODICE_LLM_PERFIL"])))
     f === nothing && return objeto("existe" => false, "fichero" => nothing,
                                    "candidatos" => [nombre(x, raiz) for x in candidatos(raiz)], "entorno" => entorno)
     # (el error de TOML de Julia ENSEÑA la línea del fichero, que podría ser la de la clave: se da sin el texto)

@@ -29,10 +29,18 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 
 ## 2. El sistema
 
-- [ ] El prefijo `IAJ_` de las variables de entorno (`IAJ_LLM_CONFIG`, `IAJ_PUERTO_LIBRO`, `IAJ_SIN_ACOMPANANTES`…, unos
-      30 ficheros) viene del libro de IA: cambiarlo por uno neutro (sin el nombre provisional), aceptando el antiguo
-      durante un tiempo. Con él, la carpeta personal `~/.iajulia/llm.toml` (`asistente.jl`, `configuracion/llm.jl`,
-      `panel.jl`, `llm/LLM.jl`).
+- [x] (09-12-2026; prefijo y carpeta elegidos por el autor) El prefijo `IAJ_` de las variables de entorno, que venía del
+      libro de IA, es ahora `CODICE_` en todo el sistema (17 ficheros: código, tareas, piezas y documentación). Las
+      antiguas siguen valiendo: el panel, «Mis libros», el servidor (`arrancar.jl`), `Comun` y `LLM.jl` copian al
+      arrancar cada `IAJ_*` a su `CODICE_*` si no está (y los procesos hijos las heredan). La carpeta personal del
+      `llm.toml` es `~/.codice/` y se sigue leyendo `~/.iajulia/` después. Probado con los nombres antiguos: el
+      servidor (sin navegador, `CODICE_LIMITE` visible en un bloque), el panel lanzando el servidor del libro y «Mis
+      libros». `herramientas/README.md` lo explica.
+      En el libro de IA, su `Julia/IALib/LLM.jl` (el ORIGINAL que su tarea «Copiar LLM.jl…» copia al sistema) lleva el
+      mismo cambio desde el 09-12-2026, así que la copia no lo deshace.
+- [ ] Pendiente en el libro de IA (en su sesión; todo sigue funcionando con los nombres antiguos): nombran `IAJ_*` su
+      capítulo «Sistemas de Agentes LLM» (y sus salidas), `SistemasLLM.jl`, `libro.toml` y su `CLAUDE.md`; y Lógica, su
+      `PLAN_MIGRACION.md` (histórico).
 - [x] (29-11-2026) Restos del libro de IA en el sistema, quitados: los valores por defecto (`Julia/IALib` → `Julia/Librerias`
       en `configuracion.jl`, el servidor, `ayuda.js` y `ejecutable.js`; `IAJulia` → `Libro`), la preferencia por `Search.jl`
       y la exclusión de `Julia/Guias` en `empaquetar.jl`, «libro de Inteligencia Artificial» en los prompts de

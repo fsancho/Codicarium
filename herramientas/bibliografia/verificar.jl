@@ -19,7 +19,7 @@ además comprueba que sus enlaces (URL, url_abierta) responden.
 
 Escribe Bibliografia/verificacion.json: {id: {fecha, fuente, encontrado, comprobaciones, enlaces, estado}}, con estado
 «coincide», «discrepancias», «no encontrada» o «error». Es una AYUDA: lo que decide es la revisión a mano en el panel
-(página Referencias), que marca «revisado» en el registro. Clave opcional de Semantic Scholar: IAJ_S2_CLAVE.
+(página Referencias), que marca «revisado» en el registro. Clave opcional de Semantic Scholar: CODICE_S2_CLAVE.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
 isdefined(Main, :ComunBibliografia) || Base.include(Main, joinpath(@__DIR__, "comun.jl"))
@@ -203,11 +203,11 @@ function de_s2(datos)
                   "editorial" => "", "sugerencias" => sug)
 end
 
-"Una petición a Semantic Scholar (con IAJ_S2_CLAVE, si la hay): nothing si no existe o si sigue saturada."
+"Una petición a Semantic Scholar (con CODICE_S2_CLAVE, si la hay): nothing si no existe o si sigue saturada."
 function s2_pedir(ruta)
     sleep(1.2)
     cab = copy(CABECERAS)
-    isempty(get(ENV, "IAJ_S2_CLAVE", "")) || push!(cab, "x-api-key" => ENV["IAJ_S2_CLAVE"])
+    isempty(get(ENV, "CODICE_S2_CLAVE", "")) || push!(cab, "x-api-key" => ENV["CODICE_S2_CLAVE"])
     for k in 0:2
         codigo, datos = peticion(S2 * ruta; cabeceras = cab)
         codigo == 404 && return nothing

@@ -29,7 +29,7 @@
     {
      "param": "grabar",
      "forma": "entorno",
-     "variable": "IAJ_LLM_GRABAR",
+     "variable": "CODICE_LLM_GRABAR",
      "valor": "1"
     }
    ]

@@ -550,7 +550,7 @@
     "librerias"
    ],
    "se_publica": true,
-   "comando": "IAJ_LLM_GRABAR=1 julia --project=. Julia/Servidor/guardar_resultados.jl <página>",
+   "comando": "CODICE_LLM_GRABAR=1 julia --project=. Julia/Servidor/guardar_resultados.jl <página>",
    "regla": {
     "tipo": "grabaciones"
    }

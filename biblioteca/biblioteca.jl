@@ -21,6 +21,8 @@ Seguridad, como el panel: solo escucha en 127.0.0.1, solo acepta peticiones diri
 API lleva una clave aleatoria que solo conoce la página, y no ejecuta órdenes libres: solo las acciones de aquí.
 =#
 
+# (las variables de entorno se llamaban IAJ_*: las que haya se copian a CODICE_*, que es lo que se lee, si no está ya)
+for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
 import Pkg
 const RAIZ = rstrip(normpath(joinpath(@__DIR__, "..")), ['\\', '/'])
 Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
@@ -149,7 +151,7 @@ function abrir_panel(id)
         panel = joinpath(ruta, "herramientas", "panel", "panel.jl")
         isfile(panel) || error("ese códice no tiene panel (herramientas/panel/panel.jl)")
         salida = IOBuffer()
-        entorno = merge(Dict(ENV), Dict("IAJ_NO_NAVEGADOR" => "1", "BIBLIOTECA_URL" => "http://127.0.0.1:$PUERTO/"))
+        entorno = merge(Dict(ENV), Dict("CODICE_NO_NAVEGADOR" => "1", "BIBLIOTECA_URL" => "http://127.0.0.1:$PUERTO/"))
         # Antes que el panel, en el mismo proceso, el ENTORNO DE JULIA DEL LIBRO (su Project.toml: lo que usan sus bloques,
         # sus prácticas y varias tareas): la primera vez descarga los paquetes (minutos); luego, un par de segundos. Así
         # nadie tiene que escribir Pkg.instantiate() en una terminal.
@@ -446,7 +448,7 @@ function atender(req::HTTP.Request)
 end
 
 function abrir_navegador(url)
-    get(ENV, "IAJ_NO_NAVEGADOR", "") in ("", "0") || return
+    get(ENV, "CODICE_NO_NAVEGADOR", "") in ("", "0") || return
     try
         Sys.iswindows() ? run(`cmd /c start "" $url`; wait = false) : Sys.isapple() ? run(`open $url`; wait = false) :
                           run(`xdg-open $url`; wait = false)

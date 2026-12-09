@@ -2,11 +2,17 @@
 
 Todo lo que hay que hacer para mantener el sitio se puede lanzar desde el **panel de mantenimiento**:
 
-    julia herramientas/panel/panel.jl [puerto]   (o doble clic en herramientas/panel/panel.bat; con IAJ_NO_NAVEGADOR=1 no abre el navegador)
+    julia herramientas/panel/panel.jl [puerto]   (o doble clic en herramientas/panel/panel.bat; con CODICE_NO_NAVEGADOR=1 no abre el navegador)
 
 Abre en el navegador `http://127.0.0.1:8200` (o el primer puerto libre hasta el 8219: ver «Varios códices», abajo). Todas sus páginas llevan la misma barra (`panel/nav.js`), con el TÍTULO DEL
 LIBRO encima del de la página y su nombre en clave en la pestaña del navegador (de `libro.toml`; panel.jl lo pone en nav.js al
 servirlo): con varios códices abiertos, se sabe de cuál es cada panel.
+
+Las VARIABLES DE ENTORNO del sistema empiezan por `CODICE_` (`CODICE_NO_NAVEGADOR`, `CODICE_LLM_CONFIG`,
+`CODICE_LLM_GRABAR`, `CODICE_SIN_ACOMPANANTES`…). Hasta el 09-12-2026 se llamaban `IAJ_*`: las antiguas siguen
+valiendo (el panel, «Mis libros», el servidor, `Comun` y `LLM.jl` las copian a `CODICE_*` al arrancar). La
+configuración personal del modelo de lenguaje se busca en `~/.codice/llm.toml` y, si no está, en la carpeta antigua,
+`~/.iajulia/llm.toml`.
 
 - **Estado** (la portada, `estado.html`): el códice como una cadena de piezas en cuatro capas (lo que escribe el autor,
   lo que se deriva solo, lo que propone un LLM y lo que se publica), con el estado de cada una, su ficha (qué es, de qué
@@ -35,10 +41,10 @@ servirlo): con varios códices abiertos, se sabe de cuál es cada panel.
   ver el códice con sus bloques ejecutables (y el asistente) mientras se mantiene, sin otra ventana: «▶ Arrancar» (con su
   salida en directo mientras arranca), «Abrir el códice ↗», «⟳ Reiniciar» (hace falta si cambia el código del propio servidor;
   las librerías y lo regenerado se ven recargando la página) y «■ Parar». La luz: verde en marcha, ámbar arrancando, gris
-  parado. Es un proceso hijo del panel (`IAJ_PANEL=1`): se para con orden, con su proceso de trabajo, y se para solo si el
+  parado. Es un proceso hijo del panel (`CODICE_PANEL=1`): se para con orden, con su proceso de trabajo, y se para solo si el
   panel se cierra (aunque sea a la fuerza: se le acaba la entrada). Si ya hay un servidor de ESTE códice arrancado fuera
   del panel, se usa ese (no se puede parar desde aquí). Mientras está en marcha, los enlaces del panel a su copia de
-  solo lectura (`/libro/…`) se abren en él. API `GET/POST /api/libro`; puerto fijo: `IAJ_PUERTO_LIBRO`.
+  solo lectura (`/libro/…`) se abren en él. API `GET/POST /api/libro`; puerto fijo: `CODICE_PUERTO_LIBRO`.
 - **Varios códices en el mismo ordenador** (26-11-2026): cada panel y cada servidor del códice usan un puerto libre. Se
   reconocen por un identificador de la carpeta del códice (`identificador_libro`, en `Julia/Servidor/src/configuracion.jl`;
   no enseña la ruta), que da el panel en `/quien` y el servidor en `/api/salud`. Al arrancar un panel sin puerto: si el de
@@ -67,7 +73,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 
 | Sección | Tarea | Comando | Cuándo |
 |---|---|---|---|
-| Páginas | Regenerar las salidas de una página | `julia --project=. Julia/Servidor/guardar_resultados.jl <pág.html>` (con `IAJ_LLM_GRABAR=1` para grabar respuestas nuevas de LLM) | al cambiar sus bloques o una librería que usan |
+| Páginas | Regenerar las salidas de una página | `julia --project=. Julia/Servidor/guardar_resultados.jl <pág.html>` (con `CODICE_LLM_GRABAR=1` para grabar respuestas nuevas de LLM) | al cambiar sus bloques o una librería que usan |
 | Páginas | … las desactualizadas / todas | lo mismo, con varias páginas | tras cambiar librerías |
 | Páginas | Ejecutar todas las prácticas | `julia --project=. herramientas/comprobar/ejecutar_practicas.jl [filtro]` | tras tocar una librería |
 | Páginas | Comprobaciones mecánicas del texto | `julia --project=Julia/Servidor herramientas/comprobar/revision_texto.jl [filtro]` | antes de una revisión a fondo: candidatos (no corrige): cifras del texto que no salen en las salidas ni en el código (redondeadas), funciones citadas que no existen, capítulos por número, punto decimal, «satisfacible» |
@@ -114,7 +120,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 `Bibliografia/referencias.json` es el registro de las referencias del códice, en **CSL-JSON** (el formato de Zotero, Pandoc y Quarto), con campos propios: `acceso` (abierto | pago), `url_abierta` (versión legal gratuita), `nota` (para el lector, en «Para saber más»; `notas_por_capitulo` = {carpeta del capítulo: nota} la cambia en un capítulo concreto) y, de la revisión, `revisado` y `nota_revision` (no se publican). En los capítulos se cita en estilo **autor-año**: `[@id]`, `[@id, cap. 7]`, `[@a; @b]` (entre paréntesis) y `{@id}`, `{@id, loc}` (en el texto); al final de cada capítulo, `## Referencias` + `<div class="referencias" data-lecturas="id1,id2"></div>` (las lecturas recomendadas). `md/markdeep-plus.js` marca las citas y `md/referencias.js` escribe el texto, los enlaces y las listas («Fuentes» = lo citado; «Para saber más» = las lecturas que no se citan).
 
 - `julia --project=Julia/Servidor herramientas/bibliografia/actualizar_bibliografia.jl`: valida el registro, busca dónde se usa cada referencia y escribe `Bibliografia/referencias.js` (lo que leen las páginas; también las lecturas de cada página, para la lista de referencias de los cursos de los itinerarios) y, con `fuentes_mapa.jl`, `Mapa/fuentes.js` (las referencias citadas en la sección de cada concepto: «Fuentes» en su ficha del mapa; lo llama también `herramientas/mapa/secciones.jl`). Errores: ids mal formados o repetidos, citas a ids que no existen.
-- `julia --project=Julia/Servidor herramientas/bibliografia/verificar.jl`: compara cada referencia con Crossref (DOI), arXiv u OpenLibrary (ISBN o título) y, si ninguno la encuentra, con Semantic Scholar (que cubre artículos sin DOI, actas y preprints, y SUGIERE el DOI que falta o un PDF abierto; sin clave usa la API pública, de límite compartido: con una clave gratuita en `IAJ_S2_CLAVE` el límite es propio); comprueba también sus enlaces → `Bibliografia/verificacion.json`. Con `--completar`, rellena desde Crossref lo que falte (basta con poner el DOI): así los autores y las páginas no se escriben de memoria.
+- `julia --project=Julia/Servidor herramientas/bibliografia/verificar.jl`: compara cada referencia con Crossref (DOI), arXiv u OpenLibrary (ISBN o título) y, si ninguno la encuentra, con Semantic Scholar (que cubre artículos sin DOI, actas y preprints, y SUGIERE el DOI que falta o un PDF abierto; sin clave usa la API pública, de límite compartido: con una clave gratuita en `CODICE_S2_CLAVE` el límite es propio); comprueba también sus enlaces → `Bibliografia/verificacion.json`. Con `--completar`, rellena desde Crossref lo que falte (basta con poner el DOI): así los autores y las páginas no se escriben de memoria.
 - `herramientas/bibliografia/editar.jl`: lo usa el panel para guardar.
 - `herramientas/bibliografia/bibtex.jl`: convierte BibTeX (Google Scholar, DBLP, ACM, arXiv, las editoriales) en CSL-JSON (acentos de LaTeX, partículas de apellido, arXiv, DOI como URL). En el panel: «Pegar BibTeX» en cada referencia (sustituye sus datos bibliográficos y conserva acceso, notas y revisión) y en «＋ Nueva referencia» (id propuesto: apellido + año). Útil sobre todo para las que la verificación no encuentra.
 - La **revisión a mano** se hace en la página **Referencias** del panel: registro frente a lo encontrado, campo a campo; enlaces y su código HTTP; atajos de búsqueda (Scholar, doi.org, WorldCat, OpenLibrary); «✓ Revisada» con nota, «↻ Verificar», «Completar desde el DOI», «✎ Editar» y «＋ Nueva referencia». NINGUNA referencia debe publicarse sin revisar.

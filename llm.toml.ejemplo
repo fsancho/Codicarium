@@ -10,8 +10,8 @@
 #          pedir(ModeloAPI(), "Hola, ¿quién eres?")
 #
 # Tu clave es PERSONAL: no la compartas ni la subas a ningún repositorio.
-# Las variables de entorno IAJ_LLM_URL, IAJ_LLM_CLAVE, IAJ_LLM_MODELO,
-# IAJ_LLM_MODELO_EMBEDDINGS e IAJ_LLM_PERFIL tienen prioridad sobre este fichero
+# Las variables de entorno CODICE_LLM_URL, CODICE_LLM_CLAVE, CODICE_LLM_MODELO,
+# CODICE_LLM_MODELO_EMBEDDINGS e CODICE_LLM_PERFIL tienen prioridad sobre este fichero
 # (y también se aceptan LLAMUS_URL, LLAMUS_API_KEY y LLAMUS_MODEL).
 # Sin ningún modelo se pueden seguir los temas: sus ejemplos usan respuestas grabadas.
 

@@ -20,6 +20,9 @@ proceso sin que choquen sus nombres. Aquí está lo que todas comparten:
 module Comun
 
 using JSON, TOML
+# (las variables de entorno se llamaban IAJ_*: las que haya se copian a CODICE_*, que es lo que se lee, si no está ya)
+for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
+
 
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
 include(joinpath(@__DIR__, "entidades_html.jl"))

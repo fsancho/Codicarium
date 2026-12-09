@@ -41,7 +41,7 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   se ve en la página «Configuración»). `arrancar.jl` (también desde el panel) lo lanza en segundo plano y lo cierra al
   parar, sin esperarlo nunca: si falla, el códice sigue sin él. `empaquetar.jl` lo mete en el paquete
   (`paquete = {orden = […]}` si el otro proyecto sabe preparar su versión para alumnos, o `{copiar = […]}`).
-  `IAJ_SIN_ACOMPANANTES=1` arranca el códice sin ellos. PUERTOS: nunca uno fijo si se puede evitar (en algunos
+  `CODICE_SIN_ACOMPANANTES=1` arranca el códice sin ellos. PUERTOS: nunca uno fijo si se puede evitar (en algunos
   ordenadores está ocupado, o Windows lo reserva): `puertos = [primero, último]` lo lanza en el primero libre, que
   recibe con `{puerto}` (en `orden`, `entorno` y `salud`), con `reconocer` (un texto de su respuesta de salud) para
   no confundirlo con otro programa; sus páginas tienen que buscarlo en ese rango, como `md/servidor.js` busca el
@@ -111,7 +111,7 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   salida escrita a mano pasan a ser bloques ejecutables (sin la salida a mano); los listados del código interno de las
   librerías, no.
 - Los bloques con un modelo de lenguaje usan `ModeloGrabado("<nombre>")` (graba y reproduce; cualquier cambio en el
-  texto de un prompt obliga a regrabar con `IAJ_LLM_GRABAR=1`).
+  texto de un prompt obliga a regrabar con `CODICE_LLM_GRABAR=1`).
 
 ## 4. El código: librerías, prácticas y proyectos
 

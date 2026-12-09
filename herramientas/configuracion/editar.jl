@@ -54,7 +54,7 @@ const ESQUEMA = [
         ("generar", "modelo", "Generar", "Resúmenes, usos y preguntas de autoevaluación. Vacío = el del llm.toml.", raw"^[A-Za-z0-9_.:/-]*$"),
         ("juez", "modelo", "Juez", "Segunda opinión de las preguntas de opción múltiple.", raw"^[A-Za-z0-9_.:/-]*$"),
         ("pegamento", "modelo", "Textos de enlace", "De los itinerarios.", raw"^[A-Za-z0-9_.:/-]*$"),
-        ("asistente", "modelo", "Asistente", "«Pregunta al libro» y «¿Por qué falla?» (la variable IAJ_ASISTENTE_MODELO manda).", raw"^[A-Za-z0-9_.:/-]*$")]),
+        ("asistente", "modelo", "Asistente", "«Pregunta al libro» y «¿Por qué falla?» (la variable CODICE_ASISTENTE_MODELO manda).", raw"^[A-Za-z0-9_.:/-]*$")]),
     ("portal", "Ficha en el portal", [
         ("area", "lista", "Áreas", "Las materias del códice, para agruparlo en el portal de códices: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave.", raw"^[^,\"\\]+$"),
         ("palabras", "lista", "Palabras clave", "Para buscarlo en el portal, separadas por comas.", raw"^[^,\"\\]+$"),
