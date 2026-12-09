@@ -76,8 +76,9 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       la carpeta, `[web] scripts` de su `libro.toml`, `herramientas/libro/widgets_julius.jl` (`--copiar` y la comprobación),
       `herramientas/panel/piezas_libro.json` (la pieza y sus destinos) y el comentario de `md/libro/julius-libro.js`.
       `julius-embed.js` carga lo suyo relativo a su propia ruta, así que basta con moverlo. En la sesión de ese libro.
-- [ ] IA: la sección 14 de `md/newsmag2.css` (líneas temporales, `.crono`, con épocas de la IA) solo la usa Historia de
-      la IA: ¿a `md/libro/` de ese libro (con `[web] estilos`) o componente general? (`diseno/DIVISION.md` §4).
+- [x] (10-12-2026) IA: las líneas temporales (`.crono`, con épocas de la IA), que solo usa Historia de la IA, salen de
+      `md/newsmag2.css` a `md/libro/crono.css` de ese libro (`[web] estilos`); si otro códice las necesita, se hará un
+      componente general (`diseno/DIVISION.md` §4). Comprobado en el navegador (la cronología, igual).
 - [x] (30-11-2026) «Empieza aquí» (`Julia/empieza.html`: instalar Julia, el paquete de prácticas, arrancar el servidor,
       ejecutar los capítulos, VS Code, mantener el paquete al día) en TODOS los libros: plantilla del sistema en el esqueleto
       (`herramientas/nuevo_libro/esqueleto/Julia/empieza.html`, con la clave del paquete y las carpetas del código) y

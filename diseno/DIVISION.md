@@ -100,9 +100,7 @@ Resuelto el 29-11-2026:
 - **Restos del libro de IA en el sistema:** valores por defecto, prompts, el autor de las imágenes, ejemplos… Ver `PLAN.md`, §2.
 
 Abierto (decisiones del autor; también en `PLAN.md`):
-- **Componentes de un libro dentro del estilo del sistema.** La sección 14 de `newsmag2.css`, «Líneas temporales» (`.crono`, 62 líneas, con épocas `primavera` e `invierno`), solo la usa el capítulo de Historia de la IA. Hay dos salidas:
-  - pasarla a `md/libro/` del libro de IA, cargada con `[web] estilos`;
-  - hacerla un componente general (sin las épocas de la IA, con los nombres de las épocas como datos).
+- **Componentes de un libro dentro del estilo del sistema.** La sección 14 de `newsmag2.css`, «Líneas temporales» (`.crono`, con épocas `primavera` e `invierno`), solo la usaba el capítulo de Historia de la IA. RESUELTO (10-12-2026): pasó a `md/libro/crono.css` del libro de IA, cargada con `[web] estilos`; la sección 14 de `newsmag2.css` es ahora la navegación entre capítulos, el pie de licencia, los créditos de las imágenes y las referencias, que ya estaban allí sin título. Si otro códice necesita líneas temporales, se hará un componente general (sin las épocas de la IA, con sus nombres como datos).
 
   Hay que buscar otros casos parecidos al revisar cada CSS.
 - **`Julia/Servidor/llm/LLM.jl` y `Prob.jl`** eran librerías del libro de IA copiadas al sistema. RESUELTO (09-12-2026): el sistema tiene su propio cliente, reducido (configuración, mensajes, `ModeloAPI`, `ModeloGuion`, `ModeloGrabado`, salida estructurada), sin `Prob.jl`; el libro de IA lo carga desde `Julia/IALib/LLM.jl` y le añade lo didáctico.
