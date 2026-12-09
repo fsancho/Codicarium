@@ -72,10 +72,12 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       el libro de ejemplo con Chrome (capítulos, portada y mapa con otro acento y con el de siempre; orden de las hojas).
       Propagado a los dos libros con los restos de IA (29-11-2026, Códice 078b819; la línea del mapa la pone
       `aplicar.jl` si falta). Con ello, las notas en línea `^[…]` en varias líneas y con `código` (`markdeep-plus.js`).
-- [ ] Lógica: pasar `md/julius/` a `md/libro/julius/` (lo señala `devolver_al_sistema.jl` como «nuevo en el libro»):
-      la carpeta, `[web] scripts` de su `libro.toml`, `herramientas/libro/widgets_julius.jl` (`--copiar` y la comprobación),
-      `herramientas/panel/piezas_libro.json` (la pieza y sus destinos) y el comentario de `md/libro/julius-libro.js`.
-      `julius-embed.js` carga lo suyo relativo a su propia ruta, así que basta con moverlo. En la sesión de ese libro.
+- [x] (10-12-2026, hecho en la sesión de ese libro: 34586a5) Lógica: `md/julius/` pasó a `md/libro/julius/` (la carpeta,
+      `[web] scripts` de su `libro.toml`, `herramientas/libro/widgets_julius.jl`, `piezas_libro.json` y el comentario de
+      `md/libro/julius-libro.js`); ya no queda ninguna referencia a la ruta antigua.
+- [ ] Inferencia Causal sin web: `[web] url` y `publicar_en` vacíos en su `libro.toml` (el repositorio del libro,
+      `fsancho/IntroInferenciaCausal`), así que ni `empaquetar.jl` ni la publicación pueden seguir (10-12-2026). Lo decide
+      el autor (¿web en el propio repositorio o en otro público, como FYPI?); luego, su ficha en el portal.
 - [x] (10-12-2026) IA: las líneas temporales (`.crono`, con épocas de la IA), que solo usa Historia de la IA, salen de
       `md/newsmag2.css` a `md/libro/crono.css` de ese libro (`[web] estilos`); si otro códice las necesita, se hará un
       componente general (`diseno/DIVISION.md` §4). Comprobado en el navegador (la cronología, igual).
