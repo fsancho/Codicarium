@@ -104,7 +104,8 @@ function guardar(raiz, orden)
     f = en_uso(raiz)
     if f === nothing                                              # el primero: el de la raíz, desde la plantilla
         f = joinpath(raiz, "llm.toml")
-        texto = replace(read(joinpath(raiz, "llm.toml.ejemplo"), String), "\r\n" => "\n", "\r" => "\n")
+        plantilla = joinpath(raiz, "llm.toml.ejemplo")            # (del códice; si no la tiene, se empieza de cero)
+        texto = isfile(plantilla) ? replace(read(plantilla, String), "\r\n" => "\n", "\r" => "\n") : "perfil = \"$perfil\"\n"
     else
         texto = read(f, String)
     end

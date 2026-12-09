@@ -24,7 +24,7 @@ publicable, Temas/<carpeta>/index.preguntas.js (solo las REVISADAS por el autor,
 
 A prueba de cortes, como resumenes.jl: cada sección se guarda al terminar y una nueva ejecución salta lo ya hecho.
 =#
-include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (la copia del sistema: PLAN_PANEL.md, 6 bis)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (el cliente de modelos del sistema)
 using JSON, Dates, SHA, Random
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))
 

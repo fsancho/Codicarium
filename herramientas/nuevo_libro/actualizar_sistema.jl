@@ -19,6 +19,7 @@ recibió (herramientas/sistema_instalado.json; lo escriben nuevo_libro y este pr
   · cambiaron los dos (o no hay registro)       → CONFLICTO: no se sobrescribe; la versión nueva se deja al lado,
                                                    como <fichero>.sistema-nuevo, para juntarlas a mano
   · ya no es del sistema y el autor no lo tocó  → se borra
+  · pasa a ser del códice (al_libro de sistema.toml) → se queda como esté y deja de estar en el registro
 Las líneas que cada códice escribe con su configuración (las de [sistema.lineas_del_libro] de sistema.toml: el título y
 los datos del códice en md/tema.js, el pie de licencia del mapa) no cuentan como cambios, y al terminar se reescriben
 con aplicar.jl del otro códice. Con --aplicar, el otro códice tiene que tener git y ningún cambio sin guardar: así todo
@@ -31,15 +32,17 @@ module ActualizarSistema
 
 using Main.Comun
 using Main.SistemaLibro
+import TOML
 import Main.SistemaLibro: herramienta_del_libro
 
-const TIPOS = ["anadir", "actualizar", "igual", "local", "conflicto", "borrar", "ya_no"]
+const TIPOS = ["anadir", "actualizar", "igual", "local", "conflicto", "borrar", "ya_no", "al_libro"]
 const QUE = Dict("anadir" => "Nuevos en el sistema: se añaden", "actualizar" => "Cambiados en el sistema (no en el códice): se actualizan",
                  "local" => "Cambiados en el códice (no en el sistema): se quedan como están",
                  "conflicto" => "CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión nueva queda al lado, " *
                                 "como <fichero>.sistema-nuevo",
                  "borrar" => "Ya no son del sistema y el códice no los tocó: se borran",
-                 "ya_no" => "Ya no son del sistema, pero el códice los cambió: se quedan")
+                 "ya_no" => "Ya no son del sistema, pero el códice los cambió: se quedan",
+                 "al_libro" => "Pasan a ser del códice (al_libro de sistema.toml): se quedan como están y el sistema ya no los toca")
 
 """
     plan(destino; raiz = RAIZ_SISTEMA, registrar = false) -> (plan, sistema, con_registro)
@@ -60,6 +63,7 @@ function plan(destino; raiz = RAIZ_SISTEMA, registrar = false)
     end
     p = Dict(t => String[] for t in TIPOS)
     en_sistema = Set(sistema)
+    al_libro = Set(get(get(TOML.parsefile(joinpath(raiz, "sistema.toml")), "sistema", Dict()), "al_libro", String[]))
     for rel in sort(collect(union(en_sistema, keys(instalado))))
         o = rel in en_sistema ? huella_sistema(joinpath(raiz, rel), rel, propias) : nothing
         t = huella_sistema(joinpath(destino, rel), rel, propias)
@@ -70,6 +74,7 @@ function plan(destino; raiz = RAIZ_SISTEMA, registrar = false)
             (i !== nothing && t == i) ? push!(p["actualizar"], rel) :
             (i !== nothing && o == i) ? push!(p["local"], rel) : push!(p["conflicto"], rel)
         elseif t !== nothing
+            rel in al_libro ? push!(p["al_libro"], rel) :
             push!((i !== nothing && t == i) ? p["borrar"] : p["ya_no"], rel)
         end
     end
@@ -94,7 +99,7 @@ function actualizar(carpeta; aplicar::Bool = false, registrar::Bool = false, io 
     println(io, "Sistema de $raiz (commit $(isempty(c) ? "?" : c)) → $destino")
     con_registro || println(io, "  (ese códice no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)")
     println(io, "  $(length(p["igual"])) ficheros iguales")
-    for k in ("anadir", "actualizar", "borrar", "local", "ya_no", "conflicto")
+    for k in ("anadir", "actualizar", "borrar", "local", "ya_no", "al_libro", "conflicto")
         isempty(p[k]) && continue
         println(io, "\n$(QUE[k]) ($(length(p[k]))):")
         foreach(r -> println(io, "  · ", r), p[k])

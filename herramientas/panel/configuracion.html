@@ -155,7 +155,7 @@ $('guardar-libro').onclick = () => {
 function pintarLLM() {
   const e = DATOS.llm;
   const perfiles = e.perfiles || {};
-  if (PERFIL === null || !(PERFIL in perfiles)) PERFIL = e.perfil_activo in perfiles ? e.perfil_activo : (Object.keys(perfiles)[0] || 'llamus');
+  if (PERFIL === null || !(PERFIL in perfiles)) PERFIL = e.perfil_activo in perfiles ? e.perfil_activo : (Object.keys(perfiles)[0] || 'ollama_local');
   const p = perfiles[PERFIL] || {url: '', modelo: '', modelo_embeddings: '', tiempo_limite: '', clave: 'sin definir'};
   const entorno = (e.entorno || []).length ? `<div class="aviso info">Mandan sobre el fichero estas variables de entorno del panel:
     ${e.entorno.map(v => `<code>${esc(v)}</code>`).join(', ')}.</div>` : '';
@@ -169,7 +169,7 @@ function pintarLLM() {
       <button class="sec" id="perfil-nuevo">＋ Perfil nuevo</button></div>
     <p class="nota">★ = el perfil que se usa (línea <code>perfil = …</code>).</p>
     <div class="campo"><label for="m-perfil">Perfil</label><input type="text" id="m-perfil" value="${esc(PERFIL)}"></div>
-    ${campo('url', 'Servidor (URL)', p.url, 'La API compatible con OpenAI (Llamus: <code>https://llamus.cs.us.es/api</code>).')}
+    ${campo('url', 'Servidor (URL)', p.url, 'La API compatible con OpenAI (Ollama en este ordenador: <code>http://127.0.0.1:11434/v1</code>).')}
     ${campo('modelo', 'Modelo', p.modelo, 'El que usan los ejemplos y las herramientas cuyo modelo está vacío en libro.toml.')}
     ${campo('modelo_embeddings', 'Modelo de embeddings', p.modelo_embeddings, '')}
     ${campo('tiempo_limite', 'Tiempo límite (s)', p.tiempo_limite, '')}

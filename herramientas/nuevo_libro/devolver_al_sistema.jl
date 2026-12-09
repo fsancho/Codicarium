@@ -94,6 +94,7 @@ function plan(libro; raiz = RAIZ_SISTEMA)
         o = rel in en_sistema ? huella_sistema(joinpath(raiz, rel), rel, propias) : nothing
         i = get(instalado, rel, nothing)
         if o === nothing
+            rel in get(s, "al_libro", String[]) && continue       # (pasó a ser del códice: el sistema ya no lo quiere)
             i !== nothing && t != i && push!(p["ya_no"], rel)
         elseif o == t
             push!(p["igual"], rel)

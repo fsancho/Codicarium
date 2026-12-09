@@ -40,8 +40,8 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       mismo cambio desde el 09-12-2026, así que la copia no lo deshace.
 - [x] (09-12-2026) En el libro de IA, `CODICE_*` también en su capítulo «Sistemas de Agentes LLM» (y sus salidas),
       `SistemasLLM.jl` (filtra `CODICE_LLM` e `IAJ_LLM`), `libro.toml` y su `CLAUDE.md` (commit 67ca9bb del libro).
-- [ ] Pendiente en Lógica (todo sigue funcionando con los nombres antiguos): nombra `IAJ_*` su `PLAN_MIGRACION.md`
-      (histórico).
+- [x] (09-12-2026, decidido por el autor) Lógica nombra `IAJ_SIN_ACOMPANANTES` en su `PLAN_MIGRACION.md`: no se cambia,
+      porque es el registro de lo que se hizo entonces (y la variable antigua sigue valiendo).
 - [x] (29-11-2026) Restos del libro de IA en el sistema, quitados: los valores por defecto (`Julia/IALib` → `Julia/Librerias`
       en `configuracion.jl`, el servidor, `ayuda.js` y `ejecutable.js`; `IAJulia` → `Libro`), la preferencia por `Search.jl`
       y la exclusión de `Julia/Guias` en `empaquetar.jl`, «libro de Inteligencia Artificial» en los prompts de
@@ -50,14 +50,19 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       (→ `CARPETA_LIBRERIAS`), el User-Agent de `verificar.jl`, y los ejemplos de comentarios y documentación (Search.jl,
       NN.jl, IAIC/SVRAI, JuLIus, cs.us.es…). Probado en el libro de ejemplo (ayuda, choques —idénticos en IA—, inventario,
       servidor, panel). Propagado a los dos libros (29-11-2026, Códice 078b819).
-- [ ] Quedan, a propósito o por decidir:
-      - `Julia/Servidor/llm/LLM.jl` y `Prob.jl` son COPIA de las librerías del libro de IA (`Julia/IALib`; la tarea «Copiar
-        LLM.jl…» de ese libro): sus comentarios hablan de IALib, SVRAI y LLAMUS. ¿Pasan a ser del sistema (y el libro de
-        IA las copia de aquí) o siguen siendo de ese libro?
-      - LLAMUS (`llamus.cs.us.es`) como servidor por defecto en `llm.toml.ejemplo` y en la ayuda de la página
-        «Configuración»: es de la Universidad de Sevilla, no de un libro; para otros autores, ¿un ejemplo neutro?
-      - Los ejemplos *few-shot* de los prompts (redes bayesianas y DBSCAN en `pegamento.jl`, laberintos y k-medias en
-        `usos.jl`…) son de IA: se ajustaron con la evaluación de modelos; ¿ejemplos del propio libro, desde `libro.toml`?
+- [x] (09-12-2026) Lo que quedaba por decidir de la división (decisiones del autor):
+      - `Julia/Servidor/llm/LLM.jl`: el sistema tiene su PROPIO cliente, reducido (configuración, mensajes, `ModeloAPI`,
+        `ModeloGuion`, `ModeloGrabado`, herramientas y salida estructurada), con textos neutros y la carpeta de las
+        grabaciones desde `[codigo] practicas` de `libro.toml`; `Prob.jl` sale del sistema (`_antiguos/llm/`). El libro
+        de IA lo carga desde `Julia/IALib/LLM.jl` y le añade lo didáctico (Markov, ReAct, memoria, RAG, evaluación); su
+        tarea y su pieza de la copia, retiradas.
+      - `llm.toml.ejemplo` pasa a ser de cada códice: `al_libro` de `sistema.toml` (lo que fue del sistema y ya es del
+        códice: `actualizar_sistema.jl` no lo borra, lo deja como esté y lo quita del registro; `devolver_al_sistema.jl`
+        no lo trae). Un códice nuevo recibe del esqueleto uno neutro (Ollama local, sin clave; un servidor institucional
+        de ejemplo; otro compatible con OpenAI); los que ya hay conservan el suyo (con LLAMUS). La ayuda de
+        «Configuración», neutra; si un códice no tiene ejemplo, guardar crea `llm.toml` desde cero.
+      - Los ejemplos *few-shot* de los prompts (redes bayesianas, DBSCAN, laberintos, k-medias…) se QUEDAN como están:
+        se ajustaron con la evaluación de modelos y sirven para cualquier códice.
 - [x] (29-11-2026) La división sistema / libro, escrita en `diseno/DIVISION.md` (capas, puntos de personalización,
       inventario por carpeta, lo que aún está mal trazado). Hechos con ella: la carpeta reservada `md/libro/` (excluida
       en `sistema.toml`), `[web] estilos` (hojas propias, cargadas tras las del sistema y mantenidas las últimas) y

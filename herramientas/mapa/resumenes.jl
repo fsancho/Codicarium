@@ -19,7 +19,7 @@ Una petición POR SECCIÓN (los conceptos que se explican en la misma sección s
 fuente). Se guarda en Mapa/resumenes.json (+ .js) con la HUELLA de la sección: si cambia el texto del capítulo, el
 resumen queda «desfasado» (lo avisa la página Itinerarios del panel, donde también se revisan y retocan).
 =#
-include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (la copia del sistema: PLAN_PANEL.md, 6 bis)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (el cliente de modelos del sistema)
 using JSON, Dates
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))
 

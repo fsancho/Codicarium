@@ -69,7 +69,7 @@ Dentro del sistema:
 - **Derivados:** los `*.js` de los JSON y `secciones.json/.js`.
 
 **`Julia/Servidor/`: el servidor del libro.** Es sistema todo salvo `Manifest.toml` y `VERSION`, que son de cada instalación.
-- `llm/LLM.jl` y `llm/Prob.jl` son copias de librerías del libro de IA: ver §4.
+- `llm/LLM.jl` es el cliente de modelos de lenguaje del sistema (desde el 09-12-2026; antes, copia de una librería del libro de IA, que ahora lo carga y lo amplía): ver §4.
 - `index.html` es la página para el lector «Ejecutar el código de las páginas»: es sistema, pero enlaza `../empieza.html`, que es contenido de un libro (§4).
 
 **`herramientas/`: el mantenimiento.** Es sistema todo salvo:
@@ -79,9 +79,9 @@ Dentro del sistema:
 **`Cursos/`:** `README.md` es sistema; cada `Cursos/<id>/` es contenido.
 
 **Raíz:**
-- **Sistema:** `empaquetar.jl`, `llm.toml.ejemplo` y `sistema.toml`.
+- **Sistema:** `empaquetar.jl` y `sistema.toml`.
 - **Personalización:** `libro.toml`.
-- **Contenido:** `index.html` (la portada; `aplicar.jl` escribe en ella el título, el subtítulo y el autor), `LICENSE`, `LICENCIA.md`, `Project.toml` y el `CLAUDE.md` del libro.
+- **Contenido:** `index.html` (la portada; `aplicar.jl` escribe en ella el título, el subtítulo y el autor), `LICENSE`, `LICENCIA.md`, `Project.toml`, `llm.toml.ejemplo` (desde el 09-12-2026: `al_libro` de `sistema.toml`; uno neutro en el esqueleto) y el `CLAUDE.md` del libro.
 - **Personal:** `llm.toml`.
 
 **El esqueleto de un libro nuevo** (`herramientas/nuevo_libro/esqueleto/`): es sistema, pero lo que contiene es el CONTENIDO inicial de un libro. Se copia una vez y después es del libro.
@@ -105,9 +105,9 @@ Abierto (decisiones del autor; también en `PLAN.md`):
   - hacerla un componente general (sin las épocas de la IA, con los nombres de las épocas como datos).
 
   Hay que buscar otros casos parecidos al revisar cada CSS.
-- **`Julia/Servidor/llm/LLM.jl` y `Prob.jl`** son librerías del libro de IA copiadas al sistema, porque el asistente y las herramientas usan `LLM.jl`. O pasan a ser del sistema (y el libro de IA las copia de aquí, al revés que hoy), o el sistema tiene su propio cliente mínimo de modelos de lenguaje y deja de depender de una librería didáctica.
-- **Los prompts** del pegamento, los resúmenes, los usos y la autoevaluación llevan ejemplos *few-shot* de IA. Podrían leerse de un fichero del libro (`herramientas/libro/ejemplos_prompts.json`?) con los de IA por defecto.
-- **LLAMUS** (Universidad de Sevilla) es el servidor por defecto en `llm.toml.ejemplo` y en la ayuda de la página «Configuración». No es de un libro, sino de una institución.
+- **`Julia/Servidor/llm/LLM.jl` y `Prob.jl`** eran librerías del libro de IA copiadas al sistema. RESUELTO (09-12-2026): el sistema tiene su propio cliente, reducido (configuración, mensajes, `ModeloAPI`, `ModeloGuion`, `ModeloGrabado`, salida estructurada), sin `Prob.jl`; el libro de IA lo carga desde `Julia/IALib/LLM.jl` y le añade lo didáctico.
+- **Los prompts** del pegamento, los resúmenes, los usos y la autoevaluación llevan ejemplos *few-shot* de IA. DECIDIDO (09-12-2026): se quedan; funcionan como ejemplos de OTRO tema y están ajustados con la evaluación de modelos. Solo si un códice diera peores resultados, se harían configurables.
+- **LLAMUS** (Universidad de Sevilla) era el servidor por defecto en `llm.toml.ejemplo` y en la ayuda de la página «Configuración». RESUELTO (09-12-2026): el ejemplo es de cada códice (el del esqueleto, neutro: Ollama local) y la ayuda, neutra.
 - **El prefijo `IAJ_`** de las variables de entorno y la carpeta personal `~/.iajulia`.
 - **`Julia/Servidor/index.html` enlaza `../empieza.html`**, una página que solo tiene el libro de IA. O se declara en `libro.toml` (`[web] empieza`, que ya usa `empaquetar.jl` a su manera), o pasa a ser una página del sistema con lo que es común a todos los libros.
 - **El idioma:** `libro.toml` tiene `idioma`, pero los textos del sistema (páginas, panel, prompts) están en español. Hasta que haya un libro en otro idioma, se deja así; cuando lo haya, un fichero de textos por idioma.

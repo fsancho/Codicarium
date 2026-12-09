@@ -34,9 +34,13 @@ incluir = [
     "Mapa/curso.html", "Mapa/curso.js", "Mapa/curso.css", "Mapa/plan_curso.js",
     "Cursos/README.md",
     "empaquetar.jl",
-    "llm.toml.ejemplo",
     "sistema.toml",
 ]
+# Los que FUERON del sistema y pasan a ser de cada códice: actualizar_sistema.jl no los borra (aunque el códice no los
+# haya tocado), los deja como estén y los quita del registro. Un códice nuevo los recibe del esqueleto
+# (herramientas/nuevo_libro/esqueleto). llm.toml.ejemplo: el ejemplo de configuración del modelo (09-12-2026), porque
+# qué servidores sugerir (el de una universidad, uno local…) es de cada códice.
+al_libro = ["llm.toml.ejemplo"]
 excluir = [
     "*/_antiguos/*",
     # (los conflictos que esperan a juntarse a mano: actualizar_sistema.jl y devolver_al_sistema.jl)

@@ -22,7 +22,7 @@ Para cada itinerario:
      versión por modelo: { clave: { elegido, versiones: { modelo: { fecha, introduccion, transiciones, cierre } } } },
      y en herramientas/mapa/evaluacion_pegamento/<itinerario>/ (entrada.json y <modelo>.json) para comparar.
 =#
-include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (la copia del sistema: PLAN_PANEL.md, 6 bis)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (el cliente de modelos del sistema)
 using JSON, Dates
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))
 
@@ -111,7 +111,7 @@ reunido sus objetivos, y manda sobre «tramos».
   No des pistas de cómo resolverlo ni detalles que no estén en el planteamiento.
 """, "{libro}" => DEL_LIBRO) * EJEMPLO_ESTILO
 
-# (n_palabras, no «palabras»: ese nombre ya lo usa Prob.jl, que carga LLM.jl, y devuelve la lista de palabras)
+# (n_palabras, no «palabras»: un códice puede ampliar LLM.jl con una librería que ya use ese nombre, como Prob.jl en IA)
 n_palabras(t) = length(split(strip(String(t))))
 
 function plan_de(enlace)

@@ -22,7 +22,7 @@ se guardan en el registro SIN PUBLICAR herramientas/mapa/propuestas/<carpeta>.js
 panel: solo lo que el autor acepta pasa a Mapa/conceptos.json. A prueba de cortes: cada sección se guarda al
 terminar; al relanzarlo sigue donde lo dejó.
 =#
-include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (la copia del sistema)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (el cliente de modelos del sistema)
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
 using JSON, Dates
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))

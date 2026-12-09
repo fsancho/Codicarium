@@ -5,8 +5,8 @@ copiar.jl — vuelve a copiar ficheros que tienen que ser IGUALES que su origina
     julia --project=Julia/Servidor herramientas/comprobar/copiar.jl <original> <copia> [<original> <copia> ...]
                                                                                               (rutas desde la raíz)
 
-Cada par puede ser de ficheros o de CARPETAS (la copia queda igual que el original: lo que sobra se quita). P. ej. la
-copia de LLM.jl (y Prob.jl) que llevan el servidor y las herramientas en Julia/Servidor/llm, o las librerías que un
+Cada par puede ser de ficheros o de CARPETAS (la copia queda igual que el original: lo que sobra se quita). P. ej. las
+librerías que un
 libro copia de otro proyecto. Solo copia dentro del libro. Desde el panel: `Copiar.copiar(raiz, pares)`.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))

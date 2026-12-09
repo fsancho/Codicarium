@@ -20,7 +20,7 @@ mismo capítulo. Cada uso guarda la HUELLA de lo que se le pasó (docstring o de
 A prueba de cortes, como resumenes.jl: guarda cada grupo al terminarlo y, al relanzarlo, sigue donde lo dejó.
 Al acabar, regenera el índice del asistente (indice.jl). Tarea «Generar los usos…» del panel.
 =#
-include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (la copia del sistema: PLAN_PANEL.md, 6 bis)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (el cliente de modelos del sistema)
 using JSON, Dates, SHA
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))
 

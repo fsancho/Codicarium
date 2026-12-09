@@ -1,37 +1,36 @@
-# Configuración del modelo de lenguaje (LLM) para los temas de agentes basados en LLM.
+# Configuración del modelo de lenguaje (LLM) para los bloques y las prácticas que lo usan.
 #
 # CÓMO USARLO
 #   1. Copia este fichero a  mis_practicas/llm.toml  (en esa carpeta no se pierde al
-#      instalar un paquete nuevo de prácticas).
-#   2. Escribe tu clave en el perfil que vayas a usar y elige el perfil en la línea
-#      `perfil = ...`.
+#      instalar un paquete nuevo de prácticas), o a  llm.toml  en la raíz del códice.
+#   2. Elige el perfil en la línea `perfil = ...` y, si ese servicio la pide, escribe tu clave.
 #   3. Compruébalo en Julia:
 #          include("Julia/Servidor/llm/LLM.jl"); mostrar_configuracion()
 #          pedir(ModeloAPI(), "Hola, ¿quién eres?")
 #
 # Tu clave es PERSONAL: no la compartas ni la subas a ningún repositorio.
 # Las variables de entorno CODICE_LLM_URL, CODICE_LLM_CLAVE, CODICE_LLM_MODELO,
-# CODICE_LLM_MODELO_EMBEDDINGS e CODICE_LLM_PERFIL tienen prioridad sobre este fichero
-# (y también se aceptan LLAMUS_URL, LLAMUS_API_KEY y LLAMUS_MODEL).
-# Sin ningún modelo se pueden seguir los temas: sus ejemplos usan respuestas grabadas.
+# CODICE_LLM_MODELO_EMBEDDINGS y CODICE_LLM_PERFIL tienen prioridad sobre este fichero.
+# Sin ningún modelo se puede seguir el códice: sus ejemplos usan respuestas grabadas.
 
-perfil = "llamus"
+perfil = "ollama_local"
 
-# Llamus: el servidor de modelos del departamento (Ollama, API compatible con OpenAI)
-[llamus]
-url = "https://llamus.cs.us.es/api"      # Llamus es un Open WebUI: su API compatible con OpenAI está en /api
-clave = ""                                # tu clave de Llamus
-modelo = "gemma4:26b"
-modelo_embeddings = "bge-m3:567m"
-tiempo_limite = 180                       # segundos
-
-# Ollama en tu propio ordenador (https://ollama.com): sin clave
+# Ollama en tu propio ordenador (https://ollama.com): gratis y sin clave
 [ollama_local]
 url = "http://127.0.0.1:11434/v1"
 clave = ""
 modelo = "qwen2.5:7b"                     # el que hayas descargado con `ollama pull`
 modelo_embeddings = "nomic-embed-text"
-tiempo_limite = 300
+tiempo_limite = 300                       # segundos
+
+# El servidor de modelos de tu universidad o tu empresa (p. ej., uno con Open WebUI u
+# Ollama, que ofrezca la API compatible con OpenAI): pide allí la dirección y tu clave
+[institucional]
+url = "https://modelos.ejemplo.edu/api"
+clave = ""
+modelo = ""
+modelo_embeddings = ""
+tiempo_limite = 180
 
 # Cualquier otro servicio compatible con la API de OpenAI
 [otro]

@@ -14,7 +14,7 @@ si un cambio (por ejemplo, el mapa de conceptos como contexto) da respuestas MEJ
 · Escribe evaluacion/comparacion-<etiqueta1>-vs-<etiqueta2>.json con cada veredicto y sus motivos. A prueba de cortes:
   al relanzarlo, sigue donde lo dejó.
 =#
-include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (la copia del sistema)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (el cliente de modelos del sistema)
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
 using JSON
 
