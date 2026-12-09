@@ -102,6 +102,7 @@
     <div id="a-aviso"></div>
   </section>
 
+  <div id="aplicacion"></div>
   <div id="aviso"></div>
   <div id="lista"></div>
 </main>
@@ -314,8 +315,28 @@ $('#a-ir').onclick = () => {
   }).catch(e => aviso('#a-aviso', 'error', esc(e.message)));
 };
 
+// ── La propia aplicación: ¿hay una versión nueva en GitHub? (se mira al abrir; sin conexión, no se dice nada) ─────────
+function mirarAplicacion() {
+  api('/api/aplicacion').then(a => {
+    if (a.sin_conexion || a.sin_git || a.sin_remoto || a.al_dia) { aviso('#aplicacion'); return; }
+    if (a.cambios > 0 || a.propios > 0) { aviso('#aplicacion'); return; }      // (el repositorio de desarrollo del sistema: con git)
+    aviso('#aplicacion', 'info', `Hay una versión nueva de la aplicación${a.nueva_fecha ? ' (del ' + esc(a.nueva_fecha) + ')' : ''}; ` +
+      `tienes la ${esc(a.commit)}${a.fecha ? ' (del ' + esc(a.fecha) + ')' : ''}. Tus códices no se tocan: después, cada uno se ` +
+      `pone al día con su botón. <button id="b-app" style="margin-left:.6em">Poner al día la aplicación</button>`);
+    $('#b-app').onclick = () => {
+      $('#b-app').disabled = true;
+      api('/api/aplicacion', {}).then(r => aviso('#aplicacion', 'ok', r.ya ? 'La aplicación ya estaba al día.' :
+        `Aplicación al día (${esc(r.antes)} → ${esc(r.commit)}). Para usarla, <b>cierra la ventana negra de «Mis códices» y ` +
+        `vuelve a abrirla</b> (doble clic en <code>codicarium.bat</code>, o <code>codicarium.sh</code>); después, pon al día ` +
+        `el sistema de cada códice con su botón.`))
+        .catch(e => { aviso('#aplicacion', 'error', esc(e.message)); });
+    };
+  }).catch(() => aviso('#aplicacion'));
+}
+
 document.addEventListener('click', ev => document.querySelectorAll('details.mas[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
 cargar();
+mirarAplicacion();
 </script>
 </body>
 </html>

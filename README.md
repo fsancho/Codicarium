@@ -47,6 +47,12 @@ servidor propio).
 
     git clone https://github.com/fsancho/Codicarium      (o «Code → Download ZIP» en GitHub)
 
+Para un autor basta el ZIP (el portal lo enlaza): la primera vez, «Mis códices» convierte la carpeta descomprimida en un
+clon del repositorio sin tocar sus ficheros (`biblioteca/aplicacion.jl`; el commit del zip lo escribe GitHub en
+`biblioteca/version_descargada.txt`, `export-subst` de `.gitattributes`; sin conexión, un commit local). Después avisa de
+las versiones nuevas y las trae con un botón («Poner al día la aplicación»), solo si no se pierde nada: en el repositorio
+de desarrollo del sistema (con cambios o commits propios) no ofrece nada.
+
     julia --project=. -e "using Pkg; Pkg.instantiate()"     (una vez)
     julia herramientas/panel/panel.jl                      (el panel: http://127.0.0.1:8200)
     julia Julia/Servidor/arrancar.jl                       (el servidor del códice: http://127.0.0.1:8100, o el siguiente puerto libre)

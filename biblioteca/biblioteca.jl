@@ -5,7 +5,8 @@ biblioteca.jl — «MIS CÓDICES»: la puerta de entrada de la aplicación (PLAN
 
 Una página local con los códices de este ordenador: abrir el panel de cada uno, ver el códice, crear uno nuevo con un
 formulario (nuevo_libro.jl por dentro), añadir uno que ya existe y poner al día su sistema (actualizar_sistema.jl). Es
-para quien no usa la terminal: todo lo que antes eran órdenes, aquí son botones.
+para quien no usa la terminal: todo lo que antes eran órdenes, aquí son botones. También pone al día la propia aplicación
+y, si se descargó en un zip, la prepara la primera vez (aplicacion.jl).
 
 No es parte del SISTEMA de un códice (no está en sistema.toml: no viaja a los códices). Es de la APLICACIÓN, que es este
 repositorio instalado en el ordenador del autor: el sistema de donde salen los códices nuevos y las actualizaciones.
@@ -25,6 +26,9 @@ API lleva una clave aleatoria que solo conoce la página, y no ejecuta órdenes 
 for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
 import Pkg
 const RAIZ = rstrip(normpath(joinpath(@__DIR__, "..")), ['\\', '/'])
+# (descargada en un zip, sin .git: la primera vez se convierte en un clon del repositorio, sin tocar sus ficheros)
+include(joinpath(@__DIR__, "aplicacion.jl"))
+Aplicacion.preparar(RAIZ)
 Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
 Pkg.instantiate(; io = devnull)
 using HTTP, JSON, Random, Dates, Sockets, Unicode
@@ -432,6 +436,7 @@ function atender(req::HTTP.Request)
         req.method == "GET" && ruta == "/api/libros" && return json(libros())
         req.method == "GET" && ruta == "/api/sistema" && return json(estado_sistema(get(q, "id", "")))
         req.method == "GET" && ruta == "/api/panel" && return json(progreso_panel(get(q, "id", "")))
+        req.method == "GET" && ruta == "/api/aplicacion" && return json(Aplicacion.estado(RAIZ))
         req.method == "POST" || return HTTP.Response(405)
         datos = JSON.parse(String(req.body))
         ruta == "/api/abrir" && return json(abrir_panel(String(datos["id"])))
@@ -441,6 +446,7 @@ function atender(req::HTTP.Request)
         ruta == "/api/quitar" && return json(quitar(String(datos["id"])))
         ruta == "/api/carpeta" && return json(abrir_carpeta(String(datos["id"])))
         ruta == "/api/actualizar" && return json(actualizar(String(datos["id"]), get(datos, "guardar_antes", false) === true))
+        ruta == "/api/aplicacion" && return json(Aplicacion.poner_al_dia(RAIZ))
         return HTTP.Response(404)
     catch e
         return json(Dict("error" => e isa ErrorLibro ? e.mensaje : sprint(showerror, e)); estado = 400)

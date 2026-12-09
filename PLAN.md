@@ -181,9 +181,17 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       `.gitattributes`: los .bat con CRLF y los .sh con LF al clonar.
 - [x] (30-11-2026) El repositorio del sistema en GitHub, PÚBLICO: `https://github.com/fsancho/Codicarium` (`origin`; revisado
       antes de subir: sin claves en el historial).
-- [ ] Conseguir la aplicación sin git: hoy «instalar» es clonar `https://github.com/fsancho/Codicarium` o descargar su zip
-      («Code → Download ZIP» de GitHub). Falta una descarga pensada para autores (una versión con el lanzador dentro,
-      p. ej. las «Releases» de GitHub) y explicarla en el portal (fase 4).
+- [x] (10-12-2026) La aplicación sin saber git: basta el ZIP de la rama principal (lo enlaza el portal; sin «Releases»,
+      que obligarían a sacar versiones a mano). Ese zip no traía `.git`, y sin él «Mis códices» no podía crear ni poner al
+      día códices (`ficheros_sistema` usa `git ls-files`). Ahora, la primera vez, `biblioteca/aplicacion.jl` convierte la
+      carpeta en un clon sin tocar sus ficheros: el commit del zip lo escribe GitHub en `biblioteca/version_descargada.txt`
+      (`export-subst`), se trae ese commit con profundidad 1 y `git reset` mixto; sin conexión, un commit local. «Mis
+      códices» avisa de las versiones nuevas (`git fetch` al abrirse) y las trae con «Poner al día la aplicación»
+      (`merge --ff-only`, o `reset --keep` si no hay historia común), solo sin cambios ni commits propios: en el
+      repositorio de desarrollo no ofrece nada. `codicarium.sh`, ejecutable en git (el zip conserva el permiso). Probado
+      con zips como los de GitHub (`git archive`): de la última versión, de una anterior y sin conexión; «Mis códices»
+      arrancada desde el zip (179 ficheros del sistema, como aquí) y el aviso y el botón en el navegador. El portal
+      («Codicarium», los pasos) lo explica.
 - [x] (30-11-2026) Publicar desde el panel, con destinos en la página «Publicar»: GITHUB PAGES con un botón (tarea
       «github_pages», `herramientas/publicacion/github_pages.jl`: prepara `publicar/` y lo sube a la rama `gh-pages`
       del repositorio del libro con un repositorio temporal, solo lo que cambia; dice cómo activar Pages la primera
