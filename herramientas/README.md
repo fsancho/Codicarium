@@ -187,6 +187,9 @@ espacio al final, `<h1>`…`<h6>`, valla sin cerrar), citas que no están en las
 Guardar no pisa un capítulo que otro programa haya cambiado entre medias. «Guardar versión» es un commit LOCAL de todo el
 códice (sin subir nada; con las comprobaciones de secretos de «Publicar») y «Historial», las versiones del capítulo, para
 ver una y recuperarla. Por dentro: `herramientas/editor/editor.jl` (y, para las versiones, `repositorio.jl`).
+Las dos barras son de ICONOS (como en los editores habituales; trazos propios, como los del panel en `nav.js`): el
+nombre de cada botón (el que se usa en esta ayuda: «Imagen», «LaTeX…», «Avanzada»…) sale al pasar el ratón. En
+`escribir.html`, cada botón lleva su nombre y `data-ico`; `ponerIconos()` lo cambia por el icono al cargar.
 
 Dos modos: «Texto y vista» (el texto completo y la página al lado: para escribir y crear páginas) y «Sobre la página»
 (solo la página; doble clic en un párrafo, título, lista o bloque abre su fuente en una caja encima: para retocar). El

@@ -166,8 +166,10 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       en el tema 1 (los dos que fallan tienen 150 y 280 KB de coordenadas).
 - [x] (03-12-2026) Colorear la sintaxis en «Texto y vista» (pedido por el autor el 30-11-2026): con las reglas de la
       extensión de VS Code y el botón «Sin colores» para apagarlo (`escribir.html`, commit ff49583).
-- [ ] Más adelante (el autor, 30-11-2026): una barra de herramientas más estándar en «Escribir» (iconos en lugar de
-      palabras, como en los editores habituales; la barra del panel ya los tiene, `nav.js`).
+- [x] (10-12-2026; pedido por el autor el 30-11-2026) Las barras de «Escribir», de iconos en lugar de palabras, como en
+      los editores habituales: trazos propios con el estilo de los del panel (`nav.js`; los que ya había, tomados de él),
+      el nombre de cada botón en la etiqueta emergente y en `aria-label`, N y C para negrita y cursiva, y los
+      conmutadores (colores, vista previa) pulsados cuando están encendidos. «Guardar» conserva la palabra.
 
 **Fase 3. El ciclo completo sin terminal**
 - [x] (30-11-2026) Instalar: el lanzador comprueba Julia y git y, si faltan, ofrece instalarlos. Windows

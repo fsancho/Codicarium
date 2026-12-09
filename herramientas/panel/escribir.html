@@ -27,6 +27,16 @@
   button.her { background: #fff; color: #334; border-color: #cbd3de; padding: .22em .55em; }
   button.her:hover, button.sec:hover { background: #eef2f7; }
   button:disabled { opacity: .45; cursor: default; }
+  /* los botones con icono (los pone ponerIconos(): el nombre va en la etiqueta emergente) */
+  svg.ico-ed { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+               stroke-linejoin: round; vertical-align: -.3em; }
+  button.con-ico { padding-left: .4em; padding-right: .4em; line-height: 1; }
+  button.con-ico.con-texto svg.ico-ed { margin-right: .3em; }
+  button.con-ico .flecha { font-size: .7em; margin-left: .1em; vertical-align: .1em; }
+  button.her.con-ico b, button.her.con-ico i { display: inline-block; width: 1.3em; font-size: 1.1em; font-family: Georgia, serif; }
+  button.sec.activo, button.her.activo { background: #e3ebf5; }
+  a.ico-ayuda { color: var(--gris); display: inline-flex; padding: .2em; }
+  a.ico-ayuda:hover { color: var(--acento); }
   /* las barras */
   .barra { display: flex; gap: .45em; align-items: center; flex-wrap: wrap; padding: .45em 1.2em; border-bottom: 1px solid var(--borde); }
   .barra.insertar { background: var(--suave); padding-top: .3em; padding-bottom: .3em; }
@@ -175,46 +185,45 @@
 
 <div class="barra">
   <select id="capitulo" title="El capítulo que se edita"></select>
-  <button id="guardar" disabled title="Guardar el capítulo (Ctrl+S)">Guardar</button>
+  <button id="guardar" data-ico="guardar" data-con-texto disabled title="Guardar el capítulo (Ctrl+S)">Guardar</button>
   <span id="estado-guardado" class="nota"></span>
   <span class="modos" role="group" aria-label="Modo de edición">
-    <button data-modo="texto" class="activo" title="El texto completo a la izquierda y la página a la derecha: para escribir y crear páginas">Texto y vista</button><button
-            data-modo="pagina" title="Solo la página: doble clic en un trozo para retocarlo">Sobre la página</button>
+    <button data-modo="texto" data-ico="texto_vista" class="activo" title="El texto completo a la izquierda y la página a la derecha: para escribir y crear páginas">Texto y vista</button><button
+            data-modo="pagina" data-ico="pagina" title="Solo la página: doble clic en un trozo para retocarlo">Sobre la página</button>
   </span>
-  <button class="sec solo-pagina" id="b-deshacer" disabled title="Deshacer el último cambio hecho sobre la página">↶ Deshacer</button>
+  <button class="sec solo-pagina" id="b-deshacer" data-ico="deshacer" disabled title="Deshacer el último cambio hecho sobre la página">Deshacer</button>
   <span class="nota solo-pagina">Doble clic en un párrafo, un título o un bloque para editarlo.</span>
   <div class="derecha">
-    <button class="sec" id="b-version" title="Guarda una versión de todo el códice, a la que podrás volver">Guardar versión…</button>
-    <button class="sec" id="b-historial" title="Las versiones guardadas de este capítulo">Historial…</button>
-    <button class="sec solo-texto" id="b-colores" title="Colorear el texto (títulos, bloques, fórmulas, código…) o verlo sin colores">Sin colores</button>
-    <button class="sec solo-texto" id="b-vista" title="Enseñar u ocultar la vista previa">Ocultar la vista previa</button>
-    <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank" title="Cómo se escribe un capítulo">Ayuda ↗</a>
+    <button class="sec" id="b-version" data-ico="version" title="Guarda una versión de todo el códice, a la que podrás volver">Guardar versión…</button>
+    <button class="sec" id="b-historial" data-ico="historial" title="Las versiones guardadas de este capítulo">Historial…</button>
+    <button class="sec solo-texto activo" id="b-colores" data-ico="colores" aria-pressed="true" title="Colorear el texto (títulos, bloques, fórmulas, código…) o verlo sin colores">Colores</button>
+    <button class="sec solo-texto activo" id="b-vista" data-ico="vista" aria-pressed="true" title="Enseñar u ocultar la vista previa">Vista previa</button>
+    <a class="ico-ayuda" data-ico="ayuda" href="/libro/herramientas/tutorial/index.html" target="_blank" title="Cómo se escribe un capítulo (se abre aparte)">Ayuda</a>
   </div>
 </div>
 
 <div class="barra insertar" id="insertar">
-  <span class="nota">Insertar:</span>
-  <button class="her" data-ins="seccion" title="Una sección nueva (## Título)">Sección</button>
-  <button class="her" data-ins="avanzada" title="Marcar (o desmarcar) como AVANZADA la sección en la que está el cursor: «{avanzado}» al final de su título. Se ve como una etiqueta junto al título, y los cursos pueden quitar lo avanzado">Avanzada</button>
-  <button class="her" data-ins="negrita" title="Negrita (**texto**)"><b>N</b></button>
-  <button class="her" data-ins="cursiva" title="Cursiva (*texto*)"><i>C</i></button>
-  <button class="her" data-ins="enlace" title="Un enlace [texto](dirección)">Enlace</button>
-  <button class="her" data-ins="formula" title="Una fórmula en LaTeX ($…$)">Fórmula</button>
+  <button class="her" data-ins="seccion" data-ico="seccion" title="Una sección nueva (## Título)">Sección</button>
+  <button class="her" data-ins="avanzada" data-ico="avanzada" title="Marcar (o desmarcar) como AVANZADA la sección en la que está el cursor: «{avanzado}» al final de su título. Se ve como una etiqueta junto al título, y los cursos pueden quitar lo avanzado">Avanzada</button>
+  <button class="her" data-ins="negrita" data-ico="negrita" title="Negrita (**texto**)">Negrita</button>
+  <button class="her" data-ins="cursiva" data-ico="cursiva" title="Cursiva (*texto*)">Cursiva</button>
+  <button class="her" data-ins="enlace" data-ico="enlace" title="Un enlace [texto](dirección)">Enlace</button>
+  <button class="her" data-ins="formula" data-ico="formula" title="Una fórmula en LaTeX ($…$)">Fórmula</button>
   <span class="sep"></span>
   <div class="menu-ins">
-    <button class="her" data-menu="m-bloque" title="Definición, teorema, ejemplo, ejercicio…">Bloque ▾</button>
+    <button class="her" data-menu="m-bloque" data-ico="bloque" title="Definición, teorema, ejemplo, ejercicio…">Bloque</button>
     <div class="desplegable" id="m-bloque"></div>
   </div>
-  <button class="her" data-ins="codigo" title="Un bloque de Julia que el lector puede ejecutar">Código ejecutable</button>
-  <button class="her" data-ins="margen" title="Una nota al margen, a la altura de esta línea">Nota al margen</button>
-  <button class="her" id="b-imagen" title="Añadir una imagen (se guarda en el capítulo y se apunta en los créditos)">Imagen</button>
-  <button class="her" id="b-latex" title="Pegar un trozo de LaTeX y convertirlo al formato del códice (enunciados, fórmulas, listas, dibujos TikZ…)">LaTeX…</button>
+  <button class="her" data-ins="codigo" data-ico="codigo" title="Un bloque de Julia que el lector puede ejecutar">Código ejecutable</button>
+  <button class="her" data-ins="margen" data-ico="margen" title="Una nota al margen, a la altura de esta línea">Nota al margen</button>
+  <button class="her" id="b-imagen" data-ico="imagen" title="Añadir una imagen (se guarda en el capítulo y se apunta en los créditos)">Imagen</button>
+  <button class="her" id="b-latex" data-ico="latex" title="Pegar un trozo de LaTeX y convertirlo al formato del códice (enunciados, fórmulas, listas, dibujos TikZ…)">LaTeX…</button>
   <div class="menu-ins">
-    <button class="her" data-menu="m-cita" title="Citar una referencia de la bibliografía del códice">Cita ▾</button>
+    <button class="her" data-menu="m-cita" data-ico="cita" title="Citar una referencia de la bibliografía del códice">Cita</button>
     <div class="desplegable" id="m-cita"></div>
   </div>
   <div class="menu-ins">
-    <button class="her" data-menu="m-ref" title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)">Referencia ▾</button>
+    <button class="her" data-menu="m-ref" data-ico="referencia" title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)">Referencia</button>
     <div class="desplegable" id="m-ref"></div>
   </div>
 </div>
@@ -306,6 +315,49 @@
 </dialog>
 
 <script>
+// ── Los ICONOS de las barras (como en los editores habituales). Cada botón lleva en el HTML su NOMBRE (el que citan la
+// ayuda y el tutorial: «Imagen», «LaTeX…», «Avanzada»…) y data-ico; aquí se cambia por el icono, y el nombre pasa a la
+// etiqueta emergente (y a aria-label, para los lectores de pantalla). Trazos propios en SVG (24×24), como los del panel
+// (nav.js); los que ya están allí se toman de él.
+const ICONOS_ED = {
+  guardar: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+  texto_vista: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M6 8.5h3M6 12h3M6 15.5h3"/>',
+  pagina: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 15h7M9 18h4"/>',
+  deshacer: '<path d="M9 5L4 10l5 5"/><path d="M4 10h11a5 5 0 0 1 0 10h-3"/>',
+  version: '<path d="M6 3h12v18l-6-4-6 4z"/><path d="M12 7v6M9 10h6"/>',
+  historial: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/>',
+  colores: '<path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-.9 2-1.8 0-1-1-1.5-1-2.5 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/>' +
+           '<circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  seccion: '<path d="M4 5v14M12 5v14M4 12h8"/><path d="M16 10.5l3-1.8V19"/>',
+  avanzada: '<path d="M3 11.5V4h7.5L21 14.5 13.5 22z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+  enlace: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  formula: '<path d="M18 5H6l6 7-6 7h12"/>',
+  bloque: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M7 13h10M7 16.5h6"/>',
+  codigo: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M10.5 9v6l4.5-3z"/>',
+  margen: '<rect x="3" y="4" width="12" height="16" rx="1"/><path d="M6 8h6M6 11.5h6M6 15h4"/><path d="M18 8h3M18 11.5h3"/>',
+  cita: '<path d="M5 18c2.2-1.2 3.5-3.2 3.5-6.5V7H4v4.5h4.5M14.5 18c2.2-1.2 3.5-3.2 3.5-6.5V7h-4.5v4.5H18"/>',
+  referencia: '<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+};
+const DEL_PANEL = {vista: 'ver', imagen: 'imagenes', latex: 'migracion', ayuda: 'ayuda'};   // (los iconos de nav.js)
+const LETRAS = {negrita: '<b>N</b>', cursiva: '<i>C</i>'};                                  // (como en los editores en español)
+function iconoEd(id) {
+  if (DEL_PANEL[id] && window.iconoPanel) return window.iconoPanel(DEL_PANEL[id]).replace('class="ico"', 'class="ico-ed"');
+  return `<svg class="ico-ed" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONOS_ED[id] || ''}</svg>`;
+}
+function ponerIconos() {
+  document.querySelectorAll('[data-ico]').forEach(b => {
+    const nombre = b.textContent.trim(), que = b.title || '';
+    b.setAttribute('aria-label', nombre);
+    b.title = que && !que.startsWith(nombre) ? `${nombre}: ${que.charAt(0).toLowerCase()}${que.slice(1)}` : (que || nombre);
+    const conTexto = b.hasAttribute('data-con-texto');
+    b.innerHTML = (LETRAS[b.dataset.ico] || iconoEd(b.dataset.ico)) + (conTexto ? `<span>${nombre}</span>` : '') +
+                  (b.dataset.menu ? '<span class="flecha" aria-hidden="true">▾</span>' : '');
+    b.classList.add('con-ico'); if (conTexto) b.classList.add('con-texto');
+  });
+}
+// Un botón que se enciende y se apaga (los colores, la vista previa): se ve pulsado cuando está encendido
+function conmutador(id, si) { const b = document.getElementById(id); b.classList.toggle('activo', si); b.setAttribute('aria-pressed', si ? 'true' : 'false'); }
+ponerIconos();
 'use strict';
 const CLAVE = '__CLAVE__';
 const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
@@ -455,7 +507,7 @@ vista.addEventListener('load', () => {
 });
 $('b-vista').onclick = () => {
   const z = $('zona'); z.classList.toggle('sin-vista');
-  $('b-vista').textContent = z.classList.contains('sin-vista') ? 'Enseñar la vista previa' : 'Ocultar la vista previa';
+  conmutador('b-vista', !z.classList.contains('sin-vista'));
 };
 
 function pintarAvisos(avisos) {
@@ -636,7 +688,7 @@ function marcarLinea() {          // (el número de la línea del cursor, resalt
 // Con colores o sin ellos (se recuerda)
 function ponerColores(si) {
   editor.classList.toggle('coloreado', si);
-  $('b-colores').textContent = si ? 'Sin colores' : 'Con colores';
+  conmutador('b-colores', si);
   try { localStorage.setItem('escribir.colores', si ? '1' : '0'); } catch (e) {}
 }
 $('b-colores').onclick = () => ponerColores(!editor.classList.contains('coloreado'));
@@ -919,7 +971,7 @@ function ponerModo(nuevo) {
   MODO = nuevo;
   document.body.classList.toggle('pagina', MODO === 'pagina');
   $('zona').classList.toggle('modo-pagina', MODO === 'pagina');
-  $('zona').classList.remove('sin-vista'); $('b-vista').textContent = 'Ocultar la vista previa';
+  $('zona').classList.remove('sin-vista'); conmutador('b-vista', true);
   document.querySelectorAll('.modos button').forEach(b => b.classList.toggle('activo', b.dataset.modo === MODO));
   try { localStorage.setItem('escribir.modo', MODO); } catch (e) {}
   if (!CAP) return;
