@@ -289,3 +289,44 @@ no entran en todos los cursos. Decidido con el autor:
       `sin` que ya no existe por su título de ANTES entre las secciones nuevas del mismo nivel (igual o muy parecido):
       si la encuentra, corrige el `curso.json` y avisa; si no, avisa, y la página «Cursos» la muestra con «⚠ … ya no
       existe» y un botón «Olvidar». Probado renombrando una sección quitada (corregida) y cambiándola del todo (aviso).
+
+## 5. Bloques ejecutables en otros lenguajes (propuesta, 09-12-2026; sin decidir)
+
+Que un códice pueda trabajar con librerías y bloques `live` en Python, JavaScript u otros lenguajes, como hoy en Julia.
+Estimación: Python y JS completos, unas 6–8 sesiones de trabajo; lo más rentable para empezar, las fases 1 y 2.
+
+**Lo que hoy supone Julia.** El navegador solo habla con una API HTTP (`/api/salud`, `/api/ejecutar` →
+{salida, valor, figuras, error}, `/api/reiniciar`, `/api/sesion`, `/api/detener`); lo específico está en el EJECUTOR
+(`Julia/Servidor/src/ejecutor.jl`: sesión por página, salida, figuras y valor de la última línea) y, sobre todo, en lo
+que el sistema DERIVA del código: huellas del panel (los `include`), ayuda emergente (docstrings), salidas guardadas,
+prácticas («Ejecutar todas», choques de nombres), paquete del lector (`empaquetar.jl`) y el asistente (`/api/explicar`).
+En las páginas, poco: la valla `~~~~ Julia live`, el rótulo y el `julia>` del modo consola. El panel y las
+herramientas del autor pueden seguir en Julia (el taller).
+
+**Decisiones de diseño propuestas.**
+- El CONTRATO es la API HTTP, no el servidor: el lector de un códice de Python no debería tener que instalar Julia. Cada
+  lenguaje con servidor tiene el suyo, pequeño, en el rango 8100–8119 (`md/servidor.js` ya lo busca y lo reconoce por
+  `/api/salud`).
+- El lenguaje va en cada BLOQUE (`~~~~ Python live`, `~~~~ JS live`), no en el códice: `libro.toml` dice qué lenguajes
+  usa y dónde están sus librerías y prácticas. Así cabe un códice con varios, y las pestañas sincronizadas
+  (`:::tab:Python` / `:::tab:Julia`) pueden llevar bloques ejecutables en ambos.
+- Cada lenguaje es una pieza con su contrato: ejecutor, lectura de sus `import` (huellas), de sus docstrings (ayuda),
+  forma de sus prácticas y de su paquete. Julia es el primer caso de ese contrato, no la excepción.
+
+**Fases.**
+- [ ] 1. El sistema consciente del lenguaje, sin añadir ninguno: vallas por lenguaje, rótulos y modo consola,
+      `libro.toml`, que `guardar_resultados` elija el ejecutor (~1 sesión).
+- [ ] 2. JavaScript EN EL NAVEGADOR, sin servidor: sesión aislada por página (iframe o worker), consola capturada,
+      valor de la última expresión; funciona también en la web publicada. Un servidor Node solo para npm o ficheros
+      (~1 sesión).
+- [ ] 3. Python con servidor local propio (biblioteca estándar: `http.server`, `exec` sobre un diccionario por página,
+      `ast` para el valor de la última expresión, figuras de matplotlib en PNG y de plotly en su JSON, que ya dibuja
+      plotly.js), arranque y paquete con `uv` (~2 sesiones). Alternativa sin instalación: Pyodide en el navegador
+      (WebAssembly; numpy, pandas, matplotlib; 10–20 MB la primera vez) (~1 sesión más).
+- [ ] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
+      JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`) (~2–3 sesiones; la parte
+      que más se tiende a subestimar).
+- [ ] 5. Otros lenguajes, solo si un códice real lo pide: Lua, en el navegador (wasmoon o fengari), barato; Rust y
+      Haskell, que se compilan, con un adaptador al protocolo de los kernels de Jupyter (evcxr, IHaskell), que sirve
+      para cualquier lenguaje con kernel (~2 sesiones, más lo que cueste cada instalación: IHaskell en Windows es
+      penoso, y Rust exige su cadena de compilación).
