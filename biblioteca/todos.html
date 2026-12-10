@@ -41,6 +41,8 @@
   #registro { font-family: Consolas, monospace; font-size: .82em; background: #f6f7f9; border: 1px solid var(--borde); border-radius: 4px;
               padding: .5em .7em; white-space: pre-wrap; max-height: 16em; overflow: auto; margin-top: .6em; }
   #registro:empty { display: none; }
+  ol.pasos { padding-left: 1.4em; } ol.pasos li { margin: .55em 0; } ol.pasos button { margin-right: .3em; }
+  input[type=text] { font-family: inherit; font-size: .9em; padding: .25em .45em; border: 1px solid #ccd; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -62,9 +64,24 @@
     </div>
     <div id="error"></div>
     <table>
-      <thead><tr><th>Códice</th><th>Sistema</th><th>Guardado</th><th>Subido</th><th>Piezas</th><th>A mano</th><th>Revisar</th></tr></thead>
-      <tbody id="filas"><tr><td colspan="7" class="nota">Cargando…</td></tr></tbody>
+      <thead><tr><th title="A qué códices se aplican «Comprobar las piezas», «Poner al día», «Guardar y subir» y «Publicar»"><input type="checkbox" id="todos" checked></th><th>Códice</th><th>Sistema</th><th>Guardado</th><th>Subido</th><th>Piezas</th><th>A mano</th><th>Revisar</th></tr></thead>
+      <tbody id="filas"><tr><td colspan="8" class="nota">Cargando…</td></tr></tbody>
     </table>
+  </div>
+
+  <div class="caja">
+    <h2>Ponerlos al día, guardarlos y publicarlos</h2>
+    <p class="nota">Con los códices marcados en la tabla, uno tras otro (lo mismo que harías en el panel de cada uno):</p>
+    <ol class="nota pasos">
+      <li><button id="poner">Poner al día</button> lo desfasado, como «⟳ Poner al día» de su panel
+        <label><input type="checkbox" id="llm"> también lo que usa un modelo de lenguaje</label></li>
+      <li><button id="guardar">Guardar y subir</button> lo que haya cambiado, con este mensaje:
+        <input type="text" id="mensaje" size="40" value="Puesta al día desde «Mis códices»">
+        <br>Con las comprobaciones del panel: se para si hay algo del otro ordenador sin traer, si un fichero parece llevar
+        un secreto (una clave) o pasa de 95 MB; nunca fuerza la subida.</li>
+      <li><button id="publicar">Publicar la web</button> de los que tengan una (GitHub Pages, con su paquete de prácticas).
+        Se salta los que tengan cambios sin guardar.</li>
+    </ol>
   </div>
 
   <div class="caja">
@@ -77,8 +94,11 @@
     <div class="barra">
       <button id="propagar">Propagar el sistema a todos</button>
       <label><input type="checkbox" id="subir" checked> y subir cada uno a su repositorio</label>
-      <button class="sec" id="parar" hidden>Parar</button>
     </div>
+  </div>
+
+  <div class="caja" id="caja-registro" hidden>
+    <div class="barra"><h2 style="margin-right:auto">Lo que se está haciendo</h2><button class="sec" id="parar" hidden>Parar tras el códice en curso</button></div>
     <div id="registro"></div>
   </div>
 </main>
@@ -130,20 +150,31 @@ function pintar(d) {
     (${d.sin_guardar.map(esc).join(', ')}): guárdalos antes de propagarlos; si no, los códices recibirían algo que no está en
     ninguna versión. (Por eso cada códice los cuenta como «por llegar».)</div>` : '';
   $('filas').innerHTML = d.codices.map(c => {
-    if (!c.existe) return `<tr><td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}</span></td><td colspan="6" class="rojo">no se encuentra la carpeta</td></tr>`;
+    const casilla = `<td><input type="checkbox" class="elegir" data-id="${esc(c.id)}"${fuera.has(c.id) ? '' : ' checked'}></td>`;
+    if (!c.existe) return `<tr>${casilla}<td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}</span></td><td colspan="6" class="rojo">no se encuentra la carpeta</td></tr>`;
     const [piezas, mano, revisar] = celdasPiezas(c.piezas);
-    return `<tr><td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}${c.panel ? ' · panel abierto' : ''}</span></td>
+    return `<tr>${casilla}<td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}${c.panel ? ' · panel abierto' : ''}</span></td>
       <td>${celdaSistema(c.sistema)}</td><td>${celdaGuardado(c)}</td><td>${celdaSubido(c)}</td>
       <td class="piezas">${piezas}</td><td>${mano}</td><td>${revisar}</td></tr>`;
-  }).join('') || '<tr><td colspan="7" class="nota">No hay códices en tu lista.</td></tr>';
+  }).join('') || '<tr><td colspan="8" class="nota">No hay códices en tu lista.</td></tr>';
+  document.querySelectorAll('.elegir').forEach(x => x.onchange = () => { x.checked ? fuera.delete(x.dataset.id) : fuera.add(x.dataset.id); marcarTodos(); });
+  marcarTodos();
   trabajo(d.trabajo);
 }
 
 let reloj = null, estabaActivo = false, sinGuardar = 0;
+const fuera = new Set();                       // (los códices desmarcados en la tabla)
+const ids = () => [...document.querySelectorAll('.elegir')].filter(x => x.checked).map(x => x.dataset.id);
+function marcarTodos() {
+  const xs = [...document.querySelectorAll('.elegir')];
+  $('todos').checked = xs.every(x => x.checked); $('todos').indeterminate = !$('todos').checked && xs.some(x => x.checked);
+}
+$('todos').onchange = () => document.querySelectorAll('.elegir').forEach(x => { x.checked = $('todos').checked; x.onchange(); });
 function trabajo(t) {
   $('registro').textContent = t.lineas.length ? (t.que ? t.que + '\n' : '') + t.lineas.join('\n') : '';
   $('registro').scrollTop = $('registro').scrollHeight;
-  for (const b of ['comprobar', 'propagar']) $(b).disabled = t.activa;
+  $('caja-registro').hidden = !t.lineas.length;
+  for (const b of ['comprobar', 'propagar', 'poner', 'guardar', 'publicar']) $(b).disabled = t.activa;
   if (sinGuardar) $('propagar').disabled = true;
   $('parar').hidden = !t.activa;
   clearTimeout(reloj);
@@ -159,7 +190,18 @@ const accion = datos => api('/api/todos', datos).then(() => api('/api/todos/trab
   .catch(e => $('error').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`);
 
 $('recargar').onclick = cargar;
-$('comprobar').onclick = () => accion({accion: 'comprobar'});
+const conElegidos = (datos, pregunta) => {
+  const lista = ids();
+  if (!lista.length) { alert('Marca en la tabla algún códice.'); return; }
+  if (pregunta && !confirm(pregunta + `\n\n(${lista.length} códice(s) marcados)`)) return;
+  accion(Object.assign(datos, {ids: lista}));
+};
+$('comprobar').onclick = () => conElegidos({accion: 'comprobar'});
+$('poner').onclick = () => conElegidos({accion: 'poner_al_dia', llm: $('llm').checked},
+  $('llm').checked ? '¿Poner al día los códices marcados, también lo que usa un modelo de lenguaje (puede tardar y gastar)?' : null);
+$('guardar').onclick = () => conElegidos({accion: 'guardar', mensaje: $('mensaje').value},
+  '¿Guardar (commit) y subir a su repositorio lo que haya cambiado en los códices marcados?');
+$('publicar').onclick = () => conElegidos({accion: 'publicar'}, '¿Publicar la web de los códices marcados?');
 $('parar').onclick = () => api('/api/todos', {accion: 'parar'});
 $('propagar').onclick = () => {
   const subir = $('subir').checked;

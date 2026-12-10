@@ -586,9 +586,9 @@ function salida_de(cmd)
 end
 
 "Pregunta a cada códice (a su panel, con poner_al_dia.jl --ver) qué tiene desfasado."
-function comprobar_piezas(avisar)
+function comprobar_piezas(avisar, lista = codices_de_trabajo())
     herramienta = joinpath(RAIZ, "herramientas", "panel", "poner_al_dia.jl")
-    for (id, ruta, titulo) in codices_de_trabajo()
+    for (id, ruta, titulo) in lista
         TRABAJO["parar"][] && break
         avisar("$titulo: preguntando a su panel…")
         t0 = time()
@@ -647,9 +647,105 @@ function propagar_todos(avisar, subir::Bool)
     empty!(PIEZAS)                             # (lo que se sabía de sus piezas ya no vale)
 end
 
+"Una orden larga con su salida línea a línea (las que pasan `filtro`, sangradas); devuelve (ok, todas las líneas)."
+function correr(cmd, avisar; filtro = l -> true, dir = nothing)
+    lineas = String[]
+    c = Cmd(cmd; ignorestatus = true, dir = something(dir, pwd()), env = merge(Dict(ENV), Dict("GKSwstype" => "nul")))
+    p = open(pipeline(c; stderr = stdout))
+    for l in eachline(p)
+        push!(lineas, l)
+        filtro(l) && avisar("    " * l)
+    end
+    wait(p)
+    return p.exitcode == 0, lineas
+end
+
+"Los códices elegidos en la página (sus ids; vacío o ausente: todos)."
+function elegidos(d)
+    ids = get(d, "ids", nothing)
+    lista = codices_de_trabajo()
+    (ids === nothing || isempty(ids)) && return lista
+    return [c for c in lista if c[1] in ids]
+end
+
+# (de lo que escribe poner_al_dia.jl, lo que se enseña: cada paso, cómo acaba y lo que queda)
+const LINEAS_PONER = r"^(▶|\s+→ |Hecho|Parado|A mano|Para revisar|Con un modelo|  · |El plan se repite|Nada desfasado|Arrancando|Usando)"
+
+"3. Pone al día cada códice elegido (poner_al_dia.jl, que usa su panel); con `llm`, también lo que usa un modelo."
+function poner_al_dia_todos(avisar, lista, llm::Bool)
+    herramienta = joinpath(RAIZ, "herramientas", "panel", "poner_al_dia.jl")
+    for (id, ruta, titulo) in lista
+        TRABAJO["parar"][] && break
+        avisar("── $titulo")
+        args = llm ? ["--json", "--llm"] : ["--json"]
+        ok, lineas = correr(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $herramienta $ruta $args`,
+                            avisar; filtro = l -> occursin(LINEAS_PONER, l))
+        i = findlast(l -> startswith(l, "JSON: "), lineas)
+        if i !== nothing
+            plan = JSON.parse(lineas[i][7:end]); plan["fecha"] = Dates.format(now(), "HH:MM"); PIEZAS[id] = plan
+        else
+            delete!(PIEZAS, id)
+        end
+        ok || avisar("    (no ha terminado bien: mira su panel)")
+    end
+end
+
+isdefined(@__MODULE__, :Repositorio) || include(joinpath(RAIZ, "herramientas", "repositorio", "repositorio.jl"))
+
+"4. Guarda (commit) y sube lo que tenga cada códice elegido, con las comprobaciones del panel (secretos, tamaño, lo del
+otro ordenador sin traer: herramientas/repositorio/repositorio.jl); si solo tiene commits sin subir, los sube."
+function guardar_todos(avisar, lista, mensaje)
+    for (id, ruta, titulo) in lista
+        TRABAJO["parar"][] && break
+        try
+            e = Repositorio.estado(ruta; red = false)
+            if !isempty(e["ficheros"])
+                r = Repositorio.guardar(ruta, Dict("mensaje" => mensaje, "huella" => e["huella"]))
+                avisar("$titulo: " * join(r["pasos"], "; "))
+            elseif e["remoto"] && e["por_subir"] > 0
+                r = Repositorio.subir(ruta)
+                avisar("$titulo: " * join(r["pasos"], "; "))
+            else
+                avisar("$titulo: nada que guardar ni que subir")
+                continue
+            end
+            delete!(PIEZAS, id)                    # (lo que quedaba a mano ha cambiado)
+        catch err
+            avisar("$titulo: NO se ha guardado: " * (err isa Repositorio.ErrorRepositorio ? err.mensaje : sprint(showerror, err)))
+        end
+    end
+end
+
+"4. Publica la web de cada códice elegido que tenga una (su github_pages.jl: prepara publicar/ y lo sube a GitHub Pages)."
+function publicar_todos(avisar, lista)
+    for (id, ruta, titulo) in lista
+        TRABAJO["parar"][] && break
+        if isempty(strip(string(dato(configuracion_libro(ruta), "web", "url", ""))))
+            avisar("$titulo: no tiene web ([web] url en libro.toml): no se publica"); continue
+        end
+        cambios = git_cambios(ruta)
+        if cambios !== nothing && cambios > 0
+            avisar("$titulo: tiene $cambios cambio(s) sin guardar: guárdalos antes de publicar"); continue
+        end
+        avisar("── $titulo")
+        ok, _ = correr(`$JULIA --startup-file=no --project=$(joinpath(ruta, "Julia", "Servidor")) $(joinpath(ruta, "herramientas", "publicacion", "github_pages.jl"))`,
+                       avisar; dir = ruta)
+        avisar(ok ? "    → publicada" : "    → NO se ha podido publicar")
+        delete!(PIEZAS, id)
+    end
+end
+
 function todos_accion(d)
     accion = String(d["accion"])
-    accion == "comprobar" && return trabajo!(comprobar_piezas, "Comprobando las piezas de cada códice")
+    accion == "comprobar" && return trabajo!(a -> comprobar_piezas(a, elegidos(d)), "Comprobando las piezas de cada códice")
+    accion == "poner_al_dia" && return trabajo!(a -> poner_al_dia_todos(a, elegidos(d), get(d, "llm", false) === true),
+                                                "Poniendo al día los códices")
+    if accion == "guardar"
+        mensaje = strip(string(get(d, "mensaje", "")))
+        isempty(mensaje) && error("falta el mensaje de la versión")
+        return trabajo!(a -> guardar_todos(a, elegidos(d), mensaje), "Guardando y subiendo los códices")
+    end
+    accion == "publicar" && return trabajo!(a -> publicar_todos(a, elegidos(d)), "Publicando las webs")
     accion == "propagar" && return trabajo!(a -> propagar_todos(a, get(d, "subir", false) === true),
                                             "Poniendo al día el sistema de todos los códices")
     accion == "parar" && (TRABAJO["parar"][] = true; return Dict("ok" => true))

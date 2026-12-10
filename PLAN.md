@@ -332,8 +332,11 @@ salida; como el panel, solo una lista cerrada de acciones.
       2. PROPAGAR A TODOS: el sistema de todos de una vez (y, si se marca, subir cada uno), saltándose los que tengan
          trabajo a medias; no se deja si el propio sistema tiene cambios sin guardar (llegarían a los códices sin estar
          en ninguna versión).
-- [ ] 3. PONER AL DÍA TODOS (`poner_al_dia.jl`; con modelo de lenguaje solo si se marca).
-- [ ] 4. GUARDAR Y SUBIR, Y PUBLICAR las webs de los que lo necesiten (con el aviso de secretos).
+- [x] (10-12-2026) 3 y 4, en la misma página, con los códices marcados en la tabla: PONER AL DÍA (`poner_al_dia.jl
+      --json`; con modelo de lenguaje solo si se marca), GUARDAR Y SUBIR (`herramientas/repositorio/repositorio.jl`, el
+      del panel: para si hay algo del otro ordenador sin traer, un secreto o un fichero de más de 95 MB; nunca fuerza) y
+      PUBLICAR LA WEB (`github_pages.jl` de cada códice; se salta los que no tienen web o tienen cambios sin guardar).
+      Probado poner al día; guardar y publicar, solo sus casos sin nada que hacer, falta probarlos de verdad.
 - [ ] 5. PROBAR EL PAQUETE DE PRÁCTICAS de cada códice: el zip publicado, descomprimido y arrancado, con sus
       acompañantes respondiendo (lo que falló en el aula con el de Lógica, 10-12-2026); quizá con otra versión de Julia,
       sin la caché de paquetes o con un proxy.

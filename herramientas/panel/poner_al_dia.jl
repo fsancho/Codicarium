@@ -6,7 +6,8 @@ poner_al_dia.jl — «⟳ Poner al día» sin abrir el panel: rehace lo desfasad
     … --ver        solo dice qué haría (el plan), sin ejecutar nada
     … --llm        también los pasos que usan un modelo de lenguaje (sin él, se dicen y se saltan, como en el panel,
                    que los propone desmarcados)
-    … --ver --json el plan en una línea «JSON: {…}» (pasos, a_mano, para_el_autor), para otro programa («Mis códices»)
+    … --json       el plan (con --ver) o lo que queda al acabar, en una línea «JSON: {…}» (pasos, a_mano,
+                   para_el_autor), para otro programa («Mis códices»)
 
 No calcula nada por su cuenta: se lo pide al PANEL DEL CÓDICE (el que esté abierto o, si no hay ninguno, uno que arranca
 sin navegador y cierra al acabar), que es quien sabe qué está desfasado (reglas.jl: /api/plan_al_dia) y quien ejecuta
@@ -156,4 +157,5 @@ for a in plan["a_mano"]
     println("A mano: ", a["nombre_pieza"], ": ", a["problema"])
 end
 plan["para_el_autor"] > 0 && println("Para revisar (en el panel, «Revisiones»): ", plan["para_el_autor"])
+EN_JSON && println("JSON: ", JSON.json(Dict(k => plan[k] for k in ("pasos", "a_mano", "para_el_autor"))))
 exit(fallo ? 1 : 0)
