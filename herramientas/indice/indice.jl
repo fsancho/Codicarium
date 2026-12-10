@@ -202,6 +202,16 @@ function leer(raiz = RAIZ_SISTEMA)
     return objeto("indice" => indice, "carpetas" => carpetas_temas(raiz), "sueltas" => sueltas, "problemas" => problemas)
 end
 
+# La portada solo se escribe si cambia (sin contar los fines de línea, que git puede haber cambiado en la copia de
+# trabajo): reescribirla igual la haría más reciente que lo que se deriva de ella (los cursos y el manifiesto del
+# códice) y el panel lo daría por desfasado tras cada «actualizar el sistema», que la regenera
+function escribir_portada_si_cambia(raiz, nueva)
+    ruta = portada(raiz)
+    isfile(ruta) && replace(read(ruta, String), "\r\n" => "\n") == replace(nueva, "\r\n" => "\n") && return false
+    write(ruta, nueva)
+    return true
+end
+
 "Guarda el índice (validado) y reescribe la portada."
 function guardar(raiz, datos)
     indice = validar(datos)
@@ -210,7 +220,7 @@ function guardar(raiz, datos)
     isempty(faltan) || throw(ErrorIndice("no existen en Temas/: " * join(faltan, ", ")))
     _, nueva = portada_nueva(raiz, indice)
     escribir_indice(raiz, indice)
-    write(portada(raiz), nueva)
+    escribir_portada_si_cambia(raiz, nueva)
     return objeto("ok" => true)
 end
 
@@ -221,7 +231,7 @@ function escribir_portada(raiz = RAIZ_SISTEMA; comprobar_solo::Bool = false)
     avisos = ["Temas/$c no está en el índice" for c in sueltas]
     if !comprobar_solo
         _, nueva = portada_nueva(raiz, indice)
-        write(portada(raiz), nueva)
+        escribir_portada_si_cambia(raiz, nueva)
         problemas = [x for x in problemas if !occursin("portada", x)]
     end
     return problemas, avisos

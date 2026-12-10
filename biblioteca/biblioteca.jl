@@ -509,15 +509,163 @@ function conceptos_accion(d)
     return Dict("ok" => true)
 end
 
+# ── Todos los códices (todos.html): el estado de cada uno y propagar el sistema a todos ─────────────────────────────
+# Lo que recorre TODOS los códices de este ordenador vive aquí (PLAN.md, §3, fase 5); lo que hace en cada uno es de su
+# sistema: actualizar_sistema.jl y, para sus piezas, herramientas/panel/poner_al_dia.jl (que le pregunta a SU panel).
+# Un trabajo a la vez, en segundo plano; la página lee sus líneas.
+const TRABAJO = Dict{String, Any}("activa" => false, "que" => "", "lineas" => String[], "parar" => Ref(false))
+const PIEZAS = Dict{String, Any}()            # id del códice => el plan de su panel (pasos, a_mano, para_el_autor) y su fecha
+
+"Su rama y su remoto: si tiene, y cuántos commits faltan por subir (y por traer, según lo último que se trajo)."
+function git_remoto(ruta)
+    salida = IOBuffer()
+    p = run(pipeline(Cmd(`git -C $ruta status -sb --porcelain`; ignorestatus = true); stdout = salida, stderr = devnull))
+    p.exitcode == 0 || return Dict("git" => false)
+    l = first(split(String(take!(salida)), '\n'))
+    n(r) = (m = match(r, l); m === nothing ? 0 : parse(Int, m.captures[1]))
+    return Dict("git" => true, "remoto" => occursin("...", l), "sin_subir" => n(r"ahead (\d+)"), "por_traer" => n(r"behind (\d+)"))
+end
+
+"Los ficheros DEL SISTEMA (los de sistema.toml) con cambios sin commit en este repositorio: propagarlos llevaría a los
+códices algo que no está en ninguna versión (y el registro de cada uno diría un commit que no es el suyo)."
+function sistema_sin_guardar()
+    salida = IOBuffer()
+    run(pipeline(Cmd(`git -C $RAIZ status --porcelain -z`; ignorestatus = true); stdout = salida, stderr = devnull))
+    cambiados = Set(String(x[4:end]) for x in split(String(take!(salida)), '\0') if length(x) > 3)
+    return [f for f in ficheros_sistema(RAIZ) if f in cambiados]
+end
+
+function estado_todos()
+    abiertos = paneles_abiertos()
+    codices = Dict{String, Any}[]
+    for ruta in rutas_registradas()
+        lowercase(ruta) == lowercase(RAIZ) && continue
+        id = id_de(ruta)
+        d = Dict{String, Any}("id" => id, "ruta" => ruta, "existe" => isfile(joinpath(ruta, "libro.toml")))
+        if d["existe"]
+            d["titulo"] = strip(replace(string(dato(configuracion_libro(ruta), "libro", "titulo", basename(ruta))), r"<[^>]*>" => " "))
+            d["cambios"] = git_cambios(ruta)
+            merge!(d, git_remoto(ruta))
+            d["sistema"] = try estado_sistema(id) catch e; Dict("error" => sprint(showerror, e)) end
+            d["panel"] = haskey(abiertos, id)
+            d["piezas"] = get(PIEZAS, id, nothing)
+        else
+            d["titulo"] = basename(ruta)
+        end
+        push!(codices, d)
+    end
+    return Dict("codices" => codices, "sistema" => nombre_sistema(RAIZ), "commit" => commit_de(RAIZ),
+                "sin_guardar" => sistema_sin_guardar(), "trabajo" => trabajo_estado())
+end
+trabajo_estado() = Dict("activa" => TRABAJO["activa"], "que" => TRABAJO["que"], "lineas" => TRABAJO["lineas"])
+
+"Lanza `f(avisar)` como el trabajo en segundo plano (uno a la vez)."
+function trabajo!(f, que)
+    TRABAJO["activa"] && error("ya hay un trabajo en marcha: $(TRABAJO["que"])")
+    empty!(TRABAJO["lineas"]); TRABAJO["que"] = que; TRABAJO["parar"][] = false; TRABAJO["activa"] = true
+    @async try
+        f(l -> push!(TRABAJO["lineas"], l))
+        push!(TRABAJO["lineas"], TRABAJO["parar"][] ? "Parado." : "Terminado.")
+    catch e
+        push!(TRABAJO["lineas"], "ERROR: " * sprint(showerror, e))
+    finally
+        TRABAJO["activa"] = false
+    end
+    return Dict("ok" => true)
+end
+
+"Los códices de la lista que existen (sin el repositorio del sistema), con su título."
+codices_de_trabajo() = [(id_de(r), r, string(dato(configuracion_libro(r), "libro", "titulo", basename(r))))
+                        for r in rutas_registradas() if lowercase(r) != lowercase(RAIZ) && isfile(joinpath(r, "libro.toml"))]
+
+"Una orden con su salida (stdout y stderr juntos) y si ha ido bien."
+function salida_de(cmd)
+    buf = IOBuffer()
+    p = run(pipeline(Cmd(cmd; ignorestatus = true); stdout = buf, stderr = buf))
+    return p.exitcode == 0, String(take!(buf))
+end
+
+"Pregunta a cada códice (a su panel, con poner_al_dia.jl --ver) qué tiene desfasado."
+function comprobar_piezas(avisar)
+    herramienta = joinpath(RAIZ, "herramientas", "panel", "poner_al_dia.jl")
+    for (id, ruta, titulo) in codices_de_trabajo()
+        TRABAJO["parar"][] && break
+        avisar("$titulo: preguntando a su panel…")
+        t0 = time()
+        _, texto = salida_de(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $herramienta $ruta --ver --json`)
+        m = match(r"(?m)^JSON: (.*)$", texto)
+        if m === nothing
+            PIEZAS[id] = Dict("error" => strip(last(texto, 400)), "fecha" => Dates.format(now(), "HH:MM"))
+            avisar("$titulo: no se ha podido saber ($(round(Int, time() - t0)) s)")
+        else
+            plan = JSON.parse(m.captures[1])
+            plan["fecha"] = Dates.format(now(), "HH:MM")
+            PIEZAS[id] = plan
+            avisar("$titulo: $(length(plan["pasos"])) paso(s) para ponerlo al día, $(length(plan["a_mano"])) a mano, " *
+                   "$(plan["para_el_autor"]) para revisar ($(round(Int, time() - t0)) s)")
+        end
+    end
+end
+
+"Pone al día el sistema de todos los códices que no tengan trabajo a medias; con `subir`, sube cada uno a su remoto."
+function propagar_todos(avisar, subir::Bool)
+    pendiente = sistema_sin_guardar()
+    isempty(pendiente) || error("el sistema tiene cambios sin guardar (" * join(pendiente, ", ") * "): guárdalos en su "*
+                                 "repositorio antes de propagarlos")
+    for (id, ruta, titulo) in codices_de_trabajo()
+        TRABAJO["parar"][] && break
+        cambios = git_cambios(ruta)
+        if cambios === nothing
+            avisar("$titulo: sin git; no se toca (la actualización no se podría deshacer)"); continue
+        elseif cambios > 0
+            avisar("$titulo: tiene $cambios cambio(s) sin guardar; se deja para cuando esté limpio"); continue
+        end
+        pendientes = estado_sistema(id)
+        if get(pendientes, "sin_registro", false)
+            avisar("$titulo: no tiene registro de lo instalado (actualizar_sistema.jl --registrar, la primera vez)"); continue
+        elseif get(pendientes, "pendientes", 0) == 0
+            avisar("$titulo: ya está al día")
+        else
+            r = actualizar(id, false)
+            if !isempty(r["conflictos"])
+                avisar("$titulo: CONFLICTOS en $(join(r["conflictos"], ", ")) (junta a mano los *.sistema-nuevo; no se ha guardado)")
+                continue
+            end
+            avisar("$titulo: sistema al día ($(pendientes["pendientes"]) fichero(s))" *
+                   (r["panel_abierto"] ? "; su panel está abierto: reinícialo" : ""))
+        end
+        if subir
+            g = git_remoto(ruta)
+            if !get(g, "remoto", false)
+                avisar("$titulo: sin repositorio remoto; no se sube")
+            elseif g["sin_subir"] > 0
+                ok, texto = salida_de(`git -C $ruta push -q`)
+                avisar(ok ? "$titulo: subido ($(g["sin_subir"]) commit(s))" : "$titulo: NO se ha podido subir: $(strip(texto))")
+            end
+        end
+    end
+    empty!(PIEZAS)                             # (lo que se sabía de sus piezas ya no vale)
+end
+
+function todos_accion(d)
+    accion = String(d["accion"])
+    accion == "comprobar" && return trabajo!(comprobar_piezas, "Comprobando las piezas de cada códice")
+    accion == "propagar" && return trabajo!(a -> propagar_todos(a, get(d, "subir", false) === true),
+                                            "Poniendo al día el sistema de todos los códices")
+    accion == "parar" && (TRABAJO["parar"][] = true; return Dict("ok" => true))
+    error("acción desconocida: $accion")
+end
+
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
 
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
     ruta = String(first(split(req.target, '?')))
-    if ruta in ("/", "/index.html", "/esperando", "/conceptos")
+    if ruta in ("/", "/index.html", "/esperando", "/conceptos", "/todos")
         # (/esperando: la página que se ve mientras arranca el panel de un códice, en vez de una pestaña en blanco)
-        pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" : "biblioteca.html"
+        pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" :
+                 ruta == "/todos" ? "todos.html" : "biblioteca.html"
         html = replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE)
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif ruta == "/quien"
@@ -535,6 +683,8 @@ function atender(req::HTTP.Request)
         req.method == "GET" && ruta == "/api/aplicacion" && return json(Aplicacion.estado(RAIZ))
         req.method == "GET" && ruta == "/api/conceptos" && return json(conceptos_estado())
         req.method == "GET" && ruta == "/api/conceptos/propuesta" && return json(propuesta_estado())
+        req.method == "GET" && ruta == "/api/todos" && return json(estado_todos())
+        req.method == "GET" && ruta == "/api/todos/trabajo" && return json(trabajo_estado())
         req.method == "POST" || return HTTP.Response(405)
         datos = JSON.parse(String(req.body))
         ruta == "/api/abrir" && return json(abrir_panel(String(datos["id"])))
@@ -546,6 +696,7 @@ function atender(req::HTTP.Request)
         ruta == "/api/actualizar" && return json(actualizar(String(datos["id"]), get(datos, "guardar_antes", false) === true))
         ruta == "/api/aplicacion" && return json(Aplicacion.poner_al_dia(RAIZ))
         ruta == "/api/conceptos" && return json(conceptos_accion(datos))
+        ruta == "/api/todos" && return json(todos_accion(datos))
         return HTTP.Response(404)
     catch e
         return json(Dict("error" => e isa ErrorLibro ? e.mensaje : sprint(showerror, e)); estado = 400)

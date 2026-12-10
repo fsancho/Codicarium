@@ -6,6 +6,7 @@ poner_al_dia.jl — «⟳ Poner al día» sin abrir el panel: rehace lo desfasad
     … --ver        solo dice qué haría (el plan), sin ejecutar nada
     … --llm        también los pasos que usan un modelo de lenguaje (sin él, se dicen y se saltan, como en el panel,
                    que los propone desmarcados)
+    … --ver --json el plan en una línea «JSON: {…}» (pasos, a_mano, para_el_autor), para otro programa («Mis códices»)
 
 No calcula nada por su cuenta: se lo pide al PANEL DEL CÓDICE (el que esté abierto o, si no hay ninguno, uno que arranca
 sin navegador y cierra al acabar), que es quien sabe qué está desfasado (reglas.jl: /api/plan_al_dia) y quien ejecuta
@@ -22,10 +23,11 @@ using HTTP, JSON
 const OPCIONES = filter(a -> startswith(a, "--"), ARGS)
 const POSICIONALES = filter(a -> !startswith(a, "--"), ARGS)
 for o in OPCIONES
-    o in ("--ver", "--llm") || (println("Opción desconocida: $o (valen --ver y --llm)"); exit(2))
+    o in ("--ver", "--llm", "--json") || (println("Opción desconocida: $o (valen --ver, --llm y --json)"); exit(2))
 end
 const SOLO_VER = "--ver" in OPCIONES
 const CON_LLM = "--llm" in OPCIONES
+const EN_JSON = "--json" in OPCIONES
 const RAIZ = abspath(isempty(POSICIONALES) ? joinpath(@__DIR__, "..", "..") : POSICIONALES[1])
 const PANEL_JL = joinpath(RAIZ, "herramientas", "panel", "panel.jl")
 isfile(PANEL_JL) || (println("No es un códice (no tiene herramientas/panel/panel.jl): $RAIZ"); exit(2))
@@ -105,6 +107,10 @@ resumen(p) = "$(p["nombre_pieza"]): $(p["titulo"])  [$(p["problema"])]"
 
 hechos, saltados, fallo = String[], String[], false
 plan = api("plan_al_dia")
+if SOLO_VER && EN_JSON
+    println("JSON: ", JSON.json(Dict(k => plan[k] for k in ("pasos", "a_mano", "para_el_autor"))))
+    exit(0)
+end
 anteriores = Set{String}()
 for ronda in 1:6
     pasos = [p for p in plan["pasos"] if CON_LLM || !p["llm"]]

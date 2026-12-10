@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos los códices</title>
+<style>
+  /* TODOS LOS CÓDICES (biblioteca.jl: estado_todos, todos_accion): el estado de cada códice de este ordenador y lo que
+     se hace con todos a la vez (PLAN.md, §3, fase 5). */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
+          --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fafbfc; color: #333; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: .8em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.6em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); font-size: .9em; }
+  main { padding: 1.2em; max-width: 1250px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: .3em 0 .5em; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f0f2f5; padding: 0 .25em; border-radius: 3px; }
+  button { font-family: inherit; font-size: .9em; padding: .3em .8em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button:disabled { opacity: .45; cursor: default; }
+  .barra { display: flex; gap: .8em; flex-wrap: wrap; align-items: center; }
+  .caja { background: #fff; border: 1px solid var(--borde); border-radius: 6px; padding: .7em 1.1em 1em; margin: 0 0 1em; }
+  .aviso { padding: .5em .8em; border-radius: 4px; font-size: .9em; margin: .6em 0; }
+  .aviso.error { background: var(--rojo-fondo); color: var(--rojo); white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; font-size: .92em; }
+  th { text-align: left; font-weight: normal; color: var(--gris); font-size: .85em; border-bottom: 1px solid var(--borde); padding: .3em .5em; }
+  td { border-bottom: 1px solid var(--borde); padding: .45em .5em; vertical-align: top; }
+  td.titulo { color: var(--acento); }
+  td.piezas { min-width: 13em; }
+  td.titulo .ruta { display: block; font-size: .78em; color: var(--gris); }
+  .ok { color: var(--ok); }
+  .ambar { color: #8a5a10; }
+  .rojo { color: var(--rojo); }
+  .gris { color: var(--gris); }
+  ul.lista { margin: .2em 0 0; padding-left: 1.1em; font-size: .85em; color: #555; }
+  #registro { font-family: Consolas, monospace; font-size: .82em; background: #f6f7f9; border: 1px solid var(--borde); border-radius: 4px;
+              padding: .5em .7em; white-space: pre-wrap; max-height: 16em; overflow: auto; margin-top: .6em; }
+  #registro:empty { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Todos los códices</h1>
+  <a href="/">← Mis códices</a>
+  <span class="nota" id="sistema"></span>
+</header>
+<main>
+  <div class="caja">
+    <h2>Su estado</h2>
+    <p class="nota">Cada códice de tu lista: si su <b>sistema</b> está al día con el de este ordenador, si tiene cambios sin
+      <b>guardar</b> (git) o sin <b>subir</b> a su repositorio, y qué <b>piezas</b> tiene desfasadas (lo que dice su panel, con
+      «⟳ Poner al día»), lo que queda <b>a mano</b> (guardar, publicar la web) y lo que espera <b>revisión</b>. Las piezas se
+      saben preguntándole a su panel: al abierto o a uno que se arranca sin navegador (la primera vez, medio minuto cada códice).</p>
+    <div class="barra">
+      <button id="comprobar">Comprobar las piezas</button>
+      <button class="sec" id="recargar">Volver a mirar</button>
+    </div>
+    <div id="error"></div>
+    <table>
+      <thead><tr><th>Códice</th><th>Sistema</th><th>Guardado</th><th>Subido</th><th>Piezas</th><th>A mano</th><th>Revisar</th></tr></thead>
+      <tbody id="filas"><tr><td colspan="7" class="nota">Cargando…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="caja">
+    <h2>Propagar el sistema a todos</h2>
+    <p class="nota">Pone al día el sistema de cada códice (lo que hace «Actualizar el sistema» en su ficha) y guarda una versión en
+      su git. Se salta los que tienen cambios sin guardar (trabajo a medias: se dejan para cuando estén limpios) y, si en un
+      fichero cambiaron los dos, el del sistema y el del códice, deja el nuevo al lado (<code>*.sistema-nuevo</code>) sin guardar
+      la versión. Después conviene reiniciar los paneles abiertos y ponerlos al día.</p>
+    <div id="sin-guardar"></div>
+    <div class="barra">
+      <button id="propagar">Propagar el sistema a todos</button>
+      <label><input type="checkbox" id="subir" checked> y subir cada uno a su repositorio</label>
+      <button class="sec" id="parar" hidden>Parar</button>
+    </div>
+    <div id="registro"></div>
+  </div>
+</main>
+<script>
+const CLAVE = '__CLAVE__';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
+    headers: {'X-Biblioteca-Clave': CLAVE, 'Content-Type': 'application/json'}, body: cuerpo ? JSON.stringify(cuerpo) : undefined})
+  .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error); return d; });
+const marca = (clase, texto, titulo) => `<span class="${clase}"${titulo ? ` title="${esc(titulo)}"` : ''}>${texto}</span>`;
+
+function celdaSistema(s) {
+  if (!s) return '';
+  if (s.error) return marca('rojo', 'error', s.error);
+  if (s.sin_registro) return marca('ambar', 'sin registro', 'Para un códice sin registro de lo instalado, la primera vez: actualizar_sistema.jl <códice> --registrar');
+  if (!s.pendientes) return marca('ok', '✓ al día');
+  const d = s.detalle || {};
+  return marca('ambar', `${s.pendientes} fichero(s) por llegar`, `${d.anadir || 0} nuevos, ${d.actualizar || 0} cambiados, ${d.borrar || 0} retirados`) +
+         (s.conflictos && s.conflictos.length ? '<br>' + marca('rojo', `${s.conflictos.length} en conflicto`, s.conflictos.join('\n')) : '');
+}
+function celdaGuardado(c) {
+  if (c.cambios === null || c.cambios === undefined) return marca('gris', 'sin git');
+  return c.cambios ? marca('ambar', `${c.cambios} cambio(s) sin guardar`) : marca('ok', '✓');
+}
+function celdaSubido(c) {
+  if (!c.git) return '';
+  if (!c.remoto) return marca('gris', 'sin repositorio remoto');
+  const partes = [];
+  if (c.sin_subir) partes.push(marca('ambar', `${c.sin_subir} commit(s) sin subir`));
+  if (c.por_traer) partes.push(marca('ambar', `${c.por_traer} por traer`, 'Según lo último que se trajo del remoto'));
+  return partes.length ? partes.join('<br>') : marca('ok', '✓');
+}
+function celdasPiezas(p) {
+  if (!p) return ['<span class="gris">sin comprobar</span>', '', ''];
+  if (p.error) return [marca('rojo', 'no se ha podido saber', p.error), '', ''];
+  const pasos = p.pasos.length ? marca('ambar', `${p.pasos.length} desfasada(s)`) +
+      `<ul class="lista">${p.pasos.map(x => `<li title="${esc(x.problema)}">${esc(x.nombre_pieza)}${x.llm ? ' (modelo de lenguaje)' : ''}</li>`).join('')}</ul>`
+    : marca('ok', '✓ al día');
+  const mano = p.a_mano.length ? `<ul class="lista">${p.a_mano.map(x => `<li>${esc(x.nombre_pieza)}: ${esc(x.problema)}</li>`).join('')}</ul>` : marca('ok', '✓');
+  const revisar = p.para_el_autor ? marca('ambar', p.para_el_autor) : marca('ok', '✓');
+  return [pasos + `<div class="nota">a las ${esc(p.fecha)}</div>`, mano, revisar];
+}
+
+function pintar(d) {
+  $('sistema').textContent = `Sistema de este ordenador: ${d.sistema} ${d.commit}`;
+  sinGuardar = d.sin_guardar.length;
+  $('sin-guardar').innerHTML = sinGuardar ? `<div class="aviso error">El sistema tiene cambios sin guardar en su repositorio
+    (${d.sin_guardar.map(esc).join(', ')}): guárdalos antes de propagarlos; si no, los códices recibirían algo que no está en
+    ninguna versión. (Por eso cada códice los cuenta como «por llegar».)</div>` : '';
+  $('filas').innerHTML = d.codices.map(c => {
+    if (!c.existe) return `<tr><td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}</span></td><td colspan="6" class="rojo">no se encuentra la carpeta</td></tr>`;
+    const [piezas, mano, revisar] = celdasPiezas(c.piezas);
+    return `<tr><td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}${c.panel ? ' · panel abierto' : ''}</span></td>
+      <td>${celdaSistema(c.sistema)}</td><td>${celdaGuardado(c)}</td><td>${celdaSubido(c)}</td>
+      <td class="piezas">${piezas}</td><td>${mano}</td><td>${revisar}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="nota">No hay códices en tu lista.</td></tr>';
+  trabajo(d.trabajo);
+}
+
+let reloj = null, estabaActivo = false, sinGuardar = 0;
+function trabajo(t) {
+  $('registro').textContent = t.lineas.length ? (t.que ? t.que + '\n' : '') + t.lineas.join('\n') : '';
+  $('registro').scrollTop = $('registro').scrollHeight;
+  for (const b of ['comprobar', 'propagar']) $(b).disabled = t.activa;
+  if (sinGuardar) $('propagar').disabled = true;
+  $('parar').hidden = !t.activa;
+  clearTimeout(reloj);
+  if (t.activa) { estabaActivo = true; reloj = setTimeout(() => api('/api/todos/trabajo').then(trabajo), 1500); }
+  else if (estabaActivo) { estabaActivo = false; cargar(); }
+}
+
+function cargar() {
+  $('error').innerHTML = '';
+  return api('/api/todos').then(pintar).catch(e => $('error').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`);
+}
+const accion = datos => api('/api/todos', datos).then(() => api('/api/todos/trabajo')).then(trabajo)
+  .catch(e => $('error').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`);
+
+$('recargar').onclick = cargar;
+$('comprobar').onclick = () => accion({accion: 'comprobar'});
+$('parar').onclick = () => api('/api/todos', {accion: 'parar'});
+$('propagar').onclick = () => {
+  const subir = $('subir').checked;
+  if (!confirm('¿Poner al día el sistema de todos los códices de la lista' + (subir ? ' y subir cada uno a su repositorio' : '') +
+               '?\n\nSe saltan los que tienen cambios sin guardar.')) return;
+  accion({accion: 'propagar', subir});
+};
+cargar();
+</script>
+</body>
+</html>

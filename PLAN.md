@@ -326,9 +326,12 @@ salida; como el panel, solo una lista cerrada de acciones.
 
 - [x] (10-12-2026) La pieza de un códice: `herramientas/panel/poner_al_dia.jl [<códice>] [--ver] [--llm]`, «⟳ Poner al
       día» sin abrir el panel (le pide el plan y las tareas al panel del códice, el abierto o uno propio sin navegador).
-- [ ] 1. ESTADO DE TODOS: por códice, sistema al día, git limpio y subido, piezas desfasadas y lo que espera revisión,
-      web publicada por detrás de los commits.
-- [ ] 2. PROPAGAR A TODOS: actualizar el sistema de todos de una vez, saltándose los que tengan trabajo a medias.
+- [x] (10-12-2026) 1 y 2: página «Todos los códices» de «Mis códices» (`/todos`, `biblioteca/todos.html`).
+      1. ESTADO DE TODOS: por códice, sistema al día, git limpio y subido, y, con «Comprobar las piezas», lo desfasado
+         según su panel (`poner_al_dia.jl --ver --json`), lo que queda a mano (guardar, publicar) y lo que espera revisión.
+      2. PROPAGAR A TODOS: el sistema de todos de una vez (y, si se marca, subir cada uno), saltándose los que tengan
+         trabajo a medias; no se deja si el propio sistema tiene cambios sin guardar (llegarían a los códices sin estar
+         en ninguna versión).
 - [ ] 3. PONER AL DÍA TODOS (`poner_al_dia.jl`; con modelo de lenguaje solo si se marca).
 - [ ] 4. GUARDAR Y SUBIR, Y PUBLICAR las webs de los que lo necesiten (con el aviso de secretos).
 - [ ] 5. PROBAR EL PAQUETE DE PRÁCTICAS de cada códice: el zip publicado, descomprimido y arrancado, con sus
