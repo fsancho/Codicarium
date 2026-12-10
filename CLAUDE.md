@@ -21,10 +21,10 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
 - **Nada propio de un libro concreto** entra en el sistema (ni rutas, ni títulos, ni ejemplos de IA o de Lógica): se lee
   de `libro.toml`. Si una herramienta solo sirve a un libro, va en `herramientas/libro/` de ese libro.
 - **Los libros que lo usan** (cada uno con su `CLAUDE.md`):
-  - *Inteligencia Artificial en Julia*: `C:\Users\fsancho\Nextcloud\Clases\IA\IAIC` (el origen del sistema; desde el
+  - *Inteligencia Artificial en Julia*: `C:\Users\fsancho\Proyectos\InteligenciaArtificial` (el origen del sistema; en Nextcloud hasta el 10-12-2026; desde el
     29-11-2026 tiene su registro de lo instalado, como cualquier otro libro). Para un libro sin registro, la primera
     vez: `actualizar_sistema.jl <libro> --registrar`.
-  - *Lógica Informática*: `C:\Users\fsancho\Nextcloud\KGBooks\LogicaInformatica`.
+  - *Lógica Informática*: `C:\Users\fsancho\Proyectos\LogicaInformatica` (en Nextcloud hasta el 10-12-2026).
   - *Fractales y Procesos Iterados* (FYPI): `C:\Users\fsancho\Proyectos\FYPI` (importado de LaTeX; fuentes en un
     repositorio privado y la web en otro público).
   - *NetLogo. Una herramienta de modelado*: `C:\Users\fsancho\Proyectos\NetLogo` (en migración desde LaTeX, desde el

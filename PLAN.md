@@ -23,9 +23,14 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
       Julia, retiradas, en la bibliografía, la revisión del texto y el servidor; convenciones y README) se trajo aquí, con
       una fusión a tres bandas en los dos ficheros que habían cambiado los dos lados.
 - [x] (29-11-2026) Llevar esas novedades de IA (apéndices, franja final…) al libro de Lógica.
-- [ ] Sacar los libros de Nextcloud, de uno en uno y moviendo la carpeta entera (no clonando: `llm.toml`, `JuLIus/`,
-      `publicar/` y lo que no esté en git van con ella); revisar las rutas de los `CLAUDE.md`, el `.code-workspace` y la
-      memoria de Claude Code (va por carpeta).
+- [x] (10-12-2026) Los libros, fuera de Nextcloud (el autor ya trabaja en un solo ordenador): IA en
+      `Proyectos\InteligenciaArtificial` y Lógica en `Proyectos\LogicaInformatica`. Copiada cada carpeta entera (con `.git`
+      y lo que git no guarda: `llm.toml`, `archivar/`, `JuLIus/`…; mismos ficheros y bytes), comprobada allí (git limpio,
+      `fsck`, sistema al día, su panel arranca) y solo entonces retirado el original a `Proyectos\_antiguos\
+      *_Nextcloud` (Nextcloud deja su copia en la papelera del servidor). Cambiadas las rutas: registro de «Mis códices»,
+      `CLAUDE.md` del sistema, de NetLogo y de Inferencia Causal, y la memoria de Claude Code (copiada a la carpeta de la
+      ruta nueva); en cada libro, su `CLAUDE.md` y los ficheros del flujo con Nextcloud (`GIT_LEEME.md`,
+      `.sync-exclude.lst`) a `_antiguos/`. El `.code-workspace` de IA usa rutas relativas.
 
 ## 2. El sistema
 
