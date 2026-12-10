@@ -345,7 +345,10 @@ salida; como el panel, solo una lista cerrada de acciones.
       caso. `arrancar.jl` vuelca cada paso al momento (si su salida va a un fichero, se sabe dónde se para). Lo que no se
       imita aquí (proxy, cortafuegos, puertos reservados de otro ordenador): el paquete de Lógica no arranca en el aula
       (10-12-2026) y aquí pasa la prueba; falta la salida de allí.
-- [ ] 6. DEVOLVER AL SISTEMA los arreglos hechos en un códice (`devolver_al_sistema.jl`, hoy solo desde la terminal).
+- [x] (10-12-2026) 6. DEVOLVER AL SISTEMA, en «Todos los códices»: la columna «Sistema» dice los arreglos que tiene
+      cada códice para traer (y los ficheros cambiados en los dos sitios); «Traer los arreglos» (`devolver_al_sistema.jl
+      --aplicar`; un conflicto deja la versión del códice como `*.del-libro`) y «Guardar y subir el sistema» (solo los
+      ficheros del sistema; no mientras quede un `*.del-libro`). Probados traer y el conflicto; guardar, no.
 - [ ] 7. LO COMÚN: el portal (regenerarlo, sus fichas), los enlaces a otros códices en todos, y más adelante la
       bibliografía compartida (una referencia de varios códices, verificada una vez).
 - [ ] 8. ACCESOS DIRECTOS: lanzadores, carpetas, webs, repositorios y paneles de cada códice.

@@ -530,7 +530,7 @@ end
 códices algo que no está en ninguna versión (y el registro de cada uno diría un commit que no es el suyo)."
 function sistema_sin_guardar()
     salida = IOBuffer()
-    run(pipeline(Cmd(`git -C $RAIZ status --porcelain -z`; ignorestatus = true); stdout = salida, stderr = devnull))
+    run(pipeline(Cmd(`git -C $RAIZ status --porcelain -z --untracked-files=all`; ignorestatus = true); stdout = salida, stderr = devnull))
     cambiados = Set(String(x[4:end]) for x in split(String(take!(salida)), '\0') if length(x) > 3)
     return [f for f in ficheros_sistema(RAIZ) if f in cambiados]
 end
@@ -547,6 +547,12 @@ function estado_todos()
             d["cambios"] = git_cambios(ruta)
             merge!(d, git_remoto(ruta))
             d["sistema"] = try estado_sistema(id) catch e; Dict("error" => sprint(showerror, e)) end
+            d["arreglos"] = try
+                p, _ = DevolverAlSistema.plan(ruta; raiz = RAIZ)
+                Dict(k => p[k] for k in ("traer", "conflicto", "nuevos"))
+            catch e
+                Dict("error" => sprint(showerror, e))
+            end
             d["panel"] = haskey(abiertos, id)
             d["piezas"] = get(PIEZAS, id, nothing)
         else
@@ -555,7 +561,7 @@ function estado_todos()
         push!(codices, d)
     end
     return Dict("codices" => codices, "sistema" => nombre_sistema(RAIZ), "commit" => commit_de(RAIZ),
-                "sin_guardar" => sistema_sin_guardar(), "trabajo" => trabajo_estado())
+                "sin_guardar" => sistema_sin_guardar(), "del_libro" => del_libro_pendientes(), "trabajo" => trabajo_estado())
 end
 trabajo_estado() = Dict("activa" => TRABAJO["activa"], "que" => TRABAJO["que"], "lineas" => TRABAJO["lineas"])
 
@@ -759,6 +765,59 @@ function probar_paquetes(avisar, lista, local_::Bool, julia::AbstractString, lim
     isempty(resumen) || avisar("Resumen: " * join(resumen, " · "))
 end
 
+isdefined(@__MODULE__, :DevolverAlSistema) || include(joinpath(RAIZ, "herramientas", "nuevo_libro", "devolver_al_sistema.jl"))
+
+"Las versiones de un códice que esperan a juntarse a mano con las del sistema (los *.del-libro que deja devolver)."
+function del_libro_pendientes()
+    salida = IOBuffer()
+    run(pipeline(Cmd(`git -C $RAIZ ls-files --others --exclude-standard`; ignorestatus = true); stdout = salida, stderr = devnull))
+    return [String(l) for l in split(String(take!(salida)), '\n') if endswith(strip(l), ".del-libro")]
+end
+
+"6. Trae al sistema los arreglos hechos en cada códice elegido (devolver_al_sistema.jl --aplicar)."
+function devolver_todos(avisar, lista)
+    for (id, ruta, titulo) in lista
+        TRABAJO["parar"][] && break
+        p, _ = DevolverAlSistema.plan(ruta; raiz = RAIZ)
+        if isempty(p["traer"]) && isempty(p["conflicto"])
+            avisar("$titulo: ningún arreglo que traer" *
+                   (isempty(p["nuevos"]) ? "" : " (tiene $(length(p["nuevos"])) fichero(s) nuevo(s) en carpetas del sistema: si son del sistema, a mano)"))
+            continue
+        end
+        avisar("── $titulo")
+        io = IOBuffer()
+        try
+            DevolverAlSistema.devolver(ruta; aplicar = true, io, raiz = RAIZ)
+        catch e
+            e isa ErrorLibro || rethrow()
+            print(io, e.mensaje)
+        end
+        foreach(l -> avisar("    " * l), filter(!isempty, split(String(take!(io)), '\n')))
+    end
+    cambiados = sistema_sin_guardar()
+    isempty(cambiados) && return
+    ok, texto = salida_de(`git -C $RAIZ diff --stat -- $cambiados`)
+    texto = join(filter(l -> !startswith(l, "warning:"), split(texto, '\n')), '\n')
+    ok && !isempty(strip(texto)) && (avisar("Cambios en el sistema (revísalos antes de guardarlos: git diff, o en VS Code):");
+                                     foreach(l -> avisar("    " * l), split(rstrip(texto), '\n')))
+end
+
+"Guarda (commit) y sube SOLO los ficheros del sistema que han cambiado (no lo demás del repositorio)."
+function guardar_sistema(avisar, mensaje)
+    pendientes = del_libro_pendientes()
+    isempty(pendientes) || error("quedan versiones por juntar a mano (" * join(pendientes, ", ") * "): júntalas y bórralas antes")
+    ficheros = sistema_sin_guardar()
+    isempty(ficheros) && (avisar("El sistema no tiene cambios sin guardar."); return)
+    ok, texto = salida_de(`git -C $RAIZ add -- $ficheros`)
+    ok || error("git add: $texto")
+    buf = IOBuffer()
+    p = run(pipeline(Cmd(`git -C $RAIZ commit -q -F -`; ignorestatus = true); stdin = IOBuffer(mensaje), stdout = buf, stderr = buf))
+    p.exitcode == 0 || error("git commit: " * String(take!(buf)))
+    avisar("Guardado en el sistema ($(commit_de(RAIZ))): " * join(ficheros, ", "))
+    ok, texto = salida_de(`git -C $RAIZ push -q`)
+    avisar(ok ? "Subido a su repositorio. Ahora ya se puede propagar a todos." : "NO se ha podido subir: $(strip(texto))")
+end
+
 function todos_accion(d)
     accion = String(d["accion"])
     accion == "comprobar" && return trabajo!(a -> comprobar_piezas(a, elegidos(d)), "Comprobando las piezas de cada códice")
@@ -770,6 +829,12 @@ function todos_accion(d)
         return trabajo!(a -> guardar_todos(a, elegidos(d), mensaje), "Guardando y subiendo los códices")
     end
     accion == "publicar" && return trabajo!(a -> publicar_todos(a, elegidos(d)), "Publicando las webs")
+    accion == "devolver" && return trabajo!(a -> devolver_todos(a, elegidos(d)), "Trayendo al sistema los arreglos de los códices")
+    if accion == "guardar_sistema"
+        mensaje = strip(string(get(d, "mensaje", "")))
+        isempty(mensaje) && error("falta el mensaje de la versión")
+        return trabajo!(a -> guardar_sistema(a, mensaje), "Guardando y subiendo el sistema")
+    end
     if accion == "probar_paquete"
         julia = strip(string(get(d, "julia", "")))
         isempty(julia) || occursin(r"^[0-9][0-9a-z.+~-]*$", julia) || error("versión de Julia no válida (p. ej. 1.10)")

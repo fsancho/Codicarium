@@ -37,6 +37,7 @@
   .ambar { color: #8a5a10; }
   .rojo { color: var(--rojo); }
   .gris { color: var(--gris); }
+  .azul { color: #2b6cb0; }
   ul.lista { margin: .2em 0 0; padding-left: 1.1em; font-size: .85em; color: #555; }
   #registro { font-family: Consolas, monospace; font-size: .82em; background: #f6f7f9; border: 1px solid var(--borde); border-radius: 4px;
               padding: .5em .7em; white-space: pre-wrap; max-height: 16em; overflow: auto; margin-top: .6em; }
@@ -91,6 +92,22 @@
   </div>
 
   <div class="caja">
+    <h2>Traer al sistema los arreglos de un códice</h2>
+    <p class="nota">Si al trabajar en un códice se arregla algo del sistema (una herramienta, un script de las páginas), la
+      columna «Sistema» lo dice («arreglos para traer»). Se traen aquí, se revisan y se guardan en el sistema; después, «Propagar
+      el sistema a todos» los lleva a los demás. Si ese fichero también cambió en el sistema, no se sobrescribe: la versión del
+      códice queda al lado (<code>*.del-libro</code>) para juntarlas a mano. Los ficheros nuevos de un códice no se traen solos.</p>
+    <ol class="nota pasos">
+      <li><button id="devolver">Traer los arreglos</button> de los códices marcados en la tabla.</li>
+      <li>Revisa los cambios del sistema (<code>git diff</code>, o en VS Code) y
+        <button id="guardar-sistema">Guardar y subir el sistema</button> con este mensaje:
+        <input type="text" id="mensaje-sistema" size="40" placeholder="Qué arreglo se trae y de qué códice">
+        <br>Solo los ficheros del sistema que han cambiado; no se deja mientras quede algún <code>*.del-libro</code> por juntar.</li>
+    </ol>
+    <div id="del-libro"></div>
+  </div>
+
+  <div class="caja">
     <h2>Propagar el sistema a todos</h2>
     <p class="nota">Pone al día el sistema de cada códice (lo que hace «Actualizar el sistema» en su ficha) y guarda una versión en
       su git. Se salta los que tienen cambios sin guardar (trabajo a medias: se dejan para cuando estén limpios) y, si en un
@@ -126,6 +143,16 @@ function celdaSistema(s) {
   return marca('ambar', `${s.pendientes} fichero(s) por llegar`, `${d.anadir || 0} nuevos, ${d.actualizar || 0} cambiados, ${d.borrar || 0} retirados`) +
          (s.conflictos && s.conflictos.length ? '<br>' + marca('rojo', `${s.conflictos.length} en conflicto`, s.conflictos.join('\n')) : '');
 }
+function celdaArreglos(a) {
+  if (!a) return '';
+  if (a.error) return '<br>' + marca('rojo', 'no se sabe qué arreglos tiene', a.error);
+  const partes = [];
+  if (a.traer.length) partes.push(marca('azul', `${a.traer.length} arreglo(s) para traer al sistema`, a.traer.join('\n')));
+  if (a.conflicto.length) partes.push(marca('rojo', `${a.conflicto.length} cambiado(s) aquí y en el sistema`, a.conflicto.join('\n')));
+  if (a.nuevos.length) partes.push(marca('gris', `${a.nuevos.length} nuevo(s) en carpetas del sistema`, a.nuevos.join('\n') +
+    '\n\nNo se traen solos: si son del sistema, a mano; si son del códice, a md/libro/ o herramientas/libro/'));
+  return partes.length ? '<br>' + partes.join('<br>') : '';
+}
 function celdaGuardado(c) {
   if (c.cambios === null || c.cambios === undefined) return marca('gris', 'sin git');
   return c.cambios ? marca('ambar', `${c.cambios} cambio(s) sin guardar`) : marca('ok', '✓');
@@ -152,6 +179,9 @@ function celdasPiezas(p) {
 function pintar(d) {
   $('sistema').textContent = `Sistema de este ordenador: ${d.sistema} ${d.commit}`;
   sinGuardar = d.sin_guardar.length;
+  $('del-libro').innerHTML = d.del_libro.length ? `<div class="aviso error">Por juntar a mano con su versión del sistema (y borrar
+    después): ${d.del_libro.map(esc).join(', ')}</div>` : '';
+  $('guardar-sistema').disabled = !sinGuardar || d.del_libro.length > 0;
   $('sin-guardar').innerHTML = sinGuardar ? `<div class="aviso error">El sistema tiene cambios sin guardar en su repositorio
     (${d.sin_guardar.map(esc).join(', ')}): guárdalos antes de propagarlos; si no, los códices recibirían algo que no está en
     ninguna versión. (Por eso cada códice los cuenta como «por llegar».)</div>` : '';
@@ -160,7 +190,7 @@ function pintar(d) {
     if (!c.existe) return `<tr>${casilla}<td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}</span></td><td colspan="6" class="rojo">no se encuentra la carpeta</td></tr>`;
     const [piezas, mano, revisar] = celdasPiezas(c.piezas);
     return `<tr>${casilla}<td class="titulo">${esc(c.titulo)}<span class="ruta">${esc(c.ruta)}${c.panel ? ' · panel abierto' : ''}</span></td>
-      <td>${celdaSistema(c.sistema)}</td><td>${celdaGuardado(c)}</td><td>${celdaSubido(c)}</td>
+      <td>${celdaSistema(c.sistema)}${celdaArreglos(c.arreglos)}</td><td>${celdaGuardado(c)}</td><td>${celdaSubido(c)}</td>
       <td class="piezas">${piezas}</td><td>${mano}</td><td>${revisar}</td></tr>`;
   }).join('') || '<tr><td colspan="8" class="nota">No hay códices en tu lista.</td></tr>';
   document.querySelectorAll('.elegir').forEach(x => x.onchange = () => { x.checked ? fuera.delete(x.dataset.id) : fuera.add(x.dataset.id); marcarTodos(); });
@@ -180,7 +210,8 @@ function trabajo(t) {
   $('registro').textContent = t.lineas.length ? (t.que ? t.que + '\n' : '') + t.lineas.join('\n') : '';
   $('registro').scrollTop = $('registro').scrollHeight;
   $('caja-registro').hidden = !t.lineas.length;
-  for (const b of ['comprobar', 'propagar', 'poner', 'guardar', 'publicar', 'probar']) $(b).disabled = t.activa;
+  for (const b of ['comprobar', 'propagar', 'poner', 'guardar', 'publicar', 'probar', 'devolver']) $(b).disabled = t.activa;
+  if (t.activa) $('guardar-sistema').disabled = true;
   if (sinGuardar) $('propagar').disabled = true;
   $('parar').hidden = !t.activa;
   clearTimeout(reloj);
@@ -209,6 +240,13 @@ $('guardar').onclick = () => conElegidos({accion: 'guardar', mensaje: $('mensaje
   '¿Guardar (commit) y subir a su repositorio lo que haya cambiado en los códices marcados?');
 $('probar').onclick = () => conElegidos({accion: 'probar_paquete', local: $('p-local').checked, julia: $('p-julia').value.trim(),
   limpio: $('p-limpio').checked}, $('p-limpio').checked ? '¿Probar los paquetes sin paquetes de Julia instalados? Lo descarga todo de internet en cada códice: puede tardar mucho.' : null);
+$('devolver').onclick = () => conElegidos({accion: 'devolver'}, '¿Traer al sistema los arreglos de los códices marcados?');
+$('guardar-sistema').onclick = () => {
+  const mensaje = $('mensaje-sistema').value.trim();
+  if (!mensaje) { alert('Escribe el mensaje de la versión: qué arreglo se trae y de qué códice.'); return; }
+  if (!confirm('¿Guardar (commit) y subir los ficheros del sistema que han cambiado?\n\n¿Has revisado los cambios?')) return;
+  accion({accion: 'guardar_sistema', mensaje});
+};
 $('publicar').onclick = () => conElegidos({accion: 'publicar'}, '¿Publicar la web de los códices marcados?');
 $('parar').onclick = () => api('/api/todos', {accion: 'parar'});
 $('propagar').onclick = () => {
