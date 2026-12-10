@@ -86,7 +86,8 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     ultimo = strip(git(raiz, "log", "-1", "--format=%cI", "--", depende...))
     hay_paquete() = isfile(version) && isfile(joinpath(descargas, zip_paquete))
     fecha_paquete() = DateTime(leer_json(version)["paquete"], dateformat"yyyy-mm-ddTHH:MM")
-    desfasado() = !isempty(ultimo) && DateTime(ultimo[1:19], dateformat"yyyy-mm-ddTHH:MM:SS") > fecha_paquete()
+    # (por minutos: la fecha del paquete no lleva segundos, y un commit de ese mismo minuto no lo hace más viejo)
+    desfasado() = !isempty(ultimo) && floor(DateTime(ultimo[1:19], dateformat"yyyy-mm-ddTHH:MM:SS"), Minute) > fecha_paquete()
     motivo = !hay_paquete() ? "no hay paquete de prácticas en descargas/" :
              desfasado() ? "el paquete de prácticas es del $(Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM")), anterior al último " *
                            "cambio en las librerías, las prácticas o el servidor ($(replace(first(ultimo, 16), "T" => " ")))" : ""
