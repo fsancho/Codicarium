@@ -220,7 +220,7 @@ function matriz_conceptos(indice)
     end
     celda(i, j) = i == j ? "<td class=\"diag\"></td>" :
         mismo[i, j] + rel[i, j] == 0 ? "<td class=\"cero\">·</td>" :
-        "<td><b>$(mismo[i, j])</b>$(rel[i, j] > 0 ? " <span class=\"nota\">(+$(rel[i, j]))</span>" : "")</td>"
+        "<td data-par=\"$(i - 1),$(j - 1)\" title=\"Ver sus puentes en el mapa\"><b>$(mismo[i, j])</b>$(rel[i, j] > 0 ? " <span class=\"nota\">(+$(rel[i, j]))</span>" : "")</td>"
     corto(t) = esc(first(split(string(t), r"[.:]"), 1)[1])
     return "<table class=\"matriz\"><tr><th></th>" * join(["<th>$(corto(l["titulo"]))</th>" for l in libros], "") * "</tr>" *
            join(["<tr><th>$(corto(libros[i]["titulo"]))</th>" * join([celda(i, j) for j in 1:n], "") * "</tr>" for i in 1:n], "") *

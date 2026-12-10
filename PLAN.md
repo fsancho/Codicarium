@@ -305,11 +305,14 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       2. En el portal, la pestaña Index rerum: buscar un concepto en todos los códices (agrupando los que son el mismo,
          con sus relacionados) y la tabla de lo que comparte cada pareja de códices. `portal/generar.jl` escribe el
          índice, `conceptos.json` (los conceptos de los mapas publicados y los enlaces decididos), que usan los dos.
-- [ ] El GRAFO UNIDO de los códices en Index rerum (decidido con el autor el 10-12-2026), derivado de los mapas: nodos =
-      conceptos de todos los códices (los «mismo», fundidos en uno), aristas = los requisitos de cada mapa y, punteadas,
-      los «relacionado»; color por códice. Dos vistas:
-      1. VECINDARIO desde un concepto (lo primero): qué necesita y qué lo necesita, cruzando de un códice a otro.
-      2. MAPA DE LOS PUENTES: solo los conceptos compartidos y sus vecinos (el grafo entero, ~1500 nodos, no se lee).
+- [x] (10-12-2026) El GRAFO UNIDO de los códices en Index rerum, derivado de los mapas: nodos = conceptos de todos los
+      códices (los «mismo», fundidos en uno), aristas = los requisitos de cada mapa y, punteadas, los «relacionado»;
+      color por códice (`conceptos.json` lleva los requisitos de cada concepto). Dos vistas:
+      1. VECINDARIO desde un concepto («Ver su vecindario»): qué necesita, por niveles, y qué lo necesita, cruzando de
+         un códice a otro; doble clic recentra; `?v=` en la dirección para compartirlo.
+      2. MAPA DE LOS PUENTES (debajo de la tabla): los 96 conceptos que unen códices (los que explican varios y los
+         relacionados entre códices) con los requisitos entre ellos; una casilla de la tabla lo reduce a esa pareja de
+         códices; con «sus requisitos y lo que los necesita», 323 nodos (los nombres, al acercarse).
       Prepara el 3: un itinerario entre libros es el de siempre, calculado sobre el grafo unido.
 - [ ] Itinerarios que crucen libros (el uso 3 del mapa común): p. ej. «Lógica para la IA», capítulos de Lógica
       Informática y luego de IA; «mismo» deja que un concepto de un libro cumpla el requisito de otro. Decidir con el

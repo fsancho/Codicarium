@@ -32,8 +32,27 @@ vecindario», qué hay que saber antes y qué se puede estudiar después, aunque
 
 <h3>Lo que comparten los códices</h3>
 <p class="nota">Cuántos conceptos explica cada pareja de códices (en negrita, los mismos conceptos; entre paréntesis, los
-relacionados). Los ha revisado el autor a partir de los mapas de conceptos de cada uno.</p>
+relacionados). Los ha revisado el autor a partir de los mapas de conceptos de cada uno. Pulsa una casilla para ver esos
+puentes en el mapa.</p>
 {{matriz_conceptos}}
+
+<section id="puentes">
+  <div class="vec-cabecera">
+    <h3 id="pue-titulo">El mapa de los puentes</h3>
+    <span class="vec-controles">
+      <label><input type="checkbox" id="pue-vecinos"> con sus requisitos y lo que los necesita</label>
+      <button type="button" id="pue-todos" hidden>Todos los códices</button>
+    </span>
+  </div>
+  <p class="nota">Los conceptos que unen unos códices con otros: los que explican varios (un nodo con borde de otro color) y
+  los relacionados entre códices (línea de puntos), con los requisitos que hay entre ellos. Clic: sus datos; doble clic:
+  su vecindario. Acércate (rueda del ratón) para leer los nombres.</p>
+  <div class="vec-cuerpo">
+    <div id="pue-grafo" aria-label="Los conceptos que comparten los códices"></div>
+    <div id="pue-info"><p class="nota">Pulsa un concepto para ver dónde se explica.</p></div>
+  </div>
+  <div class="nota" id="pue-leyenda"></div>
+</section>
 
 <style>
   .grupo-c { border: 1px solid var(--borde); border-radius: 6px; padding: .6em .9em; margin: .6em 0; background: #fff; }
@@ -65,6 +84,15 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
   table.matriz th { background: var(--suave); font-weight: normal; color: var(--acento); }
   table.matriz td.diag { background: var(--papel); }
   table.matriz td.cero { color: #bbb; }
+  table.matriz td[data-par] { cursor: pointer; }
+  table.matriz td[data-par]:hover, table.matriz td.elegida { background: #fdf3e0; }
+  #puentes { margin: .4em 0 1.5em; }
+  #pue-grafo { height: 34em; border: 1px solid var(--borde); border-radius: 4px; background: var(--suave); }
+  #pue-info { font-size: .92em; max-height: 34em; overflow: auto; }
+  #pue-info h4 { margin: .2em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
+  #pue-info ul { padding-left: 1.1em; margin: .3em 0; }
+  #pue-todos { font: inherit; font-size: .9em; padding: .15em .7em; border: 1px solid var(--acento); border-radius: 12px;
+                                      background: #fff; color: var(--acento); cursor: pointer; }
   @media (max-width: 800px) { .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } }
 </style>
 <script src="cytoscape.min.js"></script>
@@ -81,7 +109,7 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
     const COLORES = ['#1d3a5f', '#8b1e1e', '#2e7d32', '#b8862b', '#6a4c93', '#00838f', '#c2185b', '#5d4037'];
     const clave = (l, id) => l + '|' + id;
-    let I = null;
+    let I = null, puentesVisto = false;
     const G = {nodo: {}, miembros: {}, req: {}, dep: {}, rel: {}};   // el grafo unido
 
     fetch('conceptos.json').then(r => r.json()).then(d => {
@@ -95,6 +123,7 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
         (I.rel[clave(a.l, a.id)] ||= []).push(b); (I.rel[clave(b.l, b.id)] ||= []).push(a);
       });
       construirGrafo();
+      if (puentesVisto) puentes();
       const p = new URLSearchParams(location.search);
       if (p.get('q')) { caja.value = p.get('q'); buscar(); }
       if (p.get('v') && G.miembros[p.get('v')]) verVecindario(p.get('v'), false);
@@ -161,6 +190,32 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
     salida.addEventListener('click', ev => { const n = ev.target.dataset.vecindario; if (n) verVecindario(n, true); });
 
     // ── el vecindario ──
+    const ESTILO = [
+      {selector: 'node', style: {'background-color': 'data(color)', 'border-color': 'data(borde)', 'border-width': 2, width: 18, height: 18,
+                                 label: 'data(nombre)', 'font-size': 11, 'font-family': 'Georgia, serif', 'text-wrap': 'wrap', 'text-max-width': 150,
+                                 'text-valign': 'bottom', 'text-margin-y': 4, color: '#222'}},
+      {selector: 'node[varios = 1]', style: {'border-width': 5, width: 24, height: 24}},
+      {selector: 'node[centro = 1]', style: {width: 32, height: 32, 'font-size': 13, 'font-weight': 'bold'}},
+      {selector: 'node[vecino = 1]', style: {opacity: .55, width: 12, height: 12, 'font-size': 9}},
+      {selector: 'node:selected', style: {'overlay-color': '#b8862b', 'overlay-opacity': .25}},
+      {selector: 'edge', style: {width: 1.6, 'line-color': '#8a94a6', 'target-arrow-color': '#8a94a6', 'target-arrow-shape': 'triangle',
+                                 'curve-style': 'bezier', 'arrow-scale': .9}},
+      {selector: 'edge[tipo = "recomendable"]', style: {'line-style': 'dashed', width: 1.1}},
+      {selector: 'edge[tipo = "relacionado"]', style: {'line-style': 'dotted', 'line-color': '#b8862b', 'target-arrow-shape': 'none', width: 2.2}}];
+    function nodoEl(m, extra) {
+      const ls = libros(m);
+      return {data: Object.assign({id: m, nombre: nombre(m) + (ls.length > 1 ? `\n(${ls.length} códices)` : ''), color: COLORES[ls[0] % COLORES.length],
+                                   borde: ls.length > 1 ? COLORES[ls[1] % COLORES.length] : '#fff', varios: ls.length > 1 ? 1 : 0}, extra || {})};
+    }
+    const leyendaLibros = ids => [...new Set(ids.flatMap(libros))].sort((a, b) => a - b)
+      .map(l => `<span class="muestra" style="background:${COLORES[l % COLORES.length]}"></span>${esc(I.libros[l].titulo)}`).join('');
+    function fichaNodo(n, botones) {
+      const req = Object.keys(G.req[n] || {}).length, dep = Object.keys(G.dep[n] || {}).length;
+      return `<div class="vec-info-c"><h4>${esc(nombre(n))}</h4>` +
+        `<ul>${G.miembros[n].map(c => `<li>${enlace(c)}<div class="desc nota">${esc(c.d)}</div></li>`).join('')}</ul>` +
+        `<div class="nota">Necesita ${req} · lo necesitan ${dep}${G.rel[n] ? ' · relacionados ' + G.rel[n].size : ''}</div>` + botones + '</div>';
+    }
+
     const MAX_NIVEL = 12;               // (conceptos por nivel, como mucho: los demás se cuentan)
     let cy = null, centro = null;
     function niveles(desde, tabla, hondo) {
@@ -191,35 +246,18 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
       });
       // (los relacionados, en la fila del centro, a un lado y a otro)
       rel.forEach((m, i) => { if (!pos[m]) pos[m] = {x: (i % 2 ? -1 : 1) * (Math.floor(i / 2) + 1) * ANCHO, y: 0}; });
-      const els = Object.keys(pos).map(m => {
-        const ls = libros(m);
-        return {data: {id: m, nombre: nombre(m) + (ls.length > 1 ? `\n(${ls.length} códices)` : ''), color: COLORES[ls[0] % COLORES.length],
-                       borde: ls.length > 1 ? COLORES[ls[1] % COLORES.length] : '#fff', varios: ls.length > 1 ? 1 : 0, centro: m === n ? 1 : 0},
-                position: pos[m]};
-      });
+      const els = Object.keys(pos).map(m => Object.assign(nodoEl(m, {centro: m === n ? 1 : 0}), {position: pos[m]}));
       Object.keys(pos).forEach(b => Object.entries(G.req[b] || {}).forEach(([a, rec]) => {
         if (pos[a]) els.push({data: {id: a + '>' + b, source: a, target: b, tipo: rec ? 'recomendable' : 'necesario'}});
       }));
       rel.forEach(m => els.push({data: {id: n + '~' + m, source: n, target: m, tipo: 'relacionado'}}));
       if (cy) cy.destroy();
-      cy = cytoscape({container: $('vec-grafo'), elements: els, layout: {name: 'preset'}, wheelSensitivity: .3,
-        style: [
-          {selector: 'node', style: {'background-color': 'data(color)', 'border-color': 'data(borde)', 'border-width': 2, width: 18, height: 18,
-                                     label: 'data(nombre)', 'font-size': 11, 'font-family': 'Georgia, serif', 'text-wrap': 'wrap', 'text-max-width': 150,
-                                     'text-valign': 'bottom', 'text-margin-y': 4, color: '#222'}},
-          {selector: 'node[varios = 1]', style: {'border-width': 5, width: 24, height: 24}},
-          {selector: 'node[centro = 1]', style: {width: 32, height: 32, 'font-size': 13, 'font-weight': 'bold'}},
-          {selector: 'node:selected', style: {'overlay-color': '#b8862b', 'overlay-opacity': .25}},
-          {selector: 'edge', style: {width: 1.6, 'line-color': '#8a94a6', 'target-arrow-color': '#8a94a6', 'target-arrow-shape': 'triangle',
-                                     'curve-style': 'bezier', 'arrow-scale': .9}},
-          {selector: 'edge[tipo = "recomendable"]', style: {'line-style': 'dashed', width: 1.1}},
-          {selector: 'edge[tipo = "relacionado"]', style: {'line-style': 'dotted', 'line-color': '#b8862b', 'target-arrow-shape': 'none', width: 2}}]});
+      cy = cytoscape({container: $('vec-grafo'), elements: els, layout: {name: 'preset'}, wheelSensitivity: .3, style: ESTILO});
       cy.fit(undefined, 30);
       cy.on('tap', 'node', e => info(e.target.id()));
       cy.on('dbltap', 'node', e => { if (e.target.id() !== centro) verVecindario(e.target.id(), false); });
       $('vec-titulo').textContent = 'Vecindario de «' + nombre(n) + '»';
-      const usados = [...new Set(Object.keys(pos).flatMap(libros))];
-      $('vec-leyenda').innerHTML = usados.map(l => `<span class="muestra" style="background:${COLORES[l % COLORES.length]}"></span>${esc(I.libros[l].titulo)}`).join('') +
+      $('vec-leyenda').innerHTML = leyendaLibros(Object.keys(pos)) +
         ' · Arriba, lo que necesita; abajo, lo que lo necesita (flecha: «necesita»; discontinua: recomendable; de puntos: relacionado). ' +
         'Un círculo con borde de otro color está en varios códices. Clic: sus datos; doble clic: centrar ahí.' +
         (ocultos.length ? ' No caben: ' + ocultos.join('; ') + '.' : '');
@@ -228,11 +266,7 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
       if (desplazar) $('vecindario').scrollIntoView({behavior: 'smooth', block: 'start'});
     }
     function info(n) {
-      const req = Object.keys(G.req[n] || {}).length, dep = Object.keys(G.dep[n] || {}).length;
-      $('vec-info').innerHTML = `<div class="vec-info-c"><h4>${esc(nombre(n))}</h4>` +
-        `<ul>${G.miembros[n].map(c => `<li>${enlace(c)}<div class="desc nota">${esc(c.d)}</div></li>`).join('')}</ul>` +
-        `<div class="nota">Necesita ${req} · lo necesitan ${dep}${G.rel[n] ? ' · relacionados ' + G.rel[n].size : ''}</div>` +
-        (n !== centro ? `<p><button type="button" data-centrar="${esc(n)}">Centrar aquí</button></p>` : '') + '</div>';
+      $('vec-info').innerHTML = fichaNodo(n, n !== centro ? `<p><button type="button" data-centrar="${esc(n)}">Centrar aquí</button></p>` : '');
     }
     $('vec-info').addEventListener('click', ev => { const n = ev.target.dataset.centrar; if (n) verVecindario(n, false); });
     ['vec-antes', 'vec-despues'].forEach(id => $(id).addEventListener('change', () => centro && verVecindario(centro, false)));
@@ -240,5 +274,65 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
       $('vecindario').hidden = true; centro = null;
       const u = new URL(location); u.searchParams.delete('v'); history.replaceState(null, '', u);
     };
+
+    // ── el mapa de los puentes: los conceptos que unen códices (los que explican varios y los relacionados entre
+    //    códices), con los requisitos que hay entre ellos; una casilla de la tabla lo reduce a esa pareja de códices ──
+    let cyP = null, par = null;
+    function puentes() {
+      if (!window.cytoscape || !I) return;
+      const quedan = new Set(), rels = [];
+      const enPar = ls => !par || ls.includes(par[0]) || ls.includes(par[1]);
+      Object.keys(G.miembros).forEach(n => {
+        const ls = libros(n);
+        if (ls.length > 1 && (!par || (ls.includes(par[0]) && ls.includes(par[1])))) quedan.add(n);
+      });
+      Object.entries(G.rel).forEach(([a, bs]) => bs.forEach(b => {
+        if (a >= b) return;
+        const la = libros(a), lb = libros(b);
+        if (la.every(l => lb.includes(l)) && lb.every(l => la.includes(l))) return;     // (en el mismo códice: no es un puente)
+        if (par && !((la.includes(par[0]) && lb.includes(par[1])) || (la.includes(par[1]) && lb.includes(par[0])))) return;
+        quedan.add(a); quedan.add(b); rels.push([a, b]);
+      }));
+      const puente = new Set(quedan);
+      if ($('pue-vecinos').checked) {
+        puente.forEach(n => [...Object.keys(G.req[n] || {}), ...Object.keys(G.dep[n] || {})].forEach(m => {
+          if (quedan.size < 400 && enPar(libros(m))) quedan.add(m);
+        }));
+      }
+      const els = [...quedan].map(n => nodoEl(n, {vecino: puente.has(n) ? 0 : 1}));
+      quedan.forEach(b => Object.entries(G.req[b] || {}).forEach(([a, rec]) => {
+        if (quedan.has(a)) els.push({data: {id: a + '>' + b, source: a, target: b, tipo: rec ? 'recomendable' : 'necesario'}});
+      }));
+      rels.forEach(([a, b]) => els.push({data: {id: a + '~' + b, source: a, target: b, tipo: 'relacionado'}}));
+      if (cyP) cyP.destroy();
+      // (las etiquetas, solo cuando se leen: al alejarse se esconden; con la rueda o los dedos se acerca)
+      cyP = cytoscape({container: $('pue-grafo'), elements: els, wheelSensitivity: .3,
+                       style: ESTILO.concat([{selector: 'node', style: {'min-zoomed-font-size': 6}}]),
+                       // (más separación cuanto más grande es el grafo: con pocos nodos, juntos y legibles)
+                       layout: {name: 'cose', animate: false, nodeRepulsion: () => quedan.size > 60 ? 40000 : 6000,
+                                idealEdgeLength: () => quedan.size > 60 ? 110 : 60, nodeOverlap: 30, componentSpacing: quedan.size > 60 ? 80 : 40,
+                                gravity: quedan.size > 60 ? .6 : 1.2, numIter: 2500, padding: 20}});
+      cyP.on('tap', 'node', e => {
+        const n = e.target.id();
+        $('pue-info').innerHTML = fichaNodo(n, `<p><button type="button" data-vecindario-p="${esc(n)}">Ver su vecindario</button></p>`);
+      });
+      cyP.on('dbltap', 'node', e => verVecindario(e.target.id(), true));
+      $('pue-titulo').textContent = par ? `Los puentes entre ${I.libros[par[0]].titulo} y ${I.libros[par[1]].titulo}` : 'El mapa de los puentes';
+      $('pue-todos').hidden = !par;
+      $('pue-leyenda').innerHTML = leyendaLibros([...quedan]) + ` · ${puente.size} conceptos puente` +
+        (quedan.size > puente.size ? ` y ${quedan.size - puente.size} vecinos (más pequeños)` : '') + '.';
+      document.querySelectorAll('table.matriz td.elegida').forEach(td => td.classList.remove('elegida'));
+      if (par) document.querySelectorAll(`table.matriz td[data-par="${par[0]},${par[1]}"], table.matriz td[data-par="${par[1]},${par[0]}"]`)
+        .forEach(td => td.classList.add('elegida'));
+    }
+    $('pue-info').addEventListener('click', ev => { const n = ev.target.dataset.vecindarioP; if (n) verVecindario(n, true); });
+    $('pue-vecinos').addEventListener('change', puentes);
+    $('pue-todos').onclick = () => { par = null; puentes(); };
+    document.querySelectorAll('table.matriz td[data-par]').forEach(td => td.addEventListener('click', () => {
+      par = td.dataset.par.split(',').map(Number); puentes();
+      $('puentes').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }));
+    // (se dibuja cuando se ve: el cálculo de la disposición tarda un poco y casi nadie llega abajo)
+    new IntersectionObserver((es, obs) => { if (es[0].isIntersecting) { obs.disconnect(); puentesVisto = true; puentes(); } }).observe($('puentes'));
   })();
 </script>
