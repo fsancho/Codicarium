@@ -6,5 +6,5 @@
 *.command text eol=lf
 
 # El commit del que sale cada zip de GitHub («Code → Download ZIP» o el enlace del portal): git archive cambia ahí
-# «$Format:%H$» por él, y «Mis códices» lo usa para convertir la carpeta descomprimida en un clon (biblioteca/aplicacion.jl)
+# «$Format:%H$» por él, y el Scriptorium lo usa para convertir la carpeta descomprimida en un clon (biblioteca/aplicacion.jl)
 biblioteca/version_descargada.txt export-subst

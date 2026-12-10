@@ -21,7 +21,7 @@ Desde el panel:
     MigracionLatex.editar(raiz, orden)       (empezar, confirmar, desconfirmar, opciones, excluir_latex, probar,
                                               importar, regenerar, cerrar_regeneracion, terminar, reabrir)
     MigracionLatex.apuntar_comprobacion(raiz, codigo)   (al acabar la tarea comprobar_paginas sin filtro)
-Crear el códice (el paso 2) es anterior a su panel: lo hace «Mis códices» (biblioteca/biblioteca.jl, «A partir de un
+Crear el códice (el paso 2) es anterior a su panel: lo hace el Scriptorium (biblioteca/biblioteca.jl, «A partir de un
 libro en LaTeX»), con `MigracionLatex.preparar(destino, origen)`.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
@@ -214,7 +214,7 @@ function estado(raiz; desfasadas = nothing, bandeja = nothing, git_cambios = not
     excl = String.(d("web", "excluir", String[]))
     excluida = any(x -> occursin(r"^LaTeX/\*{1,2}$", x), excl)
     paso("crear", "Crear el códice",
-         "El sistema y el esqueleto, sin ejemplos, en la carpeta de las fuentes («Mis códices» → «A partir de un libro en LaTeX» lo " *
+         "El sistema y el esqueleto, sin ejemplos, en la carpeta de las fuentes (el Scriptorium → «A partir de un libro en LaTeX» lo " *
          "hace todo). Las fuentes no se publican.",
          [ok(!isempty(strip(string(d("libro", "titulo")))) && !isempty(strip(string(d("libro", "autor")))),
              "Título y autor: $(d("libro", "titulo")) · $(d("libro", "autor"))", "Faltan el título o el autor (Configuración)."),
@@ -482,7 +482,7 @@ end
 """
     preparar(destino, origen) -> String
 
-Para «Mis códices», tras crear un códice nuevo (sin ejemplos) a partir de un libro en LaTeX: COPIA la carpeta `origen`
+Para el Scriptorium, tras crear un códice nuevo (sin ejemplos) a partir de un libro en LaTeX: COPIA la carpeta `origen`
 (las fuentes; nunca se mueven ni se cambian) a `destino/LaTeX/`, la excluye de la web, empieza el registro de la migración
 y lo guarda todo en git como «las fuentes, tal cual». Devuelve el documento principal.
 """

@@ -275,12 +275,12 @@
     const rotulo = document.createElement('div');
     rotulo.className = 'panel-libro';
     rotulo.title = 'El códice que mantiene este panel (libro.toml)';
-    // (si el panel lo ha abierto «Mis códices», la vuelta a la lista de códices)
+    // (si el panel lo ha abierto el Scriptorium, la vuelta a la lista de códices)
     if (libro.biblioteca) {
       const v = document.createElement('a');
       v.href = libro.biblioteca;
       v.className = 'volver';
-      v.textContent = '← Mis códices';
+      v.textContent = '← Scriptorium';
       v.title = 'La lista de tus códices';
       rotulo.append(v);
       est.textContent += `.panel-libro a.volver { margin-right: .9em; color: #1d3a5f; text-decoration: none; letter-spacing: 0;

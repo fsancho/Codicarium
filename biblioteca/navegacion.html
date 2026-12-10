@@ -1,0 +1,29 @@
+<!-- LA BARRA DE NAVEGACIÓN del Scriptorium («Mis códices»), la misma en todas sus páginas: biblioteca.jl la pone en el sitio de
+     la marca NAVEGACION:pagina de cada página (pagina = inicio, mantenimiento, comun o conceptos), marca la pestaña de esa página y rellena
+     sistema y commit (entre llaves dobles; también en el resto de la página, p. ej. su title). Una página nueva: su pestaña aquí y su ruta en atender() de biblioteca.jl. -->
+<style>
+  .nav { background: #fff; border-bottom: 1px solid #d5dae2; padding: 0 1.2em; display: flex; align-items: flex-end; gap: 1.2em;
+         flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
+  .nav .marca { padding: .6em 0 .55em; margin-right: .6em; text-decoration: none; display: flex; align-items: baseline; gap: .6em; }
+  .nav .marca b { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.45em; color: #1d3a5f; }
+  .nav .marca span { font-size: .78em; color: #888; }
+  .nav .pestanas { display: flex; gap: .2em; flex-wrap: wrap; }
+  .nav .pestanas a { font-family: Palatino, Georgia, serif; font-size: .95em; color: #1d3a5f; text-decoration: none;
+                     padding: .55em 1em .5em; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;
+                     margin-bottom: -1px; }
+  .nav .pestanas a:hover { background: #eef2f7; }
+  .nav .pestanas a.activa { background: #fafbfc; border-color: #d5dae2; color: #333; }
+  .titulo-pagina { display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; margin: .2em 0 .8em; }
+  .titulo-pagina h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.6em; color: #1d3a5f; }
+  .titulo-pagina .que { font-size: .88em; color: #777; }
+  .titulo-pagina .acciones-pagina { margin-left: auto; display: flex; gap: .6em; flex-wrap: wrap; }
+</style>
+<header class="nav">
+  <a class="marca" href="/" title="Inicio"><b>Scriptorium</b><span>{{sistema}} · {{commit}}</span></a>
+  <nav class="pestanas">
+    <a href="/" data-pagina="inicio" title="Tus códices: abrir el panel de cada uno, crear uno nuevo o añadir uno que ya tienes">Inicio</a>
+    <a href="/todos" data-pagina="mantenimiento" title="Todos los códices a la vez: su estado, ponerlos al día, guardarlos y publicarlos, traer sus arreglos al sistema y propagarlo">Mantenimiento</a>
+    <a href="/comun" data-pagina="comun" title="El portal de los códices, los enlaces entre ellos y las referencias que comparten">Portal y referencias</a>
+    <a href="/conceptos" data-pagina="conceptos" title="Qué conceptos comparten los códices: el mapa de conceptos común">Conceptos comunes</a>
+  </nav>
+</header>

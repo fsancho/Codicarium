@@ -470,7 +470,7 @@ function siguientePaso() {
   });
 }
 $('poner-al-dia').onclick = () => { AL_DIA.seguir = false; AL_DIA.bienvenida = false; abrirAlDia(); };
-// Un códice RECIÉN CREADO («Mis códices» abre su panel con ?primera=1): lo que se deriva solo se hace ya, sin preguntar, para
+// Un códice RECIÉN CREADO (el Scriptorium abre su panel con ?primera=1): lo que se deriva solo se hace ya, sin preguntar, para
 // que el códice empiece al día (lo que usa un modelo de lenguaje, no: va sin marcar, como siempre)
 if (new URLSearchParams(location.search).has('primera')) {
   history.replaceState(null, '', location.pathname);

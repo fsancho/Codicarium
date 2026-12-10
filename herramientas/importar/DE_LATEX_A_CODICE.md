@@ -9,7 +9,7 @@ autor: qué hacer con el código, qué imágenes son suyas, qué conceptos acept
 visto bueno antes de pasar al siguiente.
 
 **Desde la web, paso a paso.** Este camino es también un proceso guiado.
-1. En «Mis códices», «＋ Crear un códice nuevo» con «A partir de un libro en LaTeX». Eso hace los pasos 1 y 2: crea el
+1. En el Scriptorium, «＋ Crear un códice nuevo» con «A partir de un libro en LaTeX». Eso hace los pasos 1 y 2: crea el
    códice, copia las fuentes a `LaTeX/` y las guarda en git.
 2. En su panel, «Herramientas» → «Migración desde LaTeX». Allí están todos los pasos de esta guía, cada uno con su
    estado y sus botones: probar, importar, regenerar, comprobar las páginas y los enlaces a cada página del panel.

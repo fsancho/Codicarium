@@ -13,7 +13,7 @@ Escribe portal/web/ (no va a git: se rehace entera), que es lo que se publica (l
     (portal/cabecera/cabecera.jpg) y las capturas de pantalla (portal/capturas/);
   · conceptos.json, el ÍNDICE DE CONCEPTOS de todos los libros del portal: los de sus mapas (nombre, alias, capítulo,
     dirección de su sección y el principio de su descripción) y los ENLACES entre libros que el autor ha decidido en
-    portal/conceptos_comunes.json («mismo» y «relacionado»; página «Conceptos entre códices» de «Mis códices»). Lo usan
+    portal/conceptos_comunes.json («mismo» y «relacionado»; página «Conceptos comunes» del Scriptorium). Lo usan
     la pestaña Index rerum (buscar un concepto en todos los códices) y cada códice, que se trae los suyos con la tarea
     «Traer los enlaces a otros códices» (herramientas/mapa/otros_codices.jl) para enseñarlos en su mapa.
 

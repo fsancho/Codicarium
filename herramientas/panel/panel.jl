@@ -20,7 +20,7 @@ Usa el entorno del servidor del códice (Julia/Servidor: HTTP y JSON).
 for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
 import Pkg
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
-# Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera de «Mis códices» (biblioteca/esperando.html) para
+# Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera del Scriptorium (biblioteca/esperando.html) para
 # decir qué está haciendo el panel mientras arranca (la primera vez, Julia compila todo y tarda)
 paso_arranque(texto) = (println("· ", texto); flush(stdout))
 paso_arranque("Preparando el entorno de Julia del panel…")
@@ -894,7 +894,7 @@ function atender(req::HTTP.Request)
         # (la barra lleva el título del códice, de libro.toml: con varios códices, se sabe en cuál está cada panel)
         if occursin("\"__LIBRO__\"", js)
             conf = configuracion_libro(RAIZ)
-            # (y, si lo ha abierto «Mis códices» —biblioteca/biblioteca.jl, en el repositorio del sistema—, la vuelta a ella)
+            # (y, si lo ha abierto el Scriptorium —biblioteca/biblioteca.jl, en el repositorio del sistema—, la vuelta a ella)
             biblioteca = get(ENV, "BIBLIOTECA_URL", "")
             occursin(r"^http://127\.0\.0\.1:\d+/$", biblioteca) || (biblioteca = "")
             js = replace(js, "\"__LIBRO__\"" => JSON.json(Dict("titulo" => string(dato(conf, "libro", "titulo")),
@@ -903,7 +903,7 @@ function atender(req::HTTP.Request)
         end
         return HTTP.Response(200, ["Content-Type" => "text/javascript; charset=utf-8", "Cache-Control" => "no-store"], js)
     elseif ruta == "/quien"                          # de qué libro es este panel (para que otro panel del mismo códice lo encuentre)
-        # (y su proceso: «Mis códices» lo usa para CERRAR el panel, que no se para al cerrar su pestaña)
+        # (y su proceso: el Scriptorium lo usa para CERRAR el panel, que no se para al cerrar su pestaña)
         return json(Dict("libro" => ID_LIBRO, "titulo" => string(dato(configuracion_libro(RAIZ), "libro", "titulo")),
                          "pid" => getpid()))
     elseif startswith(ruta, "/libro")                # el códice, en solo lectura (mapa y cursos de los itinerarios)
@@ -1089,7 +1089,7 @@ end
 println("Panel de mantenimiento del códice en http://127.0.0.1:$PUERTO  (Ctrl+C para cerrarlo)")
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 # (la primera respuesta, aquí mismo: la primera vez, Julia compila todo lo que atiende una petición, y así no la paga
-#  la primera página que se abre ni «Mis códices», que pregunta /quien con poca paciencia y lo daría por no arrancado)
+#  la primera página que se abre ni el Scriptorium, que pregunta /quien con poca paciencia y lo daría por no arrancado)
 paso_arranque("Preparando la primera respuesta del panel…")
 try
     HTTP.get("http://127.0.0.1:$PUERTO/quien"; readtimeout = 300, retry = false)

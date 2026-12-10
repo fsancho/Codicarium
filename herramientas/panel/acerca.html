@@ -77,7 +77,7 @@ api('acerca').then(r => {
     fila('Julia', esc(r.julia)) + fila('Panel', `puerto ${esc(r.puerto)}`);
   $('version-nota').textContent = r.repositorio_del_sistema
     ? 'Este es el repositorio del propio sistema (con su códice de ejemplo): la versión es su último commit.'
-    : 'La versión es el commit del repositorio del sistema del que este códice recibió lo último («Mis códices» → «Poner al día el sistema»).';
+    : 'La versión es el commit del repositorio del sistema del que este códice recibió lo último (Scriptorium → «Poner al día el sistema»).';
 });
 </script>
 </body>

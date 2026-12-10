@@ -61,7 +61,7 @@
     <p class="consejo" id="consejo"></p>
     <details><summary>Detalles (la salida del panel)</summary><pre id="salida">(todavía nada)</pre></details>
   </div>
-  <p style="font-size:.85em;color:#777;text-align:center">Esta pestaña se convertirá en el panel en cuanto esté listo. <a href="/">← Mis códices</a></p>
+  <p style="font-size:.85em;color:#777;text-align:center">Esta pestaña se convertirá en el panel en cuanto esté listo. <a href="/">← Scriptorium</a></p>
 </main>
 <script>
 const CLAVE = '__CLAVE__';
@@ -92,7 +92,7 @@ const CONSEJOS = [
   'Pasa el ratón (o el tabulador) por los iconos de la barra del panel para ver qué es cada zona.',
   'Con <b>Ver ●</b> arrancas el servidor del códice y lo ves como el lector, con los bloques de código ejecutándose.',
   '<b>Guardar versión…</b> hace una copia de todo el códice tal como está, a la que puedes volver desde el historial.',
-  'Cerrar la pestaña del panel no lo para: se cierra desde <b>Mis códices</b>.',
+  'Cerrar la pestaña del panel no lo para: se cierra desde el <b>Scriptorium</b>.',
   '¿No sabes qué puede llevar un capítulo? El códice de ejemplo tiene un apéndice, <b>Muestrario</b>, con un ejemplo de cada cosa.',
 ];
 let consejo = Math.floor(Math.random() * CONSEJOS.length);
@@ -132,7 +132,7 @@ function pintar(r) {
   const quieto = Math.round((Date.now() - desdeCambio) / 1000);
   $('calma').hidden = !(r.estado === 'arrancando' && quieto > 25);
   $('calma').textContent = quieto > 180
-    ? `Lleva ${quieto} s sin escribir nada. Puede seguir compilando, pero si no avanza, mira los detalles o vuelve a «Mis códices» y ciérralo.`
+    ? `Lleva ${quieto} s sin escribir nada. Puede seguir compilando, pero si no avanza, mira los detalles o vuelve al Scriptorium y ciérralo.`
     : `Sigue trabajando (lleva ${quieto} s compilando sin escribir nada: es normal la primera vez).`;
 }
 
@@ -152,18 +152,18 @@ function consultar() {
       terminado = true;
       $('titulo').textContent = 'El panel no ha podido arrancar';
       $('error').hidden = false;
-      $('error').textContent = 'Julia ha terminado con un error. Su salida está en los detalles; vuelve a «Mis códices» para intentarlo de nuevo.';
+      $('error').textContent = 'Julia ha terminado con un error. Su salida está en los detalles; vuelve al Scriptorium para intentarlo de nuevo.';
       document.querySelector('details').open = true;
       return;
     }
     if (r.estado === 'parado' && ++sinArrancar > 15) {
       terminado = true;
       $('error').hidden = false;
-      $('error').textContent = 'El panel no está arrancando. Vuelve a «Mis códices» y pulsa «Abrir el panel».';
+      $('error').textContent = 'El panel no está arrancando. Vuelve al Scriptorium y pulsa «Abrir el panel».';
       return;
     }
     setTimeout(consultar, 800);
-  }).catch(e => { $('ultima').textContent = 'No se puede consultar «Mis códices»: ' + e.message; setTimeout(consultar, 2000); });
+  }).catch(e => { $('ultima').textContent = 'No se puede consultar el Scriptorium: ' + e.message; setTimeout(consultar, 2000); });
 }
 consultar();
 </script>

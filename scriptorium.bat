@@ -1,5 +1,5 @@
 @echo off
-rem MIS CODICES: doble clic para abrir la biblioteca en el navegador (biblioteca/biblioteca.jl).
+rem SCRIPTORIUM: doble clic para abrir la biblioteca en el navegador (biblioteca/biblioteca.jl).
 rem Para cerrarla (y los paneles que se hayan abierto desde ella), cierra esta ventana.
 rem Si faltan Julia o git, ofrece instalarlos (con winget, el instalador de Windows) y sigue sin cerrar la ventana.
 rem (BIBLIOTECA_SOLO_COMPROBAR=1: solo dice donde estan Julia y git, sin abrir nada; para probar este fichero)
@@ -41,7 +41,7 @@ if "%BIBLIOTECA_SOLO_COMPROBAR%"=="1" (
   echo git: %GIT%
   exit /b 0
 )
-echo Abriendo "Mis codices"... (la primera vez prepara lo que necesita: puede tardar unos minutos)
+echo Abriendo el Scriptorium... (la primera vez prepara lo que necesita: puede tardar unos minutos)
 "%JULIA%" --startup-file=no biblioteca\biblioteca.jl
 if errorlevel 1 pause
 exit /b 0

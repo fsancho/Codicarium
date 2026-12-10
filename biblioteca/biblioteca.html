@@ -4,17 +4,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mis códices</title>
+<title>Scriptorium</title>
 <style>
-  /* MIS CÓDICES (biblioteca.jl; PLAN.md §3, fase 1): los códices de este ordenador, crear uno nuevo y abrir el panel de cada uno. */
+  /* SCRIPTORIUM, su página de inicio (biblioteca.jl; PLAN.md §3, fase 1): los códices de este ordenador, crear uno nuevo y abrir el panel de cada uno. */
   :root { --acento: #1d3a5f; --acento-claro: #eef2f7; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
           --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fafbfc; color: #333; }
-  header { background: #fff; border-bottom: 1px solid #ddd; padding: .8em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
-  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.6em; font-weight: normal; color: var(--acento); }
-  header .sistema { color: var(--gris); font-size: .85em; }
-  main { padding: 1.2em; max-width: 1100px; margin: 0 auto; }
+  main { padding: 1.2em; max-width: 1250px; margin: 0 auto; }
   h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.2em 0 .5em; }
   .nota { font-size: .85em; color: var(--gris); }
   code { font-family: Consolas, monospace; font-size: .88em; background: #f0f2f5; padding: 0 .25em; border-radius: 3px; word-break: break-all; }
@@ -65,18 +62,16 @@
 </style>
 </head>
 <body>
-<header>
-  <h1>Mis códices</h1>
-  <span class="sistema" id="sistema"></span>
-  <div class="barra" style="margin-left:auto">
-    <button id="b-crear">＋ Crear un códice nuevo</button>
-    <button class="sec" id="b-anadir">Añadir un códice que ya tengo</button>
-    <a class="boton sec" href="/todos" title="El estado de todos tus códices (sistema, git, piezas desfasadas) y propagar el sistema a todos a la vez">Todos los códices</a>
-    <a class="boton sec" href="/comun" title="El portal, los enlaces a otros códices y las referencias que comparten tus códices">Lo común</a>
-    <a class="boton sec" href="/conceptos" title="Los conceptos que comparten tus códices: el primer paso del mapa de conceptos común">Conceptos entre códices</a>
-  </div>
-</header>
+<!--NAVEGACION:inicio-->
 <main>
+  <div class="titulo-pagina">
+    <h1>Tus códices</h1>
+    <span class="que">Abrir el panel de cada uno, verlo, leerlo con el código en marcha…</span>
+    <div class="acciones-pagina">
+      <button id="b-crear">＋ Crear un códice nuevo</button>
+      <button class="sec" id="b-anadir">Añadir un códice que ya tengo</button>
+    </div>
+  </div>
   <section class="caja" id="f-crear" hidden>
     <h2>Un códice nuevo</h2>
     <p class="nota">Se crea en una carpeta de tu ordenador con todo lo necesario: la portada, un primer capítulo para empezar a
@@ -130,7 +125,6 @@ function aviso(dónde, tipo, html) { $(dónde).innerHTML = html ? `<div class="a
 function cargar() {
   return api('/api/libros').then(d => {
     datos = d;
-    $('#sistema').textContent = `${d.sistema}${d.commit ? ' · ' + d.commit : ''}`;
     pintar();
     for (const l of d.libros) {
       if (l.existe && !(l.id in sistemas)) { sistemas[l.id] = null; pedirSistema(l.id); }
@@ -346,8 +340,8 @@ function mirarAplicacion() {
     $('#b-app').onclick = () => {
       $('#b-app').disabled = true;
       api('/api/aplicacion', {}).then(r => aviso('#aplicacion', 'ok', r.ya ? 'La aplicación ya estaba al día.' :
-        `Aplicación al día (${esc(r.antes)} → ${esc(r.commit)}). Para usarla, <b>cierra la ventana negra de «Mis códices» y ` +
-        `vuelve a abrirla</b> (doble clic en <code>codicarium.bat</code>, o <code>codicarium.sh</code>); después, pon al día ` +
+        `Aplicación al día (${esc(r.antes)} → ${esc(r.commit)}). Para usarla, <b>cierra la ventana negra del Scriptorium y ` +
+        `vuelve a abrirla</b> (doble clic en <code>scriptorium.bat</code>, o <code>scriptorium.sh</code>); después, pon al día ` +
         `el sistema de cada códice con su botón.`))
         .catch(e => { aviso('#aplicacion', 'error', esc(e.message)); });
     };

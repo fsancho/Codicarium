@@ -18,7 +18,7 @@ reciben todos los códices que lo usan.
 
 | Qué | Dónde |
 |---|---|
-| La APLICACIÓN del autor, «Mis códices» (no se propaga: es la puerta de entrada) | `biblioteca/`, `codicarium.bat`, `codicarium.sh` |
+| La APLICACIÓN del autor, el Scriptorium (no se propaga: es la puerta de entrada) | `biblioteca/`, `scriptorium.bat`, `scriptorium.sh` |
 | El PORTAL de códices (no se propaga): la lista de fichas (`portal/libros.toml`), las páginas (el marco, `portal/plantilla.html`; el contenido de cada pestaña, `portal/paginas/`; su lista, `portal/paginas.toml`: todo se edita a mano) y su generador | `portal/` (`julia --project=Julia/Servidor portal/generar.jl`; lo publica la acción «Portal» en https://codicarium.eu/) |
 | El SISTEMA (lo que se propaga a los códices) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
 | Las convenciones de un códice hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
@@ -31,9 +31,9 @@ reciben todos los códices que lo usan.
 El códice de ejemplo es el banco de pruebas: el panel, el servidor y las herramientas suponen un códice en la raíz, así
 que un cambio del sistema se prueba aquí antes de llevarlo a los códices.
 
-## Para un autor: «Mis códices»
+## Para un autor: el Scriptorium
 
-Doble clic en `codicarium.bat` (Windows; `codicarium.sh` en Mac y Linux) abre en el navegador la lista de tus códices:
+Doble clic en `scriptorium.bat` (Windows; `scriptorium.sh` en Mac y Linux) abre en el navegador la lista de tus códices:
 crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code.
 Mientras arranca un panel (la primera vez, minutos: Julia descarga y compila), su pestaña enseña qué está haciendo
 (`biblioteca/esperando.html`: los pasos que anuncia el panel, lo que hace Pkg dentro de cada uno, el tiempo y consejos)
@@ -47,7 +47,7 @@ servidor propio).
 
     git clone https://github.com/fsancho/Codicarium      (o «Code → Download ZIP» en GitHub)
 
-Para un autor basta el ZIP (el portal lo enlaza): la primera vez, «Mis códices» convierte la carpeta descomprimida en un
+Para un autor basta el ZIP (el portal lo enlaza): la primera vez, el Scriptorium convierte la carpeta descomprimida en un
 clon del repositorio sin tocar sus ficheros (`biblioteca/aplicacion.jl`; el commit del zip lo escribe GitHub en
 `biblioteca/version_descargada.txt`, `export-subst` de `.gitattributes`; sin conexión, un commit local). Después avisa de
 las versiones nuevas y las trae con un botón («Poner al día la aplicación»), solo si no se pierde nada: en el repositorio

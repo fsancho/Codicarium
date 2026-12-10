@@ -1,7 +1,7 @@
 #=
-biblioteca.jl — «MIS CÓDICES»: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
+biblioteca.jl — EL SCRIPTORIUM: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
 
-    codicarium.bat (doble clic, en la raíz del repositorio del sistema; codicarium.sh en Mac y Linux)      o      julia biblioteca/biblioteca.jl
+    scriptorium.bat (doble clic, en la raíz del repositorio del sistema; scriptorium.sh en Mac y Linux)      o      julia biblioteca/biblioteca.jl
 
 Una página local con los códices de este ordenador: abrir el panel de cada uno, ver el códice, crear uno nuevo con un
 formulario (nuevo_libro.jl por dentro), añadir uno que ya existe y poner al día su sistema (actualizar_sistema.jl). Es
@@ -18,7 +18,7 @@ biblioteca solo lo arranca (sin abrir otra ventana del navegador) y lo encuentra
 El registro de los códices (qué carpetas son códices de este autor) es PERSONAL: ~/.libros-vivos/biblioteca.json, fuera de
 git. Quitar un códice de la lista no borra nada.
 
-La página «Conceptos entre códices» (/conceptos, conceptos.html) prepara el mapa de conceptos COMÚN a los códices:
+La página «Conceptos comunes» (/conceptos, conceptos.html) prepara el mapa de conceptos COMÚN a los códices:
 incluir un códice, buscar los conceptos que coinciden con los de los demás, proponer con un modelo de lenguaje (el del
 llm.toml del códice que se elija) y decidir. El motor y el registro están en portal/ (conceptos_comunes.jl y .json).
 
@@ -39,7 +39,7 @@ using HTTP, JSON, Random, Dates, Sockets, Unicode, TOML
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "nuevo_libro.jl"))           # (trae Comun y SistemaLibro)
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
 using .Comun, .SistemaLibro
-include(joinpath(RAIZ, "portal", "conceptos_comunes.jl"))                        # (el motor de «Conceptos entre códices»)
+include(joinpath(RAIZ, "portal", "conceptos_comunes.jl"))                        # (el motor de «Conceptos comunes»)
 
 const PUERTOS = 8090:8099
 const PUERTOS_PANEL = 8200:8219                       # (los del panel de cada códice: panel.jl)
@@ -133,7 +133,7 @@ function cerrar_panel(id)
     for _ in 1:2                                       # (el que siga abierto: lo arrancara la biblioteca o no)
         p = get(paneles_abiertos(), id, nothing)
         p === nothing && return Dict("ok" => true)
-        p.pid == 0 && error("Este panel no se puede cerrar desde aquí (su sistema es anterior a «Mis códices»: ponlo al día). " *
+        p.pid == 0 && error("Este panel no se puede cerrar desde aquí (su sistema es anterior al Scriptorium: ponlo al día). " *
                             "Ciérralo en su ventana de la terminal.")
         es_julia(p.pid) || error("El proceso de ese panel no es de Julia: no se cierra.")
         matar(p.pid)
@@ -461,7 +461,7 @@ function ver(ruta_peticion)
     return HTTP.Response(200, ["Content-Type" => TIPOS[ext], "Cache-Control" => "no-store"], read(f))
 end
 
-# ── Conceptos entre códices (conceptos.html; el motor, portal/conceptos_comunes.jl) ─────────────────────────────────
+# ── Conceptos comunes (conceptos.html; el motor, portal/conceptos_comunes.jl) ─────────────────────────────────
 const CC = ConceptosComunes
 const PROPUESTA = Dict{String, Any}("activa" => false, "lineas" => String[], "error" => "", "parar" => Ref(false))
 
@@ -552,7 +552,7 @@ function conceptos_accion(d)
     return Dict("ok" => true)
 end
 
-# ── Todos los códices (todos.html): el estado de cada uno y propagar el sistema a todos ─────────────────────────────
+# ── Mantenimiento (todos.html): el estado de cada uno y propagar el sistema a todos ─────────────────────────────
 # Lo que recorre TODOS los códices de este ordenador vive aquí (PLAN.md, §3, fase 5); lo que hace en cada uno es de su
 # sistema: actualizar_sistema.jl y, para sus piezas, herramientas/panel/poner_al_dia.jl (que le pregunta a SU panel).
 # Un trabajo a la vez, en segundo plano; la página lee sus líneas.
@@ -890,7 +890,7 @@ function todos_accion(d)
     error("acción desconocida: $accion")
 end
 
-# ── Lo común a los códices (comun.html): el portal, los enlaces a otros códices y las referencias compartidas ──────
+# ── Portal y referencias (comun.html): el portal, los enlaces a otros códices y las referencias compartidas ──────
 const PORTAL_WEB = joinpath(RAIZ, "portal", "web")
 
 "Las fichas de portal/libros.toml y, de cada códice de la lista con web, si está en el portal."
@@ -1038,6 +1038,18 @@ end
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
 
+"""La barra de navegación común (navegacion.html) en el sitio de la marca `<!--NAVEGACION:pagina-->` de una página, con
+su pestaña marcada; las páginas sin marca (esperando.html) quedan como están."""
+function navegacion(html)
+    m = match(r"<!--NAVEGACION:(\w+)-->", html)
+    m === nothing && return html
+    nav = read(joinpath(@__DIR__, "navegacion.html"), String)
+    nav = replace(nav, r"^<!--.*?-->\s*"s => "")                       # (su comentario de cabecera no viaja)
+    nav = replace(nav, "data-pagina=\"$(m[1])\"" => "data-pagina=\"$(m[1])\" class=\"activa\" aria-current=\"page\"")
+    # (el nombre del sistema, de sistema.toml: nunca escrito en las páginas)
+    return replace(replace(html, m.match => nav), "{{sistema}}" => nombre_sistema(RAIZ), "{{commit}}" => commit_de(RAIZ))
+end
+
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
     ruta = String(first(split(req.target, '?')))
@@ -1045,7 +1057,7 @@ function atender(req::HTTP.Request)
         # (/esperando: la página que se ve mientras arranca el panel de un códice, en vez de una pestaña en blanco)
         pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" :
                  ruta == "/todos" ? "todos.html" : ruta == "/comun" ? "comun.html" : "biblioteca.html"
-        html = replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE)
+        html = navegacion(replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE))
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif ruta == "/quien"
         return json(Dict("biblioteca" => RAIZ))
@@ -1100,7 +1112,7 @@ end
 # ¿Ya está abierta? Entonces solo se abre en el navegador
 const YA = findfirst(p -> !puerto_libre(p) && get(something(preguntar(p, "/quien"), Dict()), "biblioteca", "") == RAIZ, collect(PUERTOS))
 if YA !== nothing
-    println("«Mis códices» ya estaba abierta (en otra ventana, o arrancada sin ventana): la abro en el navegador,")
+    println("El Scriptorium ya estaba abierto (en otra ventana, o arrancado sin ventana): lo abro en el navegador,")
     println("http://127.0.0.1:$(PUERTOS[YA])/ . Para cerrarla, cierra la ventana donde se arrancó.")
     abrir_navegador("http://127.0.0.1:$(PUERTOS[YA])/")
     isinteractive() || sleep(6)          # (que se pueda leer antes de que se cierre esta ventana)
@@ -1111,7 +1123,7 @@ const PUERTO = let i = findfirst(puerto_libre, collect(PUERTOS)); i === nothing 
 # (los paneles arrancados desde aquí se cierran con la biblioteca)
 atexit(() -> foreach(a -> process_running(a.proceso) && matar(getpid(a.proceso)), values(ARRANCADOS)))
 
-println("«Mis códices» en http://127.0.0.1:$PUERTO/   (para cerrarla, cierra esta ventana o pulsa Ctrl+C)")
+println("Scriptorium en http://127.0.0.1:$PUERTO/   (para cerrarlo, cierra esta ventana o pulsa Ctrl+C)")
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 abrir_navegador("http://127.0.0.1:$PUERTO/")
 if !isinteractive()

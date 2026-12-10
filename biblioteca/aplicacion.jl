@@ -1,8 +1,8 @@
 #=
-aplicacion.jl — LA APLICACIÓN DESCARGADA EN UN ZIP Y SU PUESTA AL DÍA («Mis códices»; PLAN.md §3, fase 3)
+aplicacion.jl — LA APLICACIÓN DESCARGADA EN UN ZIP Y SU PUESTA AL DÍA (el Scriptorium; PLAN.md §3, fase 3)
 
 Un autor no tiene por qué saber clonar un repositorio: descarga la aplicación en un zip (el portal enlaza el de la rama
-principal, <repositorio>/archive/refs/heads/main.zip), lo descomprime y abre codicarium.bat (o .sh). Pero la aplicación
+principal, <repositorio>/archive/refs/heads/main.zip), lo descomprime y abre scriptorium.bat (o .sh). Pero la aplicación
 necesita git (qué ficheros son del sistema, `git ls-files`; las versiones de cada códice) y el zip no trae la carpeta .git.
 Así que, la primera vez, `preparar` convierte la carpeta descomprimida en un clon del repositorio, SIN TOCAR sus ficheros:
 
@@ -27,7 +27,7 @@ function git(raiz, args...; salida = false)
     p = run(pipeline(Cmd(`git -C $raiz $(collect(args))`; ignorestatus = true); stdout = b, stderr = salida ? b : devnull))
     return p.exitcode == 0, strip(String(take!(b)))
 end
-const IDENTIDAD = ["-c", "user.name=Mis códices", "-c", "user.email=aplicacion@codice.local"]
+const IDENTIDAD = ["-c", "user.name=Scriptorium", "-c", "user.email=aplicacion@codice.local"]
 
 repositorio(raiz) = try
     string(get(get(TOML.parsefile(joinpath(raiz, "sistema.toml")), "portal", Dict()), "repositorio", ""))

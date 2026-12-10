@@ -7,7 +7,7 @@ poner_al_dia.jl — «⟳ Poner al día» sin abrir el panel: rehace lo desfasad
     … --llm        también los pasos que usan un modelo de lenguaje (sin él, se dicen y se saltan, como en el panel,
                    que los propone desmarcados)
     … --json       el plan (con --ver) o lo que queda al acabar, en una línea «JSON: {…}» (pasos, a_mano,
-                   para_el_autor), para otro programa («Mis códices»)
+                   para_el_autor), para otro programa (el Scriptorium)
 
 No calcula nada por su cuenta: se lo pide al PANEL DEL CÓDICE (el que esté abierto o, si no hay ninguno, uno que arranca
 sin navegador y cierra al acabar), que es quien sabe qué está desfasado (reglas.jl: /api/plan_al_dia) y quien ejecuta

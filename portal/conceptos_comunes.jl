@@ -1,6 +1,6 @@
 #=
 portal/conceptos_comunes.jl — LOS CONCEPTOS QUE COMPARTEN LOS CÓDICES: el primer paso del mapa de conceptos entre
-libros (PLAN.md §3). Es el MOTOR de la página «Conceptos entre códices» de «Mis códices» (biblioteca/conceptos.html),
+libros (PLAN.md §3). Es el MOTOR de la página «Conceptos comunes» del Scriptorium (biblioteca/conceptos.html),
 que es donde se usa; también se puede usar desde la terminal:
 
     julia --project=Julia/Servidor portal/conceptos_comunes.jl                 (vuelve a buscar con los mapas de ahora)
@@ -346,7 +346,7 @@ function proponer(modelo, nombre; lote = 8, parar = Ref(false), avisar = println
 end
 
 # ── Desde la terminal ───────────────────────────────────────────────────────────────────────────────────────────────
-"Las carpetas de los códices de este ordenador (las de «Mis códices»: ~/.libros-vivos/biblioteca.json)."
+"Las carpetas de los códices de este ordenador (las del Scriptorium: ~/.libros-vivos/biblioteca.json)."
 function carpetas_registradas()
     f = joinpath(homedir(), ".libros-vivos", "biblioteca.json")
     isfile(f) || return String[]
