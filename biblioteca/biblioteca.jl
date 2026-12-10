@@ -18,6 +18,10 @@ biblioteca solo lo arranca (sin abrir otra ventana del navegador) y lo encuentra
 El registro de los códices (qué carpetas son códices de este autor) es PERSONAL: ~/.libros-vivos/biblioteca.json, fuera de
 git. Quitar un códice de la lista no borra nada.
 
+La página «Conceptos entre códices» (/conceptos, conceptos.html) prepara el mapa de conceptos COMÚN a los códices:
+incluir un códice, buscar los conceptos que coinciden con los de los demás, proponer con un modelo de lenguaje (el del
+llm.toml del códice que se elija) y decidir. El motor y el registro están en portal/ (conceptos_comunes.jl y .json).
+
 Seguridad, como el panel: solo escucha en 127.0.0.1, solo acepta peticiones dirigidas a esa dirección, cada petición a la
 API lleva una clave aleatoria que solo conoce la página, y no ejecuta órdenes libres: solo las acciones de aquí.
 =#
@@ -35,6 +39,7 @@ using HTTP, JSON, Random, Dates, Sockets, Unicode
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "nuevo_libro.jl"))           # (trae Comun y SistemaLibro)
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
 using .Comun, .SistemaLibro
+include(joinpath(RAIZ, "portal", "conceptos_comunes.jl"))                        # (el motor de «Conceptos entre códices»)
 
 const PUERTOS = 8090:8099
 const PUERTOS_PANEL = 8200:8219                       # (los del panel de cada códice: panel.jl)
@@ -413,15 +418,106 @@ function ver(ruta_peticion)
     return HTTP.Response(200, ["Content-Type" => TIPOS[ext], "Cache-Control" => "no-store"], read(f))
 end
 
+# ── Conceptos entre códices (conceptos.html; el motor, portal/conceptos_comunes.jl) ─────────────────────────────────
+const CC = ConceptosComunes
+const PROPUESTA = Dict{String, Any}("activa" => false, "lineas" => String[], "error" => "", "parar" => Ref(false))
+
+"Los códices de la lista con su título, web y mapa (los que se pueden leer)."
+function codices_con_mapa()
+    r = Dict{String, Any}[]
+    for ruta in rutas_registradas()
+        isfile(joinpath(ruta, "libro.toml")) || continue
+        d = Dict{String, Any}("id" => id_de(ruta), "ruta" => ruta, "llm" => isfile(joinpath(ruta, "llm.toml")))
+        try
+            d["titulo"], d["web"], mapa = CC.mapa_de_carpeta(ruta)
+            d["conceptos"] = length(get(mapa, "conceptos", Any[]))
+            d["huella"] = CC.huella(mapa)
+            d["mapa"] = mapa
+        catch e
+            d["titulo"] = basename(ruta); d["error"] = sprint(showerror, e)
+        end
+        push!(r, d)
+    end
+    return r
+end
+
+function conceptos_estado()
+    locales = codices_con_mapa()
+    r = lock(() -> CC.leer(), CC.CERROJO)
+    incluidos = Set(l["titulo"] for l in r["libros"])
+    libros = map(r["libros"]) do l
+        loc = findfirst(c -> get(c, "titulo", "") == l["titulo"] && haskey(c, "mapa"), locales)
+        Dict("titulo" => l["titulo"], "web" => get(l, "web", ""), "conceptos" => get(l, "conceptos", 0),
+             "buscado" => get(l, "buscado", ""), "local" => loc === nothing ? nothing : locales[loc]["id"],
+             "cambiado" => loc !== nothing && locales[loc]["huella"] != get(l, "huella", ""))
+    end
+    candidatos = [Dict(k => c[k] for k in ("id", "titulo", "web", "conceptos", "error") if haskey(c, k))
+                  for c in locales if !(c["titulo"] in incluidos) && lowercase(c["ruta"]) != lowercase(RAIZ)]
+    con_llm = [Dict("id" => c["id"], "titulo" => c["titulo"]) for c in locales if c["llm"]]
+    parejas = [merge(Dict{String, Any}(p), Dict("clave" => CC.clave(p))) for p in r["coincidencias"]]
+    return Dict("libros" => libros, "candidatos" => candidatos, "con_llm" => con_llm, "genericos" => r["genericos"],
+                "coincidencias" => parejas, "propuesta" => propuesta_estado())
+end
+propuesta_estado() = Dict("activa" => PROPUESTA["activa"], "lineas" => last(PROPUESTA["lineas"], 6), "error" => PROPUESTA["error"])
+
+function fuentes_locales()
+    locales = codices_con_mapa()
+    r = lock(() -> CC.leer(), CC.CERROJO)
+    fuentes, errores = CC.fuentes_de(r, [c["ruta"] for c in locales])
+    return fuentes, errores
+end
+
+function conceptos_accion(d)
+    accion = String(d["accion"])
+    if accion == "incluir"
+        ruta = ruta_de(String(d["id"]))
+        titulo, web, mapa = CC.mapa_de_carpeta(ruta)
+        fuentes, errores = fuentes_locales()
+        fuentes[titulo] = (web, mapa)
+        res = CC.cambiar(r -> CC.incluir!(r, titulo, fuentes))
+        return Dict("nuevas" => res.nuevas, "errores" => errores)
+    elseif accion == "buscar"
+        fuentes, errores = fuentes_locales()
+        res = CC.cambiar(r -> CC.buscar!(r, fuentes))
+        return Dict("nuevas" => res.nuevas, "ya_no" => res.ya_no, "errores" => errores)
+    elseif accion == "sacar"
+        CC.cambiar(r -> CC.sacar!(r, String(d["titulo"])))
+    elseif accion == "decidir"
+        return Dict("n" => CC.cambiar(r -> CC.decidir!(r, String.(d["claves"]), String(d["decision"]))))
+    elseif accion == "generico"
+        CC.cambiar(r -> CC.generica!(r, String(d["forma"]), d["si"] === true))
+    elseif accion == "quitar_ya_no"
+        return Dict("n" => CC.cambiar(CC.quitar_ya_no!))
+    elseif accion == "proponer"
+        PROPUESTA["activa"] && error("ya hay una propuesta en marcha")
+        modelo, nombre = CC.modelo_de(ruta_de(String(d["id"])); modelo = strip(String(get(d, "modelo", ""))))
+        empty!(PROPUESTA["lineas"]); PROPUESTA["error"] = ""; PROPUESTA["parar"][] = false; PROPUESTA["activa"] = true
+        @async try
+            CC.proponer(modelo, nombre; parar = PROPUESTA["parar"], avisar = l -> push!(PROPUESTA["lineas"], l))
+            push!(PROPUESTA["lineas"], PROPUESTA["parar"][] ? "Parada." : "Terminada.")
+        catch e
+            PROPUESTA["error"] = sprint(showerror, e)
+        finally
+            PROPUESTA["activa"] = false
+        end
+        return Dict("modelo" => nombre)
+    elseif accion == "parar"
+        PROPUESTA["parar"][] = true
+    else
+        error("acción desconocida: $accion")
+    end
+    return Dict("ok" => true)
+end
+
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
 
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
     ruta = String(first(split(req.target, '?')))
-    if ruta in ("/", "/index.html", "/esperando")
+    if ruta in ("/", "/index.html", "/esperando", "/conceptos")
         # (/esperando: la página que se ve mientras arranca el panel de un códice, en vez de una pestaña en blanco)
-        pagina = ruta == "/esperando" ? "esperando.html" : "biblioteca.html"
+        pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" : "biblioteca.html"
         html = replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE)
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif ruta == "/quien"
@@ -437,6 +533,8 @@ function atender(req::HTTP.Request)
         req.method == "GET" && ruta == "/api/sistema" && return json(estado_sistema(get(q, "id", "")))
         req.method == "GET" && ruta == "/api/panel" && return json(progreso_panel(get(q, "id", "")))
         req.method == "GET" && ruta == "/api/aplicacion" && return json(Aplicacion.estado(RAIZ))
+        req.method == "GET" && ruta == "/api/conceptos" && return json(conceptos_estado())
+        req.method == "GET" && ruta == "/api/conceptos/propuesta" && return json(propuesta_estado())
         req.method == "POST" || return HTTP.Response(405)
         datos = JSON.parse(String(req.body))
         ruta == "/api/abrir" && return json(abrir_panel(String(datos["id"])))
@@ -447,6 +545,7 @@ function atender(req::HTTP.Request)
         ruta == "/api/carpeta" && return json(abrir_carpeta(String(datos["id"])))
         ruta == "/api/actualizar" && return json(actualizar(String(datos["id"]), get(datos, "guardar_antes", false) === true))
         ruta == "/api/aplicacion" && return json(Aplicacion.poner_al_dia(RAIZ))
+        ruta == "/api/conceptos" && return json(conceptos_accion(datos))
         return HTTP.Response(404)
     catch e
         return json(Dict("error" => e isa ErrorLibro ? e.mensaje : sprint(showerror, e)); estado = 400)

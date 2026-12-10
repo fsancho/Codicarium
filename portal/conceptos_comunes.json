@@ -1,0 +1,3905 @@
+{
+ "libros": [
+  {
+   "titulo": "Inteligencia Artificial en Julia",
+   "web": "https://fsancho.github.io/Inteligencia-Artificial/",
+   "conceptos": 870,
+   "huella": "8037e56d2e79",
+   "buscado": "2026-12-10"
+  },
+  {
+   "titulo": "Lógica Informática",
+   "web": "https://fsancho.github.io/Logica-Informatica/",
+   "conceptos": 125,
+   "huella": "f4b1bbfea7a6",
+   "buscado": "2026-12-10"
+  },
+  {
+   "titulo": "Fractales y Procesos Iterados",
+   "web": "https://fsancho.github.io/Fractales-y-Procesos-Iterados/",
+   "conceptos": 296,
+   "huella": "0a07060fb15a",
+   "buscado": "2026-12-10"
+  },
+  {
+   "titulo": "NetLogo",
+   "web": "https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/",
+   "conceptos": 176,
+   "huella": "aa20f9db8a4f",
+   "buscado": "2026-12-10"
+  },
+  {
+   "titulo": "Introducción a la Inferencia Causal",
+   "web": "",
+   "conceptos": 69,
+   "huella": "ce2b58915d20",
+   "buscado": "2026-12-10"
+  }
+ ],
+ "genericos": [],
+ "coincidencias": [
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.agente_logico",
+    "nombre": "Agente lógico",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Agente basado en conocimiento que mantiene una base de conocimiento expresada en un lenguaje lógico y decide sus acciones infiriendo consecuencias de ella; trabaja en los niveles de conocimiento, lógico y de implementación.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "agentes_l%C3%B3gicos"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.base_conocimiento",
+    "nombre": "Base de conocimiento",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Conjunto de hechos y reglas que describen un dominio; consultarla es decidir por refutación si una fórmula es consecuencia lógica de ella.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "bases_de_conocimiento_una_familia"
+   },
+   "formas": [
+    "base de conocimiento"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.unificacion",
+    "nombre": "Algoritmo de unificación",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Algoritmo de Robinson que compara dos expresiones símbolo a símbolo, añadiendo ligaduras variable/término y descomponiendo términos con el mismo símbolo, hasta obtener el UMG o detectar que no existe.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "unificaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.algoritmo_umg",
+    "nombre": "Algoritmo de unificación",
+    "capitulo": "Resolución",
+    "descripcion": "Calcula el UMG resolviendo ecuaciones entre términos; falla con símbolos distintos o si una variable aparece en el término (occurs check).",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "unificaci%C3%B3n"
+   },
+   "formas": [
+    "algoritmo de unificacion"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.dpll",
+    "nombre": "Algoritmo DPLL",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Algoritmo que decide la satisfactibilidad de un conjunto de cláusulas alternando la propagación de unidades con la división (probar un literal y su complementario en ramas separadas); una rama sin cláusulas da un modelo y una cláusula vacía indica contradicción.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/dpll"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.dpll",
+    "nombre": "Algoritmo DPLL",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Decide la satisfactibilidad de un conjunto de cláusulas combinando la propagación de unidades con la división (dar a un literal sus dos valores).",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "algoritmo_dpll"
+   },
+   "formas": [
+    "algoritmo dpll",
+    "davis putnam logemann loveland",
+    "division"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "fundamentos_ml.clasificacion",
+    "nombre": "Clasificación binaria y multiclase",
+    "capitulo": "Fundamentos Teóricos",
+    "descripcion": "Tarea de ML en la que se predice a qué clase de un conjunto finito prefijado pertenece un objeto: binaria si hay dos clases y multiclase si hay más.",
+    "pagina": "Fundamentos_de_ML/index.html",
+    "ancla": "introducci%C3%B3n/sobre_el_aprendizaje/primera_clasificaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.taxonomia",
+    "nombre": "Taxonomías y sistemas expertos",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Bases de conocimiento con clases (predicados unarios), inclusiones entre clases y propiedades; están en la lógica monádica, que es decidible.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "taxonom%C3%ADas_y_sistemas_expertos"
+   },
+   "formas": [
+    "clasificacion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.clausula_horn",
+    "nombre": "Cláusula de Horn",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Cláusula con como mucho un literal positivo; las que tienen exactamente uno se leen como reglas (p1 ∧ … ∧ pn → q) o como hechos, y permiten una inferencia eficiente.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/otros_m%C3%A9todos_de_inferencia/cl%C3%A1usulas_de_horn_y_encadenamiento"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.clausulas_horn",
+    "nombre": "Cláusulas de Horn",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Cláusulas con a lo sumo un literal positivo: hechos y reglas; base de la programación lógica.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "resoluci%C3%B3n/estrategias_de_resoluci%C3%B3n"
+   },
+   "formas": [
+    "hecho",
+    "regla"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.forma_clausal",
+    "nombre": "Cláusula y forma clausal",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una cláusula es una disyunción de literales vista como conjunto; la forma clausal representa una fórmula (o conjunto de fórmulas) en FNC como un conjunto de cláusulas que deben cumplirse a la vez.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/formas_normales/cl%C3%A1usulas"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.clausula_vacia",
+    "nombre": "Cláusula vacía",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "La cláusula sin literales, □: es insatisfactible.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "forma_clausal"
+   },
+   "formas": [
+    "clausula vacia"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.forma_clausal",
+    "nombre": "Cláusula y forma clausal",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una cláusula es una disyunción de literales vista como conjunto; la forma clausal representa una fórmula (o conjunto de fórmulas) en FNC como un conjunto de cláusulas que deben cumplirse a la vez.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/formas_normales/cl%C3%A1usulas"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.clausula",
+    "nombre": "Cláusula y cubo",
+    "capitulo": "Equivalencias y Formas Normales",
+    "descripcion": "Una cláusula es una disyunción de literales, y un cubo, una conjunción; con un par complementario, la cláusula es tautología y el cubo, contradicción.",
+    "pagina": "FormasNormalesLP/index.html",
+    "ancla": "formas_normales_conjuntiva_y_disyuntiva/literales_proposicionales"
+   },
+   "formas": [
+    "clausula"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "csp.coloreado_mapas",
+    "nombre": "Coloreado de mapas",
+    "capitulo": "Satisfacción de Restricciones",
+    "descripcion": "Colorear las regiones de un mapa con un conjunto de colores de forma que regiones adyacentes tengan colores distintos; CSP clásico cuya representación como grafo inspira el grafo de restricciones.",
+    "pagina": "Satisfaccion_de_Restricciones/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "app.coloreado",
+    "nombre": "Coloreado de mapas",
+    "capitulo": "Aplicaciones de la LP",
+    "descripcion": "Asignar un color a cada región sin que dos regiones vecinas compartan color.",
+    "pagina": "Aplicaciones/index.html",
+    "ancla": "ejercicios_parametrizables/coloreado_de_mapas"
+   },
+   "formas": [
+    "coloreado de mapas"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.completitud_refutacion",
+    "nombre": "Completitud de la refutación por resolución",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Un conjunto de cláusulas es insatisfactible si y solo si de él se puede deducir la cláusula vacía por resolución (con factorización), resultado de Robinson (1965).",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "resoluci%C3%B3n_en_primer_orden"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.resolucion_no_restringida",
+    "nombre": "Resolución no restringida",
+    "capitulo": "Resolución",
+    "descripcion": "Resolución entre cláusulas con variables usando el UMG de los literales (y la factorización), sin instanciar con términos cerrados.",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "resoluci%C3%B3n_no_restringida"
+   },
+   "formas": [
+    "factorizacion"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.comprobacion_ocurrencia",
+    "nombre": "Comprobación de ocurrencia",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Comprobación que impide unificar una variable con un término que la contiene (como x con f(x)), lo que exigiría un término infinito; Prolog la omite por eficiencia.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "unificaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.algoritmo_umg",
+    "nombre": "Algoritmo de unificación",
+    "capitulo": "Resolución",
+    "descripcion": "Calcula el UMG resolviendo ecuaciones entre términos; falla con símbolos distintos o si una variable aparece en el término (occurs check).",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "unificaci%C3%B3n"
+   },
+   "formas": [
+    "occurs check"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.consecuencia_logica",
+    "nombre": "Consecuencia lógica",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "F es consecuencia lógica de {F1,…,Fn} (se escribe {F1,…,Fn} ⊨ F) si la fórmula F1 ∧ … ∧ Fn → F es una tautología, es decir, si todo modelo de las premisas lo es de F.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.consecuencia_logica",
+    "nombre": "Consecuencia lógica",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "F es consecuencia lógica de U (U ⊨ F) si todo modelo de U es modelo de F.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/consecuencia_l%C3%B3gica"
+   },
+   "formas": [
+    "consecuencia logica"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.reduccion_absurdo",
+    "nombre": "Consecuencia lógica por reducción al absurdo",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "{F1,…,Fn} ⊨ F si y solo si el conjunto {F1,…,Fn, ¬F} es insatisfactible; así cualquier método para decidir satisfactibilidad sirve para decidir la inferencia.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.teorema_consecuencia",
+    "nombre": "Teorema de la consecuencia",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "U ⊨ F si y solo si U ∪ {¬F} es inconsistente (reducción al absurdo) si y solo si ⋀U → F es tautología.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/consecuencia_l%C3%B3gica"
+   },
+   "formas": [
+    "reduccion al absurdo"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "julia.despacho_multiple",
+    "nombre": "Despacho múltiple",
+    "capitulo": "Programar en Julia",
+    "descripcion": "Una función de Julia puede tener varios métodos, uno para cada combinación de tipos de sus argumentos, y al llamarla se ejecuta el más específico para los tipos de TODOS los argumentos. Por eso dos librerías pueden definir funciones con el mismo nombre y argumentos distintos sin chocar.",
+    "pagina": "Programar_en_Julia/index.html",
+    "ancla": "funciones/dispatch"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "jl.multiple_dispatch",
+    "nombre": "Despacho múltiple",
+    "capitulo": "Lógica en Julia",
+    "descripcion": "Julia elige el método de una función según los tipos de todos sus argumentos: cada caso de una definición recursiva es un método.",
+    "pagina": "Julia/index.html",
+    "ancla": "funciones/multiple_dispatch"
+   },
+   "formas": [
+    "despacho multiple",
+    "multiple dispatch"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.eliminacion_variables",
+    "nombre": "Eliminación de variables",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Inferencia exacta que evita las repeticiones de la enumeración trabajando con factores: para cada variable oculta, multiplica los factores que la contienen y la suma fuera; su coste depende del mayor factor creado, es decir, del orden de eliminación.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "inferencia_exacta/eliminaci%C3%B3n_de_variables"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.resolucion_regular",
+    "nombre": "Resolución regular",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Elimina las variables una a una, sustituyendo las cláusulas que la contienen por sus resolventes respecto de ella.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "resoluci%C3%B3n/resoluci%C3%B3n_regular"
+   },
+   "formas": [
+    "eliminacion de variables"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.encadenamiento_adelante",
+    "nombre": "Encadenamiento hacia delante",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Inferencia guiada por los datos sobre reglas de Horn: se dispara cualquier regla cuyas premisas sean conocidas y se añade su conclusión, hasta deducir el objetivo o no poder deducir nada nuevo.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/otros_m%C3%A9todos_de_inferencia/cl%C3%A1usulas_de_horn_y_encadenamiento"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.datalog",
+    "nombre": "Reglas recursivas y Datalog",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Bases de conocimiento de cláusulas de Horn sin funciones (Datalog): aunque haya reglas recursivas, la resolución positiva decide cualquier consulta.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "bases_de_conocimiento_una_familia/reglas_recursivas"
+   },
+   "formas": [
+    "encadenamiento hacia delante"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.encadenamiento_adelante",
+    "nombre": "Encadenamiento hacia delante en LPO",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Generalización con variables del encadenamiento hacia delante: busca todas las sustituciones que hacen ciertos los cuerpos de las reglas con los hechos conocidos y añade las conclusiones hasta que no se deduce nada nuevo; sin funciones termina siempre (Datalog).",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "encadenamiento_hacia_delante"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.datalog",
+    "nombre": "Reglas recursivas y Datalog",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Bases de conocimiento de cláusulas de Horn sin funciones (Datalog): aunque haya reglas recursivas, la resolución positiva decide cualquier consulta.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "bases_de_conocimiento_una_familia/reglas_recursivas"
+   },
+   "formas": [
+    "datalog"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.estructura",
+    "nombre": "Estructura (interpretación)",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Da significado a un lenguaje de primer orden: un dominio no vacío de objetos y la interpretación de cada constante como un objeto, cada función como una función sobre el dominio y cada predicado como una relación.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.l_estructura",
+    "nombre": "L-estructura",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Un universo no vacío y una interpretación de cada constante (un elemento), función (una función) y predicado (una relación).",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sem%C3%A1ntica_de_lpo/interpretaci%C3%B3n_de_s%C3%ADmbolos"
+   },
+   "formas": [
+    "dominio",
+    "universo"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.formalizacion",
+    "nombre": "Formalización en Lógica Proposicional",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Traducción de afirmaciones y razonamientos en lenguaje natural a fórmulas, eligiendo una variable por cada afirmación atómica y separando hipótesis y conclusión.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/sintaxis_y_sem%C3%A1ntica/representaci%C3%B3n_en_l%C3%B3gica_proposicional"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.formalizacion",
+    "nombre": "Formalización en LP",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Traducir afirmaciones y razonamientos del lenguaje natural a fórmulas proposicionales (elegir variables, premisas y conclusión).",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "representaci%C3%B3n_en_lp"
+   },
+   "formas": [
+    "representacion en lp"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.formas_normales",
+    "nombre": "Formas normales (FNC y FND)",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una fórmula está en Forma Normal Conjuntiva si es una conjunción de disyunciones de literales, y en Forma Normal Disyuntiva si es una disyunción de conjunciones de literales; toda fórmula tiene formas equivalentes de ambos tipos.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/formas_normales"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.fnc_fnd",
+    "nombre": "Formas normales conjuntiva y disyuntiva",
+    "capitulo": "Equivalencias y Formas Normales",
+    "descripcion": "FNC: conjunción de cláusulas; FND: disyunción de cubos. Toda fórmula tiene una FNC y una FND equivalentes.",
+    "pagina": "FormasNormalesLP/index.html",
+    "ancla": "formas_normales_conjuntiva_y_disyuntiva/formas_normales"
+   },
+   "formas": [
+    "cnf",
+    "dnf",
+    "fnc",
+    "fnd"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.formulas_equivalentes",
+    "nombre": "Fórmulas equivalentes",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Dos fórmulas son equivalentes si tienen la misma tabla de verdad, es decir, si su doble implicación es una tautología; leyes como las de De Morgan permiten reescribir fórmulas sin cambiar su significado.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/f%C3%B3rmulas_equivalentes"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.equivalencia",
+    "nombre": "Equivalencia lógica",
+    "capitulo": "Equivalencias y Formas Normales",
+    "descripcion": "F ≡ G si tienen el mismo valor en toda valoración (equivalen a que F ↔ G sea tautología).",
+    "pagina": "FormasNormalesLP/index.html",
+    "ancla": "equivalencias"
+   },
+   "formas": [
+    "equivalencia logica",
+    "formulas equivalentes"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.formulas_equivalentes",
+    "nombre": "Fórmulas equivalentes",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Dos fórmulas son equivalentes si tienen la misma tabla de verdad, es decir, si su doble implicación es una tautología; leyes como las de De Morgan permiten reescribir fórmulas sin cambiar su significado.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/f%C3%B3rmulas_equivalentes"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.leyes_algebra",
+    "nombre": "Leyes del álgebra proposicional",
+    "capitulo": "Equivalencias y Formas Normales",
+    "descripcion": "Equivalencias básicas: conmutativa, asociativa, distributivas, De Morgan, doble negación, absorción, eliminación de → y ↔…",
+    "pagina": "FormasNormalesLP/index.html",
+    "ancla": "equivalencias"
+   },
+   "formas": [
+    "leyes de de morgan"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "conocimiento.mundo_abierto",
+    "nombre": "Hipótesis del mundo abierto",
+    "capitulo": "Representación del Conocimiento",
+    "descripcion": "En las lógicas descriptivas, lo que no se puede deducir no se sabe, en lugar de ser falso (hipótesis del mundo cerrado de Prolog y las bases de datos). Un individuo es instancia de C si y solo si añadir ¬C(a) hace la ABox inconsistente; si no se deduce ni C ni ¬C, queda indeterminado.",
+    "pagina": "Representacion_Conocimiento/index.html",
+    "ancla": "l%C3%B3gicas_descriptivas/individuos_y_el_mundo_abierto"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.mundo_abierto",
+    "nombre": "Hipótesis de mundo abierto",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "En lógica, lo que no se deduce de la base de conocimiento no es falso sino desconocido; las bases de datos y Prolog usan la hipótesis contraria, de mundo cerrado.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "taxonom%C3%ADas_y_sistemas_expertos"
+   },
+   "formas": [
+    "mundo cerrado"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.inferencia_probabilistica",
+    "nombre": "Inferencia probabilística",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Calcular la distribución de una variable de consulta X dada la evidencia observada e, P(X | e) = α Σ_y P(X, e, y), sumando sobre las variables ocultas.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/inferencia_con_la_distribuci%C3%B3n_conjunta"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.base_conocimiento",
+    "nombre": "Base de conocimiento",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Conjunto de hechos y reglas que describen un dominio; consultarla es decidir por refutación si una fórmula es consecuencia lógica de ella.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "bases_de_conocimiento_una_familia"
+   },
+   "formas": [
+    "consulta"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.lenguaje_primer_orden",
+    "nombre": "Lenguaje de primer orden",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Lenguaje formado por constantes, símbolos de función y de predicado (con su aridad), variables, conectivas, igualdad y los cuantificadores ∀ y ∃; permite hablar de objetos, sus propiedades y relaciones, superando la falta de expresividad de la LP.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sintaxis"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.lenguaje",
+    "nombre": "Lenguaje de primer orden",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Símbolos lógicos (variables, conectivas, cuantificadores ∀ y ∃) y no lógicos (constantes, funciones y predicados con su aridad), opcionalmente con igualdad.",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sintaxis_de_lpo"
+   },
+   "formas": [
+    "lenguaje de primer orden",
+    "logica de predicados",
+    "lpo"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.literal",
+    "nombre": "Literal",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una variable proposicional o su negación; el literal complementario de p es ¬p y viceversa.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/formas_normales"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.literal",
+    "nombre": "Literal",
+    "capitulo": "Equivalencias y Formas Normales",
+    "descripcion": "Una variable proposicional o su negación; dos literales son complementarios si uno es la negación del otro.",
+    "pagina": "FormasNormalesLP/index.html",
+    "ancla": "formas_normales_conjuntiva_y_disyuntiva/literales_proposicionales"
+   },
+   "formas": [
+    "literal",
+    "literal complementario"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.literal_puro",
+    "nombre": "Literal puro",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Literal que aparece siempre con el mismo signo en las cláusulas; puede hacerse cierto sin riesgo de contradicción, lo que permite a DPLL eliminar todas las cláusulas que lo contienen.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/dpll"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.literal_puro",
+    "nombre": "Literal puro",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Literal cuyo complementario no aparece en ninguna cláusula: se le puede dar el valor que lo hace cierto sin afectar a la satisfactibilidad.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "algoritmo_dpll/literales_puros"
+   },
+   "formas": [
+    "literal puro"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.logica_proposicional",
+    "nombre": "Lógica Proposicional",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Sistema lógico cuyas fórmulas se construyen con variables proposicionales (afirmaciones atómicas que son verdaderas o falsas) y las conectivas ¬, ∧, ∨, → y ↔.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/sintaxis_y_sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.formula",
+    "nombre": "Fórmula proposicional",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Expresión bien formada de LP, construida recursivamente: las variables son fórmulas y, si F y G lo son, también ¬F, (F ∧ G), (F ∨ G), (F → G) y (F ↔ G).",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sintaxis_de_lp/el_alfabeto_proposicional"
+   },
+   "formas": [
+    "formula proposicional"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.logica_proposicional",
+    "nombre": "Lógica Proposicional",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Sistema lógico cuyas fórmulas se construyen con variables proposicionales (afirmaciones atómicas que son verdaderas o falsas) y las conectivas ¬, ∧, ∨, → y ↔.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/sintaxis_y_sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.logica_proposicional",
+    "nombre": "Lógica Proposicional",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Lógica cuyas expresiones solo pueden ser verdaderas o falsas; su alfabeto: variables proposicionales, conectivas (¬, ∧, ∨, →, ↔) y paréntesis.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sintaxis_de_lp/el_alfabeto_proposicional"
+   },
+   "formas": [
+    "conectivas",
+    "logica proposicional"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "julia.modulos",
+    "nombre": "Módulos",
+    "capitulo": "Programar en Julia",
+    "descripcion": "Un módulo es un espacio de nombres propio: lo que define solo es visible fuera si se exporta o se nombra con el prefijo del módulo. En el libro, NN.jl y PL.jl son módulos (tras su include se escribe using .NN o using .PropositionalLogic); las demás librerías no.",
+    "pagina": "Programar_en_Julia/index.html",
+    "ancla": "paquetes/m%C3%B3dulos"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "jl.modulos",
+    "nombre": "Módulos",
+    "capitulo": "Lógica en Julia",
+    "descripcion": "Agrupan código y exportan nombres; las dos librerías del libro son módulos (por eso no se cargan juntas).",
+    "pagina": "Julia/index.html",
+    "ancla": "varios/m%C3%B3dulos"
+   },
+   "formas": [
+    "module",
+    "modulos",
+    "using"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.paso_forma_normal",
+    "nombre": "Paso a forma normal",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Procedimiento para obtener la FNC o FND de una fórmula: eliminar bicondicionales e implicaciones, interiorizar las negaciones (De Morgan, doble negación) y distribuir ∨ sobre ∧ (para FNC) o ∧ sobre ∨ (para FND).",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/formas_normales"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.transformacion_fn",
+    "nombre": "Cálculo de formas normales",
+    "capitulo": "Equivalencias y Formas Normales",
+    "descripcion": "Eliminar → y ↔, interiorizar las negaciones (FNN) y aplicar la ley distributiva adecuada para obtener la FNC o la FND.",
+    "pagina": "FormasNormalesLP/index.html",
+    "ancla": "formas_normales_conjuntiva_y_disyuntiva/formas_normales"
+   },
+   "formas": [
+    "leyes de transformacion"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "csp.n_reinas",
+    "nombre": "Problema de las N reinas",
+    "capitulo": "Satisfacción de Restricciones",
+    "descripcion": "Colocar N reinas en un tablero N×N sin que ninguna amenace a otra; admite varias representaciones como CSP, y la más eficaz usa una variable por columna con la fila como valor.",
+    "pagina": "Satisfaccion_de_Restricciones/index.html",
+    "ancla": "definici%C3%B3n_formal_de_csp/algunos_ejemplos_cl%C3%A1sicos"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "app.n_reinas",
+    "nombre": "Problema de las N reinas",
+    "capitulo": "Aplicaciones de la LP",
+    "descripcion": "Colocar N reinas en un tablero N×N sin que se ataquen: exactamente una por fila y columna, a lo sumo una por diagonal.",
+    "pagina": "Aplicaciones/index.html",
+    "ancla": "ejercicios_parametrizables/problema_de_las_n_reinas"
+   },
+   "formas": [
+    "problema de las n reinas"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Decidir si una fórmula proposicional es satisfactible; es NP-completo, por lo que no se conoce un algoritmo polinomial que lo resuelva en todos los casos.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Decidir si una fórmula es satisfactible: el primer problema NP-completo; con tablas de verdad, el coste crece como 2ⁿ.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "formas": [
+    "problema sat"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Decidir si una fórmula proposicional es satisfactible; es NP-completo, por lo que no se conoce un algoritmo polinomial que lo resuelva en todos los casos.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.satisfactibilidad",
+    "nombre": "Satisfactibilidad",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Una fórmula es satisfactible si tiene algún modelo, e insatisfactible (contradicción) si no tiene ninguno.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "formas": [
+    "sat"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.programa_logico",
+    "nombre": "Programa lógico",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Conjunto de cláusulas de Horn definidas de LPO, escritas como reglas A :- B1, …, Bn o hechos A., al que se le hacen consultas cuyas variables se interpretan existencialmente; es la base de Prolog.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "programaci%C3%B3n_l%C3%B3gica_un_miniprolog"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.base_conocimiento",
+    "nombre": "Base de conocimiento",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Conjunto de hechos y reglas que describen un dominio; consultarla es decidir por refutación si una fórmula es consecuencia lógica de ella.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "bases_de_conocimiento_una_familia"
+   },
+   "formas": [
+    "consulta"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.programa_logico",
+    "nombre": "Programa lógico",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Conjunto de cláusulas de Horn definidas de LPO, escritas como reglas A :- B1, …, Bn o hechos A., al que se le hacen consultas cuyas variables se interpretan existencialmente; es la base de Prolog.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "programaci%C3%B3n_l%C3%B3gica_un_miniprolog"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.respuesta_unificacion",
+    "nombre": "Respuestas por unificación",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Para responder «¿quién cumple…?», se refuta la negación de una fórmula existencial y la sustitución que hace la unificación da la respuesta; es la idea de la programación lógica (Prolog).",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "bases_de_conocimiento_una_familia/preguntas_con_respuesta"
+   },
+   "formas": [
+    "programacion logica",
+    "prolog"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.propagacion_unidades",
+    "nombre": "Propagación de unidades",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Paso de DPLL que, ante una cláusula unitaria {L}, elimina las cláusulas que contienen L (subsunción unitaria) y borra L^c de las demás (resolución unidad), simplificando el conjunto de cláusulas.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/dpll"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.dpll",
+    "nombre": "Algoritmo DPLL",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Decide la satisfactibilidad de un conjunto de cláusulas combinando la propagación de unidades con la división (dar a un literal sus dos valores).",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "algoritmo_dpll"
+   },
+   "formas": [
+    "propagacion de unidades"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.propagacion_unidades",
+    "nombre": "Propagación de unidades",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Paso de DPLL que, ante una cláusula unitaria {L}, elimina las cláusulas que contienen L (subsunción unitaria) y borra L^c de las demás (resolución unidad), simplificando el conjunto de cláusulas.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/dpll"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.estrategias_resolucion",
+    "nombre": "Estrategias de resolución",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Restricciones sobre qué cláusulas se resuelven: positiva, negativa y lineal (completas), unidad y por entradas (completas solo con cláusulas de Horn).",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "resoluci%C3%B3n/estrategias_de_resoluci%C3%B3n"
+   },
+   "formas": [
+    "resolucion unidad"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.regla_resolucion",
+    "nombre": "Regla de resolución",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "De dos cláusulas A ∨ p y B ∨ ¬p se deduce la resolvente A ∨ B; aplicada a la forma clausal de las premisas más la conclusión negada, obtener la cláusula vacía demuestra la consecuencia lógica.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/otros_m%C3%A9todos_de_inferencia/resoluci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.clausula_vacia",
+    "nombre": "Cláusula vacía",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "La cláusula sin literales, □: es insatisfactible.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "forma_clausal"
+   },
+   "formas": [
+    "clausula vacia"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.regla_resolucion",
+    "nombre": "Regla de resolución",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "De dos cláusulas A ∨ p y B ∨ ¬p se deduce la resolvente A ∨ B; aplicada a la forma clausal de las premisas más la conclusión negada, obtener la cláusula vacía demuestra la consecuencia lógica.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/otros_m%C3%A9todos_de_inferencia/resoluci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.resolucion",
+    "nombre": "Regla de resolución",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "De dos cláusulas con literales complementarios L y Lᶜ se obtiene su resolvente: la unión de ambas sin L y Lᶜ. Generaliza el modus ponens.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "resoluci%C3%B3n"
+   },
+   "formas": [
+    "regla de resolucion",
+    "resolvente"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.representacion",
+    "nombre": "Representación del problema",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Elección de qué es un estado y cuáles son las transiciones; determina la estructura del espacio y, con ella, la dificultad de la búsqueda: una buena representación puede hacer eficiente incluso un algoritmo mediocre.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "estados_y_transiciones"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.formalizacion",
+    "nombre": "Formalización en LP",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Traducir afirmaciones y razonamientos del lenguaje natural a fórmulas proposicionales (elegir variables, premisas y conclusión).",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "representaci%C3%B3n_en_lp"
+   },
+   "formas": [
+    "modelado"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.resolucion_sld",
+    "nombre": "Resolución SLD",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Mecanismo de inferencia de Prolog: toma el primer objetivo, lo unifica con la cabeza de la primera cláusula (renombrada) que encaje y lo sustituye por su cuerpo, volviendo atrás si falla; es encadenamiento hacia atrás con unificación y búsqueda en profundidad.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "programaci%C3%B3n_l%C3%B3gica_un_miniprolog/resoluci%C3%B3n_sld"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.respuesta_unificacion",
+    "nombre": "Respuestas por unificación",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Para responder «¿quién cumple…?», se refuta la negación de una fórmula existencial y la sustitución que hace la unificación da la respuesta; es la idea de la programación lógica (Prolog).",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "bases_de_conocimiento_una_familia/preguntas_con_respuesta"
+   },
+   "formas": [
+    "resolucion sld"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.satisfactibilidad",
+    "nombre": "Satisfactibilidad, tautología y modelo",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una valoración es modelo de una fórmula si la hace verdadera; la fórmula es satisfactible si tiene algún modelo, tautología si todas las valoraciones lo son e insatisfactible (contradicción) si no tiene ninguno.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.satisfactibilidad",
+    "nombre": "Satisfactibilidad",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Una fórmula es satisfactible si tiene algún modelo, e insatisfactible (contradicción) si no tiene ninguno.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "formas": [
+    "contradiccion",
+    "insatisfactible"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.satisfactibilidad",
+    "nombre": "Satisfactibilidad, tautología y modelo",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una valoración es modelo de una fórmula si la hace verdadera; la fórmula es satisfactible si tiene algún modelo, tautología si todas las valoraciones lo son e insatisfactible (contradicción) si no tiene ninguno.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.tautologia",
+    "nombre": "Tautología",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Fórmula verdadera en toda valoración (lógicamente válida). F es tautología si y solo si ¬F es insatisfactible.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "formas": [
+    "tautologia"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.semidecidibilidad",
+    "nombre": "Semidecidibilidad de la LPO",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "La consecuencia lógica en primer orden no es decidible sino semidecidible: hay procedimientos que confirman en tiempo finito toda consecuencia verdadera, pero ninguno que termine siempre cuando no lo es.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.completitud_semidecidibilidad",
+    "nombre": "Completitud y semidecidibilidad de la LPO",
+    "capitulo": "Resolución",
+    "descripcion": "La LPO es completa (Gödel): toda consecuencia lógica tiene demostración; pero es indecidible (Church y Turing): la consecuencia es semidecidible y la satisfactibilidad no lo es.",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "los_l%C3%ADmites_de_la_lpo_completitud_e_indecidibilidad"
+   },
+   "formas": [
+    "teorema de completitud de godel"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "intro.sistema_representacion",
+    "nombre": "Sistema de representación",
+    "capitulo": "Presentación",
+    "descripcion": "Espacio formal con un lenguaje de manipulación sobre el que actúan algoritmos; representar un problema es proyectarlo de forma efectiva en ese espacio para que resolver la versión formal resuelva el problema original. Son clásicos la lógica, los CSP y los espacios de estados.",
+    "pagina": "Presentacion/index.html",
+    "ancla": "qu%C3%A9_es_un_sistema_de_representaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.formalizacion",
+    "nombre": "Formalización en LP",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Traducir afirmaciones y razonamientos del lenguaje natural a fórmulas proposicionales (elegir variables, premisas y conclusión).",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "representaci%C3%B3n_en_lp"
+   },
+   "formas": [
+    "modelado"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.skolemizacion",
+    "nombre": "Skolemización",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Eliminación de cuantificadores existenciales sustituyendo la variable por una función nueva (de Skolem) de las variables universales que la preceden, o por una constante; conserva la satisfactibilidad, no la equivalencia.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "resoluci%C3%B3n_en_primer_orden"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.forma_skolem",
+    "nombre": "Forma de Skolem",
+    "capitulo": "Formas Normales: Prenex y Skolem",
+    "descripcion": "Elimina los existenciales de una forma prenex cerrada con constantes y funciones nuevas (de Skolem), que dependen de los universales que los preceden.",
+    "pagina": "PrenexSkolemLPO/index.html",
+    "ancla": "formas_normales_en_lpo/forma_de_skolem"
+   },
+   "formas": [
+    "funcion de skolem",
+    "skolemizacion"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "conocimiento.subsuncion",
+    "nombre": "Subsunción y clasificación",
+    "capitulo": "Representación del Conocimiento",
+    "descripcion": "C está subsumido por D (C ⊑ D) si todo C es un D según la TBox; se reduce a satisfactibilidad: C ⊑ D si y solo si C ⊓ ¬D es insatisfactible. Calcular la subsunción entre todos los nombres da la taxonomía de la ontología (clasificación), con relaciones que se deducen y no se escribieron.",
+    "pagina": "Representacion_Conocimiento/index.html",
+    "ancla": "l%C3%B3gicas_descriptivas/tbox_y_abox"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.taxonomia",
+    "nombre": "Taxonomías y sistemas expertos",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Bases de conocimiento con clases (predicados unarios), inclusiones entre clases y propiedades; están en la lógica monádica, que es decidible.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "taxonom%C3%ADas_y_sistemas_expertos"
+   },
+   "formas": [
+    "clasificacion"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "csp.sudoku",
+    "nombre": "Sudoku como CSP",
+    "capitulo": "Satisfacción de Restricciones",
+    "descripcion": "Una variable por casilla con dominio {1,…,9} (o la pista dada) y restricciones ≠ entre las casillas de cada fila, columna y caja 3×3; todas binarias, ideal para AC-3 y MAC.",
+    "pagina": "Satisfaccion_de_Restricciones/index.html",
+    "ancla": "m%C3%A9todos_de_resoluci%C3%B3n/consistencia_de_arcos_ac3/mantener_la_arcoconsistencia_durante_la_b%C3%BAsqueda_mac"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "app.sudoku",
+    "nombre": "Sudoku",
+    "capitulo": "Aplicaciones de la LP",
+    "descripcion": "Rellenar la cuadrícula 9×9: variables S(i,j,k) y restricciones de exactamente uno por celda, fila, columna y bloque.",
+    "pagina": "Aplicaciones/index.html",
+    "ancla": "ejercicios_parametrizables/sudoku"
+   },
+   "formas": [
+    "sudoku"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.sustitucion",
+    "nombre": "Sustitución",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Asignación de términos a variables, σ = {x1/t1,…,xn/tn}; aplicarla a una expresión es reemplazar cada variable por su término.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "unificaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.sustitucion",
+    "nombre": "Sustitución",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "θ = {x₁/t₁, …, xₙ/tₙ}: cambia (simultáneamente) las ocurrencias libres de las variables por términos; es admisible si no captura variables.",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sintaxis_de_lpo/sustituciones"
+   },
+   "formas": [
+    "sustitucion"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.tabla_verdad",
+    "nombre": "Tabla de verdad",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Tabla con el valor de una fórmula para todas las valoraciones posibles de sus variables (2^n filas si hay n variables); es el método más directo, pero exponencial, para decidir satisfactibilidad o consecuencia.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/sintaxis_y_sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.tabla_verdad",
+    "nombre": "Tabla de verdad",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Tabla con el valor de una fórmula para cada una de las 2ⁿ valoraciones de sus n variables.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/tablas_de_verdad"
+   },
+   "formas": [
+    "tabla de verdad"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.terminos_formulas",
+    "nombre": "Términos y fórmulas",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Los términos (constantes, variables y funciones aplicadas a términos) designan objetos; las fórmulas expresan afirmaciones y se construyen desde los átomos P(t1,…,tn) con conectivas y cuantificadores.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sintaxis"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.formula",
+    "nombre": "Fórmula de primer orden",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Átomos P(t₁,…,tₙ) y las fórmulas que se construyen con conectivas y cuantificadores ∀x F y ∃x F.",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sintaxis_de_lpo/f%C3%B3rmulas"
+   },
+   "formas": [
+    "atomo",
+    "formula atomica"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.terminos_formulas",
+    "nombre": "Términos y fórmulas",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Los términos (constantes, variables y funciones aplicadas a términos) designan objetos; las fórmulas expresan afirmaciones y se construyen desde los átomos P(t1,…,tn) con conectivas y cuantificadores.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sintaxis"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.termino",
+    "nombre": "Término",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Expresión que nombra un objeto: constantes, variables y funciones aplicadas a términos.",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sintaxis_de_lpo/t%C3%A9rminos"
+   },
+   "formas": [
+    "termino"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.unificador_mas_general",
+    "nombre": "Unificador más general",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Un unificador de dos expresiones es una sustitución que las hace idénticas; el más general (UMG) es el que menos compromete a las variables, de modo que cualquier otro es un caso particular suyo.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "unificaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.unificacion",
+    "nombre": "Unificación",
+    "capitulo": "Resolución",
+    "descripcion": "Una sustitución unifica un conjunto de literales si los hace iguales; el unificador de máxima generalidad (UMG) es el más general de todos.",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "unificaci%C3%B3n"
+   },
+   "formas": [
+    "mgu",
+    "umg",
+    "unificador"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.valoracion_privada",
+    "nombre": "Valoración privada y utilidad del pujador",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Cada agente conoce su valoración v_i del bien, pero no las de los demás; si gana pagando p su utilidad es v_i − p, y si no gana, 0. Su puja b_i no tiene por qué coincidir con su valoración.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "subastas"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.valoracion",
+    "nombre": "Valoración",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Asignación de un valor de verdad (0 o 1) a cada variable proposicional.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/valoraciones_y_valores_de_verdad"
+   },
+   "formas": [
+    "valoracion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.valoracion",
+    "nombre": "Valoración y evaluación",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una valoración asigna verdadero o falso a cada variable proposicional; aplicando recursivamente las tablas de las conectivas se obtiene el valor de verdad de cualquier fórmula.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/sintaxis_y_sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lp.valoracion",
+    "nombre": "Valoración",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Asignación de un valor de verdad (0 o 1) a cada variable proposicional.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/valoraciones_y_valores_de_verdad"
+   },
+   "formas": [
+    "asignacion"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.variable_aleatoria",
+    "nombre": "Variable aleatoria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Representa un aspecto del mundo cuyo valor se desconoce; tiene un dominio de valores posibles, que puede ser booleano, discreto o continuo.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/variables_aleatorias_y_distribuciones"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.l_estructura",
+    "nombre": "L-estructura",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Un universo no vacío y una interpretación de cada constante (un elemento), función (una función) y predicado (una relación).",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sem%C3%A1ntica_de_lpo/interpretaci%C3%B3n_de_s%C3%ADmbolos"
+   },
+   "formas": [
+    "dominio"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.variables_libres_ligadas",
+    "nombre": "Variables libres y ligadas; sentencia",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Una aparición de una variable es ligada si está bajo el alcance de un cuantificador sobre ella y libre en otro caso; una sentencia es una fórmula sin variables libres, que es verdadera o falsa.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sintaxis"
+   },
+   "b": {
+    "libro": "Lógica Informática",
+    "id": "lpo.formula_cerrada",
+    "nombre": "Fórmula cerrada y abierta",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Cerrada (sentencia): sin variables libres; abierta: sin cuantificadores. Un término es cerrado si no tiene variables.",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sintaxis_de_lpo/cuantificadores_y_variables"
+   },
+   "formas": [
+    "sentencia"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.busqueda_selectiva",
+    "nombre": "Búsqueda con selección en la frontera",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Esquema general de búsqueda que mantiene una frontera de estados por expandir, elige uno con una estrategia `select` y lo sustituye por sus sucesores hasta alcanzar un estado final; cada algoritmo concreto es una elección de la estrategia.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "algoritmos_de_b%C3%BAsqueda/b%C3%BAsqueda_selectiva"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.topologia",
+    "nombre": "Topología de un espacio métrico",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Nociones topológicas definidas con bolas: punto interior e interior $A^\\circ$, bola cerrada, conjunto acotado, punto de acumulación, clausura $\\overline A$ y frontera $\\partial A=\\overline A\\setminus A^\\circ$.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": null
+   },
+   "formas": [
+    "frontera"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.cadena_markov",
+    "nombre": "Cadena de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Sucesión de estados que cumple la propiedad de Markov; si es estacionaria, se describe con una matriz de transición T y una distribución inicial, y la distribución tras t pasos es p₀ Tᵗ.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.ley_del_juego_del_caos",
+    "nombre": "El operador de Markov hace evolucionar la ley del juego del caos",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "La ley de $x_n$ en el juego del caos es $M^{(n)}(\\delta_{x_0})$; si $x_0$ tiene ley $\\mu$, $x_1$ tiene ley $M(\\mu)$. El juego del caos es una cadena de Markov y una medida invariante es una distribución estacionaria.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": "el_operador_de_markov"
+   },
+   "formas": [
+    "cadena de markov"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "modelos_basicos.distancia_similitud",
+    "nombre": "Distancia o medida de similitud",
+    "capitulo": "Modelos Básicos",
+    "descripcion": "Función que mide lo parecidos que son dos datos, requisito de kNN y K-medias (el espacio de datos debe ser parecido a un espacio métrico); habitualmente la distancia euclídea entre vectores de características.",
+    "pagina": "Modelos_Basicos/index.html",
+    "ancla": "knn_un_modelo_supervisado_basado_en_ejemplos"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.espacio_metrico",
+    "nombre": "Espacio métrico",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Un conjunto $X$ con una distancia $d$ (nula solo en la diagonal, simétrica y con desigualdad triangular). Las bolas abiertas $B(x,\\varepsilon)$ son base de la topología: abiertos y cerrados.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": null
+   },
+   "formas": [
+    "espacio metrico"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.distribucion_estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "En una cadena irreducible y aperiódica existe una única distribución π con π = π T, y la cadena tiende a ella desde cualquier distribución inicial (es la idea de PageRank).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.ley_del_juego_del_caos",
+    "nombre": "El operador de Markov hace evolucionar la ley del juego del caos",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "La ley de $x_n$ en el juego del caos es $M^{(n)}(\\delta_{x_0})$; si $x_0$ tiene ley $\\mu$, $x_1$ tiene ley $M(\\mu)$. El juego del caos es una cadena de Markov y una medida invariante es una distribución estacionaria.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": "el_operador_de_markov"
+   },
+   "formas": [
+    "distribucion estacionaria"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.distribucion_estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "En una cadena irreducible y aperiódica existe una única distribución π con π = π T, y la cadena tiende a ella desde cualquier distribución inicial (es la idea de PageRank).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.medida_invariante",
+    "nombre": "Medida invariante de un IFS probabilístico",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "$\\nu\\in\\mathcal M(X)$ es invariante (autosimilar) si $\\nu(B)=\\sum_j p_j\\,\\nu(f_j^{-1}(B))$ para todo Boreliano, es decir, $\\nu=\\sum_j p_j(f_j)_*\\nu$: la versión para medidas de $K=\\bigcup_j f_j(K)$.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": null
+   },
+   "formas": [
+    "distribucion estacionaria"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.energia_hopfield",
+    "nombre": "Energía y atractores de Hopfield",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Con E(x) = −½ xᵀWx, W simétrica y diagonal nula, cada actualización asíncrona mantiene o baja la energía, así que la red acaba en un mínimo local (atractor). Sin temperatura, es un ascenso de colinas.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "del_aut%C3%B3mata_la_red_neuronal/redes_de_hopfield_memorias_que_son_atractores"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.teorema_hutchinson",
+    "nombre": "Teorema de Hutchinson",
+    "capitulo": "Sistemas de funciones iteradas: el teorema de  Hutchinson",
+    "descripcion": "Todo IFS tiene un único compacto $K$ con $K=\\bigcup_jf_j(K)$ (el atractor), $F^{(n)}(B)\\to K$ para todo $B\\in\\mathcal K(X)$ y $h(F^{(m)}(B),K)\\le\\frac{c^m}{1-c}h(B,F(B))$.",
+    "pagina": "Sistemas_de_Funciones_Iteradas_el_Teorema_de_Hutchinson/index.html",
+    "ancla": null
+   },
+   "formas": [
+    "atractor"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.funcion_energia",
+    "nombre": "Función de energía y temperatura",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "En el templado simulado, la función de energía mide la calidad de un estado (se minimiza; acotada inferiormente, puede ser negativa, porque el algoritmo solo usa diferencias de energía) y la temperatura es el parámetro que controla cuánto se toleran los empeoramientos.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "templado_simulado"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "lap.forma_energia",
+    "nombre": "La forma de energía (E, F) en el triángulo de Sierpinski",
+    "capitulo": "La energía y la medida en el triángulo de Sierpinski",
+    "descripcion": "$\\mathcal F=\\{u\\in C(K):\\sup_m\\mathcal E_m(u) < \\infty\\}$, $\\mathcal E(u,v)=\\lim_m\\mathcal E_m(u,v)$, y $\\mathcal F_0$ las de $\\mathcal F$ nulas en $V_0$. $\\mathcal E$ es bilineal simétrica, se anula solo en las constantes, es autosemejante ($\\mathcal E(u,v)=\\frac53\\sum_i\\mathcal E(u\\circ f_i,v\\circ f_i)$), y las armónicas son las únicas minimizadoras con su valor de frontera y cumplen $\\mathcal E(h,v)=0$ para $v\\in\\mathcal F_0$.",
+    "pagina": "P5_La_Energia_y_la_Medida_en_el_Triangulo_de_Sierpinski/index.html",
+    "ancla": "la_forma_de_energ%C3%ADa"
+   },
+   "formas": [
+    "energia"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "clustering.k_clustering",
+    "nombre": "k-Clustering",
+    "capitulo": "Clusterización",
+    "descripcion": "Partición de un conjunto X en k subconjuntos disjuntos cuya unión es X; un clustering es un k-clustering para algún k ≥ 1. Escribimos x ∼_C y si x e y están en el mismo cluster de C.",
+    "pagina": "Clustering/index.html",
+    "ancla": "axiomatizaci%C3%B3n_del_clustering"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.particiones",
+    "nombre": "Particiones del espacio de códigos",
+    "capitulo": "Estructuras autosimilares",
+    "descripcion": "Un conjunto finito $\\Lambda\\subset W_*$ es una partición si los cilindros $\\Sigma_w$, $w\\in\\Lambda$, son disjuntos y cubren $\\Sigma$; da la estructura $\\mathcal L(\\Lambda)$, con $\\mathcal P_{\\mathcal L(\\Lambda)}\\subset\\mathcal P_{\\mathcal L}$ e igualdad si $\\Lambda=W_m$.",
+    "pagina": "Estructuras_Autosimilares/index.html",
+    "ancla": "particiones_y_las_aproximaciones_v_m"
+   },
+   "formas": [
+    "particion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.ley_potencias",
+    "nombre": "Ley de potencias",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Distribución P(s) ∝ s^(−τ), sin tamaño típico: igual de \"rara\" a todas las escalas y una recta de pendiente −τ en escala doble logarítmica. A diferencia de la normal, los valores extremos (las catástrofes) son raros pero no imposibles.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "fen%C3%B3menos_cr%C3%ADticos/la_pila_de_arena_criticidad_autoorganizada"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.medir_a_escalas",
+    "nombre": "Medir a distintas escalas: la idea de dimensión fractal",
+    "capitulo": "Introducción",
+    "descripcion": "Para cada escala $\\varepsilon$ se mide el conjunto ignorando los detalles menores que $\\varepsilon$, $M_\\varepsilon(X)$; si $M_\\varepsilon(X)\\sim c\\,\\varepsilon^{-s}$, el exponente $s=\\lim\\frac{\\log M_\\varepsilon(X)}{\\log(1/\\varepsilon)}$ es la dimensión. Para el conjunto de Cantor sale un exponente no entero, $\\log 2/\\log 3$.",
+    "pagina": "P3Introduccion/index.html",
+    "ancla": null
+   },
+   "formas": [
+    "ley de potencias"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.oferta_contract_net",
+    "nombre": "Lo que se propone decide el reparto",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Contract Net no elige el objetivo; lo eligen las propuestas: limitando la capacidad o proponiendo la longitud total de la ruta en lugar del coste marginal, el mismo protocolo reparte de otra forma. El comportamiento global sale de las reglas y de lo que cada agente decide decir.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "reparto_de_tareas_contract_net/coste_total_frente_tiempo"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.energia_potencial",
+    "nombre": "Potencial y energía de una medida",
+    "capitulo": "Técnicas para calcular la dimensión de Hausdorff",
+    "descripcion": "El $t$-potencial $\\phi_t(x)=\\int\\frac{d\\mu(y)}{|x-y|^t}$ y la $t$-energía $I_t(\\mu)=\\iint\\frac{d\\mu(x)\\,d\\mu(y)}{|x-y|^t}$; para $t=d-2$, el potencial newtoniano y la energía electrostática.",
+    "pagina": "P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html",
+    "ancla": "energ%C3%ADas_y_capacidades"
+   },
+   "formas": [
+    "capacidad"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.propiedad_markov",
+    "nombre": "Propiedad de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "El estado siguiente solo depende del actual, no de cómo se llegó a él: P(X_{t+1} | X_0,…,X_t) = P(X_{t+1} | X_t).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "lap.forma_dirichlet_finita",
+    "nombre": "Formas de Dirichlet en un conjunto finito",
+    "capitulo": "El laplaciano en los conjuntos postcríticamente finitos",
+    "descripcion": "Forma bilineal simétrica en $\\ell(V)$ con $\\mathcal E(u)\\geq0$, nula solo en las constantes y con la propiedad de Markov $\\mathcal E(\\bar u)\\leq\\mathcal E(u)$; las de la forma $\\sum c_{xy}(u(x)-u(y))(v(x)-v(y))$ con conductancias $c_{xy}\\geq0$ son de Dirichlet si y solo si el grafo de conductancias positivas es conexo.",
+    "pagina": "P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html",
+    "ancla": "formas_de_dirichlet_y_laplacianos_en_conjuntos_finitos"
+   },
+   "formas": [
+    "propiedad de markov"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "fundamentos_ml.relacion_m_n",
+    "nombre": "Relación entre número de datos y de características",
+    "capitulo": "Fundamentos Teóricos",
+    "descripcion": "El rendimiento de los métodos de ML suele mejorar al aumentar m/n, por lo que conviene m/n ≫ 1; usar demasiadas características aumenta el coste computacional, introduce ruido y obliga a conseguir muchos más datos.",
+    "pagina": "Fundamentos_de_ML/index.html",
+    "ancla": "componentes_del_ml/datos/caracter%C3%ADsticas"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.iterados_de_markov",
+    "nombre": "Iterados del operador de Markov",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "$M^{(n)}(\\mu)=\\sum_{|\\alpha|=n}p_\\alpha(f_\\alpha)_*\\mu$ y $\\int f\\,dM^{(n)}(\\mu)=\\sum_{|\\alpha|=n}p_\\alpha\\int f\\circ f_\\alpha\\,d\\mu$; si $\\nu$ es invariante, $\\nu=\\sum_{|\\alpha|=n}p_\\alpha(f_\\alpha)_*\\nu$.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": "el_operador_de_markov"
+   },
+   "formas": [
+    "m n"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.transicion_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Cambio brusco de una propiedad global (el parámetro de orden) al cruzar un valor crítico de un parámetro que varía poco a poco: de un lado el sistema está ordenado y del otro desordenado. En sistemas finitos el salto se suaviza.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "bandadas/el_modelo_de_vicsek_una_transici%C3%B3n_de_fase"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.lema_salto",
+    "nombre": "Lema del salto de las medidas de Hausdorff",
+    "capitulo": "Medidas de Hausdorff",
+    "descripcion": "Si $s < t$ y $\\mathcal H^s(F) < \\infty$, entonces $\\mathcal H^t(F)=0$: la función $s\\mapsto\\mathcal H^s(F)$ vale $+\\infty$ hasta un valor crítico y $0$ después.",
+    "pagina": "P3Medidas_de_Hausdorff/index.html",
+    "ancla": "la_dimensi%C3%B3n_de_hausdorff"
+   },
+   "formas": [
+    "valor critico"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.transicion_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Cambio brusco de una propiedad global (el parámetro de orden) al cruzar un valor crítico de un parámetro que varía poco a poco: de un lado el sistema está ordenado y del otro desordenado. En sistemas finitos el salto se suaviza.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "bandadas/el_modelo_de_vicsek_una_transici%C3%B3n_de_fase"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.punto_critico",
+    "nombre": "Puntos críticos y valores críticos",
+    "capitulo": "Dinámica de polinomios: primeras definiciones",
+    "descripcion": "Un punto crítico de $f$ es un cero de $f'$ y su imagen es un valor crítico; un polinomio de grado $d$ tiene a lo sumo $d-1$. Son los puntos donde $f$ no es localmente inyectiva, y un punto fijo es superatractor si y solo si es crítico.",
+    "pagina": "P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html",
+    "ancla": "%C3%B3rbitas_puntos_peri%C3%B3dicos_y_multiplicadores"
+   },
+   "formas": [
+    "valor critico"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sistemas_llm.trazas",
+    "nombre": "Trazas y observabilidad de un sistema de agentes",
+    "capitulo": "Sistemas de Agentes LLM",
+    "descripcion": "Para saber dónde ha fallado un sistema se registra cada llamada a un modelo, cada herramienta y cada mensaje entre agentes. La librería lo anota todo en la bitácora de una Red: el diagrama de secuencia dice quién habló con quién, la bitácora qué se dijeron, la verificación si siguen su protocolo y el coste dónde se fueron los tokens.",
+    "pagina": "Sistemas_de_Agentes_LLM/index.html",
+    "ancla": "evaluar_sistemas/trazas"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "lap.traza_forma_dirichlet",
+    "nombre": "Traza de una forma de Dirichlet (complemento de Schur)",
+    "capitulo": "El laplaciano en los conjuntos postcríticamente finitos",
+    "descripcion": "Si $U\\subsetneq V$, $\\min\\{\\mathcal E(u):u|_U=u_0\\}=-\\langle H'u_0,u_0\\rangle$ con $H'=T-J^tX^{-1}J$, alcanzado solo en $u_1=-X^{-1}Ju_0$ (la que cumple $Hu=0$ fuera de $U$); $H'$ es un laplaciano y vale el principio del máximo débil (el fuerte falla en general).",
+    "pagina": "P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html",
+    "ancla": "la_traza_de_una_forma_de_dirichlet"
+   },
+   "formas": [
+    "traza"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.umbral_percolacion",
+    "nombre": "Umbral de percolación",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Hay un valor crítico p_c (≈ 0,5927 en la rejilla cuadrada de casillas; 1/2 exacto para aristas) tal que, al crecer la rejilla, la probabilidad de percolar tiende a 0 por debajo y a 1 por encima. En el punto crítico el grupo que atraviesa es un fractal y hay grupos de todos los tamaños.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "fen%C3%B3menos_cr%C3%ADticos/percolaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.definicion_fractal_mandelbrot",
+    "nombre": "Definición de fractal de Mandelbrot",
+    "capitulo": "Dimensión topológica y la definición de fractal",
+    "descripcion": "Un conjunto es un fractal si $\\dim_T F < \\dim_H F$. Cantor, Koch, Sierpinski o $\\bigcup C_{1/k}$ lo son; el intervalo no. Mandelbrot objetó que deja fuera curvas como la de Takagi ($\\dim_H=\\dim_T=1$) y admite conjuntos sin estructura; Taylor propuso comparar con la dimensión de empaquetamiento.",
+    "pagina": "P3Dimension_Topologica_y_la_Definicion_de_Fractal/index.html",
+    "ancla": "la_definici%C3%B3n_de_mandelbrot"
+   },
+   "formas": [
+    "fractal"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.umbral_percolacion",
+    "nombre": "Umbral de percolación",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Hay un valor crítico p_c (≈ 0,5927 en la rejilla cuadrada de casillas; 1/2 exacto para aristas) tal que, al crecer la rejilla, la probabilidad de percolar tiende a 0 por debajo y a 1 por encima. En el punto crítico el grupo que atraviesa es un fractal y hay grupos de todos los tamaños.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "fen%C3%B3menos_cr%C3%ADticos/percolaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.fractal",
+    "nombre": "Fractal",
+    "capitulo": "Introducción",
+    "descripcion": "Término de Mandelbrot (1975) para conjuntos que la geometría euclídea no describe bien. No hay una definición única: se llama fractal a un conjunto con estructura fina a todas las escalas, forma muy irregular, algún tipo de autosemejanza y dimensión «fraccionaria» (para Mandelbrot, dimensión de Hausdorff mayor que la topológica).",
+    "pagina": "Introduccion/index.html",
+    "ancla": "un_poco_de_historia"
+   },
+   "formas": [
+    "fractal"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "intro.agente",
+    "nombre": "Agente",
+    "capitulo": "Presentación",
+    "descripcion": "Sistema que percibe su entorno mediante sensores y actúa sobre él mediante actuadores; su comportamiento lo describe la función de agente, que asigna una acción a cada historia de percepciones, y lo implementa el programa de agente.",
+    "pagina": "Presentacion/index.html",
+    "ancla": "agentes_inteligentes"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "un_paseo_por_netlogo.agente",
+    "nombre": "Agente",
+    "capitulo": "Un paseo por NetLogo. Antecedentes y entorno",
+    "descripcion": "Individuo capaz de actuar de forma autónoma y que interactúa con su entorno y con otros agentes.",
+    "pagina": "Un_Paseo_por_NetLogo/index.html",
+    "ancla": "qu%C3%A9_es_netlogo"
+   },
+   "formas": [
+    "agente"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arboles.atributos_continuos",
+    "nombre": "Atributos continuos (umbrales)",
+    "capitulo": "Árboles de Decisión",
+    "descripcion": "Tratamiento de atributos numéricos en árboles: se consideran preguntas binarias de la forma x ≤ c, con c entre valores consecutivos del dataset, y se elige la de mayor ganancia; así el árbol divide el espacio en rectángulos. Para atributos no ordenados puede discretizarse con clustering.",
+    "pagina": "Arboles_de_Decision/index.html",
+    "ancla": "extensiones_de_id3/tratamiento_de_atributos_con_infinitos_valores"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "herramientas_adicionales.espacio_de_parametros",
+    "nombre": "Espacio de parámetros de un modelo",
+    "capitulo": "Herramientas adicionales: NetLogo Web, BehaviorSpace y HubNet",
+    "descripcion": "Conjunto de todas las combinaciones de valores que pueden tomar los parámetros de un modelo; su dimensión es el número de parámetros, y los que toman infinitos valores se discretizan para poder explorarlo.",
+    "pagina": "Herramientas_Adicionales/index.html",
+    "ancla": "behaviorspace"
+   },
+   "formas": [
+    "discretizacion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.automata_celular",
+    "nombre": "Autómata celular",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Rejilla de células con un conjunto finito de estados, un vecindario y una regla local, la misma para todas, que da el nuevo estado de cada célula a partir de su vecindario; todas se actualizan a la vez. Lo inventaron von Neumann y Ulam.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "conjuntos_de_agentes.juego_de_la_vida",
+    "nombre": "Juego de la vida",
+    "capitulo": "Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes",
+    "descripcion": "Autómata celular de cero jugadores sin azar sobre una malla de células vivas o muertas: una muerta con exactamente 3 vecinas vivas nace y una viva con 2 o 3 sigue viva; las demás mueren o siguen muertas.",
+    "pagina": "Conjuntos_de_Agentes/index.html",
+    "ancla": "ejemplos_completos/el_juego_de_la_vida"
+   },
+   "formas": [
+    "automata celular"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "modelos_basicos.centroide",
+    "nombre": "Centroide",
+    "capitulo": "Modelos Básicos",
+    "descripcion": "Punto medio de un conjunto de puntos (su media coordenada a coordenada), que K-medias usa como representante de cada grupo.",
+    "pagina": "Modelos_Basicos/index.html",
+    "ancla": "clustering_una_tarea_no_supervisada/kmedias"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.distribucion_tutte",
+    "nombre": "Distribución Tutte (layout-tutte)",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Distribución propuesta por W. T. Tutte: fija en una circunferencia los nodos que no se van a mover y coloca repetidamente cada uno de los demás en el centroide de sus vecinos, hasta converger a una posición estable.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "representaci%C3%B3n_visual_de_los_grafos/distribuci%C3%B3n_tutte"
+   },
+   "formas": [
+    "centroide"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.clases_wolfram",
+    "nombre": "Clases de Wolfram",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Los autómatas celulares caen en cuatro clases: uniforme (250), estructuras estables o periódicas (108, 184), caos de aspecto aleatorio (30, 90) y complejidad, con estructuras que se mueven e interactúan (110), \"en el borde del caos\". Se distinguen por su sensibilidad a las condiciones iniciales; la regla 30 se ha usado como generador pseudoaleatorio.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales/las_cuatro_clases_de_wolfram"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.automata_celular_elemental",
+    "nombre": "Autómata celular unidimensional (reglas elementales)",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Fila de celdas iguales con dos estados que se actualizan a la vez según una regla de transición que depende de su estado y el de sus dos vecinas; las 256 reglas elementales se numeran por el número binario de su tabla (p. ej. 30, 90, 150, 184, 232).",
+    "pagina": "Proyectos/index.html",
+    "ancla": "aut%C3%B3matas_celulares"
+   },
+   "formas": [
+    "regla 30"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.agrupamiento",
+    "nombre": "Coeficiente de agrupamiento",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Proporción de pares de vecinos de un nodo que también son vecinos entre sí (\"¿se conocen mis amigos?\"); el de la red es la media sobre todos los nodos.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "redes_complejas"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "extensiones.coeficiente_de_agrupamiento",
+    "nombre": "Coeficiente de agrupamiento",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Medida de cuánto están conectados entre sí los vecinos de un nodo: el número de enlaces que hay entre ellos dividido entre el de los que podría haber.",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "formas": [
+    "clustering coefficient",
+    "coeficiente de agrupamiento"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.apego_preferente",
+    "nombre": "Crecimiento y apego preferente",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Mecanismo de Barabási-Albert: la red crece y cada nodo nuevo se une a m nodos elegidos con probabilidad proporcional a su grado (\"los ricos se hacen más ricos\", el efecto Mateo).",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "redes_complejas/redes_libres_de_escala"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "extensiones.red_libre_de_escala",
+    "nombre": "Red libre de escala (enlace preferencial)",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Red construida con el algoritmo de Barabási-Albert, añadiendo nodos uno a uno que se enlazan a uno anterior elegido con probabilidad proporcional a su grado; su distribución de grados sigue una ley de potencias.",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "formas": [
+    "preferential attachment"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sma.dilema_prisionero",
+    "nombre": "Dilema del prisionero",
+    "capitulo": "Sistemas Multiagente",
+    "descripcion": "Juego con pagos T > R > P > S (tentación, recompensa, castigo, ingenuo): a cada uno le conviene traicionar, pero si los dos lo hacen acaban peor que cooperando.",
+    "pagina": "Sistemas_Multiagente/index.html",
+    "ancla": "juegos_en_forma_normal"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.dilema_del_prisionero",
+    "nombre": "Dilema del prisionero",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Juego de suma no nula en el que dos jugadores eligen cooperar o no; el razonamiento individual racional lleva a no cooperar aunque ambos saldrían ganando cooperando, mostrando el conflicto entre interés individual y cooperación.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "el_dilema_del_prisionero"
+   },
+   "formas": [
+    "dilema del prisionero"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.distribucion_estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "En una cadena irreducible y aperiódica existe una única distribución π con π = π T, y la cadena tiende a ella desde cualquier distribución inicial (es la idea de PageRank).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "extensiones.centralidad",
+    "nombre": "Centralidad de un nodo",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Medida de la importancia de un nodo en la red: intermediación (betweenness, proporción de caminos mínimos que pasan por él), cercanía (closeness, inverso de la distancia media al resto) y de autovector (tiempo que un caminante aleatorio pasa en él).",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "formas": [
+    "pagerank"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "agentes_llm.modos_react",
+    "nombre": "Dos formas de pedir las acciones: texto o herramientas",
+    "capitulo": "Agentes basados en LLM",
+    "descripcion": "En el modo texto (el del artículo de ReAct) el modelo escribe «Pensamiento: … Acción: …» y el programa lo lee; funciona con cualquier modelo y deja el razonamiento escrito, pero puede fallar el formato o inventarse la observación (por eso se para al escribir «Observación:»). En el modo herramientas se usan las llamadas estructuradas de la API: más robusto y más barato.",
+    "pagina": "Agentes_basados_en_LLM/index.html",
+    "ancla": "el_bucle_react/dos_formas_de_pedir_las_acciones"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "una_sola_tortuga.bucle_infinito",
+    "nombre": "Bucle sin fin (loop) y stop",
+    "capitulo": "Usando NetLogo como un Logo clásico. El caso de una sola tortuga",
+    "descripcion": "Estructura loop [ acciones ], que repite un bloque indefinidamente y solo se detiene con stop (normalmente dentro de un condicional), que acaba el bloque o procedimiento en curso; desde el menú, Tools > Halt detiene todo.",
+    "pagina": "Una_Sola_Tortuga/index.html",
+    "ancla": "algunas_estructuras_b%C3%A1sicas_de_programaci%C3%B3n/repeticiones_sin_parada"
+   },
+   "formas": [
+    "stop"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.consenso_votante",
+    "nombre": "El votante llega al consenso",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "En una red finita y conexa, el modelo del votante alcanza el consenso con probabilidad 1 (los estados de consenso son absorbentes de una cadena de Markov finita), y cada opinión gana con probabilidad igual a su proporción inicial (es una martingala). El tiempo de consenso crece algo más deprisa que el número de agentes.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "modelos_basados_en_agentes/el_modelo_del_votante"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.dinamica_evolutiva_en_grafos",
+    "nombre": "Dinámica evolutiva en grafos (proceso de Moran)",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Dos especies con distinta capacidad de reproducción (fitness) ocupan los nodos de un grafo; en cada paso se elige un individuo con probabilidad proporcional a su fitness y reemplaza a un vecino por su descendencia, hasta llegar a un estado absorbente (fijación). Generaliza el proceso de Moran, que es el caso del grafo completo.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "procesos_de_evoluci%C3%B3n_sobre_redes"
+   },
+   "formas": [
+    "estado absorbente"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.emergencia",
+    "nombre": "Emergencia",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Propiedad que aparece en el nivel colectivo sin estar programada en ningún componente, como resultado de sus interacciones locales; no se deduce mirando a un componente aislado ni sumando sus comportamientos (el atasco, la bandada, el hormiguero). La emergencia débil, la que interesa en IA, está determinada por las reglas pero solo se conoce simulando; la fuerte no se deduciría ni en principio.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "sistemas_complejos"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "un_paseo_por_netlogo.modelado_multiagente",
+    "nombre": "Modelado multiagente",
+    "capitulo": "Un paseo por NetLogo. Antecedentes y entorno",
+    "descripcion": "Modelar un sistema complejo con muchos agentes que actúan de forma independiente, para relacionar el comportamiento individual (nivel micro) con los patrones que emergen de sus interacciones (nivel macro).",
+    "pagina": "Un_Paseo_por_NetLogo/index.html",
+    "ancla": "qu%C3%A9_es_netlogo"
+   },
+   "formas": [
+    "emergencia"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sma.estrategias_dilema",
+    "nombre": "Estrategias del dilema iterado",
+    "capitulo": "Sistemas Multiagente",
+    "descripcion": "Reglas como siempre coopera, siempre traiciona, toma y daca (repite la última jugada del rival), rencorosa, toma y daca generosa o Pavlov, que se clasifican en amables, vengativas e indulgentes.",
+    "pagina": "Sistemas_Multiagente/index.html",
+    "ancla": "juegos_repetidos_la_evoluci%C3%B3n_de_la_cooperaci%C3%B3n"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.dilema_del_prisionero_iterado",
+    "nombre": "Dilema del prisionero iterado",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Versión con muchos jugadores y rondas, con una matriz de beneficios que depende de un factor α, en la que cada jugador usa una estrategia (aleatoria, constante, ojo por ojo, desconfiado…); se propone sobre los patches, jugando con los vecinos y enfrentando familias de estrategias.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "el_dilema_del_prisionero"
+   },
+   "formas": [
+    "tit for tat"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sma.dinamica_ecologica",
+    "nombre": "Evolución de una población de estrategias",
+    "capitulo": "Sistemas Multiagente",
+    "descripcion": "Dinámica ecológica: la proporción de cada estrategia del dilema iterado crece según su puntuación media contra la población actual; sin ruido sobreviven las amables y con ruido acaba dominando la generosa.",
+    "pagina": "Sistemas_Multiagente/index.html",
+    "ancla": "juegos_repetidos_la_evoluci%C3%B3n_de_la_cooperaci%C3%B3n/la_evoluci%C3%B3n_de_las_estrategias"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.dilema_del_prisionero_iterado",
+    "nombre": "Dilema del prisionero iterado",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Versión con muchos jugadores y rondas, con una matriz de beneficios que depende de un factor α, en la que cada jugador usa una estrategia (aleatoria, constante, ojo por ojo, desconfiado…); se propone sobre los patches, jugando con los vecinos y enfrentando familias de estrategias.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "el_dilema_del_prisionero"
+   },
+   "formas": [
+    "evolucion de la cooperacion"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.funcion_transicion",
+    "nombre": "Función de transición",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Aplicación T: X → P(X) que asocia a cada estado el conjunto de estados a los que puede pasar mediante una acción (sus sucesores o vecinos); en el libro se implementa como una función `vecinos`.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "estados_y_transiciones"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "conjuntos_de_agentes.vecindad",
+    "nombre": "Vecindad de un patch (neighbors, in-radius)",
+    "capitulo": "Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes",
+    "descripcion": "Reportes que, ejecutados por un patch (o por una tortuga, en nombre del patch en que está), devuelven conjuntos de patches cercanos: los 8 vecinos (neighbors), los 4 de las direcciones principales (neighbors4), los que están a menos de una distancia (in-radius) o el propio patch de la tortuga (patch-here).",
+    "pagina": "Conjuntos_de_Agentes/index.html",
+    "ancla": "conjuntos_de_patches"
+   },
+   "formas": [
+    "vecinos"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "julia.funciones_anonimas",
+    "nombre": "Funciones anónimas y funciones como argumento",
+    "capitulo": "Programar en Julia",
+    "descripcion": "Una función anónima se escribe x -> expresión y se puede pasar como argumento a otra función. Es el estilo de las librerías del libro: los algoritmos reciben como argumento la función de vecinos, la heurística, la energía o el modelo que se evalúa.",
+    "pagina": "Programar_en_Julia/index.html",
+    "ancla": "funciones/funciones_an%C3%B3nimas"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.procedimiento_anonimo",
+    "nombre": "Procedimientos anónimos",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Tipo de dato de NetLogo, [ [x1 … xN] -> cuerpo ], que guarda un reporte anónimo (devuelve un valor) o un comando anónimo (ejecuta acciones); se guarda en variables, se pasa a procedimientos o se devuelve, y se ejecuta con runresult o run pasándole sus datos de entrada. Es lo que reciben n-values, filter, sort-by, foreach, map y reduce, y permite procedimientos de orden superior.",
+    "pagina": "Listas/index.html",
+    "ancla": "procedimientos_an%C3%B3nimos"
+   },
+   "formas": [
+    "lambda"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.medidas_red",
+    "nombre": "Grado, distribución de grados y distancia media",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Medidas de una red (grafo no dirigido): el grado de un nodo es su número de vecinos, la distribución de grados P(k) la proporción de nodos de grado k, y la distancia media L el número medio de saltos del camino más corto, calculado con búsquedas en anchura.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "redes_complejas"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.grado",
+    "nombre": "Grado de un nodo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Número de lados que inciden en un nodo; en física se llama también conectividad del nodo.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "formas": [
+    "grado"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.medidas_red",
+    "nombre": "Grado, distribución de grados y distancia media",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Medidas de una red (grafo no dirigido): el grado de un nodo es su número de vecinos, la distribución de grados P(k) la proporción de nodos de grado k, y la distancia media L el número medio de saltos del camino más corto, calculado con búsquedas en anchura.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "redes_complejas"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.red_compleja",
+    "nombre": "Red compleja",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Red con un gran número de elementos cuyas conexiones evolucionan en el tiempo con una dinámica que hace impredecible su aspecto a largo plazo, aun conociendo las reglas simples que conectan sus nodos; por ejemplo, las redes sociales, el comercio mundial o las redes neuronales.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "para_qu%C3%A9_puede_servir_un_grafo"
+   },
+   "formas": [
+    "red compleja"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "fundamentos_ml.hipotesis",
+    "nombre": "Hipótesis (predictor)",
+    "capitulo": "Fundamentos Teóricos",
+    "descripcion": "Función h: X → Y que asigna una etiqueta a cada vector de características; el principio del aprendizaje supervisado es encontrar una h tal que y ≈ h(x) para todo dato.",
+    "pagina": "Fundamentos_de_ML/index.html",
+    "ancla": "componentes_del_ml/modelos"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "un_paseo_por_netlogo.modelo",
+    "nombre": "Modelo",
+    "capitulo": "Un paseo por NetLogo. Antecedentes y entorno",
+    "descripcion": "Representación abstracta de cierto aspecto de la realidad, formada por los elementos que lo caracterizan y las relaciones entre ellos; se clasifica, por ejemplo, en determinista o estocástico y en estático o dinámico.",
+    "pagina": "Un_Paseo_por_NetLogo/index.html",
+    "ancla": "modelado_y_resoluci%C3%B3n_de_problemas"
+   },
+   "formas": [
+    "modelo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.juego_vida",
+    "nombre": "Juego de la vida",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Autómata celular de Conway en una cuadrícula: una célula viva sobrevive con 2 o 3 vecinas vivas y una muerta nace con 3; de esas dos reglas surge un zoo de estructuras estables, osciladores, naves y cañones.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "el_juego_de_la_vida"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "conjuntos_de_agentes.juego_de_la_vida",
+    "nombre": "Juego de la vida",
+    "capitulo": "Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes",
+    "descripcion": "Autómata celular de cero jugadores sin azar sobre una malla de células vivas o muertas: una muerta con exactamente 3 vecinas vivas nace y una viva con 2 o 3 sigue viva; las demás mueren o siguen muertas.",
+    "pagina": "Conjuntos_de_Agentes/index.html",
+    "ancla": "ejemplos_completos/el_juego_de_la_vida"
+   },
+   "formas": [
+    "juego de la vida"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sma.juego_forma_normal",
+    "nombre": "Juego en forma normal",
+    "capitulo": "Sistemas Multiagente",
+    "descripcion": "Juego en el que cada jugador elige una acción a la vez que los demás y recibe un pago (su utilidad) que depende del perfil de acciones; con dos jugadores se escribe como una bimatriz (matrices A y B). Se supone conocimiento común de los pagos.",
+    "pagina": "Sistemas_Multiagente/index.html",
+    "ancla": "juegos_en_forma_normal"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.dilema_del_prisionero",
+    "nombre": "Dilema del prisionero",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Juego de suma no nula en el que dos jugadores eligen cooperar o no; el razonamiento individual racional lleva a no cooperar aunque ambos saldrían ganando cooperando, mostrando el conflicto entre interés individual y cooperación.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "el_dilema_del_prisionero"
+   },
+   "formas": [
+    "teoria de juegos"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.lenguaje_primer_orden",
+    "nombre": "Lenguaje de primer orden",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Lenguaje formado por constantes, símbolos de función y de predicado (con su aridad), variables, conectivas, igualdad y los cuantificadores ∀ y ∃; permite hablar de objetos, sus propiedades y relaciones, superando la falta de expresividad de la LP.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sintaxis"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.filter",
+    "nombre": "Filtrado de listas (filter)",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Reporte filter [ x -> condición ] lista, que devuelve los elementos de la lista que verifican un predicado, escrito como un procedimiento anónimo de una entrada; es el análogo para listas de with.",
+    "pagina": "Listas/index.html",
+    "ancla": "filtrado_de_listas"
+   },
+   "formas": [
+    "predicado"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.ley_potencias",
+    "nombre": "Ley de potencias",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Distribución P(s) ∝ s^(−τ), sin tamaño típico: igual de \"rara\" a todas las escalas y una recta de pendiente −τ en escala doble logarítmica. A diferencia de la normal, los valores extremos (las catástrofes) son raros pero no imposibles.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "fen%C3%B3menos_cr%C3%ADticos/la_pila_de_arena_criticidad_autoorganizada"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "extensiones.red_libre_de_escala",
+    "nombre": "Red libre de escala (enlace preferencial)",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Red construida con el algoritmo de Barabási-Albert, añadiendo nodos uno a uno que se enlazan a uno anterior elegido con probabilidad proporcional a su grado; su distribución de grados sigue una ley de potencias.",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "formas": [
+    "ley de potencias",
+    "libre de escala"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.consecuencia_logica",
+    "nombre": "Modelo y consecuencia lógica en LPO",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Una estructura es modelo de un conjunto de sentencias si las hace todas verdaderas; F es consecuencia lógica de Γ si es verdadera en todos los modelos de Γ.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "un_paseo_por_netlogo.modelo",
+    "nombre": "Modelo",
+    "capitulo": "Un paseo por NetLogo. Antecedentes y entorno",
+    "descripcion": "Representación abstracta de cierto aspecto de la realidad, formada por los elementos que lo caracterizan y las relaciones entre ellos; se clasifica, por ejemplo, en determinista o estocástico y en estático o dinámico.",
+    "pagina": "Un_Paseo_por_NetLogo/index.html",
+    "ancla": "modelado_y_resoluci%C3%B3n_de_problemas"
+   },
+   "formas": [
+    "modelo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "redes.neurona",
+    "nombre": "Neurona artificial",
+    "capitulo": "RN Feed-Forward",
+    "descripcion": "Unidad de cálculo de una red: calcula la suma ponderada de sus entradas con los pesos de sus conexiones, le suma un sesgo y aplica una función de activación al resultado.",
+    "pagina": "Redes_Feed_Forward/index.html",
+    "ancla": "funcionamiento_b%C3%A1sico_y_representaci%C3%B3n_matricial"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.grafo",
+    "nombre": "Grafo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Estructura matemática G = (V, E) formada por un conjunto de nodos (vértices) y un conjunto de lados (aristas) que unen pares de nodos; puede ser dirigido o no dirigido, ponderado o etiquetado, y se llama multigrafo si admite lazos o lados repetidos.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "formas": [
+    "nodo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.numeracion_wolfram",
+    "nombre": "Numeración de Wolfram",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Cada regla elemental se identifica con un número de 0 a 255: los nuevos valores para los vecindarios 111, 110, ..., 000, leídos como un número binario de 8 cifras (la regla 30 es 00011110).",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.automata_celular_elemental",
+    "nombre": "Autómata celular unidimensional (reglas elementales)",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Fila de celdas iguales con dos estados que se actualizan a la vez según una regla de transición que depende de su estado y el de sus dos vecinas; las 256 reglas elementales se numeran por el número binario de su tabla (p. ej. 30, 90, 150, 184, 232).",
+    "pagina": "Proyectos/index.html",
+    "ancla": "aut%C3%B3matas_celulares"
+   },
+   "formas": [
+    "regla 30",
+    "regla 90"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.matrices",
+    "nombre": "Producto de matrices y sistemas lineales",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "El elemento (i, j) del producto AB es el producto escalar de la fila i de A por la columna j de B; no es conmutativo. A·x es una combinación lineal de las columnas de A. La traspuesta intercambia filas y columnas, la identidad deja igual al multiplicar y la inversa deshace el producto; un sistema A x = b se resuelve en Julia con A \\ b.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "%C3%A1lgebra_lineal/matrices"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.matriz_con_listas",
+    "nombre": "Matrices como listas de listas",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Representación de una matriz como una lista de filas del mismo tamaño, con reportes propios para crearla, leer y cambiar un elemento por sus coordenadas (item, replace-item) y construir la identidad.",
+    "pagina": "Listas/index.html",
+    "ancla": "creando_nuevas_estructuras_de_datos"
+   },
+   "formas": [
+    "matriz"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.red_aleatoria",
+    "nombre": "Red aleatoria (Erdős-Rényi)",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Cada par de nodos se une con probabilidad p: grados concentrados en torno a la media (Poisson), distancia media pequeña (crece como log n) y agrupamiento bajo (C ≈ p).",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "redes_complejas"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.grafo_aleatorio",
+    "nombre": "Grafo aleatorio",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Grafo no dirigido de n nodos y m enlaces elegidos al azar entre los pares de nodos, con m como mucho n(n-1)/2 (procedimiento Grafo-aleatorio).",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "ejemplos_completos/grafo_aleatorio"
+   },
+   "formas": [
+    "grafo aleatorio"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.red_libre_escala",
+    "nombre": "Red libre de escala (Barabási-Albert)",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Red generada por crecimiento y apego preferente cuya distribución de grados es una ley de potencias, P(k) ∼ 2m(m+1) k⁻³ (teorema): pocos hubs con muchísimas conexiones. Es robusta ante fallos al azar y frágil ante ataques a los hubs.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "redes_complejas/redes_libres_de_escala"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "extensiones.red_libre_de_escala",
+    "nombre": "Red libre de escala (enlace preferencial)",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Red construida con el algoritmo de Barabási-Albert, añadiendo nodos uno a uno que se enlazan a uno anterior elegido con probabilidad proporcional a su grado; su distribución de grados sigue una ley de potencias.",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "formas": [
+    "barabasi albert"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.regla_184",
+    "nombre": "Regla 184 y atascos fantasma",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Modelo de tráfico con un autómata elemental: cada coche avanza si la casilla de delante está libre. Con densidad mayor que 0,5 aparecen atascos que nadie provoca y que retroceden; el diagrama fundamental muestra que el flujo baja al meter más coches. Lo generaliza el modelo de Nagel-Schreckenberg.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales/la_regla_184_atascos_fantasma"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.automata_celular_elemental",
+    "nombre": "Autómata celular unidimensional (reglas elementales)",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Fila de celdas iguales con dos estados que se actualizan a la vez según una regla de transición que depende de su estado y el de sus dos vecinas; las 256 reglas elementales se numeran por el número binario de su tabla (p. ej. 30, 90, 150, 184, 232).",
+    "pagina": "Proyectos/index.html",
+    "ancla": "aut%C3%B3matas_celulares"
+   },
+   "formas": [
+    "regla 184"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.satisfactibilidad",
+    "nombre": "Satisfactibilidad, tautología y modelo",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una valoración es modelo de una fórmula si la hace verdadera; la fórmula es satisfactible si tiene algún modelo, tautología si todas las valoraciones lo son e insatisfactible (contradicción) si no tiene ninguno.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "un_paseo_por_netlogo.modelo",
+    "nombre": "Modelo",
+    "capitulo": "Un paseo por NetLogo. Antecedentes y entorno",
+    "descripcion": "Representación abstracta de cierto aspecto de la realidad, formada por los elementos que lo caracterizan y las relaciones entre ellos; se clasifica, por ejemplo, en determinista o estocástico y en estático o dinámico.",
+    "pagina": "Un_Paseo_por_NetLogo/index.html",
+    "ancla": "modelado_y_resoluci%C3%B3n_de_problemas"
+   },
+   "formas": [
+    "modelo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sma.sistema_multiagente",
+    "nombre": "Sistema multiagente",
+    "capitulo": "Sistemas Multiagente",
+    "descripcion": "Sistema de varios agentes autónomos que interactúan en un entorno común, con información y capacidades limitadas, sin control global y con datos y cálculo descentralizados. Los demás agentes forman parte del entorno, que deja de ser fijo.",
+    "pagina": "Sistemas_Multiagente/index.html",
+    "ancla": "de_un_agente_muchos"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "un_paseo_por_netlogo.modelado_multiagente",
+    "nombre": "Modelado multiagente",
+    "capitulo": "Un paseo por NetLogo. Antecedentes y entorno",
+    "descripcion": "Modelar un sistema complejo con muchos agentes que actúan de forma independiente, para relacionar el comportamiento individual (nivel micro) con los patrones que emergen de sus interacciones (nivel macro).",
+    "pagina": "Un_Paseo_por_NetLogo/index.html",
+    "ancla": "qu%C3%A9_es_netlogo"
+   },
+   "formas": [
+    "sistema multiagente"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sma.torneo_axelrod",
+    "nombre": "Torneos de Axelrod",
+    "capitulo": "Sistemas Multiagente",
+    "descripcion": "Torneo en que todas las estrategias del dilema iterado juegan contra todas; en los de Axelrod (1980) ganó toma y daca, pero el ganador depende de quién más juegue.",
+    "pagina": "Sistemas_Multiagente/index.html",
+    "ancla": "juegos_repetidos_la_evoluci%C3%B3n_de_la_cooperaci%C3%B3n/los_torneos_de_axelrod"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.modelo_de_axelrod",
+    "nombre": "Modelo de diseminación cultural de Axelrod",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Cada agente tiene una cultura, un vector de F rasgos con q valores posibles; un agente copia un rasgo de un vecino con probabilidad proporcional a los rasgos que ya comparten, y el sistema acaba en globalización o en polarización cultural, manteniendo la diversidad.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "modelo_diseminaci%C3%B3n_cultural"
+   },
+   "formas": [
+    "axelrod"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.transicion_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Cambio brusco de una propiedad global (el parámetro de orden) al cruzar un valor crítico de un parámetro que varía poco a poco: de un lado el sistema está ordenado y del otro desordenado. En sistemas finitos el salto se suaviza.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "bandadas/el_modelo_de_vicsek_una_transici%C3%B3n_de_fase"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.transicion_de_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Cambio brusco del comportamiento global de un sistema al pasar un parámetro por un valor crítico, que divide el espacio de parámetros en zonas claramente distintas; en el modelo BML la velocidad cae de casi 1 a casi 0 alrededor de la densidad 0,31.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "problemas_de_tr%C3%A1fico"
+   },
+   "formas": [
+    "transicion de fase",
+    "valor critico"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "agentes_llm.ventana_contexto",
+    "nombre": "Ventana de contexto",
+    "capitulo": "Agentes basados en LLM",
+    "descripcion": "Número máximo de tokens que un modelo de lenguaje puede tener en cuenta a la vez (la entrada más lo que genera); lo que no cabe, para el modelo no existe. En la cadena de Markov de juguete es de k palabras; en un LLM, gracias a la atención y a los embeddings que generalizan, va de miles a millones de tokens, pero es finita y cada token se paga. Para un agente es su memoria de trabajo.",
+    "pagina": "Agentes_basados_en_LLM/index.html",
+    "ancla": "un_llm_visto_desde_fuera/la_ventana_de_contexto"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.contexto_de_ejecucion",
+    "nombre": "Contexto de ejecución",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "El tipo de agente (observador, tortugas, patches o enlaces) que ejecuta una instrucción; cada instrucción solo tiene sentido en algunos contextos (set color, solo para tortugas), y en el de un tipo de agentes la ejecutan todos ellos.",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "contextos_de_ejecuci%C3%B3n"
+   },
+   "formas": [
+    "contexto"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arquitecturas.capas_horizontales_verticales",
+    "nombre": "Capas horizontales y verticales",
+    "capitulo": "Arquitecturas de Agentes",
+    "descripcion": "En las capas horizontales todas reciben la percepción y proponen una acción que elige un mediador (TouringMachines); en las verticales la percepción sube capa a capa y cada una pasa a la superior lo que no sabe resolver (InteRRaP).",
+    "pagina": "Arquitecturas_de_Agentes/index.html",
+    "ancla": "arquitecturas_h%C3%ADbridas"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
+    "nombre": "Cadenas, bifurcaciones y colisionadores",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Las tres estructuras de tres nodos de un camino: cadena (A → B → C), bifurcación (A ← B → C, B causa común) y colisionador (A → B ← C). En las dos primeras A y C son dependientes, pero independientes dado B; en el colisionador, al revés: independientes, y dependientes al condicionar por B o un descendiente suyo.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "dseparaci%C3%B3n"
+   },
+   "formas": [
+    "mediador"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.confusor",
+    "nombre": "Confusor",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Una causa común de la variable cuyo efecto se estudia (X) y del resultado (Y), que hace que X e Y estén asociadas aunque X no influya en Y, o que la asociación no mida su efecto. En el ejemplo del hospital, la gravedad: los médicos tratan más a los graves, que se curan menos.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/observar_no_es_intervenir"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.confusion",
+    "nombre": "Confusión",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "El efecto causal de X sobre Y está confundido si la distribución de Y al intervenir X no coincide con la de Y condicionada a X: la asociación observada mezcla el efecto con el de otras variables (los confusores).",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "intervenciones"
+   },
+   "formas": [
+    "confusor",
+    "factor de confusion",
+    "variable de confusion"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "clustering.bic",
+    "nombre": "Criterio de información bayesiano (BIC)",
+    "capitulo": "Clusterización",
+    "descripcion": "BIC = −2 log L + p log N, con p el número de parámetros del modelo: premia ajustarse a los datos y castiga la complejidad. Entre mezclas con distinto número de grupos se elige la de menor BIC; es una forma de elegir K, alternativa al método del codo.",
+    "pagina": "Clustering/index.html",
+    "ancla": "algunos_representantes/mezclas_gaussianas_em"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "aprendizaje_de_modelos_causales.funcion_de_puntuacion",
+    "nombre": "Función de puntuación",
+    "capitulo": "Aprendizaje de modelos causales",
+    "descripcion": "Lo que mide cuánto se ajusta un grafo candidato a los datos: la log-verosimilitud penalizada por el número de parámetros (BIC, consistente) o el log-posterior bayesiano (las puntuaciones BD, BDe y BDeu, que respetan la equivalencia de Markov).",
+    "pagina": "Aprendizaje_de_Modelos_Causales/index.html",
+    "ancla": "m%C3%A9todos_de_descubrimiento_causal/m%C3%A9todos_basados_en_puntuaci%C3%B3n_y_b%C3%BAsqueda/funciones_de_puntuaci%C3%B3n"
+   },
+   "formas": [
+    "bic"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.puerta_trasera",
+    "nombre": "Criterio de la puerta trasera y fórmula de ajuste",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Si un conjunto Z no contiene descendientes de X y bloquea todos los caminos entre X e Y que entran en X por una flecha, entonces P(y | do(x)) = Σ_z P(y | x, z) P(z): el efecto causal se calcula con probabilidades observacionales, comparando dentro de cada grupo z y ponderando con el peso de z en toda la población.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/la_f%C3%B3rmula_de_ajuste"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.conjunto_de_ajuste",
+    "nombre": "Conjunto de ajuste válido",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un conjunto Z con el que la distribución intervencional se calcula con la fórmula de ajuste, p(y | do(x)) = Σ_z p(y | x, z) p(z). Los padres de X siempre lo son (ajuste por padres).",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "c%C3%A1lculo_de_intervenciones_partir_de_la_distribuci%C3%B3n_observacional/de_la_distribuci%C3%B3n_intervencional_la_observacional"
+   },
+   "formas": [
+    "formula de ajuste"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.d_separacion",
+    "nombre": "d-separación",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Criterio gráfico para leer independencias: un camino está bloqueado por la evidencia si pasa por una cadena o causa común observada, o por un efecto común no observado (ni sus descendientes); X e Y están d-separadas si todos sus caminos lo están.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas/independencias_en_una_red"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
+    "nombre": "Cadenas, bifurcaciones y colisionadores",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Las tres estructuras de tres nodos de un camino: cadena (A → B → C), bifurcación (A ← B → C, B causa común) y colisionador (A → B ← C). En las dos primeras A y C son dependientes, pero independientes dado B; en el colisionador, al revés: independientes, y dependientes al condicionar por B o un descendiente suyo.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "dseparaci%C3%B3n"
+   },
+   "formas": [
+    "cadena",
+    "causa comun"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.d_separacion",
+    "nombre": "d-separación",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Criterio gráfico para leer independencias: un camino está bloqueado por la evidencia si pasa por una cadena o causa común observada, o por un efecto común no observado (ni sus descendientes); X e Y están d-separadas si todos sus caminos lo están.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas/independencias_en_una_red"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.d_separacion",
+    "nombre": "d-separación",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Dos conjuntos de nodos A y B de un DAG están d-separados por S si todo camino entre ellos está bloqueado por S: pasa por una cadena o bifurcación cuyo nodo central está en S, o por un colisionador que no está en S ni tiene descendientes en S. Es el criterio gráfico de independencia condicional.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "dseparaci%C3%B3n"
+   },
+   "formas": [
+    "camino bloqueado",
+    "d separacion"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.d_separacion",
+    "nombre": "d-separación",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Criterio gráfico para leer independencias: un camino está bloqueado por la evidencia si pasa por una cadena o causa común observada, o por un efecto común no observado (ni sus descendientes); X e Y están d-separadas si todos sus caminos lo están.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas/independencias_en_una_red"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "motivacion.principio_causa_comun",
+    "nombre": "Principio de la causa común de Reichenbach",
+    "capitulo": "Motivación",
+    "descripcion": "Si dos variables son estadísticamente dependientes, o una causa la otra, o ambas tienen una causa común; en este caso, la dependencia desaparece al condicionar por la causa común. Es una generalización empírica (falla, por ejemplo, con series temporales) que une probabilidad y causalidad.",
+    "pagina": "Motivacion/index.html",
+    "ancla": "relaci%C3%B3n_entre_propiedades_estad%C3%ADsticas_y_estructuras_causales"
+   },
+   "formas": [
+    "causa comun"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.ensayo_aleatorizado",
+    "nombre": "Ensayo aleatorizado",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Experimento en el que el tratamiento se asigna al azar, de modo que no depende de ninguna otra variable: es una intervención, y la diferencia entre tratados y no tratados mide su efecto causal sin necesidad de conocer los confusores. Es la referencia en medicina; cuando no es posible, se recurre al ajuste con datos observacionales.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/la_f%C3%B3rmula_de_ajuste"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "introduccion.ensayo_controlado_aleatorizado",
+    "nombre": "Ensayo controlado aleatorizado",
+    "capitulo": "Introducción",
+    "descripcion": "El experimento en el que el tratamiento se asigna al azar, de modo que las diferencias entre los grupos solo pueden atribuirse al tratamiento y no a factores externos. Es el procedimiento estadístico clásico (Fisher) para establecer efectos causales.",
+    "pagina": "Introduccion/index.html",
+    "ancla": "contexto_hist%C3%B3rico"
+   },
+   "formas": [
+    "ensayo controlado aleatorizado",
+    "experimento aleatorizado",
+    "rct"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.escalera_causalidad",
+    "nombre": "Escalera de la causalidad",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Los tres niveles de preguntas de Pearl: asociación, P(y | x) (observar); intervención, P(y | do(x)) (hacer), que necesita un modelo causal o un experimento; y contrafactuales (qué habría pasado en este caso si se hubiera actuado de otro modo), que necesitan conocer los mecanismos. Ningún análisis de datos sube de nivel por sí solo.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/la_escalera_de_la_causalidad"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.contrafactual",
+    "nombre": "Contrafactual",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Lo que habría ocurrido si se hubiera actuado de otro modo, dado lo que se observó. Se modela con el SCM contrafactual (el mismo SCM con la distribución de los ruidos condicionada a las observaciones) y una intervención en él; la distribución resultante es la distribución contrafactual.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "contrafactuales"
+   },
+   "formas": [
+    "contrafactual"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.escalera_causalidad",
+    "nombre": "Escalera de la causalidad",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Los tres niveles de preguntas de Pearl: asociación, P(y | x) (observar); intervención, P(y | do(x)) (hacer), que necesita un modelo causal o un experimento; y contrafactuales (qué habría pasado en este caso si se hubiera actuado de otro modo), que necesitan conocer los mecanismos. Ningún análisis de datos sube de nivel por sí solo.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/la_escalera_de_la_causalidad"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "motivacion.escalera_de_la_causalidad",
+    "nombre": "Escalera de la causalidad",
+    "capitulo": "Motivación",
+    "descripcion": "La jerarquía de Pearl de tres niveles de conocimiento causal, cada uno contenido en el siguiente: asociación (ver, la distribución conjunta), intervención (hacer, el grafo causal y el do-cálculo) y contrafactual (imaginar, los modelos causales estructurales).",
+    "pagina": "Motivacion/index.html",
+    "ancla": "la_escalera_de_la_causalidad_de_judea_pearl"
+   },
+   "formas": [
+    "escalera de la causalidad"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.intervencion",
+    "nombre": "Intervención y operador do",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "do(X = x) fija el valor de X desde fuera: en la red causal se quitan las flechas que llegan a X y su tabla da probabilidad 1 a x (cirugía del grafo); el resto no cambia. P(y | do(x)) es en general distinta de P(y | x): observar X informa también sobre sus causas, fijarlo no.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/observar_no_es_intervenir"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.intervencion",
+    "nombre": "Intervención",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Cambiar la asignación estructural de una o varias variables de un SCM, rompiendo su dependencia de sus causas; la distribución que induce el SCM modificado es una distribución intervencional, que se escribe con el operador do. Es atómica si fija un valor, do(X := x), e imperfecta si conserva las causas directas.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "intervenciones"
+   },
+   "formas": [
+    "operador do"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.manto_markov",
+    "nombre": "Manto de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Cada variable es condicionalmente independiente de todas las demás dados sus padres, sus hijos y los otros padres de sus hijos.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas/independencias_en_una_red"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.frontera_de_markov",
+    "nombre": "Frontera de Markov",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "El menor conjunto de nodos que, conocido, hace a un nodo Y independiente de todos los demás; en un DAG está formado por los padres de Y, sus hijos y los otros padres de sus hijos. Es el conjunto ideal de variables para predecir Y.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "propiedades_de_los_modelos_basados_en_grafos/propiedad_de_markov"
+   },
+   "formas": [
+    "manto de markov",
+    "markov blanket"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.mediador_colisionador",
+    "nombre": "Mediador y colisionador",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Dos tipos de variables por los que no se debe ajustar al estimar el efecto de X en Y: un mediador, por el que pasa el efecto (X → M → Y), porque ajustar por él borra el efecto; y un colisionador, efecto común de dos causas, porque ajustar por él abre un camino y crea una dependencia que no es causal (la explicación alternativa como trampa, por ejemplo al estudiar solo a los ingresados).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/no_se_ajusta_por_todo"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
+    "nombre": "Cadenas, bifurcaciones y colisionadores",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Las tres estructuras de tres nodos de un camino: cadena (A → B → C), bifurcación (A ← B → C, B causa común) y colisionador (A → B ← C). En las dos primeras A y C son dependientes, pero independientes dado B; en el colisionador, al revés: independientes, y dependientes al condicionar por B o un descendiente suyo.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "dseparaci%C3%B3n"
+   },
+   "formas": [
+    "colisionador",
+    "mediador"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.mediador_colisionador",
+    "nombre": "Mediador y colisionador",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Dos tipos de variables por los que no se debe ajustar al estimar el efecto de X en Y: un mediador, por el que pasa el efecto (X → M → Y), porque ajustar por él borra el efecto; y un colisionador, efecto común de dos causas, porque ajustar por él abre un camino y crea una dependencia que no es causal (la explicación alternativa como trampa, por ejemplo al estudiar solo a los ingresados).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/no_se_ajusta_por_todo"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.sesgo_de_seleccion",
+    "nombre": "Sesgo de selección",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Las dependencias espurias que aparecen al condicionar, explícita o implícitamente, por una variable que decide qué individuos entran en la muestra: si es un colisionador de dos variables independientes, en la muestra parecen relacionadas. El ejemplo clásico es la paradoja de Berkson.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "propiedades_de_los_modelos_basados_en_grafos/propiedad_de_markov"
+   },
+   "formas": [
+    "sesgo de seleccion"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.paradoja_simpson",
+    "nombre": "Paradoja de Simpson",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Una asociación que aparece en cada grupo de los datos y se invierte al juntarlos: en el hospital, el tratamiento cura más a los graves y a los leves, pero en el total parece curar menos, porque se da sobre todo a los graves. Se resuelve con la estructura causal: ajustar por un confusor, no por cualquier variable.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal/la_f%C3%B3rmula_de_ajuste"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "motivacion.paradoja_de_simpson",
+    "nombre": "Paradoja de Simpson",
+    "capitulo": "Motivación",
+    "descripcion": "La situación en que la asociación entre dos variables en los datos agregados se invierte al desagregarlos por subgrupos, por una variable de confusión. Su ejemplo clásico es el de los cálculos renales: qué tratamiento es mejor depende de la estructura causal, no solo de los datos.",
+    "pagina": "Motivacion/index.html",
+    "ancla": "la_paradoja_de_simpson"
+   },
+   "formas": [
+    "paradoja de simpson"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.propiedad_markov",
+    "nombre": "Propiedad de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "El estado siguiente solo depende del actual, no de cómo se llegó a él: P(X_{t+1} | X_0,…,X_t) = P(X_{t+1} | X_t).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.propiedad_de_markov",
+    "nombre": "Propiedad de Markov",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Una distribución es markoviana respecto a un DAG si toda d-separación del grafo es una independencia condicional en la distribución (global), si cada variable es independiente de sus no-descendientes dados sus padres (local), o si su densidad se factoriza en los kernels p(x_j | pa_j); con densidad, las tres son equivalentes. La cumple la distribución inducida por cualquier SCM.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "propiedades_de_los_modelos_basados_en_grafos/propiedad_de_markov"
+   },
+   "formas": [
+    "propiedad de markov"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.red_bayesiana",
+    "nombre": "Red bayesiana",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Grafo dirigido acíclico cuyos nodos son variables aleatorias, con una flecha de cada padre a su hijo (influencia directa) y una TPC en cada nodo; representa de forma compacta la distribución conjunta.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.dag",
+    "nombre": "Grafo acíclico dirigido (DAG)",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un grafo dirigido sin ciclos dirigidos; si tiene también aristas no dirigidas, es un PDAG. Es el modelo con el que se representan las relaciones causales: una arista X → Y indica un efecto causal directo de X sobre Y.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "modelos_basados_en_grafos"
+   },
+   "formas": [
+    "dag"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.red_bayesiana",
+    "nombre": "Red bayesiana",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Grafo dirigido acíclico cuyos nodos son variables aleatorias, con una flecha de cada padre a su hijo (influencia directa) y una TPC en cada nodo; representa de forma compacta la distribución conjunta.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.grafo_dirigido",
+    "nombre": "Grafo dirigido",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un grafo G = (V, E) cuyos nodos son las variables y cuyas aristas son pares de nodos; una arista es dirigida (i → j) si no está también la inversa. Con él se definen los padres e hijos de un nodo, los nodos adyacentes, los subgrafos y el esqueleto (el grafo no dirigido con las mismas adyacencias).",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "modelos_basados_en_grafos"
+   },
+   "formas": [
+    "hijos",
+    "padres"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.red_bayesiana",
+    "nombre": "Red bayesiana",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Grafo dirigido acíclico cuyos nodos son variables aleatorias, con una flecha de cada padre a su hijo (influencia directa) y una TPC en cada nodo; representa de forma compacta la distribución conjunta.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.red_bayesiana",
+    "nombre": "Red bayesiana",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un DAG junto con una distribución conjunta que se factoriza como el producto de la distribución de cada variable dados sus padres. Es causal si la distribución la induce un SCM: entonces permite razonar sobre intervenciones con el operador do.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "redes_bayesianas"
+   },
+   "formas": [
+    "red bayesiana"
+   ],
+   "propuesta": "mismo",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.red_causal",
+    "nombre": "Red causal",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Una red bayesiana cuyas flechas son causales: cada variable la generan sus padres con el mecanismo que describe su tabla. Además de responder a preguntas de observación, P(y | x), permite predecir el efecto de intervenir, P(y | do(x)). La misma distribución puede venir de redes causales distintas: la estructura causal no se deduce solo de los datos.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.dag",
+    "nombre": "Grafo acíclico dirigido (DAG)",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un grafo dirigido sin ciclos dirigidos; si tiene también aristas no dirigidas, es un PDAG. Es el modelo con el que se representan las relaciones causales: una arista X → Y indica un efecto causal directo de X sobre Y.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "modelos_basados_en_grafos"
+   },
+   "formas": [
+    "grafo causal"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.red_causal",
+    "nombre": "Red causal",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Una red bayesiana cuyas flechas son causales: cada variable la generan sus padres con el mecanismo que describe su tabla. Además de responder a preguntas de observación, P(y | x), permite predecir el efecto de intervenir, P(y | do(x)). La misma distribución puede venir de redes causales distintas: la estructura causal no se deduce solo de los datos.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonamiento_causal"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "motivacion.modelos_predictivos_y_causales",
+    "nombre": "Modelos predictivos frente a modelos causales",
+    "capitulo": "Motivación",
+    "descripcion": "Un modelo predictivo describe asociaciones en los datos observados; un modelo causal representa el proceso que los genera. Solo el causal generaliza a otras poblaciones, permite prever el efecto de una intervención, responder preguntas contrafactuales y dar explicaciones.",
+    "pagina": "Motivacion/index.html",
+    "ancla": "correlaci%C3%B3n_no_implica_causalidad/modelos_predictivos_frente_modelos_causales"
+   },
+   "formas": [
+    "modelo causal"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "jl.orden_superior",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "descripcion": "Funciones que reciben o devuelven funciones (map, filter, reduce) y funciones anónimas.",
+    "pagina": "Julia/index.html",
+    "ancla": "funciones/orden_superior"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.map",
+    "nombre": "Aplicar a cada elemento (map)",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Reporte map [ x -> reporte ] lista, que devuelve la lista de los resultados de aplicar el reporte a cada elemento; con paréntesis combina varias listas elemento a elemento; n-values equivale a map sobre range.",
+    "pagina": "Listas/index.html",
+    "ancla": "iteraciones_sobre_listas"
+   },
+   "formas": [
+    "map"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "jl.orden_superior",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "descripcion": "Funciones que reciben o devuelven funciones (map, filter, reduce) y funciones anónimas.",
+    "pagina": "Julia/index.html",
+    "ancla": "funciones/orden_superior"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.filter",
+    "nombre": "Filtrado de listas (filter)",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Reporte filter [ x -> condición ] lista, que devuelve los elementos de la lista que verifican un predicado, escrito como un procedimiento anónimo de una entrada; es el análogo para listas de with.",
+    "pagina": "Listas/index.html",
+    "ancla": "filtrado_de_listas"
+   },
+   "formas": [
+    "filter"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "jl.orden_superior",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "descripcion": "Funciones que reciben o devuelven funciones (map, filter, reduce) y funciones anónimas.",
+    "pagina": "Julia/index.html",
+    "ancla": "funciones/orden_superior"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.procedimiento_anonimo",
+    "nombre": "Procedimientos anónimos",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Tipo de dato de NetLogo, [ [x1 … xN] -> cuerpo ], que guarda un reporte anónimo (devuelve un valor) o un comando anónimo (ejecuta acciones); se guarda en variables, se pasa a procedimientos o se devuelve, y se ejecuta con runresult o run pasándole sus datos de entrada. Es lo que reciben n-values, filter, sort-by, foreach, map y reduce, y permite procedimientos de orden superior.",
+    "pagina": "Listas/index.html",
+    "ancla": "procedimientos_an%C3%B3nimos"
+   },
+   "formas": [
+    "funciones de orden superior"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "jl.orden_superior",
+    "nombre": "Funciones de orden superior",
+    "capitulo": "Lógica en Julia",
+    "descripcion": "Funciones que reciben o devuelven funciones (map, filter, reduce) y funciones anónimas.",
+    "pagina": "Julia/index.html",
+    "ancla": "funciones/orden_superior"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.reduce",
+    "nombre": "Reducción de listas (reduce)",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Reporte reduce reporte lista, que combina de izquierda a derecha los elementos de una lista (no vacía) con un reporte de dos entradas hasta dejar un solo valor, como en la suma de una lista o la evaluación de un polinomio por Horner.",
+    "pagina": "Listas/index.html",
+    "ancla": "iteraciones_sobre_listas"
+   },
+   "formas": [
+    "reduce"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.expresividad_conectividad",
+    "nombre": "La conectividad no es expresable en LPO",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Ninguna fórmula de primer orden expresa que un grafo sea conexo; la conexión se puede, en cambio, definir con reglas y deducir.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "grafos/la_conectividad_una_propiedad_que_no_se_puede_expresar"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.calculo_de_componentes",
+    "nombre": "Cálculo de las componentes conexas",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Algoritmo que numera las componentes conexas de un grafo: mientras quedan nodos sin etiquetar, toma uno al azar, le asigna un número nuevo y propaga recursivamente esa etiqueta a sus vecinos (procedimientos componentes-conexas y extiende-componente).",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "ejemplos_completos/componentes_conexas"
+   },
+   "formas": [
+    "componentes conexas"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.expresividad_conectividad",
+    "nombre": "La conectividad no es expresable en LPO",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Ninguna fórmula de primer orden expresa que un grafo sea conexo; la conexión se puede, en cambio, definir con reglas y deducir.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "grafos/la_conectividad_una_propiedad_que_no_se_puede_expresar"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.componente_conexa",
+    "nombre": "Grafo conexo y componente conexa",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Un grafo es conexo si la distancia entre cualesquiera dos de sus nodos es finita; una componente conexa es un subgrafo conexo maximal, que no puede crecer añadiendo más nodos conectados con él.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "formas": [
+    "componentes conexas"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.expresividad_conectividad",
+    "nombre": "La conectividad no es expresable en LPO",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Ninguna fórmula de primer orden expresa que un grafo sea conexo; la conexión se puede, en cambio, definir con reglas y deducir.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "grafos/la_conectividad_una_propiedad_que_no_se_puede_expresar"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "interfaz_de_uso.reconocimiento_de_grupos",
+    "nombre": "Reconocimiento de grupos",
+    "capitulo": "Creando el interfaz de uso. Controles, gráficas y documentación",
+    "descripcion": "Problema de identificar y numerar los grupos de patches del mismo color conectados horizontal o verticalmente; se resuelve marcando cada patch con una propiedad grupo y propagando recursivamente el número de grupo a los vecinos (neighbors4) del mismo color aún sin marcar.",
+    "pagina": "Interfaz_de_Uso/index.html",
+    "ancla": "ejemplos_completos/reconocimiento_de_grupos"
+   },
+   "formas": [
+    "componentes conexas"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.induccion",
+    "nombre": "Principio de inducción sobre fórmulas",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Para probar que todas las fórmulas cumplen una propiedad basta probarlo para las variables y ver que se conserva al aplicar cada conectiva.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sintaxis_de_lp/principio_de_inducci%C3%B3n_sobre_f%C3%B3rmulas"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "listas.recursion_sobre_listas",
+    "nombre": "Recursión sobre listas",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Forma de definir reportes sobre listas aprovechando su definición constructiva: un caso base para la lista vacía y un caso recursivo que descompone la lista en su primer elemento y el resto (first y but-first), como en longitud o suma.",
+    "pagina": "Listas/index.html",
+    "ancla": "recursi%C3%B3n_en_listas"
+   },
+   "formas": [
+    "recursion estructural"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.grafo_estructura",
+    "nombre": "Un grafo como L-estructura",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Un grafo es una L-estructura con un predicado binario de arista; sus propiedades se comprueban evaluando fórmulas.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "grafos/un_grafo_es_una_estructura"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.grafo",
+    "nombre": "Grafo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Estructura matemática G = (V, E) formada por un conjunto de nodos (vértices) y un conjunto de lados (aristas) que unen pares de nodos; puede ser dirigido o no dirigido, ponderado o etiquetado, y se llama multigrafo si admite lazos o lados repetidos.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "formas": [
+    "grafo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.valor_verdad",
+    "nombre": "Valor de verdad de una fórmula",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Toda valoración se extiende de forma única a todas las fórmulas, aplicando las funciones de verdad de las conectivas.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/valoraciones_y_valores_de_verdad"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "un_paseo_por_netlogo.ciclo_de_modelado",
+    "nombre": "Ciclo de modelado",
+    "capitulo": "Un paseo por NetLogo. Antecedentes y entorno",
+    "descripcion": "Las fases para construir un buen modelo: interpretar y formalizar el fenómeno real, implementarlo para simularlo y evaluar los resultados frente a la realidad, repetidas por aproximaciones sucesivas.",
+    "pagina": "Un_Paseo_por_NetLogo/index.html",
+    "ancla": "modelado_y_resoluci%C3%B3n_de_problemas"
+   },
+   "formas": [
+    "evaluacion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "aplpo.grafo_estructura",
+    "nombre": "Un grafo como L-estructura",
+    "capitulo": "Aplicaciones de la LPO",
+    "descripcion": "Un grafo es una L-estructura con un predicado binario de arista; sus propiedades se comprueban evaluando fórmulas.",
+    "pagina": "AplicacionesLPO/index.html",
+    "ancla": "grafos/un_grafo_es_una_estructura"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.grafo_dirigido",
+    "nombre": "Grafo dirigido",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un grafo G = (V, E) cuyos nodos son las variables y cuyas aristas son pares de nodos; una arista es dirigida (i → j) si no está también la inversa. Con él se definen los padres e hijos de un nodo, los nodos adyacentes, los subgrafos y el esqueleto (el grafo no dirigido con las mismas adyacencias).",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "modelos_basados_en_grafos"
+   },
+   "formas": [
+    "grafo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.cilindros",
+    "nombre": "Cilindros del espacio de códigos y la premedida $\\mu_0$",
+    "capitulo": "El juego del caos: un algoritmo para generar el atractor de un IFS",
+    "descripcion": "Un cilindro es $C(\\omega_1\\cdots\\omega_n)=\\{\\gamma\\in\\Sigma:\\gamma_j=\\omega_j,\\ 1\\leq j\\leq n\\}$; los cilindros son abiertos y cerrados, generan $\\mathcal B(\\Sigma)$, y sus uniones finitas forman un álgebra $\\mathcal F$ sobre la que $\\mu_0(C(\\omega_1\\cdots\\omega_n))=p_{\\omega_1}\\cdots p_{\\omega_n}$ está bien definida y es finitamente aditiva.",
+    "pagina": "El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.topologia_del_mundo",
+    "nombre": "Topología del mundo",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "Forma de identificar los bordes del mundo finito de NetLogo para que no tenga fronteras: cilindro vertical, cilindro horizontal o toro; los agentes que cruzan un borde aparecen por el opuesto y los patches de los bordes son vecinos.",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "el_mundo_de_netlogo/el_mundo_de_los_patches"
+   },
+   "formas": [
+    "cilindro"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.conexion",
+    "nombre": "Conexión y desconexión total",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Un espacio es conexo si sus únicos abiertos y cerrados a la vez son $\\emptyset$ y $X$; un conjunto es totalmente disconexo si sus únicos subconjuntos conexos no vacíos son los puntos; conexo por caminos si dos puntos cualesquiera se unen por una curva continua.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "conexi%C3%B3n_en_espacios_m%C3%A9tricos"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.componente_conexa",
+    "nombre": "Grafo conexo y componente conexa",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Un grafo es conexo si la distancia entre cualesquiera dos de sus nodos es finita; una componente conexa es un subgrafo conexo maximal, que no puede crecer añadiendo más nodos conectados con él.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "formas": [
+    "conexo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.totalmente_acotado",
+    "nombre": "Conjunto totalmente acotado",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Un conjunto finito $\\{x_1,\\dots,x_n\\}$ es una $\\varepsilon$-red de $A$ si $A\\subset\\bigcup_j\\overline{B(x_j,\\varepsilon)}$; $A$ es totalmente acotado si tiene una $\\varepsilon$-red para cada $\\varepsilon > 0$. Implica acotado, pero no al revés (bola unidad de $\\ell_2$).",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "compacidad_en_espacios_m%C3%A9tricos"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.grafo",
+    "nombre": "Grafo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Estructura matemática G = (V, E) formada por un conjunto de nodos (vértices) y un conjunto de lados (aristas) que unen pares de nodos; puede ser dirigido o no dirigido, ponderado o etiquetado, y se llama multigrafo si admite lazos o lados repetidos.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "formas": [
+    "red"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.espacio_metrico",
+    "nombre": "Espacio métrico",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Un conjunto $X$ con una distancia $d$ (nula solo en la diagonal, simétrica y con desigualdad triangular). Las bolas abiertas $B(x,\\varepsilon)$ son base de la topología: abiertos y cerrados.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.camino_y_distancia",
+    "nombre": "Camino y distancia en un grafo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Un camino es una sucesión alternante de nodos y lados que une dos nodos; su longitud es el número de lados, y la distancia entre dos nodos es la longitud del camino más corto (geodésica), infinita si no hay camino.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "formas": [
+    "distancia"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.lema_salto",
+    "nombre": "Lema del salto de las medidas de Hausdorff",
+    "capitulo": "Medidas de Hausdorff",
+    "descripcion": "Si $s < t$ y $\\mathcal H^s(F) < \\infty$, entonces $\\mathcal H^t(F)=0$: la función $s\\mapsto\\mathcal H^s(F)$ vale $+\\infty$ hasta un valor crítico y $0$ después.",
+    "pagina": "P3Medidas_de_Hausdorff/index.html",
+    "ancla": "la_dimensi%C3%B3n_de_hausdorff"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.transicion_de_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Cambio brusco del comportamiento global de un sistema al pasar un parámetro por un valor crítico, que divide el espacio de parámetros en zonas claramente distintas; en el modelo BML la velocidad cae de casi 1 a casi 0 alrededor de la densidad 0,31.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "problemas_de_tr%C3%A1fico"
+   },
+   "formas": [
+    "valor critico"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.medir_a_escalas",
+    "nombre": "Medir a distintas escalas: la idea de dimensión fractal",
+    "capitulo": "Introducción",
+    "descripcion": "Para cada escala $\\varepsilon$ se mide el conjunto ignorando los detalles menores que $\\varepsilon$, $M_\\varepsilon(X)$; si $M_\\varepsilon(X)\\sim c\\,\\varepsilon^{-s}$, el exponente $s=\\lim\\frac{\\log M_\\varepsilon(X)}{\\log(1/\\varepsilon)}$ es la dimensión. Para el conjunto de Cantor sale un exponente no entero, $\\log 2/\\log 3$.",
+    "pagina": "P3Introduccion/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "extensiones.red_libre_de_escala",
+    "nombre": "Red libre de escala (enlace preferencial)",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Red construida con el algoritmo de Barabási-Albert, añadiendo nodos uno a uno que se enlazan a uno anterior elegido con probabilidad proporcional a su grado; su distribución de grados sigue una ley de potencias.",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "formas": [
+    "ley de potencias"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.metrica_codigos",
+    "nombre": "Métrica del espacio de códigos",
+    "capitulo": "El espacio de códigos y el atractor",
+    "descripcion": "$\\delta_r(\\omega,\\tau)=r^{s(\\omega,\\tau)}$, con $s$ la longitud del prefijo común, es una métrica que hace a $\\Sigma$ compacto; las $\\sigma_k$ son similitudes de razón $r$ y $\\Sigma$ es el autosimilar de $\\{\\sigma_1,\\dots,\\sigma_N\\}$ (el espacio de Cantor con $N$ símbolos).",
+    "pagina": "El_Espacio_de_Codigos_y_el_Atractor/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.topologia_del_mundo",
+    "nombre": "Topología del mundo",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "Forma de identificar los bordes del mundo finito de NetLogo para que no tenga fronteras: cilindro vertical, cilindro horizontal o toro; los agentes que cruzan un borde aparecen por el opuesto y los patches de los bordes son vecinos.",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "el_mundo_de_netlogo/el_mundo_de_los_patches"
+   },
+   "formas": [
+    "cilindro"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.punto_critico",
+    "nombre": "Puntos críticos y valores críticos",
+    "capitulo": "Dinámica de polinomios: primeras definiciones",
+    "descripcion": "Un punto crítico de $f$ es un cero de $f'$ y su imagen es un valor crítico; un polinomio de grado $d$ tiene a lo sumo $d-1$. Son los puntos donde $f$ no es localmente inyectiva, y un punto fijo es superatractor si y solo si es crítico.",
+    "pagina": "P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html",
+    "ancla": "%C3%B3rbitas_puntos_peri%C3%B3dicos_y_multiplicadores"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.transicion_de_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Cambio brusco del comportamiento global de un sistema al pasar un parámetro por un valor crítico, que divide el espacio de parámetros en zonas claramente distintas; en el modelo BML la velocidad cae de casi 1 a casi 0 alrededor de la densidad 0,31.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "problemas_de_tr%C3%A1fico"
+   },
+   "formas": [
+    "valor critico"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "lap.forma_dirichlet_finita",
+    "nombre": "Formas de Dirichlet en un conjunto finito",
+    "capitulo": "El laplaciano en los conjuntos postcríticamente finitos",
+    "descripcion": "Forma bilineal simétrica en $\\ell(V)$ con $\\mathcal E(u)\\geq0$, nula solo en las constantes y con la propiedad de Markov $\\mathcal E(\\bar u)\\leq\\mathcal E(u)$; las de la forma $\\sum c_{xy}(u(x)-u(y))(v(x)-v(y))$ con conductancias $c_{xy}\\geq0$ son de Dirichlet si y solo si el grafo de conductancias positivas es conexo.",
+    "pagina": "P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html",
+    "ancla": "formas_de_dirichlet_y_laplacianos_en_conjuntos_finitos"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.propiedad_de_markov",
+    "nombre": "Propiedad de Markov",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Una distribución es markoviana respecto a un DAG si toda d-separación del grafo es una independencia condicional en la distribución (global), si cada variable es independiente de sus no-descendientes dados sus padres (local), o si su densidad se factoriza en los kernels p(x_j | pa_j); con densidad, las tres son equivalentes. La cumple la distribución inducida por cualquier SCM.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "propiedades_de_los_modelos_basados_en_grafos/propiedad_de_markov"
+   },
+   "formas": [
+    "propiedad de markov"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.camino_y_distancia",
+    "nombre": "Camino y distancia en un grafo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Un camino es una sucesión alternante de nodos y lados que une dos nodos; su longitud es el número de lados, y la distancia entre dos nodos es la longitud del camino más corto (geodésica), infinita si no hay camino.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.caminos_y_ancestros",
+    "nombre": "Caminos, ancestros y descendientes",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un camino es una sucesión de nodos distintos, cada uno adyacente al siguiente; es dirigido si todas sus aristas van en el mismo sentido, y un ciclo si vuelve al nodo de partida. Un nodo es ancestro de otro (y este, descendiente suyo) si hay un camino dirigido del primero al segundo.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "modelos_basados_en_grafos"
+   },
+   "formas": [
+    "camino",
+    "ciclo"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "herramientas_adicionales.experimento",
+    "nombre": "Experimento de BehaviorSpace",
+    "capitulo": "Herramientas adicionales: NetLogo Web, BehaviorSpace y HubNet",
+    "descripcion": "Definición de una exploración en BehaviorSpace: variables que varían (lista de valores o [inicio incremento fin]), repeticiones por cada combinación, medidas (reportes), comandos de setup, go y finales, condición de parada y límite de tiempo.",
+    "pagina": "Herramientas_Adicionales/index.html",
+    "ancla": "behaviorspace/dise%C3%B1o_de_experimentos"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "introduccion.ensayo_controlado_aleatorizado",
+    "nombre": "Ensayo controlado aleatorizado",
+    "capitulo": "Introducción",
+    "descripcion": "El experimento en el que el tratamiento se asigna al azar, de modo que las diferencias entre los grupos solo pueden atribuirse al tratamiento y no a factores externos. Es el procedimiento estadístico clásico (Fisher) para establecer efectos causales.",
+    "pagina": "Introduccion/index.html",
+    "ancla": "contexto_hist%C3%B3rico"
+   },
+   "formas": [
+    "diseno de experimentos"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.grafo",
+    "nombre": "Grafo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Estructura matemática G = (V, E) formada por un conjunto de nodos (vértices) y un conjunto de lados (aristas) que unen pares de nodos; puede ser dirigido o no dirigido, ponderado o etiquetado, y se llama multigrafo si admite lazos o lados repetidos.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "b": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.grafo_dirigido",
+    "nombre": "Grafo dirigido",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Un grafo G = (V, E) cuyos nodos son las variables y cuyas aristas son pares de nodos; una arista es dirigida (i → j) si no está también la inversa. Con él se definen los padres e hijos de un nodo, los nodos adyacentes, los subgrafos y el esqueleto (el grafo no dirigido con las mismas adyacencias).",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "modelos_basados_en_grafos"
+   },
+   "formas": [
+    "grafo",
+    "grafo dirigido",
+    "subgrafo"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.5)"
+  }
+ ]
+}

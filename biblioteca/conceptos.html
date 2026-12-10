@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conceptos entre códices</title>
+<style>
+  /* CONCEPTOS ENTRE CÓDICES (biblioteca.jl; motor: portal/conceptos_comunes.jl): el mapa de conceptos común a los códices. */
+  :root { --acento: #1d3a5f; --acento-claro: #eef2f7; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
+          --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; --azul: #2b6cb0; --azul-fondo: #e8f0fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fafbfc; color: #333; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: .8em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.6em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); font-size: .9em; }
+  main { padding: 1.2em; max-width: 1200px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: .3em 0 .5em; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f0f2f5; padding: 0 .25em; border-radius: 3px; }
+  button { font-family: inherit; font-size: .9em; padding: .3em .8em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.peligro { background: #fff; color: var(--rojo); border-color: var(--rojo); }
+  button:disabled { opacity: .45; cursor: default; }
+  select, input[type=text], input[type=search] { font-family: inherit; font-size: .9em; padding: .3em .45em; border: 1px solid #ccd; border-radius: 4px; background: #fff; }
+  .barra { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; }
+  .caja { background: #fff; border: 1px solid var(--borde); border-radius: 6px; padding: .7em 1.1em 1em; margin: 0 0 1em; }
+  .aviso { padding: .5em .8em; border-radius: 4px; font-size: .9em; margin: .6em 0; }
+  .aviso.ok { background: var(--ok-fondo); color: var(--ok); }
+  .aviso.error { background: var(--rojo-fondo); color: var(--rojo); white-space: pre-wrap; }
+  .aviso.info { background: var(--ambar-fondo); color: #6b4a12; }
+  /* los códices incluidos */
+  .libros { display: flex; flex-wrap: wrap; gap: .6em; margin: .4em 0 .8em; }
+  .libro { border: 1px solid var(--borde); border-left: 4px solid var(--acento); border-radius: 4px; padding: .35em .7em; font-size: .9em; background: #fff; }
+  .libro b { font-weight: normal; color: var(--acento); }
+  .libro .x { border: none; background: none; color: var(--gris); padding: 0 0 0 .4em; cursor: pointer; font-size: 1em; }
+  .libro.cambiado { border-left-color: var(--ambar); }
+  /* la revisión */
+  .filtros { position: sticky; top: 0; z-index: 5; background: #fafbfc; padding: .5em 0; border-bottom: 1px solid var(--borde); margin-bottom: .6em; }
+  .grupo { margin: 1.2em 0 .4em; font-family: 'Playfair Display', Georgia, serif; color: var(--acento); font-size: 1.15em; }
+  .pareja { background: #fff; border: 1px solid var(--borde); border-radius: 6px; margin: .5em 0; padding: .55em .8em; }
+  .pareja.d-mismo { border-left: 5px solid var(--ok); }
+  .pareja.d-relacionado { border-left: 5px solid var(--azul); }
+  .pareja.d-no { border-left: 5px solid #bbb; opacity: .75; }
+  .lados { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+  .lado .nombre { font-size: 1.02em; }
+  .lado .nombre a { color: var(--acento); text-decoration: none; }
+  .lado .nombre a:hover { text-decoration: underline; }
+  .lado .donde { font-size: .78em; color: var(--gris); }
+  .lado .desc { font-size: .85em; margin-top: .2em; color: #444; }
+  .pie { display: flex; gap: .5em; flex-wrap: wrap; align-items: center; margin-top: .45em; padding-top: .4em; border-top: 1px dashed var(--borde); font-size: .88em; }
+  .forma { border: 1px solid #ccd; border-radius: 10px; padding: 0 .55em; font-size: .85em; background: #f6f7f9; cursor: pointer; }
+  .forma.generica { text-decoration: line-through; color: var(--gris); }
+  .forma:hover { border-color: var(--rojo); }
+  .propuesta { color: #555; }
+  .propuesta .que { font-weight: bold; }
+  .propuesta .de { color: var(--gris); font-size: .9em; }
+  .decidir { margin-left: auto; display: flex; gap: .3em; }
+  .decidir button { padding: .2em .6em; font-size: .85em; }
+  .decidir button.d-mismo { border-color: var(--ok); color: var(--ok); background: #fff; }
+  .decidir button.d-relacionado { border-color: var(--azul); color: var(--azul); background: #fff; }
+  .decidir button.d-no { border-color: #999; color: #666; background: #fff; }
+  .decidir button.d-mismo.activo { background: var(--ok); color: #fff; }
+  .decidir button.d-relacionado.activo { background: var(--azul); color: #fff; }
+  .decidir button.d-no.activo { background: #888; color: #fff; }
+  .ya-no { color: var(--rojo); font-size: .85em; }
+  pre.salida { max-height: 9em; overflow: auto; background: #1e2430; color: #dfe6ee; font-size: .75em; padding: .4em .7em; border-radius: 4px; white-space: pre-wrap; margin: .4em 0 0; }
+  .genericos .forma { cursor: default; }
+  .genericos .forma button { border: none; background: none; color: var(--gris); padding: 0 0 0 .3em; cursor: pointer; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) { .lados { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Conceptos entre códices</h1>
+  <a href="/">← Mis códices</a>
+  <span class="nota" style="margin-left:auto">El primer paso del mapa de conceptos común: qué conceptos comparten los códices.</span>
+</header>
+<main>
+  <section class="caja">
+    <h2>Los códices del mapa común</h2>
+    <p class="nota">Se buscan los conceptos de códices distintos cuyo nombre o algún alias coinciden (sin tildes ni mayúsculas).
+    Solo se LEEN sus mapas: no se cambia ninguno. Lo que decides se guarda en <code>portal/conceptos_comunes.json</code>, en el
+    repositorio del sistema, que es público.</p>
+    <div class="libros" id="libros"></div>
+    <div class="barra">
+      <select id="candidato"></select>
+      <button id="b-incluir">＋ Añadir al mapa común</button>
+      <button class="sec" id="b-buscar" title="Con los mapas de ahora: encuentra las coincidencias nuevas y conserva lo decidido">Volver a buscar</button>
+    </div>
+    <div id="aviso-libros"></div>
+  </section>
+
+  <section class="caja">
+    <h2>Proponer con un modelo de lenguaje</h2>
+    <p class="nota">Un modelo lee cada pareja sin decidir (los dos conceptos, con su capítulo y su descripción) y propone «mismo»,
+    «relacionado» o «no», con su porqué. Solo PROPONE: lo decides tú abajo. Usa el <code>llm.toml</code> del códice que elijas.
+    Si se corta, al volver a lanzarlo sigue con las que faltan.</p>
+    <div class="barra">
+      <label>Configuración de <select id="llm"></select></label>
+      <label>modelo <input type="text" id="modelo" placeholder="(el de ese códice)" size="22"></label>
+      <button id="b-proponer">Proponer</button>
+      <button class="sec" id="b-parar" hidden>Parar</button>
+      <span class="nota" id="por-proponer"></span>
+    </div>
+    <div id="progreso"></div>
+  </section>
+
+  <section>
+    <div class="filtros barra">
+      <select id="f-estado">
+        <option value="pendientes">Sin decidir</option>
+        <option value="decididas">Decididas</option>
+        <option value="todas">Todas</option>
+        <option value="ya_no">Que ya no salen</option>
+      </select>
+      <select id="f-libros"></select>
+      <select id="f-propuesta">
+        <option value="">cualquier propuesta</option>
+        <option value="mismo">propuesta: mismo</option>
+        <option value="relacionado">propuesta: relacionado</option>
+        <option value="no">propuesta: no</option>
+        <option value="-">sin propuesta</option>
+      </select>
+      <input type="search" id="f-texto" placeholder="Buscar un concepto…" size="22">
+      <span class="nota" id="cuenta"></span>
+      <button id="b-aceptar" style="margin-left:auto" title="Las que se ven y tienen propuesta pasan a decididas, con esa propuesta">Aceptar las propuestas que se ven</button>
+      <button class="sec" id="b-quitar-ya-no" hidden>Quitar las que ya no salen</button>
+    </div>
+    <div id="aviso"></div>
+    <div id="lista"></div>
+    <div class="barra" style="justify-content:center"><button class="sec" id="b-mas" hidden>Mostrar más</button></div>
+  </section>
+
+  <section class="caja genericos" style="margin-top:1.5em">
+    <h2>Formas genéricas</h2>
+    <p class="nota">Las palabras que no bastan para emparejar dos conceptos («modelo», «red»…). Una pareja sin decidir que solo
+    coincide por formas genéricas recibe la propuesta «no». Se marcan pulsando la forma en una pareja.</p>
+    <div class="barra" id="genericos"></div>
+  </section>
+</main>
+<script>
+'use strict';
+const CLAVE = '__CLAVE__';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
+    headers: {'X-Biblioteca-Clave': CLAVE, 'Content-Type': 'application/json'}, body: cuerpo ? JSON.stringify(cuerpo) : undefined})
+  .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error); return d; });
+const accion = d => api('/api/conceptos', d);
+function aviso(dónde, tipo, html) { $(dónde).innerHTML = html ? `<div class="aviso ${tipo}">${html}</div>` : ''; }
+
+let E = null;              // el estado: libros, candidatos, con_llm, genericos, coincidencias, propuesta
+let cuantas = 60;          // cuántas parejas se pintan (Mostrar más)
+
+function cargar() {
+  return api('/api/conceptos').then(d => { E = d; pintarTodo(); }).catch(e => aviso('#aviso', 'error', esc(e.message)));
+}
+
+// ── Los códices ───────────────────────────────────────────────────────────────────────────────────────────────────────
+function pintarLibros() {
+  $('#libros').innerHTML = E.libros.map(l => `<span class="libro${l.cambiado ? ' cambiado' : ''}"
+      title="${l.cambiado ? 'Su mapa ha cambiado desde la última búsqueda: «Volver a buscar»' : 'Buscado el ' + esc(l.buscado)}">
+      <b>${esc(l.titulo)}</b> · ${l.conceptos} conceptos${l.web ? '' : ' · <i>sin web</i>'}${l.local ? '' : ' · <i>no está en este ordenador</i>'}
+      ${l.cambiado ? ' · <i>ha cambiado</i>' : ''}
+      <button class="x" title="Sacarlo del mapa común (con sus parejas y lo decidido sobre ellas)" data-sacar="${esc(l.titulo)}">×</button></span>`).join('')
+    || '<span class="nota">Todavía ninguno: añade el primero.</span>';
+  const c = E.candidatos.filter(c => !c.error);
+  $('#candidato').innerHTML = c.length ? c.map(c => `<option value="${c.id}">${esc(c.titulo)} (${c.conceptos} conceptos${c.web ? '' : ', sin web'})</option>`).join('')
+                                       : '<option value="">(todos tus códices están ya en el mapa)</option>';
+  $('#b-incluir').disabled = !c.length;
+  $('#b-buscar').classList.toggle('sec', !E.libros.some(l => l.cambiado));
+  const malos = E.candidatos.filter(c => c.error);
+  if (malos.length) aviso('#aviso-libros', 'info', malos.map(c => `${esc(c.titulo)}: ${esc(c.error)}`).join('<br>'));
+}
+$('#libros').addEventListener('click', ev => {
+  const t = ev.target.dataset.sacar;
+  if (!t || !confirm(`¿Sacar «${t}» del mapa común?\n\nSe quitan sus parejas y lo que hayas decidido sobre ellas. Su mapa no se toca.`)) return;
+  accion({accion: 'sacar', titulo: t}).then(cargar).catch(e => aviso('#aviso-libros', 'error', esc(e.message)));
+});
+$('#b-incluir').onclick = () => {
+  const c = E.candidatos.find(c => c.id === $('#candidato').value);
+  if (!c) return;
+  if (!c.web && !confirm(`«${c.titulo}» no tiene web (no está publicado).\n\nLos nombres, las descripciones y las anclas de sus ` +
+      `conceptos quedarán en portal/conceptos_comunes.json, en el repositorio del sistema, que es PÚBLICO en GitHub, ` +
+      `y los enlaces a sus secciones solo funcionarán en este ordenador.\n\n¿Lo añades de todos modos?`)) return;
+  aviso('#aviso-libros', 'info', `Buscando las coincidencias de «${esc(c.titulo)}» con los demás…`);
+  accion({accion: 'incluir', id: c.id}).then(r => {
+    aviso('#aviso-libros', 'ok', `«${esc(c.titulo)}» añadido: ${r.nuevas} parejas nuevas por revisar.` + errores(r));
+    cargar();
+  }).catch(e => aviso('#aviso-libros', 'error', esc(e.message)));
+};
+$('#b-buscar').onclick = () => {
+  aviso('#aviso-libros', 'info', 'Buscando…');
+  accion({accion: 'buscar'}).then(r => {
+    aviso('#aviso-libros', 'ok', `Hecho: ${r.nuevas} parejas nuevas` + (r.ya_no ? `, ${r.ya_no} revisadas que ya no salen` : '') + '.' + errores(r));
+    cargar();
+  }).catch(e => aviso('#aviso-libros', 'error', esc(e.message)));
+};
+const errores = r => r.errores && r.errores.length ? '<br>No se ha podido leer: ' + r.errores.map(esc).join('; ') : '';
+
+// ── La propuesta del modelo ───────────────────────────────────────────────────────────────────────────────────────────
+let relojPropuesta = null;
+function pintarPropuesta() {
+  const sel = $('#llm'), antes = sel.value;
+  sel.innerHTML = E.con_llm.length ? E.con_llm.map(c => `<option value="${c.id}">${esc(c.titulo)}</option>`).join('')
+                                   : '<option value="">(ningún códice tiene llm.toml)</option>';
+  if (antes) sel.value = antes;
+  const pend = E.coincidencias.filter(p => !p.decision && !p.propuesta && !p.ya_no).length;
+  $('#por-proponer').textContent = pend ? `${pend} parejas sin propuesta` : 'Todas las parejas sin decidir tienen ya propuesta.';
+  progreso(E.propuesta);
+}
+function progreso(p) {
+  $('#b-proponer').disabled = p.activa || !E.con_llm.length;
+  $('#b-parar').hidden = !p.activa;
+  $('#progreso').innerHTML = (p.lineas.length ? `<pre class="salida">${esc(p.lineas.join('\n'))}</pre>` : '') +
+    (p.error ? `<div class="aviso error">${esc(p.error)}</div>` : '');
+  clearTimeout(relojPropuesta);
+  if (p.activa) relojPropuesta = setTimeout(() => api('/api/conceptos/propuesta').then(q => {
+    if (!q.activa) cargar(); else progreso(q);
+  }), 2500);
+}
+$('#b-proponer').onclick = () => {
+  accion({accion: 'proponer', id: $('#llm').value, modelo: $('#modelo').value}).then(r => {
+    E.propuesta = {activa: true, lineas: [`Con ${r.modelo}…`], error: ''};
+    progreso(E.propuesta);
+  }).catch(e => aviso('#progreso', 'error', esc(e.message)));
+};
+$('#b-parar').onclick = () => accion({accion: 'parar'}).then(() => $('#b-parar').disabled = true);
+
+// ── La revisión ───────────────────────────────────────────────────────────────────────────────────────────────────────
+const par = p => p.a.libro + ' ↔ ' + p.b.libro;
+function pintarFiltros() {
+  const pares = [...new Set(E.coincidencias.map(par))];
+  const antes = $('#f-libros').value;
+  $('#f-libros').innerHTML = '<option value="">todos los libros</option>' + pares.map(x => `<option>${esc(x)}</option>`).join('');
+  if (pares.includes(antes)) $('#f-libros').value = antes;
+  $('#b-quitar-ya-no').hidden = !E.coincidencias.some(p => p.ya_no);
+}
+const sinTildes = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function visibles() {
+  const est = $('#f-estado').value, lib = $('#f-libros').value, pro = $('#f-propuesta').value, txt = sinTildes($('#f-texto').value.trim());
+  return E.coincidencias.filter(p =>
+    (est === 'todas' || (est === 'ya_no' ? p.ya_no : est === 'pendientes' ? !p.decision : !!p.decision)) &&
+    (!lib || par(p) === lib) &&
+    (!pro || (pro === '-' ? !p.propuesta : p.propuesta === pro)) &&
+    (!txt || sinTildes(p.a.nombre + ' ' + p.b.nombre + ' ' + (p.formas || []).join(' ')).includes(txt)));
+}
+function enlace(c) {
+  const l = E.libros.find(l => l.titulo === c.libro) || {};
+  if (!c.pagina) return '';
+  const ancla = c.ancla ? '#' + c.ancla : '';
+  return l.local ? `/ver/${l.local}/${c.pagina}${ancla}` : l.web ? l.web.replace(/\/?$/, '/') + c.pagina + ancla : '';
+}
+function lado(c) {
+  const url = enlace(c);
+  return `<div class="lado"><div class="nombre">${url ? `<a href="${esc(url)}" target="_blank">${esc(c.nombre)}</a>` : esc(c.nombre)}</div>
+    <div class="donde">${esc(c.libro)} · ${esc(c.capitulo)}</div><div class="desc">${esc(c.descripcion)}</div></div>`;
+}
+function tarjeta(p) {
+  const gen = new Set(E.genericos);
+  const formas = (p.formas || []).map(f => `<span class="forma${gen.has(f) ? ' generica' : ''}" data-forma="${esc(f)}"
+      title="${gen.has(f) ? 'Genérica: pulsa para que vuelva a contar' : 'Coinciden por esta forma. Pulsa para marcarla como genérica'}">${esc(f)}</span>`).join('');
+  const prop = p.propuesta ? `<span class="propuesta">Propuesta: <span class="que">${esc(p.propuesta)}</span>
+      <span class="de">(${esc(p.propuesta_de || '')})</span>${p.por_que ? ' — ' + esc(p.por_que) : ''}</span>` : '<span class="nota">sin propuesta</span>';
+  const bot = d => `<button class="d-${d}${p.decision === d ? ' activo' : ''}" data-decidir="${d}">${d}</button>`;
+  return `<div class="pareja${p.decision ? ' d-' + p.decision : ''}" data-clave="${esc(p.clave)}">
+    <div class="lados">${lado(p.a)}${lado(p.b)}</div>
+    <div class="pie">${formas} ${prop} ${p.ya_no ? '<span class="ya-no">ya no coinciden</span>' : ''}
+      <span class="decidir">${bot('mismo')}${bot('relacionado')}${bot('no')}
+      ${p.decision ? '<button class="sec" data-decidir="" title="Volver a «sin decidir»">↺</button>' : ''}</span></div></div>`;
+}
+function pintarLista() {
+  const v = visibles();
+  const decididas = E.coincidencias.filter(p => p.decision).length;
+  $('#cuenta').textContent = `${v.length} de ${E.coincidencias.length} · ${decididas} decididas`;
+  $('#b-aceptar').disabled = !v.some(p => p.propuesta && !p.decision);
+  let html = '', grupo = '';
+  for (const p of v.slice(0, cuantas)) {
+    if (par(p) !== grupo) { grupo = par(p); html += `<div class="grupo">${esc(grupo)}</div>`; }
+    html += tarjeta(p);
+  }
+  $('#lista').innerHTML = html || '<p class="nota">Ninguna pareja con estos filtros.</p>';
+  $('#b-mas').hidden = v.length <= cuantas;
+  $('#b-mas').textContent = `Mostrar más (quedan ${v.length - cuantas})`;
+}
+function pintarGenericos() {
+  $('#genericos').innerHTML = E.genericos.map(f => `<span class="forma">${esc(f)}<button data-quitar="${esc(f)}" title="Que vuelva a contar">×</button></span>`).join('')
+    || '<span class="nota">Ninguna todavía.</span>';
+}
+function pintarTodo() { pintarLibros(); pintarPropuesta(); pintarFiltros(); pintarLista(); pintarGenericos(); }
+
+['#f-estado', '#f-libros', '#f-propuesta'].forEach(s => $(s).addEventListener('change', () => { cuantas = 60; pintarLista(); }));
+$('#f-texto').addEventListener('input', () => { cuantas = 60; pintarLista(); });
+$('#b-mas').onclick = () => { cuantas += 60; pintarLista(); };
+
+function decidir(claves, decision) {
+  return accion({accion: 'decidir', claves, decision}).then(() => {
+    for (const p of E.coincidencias) if (claves.includes(p.clave)) {
+      const d = decision === 'propuesta' ? p.propuesta : decision;
+      if (d) p.decision = d; else delete p.decision;
+    }
+    pintarLista();
+  }).catch(e => aviso('#aviso', 'error', esc(e.message)));
+}
+$('#lista').addEventListener('click', ev => {
+  const t = ev.target, tarjeta = t.closest('.pareja');
+  if (!tarjeta) return;
+  const clave = tarjeta.dataset.clave;
+  if (t.dataset.decidir !== undefined) {
+    const p = E.coincidencias.find(p => p.clave === clave);
+    decidir([clave], p.decision === t.dataset.decidir ? '' : t.dataset.decidir);
+  } else if (t.dataset.forma !== undefined) {
+    const f = t.dataset.forma, ya = E.genericos.includes(f);
+    if (!ya && !confirm(`¿Marcar «${f}» como forma genérica?\n\nLas parejas sin decidir que solo coinciden por formas genéricas ` +
+        `recibirán la propuesta «no» (también las de los códices que se añadan después).`)) return;
+    accion({accion: 'generico', forma: f, si: !ya}).then(cargar).catch(e => aviso('#aviso', 'error', esc(e.message)));
+  }
+});
+$('#genericos').addEventListener('click', ev => {
+  const f = ev.target.dataset.quitar;
+  if (f) accion({accion: 'generico', forma: f, si: false}).then(cargar).catch(e => aviso('#aviso', 'error', esc(e.message)));
+});
+$('#b-aceptar').onclick = () => {
+  const claves = visibles().filter(p => p.propuesta && !p.decision).map(p => p.clave);
+  if (!claves.length || !confirm(`¿Aceptar la propuesta de las ${claves.length} parejas que se ven?`)) return;
+  decidir(claves, 'propuesta');
+};
+$('#b-quitar-ya-no').onclick = () => {
+  if (!confirm('¿Quitar las parejas que ya no coinciden (y lo decidido sobre ellas)?')) return;
+  accion({accion: 'quitar_ya_no'}).then(cargar).catch(e => aviso('#aviso', 'error', esc(e.message)));
+};
+
+cargar();
+</script>
+</body>
+</html>

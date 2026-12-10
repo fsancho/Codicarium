@@ -1,86 +1,412 @@
 #=
-portal/conceptos_comunes.jl — LOS CONCEPTOS QUE COMPARTEN LOS LIBROS DEL PORTAL: el primer paso del mapa de conceptos
-entre libros (PLAN.md §3, fase 4). Solo PROPONE, para revisar: no cambia ningún mapa.
+portal/conceptos_comunes.jl — LOS CONCEPTOS QUE COMPARTEN LOS CÓDICES: el primer paso del mapa de conceptos entre
+libros (PLAN.md §3). Es el MOTOR de la página «Conceptos entre códices» de «Mis códices» (biblioteca/conceptos.html),
+que es donde se usa; también se puede usar desde la terminal:
 
-    julia --project=Julia/Servidor portal/conceptos_comunes.jl                  (los libros de portal/libros.toml)
-    julia --project=Julia/Servidor portal/conceptos_comunes.jl otra_lista.toml
+    julia --project=Julia/Servidor portal/conceptos_comunes.jl                 (vuelve a buscar con los mapas de ahora)
+    julia --project=Julia/Servidor portal/conceptos_comunes.jl lista.toml      (añade los libros de la lista y busca)
 
-Lee el mapa de conceptos de cada libro (Mapa/conceptos.json; el de una ficha en internet, en su recursos.mapa_conceptos)
-y empareja los conceptos de libros distintos cuyo NOMBRE o algún ALIAS coinciden, sin tildes, mayúsculas ni signos
-(«Unificación» = «unificacion»). Escribe portal/conceptos_comunes.json: cada coincidencia con los dos conceptos (libro,
-id, nombre, capítulo) y por qué coinciden; y un resumen en pantalla. Con esa lista revisada se podrán unir los mapas e
-idear itinerarios que crucen libros.
+(en lista.toml, `[[libro]]` con `carpeta = "…"` o `ficha = "https://…/libro.json"`, como en portal/libros.toml).
+
+Cómo funciona. El registro, portal/conceptos_comunes.json (en este repositorio, PÚBLICO: solo nombres, descripciones
+y anclas de los conceptos, que ya están en la web de cada libro), guarda:
+  · `libros`: los códices incluidos en el mapa común (título, web, cuántos conceptos y la HUELLA de su mapa, para saber
+    si ha cambiado desde la última búsqueda);
+  · `coincidencias`: las parejas de conceptos de libros distintos cuyo NOMBRE o algún ALIAS coinciden, sin tildes,
+    mayúsculas ni signos («Unificación» = «unificacion»), con las formas por las que coinciden y, de cada concepto, su
+    nombre, capítulo, descripción y dónde está (página y ancla). Cada pareja lleva su REVISIÓN:
+      - `propuesta` (con `propuesta_de` y `por_que`): lo que propone Claude, un modelo de lenguaje o una regla;
+      - `decision`: lo que decide el autor. «mismo» (el mismo concepto en los dos libros), «relacionado» (conceptos
+        distintos que conviene enlazar) o «no» (coincidencia falsa).
+    La revisión se conserva al volver a buscar. Una pareja revisada que ya no sale (cambió un nombre) se guarda, con
+    `ya_no`, para que el autor la vea y la quite;
+  · `genericos`: las formas (alias normalizados) que el autor ha marcado como GENÉRICAS («modelo», «red»…). Una pareja
+    sin decidir que solo coincide por formas genéricas recibe la propuesta «no» por regla.
+
+Una búsqueda solo LEE los mapas de los libros (Mapa/conceptos.json de su carpeta en este ordenador o, si no está, el
+de su web): no cambia ningún mapa. Con la lista revisada se podrán unir los mapas e idear itinerarios que crucen libros.
 =#
 import Pkg
-const RAIZ = normpath(joinpath(@__DIR__, ".."))
-Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
-using HTTP, JSON, TOML, Unicode
+const RAIZ_PORTAL = normpath(joinpath(@__DIR__, ".."))
+Pkg.activate(joinpath(RAIZ_PORTAL, "Julia", "Servidor"); io = devnull)
+@isdefined(Comun) || include(joinpath(RAIZ_PORTAL, "herramientas", "comun", "Comun.jl"))
 
-normalizar(s) = strip(replace(lowercase(Unicode.normalize(string(s); stripmark = true)), r"[^a-z0-9]+" => " "))
+module ConceptosComunes
 
-"(título del libro, mapa de conceptos) de una entrada de la lista, o un error."
-function leer_libro(e)
-    if haskey(e, "carpeta")
-        c = String(e["carpeta"])
-        ficha = isfile(joinpath(c, "libro.json")) ? JSON.parsefile(joinpath(c, "libro.json")) : Dict()
-        mapa = joinpath(c, "Mapa", "conceptos.json")
-        isfile(mapa) || error("no hay mapa de conceptos en $c")
-        return string(get(ficha, "titulo", basename(c))), JSON.parsefile(mapa)
-    elseif haskey(e, "ficha")
-        url = String(e["ficha"])
-        startswith(url, "https://") || error("la ficha tiene que ser una dirección https: $url")
-        leer(u) =(r = HTTP.get(u; readtimeout = 30, retry = false, status_exception = false);
-                   r.status == 200 ? JSON.parse(String(r.body)) : error("$u respondió $(r.status)"))
-        ficha = leer(url)
-        rel = get(get(ficha, "recursos", Dict()), "mapa_conceptos", "Mapa/conceptos.json")
-        return string(get(ficha, "titulo", url)), leer(url[1:findlast('/', url)] * rel)
+using ..Comun
+using HTTP, JSON, TOML, Unicode, Dates, SHA
+
+# (el cliente de modelos del sistema, dentro de este módulo: sus nombres no salen de aquí)
+include(joinpath(@__DIR__, "..", "Julia", "Servidor", "llm", "LLM.jl"))
+
+const REGISTRO = joinpath(@__DIR__, "conceptos_comunes.json")
+const CERROJO = ReentrantLock()            # (la página y la propuesta del modelo escriben el registro a la vez)
+const DECISIONES = ("mismo", "relacionado", "no")
+
+normalizar(s) = String(strip(replace(lowercase(Unicode.normalize(string(s); stripmark = true)), r"[^a-z0-9]+" => " ")))
+
+# ── El registro ─────────────────────────────────────────────────────────────────────────────────────────────────────
+function leer()
+    isfile(REGISTRO) || return objeto("libros" => Any[], "genericos" => Any[], "coincidencias" => Any[])
+    r = leer_json(REGISTRO)
+    # (la primera versión, del 30-11-2026, guardaba solo los títulos de los libros)
+    r["libros"] = [l isa AbstractString ? objeto("titulo" => l, "web" => "") : l for l in get(r, "libros", Any[])]
+    haskey(r, "genericos") || (r["genericos"] = Any[])
+    return r
+end
+function guardar(r)
+    orden = objeto("libros" => r["libros"], "genericos" => sort(unique(String.(r["genericos"]))),
+                   "coincidencias" => r["coincidencias"])
+    write(REGISTRO * ".tmp", json_texto(orden; sangria = 1) * "\n")
+    reemplazar_fichero(REGISTRO * ".tmp", REGISTRO)
+end
+"Lee el registro, le aplica `f` y lo guarda, sin que otra tarea lo escriba en medio."
+function cambiar(f)
+    lock(CERROJO) do
+        r = leer()
+        x = f(r)
+        guardar(r)
+        return x
     end
-    error("cada libro necesita `ficha` o `carpeta`")
 end
 
-function comunes(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
-    libros = Tuple{String, Any}[]
-    for (i, e) in enumerate(get(TOML.parsefile(lista), "libro", Any[]))
-        try
-            push!(libros, leer_libro(e))
-        catch err
-            println(io, "  ✗ libro $i: ", sprint(showerror, err), " (se salta)")
+"La clave de una pareja, la misma sea cual sea el orden de sus dos conceptos."
+function clave(p)
+    a, b = (p["a"]["libro"], p["a"]["id"]), (p["b"]["libro"], p["b"]["id"])
+    a > b && ((a, b) = (b, a))
+    return join((a..., b...), "|")
+end
+
+# ── Los mapas de los libros ─────────────────────────────────────────────────────────────────────────────────────────
+"(título, web, mapa) del códice de una carpeta."
+function mapa_de_carpeta(carpeta)
+    c = configuracion_libro(carpeta)
+    f = joinpath(carpeta, "Mapa", "conceptos.json")
+    isfile(f) || error("el códice de $carpeta no tiene mapa de conceptos (Mapa/conceptos.json)")
+    titulo = strip(replace(string(dato(c, "libro", "titulo", basename(carpeta))), r"<[^>]*>" => " "))
+    return String(titulo), String(strip(string(dato(c, "web", "url", "")))), leer_json(f)
+end
+"(título, web, mapa) de un libro publicado, desde su ficha (https://…/libro.json)."
+function mapa_de_ficha(url)
+    startswith(url, "https://") || error("la ficha tiene que ser una dirección https: $url")
+    pedir(u) = (r = HTTP.get(u; readtimeout = 30, retry = false, status_exception = false);
+                r.status == 200 ? JSON.parse(String(r.body)) : error("$u respondió $(r.status)"))
+    ficha = pedir(url)
+    base = url[1:findlast('/', url)]
+    rel = get(get(ficha, "recursos", Dict()), "mapa_conceptos", "Mapa/conceptos.json")
+    return String(string(get(ficha, "titulo", url))), String(string(get(ficha, "url", base))), pedir(base * rel)
+end
+
+"La huella de lo que cuenta de un mapa para buscar coincidencias (si cambia, hay que volver a buscar)."
+huella(mapa) = bytes2hex(sha1(json_texto([[c["id"], c["nombre"], get(c, "alias", Any[]), get(c, "descripcion", ""),
+                                           get(c, "definido_en", nothing)] for c in get(mapa, "conceptos", Any[])])))[1:12]
+
+function ficha_concepto(titulo, mapa, c)
+    unidades = Dict(u["id"] => u for u in get(mapa, "unidades", Any[]))
+    u = get(unidades, get(c, "unidad", ""), Dict())
+    d = something(get(c, "definido_en", nothing), Dict())
+    return objeto("libro" => titulo, "id" => c["id"], "nombre" => c["nombre"],
+                  "capitulo" => get(u, "titulo", ""), "descripcion" => get(c, "descripcion", ""),
+                  "pagina" => get(u, "pagina", ""), "ancla" => get(d, "ancla", ""))
+end
+
+"""
+    buscar!(r, fuentes) -> (nuevas, ya_no)
+
+Vuelve a buscar las coincidencias entre los libros de `fuentes` (título → (web, mapa)): las de todos los libros
+incluidos. Conserva la revisión de las que ya estaban y aplica la regla de las formas genéricas.
+"""
+function buscar!(r, fuentes)
+    titulos = [l["titulo"] for l in r["libros"]]
+    # índice: forma normalizada → [(libro, concepto)]
+    indice = Dict{String, Vector{Tuple{Int, Any}}}()
+    for (k, t) in enumerate(titulos)
+        haskey(fuentes, t) || continue
+        for c in get(fuentes[t][2], "conceptos", Any[])
+            vistas = Set{String}()
+            for f in [c["nombre"]; get(c, "alias", Any[])]
+                n = normalizar(f)
+                (length(n) < 3 || n in vistas) && continue
+                push!(vistas, n)
+                push!(get!(indice, n, Tuple{Int, Any}[]), (k, c))
+            end
         end
     end
-    # índice: forma normalizada → [(libro, concepto, por qué)]
-    indice = Dict{String, Vector{Tuple{Int, Any, String}}}()
-    unidades = [Dict(u["id"] => u["titulo"] for u in get(m, "unidades", Any[])) for (_, m) in libros]
-    for (k, (_, m)) in enumerate(libros), c in get(m, "conceptos", Any[])
-        formas = [("nombre", c["nombre"]); [("alias", a) for a in get(c, "alias", Any[])]]
-        vistas = Set{String}()
-        for (que, f) in formas
-            n = normalizar(f)
-            (length(n) < 3 || n in vistas) && continue
-            push!(vistas, n)
-            push!(get!(indice, n, Tuple{Int, Any, String}[]), (k, c, que))
-        end
-    end
-    ficha(k, c) = Dict("libro" => libros[k][1], "id" => c["id"], "nombre" => c["nombre"],
-                       "capitulo" => get(unidades[k], get(c, "unidad", ""), ""))
-    parejas = Dict{Tuple{String, String}, Any}()
-    for (forma, ocurrencias) in indice, i in eachindex(ocurrencias), j in i+1:length(ocurrencias)
-        (k1, c1, q1), (k2, c2, q2) = ocurrencias[i], ocurrencias[j]
+    parejas = Dict{String, Any}()
+    for forma in sort(collect(keys(indice))), i in eachindex(indice[forma]), j in i+1:length(indice[forma])
+        (k1, c1), (k2, c2) = indice[forma][i], indice[forma][j]
         k1 == k2 && continue
-        clave = k1 < k2 ? (c1["id"] * "@$k1", c2["id"] * "@$k2") : (c2["id"] * "@$k2", c1["id"] * "@$k1")
-        haskey(parejas, clave) && continue
-        a, b = k1 < k2 ? ((k1, c1), (k2, c2)) : ((k2, c2), (k1, c1))
-        parejas[clave] = Dict("a" => ficha(a...), "b" => ficha(b...), "por" => "«$forma» ($q1 / $q2)")
+        (k1, c1, k2, c2) = k1 < k2 ? (k1, c1, k2, c2) : (k2, c2, k1, c1)
+        p = objeto("a" => ficha_concepto(titulos[k1], fuentes[titulos[k1]][2], c1),
+                   "b" => ficha_concepto(titulos[k2], fuentes[titulos[k2]][2], c2), "formas" => String[])
+        p = get!(parejas, clave(p), p)
+        forma in p["formas"] || push!(p["formas"], forma)
     end
-    lista_parejas = sort(collect(values(parejas)); by = p -> (p["a"]["libro"], p["b"]["libro"], p["a"]["nombre"]))
-    open(joinpath(@__DIR__, "conceptos_comunes.json"), "w") do f
-        JSON.print(f, Dict("libros" => first.(libros), "coincidencias" => lista_parejas), 1)
+    antes = Dict(clave(p) => p for p in r["coincidencias"])
+    buscados = Set(keys(fuentes))
+    nuevas = 0
+    for (k, p) in parejas
+        viejo = get(antes, k, nothing)
+        if viejo === nothing
+            nuevas += 1
+        else
+            for campo in ("propuesta", "propuesta_de", "por_que", "propuesta_previa", "decision")
+                haskey(viejo, campo) && (p[campo] = viejo[campo])
+            end
+        end
     end
-    println(io, "\n$(length(lista_parejas)) conceptos coinciden entre $(length(libros)) libros → portal/conceptos_comunes.json")
-    for p in first(lista_parejas, 15)
-        println(io, "  · $(p["a"]["nombre"]) ($(p["a"]["libro"]), $(p["a"]["capitulo"]))  ↔  $(p["b"]["nombre"]) ($(p["b"]["libro"]), $(p["b"]["capitulo"]))")
+    # las revisadas que ya no salen se guardan (con `ya_no` si sus dos libros se han mirado esta vez)
+    ya_no = 0
+    for (k, p) in antes
+        haskey(parejas, k) && continue
+        (haskey(p, "decision") || haskey(p, "propuesta")) || continue
+        p["a"]["libro"] in titulos && p["b"]["libro"] in titulos || continue
+        if p["a"]["libro"] in buscados && p["b"]["libro"] in buscados
+            p["ya_no"] = true; ya_no += 1
+        end
+        parejas[k] = p
     end
-    length(lista_parejas) > 15 && println(io, "  · … (el resto, en el fichero)")
-    return lista_parejas
+    r["coincidencias"] = sort(collect(values(parejas));
+        by = p -> (something(findfirst(==(p["a"]["libro"]), titulos), 0), something(findfirst(==(p["b"]["libro"]), titulos), 0),
+                   normalizar(p["a"]["nombre"]), normalizar(p["b"]["nombre"])))
+    for l in r["libros"]
+        haskey(fuentes, l["titulo"]) || continue
+        web, mapa = fuentes[l["titulo"]]
+        l["web"] = web
+        l["conceptos"] = length(get(mapa, "conceptos", Any[]))
+        l["huella"] = huella(mapa)
+        l["buscado"] = Dates.format(now(), "yyyy-mm-dd")
+    end
+    aplicar_genericos!(r)
+    return (; nuevas, ya_no)
 end
 
-abspath(PROGRAM_FILE) == (@__FILE__) && comunes(isempty(ARGS) ? joinpath(@__DIR__, "libros.toml") : ARGS[1])
+"Las parejas sin decidir que solo coinciden por formas genéricas: propuesta «no», por regla."
+function aplicar_genericos!(r)
+    gen = Set(String.(r["genericos"]))
+    for p in r["coincidencias"]
+        haskey(p, "decision") && continue
+        formas = get(p, "formas", Any[])
+        if !isempty(formas) && all(in(gen), formas)
+            # (la propuesta que hubiera, de Claude o de un modelo, se guarda aparte: vuelve si se desmarca la forma)
+            if haskey(p, "propuesta") && get(p, "propuesta_de", "") != "regla"
+                p["propuesta_previa"] = objeto((c => p[c] for c in ("propuesta", "propuesta_de", "por_que") if haskey(p, c))...)
+            end
+            p["propuesta"] = "no"; p["propuesta_de"] = "regla"
+            p["por_que"] = "solo coinciden por " * join(("«$f»" for f in formas), ", ") * ", marcado como genérico"
+        elseif get(p, "propuesta_de", "") == "regla"          # (se desmarcó la forma: la propuesta ya no vale)
+            for campo in ("propuesta", "propuesta_de", "por_que"); delete!(p, campo); end
+            previa = get(p, "propuesta_previa", nothing)
+            previa === nothing || (merge!(p, previa); delete!(p, "propuesta_previa"))
+        end
+    end
+end
+
+# ── Lo que hace la página ───────────────────────────────────────────────────────────────────────────────────────────
+"Incluye un libro (por su título) y vuelve a buscar con `fuentes`."
+function incluir!(r, titulo, fuentes)
+    any(l -> l["titulo"] == titulo, r["libros"]) && error("«$titulo» ya está en el mapa común")
+    push!(r["libros"], objeto("titulo" => titulo, "web" => fuentes[titulo][1], "anadido" => Dates.format(now(), "yyyy-mm-dd")))
+    return buscar!(r, fuentes)
+end
+"Saca un libro del mapa común, con sus parejas (y su revisión)."
+function sacar!(r, titulo)
+    filter!(l -> l["titulo"] != titulo, r["libros"])
+    filter!(p -> p["a"]["libro"] != titulo && p["b"]["libro"] != titulo, r["coincidencias"])
+    return nothing
+end
+"La decisión del autor sobre unas parejas (`\"\"`: sin decidir; `\"propuesta\"`: la que tienen propuesta)."
+function decidir!(r, claves, decision)
+    porclave = Dict(clave(p) => p for p in r["coincidencias"])
+    n = 0
+    for k in claves
+        p = get(porclave, k, nothing)
+        p === nothing && continue
+        d = decision == "propuesta" ? get(p, "propuesta", "") : decision
+        if d == ""
+            delete!(p, "decision")
+        else
+            d in DECISIONES || error("decisión desconocida: $d")
+            p["decision"] = d
+        end
+        n += 1
+    end
+    aplicar_genericos!(r)
+    return n
+end
+"Marca (o desmarca) una forma como genérica."
+function generica!(r, forma, si)
+    forma = normalizar(forma)
+    filter!(!=(forma), r["genericos"])
+    si && push!(r["genericos"], forma)
+    aplicar_genericos!(r)
+    return nothing
+end
+"Quita las parejas que ya no salen."
+quitar_ya_no!(r) = (n = count(p -> get(p, "ya_no", false), r["coincidencias"]);
+                    filter!(p -> !get(p, "ya_no", false), r["coincidencias"]); n)
+
+# ── La propuesta de un modelo de lenguaje ───────────────────────────────────────────────────────────────────────────
+const INSTRUCCIONES = raw"""
+Comparas conceptos de libros universitarios distintos (en español) para construir un mapa de conceptos COMÚN a todos
+ellos. Cada pareja que te doy son dos conceptos, de dos libros, que se llaman igual o comparten algún alias. Para cada
+una decides:
+- «mismo»: es el MISMO concepto en los dos libros (aunque uno lo trate con más detalle o con otro enfoque). Un lector
+  que lo ha aprendido en un libro lo reconocería en el otro.
+- «relacionado»: son conceptos DISTINTOS, pero uno es parte, caso particular, generalización o aplicación del otro, o
+  están tan cerca que conviene enlazarlos (p. ej. «distribución estacionaria» de una cadena de Markov y «medida
+  invariante» de un sistema de funciones iteradas).
+- «no»: la coincidencia es FALSA: solo comparten una palabra genérica («modelo», «red», «frontera») o un homónimo
+  (la misma palabra con otro significado en cada libro).
+Fíjate en las DESCRIPCIONES y en el capítulo de cada concepto, no solo en el nombre.
+
+Responde SOLO con una línea por pareja, en el mismo orden, con este formato exacto:
+<número> | <mismo, relacionado o no> | <por qué, en una frase breve>
+"""
+
+function texto_pareja(i, p)
+    f(c) = "«$(c["nombre"])» (libro: $(c["libro"]); capítulo: $(c["capitulo"])): $(c["descripcion"])"
+    return "$i. Coinciden por: $(join(get(p, "formas", Any[]), ", "))\n   A: $(f(p["a"]))\n   B: $(f(p["b"]))"
+end
+
+function leer_respuesta(texto, n)
+    r = Dict{Int, Tuple{String, String}}()
+    for l in split(replace(last(separar_pensamiento(texto)), "\r" => ""), '\n')
+        m = match(r"^\W*(\d+)\W*\|\s*\**\s*(mismo|relacionado|no)\s*\**\s*\|\s*(.*)$"i, strip(l))
+        m === nothing && continue
+        i = parse(Int, m.captures[1])
+        1 <= i <= n && (r[i] = (lowercase(m.captures[2]), String(strip(m.captures[3]))))
+    end
+    return r
+end
+
+"""
+    modelo_de(carpeta; modelo = "") -> (ModeloAPI, nombre)
+
+El modelo de lenguaje configurado en el llm.toml del códice de `carpeta` (o, si no tiene, el personal,
+~/.codice/llm.toml), con el modelo `modelo` si se da (si no, el de `[modelos] generar` del códice o el del llm.toml).
+"""
+function modelo_de(carpeta; modelo = "")
+    f = joinpath(carpeta, "llm.toml")
+    antes = get(ENV, "CODICE_LLM_CONFIG", nothing)
+    try
+        isfile(f) ? (ENV["CODICE_LLM_CONFIG"] = f) : delete!(ENV, "CODICE_LLM_CONFIG")
+        isempty(modelo) && (modelo = String(string(dato(configuracion_libro(carpeta), "modelos", "generar", ""))))
+        m = ModeloAPI(; modelo = isempty(modelo) ? nothing : modelo)
+        m = ModeloAPI(m.url, m.clave, m.modelo, m.modelo_embeddings, max(m.tiempo_limite, 600.0))
+        return m, m.modelo
+    finally
+        antes === nothing ? delete!(ENV, "CODICE_LLM_CONFIG") : (ENV["CODICE_LLM_CONFIG"] = antes)
+    end
+end
+
+"""
+    proponer(modelo, nombre; lote = 8, parar = Ref(false), avisar = println) -> Int
+
+Pide al modelo la propuesta de las parejas sin decidir y sin propuesta, de `lote` en `lote`. A prueba de cortes: cada
+lote se guarda al terminar; al relanzarlo sigue con las que faltan. Devuelve cuántas ha propuesto.
+"""
+function proponer(modelo, nombre; lote = 8, parar = Ref(false), avisar = println)
+    pendiente(p) = !haskey(p, "decision") && !haskey(p, "propuesta") && !get(p, "ya_no", false)
+    total = lock(() -> count(pendiente, leer()["coincidencias"]), CERROJO)
+    hechas = 0
+    avisar("$total parejas por proponer, con $nombre")
+    while !parar[]
+        grupo = lock(() -> [p for p in leer()["coincidencias"] if pendiente(p)], CERROJO)
+        isempty(grupo) && break
+        grupo = first(grupo, lote)
+        texto = join((texto_pareja(i, p) for (i, p) in enumerate(grupo)), "\n\n")
+        respuesta = pedir(modelo, texto; sistema = INSTRUCCIONES, temperatura = 0.1)
+        r = leer_respuesta(respuesta, length(grupo))
+        isempty(r) && error("el modelo no ha respondido con el formato pedido:\n" * first(respuesta, 500))
+        claves = Dict(clave(p) => i for (i, p) in enumerate(grupo))
+        n = cambiar() do reg
+            n = 0
+            for p in reg["coincidencias"]
+                i = get(claves, clave(p), 0)
+                (i > 0 && haskey(r, i) && pendiente(p)) || continue
+                p["propuesta"], p["por_que"] = r[i]
+                p["propuesta_de"] = nombre
+                n += 1
+            end
+            n
+        end
+        n == 0 && error("el modelo no ha propuesto nada para este lote: se para para no repetirlo sin fin")
+        hechas += n
+        avisar("$hechas de $total propuestas")
+    end
+    return hechas
+end
+
+# ── Desde la terminal ───────────────────────────────────────────────────────────────────────────────────────────────
+"Las carpetas de los códices de este ordenador (las de «Mis códices»: ~/.libros-vivos/biblioteca.json)."
+function carpetas_registradas()
+    f = joinpath(homedir(), ".libros-vivos", "biblioteca.json")
+    isfile(f) || return String[]
+    return [String(l["ruta"]) for l in get(leer_json(f), "libros", Any[]) if isfile(joinpath(String(l["ruta"]), "libro.toml"))]
+end
+
+"""
+    fuentes_de(r, carpetas) -> (fuentes, errores)
+
+Los mapas de los libros incluidos: de su carpeta en este ordenador (una de `carpetas` con el mismo título) o, si no
+está, de su web.
+"""
+function fuentes_de(r, carpetas)
+    locales = Dict{String, Any}()
+    for c in carpetas
+        try
+            t, w, m = mapa_de_carpeta(c)
+            locales[t] = (w, m)
+        catch
+        end
+    end
+    fuentes, errores = Dict{String, Any}(), String[]
+    for l in r["libros"]
+        t = l["titulo"]
+        if haskey(locales, t)
+            fuentes[t] = locales[t]
+        elseif !isempty(get(l, "web", ""))
+            try
+                _, w, m = mapa_de_ficha(rstrip(l["web"], '/') * "/libro.json")
+                fuentes[t] = (w, m)
+            catch e
+                push!(errores, "«$t»: " * sprint(showerror, e))
+            end
+        else
+            push!(errores, "«$t» no está en este ordenador ni tiene web")
+        end
+    end
+    return fuentes, errores
+end
+
+function main(args)
+    lock(CERROJO) do
+        r = leer()
+        fuentes, errores = fuentes_de(r, carpetas_registradas())
+        if !isempty(args)
+            for e in get(TOML.parsefile(args[1]), "libro", Any[])
+                try
+                    t, w, m = haskey(e, "carpeta") ? mapa_de_carpeta(String(e["carpeta"])) : mapa_de_ficha(String(e["ficha"]))
+                    fuentes[t] = (w, m)
+                    any(l -> l["titulo"] == t, r["libros"]) ||
+                        push!(r["libros"], objeto("titulo" => t, "web" => w, "anadido" => Dates.format(now(), "yyyy-mm-dd")))
+                catch err
+                    push!(errores, sprint(showerror, err))
+                end
+            end
+        end
+        # (un libro que no se encontró al principio puede venir en la lista)
+        foreach(e -> println("  ✗ ", e, " (se salta)"), filter(e -> !any(t -> startswith(e, "«$t»"), keys(fuentes)), errores))
+        res = buscar!(r, fuentes)
+        guardar(r)
+        n = length(r["coincidencias"])
+        sin = count(p -> !haskey(p, "decision"), r["coincidencias"])
+        println("$n coincidencias entre $(length(r["libros"])) libros ($(res.nuevas) nuevas, $sin sin decidir, ",
+                "$(res.ya_no) que ya no salen) → portal/conceptos_comunes.json")
+    end
+end
+
+end # module
+
+abspath(PROGRAM_FILE) == (@__FILE__) && ConceptosComunes.main(ARGS)

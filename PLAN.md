@@ -282,9 +282,18 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       entre los libros del portal (nombre o alias iguales sin tildes ni signos) → `portal/conceptos_comunes.json`, para
       revisar. Con IA, Lógica y el ejemplo: 58 coincidencias, muchas buenas (DPLL, unificación, consecuencia lógica,
       cláusulas de Horn, coloreado de mapas, despacho múltiple) y algunas por alias demasiado genéricos.
-- [ ] Revisar los conceptos comunes: la propuesta del 30-11-2026 no se guardó ni se revisó (`portal/conceptos_comunes.json`
-      no existe; 10-12-2026). Volver a generarla con los libros del portal (`portal/conceptos_comunes.jl`) y revisarla con
-      el autor: quitar las coincidencias por alias demasiado genéricos.
+- [x] (10-12-2026) La herramienta para revisarlos: página «Conceptos entre códices» de «Mis códices» (`/conceptos`,
+      `biblioteca/conceptos.html`), con `portal/conceptos_comunes.jl` como motor. Añadir un códice (aviso si no tiene web:
+      el registro es público), volver a buscar cuando cambia un mapa, proponer con un modelo (el `llm.toml` del códice
+      que se elija; a prueba de cortes) y decidir cada pareja (mismo, relacionado, no), con formas GENÉRICAS que el autor
+      marca y que proponen «no» solas en adelante. La revisión se conserva al volver a buscar. Con los cinco códices:
+      153 parejas, con la propuesta de Claude (42 mismo, 57 relacionado, 54 no); probado el modelo DeepSeek V4.1 Flash
+      con las 26 de Inferencia Causal: coincide en 20 (tiende a «relacionado»).
+- [ ] Revisar los conceptos comunes: el AUTOR decide las 153 parejas en esa página (marcando las formas genéricas).
+- [ ] Parecidos de NOMBRE DISTINTO: la búsqueda solo empareja nombres o alias iguales; que un modelo (o incrustaciones)
+      proponga también parejas que se llaman distinto («medida invariante» / «distribución estacionaria» sin alias común).
+- [ ] NetLogo no está en la lista de «Mis códices» de este ordenador: sus conceptos se leen de su web (se añade con
+      «Añadir un códice que ya tengo»). La página tarda unos 5 s en cargar (lee los mapas de todos los códices).
 - [ ] Mapa de conceptos entre libros: con esa lista revisada, unir los conceptos (un registro de equivalencias del
       portal, sin tocar los mapas de cada libro) e itinerarios que crucen libros (decidir el formato con el autor).
 
