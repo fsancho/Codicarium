@@ -356,7 +356,10 @@ salida; como el panel, solo una lista cerrada de acciones.
       alguno). Probados generar y los enlaces; publicar, no. Pendiente: una bibliografía de verdad compartida (verificar
       una vez y copiar a los demás) si llega a hacer falta; hoy son 12 referencias, 2 con choques (el título de Chaff
       en IA, dos ISBN de The Book of Why).
-- [ ] 8. ACCESOS DIRECTOS: lanzadores, carpetas, webs, repositorios y paneles de cada códice.
+- [x] (10-12-2026) 8. ACCESOS DIRECTOS en cada tarjeta de «Mis códices»: «Su web», «Sus fuentes» (el remoto `origin`,
+      sin usuario ni clave) y «Repositorio de la web» (`[web] publicar_en`, si es otro); en «⋯», además de la carpeta,
+      «Abrirlo en VS Code» (la orden `code`) y «Leerlo con el código en marcha» (`Julia/Servidor/arrancar.bat` o `.sh`
+      en su propia ventana, como un lector). El panel ya estaba. Con esto, la fase 5 está completa.
 
 ## 4. Cursos que no usan capítulos enteros (decidido el 07-12-2026)
 

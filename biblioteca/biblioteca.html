@@ -31,6 +31,8 @@
   .libro .sub { margin: -.2em 0 0; color: #555; font-style: italic; font-size: .95em; }
   .libro .autor { font-size: .9em; }
   .libro .ruta { font-size: .75em; color: var(--gris); word-break: break-all; }
+  .libro .enlaces { font-size: .8em; margin-top: .2em; }
+  .libro .enlaces a { color: var(--acento); }
   .libro .acciones { display: flex; gap: .4em; flex-wrap: wrap; margin-top: auto; padding-top: .4em; }
   .estado { font-size: .85em; padding: .3em .6em; border-radius: 4px; background: #f3f4f6; }
   .estado.ok { background: var(--ok-fondo); color: var(--ok); }
@@ -198,11 +200,19 @@ function tarjeta(l) {
   if (l.es_sistema) sis = `<div class="nota">Es el códice de ejemplo del propio sistema (su banco de pruebas).</div>`;
   const cambios = l.cambios === null ? '<div class="nota">Sin control de versiones (git).</div>' :
                   l.cambios > 0 ? `<div class="nota">${l.cambios} ficheros cambiados desde la última versión guardada.</div>` : '';
+  // (accesos directos: su web publicada, el repositorio de sus fuentes y, si es otro, el de la web)
+  const enlaces = [[l.web, 'Su web', 'La web publicada del códice'],
+                   [l.repositorio, 'Sus fuentes', 'El repositorio de sus fuentes (git remote origin)'],
+                   [l.publicar_en && l.publicar_en.replace(/\.git$/, '') !== l.repositorio ? l.publicar_en : '', 'Repositorio de la web',
+                    'El repositorio donde se publica la web ([web] publicar_en de libro.toml)']]
+    .filter(([u]) => /^https?:\/\//.test(u || ''))
+    .map(([u, t, d]) => `<a href="${esc(u)}" target="_blank" title="${esc(d)}: ${esc(u)}">${t} ↗</a>`).join(' · ');
   return `<div class="libro" id="l-${l.id}">
     <h3>${esc(l.titulo || '(sin título)')}</h3>
     ${l.subtitulo ? `<p class="sub">${esc(l.subtitulo)}</p>` : ''}
     ${l.autor ? `<div class="autor">${esc(l.autor)}</div>` : ''}
     <div class="ruta">${esc(l.ruta)}</div>
+    ${enlaces ? `<div class="enlaces">${enlaces}</div>` : ''}
     ${estado}${sis}${cambios}
     <div id="r-${l.id}"></div>
     <div class="acciones">
@@ -211,6 +221,9 @@ function tarjeta(l) {
       ${poner}
       <details class="mas"><summary>⋯</summary><div class="menu">
         <button class="sec" onclick="carpeta('${l.id}')">Abrir su carpeta</button>
+        <button class="sec" onclick="lanzar('vscode', '${l.id}')" title="Abre la carpeta del códice en VS Code">Abrirlo en VS Code</button>
+        <button class="sec" onclick="lanzar('arrancar', '${l.id}')"
+          title="Lo arranca como un lector: el servidor que ejecuta los bloques de código, en su propia ventana (se para al cerrarla)">Leerlo con el código en marcha</button>
         <button class="peligro" onclick="quitar('${l.id}')" title="No borra nada: solo deja de aparecer aquí">Quitar de la lista</button>
       </div></details>
     </div></div>`;
@@ -238,6 +251,10 @@ function quitar(id) {
   api('/api/quitar', {id}).then(cargar).catch(e => aviso('#aviso', 'error', esc(e.message)));
 }
 function carpeta(id) { api('/api/carpeta', {id}).catch(e => aviso('#aviso', 'error', esc(e.message))); }
+function lanzar(que, id) {
+  document.querySelectorAll('details.mas[open]').forEach(d => d.open = false);
+  api('/api/' + que, {id}).catch(e => aviso('#aviso', 'error', esc(e.message)));
+}
 
 function actualizar(id, guardarAntes) {
   const zona = `#r-${id}`;

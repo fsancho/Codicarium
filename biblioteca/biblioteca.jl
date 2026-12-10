@@ -270,6 +270,10 @@ function ficha(ruta, abiertos)
         # sin etiquetas HTML (un subtítulo puede llevar <br> para la portada) ni espacios dobles
         f[k] = strip(replace(replace(string(dato(c, s, n, "")), r"<[^>]*>" => " "), r"\s+" => " "))
     end
+    # accesos directos (PLAN.md, §3, fase 5, punto 8): su web, el repositorio de sus fuentes y el de la web publicada
+    f["web"] = string(dato(c, "web", "url", ""))
+    f["repositorio"] = repositorio_web(ruta)
+    f["publicar_en"] = string(dato(c, "web", "publicar_en", ""))
     f["panel"] = estado_panel(id, abiertos)
     f["cambios"] = git_cambios(ruta)
     reg = joinpath(ruta, REGISTRO)
@@ -396,6 +400,45 @@ function abrir_carpeta(id)
     ruta = ruta_de(id)
     Sys.iswindows() ? run(`explorer $ruta`; wait = false) : Sys.isapple() ? run(`open $ruta`; wait = false) :
                       run(`xdg-open $ruta`; wait = false)
+    return Dict("ok" => true)
+end
+
+"La dirección web del remoto `origin` de un repositorio (git@github.com:a/b.git → https://github.com/a/b), o \"\"."
+function repositorio_web(ruta)
+    salida = IOBuffer()
+    p = run(pipeline(Cmd(`git -C $ruta remote get-url origin`; ignorestatus = true); stdout = salida, stderr = devnull))
+    p.exitcode == 0 || return ""
+    u = strip(String(take!(salida)))
+    m = match(r"^git@([^:]+):(.+)$", u)
+    m === nothing || (u = "https://$(m[1])/$(m[2])")
+    u = replace(u, r"\.git$" => "", r"^https?://[^@/]+@" => "https://")   # (nunca un usuario o una clave en la dirección)
+    return startswith(u, "http") ? u : ""
+end
+
+"Abrir un códice en VS Code (si está instalado: la orden `code`)."
+function abrir_vscode(id)
+    ruta = ruta_de(id)
+    code = Sys.which(Sys.iswindows() ? "code.cmd" : "code")
+    code === nothing && error("No encuentro VS Code (la orden «code»). Instálalo o, en VS Code, «Shell Command: Install 'code' command in PATH».")
+    run(Cmd(`$code $ruta`; detach = true); wait = false)
+    return Dict("ok" => true)
+end
+
+"Arrancar el códice como un lector (el servidor que ejecuta los bloques, en su propia ventana; se para al cerrarla)."
+function arrancar_codice(id)
+    ruta = ruta_de(id)
+    if Sys.iswindows()
+        bat = joinpath(ruta, "Julia", "Servidor", "arrancar.bat")
+        isfile(bat) || error("Este códice no tiene Julia/Servidor/arrancar.bat: pon al día su sistema.")
+        run(Cmd(`cmd /c start "" cmd /c $bat`; dir = ruta, detach = true); wait = false)   # (/c: la ventana se cierra al acabar)
+    else
+        sh = joinpath(ruta, "Julia", "Servidor", "arrancar.sh")
+        isfile(sh) || error("Este códice no tiene Julia/Servidor/arrancar.sh: pon al día su sistema.")
+        terminal = Sys.isapple() ? `open -a Terminal $sh` :
+                   something(Sys.which("x-terminal-emulator"), Sys.which("gnome-terminal"), Sys.which("xterm"), Some(nothing))
+        terminal === nothing && error("No encuentro una terminal para abrirlo: ejecuta $sh desde una.")
+        run(Cmd(terminal isa Cmd ? terminal : `$terminal -e bash $sh`; dir = ruta, detach = true); wait = false)
+    end
     return Dict("ok" => true)
 end
 
@@ -1032,6 +1075,8 @@ function atender(req::HTTP.Request)
         ruta == "/api/anadir" && return json(anadir(datos))
         ruta == "/api/quitar" && return json(quitar(String(datos["id"])))
         ruta == "/api/carpeta" && return json(abrir_carpeta(String(datos["id"])))
+        ruta == "/api/vscode" && return json(abrir_vscode(String(datos["id"])))
+        ruta == "/api/arrancar" && return json(arrancar_codice(String(datos["id"])))
         ruta == "/api/actualizar" && return json(actualizar(String(datos["id"]), get(datos, "guardar_antes", false) === true))
         ruta == "/api/aplicacion" && return json(Aplicacion.poner_al_dia(RAIZ))
         ruta == "/api/conceptos" && return json(conceptos_accion(datos))
