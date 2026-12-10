@@ -156,8 +156,8 @@ recortar(s, n) = (s = replace(string(s), r"\s+" => " "); length(s) <= n ? s : fi
     indice_conceptos(mapas) -> Dict
 
 Todos los conceptos de los libros (`l`: el libro, por su posición en `libros`; `n` nombre, `a` alias, `c` capítulo, `u`
-dirección de la sección donde se explica, `d` el principio de su descripción, `g` su grupo: los conceptos unidos por
-«mismo» comparten grupo) y los enlaces decididos entre libros (`tipo`, y sus dos extremos `[libro, id]`).
+dirección de la sección donde se explica, `d` el principio de su descripción, `r` sus requisitos en su mapa —«~id», los
+recomendables—, `g` su grupo: los conceptos unidos por «mismo» comparten grupo) y los enlaces decididos entre libros (`tipo`, y sus dos extremos `[libro, id]`).
 """
 function indice_conceptos(mapas)
     libros = [Dict("titulo" => t, "web" => w) for (t, w, _) in mapas]
@@ -177,7 +177,10 @@ function indice_conceptos(mapas)
             ancla = string(something(get(d, "ancla", nothing), ""))
             url = isempty(web) || isempty(pagina) ? "" : raiz * pagina * (isempty(ancla) ? "" : "#" * ancla)
             push!(conceptos, Dict{String, Any}("l" => i - 1, "id" => c["id"], "n" => c["nombre"], "a" => something(get(c, "alias", nothing), Any[]),
-                                               "c" => string(get(u, "titulo", "")), "u" => url, "d" => recortar(get(c, "descripcion", ""), 150)))
+                                               "c" => string(get(u, "titulo", "")), "u" => url, "d" => recortar(get(c, "descripcion", ""), 150),
+                                               # (sus requisitos en su mapa: «id» si es necesario, «~id» si es recomendable)
+                                               "r" => [(get(q, "fuerza", "necesario") == "recomendable" ? "~" : "") * string(q["id"])
+                                                       for q in something(get(c, "requisitos", nothing), Any[])]))
             donde[(i - 1, c["id"])] = length(conceptos)
         end
     end
@@ -235,6 +238,7 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
     # (la imagen de la cabecera y las capturas de pantalla, que usan las páginas)
     cab = joinpath(@__DIR__, "cabecera", "cabecera.jpg")
     isfile(cab) && cp(cab, joinpath(SALIDA, "cabecera.jpg"))
+    cp(joinpath(RAIZ, "md", "cytoscape.min.js"), joinpath(SALIDA, "cytoscape.min.js"))    # (el grafo de Index rerum)
     capturas = joinpath(@__DIR__, "capturas")
     isdir(capturas) && cp(capturas, joinpath(SALIDA, "capturas"))
     tarjetas = String[]

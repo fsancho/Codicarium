@@ -305,6 +305,12 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       2. En el portal, la pestaña Index rerum: buscar un concepto en todos los códices (agrupando los que son el mismo,
          con sus relacionados) y la tabla de lo que comparte cada pareja de códices. `portal/generar.jl` escribe el
          índice, `conceptos.json` (los conceptos de los mapas publicados y los enlaces decididos), que usan los dos.
+- [ ] El GRAFO UNIDO de los códices en Index rerum (decidido con el autor el 10-12-2026), derivado de los mapas: nodos =
+      conceptos de todos los códices (los «mismo», fundidos en uno), aristas = los requisitos de cada mapa y, punteadas,
+      los «relacionado»; color por códice. Dos vistas:
+      1. VECINDARIO desde un concepto (lo primero): qué necesita y qué lo necesita, cruzando de un códice a otro.
+      2. MAPA DE LOS PUENTES: solo los conceptos compartidos y sus vecinos (el grafo entero, ~1500 nodos, no se lee).
+      Prepara el 3: un itinerario entre libros es el de siempre, calculado sobre el grafo unido.
 - [ ] Itinerarios que crucen libros (el uso 3 del mapa común): p. ej. «Lógica para la IA», capítulos de Lógica
       Informática y luego de IA; «mismo» deja que un concepto de un libro cumpla el requisito de otro. Decidir con el
       autor el formato de un itinerario entre libros, dónde vive y cómo lo recorre el lector.

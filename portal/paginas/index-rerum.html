@@ -1,15 +1,33 @@
-<!-- portal/paginas/index-rerum.html — la pestaña INDEX RERUM: buscar un concepto en todos los códices del portal. Lee
-     conceptos.json (lo escribe generar.jl: los conceptos de los mapas de los libros y los enlaces entre libros que el
-     autor ha decidido en portal/conceptos_comunes.json). {{matriz_conceptos}} es la tabla de lo que comparten. -->
+<!-- portal/paginas/index-rerum.html — la pestaña INDEX RERUM: buscar un concepto en todos los códices del portal y ver su
+     VECINDARIO en el grafo unido de los códices. Lee conceptos.json (lo escribe generar.jl: los conceptos de los mapas de
+     los libros, con sus requisitos, y los enlaces entre libros que el autor ha decidido en portal/conceptos_comunes.json).
+     {{matriz_conceptos}} es la tabla de lo que comparten. -->
 <h2>Index rerum</h2>
 <p class="intro">Los {{n_conceptos}} conceptos que explican los códices del portal, en un solo índice: escribe uno y verás en
-qué códices se explica, en qué capítulo y con qué otros conceptos de otros códices está relacionado. Cada enlace lleva a la
-sección donde se explica.</p>
+qué códices se explica, en qué capítulo y con qué otros conceptos de otros códices está relacionado. Con «Ver su
+vecindario», qué hay que saber antes y qué se puede estudiar después, aunque esté en otro códice.</p>
 
 <div class="buscador">
   <input type="search" id="buscar-concepto" placeholder="Un concepto: unificación, red bayesiana, autómata celular…" aria-label="Buscar un concepto">
 </div>
 <p class="nota" id="cuantos"></p>
+
+<section id="vecindario" hidden>
+  <div class="vec-cabecera">
+    <h3 id="vec-titulo"></h3>
+    <span class="vec-controles">
+      <label>antes <select id="vec-antes"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <label>después <select id="vec-despues"><option>0</option><option selected>1</option><option>2</option></select></label>
+      <button type="button" id="vec-cerrar" title="Cerrar el vecindario">×</button>
+    </span>
+  </div>
+  <div class="vec-cuerpo">
+    <div id="vec-grafo" aria-label="El vecindario del concepto en el grafo de los códices"></div>
+    <div id="vec-info"></div>
+  </div>
+  <div class="nota" id="vec-leyenda"></div>
+</section>
+
 <div id="resultados"></div>
 
 <h3>Lo que comparten los códices</h3>
@@ -19,41 +37,93 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
 
 <style>
   .grupo-c { border: 1px solid var(--borde); border-radius: 6px; padding: .6em .9em; margin: .6em 0; background: #fff; }
-  .grupo-c h4 { margin: 0 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.15em; }
+  .grupo-c h4 { margin: 0 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.15em;
+                display: flex; gap: .8em; align-items: baseline; flex-wrap: wrap; }
+  .grupo-c h4 button, .vec-info-c button { font: inherit; font-size: .62em; padding: .2em .7em; border: 1px solid var(--acento); border-radius: 12px;
+                        background: #fff; color: var(--acento); cursor: pointer; }
   .grupo-c ul { margin: .2em 0; padding-left: 1.2em; }
   .grupo-c li { margin: .25em 0; }
-  .grupo-c .libro-c { color: var(--gris); font-size: .9em; }
+  .libro-c { color: var(--gris); font-size: .9em; }
   .grupo-c .desc { font-size: .9em; color: #444; }
   .grupo-c .rel { font-size: .9em; margin-top: .3em; }
   .grupo-c .rel a { color: var(--acento); }
+  #vecindario { border: 1px solid var(--borde); border-radius: 6px; background: #fff; padding: .4em .9em .7em; margin: .6em 0 1.2em; }
+  .vec-cabecera { display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  .vec-cabecera h3 { margin: .3em 0; flex: 1; }
+  .vec-controles { font-size: .9em; color: var(--gris); display: flex; gap: .8em; align-items: center; }
+  .vec-controles select { font: inherit; }
+  #vec-cerrar { font: inherit; font-size: 1.2em; border: none; background: none; color: var(--gris); cursor: pointer; }
+  .vec-cuerpo { display: grid; grid-template-columns: 1fr 19em; gap: 1em; }
+  #vec-grafo { height: 30em; border: 1px solid var(--borde); border-radius: 4px; background: var(--suave); }
+  #vec-info { font-size: .92em; max-height: 30em; overflow: auto; }
+  #vec-info h4 { margin: .2em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
+  #vec-info ul { padding-left: 1.1em; margin: .3em 0; }
+  #vec-info li { margin: .3em 0; }
+  .muestra { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: middle; margin: 0 .25em 0 .8em; }
   table.matriz { border-collapse: collapse; margin: .6em 0 1.5em; font-size: .95em; }
   table.matriz th, table.matriz td { border: 1px solid var(--borde); padding: .35em .7em; text-align: center; }
   table.matriz th { background: var(--suave); font-weight: normal; color: var(--acento); }
   table.matriz td.diag { background: var(--papel); }
   table.matriz td.cero { color: #bbb; }
+  @media (max-width: 800px) { .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } }
 </style>
+<script src="cytoscape.min.js"></script>
 <script>
-  // El buscador: los conceptos cuyo nombre o algún alias contienen lo escrito (sin tildes ni mayúsculas), juntando en una
-  // tarjeta los que son el MISMO concepto en varios códices, con los relacionados de otros códices debajo
+  // EL BUSCADOR: los conceptos cuyo nombre o algún alias contienen lo escrito (sin tildes ni mayúsculas), juntando en una
+  // tarjeta los que son el MISMO concepto en varios códices, con los relacionados de otros códices debajo.
+  // EL VECINDARIO: el grafo unido de los códices (nodos: los conceptos, con los «mismo» fundidos en uno; aristas: los
+  // requisitos de cada mapa y, punteados, los «relacionado»), alrededor de un concepto: sus requisitos arriba, por niveles,
+  // y lo que lo necesita abajo.
   (function () {
     const caja = document.getElementById('buscar-concepto'), salida = document.getElementById('resultados'), cuantos = document.getElementById('cuantos');
+    const $ = id => document.getElementById(id);
     const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+    const COLORES = ['#1d3a5f', '#8b1e1e', '#2e7d32', '#b8862b', '#6a4c93', '#00838f', '#c2185b', '#5d4037'];
+    const clave = (l, id) => l + '|' + id;
     let I = null;
+    const G = {nodo: {}, miembros: {}, req: {}, dep: {}, rel: {}};   // el grafo unido
+
     fetch('conceptos.json').then(r => r.json()).then(d => {
       I = d;
-      const clave = (l, id) => l + '|' + id;
-      I.por = {}; I.conceptos.forEach(c => { I.por[clave(c.l, c.id)] = c; c.formas = [norm(c.n), ...(c.a || []).map(norm)]; });
+      I.por = {};
+      I.conceptos.forEach(c => { I.por[clave(c.l, c.id)] = c; c.formas = [norm(c.n), ...(c.a || []).map(norm)]; });
       I.rel = {};
       I.enlaces.filter(e => e.tipo === 'relacionado').forEach(e => {
         const a = I.por[clave(...e.a)], b = I.por[clave(...e.b)];
         if (!a || !b) return;
         (I.rel[clave(a.l, a.id)] ||= []).push(b); (I.rel[clave(b.l, b.id)] ||= []).push(a);
       });
-      const q = new URLSearchParams(location.search).get('q');
-      if (q) { caja.value = q; buscar(); }
+      construirGrafo();
+      const p = new URLSearchParams(location.search);
+      if (p.get('q')) { caja.value = p.get('q'); buscar(); }
+      if (p.get('v') && G.miembros[p.get('v')]) verVecindario(p.get('v'), false);
     }).catch(() => { cuantos.textContent = 'No se ha podido leer el índice de conceptos.'; });
 
+    // ── el grafo unido ──
+    function construirGrafo() {
+      I.conceptos.forEach(c => {
+        const n = c.g !== undefined ? 'g' + c.g : 'c' + clave(c.l, c.id);
+        G.nodo[clave(c.l, c.id)] = n;
+        (G.miembros[n] ||= []).push(c);
+      });
+      const arista = (tabla, a, b, rec) => { const t = (tabla[a] ||= {}); if (!(b in t) || !rec) t[b] = rec; };
+      I.conceptos.forEach(c => (c.r || []).forEach(r => {
+        const rec = r.startsWith('~'), id = rec ? r.slice(1) : r;
+        const a = G.nodo[clave(c.l, id)], b = G.nodo[clave(c.l, c.id)];
+        if (!a || a === b) return;
+        arista(G.req, b, a, rec); arista(G.dep, a, b, rec);        // (b necesita a)
+      }));
+      I.enlaces.filter(e => e.tipo === 'relacionado').forEach(e => {
+        const a = G.nodo[clave(...e.a)], b = G.nodo[clave(...e.b)];
+        if (!a || !b || a === b) return;
+        (G.rel[a] ||= new Set()).add(b); (G.rel[b] ||= new Set()).add(a);
+      });
+    }
+    const nombre = n => G.miembros[n][0].n;
+    const libros = n => [...new Set(G.miembros[n].map(c => c.l))];
+
+    // ── el buscador ──
     function puntos(c, q) {
       const n = c.formas[0];
       if (n === q) return 0;
@@ -73,26 +143,102 @@ relacionados). Los ha revisado el autor a partir de los mapas de conceptos de ca
       const q = norm(caja.value);
       if (q.length < 2) { salida.innerHTML = ''; cuantos.textContent = ''; return; }
       const halla = I.conceptos.map(c => [c, puntos(c, q)]).filter(x => x[1] >= 0).sort((x, y) => x[1] - y[1] || x[0].n.length - y[0].n.length);
-      // (los del mismo grupo, juntos: la tarjeta sale donde aparece el primero)
-      const grupos = new Map();
-      for (const [c] of halla) {
-        const g = c.g !== undefined ? 'g' + c.g : 'c' + c.l + '|' + c.id;
-        if (!grupos.has(g)) grupos.set(g, c.g !== undefined ? I.conceptos.filter(x => x.g === c.g) : [c]);
-      }
-      const lista = [...grupos.values()];
-      cuantos.textContent = lista.length ? `${lista.length} ${lista.length === 1 ? 'concepto' : 'conceptos'}` + (lista.length > 40 ? ' (los 40 primeros)' : '') : 'Ningún concepto con eso.';
-      salida.innerHTML = lista.slice(0, 40).map(miembros => {
-        const varios = miembros.length > 1;
+      const nodos = [...new Set(halla.map(([c]) => G.nodo[clave(c.l, c.id)]))];
+      cuantos.textContent = nodos.length ? `${nodos.length} ${nodos.length === 1 ? 'concepto' : 'conceptos'}` + (nodos.length > 40 ? ' (los 40 primeros)' : '') : 'Ningún concepto con eso.';
+      salida.innerHTML = nodos.slice(0, 40).map(n => {
+        const miembros = G.miembros[n];
         const rel = [];
-        const vistos = new Set(miembros.map(c => c.l + '|' + c.id));
-        miembros.forEach(c => (I.rel[c.l + '|' + c.id] || []).forEach(r => { const k = r.l + '|' + r.id; if (!vistos.has(k)) { vistos.add(k); rel.push(r); } }));
-        return `<div class="grupo-c"><h4>${esc(miembros[0].n)}</h4>` +
-          (varios ? `<div class="nota">Se explica en ${miembros.length} códices:</div>` : '') +
+        const vistos = new Set(miembros.map(c => clave(c.l, c.id)));
+        miembros.forEach(c => (I.rel[clave(c.l, c.id)] || []).forEach(r => { const k = clave(r.l, r.id); if (!vistos.has(k)) { vistos.add(k); rel.push(r); } }));
+        return `<div class="grupo-c"><h4>${esc(miembros[0].n)} <button type="button" data-vecindario="${esc(n)}">Ver su vecindario</button></h4>` +
+          (miembros.length > 1 ? `<div class="nota">Se explica en ${miembros.length} códices:</div>` : '') +
           `<ul>${miembros.map(c => `<li>${enlace(c)}<div class="desc">${esc(c.d)}</div></li>`).join('')}</ul>` +
           (rel.length ? `<div class="rel">Relacionado: ${rel.map(enlace).join('; ')}</div>` : '') + '</div>';
       }).join('');
     }
     let reloj = null;
     caja.addEventListener('input', () => { clearTimeout(reloj); reloj = setTimeout(buscar, 150); });
+    salida.addEventListener('click', ev => { const n = ev.target.dataset.vecindario; if (n) verVecindario(n, true); });
+
+    // ── el vecindario ──
+    const MAX_NIVEL = 12;               // (conceptos por nivel, como mucho: los demás se cuentan)
+    let cy = null, centro = null;
+    function niveles(desde, tabla, hondo) {
+      const capas = [], visto = new Set([desde]);
+      let frente = [desde];
+      for (let k = 0; k < hondo && frente.length; k++) {
+        const sig = [];
+        frente.forEach(n => Object.keys(tabla[n] || {}).forEach(m => { if (!visto.has(m)) { visto.add(m); sig.push(m); } }));
+        capas.push(sig);
+        frente = sig.slice(0, MAX_NIVEL);
+      }
+      return capas;
+    }
+    function verVecindario(n, desplazar) {
+      if (!window.cytoscape) return;
+      centro = n;
+      $('vecindario').hidden = false;
+      const antes = +$('vec-antes').value, despues = +$('vec-despues').value;
+      const arriba = niveles(n, G.req, antes), abajo = niveles(n, G.dep, despues);
+      const rel = [...(G.rel[n] || [])].slice(0, 6);
+      const filas = [...arriba.map((f, k) => [-(k + 1), f]), [0, [n]], ...abajo.map((f, k) => [k + 1, f])];
+      const pos = {}, ocultos = [];
+      const ANCHO = 175, ALTO = 105;
+      filas.forEach(([y, f]) => {
+        const vis = f.slice(0, MAX_NIVEL);
+        if (f.length > vis.length) ocultos.push(`${f.length - vis.length} ${y < 0 ? 'requisitos' : 'conceptos posteriores'} más en el nivel ${Math.abs(y)}`);
+        vis.forEach((m, i) => pos[m] = {x: (i - (vis.length - 1) / 2) * ANCHO, y: y * ALTO});
+      });
+      // (los relacionados, en la fila del centro, a un lado y a otro)
+      rel.forEach((m, i) => { if (!pos[m]) pos[m] = {x: (i % 2 ? -1 : 1) * (Math.floor(i / 2) + 1) * ANCHO, y: 0}; });
+      const els = Object.keys(pos).map(m => {
+        const ls = libros(m);
+        return {data: {id: m, nombre: nombre(m) + (ls.length > 1 ? `\n(${ls.length} códices)` : ''), color: COLORES[ls[0] % COLORES.length],
+                       borde: ls.length > 1 ? COLORES[ls[1] % COLORES.length] : '#fff', varios: ls.length > 1 ? 1 : 0, centro: m === n ? 1 : 0},
+                position: pos[m]};
+      });
+      Object.keys(pos).forEach(b => Object.entries(G.req[b] || {}).forEach(([a, rec]) => {
+        if (pos[a]) els.push({data: {id: a + '>' + b, source: a, target: b, tipo: rec ? 'recomendable' : 'necesario'}});
+      }));
+      rel.forEach(m => els.push({data: {id: n + '~' + m, source: n, target: m, tipo: 'relacionado'}}));
+      if (cy) cy.destroy();
+      cy = cytoscape({container: $('vec-grafo'), elements: els, layout: {name: 'preset'}, wheelSensitivity: .3,
+        style: [
+          {selector: 'node', style: {'background-color': 'data(color)', 'border-color': 'data(borde)', 'border-width': 2, width: 18, height: 18,
+                                     label: 'data(nombre)', 'font-size': 11, 'font-family': 'Georgia, serif', 'text-wrap': 'wrap', 'text-max-width': 150,
+                                     'text-valign': 'bottom', 'text-margin-y': 4, color: '#222'}},
+          {selector: 'node[varios = 1]', style: {'border-width': 5, width: 24, height: 24}},
+          {selector: 'node[centro = 1]', style: {width: 32, height: 32, 'font-size': 13, 'font-weight': 'bold'}},
+          {selector: 'node:selected', style: {'overlay-color': '#b8862b', 'overlay-opacity': .25}},
+          {selector: 'edge', style: {width: 1.6, 'line-color': '#8a94a6', 'target-arrow-color': '#8a94a6', 'target-arrow-shape': 'triangle',
+                                     'curve-style': 'bezier', 'arrow-scale': .9}},
+          {selector: 'edge[tipo = "recomendable"]', style: {'line-style': 'dashed', width: 1.1}},
+          {selector: 'edge[tipo = "relacionado"]', style: {'line-style': 'dotted', 'line-color': '#b8862b', 'target-arrow-shape': 'none', width: 2}}]});
+      cy.fit(undefined, 30);
+      cy.on('tap', 'node', e => info(e.target.id()));
+      cy.on('dbltap', 'node', e => { if (e.target.id() !== centro) verVecindario(e.target.id(), false); });
+      $('vec-titulo').textContent = 'Vecindario de «' + nombre(n) + '»';
+      const usados = [...new Set(Object.keys(pos).flatMap(libros))];
+      $('vec-leyenda').innerHTML = usados.map(l => `<span class="muestra" style="background:${COLORES[l % COLORES.length]}"></span>${esc(I.libros[l].titulo)}`).join('') +
+        ' · Arriba, lo que necesita; abajo, lo que lo necesita (flecha: «necesita»; discontinua: recomendable; de puntos: relacionado). ' +
+        'Un círculo con borde de otro color está en varios códices. Clic: sus datos; doble clic: centrar ahí.' +
+        (ocultos.length ? ' No caben: ' + ocultos.join('; ') + '.' : '');
+      info(n);
+      const u = new URL(location); u.searchParams.set('v', n); history.replaceState(null, '', u);
+      if (desplazar) $('vecindario').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    function info(n) {
+      const req = Object.keys(G.req[n] || {}).length, dep = Object.keys(G.dep[n] || {}).length;
+      $('vec-info').innerHTML = `<div class="vec-info-c"><h4>${esc(nombre(n))}</h4>` +
+        `<ul>${G.miembros[n].map(c => `<li>${enlace(c)}<div class="desc nota">${esc(c.d)}</div></li>`).join('')}</ul>` +
+        `<div class="nota">Necesita ${req} · lo necesitan ${dep}${G.rel[n] ? ' · relacionados ' + G.rel[n].size : ''}</div>` +
+        (n !== centro ? `<p><button type="button" data-centrar="${esc(n)}">Centrar aquí</button></p>` : '') + '</div>';
+    }
+    $('vec-info').addEventListener('click', ev => { const n = ev.target.dataset.centrar; if (n) verVecindario(n, false); });
+    ['vec-antes', 'vec-despues'].forEach(id => $(id).addEventListener('change', () => centro && verVecindario(centro, false)));
+    $('vec-cerrar').onclick = () => {
+      $('vecindario').hidden = true; centro = null;
+      const u = new URL(location); u.searchParams.delete('v'); history.replaceState(null, '', u);
+    };
   })();
 </script>
