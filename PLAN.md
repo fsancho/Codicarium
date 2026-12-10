@@ -289,7 +289,9 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       marca y que proponen «no» solas en adelante. La revisión se conserva al volver a buscar. Con los cinco códices:
       153 parejas, con la propuesta de Claude (42 mismo, 57 relacionado, 54 no); probado el modelo DeepSeek V4.1 Flash
       con las 26 de Inferencia Causal: coincide en 20 (tiende a «relacionado»).
-- [ ] Revisar los conceptos comunes: el AUTOR decide las 153 parejas en esa página (marcando las formas genéricas).
+- [x] (10-12-2026) Revisados los conceptos comunes: el autor decidió las 153 parejas (43 mismo, 57 relacionado, 53 no;
+      cambió dos propuestas de Claude) y marcó 23 formas genéricas («modelo», «red», «frontera»…; la regla no vale
+      cuando la forma es el nombre de los dos conceptos).
 - [ ] Parecidos de NOMBRE DISTINTO: la búsqueda solo empareja nombres o alias iguales; que un modelo (o incrustaciones)
       proponga también parejas que se llaman distinto («medida invariante» / «distribución estacionaria» sin alias común).
 - [ ] NetLogo no está en la lista de «Mis códices» de este ordenador: sus conceptos se leen de su web (se añade con

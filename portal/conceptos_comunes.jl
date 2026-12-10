@@ -21,7 +21,8 @@ y anclas de los conceptos, que ya están en la web de cada libro), guarda:
     La revisión se conserva al volver a buscar. Una pareja revisada que ya no sale (cambió un nombre) se guarda, con
     `ya_no`, para que el autor la vea y la quite;
   · `genericos`: las formas (alias normalizados) que el autor ha marcado como GENÉRICAS («modelo», «red»…). Una pareja
-    sin decidir que solo coincide por formas genéricas recibe la propuesta «no» por regla.
+    sin decidir que solo coincide por formas genéricas recibe la propuesta «no» por regla, salvo si la forma es el
+    nombre de los dos conceptos (`nombres` de la pareja: «Grafo» y «Grafo»).
 
 Una búsqueda solo LEE los mapas de los libros (Mapa/conceptos.json de su carpeta en este ordenador o, si no está, el
 de su web): no cambia ningún mapa. Con la lista revisada se podrán unir los mapas e idear itinerarios que crucen libros.
@@ -119,28 +120,30 @@ incluidos. Conserva la revisión de las que ya estaban y aplica la regla de las 
 function buscar!(r, fuentes)
     titulos = [l["titulo"] for l in r["libros"]]
     # índice: forma normalizada → [(libro, concepto)]
-    indice = Dict{String, Vector{Tuple{Int, Any}}}()
+    indice = Dict{String, Vector{Tuple{Int, Any, Bool}}}()       # (libro, concepto, ¿es su nombre?)
     for (k, t) in enumerate(titulos)
         haskey(fuentes, t) || continue
         for c in get(fuentes[t][2], "conceptos", Any[])
             vistas = Set{String}()
-            for f in [c["nombre"]; get(c, "alias", Any[])]
+            for (i, f) in enumerate([c["nombre"]; get(c, "alias", Any[])])
                 n = normalizar(f)
                 (length(n) < 3 || n in vistas) && continue
                 push!(vistas, n)
-                push!(get!(indice, n, Tuple{Int, Any}[]), (k, c))
+                push!(get!(indice, n, Tuple{Int, Any, Bool}[]), (k, c, i == 1))
             end
         end
     end
     parejas = Dict{String, Any}()
     for forma in sort(collect(keys(indice))), i in eachindex(indice[forma]), j in i+1:length(indice[forma])
-        (k1, c1), (k2, c2) = indice[forma][i], indice[forma][j]
+        (k1, c1, n1), (k2, c2, n2) = indice[forma][i], indice[forma][j]
         k1 == k2 && continue
         (k1, c1, k2, c2) = k1 < k2 ? (k1, c1, k2, c2) : (k2, c2, k1, c1)
         p = objeto("a" => ficha_concepto(titulos[k1], fuentes[titulos[k1]][2], c1),
                    "b" => ficha_concepto(titulos[k2], fuentes[titulos[k2]][2], c2), "formas" => String[])
         p = get!(parejas, clave(p), p)
         forma in p["formas"] || push!(p["formas"], forma)
+        # (la forma es el NOMBRE de los dos conceptos: la regla de las genéricas no vale para ella)
+        n1 && n2 && (haskey(p, "nombres") || (p["nombres"] = String[]); forma in p["nombres"] || push!(p["nombres"], forma))
     end
     antes = Dict(clave(p) => p for p in r["coincidencias"])
     buscados = Set(keys(fuentes))
@@ -181,13 +184,17 @@ function buscar!(r, fuentes)
     return (; nuevas, ya_no)
 end
 
-"Las parejas sin decidir que solo coinciden por formas genéricas: propuesta «no», por regla."
+"""
+Las parejas sin decidir que solo coinciden por formas genéricas: propuesta «no», por regla. No vale cuando la forma es
+el NOMBRE de los dos conceptos (`nombres`): «Grafo» y «Grafo» se proponen como cualquier otra pareja aunque «grafo»
+sea genérica, porque lo genérico es encontrarla como alias.
+"""
 function aplicar_genericos!(r)
     gen = Set(String.(r["genericos"]))
     for p in r["coincidencias"]
         haskey(p, "decision") && continue
         formas = get(p, "formas", Any[])
-        if !isempty(formas) && all(in(gen), formas)
+        if !isempty(formas) && all(in(gen), formas) && isempty(get(p, "nombres", Any[]))
             # (la propuesta que hubiera, de Claude o de un modelo, se guarda aparte: vuelve si se desmarca la forma)
             if haskey(p, "propuesta") && get(p, "propuesta_de", "") != "regla"
                 p["propuesta_previa"] = objeto((c => p[c] for c in ("propuesta", "propuesta_de", "por_que") if haskey(p, c))...)

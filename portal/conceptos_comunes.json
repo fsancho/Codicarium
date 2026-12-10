@@ -36,7 +36,31 @@
    "buscado": "2026-12-10"
   }
  ],
- "genericos": [],
+ "genericos": [
+  "capacidad",
+  "cilindro",
+  "conexo",
+  "contexto",
+  "discretizacion",
+  "distancia",
+  "energia",
+  "evaluacion",
+  "frontera",
+  "hijos",
+  "m n",
+  "matriz",
+  "modelado",
+  "modelo",
+  "nodo",
+  "padres",
+  "particion",
+  "predicado",
+  "red",
+  "stop",
+  "traza",
+  "valoracion",
+  "vecinos"
+ ],
  "coincidencias": [
   {
    "a": {
@@ -61,7 +85,8 @@
     "base de conocimiento"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -85,8 +110,12 @@
    "formas": [
     "algoritmo de unificacion"
    ],
+   "nombres": [
+    "algoritmo de unificacion"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -112,8 +141,12 @@
     "davis putnam logemann loveland",
     "division"
    ],
+   "nombres": [
+    "algoritmo dpll"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -138,7 +171,8 @@
     "clasificacion"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -164,7 +198,8 @@
     "regla"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -189,7 +224,8 @@
     "clausula vacia"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -214,7 +250,8 @@
     "clausula"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -238,8 +275,12 @@
    "formas": [
     "coloreado de mapas"
    ],
+   "nombres": [
+    "coloreado de mapas"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -264,7 +305,8 @@
     "factorizacion"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -289,7 +331,8 @@
     "occurs check"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -313,8 +356,12 @@
    "formas": [
     "consecuencia logica"
    ],
+   "nombres": [
+    "consecuencia logica"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -339,7 +386,8 @@
     "reduccion al absurdo"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -364,8 +412,12 @@
     "despacho multiple",
     "multiple dispatch"
    ],
+   "nombres": [
+    "despacho multiple"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -390,7 +442,8 @@
     "eliminacion de variables"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -415,7 +468,8 @@
     "encadenamiento hacia delante"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -440,7 +494,8 @@
     "datalog"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -466,7 +521,8 @@
     "universo"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -491,7 +547,8 @@
     "representacion en lp"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -519,7 +576,8 @@
     "fnd"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -545,7 +603,8 @@
     "formulas equivalentes"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -570,7 +629,8 @@
     "leyes de de morgan"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -595,7 +655,8 @@
     "mundo cerrado"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -620,7 +681,8 @@
     "consulta"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -646,8 +708,12 @@
     "logica de predicados",
     "lpo"
    ],
+   "nombres": [
+    "lenguaje de primer orden"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -672,8 +738,12 @@
     "literal",
     "literal complementario"
    ],
+   "nombres": [
+    "literal"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -697,8 +767,12 @@
    "formas": [
     "literal puro"
    ],
+   "nombres": [
+    "literal puro"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -723,7 +797,8 @@
     "formula proposicional"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -748,8 +823,12 @@
     "conectivas",
     "logica proposicional"
    ],
+   "nombres": [
+    "logica proposicional"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -775,8 +854,12 @@
     "modulos",
     "using"
    ],
+   "nombres": [
+    "modulos"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -801,7 +884,8 @@
     "leyes de transformacion"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -825,8 +909,12 @@
    "formas": [
     "problema de las n reinas"
    ],
+   "nombres": [
+    "problema de las n reinas"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -850,8 +938,12 @@
    "formas": [
     "problema sat"
    ],
+   "nombres": [
+    "problema sat"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -876,7 +968,8 @@
     "sat"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -901,7 +994,8 @@
     "consulta"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -927,7 +1021,8 @@
     "prolog"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -952,7 +1047,8 @@
     "propagacion de unidades"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -977,7 +1073,8 @@
     "resolucion unidad"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1002,7 +1099,8 @@
     "clausula vacia"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1027,8 +1125,12 @@
     "regla de resolucion",
     "resolvente"
    ],
+   "nombres": [
+    "regla de resolucion"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -1053,7 +1155,8 @@
     "modelado"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1078,7 +1181,8 @@
     "resolucion sld"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1104,7 +1208,8 @@
     "insatisfactible"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1129,7 +1234,8 @@
     "tautologia"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1154,7 +1260,8 @@
     "teorema de completitud de godel"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -1179,7 +1286,8 @@
     "modelado"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1205,7 +1313,8 @@
     "skolemizacion"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -1230,7 +1339,8 @@
     "clasificacion"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1255,7 +1365,8 @@
     "sudoku"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1279,8 +1390,12 @@
    "formas": [
     "sustitucion"
    ],
+   "nombres": [
+    "sustitucion"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -1304,8 +1419,12 @@
    "formas": [
     "tabla de verdad"
    ],
+   "nombres": [
+    "tabla de verdad"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -1331,7 +1450,8 @@
     "formula atomica"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1356,7 +1476,8 @@
     "termino"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1383,7 +1504,8 @@
     "unificador"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1408,7 +1530,8 @@
     "valoracion"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1433,7 +1556,8 @@
     "asignacion"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -1458,7 +1582,8 @@
     "dominio"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1483,7 +1608,8 @@
     "sentencia"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1508,7 +1634,8 @@
     "frontera"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1533,7 +1660,8 @@
     "cadena de markov"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1558,7 +1686,8 @@
     "espacio metrico"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1583,7 +1712,8 @@
     "distribucion estacionaria"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1608,7 +1738,8 @@
     "distribucion estacionaria"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1633,7 +1764,8 @@
     "atractor"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1658,7 +1790,8 @@
     "energia"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1683,7 +1816,8 @@
     "particion"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1708,7 +1842,8 @@
     "ley de potencias"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1733,7 +1868,8 @@
     "capacidad"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1758,7 +1894,8 @@
     "propiedad de markov"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1783,7 +1920,8 @@
     "m n"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1808,7 +1946,8 @@
     "valor critico"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1833,7 +1972,8 @@
     "valor critico"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1858,7 +1998,8 @@
     "traza"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1883,7 +2024,8 @@
     "fractal"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1908,7 +2050,8 @@
     "fractal"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1932,8 +2075,12 @@
    "formas": [
     "agente"
    ],
+   "nombres": [
+    "agente"
+   ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1958,7 +2105,8 @@
     "discretizacion"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -1983,7 +2131,8 @@
     "automata celular"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2008,7 +2157,8 @@
     "centroide"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2033,7 +2183,8 @@
     "regla 30"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2058,8 +2209,12 @@
     "clustering coefficient",
     "coeficiente de agrupamiento"
    ],
+   "nombres": [
+    "coeficiente de agrupamiento"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2084,7 +2239,8 @@
     "preferential attachment"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2108,8 +2264,12 @@
    "formas": [
     "dilema del prisionero"
    ],
+   "nombres": [
+    "dilema del prisionero"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2134,7 +2294,8 @@
     "pagerank"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2159,7 +2320,8 @@
     "stop"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2184,7 +2346,8 @@
     "estado absorbente"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2209,7 +2372,8 @@
     "emergencia"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2234,7 +2398,8 @@
     "tit for tat"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2259,7 +2424,8 @@
     "evolucion de la cooperacion"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2284,7 +2450,8 @@
     "vecinos"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2309,7 +2476,8 @@
     "lambda"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2334,7 +2502,8 @@
     "grado"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2359,7 +2528,8 @@
     "red compleja"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2384,7 +2554,8 @@
     "modelo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2408,8 +2579,12 @@
    "formas": [
     "juego de la vida"
    ],
+   "nombres": [
+    "juego de la vida"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2434,7 +2609,8 @@
     "teoria de juegos"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2459,7 +2635,8 @@
     "predicado"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2485,7 +2662,8 @@
     "libre de escala"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2510,7 +2688,8 @@
     "modelo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2535,7 +2714,8 @@
     "nodo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2561,7 +2741,8 @@
     "regla 90"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2586,7 +2767,8 @@
     "matriz"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2611,7 +2793,8 @@
     "grafo aleatorio"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2636,7 +2819,8 @@
     "barabasi albert"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2661,7 +2845,8 @@
     "regla 184"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2686,7 +2871,8 @@
     "modelo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2711,7 +2897,8 @@
     "sistema multiagente"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2736,7 +2923,8 @@
     "axelrod"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2761,8 +2949,12 @@
     "transicion de fase",
     "valor critico"
    ],
+   "nombres": [
+    "transicion de fase"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2787,7 +2979,8 @@
     "contexto"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2812,7 +3005,8 @@
     "mediador"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2839,7 +3033,8 @@
     "variable de confusion"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2864,7 +3059,8 @@
     "bic"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2889,7 +3085,8 @@
     "formula de ajuste"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2915,7 +3112,8 @@
     "causa comun"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -2940,8 +3138,12 @@
     "camino bloqueado",
     "d separacion"
    ],
+   "nombres": [
+    "d separacion"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -2966,7 +3168,8 @@
     "causa comun"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -2993,7 +3196,8 @@
     "rct"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -3018,7 +3222,8 @@
     "contrafactual"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3042,8 +3247,12 @@
    "formas": [
     "escalera de la causalidad"
    ],
+   "nombres": [
+    "escalera de la causalidad"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -3068,7 +3277,8 @@
     "operador do"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -3094,7 +3304,8 @@
     "markov blanket"
    ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -3120,7 +3331,8 @@
     "mediador"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3145,7 +3357,8 @@
     "sesgo de seleccion"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3169,8 +3382,12 @@
    "formas": [
     "paradoja de simpson"
    ],
+   "nombres": [
+    "paradoja de simpson"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -3194,8 +3411,12 @@
    "formas": [
     "propiedad de markov"
    ],
+   "nombres": [
+    "propiedad de markov"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -3220,7 +3441,8 @@
     "dag"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3246,7 +3468,8 @@
     "padres"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3270,8 +3493,12 @@
    "formas": [
     "red bayesiana"
    ],
+   "nombres": [
+    "red bayesiana"
+   ],
    "propuesta": "mismo",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "mismo"
   },
   {
    "a": {
@@ -3296,7 +3523,8 @@
     "grafo causal"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3321,7 +3549,8 @@
     "modelo causal"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3346,7 +3575,8 @@
     "map"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3371,7 +3601,8 @@
     "filter"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3396,7 +3627,8 @@
     "funciones de orden superior"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3421,7 +3653,8 @@
     "reduce"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3446,7 +3679,8 @@
     "componentes conexas"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3471,7 +3705,8 @@
     "componentes conexas"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3496,7 +3731,8 @@
     "componentes conexas"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3521,7 +3757,8 @@
     "recursion estructural"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3546,7 +3783,8 @@
     "grafo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3571,7 +3809,8 @@
     "evaluacion"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3596,7 +3835,8 @@
     "grafo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3621,7 +3861,8 @@
     "cilindro"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3646,7 +3887,8 @@
     "conexo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3671,7 +3913,8 @@
     "red"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3696,7 +3939,8 @@
     "distancia"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3721,7 +3965,8 @@
     "valor critico"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3746,7 +3991,8 @@
     "ley de potencias"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3771,7 +4017,8 @@
     "cilindro"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3796,7 +4043,8 @@
     "valor critico"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3821,7 +4069,8 @@
     "propiedad de markov"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3847,7 +4096,8 @@
     "ciclo"
    ],
    "propuesta": "relacionado",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3872,7 +4122,8 @@
     "diseno de experimentos"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   },
   {
    "a": {
@@ -3899,7 +4150,8 @@
     "subgrafo"
    ],
    "propuesta": "no",
-   "propuesta_de": "Claude (Opus 5.5)"
+   "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
   }
  ]
 }
