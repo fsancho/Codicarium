@@ -349,8 +349,13 @@ salida; como el panel, solo una lista cerrada de acciones.
       cada códice para traer (y los ficheros cambiados en los dos sitios); «Traer los arreglos» (`devolver_al_sistema.jl
       --aplicar`; un conflicto deja la versión del códice como `*.del-libro`) y «Guardar y subir el sistema» (solo los
       ficheros del sistema; no mientras quede un `*.del-libro`). Probados traer y el conflicto; guardar, no.
-- [ ] 7. LO COMÚN: el portal (regenerarlo, sus fichas), los enlaces a otros códices en todos, y más adelante la
-      bibliografía compartida (una referencia de varios códices, verificada una vez).
+- [x] (10-12-2026) 7. LO COMÚN, página «Lo común» de «Mis códices» (`biblioteca/comun.html`): el PORTAL (qué códices
+      están en él, generarlo aquí y verlo en `/portal/`, lanzar su publicación con `gh workflow run portal.yml`), los
+      ENLACES A OTROS CÓDICES en todos (`otros_codices.jl` de cada uno, con su entorno; dice cuáles cambian) y las
+      REFERENCIAS COMPARTIDAS (las de varios códices, por DOI, ISBN o título y año; qué dato CHOCA y cuál FALTA en
+      alguno). Probados generar y los enlaces; publicar, no. Pendiente: una bibliografía de verdad compartida (verificar
+      una vez y copiar a los demás) si llega a hacer falta; hoy son 12 referencias, 2 con choques (el título de Chaff
+      en IA, dos ISBN de The Book of Why).
 - [ ] 8. ACCESOS DIRECTOS: lanzadores, carpetas, webs, repositorios y paneles de cada códice.
 
 ## 4. Cursos que no usan capítulos enteros (decidido el 07-12-2026)

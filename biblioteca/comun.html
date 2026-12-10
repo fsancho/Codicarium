@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo común a los códices</title>
+<style>
+  /* LO COMÚN A LOS CÓDICES (biblioteca.jl: comun_estado, comun_accion): el portal, los enlaces a otros códices y las
+     referencias que comparten (PLAN.md, §3, fase 5, punto 7). */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fafbfc; color: #333; }
+  header { background: #fff; border-bottom: 1px solid #ddd; padding: .8em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.6em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); font-size: .9em; }
+  main { padding: 1.2em; max-width: 1150px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: .3em 0 .5em; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f0f2f5; padding: 0 .25em; border-radius: 3px; }
+  a { color: var(--acento); }
+  button, a.boton { font-family: inherit; font-size: .9em; padding: .3em .8em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button.sec, a.boton.sec { background: #fff; color: var(--acento); }
+  button:disabled { opacity: .45; cursor: default; }
+  .barra { display: flex; gap: .7em; flex-wrap: wrap; align-items: center; margin: .5em 0; }
+  .caja { background: #fff; border: 1px solid var(--borde); border-radius: 6px; padding: .7em 1.1em 1em; margin: 0 0 1em; }
+  .aviso.error { padding: .5em .8em; border-radius: 4px; font-size: .9em; margin: .6em 0; background: var(--rojo-fondo); color: var(--rojo); white-space: pre-wrap; }
+  ul.codices { list-style: none; padding: 0; margin: .4em 0; font-size: .92em; }
+  ul.codices li { margin: .15em 0; }
+  .ok { color: var(--ok); } .gris { color: var(--gris); } .rojo { color: var(--rojo); }
+  .ref { border: 1px solid var(--borde); border-radius: 5px; margin: .5em 0; padding: .45em .7em; }
+  .ref.distinta { border-left: 4px solid #b7791f; }
+  .ref .cab { color: var(--acento); }
+  .ref table { border-collapse: collapse; width: 100%; font-size: .84em; margin-top: .3em; }
+  .ref td, .ref th { text-align: left; padding: .15em .4em; border-bottom: 1px solid #f0f1f4; vertical-align: top; word-break: break-word; }
+  .ref th { font-weight: normal; color: var(--gris); }
+  .ref td.dif { background: #fbe3b8; }
+  .ref td.falta { background: #eef3f8; }
+  .ref.falta { border-left: 4px solid #9fb6cc; }
+  .muestra { padding: 0 .4em; border-radius: 3px; }
+  #registro { font-family: Consolas, monospace; font-size: .82em; background: #f6f7f9; border: 1px solid var(--borde); border-radius: 4px;
+              padding: .5em .7em; white-space: pre-wrap; max-height: 16em; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lo común a los códices</h1>
+  <a href="/">← Mis códices</a>
+  <a href="/todos">Todos los códices</a>
+  <a href="/conceptos">Conceptos entre códices</a>
+</header>
+<main>
+  <div id="error"></div>
+
+  <div class="caja">
+    <h2>El portal</h2>
+    <p class="nota">La web común de los códices (sus fichas, el Index rerum…). Se publica con una acción de GitHub que lo rehace
+      cada día y al cambiar <code>portal/</code>: recoge sola las fichas que cada códice publica con su web. Aquí se puede
+      generar para verlo antes, y lanzar su publicación sin esperar.</p>
+    <div id="portal"></div>
+    <div class="barra">
+      <button id="generar">Generarlo aquí</button>
+      <a class="boton sec" id="ver" href="/portal/" target="_blank">Ver el portal generado</a>
+      <button class="sec" id="publicar-portal">Publicarlo ahora</button>
+    </div>
+  </div>
+
+  <div class="caja">
+    <h2>Enlaces a otros códices</h2>
+    <p class="nota">Cada códice enseña en su mapa de conceptos los mismos conceptos y los relacionados de los demás códices
+      (los que se deciden en <a href="/conceptos">Conceptos entre códices</a>). Los trae del índice del portal PUBLICADO: tras
+      decidir enlaces nuevos, primero se publica el portal y después se traen aquí; los códices que cambien, a guardar y
+      publicar (en <a href="/todos">Todos los códices</a>).</p>
+    <div class="barra"><button id="enlaces">Traer los enlaces en todos los códices</button></div>
+  </div>
+
+  <div class="caja">
+    <h2>Referencias compartidas</h2>
+    <p class="nota">Las referencias que están en varios códices (el mismo DOI, ISBN o título y año). Primero, las que tienen algún dato que <span class="muestra" style="background:#fbe3b8">choca</span> (dos valores distintos: uno de los dos está mal, o son ediciones distintas);
+      después, las que tienen algún dato que <span class="muestra" style="background:#eef3f8">falta</span> en un códice y otro ya tiene (verificado, DOI, acceso…): basta copiarlo. Se
+      corrigen en el registro de referencias de cada códice (su panel, «Referencias»).</p>
+    <div id="referencias" class="nota">Cargando…</div>
+  </div>
+
+  <div class="caja" id="caja-registro" hidden>
+    <div class="barra"><h2 style="margin-right:auto">Lo que se está haciendo</h2><button class="sec" id="parar" hidden>Parar</button></div>
+    <div id="registro"></div>
+  </div>
+</main>
+<script>
+const CLAVE = '__CLAVE__';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
+    headers: {'X-Biblioteca-Clave': CLAVE, 'Content-Type': 'application/json'}, body: cuerpo ? JSON.stringify(cuerpo) : undefined})
+  .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error); return d; });
+const fallo = e => $('error').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`;
+
+function pintarPortal(p) {
+  const fuera = p.codices.filter(c => !c.en_portal);
+  $('portal').innerHTML = `<p>${p.web ? `Publicado en <a href="${esc(p.web)}" target="_blank">${esc(p.web)}</a>. ` : ''}
+    ${p.generado ? `Generado aquí el ${esc(p.generado)}.` : '<span class="gris">Aún no se ha generado aquí.</span>'}</p>
+    <ul class="codices">${p.codices.map(c => `<li>${c.en_portal ? '<span class="ok">✓</span>' : '<span class="gris">·</span>'} ${esc(c.titulo)}
+      ${c.en_portal ? '' : c.web ? '<span class="rojo">— tiene web, pero no está en la lista del portal (portal/libros.toml)</span>'
+                                 : '<span class="gris">— sin web: no puede estar en el portal</span>'}</li>`).join('')}</ul>
+    ${p.fichas.length > p.codices.filter(c => c.en_portal).length ? `<p class="nota">Y ${p.fichas.length - p.codices.filter(c => c.en_portal).length} ficha(s) de códices que no están en tu lista.</p>` : ''}`;
+  $('publicar-portal').disabled = !p.gh;
+  $('publicar-portal').title = p.gh ? 'Lanza la acción «Portal» de GitHub (gh workflow run)' : 'Falta el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)';
+}
+
+const CAMPOS = [['DOI', 'DOI'], ['ISBN', 'ISBN'], ['URL', 'URL'], ['title', 'Título'], ['año', 'Año'], ['autores', 'Autores'],
+                ['revisado', 'Verificada'], ['acceso', 'Acceso']];
+function pintarReferencias(rs) {
+  if (!rs.length) { $('referencias').innerHTML = 'Ningún códice comparte referencias con otro.'; return; }
+  const n = rs.filter(g => g.distintos.length).length, m = rs.filter(g => !g.distintos.length && g.faltan.length).length;
+  $('referencias').innerHTML = `<p>${rs.length} referencia(s) en varios códices; ${n} con algún dato que choca; ${m} más con algún dato que falta.</p>` + rs.map(g => {
+    const campos = CAMPOS.filter(([k]) => g.entradas.some(e => e[k] !== '' && e[k] !== false) || g.distintos.includes(k) || g.faltan.includes(k));
+    return `<div class="ref${g.distintos.length ? ' distinta' : g.faltan.length ? ' falta' : ''}"><div class="cab">${esc(g.titulo)}${g.año ? ` (${esc(g.año)})` : ''}</div>
+      <table><tr><th>Códice</th><th>Clave</th>${campos.map(([, t]) => `<th>${t}</th>`).join('')}</tr>
+      ${g.entradas.map(e => `<tr><td>${esc(e.codice)}</td><td><code>${esc(e.id)}</code></td>${campos.map(([k]) =>
+        `<td class="${g.distintos.includes(k) ? 'dif' : g.faltan.includes(k) ? 'falta' : ''}">${k === 'revisado' ? (e[k] ? '✓' : '—') :
+          k === 'URL' && e[k] ? `<a href="${esc(e[k])}" target="_blank">enlace</a>` : esc(e[k]) || '—'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  }).join('');
+}
+
+let reloj = null, estabaActivo = false;
+function trabajo(t) {
+  $('registro').textContent = t.lineas.length ? (t.que ? t.que + '\n' : '') + t.lineas.join('\n') : '';
+  $('registro').scrollTop = $('registro').scrollHeight;
+  $('caja-registro').hidden = !t.lineas.length;
+  for (const b of ['generar', 'publicar-portal', 'enlaces']) $(b).disabled = t.activa || (b === 'publicar-portal' && $(b).title.startsWith('Falta'));
+  $('parar').hidden = !t.activa;
+  clearTimeout(reloj);
+  if (t.activa) { estabaActivo = true; reloj = setTimeout(() => api('/api/todos/trabajo').then(trabajo), 1500); }
+  else if (estabaActivo) { estabaActivo = false; cargar(); }
+}
+function cargar() {
+  $('error').innerHTML = '';
+  return api('/api/comun').then(d => { pintarPortal(d.portal); pintarReferencias(d.referencias); trabajo(d.trabajo); }).catch(fallo);
+}
+const accion = (datos, pregunta) => {
+  if (pregunta && !confirm(pregunta)) return;
+  api('/api/comun', datos).then(() => api('/api/todos/trabajo')).then(trabajo).catch(fallo);
+};
+$('generar').onclick = () => accion({accion: 'generar_portal'});
+$('publicar-portal').onclick = () => accion({accion: 'publicar_portal'}, '¿Lanzar ahora la publicación del portal en GitHub?');
+$('enlaces').onclick = () => accion({accion: 'enlaces'}, '¿Traer en todos los códices los enlaces a otros códices del portal publicado?');
+$('parar').onclick = () => api('/api/comun', {accion: 'parar'});
+cargar();
+</script>
+</body>
+</html>

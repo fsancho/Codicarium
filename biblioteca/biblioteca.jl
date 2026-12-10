@@ -35,7 +35,7 @@ include(joinpath(@__DIR__, "aplicacion.jl"))
 Aplicacion.preparar(RAIZ)
 Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
 Pkg.instantiate(; io = devnull)
-using HTTP, JSON, Random, Dates, Sockets, Unicode
+using HTTP, JSON, Random, Dates, Sockets, Unicode, TOML
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "nuevo_libro.jl"))           # (trae Comun y SistemaLibro)
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
 using .Comun, .SistemaLibro
@@ -847,22 +847,169 @@ function todos_accion(d)
     error("acción desconocida: $accion")
 end
 
+# ── Lo común a los códices (comun.html): el portal, los enlaces a otros códices y las referencias compartidas ──────
+const PORTAL_WEB = joinpath(RAIZ, "portal", "web")
+
+"Las fichas de portal/libros.toml y, de cada códice de la lista con web, si está en el portal."
+function portal_estado()
+    lista = TOML.parsefile(joinpath(RAIZ, "portal", "libros.toml"))
+    fichas = [string(get(l, "ficha", get(l, "carpeta", ""))) for l in get(lista, "libro", Any[])]
+    codices = map(codices_de_trabajo()) do (id, ruta, titulo)
+        web = strip(string(dato(configuracion_libro(ruta), "web", "url", "")))
+        ficha = isempty(web) ? "" : rstrip(web, '/') * "/libro.json"
+        Dict("id" => id, "titulo" => titulo, "web" => web, "en_portal" => !isempty(ficha) && ficha in fichas)
+    end
+    generado = isfile(joinpath(PORTAL_WEB, "index.html")) ?
+        Dates.format(unix2datetime(mtime(joinpath(PORTAL_WEB, "index.html"))) + (now() - now(UTC)), "dd-mm-yyyy HH:MM") : ""
+    return Dict("fichas" => fichas, "codices" => codices, "generado" => generado,
+                "web" => string(get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict()), "web", "")),
+                "gh" => gh() !== nothing)
+end
+
+"El programa gh de GitHub, si está (para lanzar la publicación del portal)."
+function gh()
+    g = Sys.which("gh")
+    g !== nothing && return g
+    for c in ("C:/Program Files/GitHub CLI/gh.exe",)
+        isfile(c) && return c
+    end
+    return nothing
+end
+
+"Un fichero de portal/web (lo que se acaba de generar aquí), para verlo antes de publicarlo."
+function ver_portal(ruta_peticion)
+    resto = HTTP.URIs.unescapeuri(String(replace(ruta_peticion, r"^/portal/?" => "")))
+    (isempty(resto) || endswith(resto, "/")) && (resto *= "index.html")
+    f = normpath(joinpath(PORTAL_WEB, resto))
+    ext = lowercase(splitext(f)[2])
+    tipos = merge(TIPOS, Dict(".json" => "application/json; charset=utf-8", ".webp" => "image/webp"))
+    (startswith(lowercase(f), lowercase(PORTAL_WEB) * (Sys.iswindows() ? "\\" : "/")) && isfile(f) && haskey(tipos, ext)) ||
+        return HTTP.Response(404)
+    return HTTP.Response(200, ["Content-Type" => tipos[ext], "Cache-Control" => "no-store"], read(f))
+end
+
+"7. Trae a cada códice los enlaces a otros códices del índice del portal (su otros_codices.jl)."
+function enlaces_todos(avisar, lista)
+    for (id, ruta, titulo) in lista
+        TRABAJO["parar"][] && break
+        herramienta = joinpath(ruta, "herramientas", "mapa", "otros_codices.jl")
+        isfile(herramienta) || (avisar("$titulo: no tiene la herramienta (pon al día su sistema)"); continue)
+        antes = git_cambios(ruta)
+        ok, lineas = salida_de(`$JULIA --startup-file=no --project=$(joinpath(ruta, "Julia", "Servidor")) $herramienta`)
+        ultima = something(findlast(l -> !isempty(strip(l)), split(lineas, '\n')), 0)
+        texto = ultima == 0 ? "" : strip(split(lineas, '\n')[ultima])
+        despues = git_cambios(ruta)
+        cambio = antes !== nothing && despues !== nothing && despues > antes
+        avisar("$titulo: " * (ok ? texto : "NO ha ido bien: $texto") * (cambio ? " (con cambios: guárdalos y publica su web)" : ""))
+    end
+end
+
+"Normaliza un texto para comparar títulos (sin acentos, minúsculas, solo letras y números)."
+normalizar(t) = strip(replace(lowercase(Unicode.normalize(string(t); stripmark = true)), r"[^a-z0-9]+" => " "))
+
+const CAMPOS_REF = ("DOI", "ISBN", "URL", "title", "año", "autores", "revisado", "acceso")
+
+"7. Las referencias que están en varios códices (por DOI, ISBN o título y año) y en qué se diferencian."
+function referencias_compartidas()
+    entradas = Dict{String, Any}[]
+    for (id, ruta, titulo) in codices_de_trabajo()
+        f = joinpath(ruta, "Bibliografia", "referencias.json")
+        isfile(f) || continue
+        for r in get(JSON.parsefile(f), "referencias", Any[])
+            r isa AbstractDict || continue
+            año = try string(r["issued"]["date-parts"][1][1]) catch; "" end
+            autores = join([string(get(a, "family", get(a, "literal", ""))) for a in get(r, "author", Any[]) if a isa AbstractDict], ", ")
+            claves = String[]
+            isempty(string(get(r, "DOI", ""))) || push!(claves, "doi:" * lowercase(string(r["DOI"])))
+            isempty(string(get(r, "ISBN", ""))) || push!(claves, "isbn:" * replace(uppercase(string(r["ISBN"])), r"[^0-9X]" => ""))
+            t = normalizar(get(r, "title", ""))
+            isempty(t) || push!(claves, "t:" * first(t, 60) * "|" * año)
+            push!(entradas, Dict("codice" => titulo, "id" => string(get(r, "id", "")), "claves" => claves,
+                                 "DOI" => string(get(r, "DOI", "")), "ISBN" => string(get(r, "ISBN", "")),
+                                 "URL" => string(get(r, "URL", "")), "title" => string(get(r, "title", "")), "año" => año,
+                                 "autores" => autores, "revisado" => get(r, "revisado", false) === true,
+                                 "acceso" => string(get(r, "acceso", ""))))
+        end
+    end
+    # grupos: entradas unidas por alguna clave común (unión de conjuntos)
+    padre = collect(1:length(entradas))
+    raiz(i) = padre[i] == i ? i : (padre[i] = raiz(padre[i]))
+    primera = Dict{String, Int}()
+    for (i, e) in enumerate(entradas), k in e["claves"]
+        j = get!(primera, k, i)
+        padre[raiz(i)] = raiz(j)
+    end
+    grupos = Dict{Int, Vector{Int}}()
+    for i in eachindex(entradas)
+        push!(get!(grupos, raiz(i), Int[]), i)
+    end
+    r = Any[]
+    for (_, is) in grupos
+        es = entradas[is]
+        length(unique(e["codice"] for e in es)) > 1 || continue
+        # por campo: CHOCAN si hay dos valores no vacíos distintos (los títulos, sin mirar mayúsculas ni acentos);
+        # FALTA si alguno lo tiene y otro no (sin verificar cuenta como vacío): basta copiarlo del otro códice
+        valor(e, c) = c == "revisado" ? (e[c] ? "sí" : "") : c == "title" ? normalizar(e[c]) : lowercase(strip(string(e[c])))
+        distintos, faltan = String[], String[]
+        for c in CAMPOS_REF
+            vs = [valor(e, c) for e in es]
+            llenos = unique(filter(!isempty, vs))
+            length(llenos) > 1 ? push!(distintos, c) : (length(llenos) == 1 && any(isempty, vs) && push!(faltan, c))
+        end
+        push!(r, Dict("titulo" => es[1]["title"], "año" => es[1]["año"], "distintos" => distintos, "faltan" => faltan,
+                      "entradas" => [Dict(k => e[k] for k in vcat(["codice", "id"], collect(CAMPOS_REF))) for e in es]))
+    end
+    sort!(r; by = g -> (isempty(g["distintos"]), isempty(g["faltan"]), normalizar(g["titulo"])))
+    return r
+end
+
+function comun_estado()
+    return Dict("portal" => portal_estado(), "referencias" => referencias_compartidas(), "trabajo" => trabajo_estado())
+end
+
+function comun_accion(d)
+    accion = String(d["accion"])
+    if accion == "generar_portal"
+        return trabajo!("Generando el portal aquí") do avisar
+            ok, _ = correr(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $(joinpath(RAIZ, "portal", "generar.jl"))`,
+                           avisar; dir = RAIZ)
+            avisar(ok ? "Generado: ábrelo con «Ver el portal generado»." : "NO se ha podido generar.")
+        end
+    elseif accion == "publicar_portal"
+        g = gh()
+        g === nothing && error("no está el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)")
+        return trabajo!("Publicando el portal") do avisar
+            ok, texto = salida_de(`$g workflow run portal.yml -R fsancho/Codicarium`)
+            avisar(ok ? "Lanzada la acción «Portal» de GitHub: el portal publicado se rehace en unos minutos." :
+                        "NO se ha podido lanzar: $(strip(texto))")
+        end
+    elseif accion == "enlaces"
+        return trabajo!(a -> enlaces_todos(a, elegidos(d)), "Trayendo los enlaces a otros códices")
+    elseif accion == "parar"
+        TRABAJO["parar"][] = true
+        return Dict("ok" => true)
+    end
+    error("acción desconocida: $accion")
+end
+
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
 
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
     ruta = String(first(split(req.target, '?')))
-    if ruta in ("/", "/index.html", "/esperando", "/conceptos", "/todos")
+    if ruta in ("/", "/index.html", "/esperando", "/conceptos", "/todos", "/comun")
         # (/esperando: la página que se ve mientras arranca el panel de un códice, en vez de una pestaña en blanco)
         pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" :
-                 ruta == "/todos" ? "todos.html" : "biblioteca.html"
+                 ruta == "/todos" ? "todos.html" : ruta == "/comun" ? "comun.html" : "biblioteca.html"
         html = replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE)
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif ruta == "/quien"
         return json(Dict("biblioteca" => RAIZ))
     elseif startswith(ruta, "/ver/")
         return ver(ruta)
+    elseif ruta == "/portal" || startswith(ruta, "/portal/")
+        return ver_portal(ruta)
     end
     startswith(ruta, "/api/") || return HTTP.Response(404)
     HTTP.header(req, "X-Biblioteca-Clave", "") == CLAVE || return HTTP.Response(403, "Falta la clave de la biblioteca")
@@ -876,6 +1023,7 @@ function atender(req::HTTP.Request)
         req.method == "GET" && ruta == "/api/conceptos/propuesta" && return json(propuesta_estado())
         req.method == "GET" && ruta == "/api/todos" && return json(estado_todos())
         req.method == "GET" && ruta == "/api/todos/trabajo" && return json(trabajo_estado())
+        req.method == "GET" && ruta == "/api/comun" && return json(comun_estado())
         req.method == "POST" || return HTTP.Response(405)
         datos = JSON.parse(String(req.body))
         ruta == "/api/abrir" && return json(abrir_panel(String(datos["id"])))
@@ -888,6 +1036,7 @@ function atender(req::HTTP.Request)
         ruta == "/api/aplicacion" && return json(Aplicacion.poner_al_dia(RAIZ))
         ruta == "/api/conceptos" && return json(conceptos_accion(datos))
         ruta == "/api/todos" && return json(todos_accion(datos))
+        ruta == "/api/comun" && return json(comun_accion(datos))
         return HTTP.Response(404)
     catch e
         return json(Dict("error" => e isa ErrorLibro ? e.mensaje : sprint(showerror, e)); estado = 400)
