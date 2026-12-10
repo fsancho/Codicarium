@@ -81,6 +81,12 @@
         un secreto (una clave) o pasa de 95 MB; nunca fuerza la subida.</li>
       <li><button id="publicar">Publicar la web</button> de los que tengan una (GitHub Pages, con su paquete de prácticas).
         Se salta los que tengan cambios sin guardar.</li>
+      <li><button id="probar">Probar el paquete de prácticas</button> como un alumno: se descarga el publicado, se
+        arranca en una carpeta temporal y se comprueba que el servidor responde con su versión, admite las peticiones de la
+        web, ejecuta código y que responden sus acompañantes (unos dos minutos por códice).
+        <br><label><input type="checkbox" id="p-local"> el de <code>descargas/</code> (el último generado), no el publicado</label>
+        · <label>con Julia <input type="text" id="p-julia" size="6" placeholder="1.10"></label> (de juliaup, instalada)
+        · <label><input type="checkbox" id="p-limpio"> sin paquetes de Julia instalados, como un ordenador nuevo (tarda mucho más)</label></li>
     </ol>
   </div>
 
@@ -174,7 +180,7 @@ function trabajo(t) {
   $('registro').textContent = t.lineas.length ? (t.que ? t.que + '\n' : '') + t.lineas.join('\n') : '';
   $('registro').scrollTop = $('registro').scrollHeight;
   $('caja-registro').hidden = !t.lineas.length;
-  for (const b of ['comprobar', 'propagar', 'poner', 'guardar', 'publicar']) $(b).disabled = t.activa;
+  for (const b of ['comprobar', 'propagar', 'poner', 'guardar', 'publicar', 'probar']) $(b).disabled = t.activa;
   if (sinGuardar) $('propagar').disabled = true;
   $('parar').hidden = !t.activa;
   clearTimeout(reloj);
@@ -201,6 +207,8 @@ $('poner').onclick = () => conElegidos({accion: 'poner_al_dia', llm: $('llm').ch
   $('llm').checked ? '¿Poner al día los códices marcados, también lo que usa un modelo de lenguaje (puede tardar y gastar)?' : null);
 $('guardar').onclick = () => conElegidos({accion: 'guardar', mensaje: $('mensaje').value},
   '¿Guardar (commit) y subir a su repositorio lo que haya cambiado en los códices marcados?');
+$('probar').onclick = () => conElegidos({accion: 'probar_paquete', local: $('p-local').checked, julia: $('p-julia').value.trim(),
+  limpio: $('p-limpio').checked}, $('p-limpio').checked ? '¿Probar los paquetes sin paquetes de Julia instalados? Lo descarga todo de internet en cada códice: puede tardar mucho.' : null);
 $('publicar').onclick = () => conElegidos({accion: 'publicar'}, '¿Publicar la web de los códices marcados?');
 $('parar').onclick = () => api('/api/todos', {accion: 'parar'});
 $('propagar').onclick = () => {

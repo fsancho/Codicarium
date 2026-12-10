@@ -29,9 +29,12 @@ for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[
 import Pkg
 Base.exit_on_sigint(false)       # Ctrl+C llega como InterruptException: así se cierra el servidor con orden
 
-println("Servidor del libro · arrancando (puede tardar un minuto; la primera vez, varios)")
+# (cada paso, al momento, también si la salida va a un fichero o a otro programa —el panel, la prueba del paquete—,
+#  que si no la reciben toda al final: si el arranque se queda parado, se sabe en qué paso)
+paso(xs...) = (println(xs...); flush(stdout))
+paso("Servidor del libro · arrancando (puede tardar un minuto; la primera vez, varios)")
 
-println("[1/3] Comprobando los paquetes (la primera vez se instalan: necesita internet)…")
+paso("[1/3] Comprobando los paquetes (la primera vez se instalan: necesita internet)…")
 const RAIZ_CURSO = normpath(joinpath(@__DIR__, "..", ".."))
 Pkg.activate(RAIZ_CURSO; io = devnull)      # el entorno del libro: lo usa el proceso que ejecuta el código
 Pkg.instantiate()
@@ -101,10 +104,10 @@ const URL = "http://127.0.0.1:$PUERTO"
 
 include(joinpath(@__DIR__, "src", "ServidorLibro.jl"))
 
-println("[2/3] Arrancando Julia para ejecutar el código y cargando Plots…")
+paso("[2/3] Arrancando Julia para ejecutar el código y cargando Plots…")
 t0 = time()
 fetch(ServidorLibro.preparar_trabajador())
-println("      hecho (", round(Int, time() - t0), " s)")
+paso("      hecho (", round(Int, time() - t0), " s)")
 # El puerto se abre cuando todo está listo: así ninguna página espera a medio arrancar
 servidor = ServidorLibro.iniciar(puerto = PUERTO, limite = LIMITE)
 
@@ -117,7 +120,7 @@ else
     println("      Sus bloques de código se ejecutarán aquí mientras esta ventana esté abierta.")
 end
 isempty(ServidorLibro.VERSION_PAQUETE) || println("      Versión de las prácticas: ", ServidorLibro.VERSION_PAQUETE)
-println("      Para pararlo: cierra esta ventana o pulsa Ctrl+C.")
+paso("      Para pararlo: cierra esta ventana o pulsa Ctrl+C.")
 isempty(get(ENV, "CODICE_NO_NAVEGADOR", "")) && abrir_navegador(INICIO)
 # Arrancado desde el panel de mantenimiento (CODICE_PANEL=1): el panel lo para escribiendo una línea en su entrada, y si
 # el panel se cierra (la entrada se acaba), se para también. Así se cierra con orden, con su proceso de trabajo.

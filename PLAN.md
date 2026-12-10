@@ -337,9 +337,14 @@ salida; como el panel, solo una lista cerrada de acciones.
       del panel: para si hay algo del otro ordenador sin traer, un secreto o un fichero de más de 95 MB; nunca fuerza) y
       PUBLICAR LA WEB (`github_pages.jl` de cada códice; se salta los que no tienen web o tienen cambios sin guardar).
       Probado poner al día; guardar y publicar, solo sus casos sin nada que hacer, falta probarlos de verdad.
-- [ ] 5. PROBAR EL PAQUETE DE PRÁCTICAS de cada códice: el zip publicado, descomprimido y arrancado, con sus
-      acompañantes respondiendo (lo que falló en el aula con el de Lógica, 10-12-2026); quizá con otra versión de Julia,
-      sin la caché de paquetes o con un proxy.
+- [x] (10-12-2026) 5. PROBAR EL PAQUETE DE PRÁCTICAS: `herramientas/publicacion/probar_paquete.jl` (tarea del panel y
+      acción de «Todos los códices»): el zip publicado (o el de descargas/), arrancado en una carpeta temporal como el
+      alumno; servidor con su versión, peticiones desde la web, un bloque ejecutado y los acompañantes. Opciones: otra
+      versión de Julia (juliaup) y sin paquetes de Julia instalados. Encontró que los paquetes de los códices sin código
+      propio (FYPI, NetLogo) no ejecutaban nada (les falta la carpeta de librerías): el servidor ya usa la raíz en ese
+      caso. `arrancar.jl` vuelca cada paso al momento (si su salida va a un fichero, se sabe dónde se para). Lo que no se
+      imita aquí (proxy, cortafuegos, puertos reservados de otro ordenador): el paquete de Lógica no arranca en el aula
+      (10-12-2026) y aquí pasa la prueba; falta la salida de allí.
 - [ ] 6. DEVOLVER AL SISTEMA los arreglos hechos en un códice (`devolver_al_sistema.jl`, hoy solo desde la terminal).
 - [ ] 7. LO COMÚN: el portal (regenerarlo, sus fichas), los enlaces a otros códices en todos, y más adelante la
       bibliografía compartida (una referencia de varios códices, verificada una vez).

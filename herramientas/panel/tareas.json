@@ -619,6 +619,52 @@
    "poner_al_dia": false
   },
   {
+   "id": "probar_paquete",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Probar el paquete de prácticas (como un alumno)",
+   "cuando": "Tras publicarlo, o si a alguien no le arranca: descarga el paquete publicado (o el de descargas/), lo descomprime en una carpeta temporal, lo arranca como el alumno y comprueba que el servidor responde con su versión, admite las peticiones de la web, ejecuta código y que responden sus servidores acompañantes. Si algo falla, enseña la salida del arranque.",
+   "duracion": "un par de minutos (sin paquetes de Julia instalados, bastante más)",
+   "parametros": [
+    {
+     "nombre": "local",
+     "tipo": "casilla",
+     "etiqueta": "el de descargas/ (el último generado), no el publicado"
+    },
+    {
+     "nombre": "julia",
+     "tipo": "texto",
+     "etiqueta": "con otra versión de Julia de juliaup (p. ej. 1.10; tiene que estar instalada)"
+    },
+    {
+     "nombre": "limpio",
+     "tipo": "casilla",
+     "etiqueta": "sin paquetes de Julia instalados, como un ordenador nuevo (lo descarga todo: tarda)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/publicacion/probar_paquete.jl",
+   "argumentos": [
+    {
+     "param": "local",
+     "forma": "bandera",
+     "valor": "--local"
+    },
+    {
+     "param": "julia",
+     "forma": "opcion",
+     "prefijo": "--julia=",
+     "patron": "^[0-9][0-9a-z.+~-]*$",
+     "error": "versión de Julia no válida (p. ej. 1.10)"
+    },
+    {
+     "param": "limpio",
+     "forma": "bandera",
+     "valor": "--depot-limpio"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
    "id": "usb",
    "seccion": "Paquete de prácticas",
    "titulo": "Preparar el códice en un USB (con Julia portable)",

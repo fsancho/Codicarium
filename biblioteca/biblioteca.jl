@@ -735,6 +735,30 @@ function publicar_todos(avisar, lista)
     end
 end
 
+"5. Prueba el paquete de prácticas de cada códice elegido como un alumno (probar_paquete.jl: descargarlo, arrancarlo,
+comprobar que responde, ejecuta código y sus acompañantes también)."
+function probar_paquetes(avisar, lista, local_::Bool, julia::AbstractString, limpio::Bool)
+    herramienta = joinpath(RAIZ, "herramientas", "publicacion", "probar_paquete.jl")
+    args = String[]
+    local_ && push!(args, "--local")
+    isempty(julia) || push!(args, "--julia=$julia")
+    limpio && push!(args, "--depot-limpio")
+    resumen = String[]
+    for (id, ruta, titulo) in lista
+        TRABAJO["parar"][] && break
+        if isempty(strip(string(dato(configuracion_libro(ruta), "libro", "nombre_clave", ""))))
+            avisar("$titulo: no tiene paquete de prácticas"); continue
+        end
+        if !local_ && isempty(strip(string(dato(configuracion_libro(ruta), "web", "url", ""))))
+            avisar("$titulo: no tiene web, así que no hay paquete publicado (para el de descargas/, marca esa casilla)"); continue
+        end
+        avisar("── $titulo")
+        ok, lineas = correr(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $herramienta $ruta $args`, avisar)
+        push!(resumen, "$titulo: " * (ok ? "bien" : "CON PROBLEMAS"))
+    end
+    isempty(resumen) || avisar("Resumen: " * join(resumen, " · "))
+end
+
 function todos_accion(d)
     accion = String(d["accion"])
     accion == "comprobar" && return trabajo!(a -> comprobar_piezas(a, elegidos(d)), "Comprobando las piezas de cada códice")
@@ -746,6 +770,12 @@ function todos_accion(d)
         return trabajo!(a -> guardar_todos(a, elegidos(d), mensaje), "Guardando y subiendo los códices")
     end
     accion == "publicar" && return trabajo!(a -> publicar_todos(a, elegidos(d)), "Publicando las webs")
+    if accion == "probar_paquete"
+        julia = strip(string(get(d, "julia", "")))
+        isempty(julia) || occursin(r"^[0-9][0-9a-z.+~-]*$", julia) || error("versión de Julia no válida (p. ej. 1.10)")
+        return trabajo!(a -> probar_paquetes(a, elegidos(d), get(d, "local", false) === true, julia, get(d, "limpio", false) === true),
+                        "Probando los paquetes de prácticas")
+    end
     accion == "propagar" && return trabajo!(a -> propagar_todos(a, get(d, "subir", false) === true),
                                             "Poniendo al día el sistema de todos los códices")
     accion == "parar" && (TRABAJO["parar"][] = true; return Dict("ok" => true))
