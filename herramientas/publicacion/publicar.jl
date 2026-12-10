@@ -16,9 +16,10 @@ trabajo (CLAUDE.md, PLAN_*.md, PROPUESTA_*.md, REVISION_*.md, GIT_LEEME.md), el 
 de Bibliografia/, el registro con las notas de revisión y la verificación (se publica referencias.js, que basta); y lo
 que diga libro.toml ([web] excluir).
 
-Avisa (sin detenerse) si hay cambios sin commit en lo que se publica (se copia lo que hay en disco) o si el paquete
-de descargas/ es anterior al último commit que tocó las librerías, las prácticas o los datos. Se detiene si falta
-descargas/ o si, por lo que sea, se fuera a publicar un llm.toml. El zip lo hace el tar de Windows (o zip en el resto),
+Avisa (sin detenerse) si hay cambios sin commit en lo que se publica (se copia lo que hay en disco). Si el paquete de
+descargas/ falta o es anterior al último commit que tocó las librerías, las prácticas, el servidor o el entorno, lo
+REHACE antes (empaquetar.jl; `rehacer_paquete = false`: se detiene en vez de rehacerlo). Se detiene si no puede
+rehacerlo o si, por lo que sea, se fuera a publicar un llm.toml. El zip lo hace el tar de Windows (o zip en el resto),
 como empaquetar.jl. Desde el panel: `Publicar.publicar(raiz; zip)`.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
@@ -53,9 +54,10 @@ end
 """
     publicar(raiz = RAIZ_SISTEMA; zip = false, io = stdout)
 
-Prepara publicar/ (y publicar.zip con `zip`) y cuenta en `io` lo copiado y los avisos. Un `Alto` si no se puede.
+Prepara publicar/ (y publicar.zip con `zip`) y cuenta en `io` lo copiado y los avisos; antes, rehace el paquete de
+prácticas si falta o está desfasado (salvo con `rehacer_paquete = false`). Un `Alto` si no se puede.
 """
-function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_mano::Bool = true)
+function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_mano::Bool = true, rehacer_paquete::Bool = true)
     c = configuracion_libro(raiz)
     excluir = vcat(EXCLUIR_SIEMPRE, String[string(x) for x in dato(c, "web", "excluir", String[])])
     excluido(ruta) = casa_algun_comodin(ruta, excluir)
@@ -76,16 +78,32 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     isempty(pendientes) || push!(avisos, "$(length(pendientes)) ficheros con cambios sin commit (se publican como están en disco): " *
                                          join(first(pendientes, 5), ", ") * (length(pendientes) > 5 ? " …" : ""))
 
-    # 2. El paquete de prácticas (descargas/, fuera de git)
+    # 2. El paquete de prácticas (descargas/, fuera de git). Si falta o es anterior al último commit que tocó lo que lleva
+    #    (las librerías, las prácticas, el servidor, el entorno), se REHACE antes de copiar: así nunca se publica un paquete
+    #    viejo con una web nueva (pasó el 10-12-2026: la web se subió con los paquetes de antes de propagar el sistema)
     descargas = joinpath(raiz, "descargas")
     version = joinpath(descargas, "version.json")
-    (isfile(version) && isfile(joinpath(descargas, zip_paquete))) ||
-        throw(Alto("ALTO: falta descargas/ ($zip_paquete y version.json): genera antes el paquete con `julia empaquetar.jl`."))
-    fecha_paquete = DateTime(leer_json(version)["paquete"], dateformat"yyyy-mm-ddTHH:MM")
     ultimo = strip(git(raiz, "log", "-1", "--format=%cI", "--", depende...))
-    if !isempty(ultimo) && DateTime(ultimo[1:19], dateformat"yyyy-mm-ddTHH:MM:SS") > fecha_paquete
-        push!(avisos, "el paquete de prácticas es del $(Dates.format(fecha_paquete, "dd-mm-yyyy HH:MM")), anterior al último cambio en las " *
-                      "librerías o las prácticas ($(replace(first(ultimo, 16), "T" => " "))): regenéralo con `julia empaquetar.jl`")
+    hay_paquete() = isfile(version) && isfile(joinpath(descargas, zip_paquete))
+    fecha_paquete() = DateTime(leer_json(version)["paquete"], dateformat"yyyy-mm-ddTHH:MM")
+    desfasado() = !isempty(ultimo) && DateTime(ultimo[1:19], dateformat"yyyy-mm-ddTHH:MM:SS") > fecha_paquete()
+    motivo = !hay_paquete() ? "no hay paquete de prácticas en descargas/" :
+             desfasado() ? "el paquete de prácticas es del $(Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM")), anterior al último " *
+                           "cambio en las librerías, las prácticas o el servidor ($(replace(first(ultimo, 16), "T" => " ")))" : ""
+    if !isempty(motivo)
+        rehacer_paquete || throw(Alto("ALTO: $motivo: genéralo antes con `julia empaquetar.jl`."))
+        isfile(joinpath(raiz, "empaquetar.jl")) || throw(Alto("ALTO: $motivo, y este códice no tiene empaquetar.jl (pon al día su sistema)."))
+        println(io, "Rehaciendo el paquete de prácticas ($motivo)…")
+        salida = IOBuffer()
+        julia = joinpath(Sys.BINDIR, Base.julia_exename())
+        p = run(pipeline(Cmd(`$julia --startup-file=no empaquetar.jl`; dir = raiz, ignorestatus = true,
+                             env = filter(kv -> kv.first != "JULIA_PROJECT", ENV));     # (como el panel: el entorno del códice)
+                         stdout = salida, stderr = salida))
+        texto = first(split(String(take!(salida)), "Stacktrace:"))      # (el error, sin la traza de Julia)
+        (p.exitcode == 0 && hay_paquete()) ||
+            throw(Alto("ALTO: no se ha podido rehacer el paquete de prácticas (no se ha publicado nada):\n" * texto))
+        println(io, "  hecho: el paquete es del $(Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM"))\n")
+        desfasado() && push!(avisos, "el paquete rehecho sigue siendo anterior al último commit de lo que lleva (¿la hora del ordenador?)")
     end
     paquete = [replace(relpath(joinpath(d, f), raiz), '\\' => '/') for (d, _, fs) in recorrer(descargas) for f in fs]
 

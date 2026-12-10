@@ -586,7 +586,7 @@
    "id": "publicar",
    "seccion": "Paquete de prácticas",
    "titulo": "Preparar la publicación del códice (carpeta publicar/)",
-   "cuando": "Copia a publicar/ solo lo que está en git, sin lo que no es para la web (herramientas, exámenes, _antiguos, documentos de trabajo, entorno; nunca llm.toml), más descargas/. Avisa si hay cambios sin commit o si el paquete está desfasado (genéralo antes). Luego se sube el CONTENIDO de publicar/ al servidor web.",
+   "cuando": "Copia a publicar/ solo lo que está en git, sin lo que no es para la web (herramientas, exámenes, _antiguos, documentos de trabajo, entorno; nunca llm.toml), más descargas/. Avisa si hay cambios sin commit; si el paquete de prácticas falta o está desfasado, lo rehace antes. Luego se sube el CONTENIDO de publicar/ al servidor web.",
    "duracion": "unos segundos (con zip, medio minuto)",
    "parametros": [
     {
@@ -610,7 +610,7 @@
    "id": "github_pages",
    "seccion": "Paquete de prácticas",
    "titulo": "Publicar el códice en GitHub Pages",
-   "cuando": "Prepara publicar/ (como «Preparar la publicación») y sube su contenido a la rama gh-pages del repositorio del códice en GitHub (solo lo que ha cambiado). La web queda en https://<usuario>.github.io/<repositorio>/; la primera vez hay que activar GitHub Pages en el repositorio (lo dice al final, con el enlace).",
+   "cuando": "Prepara publicar/ (como «Preparar la publicación», rehaciendo antes el paquete de prácticas si está desfasado) y sube su contenido a la rama gh-pages del repositorio del códice en GitHub (solo lo que ha cambiado). La web queda en https://<usuario>.github.io/<repositorio>/; la primera vez hay que activar GitHub Pages en el repositorio (lo dice al final, con el enlace).",
    "duracion": "de unos segundos a unos minutos (la primera vez lo sube todo)",
    "parametros": [],
    "programa": "julia_sistema",
