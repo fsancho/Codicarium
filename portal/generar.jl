@@ -278,8 +278,12 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
     catalogo = n == 0 ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
                "<div class=\"libros\">" * join(tarjetas, "\n") * "</div><p class=\"nota\" id=\"ninguno\" hidden>Ningún libro con eso.</p>"
     indice = indice_conceptos(mapas)
-    write(joinpath(SALIDA, "conceptos.json"), JSON.json(indice))
+    texto_indice = JSON.json(indice)
+    write(joinpath(SALIDA, "conceptos.json"), texto_indice)
+    # (la página lo pide con su versión, conceptos.json?v=…: si el navegador guarda la copia anterior —GitHub Pages deja
+    #  guardarla 10 minutos—, una página nueva no se mezcla con un índice viejo)
     comunes = Dict("matriz_conceptos" => matriz_conceptos(indice), "n_conceptos" => string(length(indice["conceptos"])),
+                   "version_conceptos" => string(hash(texto_indice); base = 16),
                    "sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
                    "filtros" => filtros(cuenta), "fecha" => Dates.format(today(), "dd-mm-yyyy"),
                    "n_libros" => n == 1 ? "1 libro" : "$n libros")

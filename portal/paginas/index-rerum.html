@@ -112,7 +112,7 @@ puentes en el mapa.</p>
     let I = null, puentesVisto = false;
     const G = {nodo: {}, miembros: {}, req: {}, dep: {}, rel: {}};   // el grafo unido
 
-    fetch('conceptos.json').then(r => r.json()).then(d => {
+    fetch('conceptos.json?v={{version_conceptos}}').then(r => r.json()).then(d => {
       I = d;
       I.por = {};
       I.conceptos.forEach(c => { I.por[clave(c.l, c.id)] = c; c.formas = [norm(c.n), ...(c.a || []).map(norm)]; });
