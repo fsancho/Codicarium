@@ -183,7 +183,8 @@ cambian sus rutas en todo el códice. La primera parte
 
 - `julia herramientas/panel/panel.jl` (o `panel.bat`): `http://127.0.0.1:8200`. **Estado**: el códice como una cadena de
   piezas (lo que escribe el autor, lo que se deriva solo, lo que propone un modelo de lenguaje, lo que se publica), con
-  el estado de cada una y «⟳ Poner al día» (rehace lo desfasado en orden; lo que usa un modelo, solo si se marca).
+  el estado de cada una y «⟳ Poner al día» (rehace lo desfasado en orden; lo que usa un modelo, solo si se marca; sin abrir el panel, lo mismo con
+  `julia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl [--ver] [--llm]`).
   **Revisar**: todo lo que espera al autor (nada de lo que propone un modelo se publica sin revisar). **Publicar**:
   lista previa, guardar en el repositorio (commit + push, con aviso de secretos) y preparar `publicar/`.
 - Qué rehacer tras cada cambio (el panel lo dice; esto es la regla): texto de un capítulo → secciones y anclas

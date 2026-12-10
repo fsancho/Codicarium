@@ -318,6 +318,27 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       Informática y luego de IA; «mismo» deja que un concepto de un libro cumpla el requisito de otro. Decidir con el
       autor el formato de un itinerario entre libros, dónde vive y cómo lo recorre el lector.
 
+**Fase 5. Herramientas globales en «Mis códices»** (decidido el 10-12-2026)
+
+Lo que trabaja sobre UN códice es del sistema (viaja a cada códice: panel, terminal); lo que recorre TODOS los de este
+ordenador vive en «Mis códices» (`biblioteca/`, no viaja) y llama, códice a códice, a esas herramientas, enseñando su
+salida; como el panel, solo una lista cerrada de acciones.
+
+- [x] (10-12-2026) La pieza de un códice: `herramientas/panel/poner_al_dia.jl [<códice>] [--ver] [--llm]`, «⟳ Poner al
+      día» sin abrir el panel (le pide el plan y las tareas al panel del códice, el abierto o uno propio sin navegador).
+- [ ] 1. ESTADO DE TODOS: por códice, sistema al día, git limpio y subido, piezas desfasadas y lo que espera revisión,
+      web publicada por detrás de los commits.
+- [ ] 2. PROPAGAR A TODOS: actualizar el sistema de todos de una vez, saltándose los que tengan trabajo a medias.
+- [ ] 3. PONER AL DÍA TODOS (`poner_al_dia.jl`; con modelo de lenguaje solo si se marca).
+- [ ] 4. GUARDAR Y SUBIR, Y PUBLICAR las webs de los que lo necesiten (con el aviso de secretos).
+- [ ] 5. PROBAR EL PAQUETE DE PRÁCTICAS de cada códice: el zip publicado, descomprimido y arrancado, con sus
+      acompañantes respondiendo (lo que falló en el aula con el de Lógica, 10-12-2026); quizá con otra versión de Julia,
+      sin la caché de paquetes o con un proxy.
+- [ ] 6. DEVOLVER AL SISTEMA los arreglos hechos en un códice (`devolver_al_sistema.jl`, hoy solo desde la terminal).
+- [ ] 7. LO COMÚN: el portal (regenerarlo, sus fichas), los enlaces a otros códices en todos, y más adelante la
+      bibliografía compartida (una referencia de varios códices, verificada una vez).
+- [ ] 8. ACCESOS DIRECTOS: lanzadores, carpetas, webs, repositorios y paneles de cada códice.
+
 ## 4. Cursos que no usan capítulos enteros (decidido el 07-12-2026)
 
 Un curso (`Cursos/<id>/curso.json`) es una lista de CAPÍTULOS; pero un capítulo puede tener secciones más avanzadas que

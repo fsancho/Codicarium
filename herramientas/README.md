@@ -61,6 +61,16 @@ todo lo pendiente de revisión de los cinco registros (preguntas, resúmenes, te
 para editar algo, abre la página de su registro en ese elemento. «⟳ Poner al día» (en la portada, «Estado») rehace en orden lo
 desfasado.
 
+LO MISMO SIN ABRIR EL PANEL (10-12-2026), desde una terminal o pidiéndoselo a Claude Code («pon al día el códice»):
+
+    julia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl [<carpeta del códice>] [--ver] [--llm]
+
+Le pide el plan al panel del códice (al que esté abierto o, si no hay ninguno, a uno que arranca sin navegador y cierra al
+acabar), ejecuta sus pasos en orden con su salida y vuelve a pedirlo hasta que no quede nada (un paso puede desfasar
+otra pieza). Hace exactamente lo que el botón, huellas incluidas. `--ver`: solo el plan; `--llm`: también los pasos con
+un modelo de lenguaje (sin él, se dicen y se saltan). Al final dice lo que queda a mano (guardar, publicar) y lo que
+espera revisión. Desde el repositorio del sistema sirve para cualquier códice, dándole su carpeta.
+
 LA CONFIGURACIÓN DEL LIBRO (25-11-2026) está en `libro.toml` (raíz): título, autor, web, orígenes, carpetas del código y
 el modelo de cada herramienta; sin claves (el servidor y la clave del LLM, en `llm.toml`). Tras cambiarla, la tarea
 «Aplicar la configuración del códice» (`julia --project=Julia/Servidor herramientas/configuracion/aplicar.jl`) escribe el título y el autor en

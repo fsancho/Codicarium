@@ -212,13 +212,26 @@ libs = Dict(lib => Dict("cabecera" => cabecera(read(joinpath(CARPETA_LIBRERIAS, 
 pracs = Dict(f => Dict("ruta" => r, "cabecera" => cabecera(read(joinpath(RAIZ, r), String))) for (f, r) in practicas())
 datos = Dict("generado" => string(round(Int, time())), "librerias" => libs, "practicas" => pracs,
              "nombres" => Dict(n => sort(es; by = e -> e["lib"]) for (n, es) in ENTRADAS))
-open(SALIDA, "w") do io
+texto = sprint() do io
     println(io, "// Índice de la ayuda de las librerías del libro (lo usa md/ayuda.js).")
     println(io, "// GENERADO por herramientas/ayuda/generar_ayuda.jl: no editar a mano.")
     print(io, "window.LIBRO_AYUDA = ")
     JSON.print(io, datos)
     println(io, ";")
 end
+# Si solo cambiaría la fecha de «generado», el fichero se deja como está: reescribirlo lo haría más reciente que lo que
+# se deriva de él (el índice del asistente) y el panel lo daría por desfasado sin que nada haya cambiado
+# (ni los fines de línea, que git puede haber cambiado a CRLF en la copia de trabajo: se conservan los que tenga)
+sin_fecha(t) = replace(replace(t, "\r\n" => "\n"), r"\"generado\":\"\d+\"" => "")
+include(joinpath(RAIZ, "herramientas", "comun", "reemplazar.jl"))
+anterior = isfile(SALIDA) ? read(SALIDA, String) : ""
+if !isempty(anterior) && sin_fecha(anterior) == sin_fecha(texto)
+    println("Ayuda de las librerías: sin cambios (", relpath(SALIDA, RAIZ), ")")
+    exit(0)
+end
+occursin("\r\n", anterior) && (texto = replace(texto, "\n" => "\r\n"))
+write(SALIDA * ".tmp", texto)
+reemplazar_fichero(SALIDA * ".tmp", SALIDA)
 # (un códice sin librerías, p. ej. recién migrado con --sin-ejemplos: ENTRADAS vacío, 0 definiciones)
 n = sum(length, values(ENTRADAS); init = 0)
 d = count(e -> !isempty(e["doc"]), Iterators.flatten(values(ENTRADAS)))
