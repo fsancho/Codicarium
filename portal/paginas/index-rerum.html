@@ -18,6 +18,7 @@ vecindario», qué hay que saber antes y qué se puede estudiar después, aunque
     <span class="vec-controles">
       <label>antes <select id="vec-antes"><option>1</option><option selected>2</option><option>3</option></select></label>
       <label>después <select id="vec-despues"><option>0</option><option selected>1</option><option>2</option></select></label>
+      <label title="Por fuerzas: los conceptos se separan hasta que no se pisan sus nombres (deja de estar por filas)"><input type="checkbox" id="vec-libre"> disposición libre</label>
       <button type="button" id="vec-cerrar" title="Cerrar el vecindario">×</button>
     </span>
   </div>
@@ -100,8 +101,8 @@ puentes en el mapa.</p>
   // EL BUSCADOR: los conceptos cuyo nombre o algún alias contienen lo escrito (sin tildes ni mayúsculas), juntando en una
   // tarjeta los que son el MISMO concepto en varios códices, con los relacionados de otros códices debajo.
   // EL VECINDARIO: el grafo unido de los códices (nodos: los conceptos, con los «mismo» fundidos en uno; aristas: los
-  // requisitos de cada mapa y, punteados, los «relacionado»), alrededor de un concepto: sus requisitos arriba, por niveles,
-  // y lo que lo necesita abajo.
+  // requisitos de cada mapa y, punteados, los «relacionado»), alrededor de un concepto: sus requisitos, por niveles,
+  // y lo que lo necesita (por filas o, con «disposición libre», por fuerzas, sin que se pisen las etiquetas).
   (function () {
     const caja = document.getElementById('buscar-concepto'), salida = document.getElementById('resultados'), cuantos = document.getElementById('cuantos');
     const $ = id => document.getElementById(id);
@@ -252,13 +253,24 @@ puentes en el mapa.</p>
       }));
       rel.forEach(m => els.push({data: {id: n + '~' + m, source: n, target: m, tipo: 'relacionado'}}));
       if (cy) cy.destroy();
-      cy = cytoscape({container: $('vec-grafo'), elements: els, layout: {name: 'preset'}, wheelSensitivity: .3, style: ESTILO});
+      // Por FILAS (requisitos arriba, lo que lo necesita abajo) o, con «disposición libre», por FUERZAS que cuentan con el
+      // tamaño de las etiquetas para que no se pisen: parte de las filas y se ve cómo se reacomoda
+      const libre = $('vec-libre').checked;
+      cy = cytoscape({container: $('vec-grafo'), elements: els, wheelSensitivity: .3,
+                      // (en la disposición libre el grafo se ve más pequeño: letras más grandes, que la disposición separa)
+                      style: libre ? ESTILO.concat([{selector: 'node', style: {'font-size': 16, 'text-max-width': 170}},
+                                                    {selector: 'node[centro = 1]', style: {'font-size': 19}}]) : ESTILO,
+                      layout: libre ? {name: 'cose', randomize: true, animate: true, animationThreshold: 0, refresh: 4, fit: true,
+                                       nodeDimensionsIncludeLabels: true, idealEdgeLength: () => 50, edgeElasticity: () => 100,
+                                       nodeRepulsion: () => 5000, nodeOverlap: 10, gravity: 1, numIter: 3000, padding: 15}
+                                    : {name: 'preset'}});
       cy.fit(undefined, 30);
       cy.on('tap', 'node', e => info(e.target.id()));
       cy.on('dbltap', 'node', e => { if (e.target.id() !== centro) verVecindario(e.target.id(), false); });
       $('vec-titulo').textContent = 'Vecindario de «' + nombre(n) + '»';
       $('vec-leyenda').innerHTML = leyendaLibros(Object.keys(pos)) +
-        ' · Arriba, lo que necesita; abajo, lo que lo necesita (flecha: «necesita»; discontinua: recomendable; de puntos: relacionado). ' +
+        (libre ? ' · Las flechas van de lo que se necesita a lo que lo necesita' : ' · Arriba, lo que necesita; abajo, lo que lo necesita') +
+        ' (flecha: «necesita»; discontinua: recomendable; de puntos: relacionado). ' +
         'Un círculo con borde de otro color está en varios códices. Clic: sus datos; doble clic: centrar ahí.' +
         (ocultos.length ? ' No caben: ' + ocultos.join('; ') + '.' : '');
       info(n);
@@ -269,7 +281,7 @@ puentes en el mapa.</p>
       $('vec-info').innerHTML = fichaNodo(n, n !== centro ? `<p><button type="button" data-centrar="${esc(n)}">Centrar aquí</button></p>` : '');
     }
     $('vec-info').addEventListener('click', ev => { const n = ev.target.dataset.centrar; if (n) verVecindario(n, false); });
-    ['vec-antes', 'vec-despues'].forEach(id => $(id).addEventListener('change', () => centro && verVecindario(centro, false)));
+    ['vec-antes', 'vec-despues', 'vec-libre'].forEach(id => $(id).addEventListener('change', () => centro && verVecindario(centro, false)));
     $('vec-cerrar').onclick = () => {
       $('vecindario').hidden = true; centro = null;
       const u = new URL(location); u.searchParams.delete('v'); history.replaceState(null, '', u);
@@ -309,7 +321,8 @@ puentes en el mapa.</p>
       cyP = cytoscape({container: $('pue-grafo'), elements: els, wheelSensitivity: .3,
                        style: ESTILO.concat([{selector: 'node', style: {'min-zoomed-font-size': 6}}]),
                        // (más separación cuanto más grande es el grafo: con pocos nodos, juntos y legibles)
-                       layout: {name: 'cose', animate: false, nodeRepulsion: () => quedan.size > 60 ? 40000 : 6000,
+                       layout: {name: 'cose', animate: false, nodeDimensionsIncludeLabels: quedan.size <= 120,
+                                nodeRepulsion: () => quedan.size > 60 ? 40000 : 6000,
                                 idealEdgeLength: () => quedan.size > 60 ? 110 : 60, nodeOverlap: 30, componentSpacing: quedan.size > 60 ? 80 : 40,
                                 gravity: quedan.size > 60 ? .6 : 1.2, numIter: 2500, padding: 20}});
       cyP.on('tap', 'node', e => {
