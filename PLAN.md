@@ -447,3 +447,17 @@ herramientas del autor pueden seguir en Julia (el taller).
       Haskell, que se compilan, con un adaptador al protocolo de los kernels de Jupyter (evcxr, IHaskell), que sirve
       para cualquier lenguaje con kernel (~2 sesiones, más lo que cueste cada instalación: IHaskell en Windows es
       penoso, y Rust exige su cadena de compilación).
+
+## 6. El modelo de lenguaje del lector (11-12-2026)
+
+- [x] (11-12-2026) Página «Configurar el modelo de lenguaje» del SERVIDOR del códice (`/configurar-modelo`,
+      `Julia/Servidor/paginas/modelo.html`; motor, `Julia/Servidor/src/modelo_lector.jl`; va en el paquete de prácticas):
+      elegir el servicio (Ollama, el de la institución, OpenAI, Claude, Gemini, Mistral, Groq, OpenRouter u otro
+      compatible con OpenAI; sin nombres de modelos en el sistema: «Ver los modelos disponibles» pregunta al servicio),
+      probarlo y guardarlo en el `llm.toml` que se use (si no hay, `~/.codice/llm.toml`, para todos los códices; deja
+      `llm.toml.anterior`). Seguridad: solo desde las páginas del propio servidor (no desde la web, ni la del códice),
+      la clave nunca vuelve al navegador y, si cambia la dirección, la guardada no se reutiliza. El asistente enlaza a
+      ella («configura el tuyo» / «cambiarlo»), y la ventana del servidor y el LEEME del paquete la nombran. De paso,
+      `/api/salud` solo dice que hay asistente si hay una DIRECCIÓN configurada (antes bastaba con que existiera el
+      fichero). Probado contra un servicio falso (clave mala, lista, prueba, guardado, clave no reutilizada con otra
+      dirección, orígenes rechazados) y el asistente de punta a punta; con un servicio real, no.

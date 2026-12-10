@@ -1,6 +1,10 @@
 # Configuración del modelo de lenguaje (LLM) para los bloques y las prácticas que lo usan.
 #
-# CÓMO USARLO
+# LO MÁS CÓMODO: con el servidor del libro en marcha, abre su página «Configurar el modelo de
+# lenguaje», http://127.0.0.1:<su puerto>/configurar-modelo (el asistente del libro enlaza a ella):
+# elige el servicio, prueba el modelo y guárdalo, sin editar este fichero.
+#
+# CÓMO USARLO A MANO
 #   1. Copia este fichero a  mis_practicas/llm.toml  (en esa carpeta no se pierde al
 #      instalar un paquete nuevo de prácticas), o a  llm.toml  en la raíz del códice.
 #   2. Elige el perfil en la línea `perfil = ...` y, si ese servicio la pide, escribe tu clave.

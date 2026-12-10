@@ -54,7 +54,8 @@ const ACOMPANANTES = [s for s in get(CONFIGURACION, "servidores", Any[]) if s is
 function excluir(rel)
     partes = splitpath(rel)
     return "_antiguos" in partes ||
-           endswith(rel, ".html") || endswith(rel, ".salidas.js") ||        # las páginas están en la web
+           (endswith(rel, ".html") && !startswith(rel, joinpath("Julia", "Servidor", "paginas"))) ||   # las páginas están en la web
+           endswith(rel, ".salidas.js") ||                                  # (salvo las del servidor: /configurar-modelo)
            ("datasets" in partes && endswith(rel, ".zip")) ||               # van los CSV (el zip ya los comprime)
            rel == joinpath("Julia", "Servidor", "Manifest.toml") ||
            rel == joinpath("Julia", "Servidor", "guardar_resultados.jl") ||
@@ -177,11 +178,13 @@ function preparar_carpeta(dest)
 
         Guarda tu trabajo en la carpeta mis_practicas: cuando salga un paquete nuevo, se
         sustituye todo lo demás y tu trabajo no se pierde.
-        """ * (USA_LLM ? """
 
-        Para los capítulos que usan un modelo de lenguaje: copia llm.toml.ejemplo a mis_practicas/llm.toml
-        y escribe en él tu clave (las instrucciones están dentro del fichero).
-        """ : ""))
+        Con un modelo de lenguaje tuyo, el asistente del libro redacta respuestas a tus dudas$(USA_LLM ?
+        "\n   y los capítulos que usan un modelo pueden pedirle respuestas nuevas" : ""). Para configurarlo, con el
+        servidor en marcha, abre la dirección que da su ventana («Tu modelo de lenguaje…», normalmente
+        http://127.0.0.1:8100/configurar-modelo) o el enlace «configura el tuyo» del asistente: eliges el
+        servicio, lo pruebas y lo guardas (también se puede a mano: llm.toml.ejemplo explica cómo).
+        """)
     mkpath(joinpath(dest, "mis_practicas"))
     escribir_crlf(joinpath(dest, "mis_practicas", "LEEME.txt"), """
         Guarda aquí tu trabajo. Desde un fichero de esta carpeta, las librerías del libro se
