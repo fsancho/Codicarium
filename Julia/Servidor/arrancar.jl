@@ -32,7 +32,23 @@ Base.exit_on_sigint(false)       # Ctrl+C llega como InterruptException: así se
 # (cada paso, al momento, también si la salida va a un fichero o a otro programa —el panel, la prueba del paquete—,
 #  que si no la reciben toda al final: si el arranque se queda parado, se sabe en qué paso)
 paso(xs...) = (println(xs...); flush(stdout))
-paso("Servidor del libro · arrancando (puede tardar un minuto; la primera vez, varios)")
+# (de qué códice es esta ventana, en su título y en la primera línea: si hay varias abiertas, se sabe cuál cerrar. Se lee
+#  aquí directamente de libro.toml porque la configuración se carga después de instalar los paquetes)
+import TOML
+const TITULO_VENTANA = let t = try
+        string(TOML.parsefile(normpath(joinpath(@__DIR__, "..", "..", "libro.toml")))["libro"]["titulo"])
+    catch
+        ""
+    end
+    strip(replace(replace(t, r"<[^>]*>" => " "), r"\s+" => " "))
+end
+if stdout isa Base.TTY       # (solo en una ventana propia: si la salida va a otro programa, la ventana no es suya)
+    let t = isempty(TITULO_VENTANA) ? "Servidor del libro" : "Códice: $TITULO_VENTANA"
+        Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"), stdcall, Cint, (Cwstring,), t) : print(stdout, "\e]0;", t, "\a")
+    end
+end
+paso("Servidor del libro", isempty(TITULO_VENTANA) ? "" : " «$TITULO_VENTANA»",
+     " · arrancando (puede tardar un minuto; la primera vez, varios)")
 
 paso("[1/3] Comprobando los paquetes (la primera vez se instalan: necesita internet)…")
 const RAIZ_CURSO = normpath(joinpath(@__DIR__, "..", ".."))

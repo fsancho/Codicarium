@@ -4,6 +4,7 @@
 # Si falta Julia, ofrece instalarla (con juliaup, el instalador oficial); si falta git, dice cómo instalarlo.
 # (BIBLIOTECA_SOLO_COMPROBAR=1: solo dice dónde están Julia y git, sin abrir nada; para probar este fichero)
 cd "$(dirname "$0")" || exit 1
+[ -t 1 ] && printf '\033]0;Scriptorium\007'      # (el título de la ventana: cuál cerrar si hay varias)
 
 # Julia: en el PATH o donde la deja juliaup
 buscar_julia() {

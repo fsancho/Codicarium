@@ -4,6 +4,7 @@ rem Para cerrarla (y los paneles que se hayan abierto desde ella), cierra esta v
 rem Si faltan Julia o git, ofrece instalarlos (con winget, el instalador de Windows) y sigue sin cerrar la ventana.
 rem (BIBLIOTECA_SOLO_COMPROBAR=1: solo dice donde estan Julia y git, sin abrir nada; para probar este fichero)
 setlocal
+title Scriptorium
 cd /d "%~dp0"
 
 call :buscar_julia

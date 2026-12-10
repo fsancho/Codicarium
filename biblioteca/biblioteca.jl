@@ -1123,6 +1123,8 @@ const PUERTO = let i = findfirst(puerto_libre, collect(PUERTOS)); i === nothing 
 # (los paneles arrancados desde aquí se cierran con la biblioteca)
 atexit(() -> foreach(a -> process_running(a.proceso) && matar(getpid(a.proceso)), values(ARRANCADOS)))
 
+stdout isa Base.TTY && (Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"), stdcall, Cint, (Cwstring,), "Scriptorium") :
+                                          print(stdout, "\e]0;Scriptorium\a"))      # (el título de la ventana: cuál cerrar si hay varias)
 println("Scriptorium en http://127.0.0.1:$PUERTO/   (para cerrarlo, cierra esta ventana o pulsa Ctrl+C)")
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 abrir_navegador("http://127.0.0.1:$PUERTO/")

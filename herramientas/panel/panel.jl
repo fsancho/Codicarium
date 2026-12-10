@@ -1086,7 +1086,12 @@ if !puerto_libre(PUERTO)
         run(`cmd /c start "" http://127.0.0.1:$PUERTO/`; wait = false)
     exit(1)
 end
-println("Panel de mantenimiento del códice en http://127.0.0.1:$PUERTO  (Ctrl+C para cerrarlo)")
+let t = strip(replace(replace(string(dato(configuracion_libro(RAIZ), "libro", "titulo", "")), r"<[^>]*>" => " "), r"\s+" => " "))
+    # (de qué códice es esta ventana, en su título: si hay varias abiertas, se sabe cuál cerrar)
+    stdout isa Base.TTY && (Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"), stdcall, Cint, (Cwstring,), "Panel: $t") :
+                                              print(stdout, "\e]0;Panel: ", t, "\a"))
+    println("Panel de mantenimiento del códice «$t» en http://127.0.0.1:$PUERTO  (Ctrl+C para cerrarlo)")
+end
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 # (la primera respuesta, aquí mismo: la primera vez, Julia compila todo lo que atiende una petición, y así no la paga
 #  la primera página que se abre ni el Scriptorium, que pregunta /quien con poca paciencia y lo daría por no arrancado)
