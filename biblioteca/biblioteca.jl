@@ -1100,8 +1100,10 @@ end
 # ¿Ya está abierta? Entonces solo se abre en el navegador
 const YA = findfirst(p -> !puerto_libre(p) && get(something(preguntar(p, "/quien"), Dict()), "biblioteca", "") == RAIZ, collect(PUERTOS))
 if YA !== nothing
-    println("«Mis códices» ya está abierta: http://127.0.0.1:$(PUERTOS[YA])/")
+    println("«Mis códices» ya estaba abierta (en otra ventana, o arrancada sin ventana): la abro en el navegador,")
+    println("http://127.0.0.1:$(PUERTOS[YA])/ . Para cerrarla, cierra la ventana donde se arrancó.")
     abrir_navegador("http://127.0.0.1:$(PUERTOS[YA])/")
+    isinteractive() || sleep(6)          # (que se pueda leer antes de que se cierre esta ventana)
     exit(0)
 end
 const PUERTO = let i = findfirst(puerto_libre, collect(PUERTOS)); i === nothing ? first(PUERTOS) : PUERTOS[i] end
