@@ -1,0 +1,98 @@
+<!-- portal/paginas/index-rerum.html — la pestaña INDEX RERUM: buscar un concepto en todos los códices del portal. Lee
+     conceptos.json (lo escribe generar.jl: los conceptos de los mapas de los libros y los enlaces entre libros que el
+     autor ha decidido en portal/conceptos_comunes.json). {{matriz_conceptos}} es la tabla de lo que comparten. -->
+<h2>Index rerum</h2>
+<p class="intro">Los {{n_conceptos}} conceptos que explican los códices del portal, en un solo índice: escribe uno y verás en
+qué códices se explica, en qué capítulo y con qué otros conceptos de otros códices está relacionado. Cada enlace lleva a la
+sección donde se explica.</p>
+
+<div class="buscador">
+  <input type="search" id="buscar-concepto" placeholder="Un concepto: unificación, red bayesiana, autómata celular…" aria-label="Buscar un concepto">
+</div>
+<p class="nota" id="cuantos"></p>
+<div id="resultados"></div>
+
+<h3>Lo que comparten los códices</h3>
+<p class="nota">Cuántos conceptos explica cada pareja de códices (en negrita, los mismos conceptos; entre paréntesis, los
+relacionados). Los ha revisado el autor a partir de los mapas de conceptos de cada uno.</p>
+{{matriz_conceptos}}
+
+<style>
+  .grupo-c { border: 1px solid var(--borde); border-radius: 6px; padding: .6em .9em; margin: .6em 0; background: #fff; }
+  .grupo-c h4 { margin: 0 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.15em; }
+  .grupo-c ul { margin: .2em 0; padding-left: 1.2em; }
+  .grupo-c li { margin: .25em 0; }
+  .grupo-c .libro-c { color: var(--gris); font-size: .9em; }
+  .grupo-c .desc { font-size: .9em; color: #444; }
+  .grupo-c .rel { font-size: .9em; margin-top: .3em; }
+  .grupo-c .rel a { color: var(--acento); }
+  table.matriz { border-collapse: collapse; margin: .6em 0 1.5em; font-size: .95em; }
+  table.matriz th, table.matriz td { border: 1px solid var(--borde); padding: .35em .7em; text-align: center; }
+  table.matriz th { background: var(--suave); font-weight: normal; color: var(--acento); }
+  table.matriz td.diag { background: var(--papel); }
+  table.matriz td.cero { color: #bbb; }
+</style>
+<script>
+  // El buscador: los conceptos cuyo nombre o algún alias contienen lo escrito (sin tildes ni mayúsculas), juntando en una
+  // tarjeta los que son el MISMO concepto en varios códices, con los relacionados de otros códices debajo
+  (function () {
+    const caja = document.getElementById('buscar-concepto'), salida = document.getElementById('resultados'), cuantos = document.getElementById('cuantos');
+    const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+    let I = null;
+    fetch('conceptos.json').then(r => r.json()).then(d => {
+      I = d;
+      const clave = (l, id) => l + '|' + id;
+      I.por = {}; I.conceptos.forEach(c => { I.por[clave(c.l, c.id)] = c; c.formas = [norm(c.n), ...(c.a || []).map(norm)]; });
+      I.rel = {};
+      I.enlaces.filter(e => e.tipo === 'relacionado').forEach(e => {
+        const a = I.por[clave(...e.a)], b = I.por[clave(...e.b)];
+        if (!a || !b) return;
+        (I.rel[clave(a.l, a.id)] ||= []).push(b); (I.rel[clave(b.l, b.id)] ||= []).push(a);
+      });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) { caja.value = q; buscar(); }
+    }).catch(() => { cuantos.textContent = 'No se ha podido leer el índice de conceptos.'; });
+
+    function puntos(c, q) {
+      const n = c.formas[0];
+      if (n === q) return 0;
+      if (n.startsWith(q)) return 1;
+      if (c.formas.slice(1).some(f => f === q)) return 2;
+      if (n.includes(q)) return 3;
+      if (c.formas.slice(1).some(f => f.includes(q))) return 4;
+      return -1;
+    }
+    function enlace(c) {
+      const libro = esc(I.libros[c.l].titulo);
+      const nombre = c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a>` : esc(c.n);
+      return `${nombre} <span class="libro-c">· ${libro}${c.c ? ' › ' + esc(c.c) : ''}</span>`;
+    }
+    function buscar() {
+      if (!I) return;
+      const q = norm(caja.value);
+      if (q.length < 2) { salida.innerHTML = ''; cuantos.textContent = ''; return; }
+      const halla = I.conceptos.map(c => [c, puntos(c, q)]).filter(x => x[1] >= 0).sort((x, y) => x[1] - y[1] || x[0].n.length - y[0].n.length);
+      // (los del mismo grupo, juntos: la tarjeta sale donde aparece el primero)
+      const grupos = new Map();
+      for (const [c] of halla) {
+        const g = c.g !== undefined ? 'g' + c.g : 'c' + c.l + '|' + c.id;
+        if (!grupos.has(g)) grupos.set(g, c.g !== undefined ? I.conceptos.filter(x => x.g === c.g) : [c]);
+      }
+      const lista = [...grupos.values()];
+      cuantos.textContent = lista.length ? `${lista.length} ${lista.length === 1 ? 'concepto' : 'conceptos'}` + (lista.length > 40 ? ' (los 40 primeros)' : '') : 'Ningún concepto con eso.';
+      salida.innerHTML = lista.slice(0, 40).map(miembros => {
+        const varios = miembros.length > 1;
+        const rel = [];
+        const vistos = new Set(miembros.map(c => c.l + '|' + c.id));
+        miembros.forEach(c => (I.rel[c.l + '|' + c.id] || []).forEach(r => { const k = r.l + '|' + r.id; if (!vistos.has(k)) { vistos.add(k); rel.push(r); } }));
+        return `<div class="grupo-c"><h4>${esc(miembros[0].n)}</h4>` +
+          (varios ? `<div class="nota">Se explica en ${miembros.length} códices:</div>` : '') +
+          `<ul>${miembros.map(c => `<li>${enlace(c)}<div class="desc">${esc(c.d)}</div></li>`).join('')}</ul>` +
+          (rel.length ? `<div class="rel">Relacionado: ${rel.map(enlace).join('; ')}</div>` : '') + '</div>';
+      }).join('');
+    }
+    let reloj = null;
+    caja.addEventListener('input', () => { clearTimeout(reloj); reloj = setTimeout(buscar, 150); });
+  })();
+</script>

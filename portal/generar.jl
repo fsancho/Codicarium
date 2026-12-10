@@ -10,7 +10,12 @@ Escribe portal/web/ (no va a git: se rehace entera), que es lo que se publica (l
     portal/plantilla.html (cabecera, pestañas, estilo, pie), con el CONTENIDO de cada una, portal/paginas/<fichero>.
     Los dos se editan a mano; aquí solo se rellenan sus huecos ({{…}}, explicados en la cabecera de plantilla.html);
   · libros.json (qué libros hay: el panel de cada libro lo mira para saber si ya está), la imagen de la cabecera
-    (portal/cabecera/cabecera.jpg) y las capturas de pantalla (portal/capturas/).
+    (portal/cabecera/cabecera.jpg) y las capturas de pantalla (portal/capturas/);
+  · conceptos.json, el ÍNDICE DE CONCEPTOS de todos los libros del portal: los de sus mapas (nombre, alias, capítulo,
+    dirección de su sección y el principio de su descripción) y los ENLACES entre libros que el autor ha decidido en
+    portal/conceptos_comunes.json («mismo» y «relacionado»; página «Conceptos entre códices» de «Mis códices»). Lo usan
+    la pestaña Index rerum (buscar un concepto en todos los códices) y cada códice, que se trae los suyos con la tarea
+    «Traer los enlaces a otros códices» (herramientas/mapa/otros_codices.jl) para enseñarlos en su mapa.
 
 De dónde salen las fichas: cada libro publica su libro.json (lo escribe actualizar_cursos.jl: título, autor,
 descripción, licencias, idioma, web, [portal] de su libro.toml, sus cifras y sus recursos) junto con su web; de ahí se
@@ -136,6 +141,89 @@ function filtros(cuenta)
            "</div>"
 end
 
+# ── El índice de conceptos de todos los libros (conceptos.json) ─────────────────────────────────────────────────────
+"El mapa de conceptos de un libro (de su carpeta o de su web, según su ficha), o nothing."
+function mapa_de(f, base, carpeta)
+    rel = string(get(get(f, "recursos", Dict()), "mapa_conceptos", ""))
+    (isempty(rel) || occursin("..", rel)) && return nothing
+    carpeta !== nothing && return isfile(joinpath(carpeta, rel)) ? JSON.parsefile(joinpath(carpeta, rel)) : nothing
+    base === nothing ? nothing : leer_url(base * rel)
+end
+
+recortar(s, n) = (s = replace(string(s), r"\s+" => " "); length(s) <= n ? s : first(s, n - 1) * "…")
+
+"""
+    indice_conceptos(mapas) -> Dict
+
+Todos los conceptos de los libros (`l`: el libro, por su posición en `libros`; `n` nombre, `a` alias, `c` capítulo, `u`
+dirección de la sección donde se explica, `d` el principio de su descripción, `g` su grupo: los conceptos unidos por
+«mismo» comparten grupo) y los enlaces decididos entre libros (`tipo`, y sus dos extremos `[libro, id]`).
+"""
+function indice_conceptos(mapas)
+    libros = [Dict("titulo" => t, "web" => w) for (t, w, _) in mapas]
+    posicion = Dict(t => i - 1 for (i, (t, _, _)) in enumerate(mapas))
+    conceptos = Any[]
+    donde = Dict{Tuple{Int, String}, Int}()            # (libro, id) → posición en conceptos
+    for (i, (t, w, m)) in enumerate(mapas)
+        web = isempty(w) || endswith(w, "/") ? w : w * "/"
+        base = string(get(get(m, "curso", Dict()), "base", "../Temas/"))
+        # (la base es relativa a Mapa/: «../Temas/» → <web>Temas/)
+        raiz = startswith(base, "../") ? web * base[4:end] : web * "Mapa/" * base
+        unidades = Dict(u["id"] => u for u in get(m, "unidades", Any[]))
+        for c in get(m, "conceptos", Any[])
+            u = get(unidades, get(c, "unidad", ""), Dict())
+            d = something(get(c, "definido_en", nothing), Dict())
+            pagina = string(get(u, "pagina", ""))
+            ancla = string(something(get(d, "ancla", nothing), ""))
+            url = isempty(web) || isempty(pagina) ? "" : raiz * pagina * (isempty(ancla) ? "" : "#" * ancla)
+            push!(conceptos, Dict{String, Any}("l" => i - 1, "id" => c["id"], "n" => c["nombre"], "a" => something(get(c, "alias", nothing), Any[]),
+                                               "c" => string(get(u, "titulo", "")), "u" => url, "d" => recortar(get(c, "descripcion", ""), 150)))
+            donde[(i - 1, c["id"])] = length(conceptos)
+        end
+    end
+    # los enlaces decididos, entre conceptos que siguen en los mapas publicados
+    reg = joinpath(@__DIR__, "conceptos_comunes.json")
+    enlaces = Any[]
+    padre = collect(1:length(conceptos))                # (los grupos de «mismo»: unión y búsqueda)
+    raiz_de(x) = padre[x] == x ? x : (padre[x] = raiz_de(padre[x]))
+    for p in (isfile(reg) ? get(JSON.parsefile(reg), "coincidencias", Any[]) : Any[])
+        tipo = string(get(p, "decision", ""))
+        tipo in ("mismo", "relacionado") || continue
+        la, lb = get(posicion, p["a"]["libro"], nothing), get(posicion, p["b"]["libro"], nothing)
+        (la === nothing || lb === nothing) && continue
+        ia, ib = get(donde, (la, p["a"]["id"]), nothing), get(donde, (lb, p["b"]["id"]), nothing)
+        (ia === nothing || ib === nothing) && continue
+        push!(enlaces, Dict("tipo" => tipo, "a" => [la, p["a"]["id"]], "b" => [lb, p["b"]["id"]]))
+        tipo == "mismo" && (padre[raiz_de(ia)] = raiz_de(ib))
+    end
+    tamano = Dict{Int, Int}()
+    for k in eachindex(conceptos); tamano[raiz_de(k)] = get(tamano, raiz_de(k), 0) + 1; end
+    for (k, c) in enumerate(conceptos)
+        tamano[raiz_de(k)] > 1 && (c["g"] = raiz_de(k) - 1)
+    end
+    return Dict("generado" => string(today()), "libros" => libros, "conceptos" => conceptos, "enlaces" => enlaces)
+end
+
+"La tabla de cuántos conceptos comparten los libros (los «mismo» y, entre paréntesis, los «relacionados»)."
+function matriz_conceptos(indice)
+    libros = indice["libros"]
+    length(libros) < 2 && return ""
+    n = length(libros)
+    mismo, rel = zeros(Int, n, n), zeros(Int, n, n)
+    for e in indice["enlaces"]
+        a, b = e["a"][1] + 1, e["b"][1] + 1
+        m = e["tipo"] == "mismo" ? mismo : rel
+        m[a, b] += 1; a != b && (m[b, a] += 1)
+    end
+    celda(i, j) = i == j ? "<td class=\"diag\"></td>" :
+        mismo[i, j] + rel[i, j] == 0 ? "<td class=\"cero\">·</td>" :
+        "<td><b>$(mismo[i, j])</b>$(rel[i, j] > 0 ? " <span class=\"nota\">(+$(rel[i, j]))</span>" : "")</td>"
+    corto(t) = esc(first(split(string(t), r"[.:]"), 1)[1])
+    return "<table class=\"matriz\"><tr><th></th>" * join(["<th>$(corto(l["titulo"]))</th>" for l in libros], "") * "</tr>" *
+           join(["<tr><th>$(corto(libros[i]["titulo"]))</th>" * join([celda(i, j) for j in 1:n], "") * "</tr>" for i in 1:n], "") *
+           "</table>"
+end
+
 # (sin los comentarios de instrucciones —los que empiezan por «portal/»—: no son para la web)
 sin_instrucciones(t) = replace(t, r"<!--\s*portal/.*?-->\s*"s => "")
 rellenar(t, huecos) = replace(t, r"\{\{(\w+)\}\}" => m -> get(huecos, m[3:end-2], m))
@@ -152,6 +240,7 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
     tarjetas = String[]
     cuenta = Dict{String, Int}()
     en_portal = Any[]        # (libros.json: qué libros hay, para que el panel de cada libro sepa si ya está)
+    mapas = Any[]            # (título, web, mapa de conceptos) de cada libro: el índice de conceptos
     for (i, e) in enumerate(entradas)
         f, base, carpeta = try
             leer_ficha(e)
@@ -177,12 +266,17 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
         end
         haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
                                                     "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
+        m = mapa_de(f, base, carpeta)
+        m === nothing || push!(mapas, (string(get(f, "titulo", "")), string(get(f, "web", "")), m))
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end
     n = length(tarjetas)
     catalogo = n == 0 ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
                "<div class=\"libros\">" * join(tarjetas, "\n") * "</div><p class=\"nota\" id=\"ninguno\" hidden>Ningún libro con eso.</p>"
-    comunes = Dict("sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
+    indice = indice_conceptos(mapas)
+    write(joinpath(SALIDA, "conceptos.json"), JSON.json(indice))
+    comunes = Dict("matriz_conceptos" => matriz_conceptos(indice), "n_conceptos" => string(length(indice["conceptos"])),
+                   "sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
                    "filtros" => filtros(cuenta), "fecha" => Dates.format(today(), "dd-mm-yyyy"),
                    "n_libros" => n == 1 ? "1 libro" : "$n libros")
     # Las PÁGINAS: el marco (plantilla.html) con el contenido de cada pestaña (paginas/), según paginas.toml

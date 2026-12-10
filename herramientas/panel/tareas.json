@@ -236,6 +236,17 @@
    ]
   },
   {
+   "id": "otros_codices",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Traer los enlaces a otros códices",
+   "cuando": "De vez en cuando (el panel avisa a las dos semanas): descarga del portal de códices los conceptos de otros códices que su autor ha enlazado con los de este («el mismo concepto», «relacionado») y regenera Mapa/otros_codices.js, que el mapa enseña en la ficha de cada concepto.",
+   "duracion": "unos segundos (descarga el índice del portal)",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/mapa/otros_codices.jl",
+   "argumentos": []
+  },
+  {
    "id": "pegamento",
    "seccion": "Mapa de conceptos",
    "titulo": "Generar el pegamento de un itinerario (LLM)",

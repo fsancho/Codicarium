@@ -328,6 +328,23 @@
    }
   },
   {
+   "id": "otros_codices",
+   "capa": "derivada",
+   "nombre": "Enlaces a otros códices",
+   "que": "Los conceptos de otros códices del portal que son el mismo que uno de este, o están relacionados con él: el mapa los enseña en la ficha de cada concepto («En otros códices»).",
+   "por_que": "Los decide el autor del portal (página «Conceptos entre códices» de «Mis códices») y los publica el portal: aquí solo se traen.",
+   "ficheros": "Mapa/otros_codices.json, Mapa/otros_codices.js",
+   "depende_de": [
+    "conceptos"
+   ],
+   "se_publica": true,
+   "tarea": "otros_codices",
+   "comando": "julia --project=Julia/Servidor herramientas/mapa/otros_codices.jl",
+   "regla": {
+    "tipo": "otros_codices"
+   }
+  },
+  {
    "id": "creditos",
    "capa": "derivada",
    "nombre": "Créditos visibles",

@@ -11,6 +11,12 @@ pestana = "Bibliotheca"
 titulo = "Bibliotheca: los códices"
 
 [[pagina]]
+fichero = "index-rerum.html"
+salida = "index-rerum.html"
+pestana = "Index rerum"
+titulo = "Index rerum: los conceptos de los códices"
+
+[[pagina]]
 fichero = "codicarium.html"
 salida = "codicarium.html"
 pestana = "Codicarium"

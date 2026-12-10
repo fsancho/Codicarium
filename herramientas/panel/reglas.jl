@@ -270,12 +270,30 @@ function regla_conceptos(r, E)
     Dict("base" => ["aldia", "$total conceptos aceptados"], "problemas" => probs, "posibles" => posibles)
 end
 
+# Los enlaces a otros códices (herramientas/mapa/otros_codices.jl): se traen del portal, así que no se sabe sin conexión
+# si han cambiado; la fecha del fichero dice cuándo se comprobó por última vez (se toca aunque no cambie). A las dos
+# semanas, un aviso dudoso para volver a traerlos.
+function regla_otros_codices(r, E)
+    f = joinpath(RAIZ, "Mapa", "otros_codices.json")
+    traer = accion_tarea("otros_codices", Dict{String, Any}(), "Traerlos")
+    isfile(f) || return Dict("base" => ["aldia", ""],
+                             "problemas" => [problema("Todavía no se han traído los enlaces a otros códices del portal", "desfasada", traer)])
+    d = try JSON.parsefile(f) catch err; return Dict("base" => ["error", "Mapa/otros_codices.json no es válido"]) end
+    dias = floor(Int, (time() - mtime(f)) / 86400)
+    cuando = dias == 0 ? "hoy" : dias == 1 ? "ayer" : "hace $dias días"
+    n = length(get(d, "conceptos", Dict()))
+    detalle = get(d, "en_portal", false) ? "$n conceptos enlazados con otros códices" : string(get(d, "nota", "sin enlaces"))
+    posibles = dias > 14 ? [problema("Comprobados $cuando: quizá el portal tiene enlaces nuevos", "quiza", traer)] : Any[]
+    Dict("base" => ["aldia", detalle * " (comprobado $cuando)"], "posibles" => posibles)
+end
+
 const REGLAS = Dict(
     "configuracion" => regla_configuracion, "conceptos" => regla_conceptos, "copias" => regla_copias, "indice" => regla_indice,
     "fuente" => regla_fuente, "fechas" => regla_fechas, "revision" => regla_revision,
     "salidas" => regla_salidas, "modelos" => regla_modelos, "paquete" => regla_paquete,
     "resumenes" => regla_resumenes, "pegamento" => regla_pegamento, "preguntas" => regla_preguntas,
-    "grabaciones" => regla_grabaciones, "web" => regla_web, "git" => regla_git)
+    "grabaciones" => regla_grabaciones, "web" => regla_web, "git" => regla_git,
+    "otros_codices" => regla_otros_codices)
 
 # ── «Poner al día» (PLAN_PANEL.md, fase 4) ──
 # El PLAN: las tareas que arreglan los problemas de las piezas, en orden de dependencias (como make: primero lo que

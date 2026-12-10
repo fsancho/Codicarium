@@ -296,8 +296,18 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       proponga también parejas que se llaman distinto («medida invariante» / «distribución estacionaria» sin alias común).
 - [ ] NetLogo no está en la lista de «Mis códices» de este ordenador: sus conceptos se leen de su web (se añade con
       «Añadir un códice que ya tengo»). La página tarda unos 5 s en cargar (lee los mapas de todos los códices).
-- [ ] Mapa de conceptos entre libros: con esa lista revisada, unir los conceptos (un registro de equivalencias del
-      portal, sin tocar los mapas de cada libro) e itinerarios que crucen libros (decidir el formato con el autor).
+- [x] (10-12-2026) USAR el mapa común (decidido con el autor: primero 1 y 2):
+      1. En cada códice, «En otros códices» en la ficha de cada concepto del mapa (y «También en: …» en la ficha
+         flotante): el mismo concepto en otros códices y los relacionados, con enlace a su sección y a buscarlo en el
+         portal. Tarea «Traer los enlaces a otros códices» (`herramientas/mapa/otros_codices.jl`): descarga el índice
+         del portal y escribe `Mapa/otros_codices.json/.js`; pieza «Enlaces a otros códices» del panel (avisa a las dos
+         semanas sin comprobar). Solo enlaza códices publicados: Inferencia Causal, cuando tenga web.
+      2. En el portal, la pestaña Index rerum: buscar un concepto en todos los códices (agrupando los que son el mismo,
+         con sus relacionados) y la tabla de lo que comparte cada pareja de códices. `portal/generar.jl` escribe el
+         índice, `conceptos.json` (los conceptos de los mapas publicados y los enlaces decididos), que usan los dos.
+- [ ] Itinerarios que crucen libros (el uso 3 del mapa común): p. ej. «Lógica para la IA», capítulos de Lógica
+      Informática y luego de IA; «mismo» deja que un concepto de un libro cumpla el requisito de otro. Decidir con el
+      autor el formato de un itinerario entre libros, dónde vive y cómo lo recorre el lector.
 
 ## 4. Cursos que no usan capítulos enteros (decidido el 07-12-2026)
 

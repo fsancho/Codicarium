@@ -1,0 +1,123 @@
+#=
+otros_codices.jl — LOS ENLACES DE ESTE CÓDICE CON OTROS CÓDICES, para su mapa de conceptos («En otros códices», en la
+ficha de cada concepto: Mapa/mapa.js)
+
+    julia --project=Julia/Servidor herramientas/mapa/otros_codices.jl [--desde=<dirección o fichero>] [--como=<web>]
+
+El portal de códices (su web, `[portal] web` de sistema.toml) publica conceptos.json: los conceptos de todos los
+códices del portal y los ENLACES entre ellos que ha decidido su autor («mismo»: el mismo concepto explicado en dos
+códices; «relacionado»: conceptos distintos que conviene enlazar). Esta herramienta lo descarga, se queda con los
+enlaces de este códice (se reconoce por su web, `[web] url` de libro.toml, o por su título) y escribe:
+  · Mapa/otros_codices.json: por concepto de este códice, los de otros códices (tipo, códice, nombre, capítulo y
+    dirección de su sección). Solo se reescribe si los enlaces cambian (así no deja cambios en git cada vez);
+  · Mapa/otros_codices.js (window.MAPA_OTROS_CODICES), que lee el mapa.
+Un códice que no está en el portal (o sin web) se queda sin enlaces: el fichero dice por qué. Sin conexión, falla sin
+tocar lo que hubiera. --desde: otro índice (p. ej. portal/web/conceptos.json, generado en este ordenador, para probar);
+--como: hacer como si este códice tuviera esa web (para probar con el códice de ejemplo).
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+
+module OtrosCodices
+
+using Main.Comun
+using HTTP, JSON, TOML
+
+const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
+const DESTINO = joinpath(RAIZ, "Mapa", "otros_codices.json")
+const DESTINO_JS = joinpath(RAIZ, "Mapa", "otros_codices.js")
+
+sin_barra(u) = lowercase(rstrip(strip(string(u)), '/'))
+
+"La dirección del índice de conceptos del portal (`[portal] web` de sistema.toml + conceptos.json)."
+function indice_del_portal(raiz = RAIZ)
+    f = joinpath(raiz, "sistema.toml")
+    web = isfile(f) ? string(get(get(TOML.parsefile(f), "portal", Dict()), "web", "")) : ""
+    isempty(web) && error("sistema.toml no dice la web del portal ([portal] web)")
+    return rstrip(web, '/') * "/conceptos.json"
+end
+
+function leer_indice(desde)
+    if startswith(desde, "https://") || startswith(desde, "http://")
+        r = HTTP.get(desde; readtimeout = 60, retry = false, status_exception = false)
+        r.status == 200 || error("$desde respondió $(r.status)")
+        return JSON.parse(String(r.body))
+    end
+    isfile(desde) || error("no existe $desde")
+    return leer_json(desde)
+end
+
+"""
+    enlaces(indice, web, titulo) -> (en_portal, conceptos)
+
+Los enlaces del códice de esa web (o, si no hay web que coincida, de ese título): un diccionario id → lista de
+conceptos de otros códices, ordenado por id; y si el códice está en el portal.
+"""
+function enlaces(indice, web, titulo)
+    libros = indice["libros"]
+    yo = findfirst(l -> !isempty(web) && sin_barra(l["web"]) == sin_barra(web), libros)
+    yo === nothing && (yo = findfirst(l -> l["titulo"] == titulo, libros))
+    yo === nothing && return false, Objeto()
+    yo -= 1                                                   # (en el índice, los libros se cuentan desde 0)
+    por = Dict((c["l"], c["id"]) => c for c in indice["conceptos"])
+    lista = Dict{String, Vector{Any}}()
+    for e in indice["enlaces"]
+        a, b = (e["a"][1], e["a"][2]), (e["b"][1], e["b"][2])
+        for (mio, otro) in ((a, b), (b, a))
+            (mio[1] == yo && otro[1] != yo) || continue
+            o = get(por, otro, nothing)
+            o === nothing && continue
+            push!(get!(lista, mio[2], Any[]), objeto("tipo" => e["tipo"], "libro" => libros[otro[1] + 1]["titulo"],
+                                                     "nombre" => o["n"], "capitulo" => o["c"], "url" => o["u"]))
+        end
+    end
+    orden = Objeto()
+    for id in sort(collect(keys(lista)))
+        orden[id] = sort(lista[id]; by = x -> (x["tipo"] != "mismo", x["libro"], x["nombre"]))
+    end
+    return true, orden
+end
+
+function traer(raiz = RAIZ; desde = nothing, como = nothing, io = stdout)
+    c = configuracion_libro(raiz)
+    web = something(como, string(dato(c, "web", "url", "")))
+    titulo = string(dato(c, "libro", "titulo", ""))
+    origen = something(desde, indice_del_portal(raiz))
+    indice = leer_indice(origen)
+    en_portal, conceptos = enlaces(indice, web, titulo)
+    portal = try replace(indice_del_portal(raiz), r"conceptos\.json$" => "") catch; "" end
+    datos = objeto("en_portal" => en_portal, "portal" => en_portal ? portal : "",
+                   "nota" => en_portal ? "" : isempty(web) ? "este códice no tiene web: no puede estar en el portal" :
+                                                            "este códice no está en el portal",
+                   "conceptos" => conceptos)
+    n = length(conceptos)
+    enl = sum(length, values(conceptos); init = 0)
+    anterior = isfile(DESTINO) ? leer_json(DESTINO) : nothing
+    if anterior == JSON.parse(json_texto(datos))
+        touch(DESTINO)                     # (la fecha del fichero dice cuándo se comprobó por última vez: la mira el panel)
+        println(io, "Sin cambios: $n conceptos con $enl enlaces a otros códices.")
+    else
+        for (f, texto) in ((DESTINO, json_texto(datos; sangria = 1) * "\n"),
+                           (DESTINO_JS, "// Generado por herramientas/mapa/otros_codices.jl: los conceptos de otros códices enlazados con los de este\n" *
+                                        "window.MAPA_OTROS_CODICES = " * json_texto(datos; compacto = true) * ";\n"))
+            write(f * ".tmp", texto)
+            reemplazar_fichero(f * ".tmp", f)
+        end
+        println(io, en_portal ? "$n conceptos de este códice enlazados con otros códices ($enl enlaces) → Mapa/otros_codices.json y .js" :
+                                "$(datos["nota"]): sin enlaces a otros códices → Mapa/otros_codices.json y .js")
+    end
+    return datos
+end
+
+function main(args)
+    opcion(n) = (a = findfirst(x -> startswith(x, "--$n="), args); a === nothing ? nothing : String(split(args[a], '='; limit = 2)[2]))
+    try
+        traer(; desde = opcion("desde"), como = opcion("como"))
+    catch e
+        println(stderr, "No se han podido traer los enlaces a otros códices: ", sprint(showerror, e))
+        exit(1)
+    end
+end
+
+end # module
+
+abspath(PROGRAM_FILE) == (@__FILE__) && OtrosCodices.main(ARGS)
