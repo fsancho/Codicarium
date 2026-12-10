@@ -10,7 +10,7 @@ servirlo): con varios códices abiertos, se sabe de cuál es cada panel.
 
 Las VARIABLES DE ENTORNO del sistema empiezan por `CODICE_` (`CODICE_NO_NAVEGADOR`, `CODICE_LLM_CONFIG`,
 `CODICE_LLM_GRABAR`, `CODICE_SIN_ACOMPANANTES`…). Hasta el 09-12-2026 se llamaban `IAJ_*`: las antiguas siguen
-valiendo (el panel, «Mis libros», el servidor, `Comun` y `LLM.jl` las copian a `CODICE_*` al arrancar). La
+valiendo (el panel, «Mis códices», el servidor, `Comun` y `LLM.jl` las copian a `CODICE_*` al arrancar). La
 configuración personal del modelo de lenguaje se busca en `~/.codice/llm.toml` y, si no está, en la carpeta antigua,
 `~/.iajulia/llm.toml`.
 

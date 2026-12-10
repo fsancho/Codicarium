@@ -5,7 +5,7 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 ## 1. Separación del libro de IA (28-11-2026)
 
 - [x] Repositorio creado con `nuevo_libro.jl --ejemplo` desde el libro de IA: los 152 ficheros del sistema (idénticos a
-      los del libro de Lógica) y el libro de ejemplo del tutorial como banco de pruebas. Sin commit todavía.
+      los del libro de Lógica) y el libro de ejemplo del tutorial como banco de pruebas (primer commit, el 29-11-2026: abajo).
 - [x] El nombre, solo en `sistema.toml` (`nombre`, provisional); `nombre_sistema()` y el hueco `{{sistema}}` del esqueleto.
 - [x] Textos del sistema que daban por hecho que el origen era un libro (`CONVENCIONES.md`, `herramientas/README.md`,
       `actualizar_sistema.jl`, el LEEME del esqueleto, el README de la extensión de VS Code).
@@ -36,13 +36,13 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 
 - [x] (09-12-2026; prefijo y carpeta elegidos por el autor) El prefijo `IAJ_` de las variables de entorno, que venía del
       libro de IA, es ahora `CODICE_` en todo el sistema (17 ficheros: código, tareas, piezas y documentación). Las
-      antiguas siguen valiendo: el panel, «Mis libros», el servidor (`arrancar.jl`), `Comun` y `LLM.jl` copian al
+      antiguas siguen valiendo: el panel, «Mis códices», el servidor (`arrancar.jl`), `Comun` y `LLM.jl` copian al
       arrancar cada `IAJ_*` a su `CODICE_*` si no está (y los procesos hijos las heredan). La carpeta personal del
       `llm.toml` es `~/.codice/` y se sigue leyendo `~/.iajulia/` después. Probado con los nombres antiguos: el
       servidor (sin navegador, `CODICE_LIMITE` visible en un bloque), el panel lanzando el servidor del libro y «Mis
       libros». `herramientas/README.md` lo explica.
-      En el libro de IA, su `Julia/IALib/LLM.jl` (el ORIGINAL que su tarea «Copiar LLM.jl…» copia al sistema) lleva el
-      mismo cambio desde el 09-12-2026, así que la copia no lo deshace.
+      En el libro de IA, su `Julia/IALib/LLM.jl` lleva el mismo cambio desde el 09-12-2026 (ese día dejó de ser el
+      original de una copia en el sistema: ahora carga el cliente del sistema y lo amplía; ver abajo).
 - [x] (09-12-2026) En el libro de IA, `CODICE_*` también en su capítulo «Sistemas de Agentes LLM» (y sus salidas),
       `SistemasLLM.jl` (filtra `CODICE_LLM` e `IAJ_LLM`), `libro.toml` y su `CLAUDE.md` (commit 67ca9bb del libro).
 - [x] (09-12-2026, decidido por el autor) Lógica nombra `IAJ_SIN_ACOMPANANTES` en su `PLAN_MIGRACION.md`: no se cambia,
@@ -102,7 +102,7 @@ libro se ESCRIBE EN LOCAL (la aplicación del autor es el panel, en el navegador
 PUBLICA (cada libro en su web —GitHub Pages o un servidor propio— y un portal común con sus fichas). Así no hay que
 ejecutar en un servidor el código de nadie (en línea, las salidas guardadas; quien quiera ejecutarlo se descarga el
 paquete), ni guardar borradores, ni un sistema de usuarios con permisos de edición. Cómo entra un libro en el portal
-(¿cuentas para subirlo, o solo una lista de las fichas que ya publica cada libro?) está por decidir: fase 4. La puerta
+se decidió el 30-11-2026 (fase 4): sin cuentas, una lista de las fichas que ya publica cada libro. La puerta
 queda abierta: como la aplicación es una web, se podría alojar una por usuario si algún día hiciera falta.
 
 Estado (30-11-2026): fases 1, 2 y 3 hechas y propagadas a IA y Lógica; de la 4, la ficha de cada libro, el portal como
@@ -111,7 +111,7 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 **Fase 1. La biblioteca: arrancar sin terminal y varios libros**
 - [x] (29-11-2026) Un lanzador de doble clic en el repositorio del sistema (que es también la APLICACIÓN que se instala):
       `codicarium.bat` / `codicarium.sh` (antes `biblioteca.*`; comprueban Julia y git) → `biblioteca/biblioteca.jl` (puertos 8090–8099).
-- [x] «Mis libros» (`biblioteca/biblioteca.html`): los libros de este ordenador (registro personal,
+- [x] «Mis libros», hoy «Mis códices» (`biblioteca/biblioteca.html`): los libros de este ordenador (registro personal,
       `~/.libros-vivos/biblioteca.json`), abrir el panel de cada uno (sigue siendo el de su libro, en su puerto; antes
       prepara el entorno de Julia del libro, `Pkg.instantiate()`, que antes había que hacer a mano), ver el libro
       (`/ver/<id>/`, sin `llm*` ni `.git`), abrir su carpeta, añadir uno que ya existe, quitarlo de la lista.
@@ -121,7 +121,7 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       sin `[web] url` pasa a «No se hace solo», con el enlace a Configuración).
 - [x] Ver si el sistema de cada libro está al día y ponerlo al día desde ahí (si tiene trabajo a medias, ofrece guardar
       antes una versión; después guarda «Sistema al día», salvo si hay conflictos).
-- [x] Desde el panel de un libro abierto por la biblioteca, «← Mis libros» (`BIBLIOTECA_URL`; `nav.js`).
+- [x] Desde el panel de un libro abierto por la biblioteca, «← Mis códices» (`BIBLIOTECA_URL`; `nav.js`).
 - Probado de principio a fin con Chrome (formulario → libro → panel → primera puesta al día, ~2 min) con una carpeta
   personal de prueba. Arreglos que salieron: el nombre en clave perdía las letras con tilde («lgebra…»); `anclas.mjs`
   esperaba a Chrome solo 10 s y reutilizaba el perfil (ahora uno por ejecución, 30 s y siempre lo cierra).
@@ -132,9 +132,9 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 **Fase 2. El editor de capítulos en el panel**
 - [x] (30-11-2026) Página «Escribir» (`/escribir`; ✎ en cada capítulo del «Índice»): el texto sin la primera línea
       técnica y la VISTA PREVIA al lado (iframe con el borrador, ruta `/vista/…` del panel; sigue al cursor de sección en
-      sección; los bloques ejecutables usan el servidor del libro, al que el panel le añade su origen, `IAJ_ORIGENES`).
-      Por ahora un área de texto simple (sin colorear la sintaxis): sin dependencias y suficiente; CodeMirror, si hace
-      falta, se puede poner encima sin cambiar lo demás.
+      sección; los bloques ejecutables usan el servidor del libro, al que el panel le añade su origen, `CODICE_ORIGENES`, antes `IAJ_ORIGENES`).
+      Un área de texto simple, sin dependencias (coloreada desde el 03-12-2026: abajo); CodeMirror, si hiciera falta,
+      se puede poner encima sin cambiar lo demás.
 - [x] Botones para insertar: sección, negrita, cursiva, enlace, fórmula, bloques `!!!` (numerados o no), código
       ejecutable, nota al margen, cita (buscando en las referencias), referencia a una etiqueta del capítulo. Tab sangra.
 - [x] Avisos al escribir y al guardar (escollos de markdeep, etiquetas y citas desconocidas; clic → la línea);
@@ -152,8 +152,9 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       entre bloques: al pasar el ratón por uno, un «＋» en su esquina de abajo a la izquierda abre una caja vacía debajo
       y su texto va tras el bloque que se ve (la lista o el bloque `!!!` enteros; lo que sigue sin marca, como una tabla,
       queda después), con sus líneas en blanco; los botones de insertar actúan en ella y «Deshacer» la quita. Probado
-      en el Muestrario tras un párrafo, una lista seguida de una tabla y una definición. Falta: redibujar solo el
-      trozo si la página es grande y tarda.
+      en el Muestrario tras un párrafo, una lista seguida de una tabla y una definición.
+- [ ] «Sobre la página»: redibujar solo el trozo cambiado (hoy se redibuja la página entera tras cada cambio), si una
+      página grande tarda; solo si el autor lo nota.
 - [x] (30-11-2026) Imagen: subirla al `img/` del capítulo (nombre seguro, nunca encima de otra, se comprueba que es una
       imagen; SVG sin código), registrarla en los créditos con lo que dice el autor (si es ajena: autor, fuente y
       licencia, obligatorios) e insertarla como figura con su leyenda; o insertar una que el capítulo ya tiene.
@@ -187,6 +188,9 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       Mac y la orden del gestor de paquetes en Linux. `BIBLIOTECA_SOLO_COMPROBAR=1` para probarlos (probados con el
       PATH normal y sin Julia ni git en el PATH; la instalación de verdad, no: este ordenador ya los tiene).
       `.gitattributes`: los .bat con CRLF y los .sh con LF al clonar.
+- [ ] Probar la INSTALACIÓN DE VERDAD en un ordenador sin Julia ni git (Windows con winget y, si se puede, un Mac): del
+      zip del portal a «Mis códices» abierta y un códice nuevo con su panel. Lo de arriba se probó solo simulando que
+      faltaban (10-12-2026: sigue sin probar).
 - [x] (30-11-2026) El repositorio del sistema en GitHub, PÚBLICO: `https://github.com/fsancho/Codicarium` (`origin`; revisado
       antes de subir: sin claves en el historial).
 - [x] (10-12-2026) La aplicación sin saber git: basta el ZIP de la rama principal (lo enlaza el portal; sin «Releases»,
@@ -204,7 +208,7 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       «github_pages», `herramientas/publicacion/github_pages.jl`: prepara `publicar/` y lo sube a la rama `gh-pages`
       del repositorio del libro con un repositorio temporal, solo lo que cambia; dice cómo activar Pages la primera
       vez y ofrece poner su dirección como web del libro); un SERVIDOR PROPIO (publicar/ y su zip, que se descarga
-      desde la página); el PORTAL, a la vista y desactivado hasta la fase 4. Probado contra un remoto falso
+      desde la página); el PORTAL, desactivado hasta la fase 4 (hoy activo: la solicitud rellena, ver abajo). Probado contra un remoto falso
       (insteadOf): primera publicación, sin cambios y con un cambio; y la página en Chrome.
 - [x] (30-11-2026) Conectar el libro con un repositorio de GitHub sin terminal («Publicar» → «Guardar en el
       repositorio», si no tiene `origin`: crear uno vacío en github.com/new, pegar su dirección y «Conectar»:
@@ -224,7 +228,7 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       ejemplo (`nuevo_libro.jl --ejemplo` y el de este repositorio) lleva un apéndice, «Muestrario», con un ejemplo de
       cada cosa que puede llevar un capítulo (bloques, citas por etiqueta, tablas, fórmulas, listados, bloques
       ejecutables, figura reproducible, diagrama, pestañas, notas al margen, citas bibliográficas verificadas).
-- [x] (30-11-2026) Que nada parezca congelado: al abrir un panel desde «Mis libros», una página de ESPERA
+- [x] (30-11-2026) Que nada parezca congelado: al abrir un panel desde «Mis libros» (hoy «Mis códices»), una página de ESPERA
       (`biblioteca/esperando.html`, `/api/panel`) con los pasos reales del arranque (los anuncia `panel.jl`), lo que hace
       Pkg dentro de cada uno (lista de paquetes, descargas, compilación, contados), el tiempo, la última línea de Julia,
       un aviso si lleva rato callado y consejos sobre el sistema; se convierte en el panel cuando responde. En el panel,
@@ -273,12 +277,15 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 - [x] (30-11-2026) El portal como web estática (`portal/generar.jl` → `portal/web/`, fuera de git): qué es, el catálogo
       (una ficha por libro, por áreas, con buscador; portada copiada o enlazada; un libro que no se puede leer se salta
       y se dice) y la página para autores (los cuatro pasos, con el instalador). Probado con IA, Lógica, el libro de
-      ejemplo y entradas que fallan. La lista real, `portal/libros.toml`, empieza vacía (con el formato explicado).
+      ejemplo y entradas que fallan. La lista real, `portal/libros.toml`, empezó vacía (con el formato explicado; el 10-12-2026, cuatro libros).
 - [x] (30-11-2026) Primer paso del mapa entre libros: `portal/conceptos_comunes.jl` PROPONE los conceptos que coinciden
       entre los libros del portal (nombre o alias iguales sin tildes ni signos) → `portal/conceptos_comunes.json`, para
       revisar. Con IA, Lógica y el ejemplo: 58 coincidencias, muchas buenas (DPLL, unificación, consecuencia lógica,
       cláusulas de Horn, coloreado de mapas, despacho múltiple) y algunas por alias demasiado genéricos.
-- [ ] Mapa de conceptos entre libros: con la lista revisada, unir los conceptos (un registro de equivalencias del
+- [ ] Revisar los conceptos comunes: la propuesta del 30-11-2026 no se guardó ni se revisó (`portal/conceptos_comunes.json`
+      no existe; 10-12-2026). Volver a generarla con los libros del portal (`portal/conceptos_comunes.jl`) y revisarla con
+      el autor: quitar las coincidencias por alias demasiado genéricos.
+- [ ] Mapa de conceptos entre libros: con esa lista revisada, unir los conceptos (un registro de equivalencias del
       portal, sin tocar los mapas de cada libro) e itinerarios que crucen libros (decidir el formato con el autor).
 
 ## 4. Cursos que no usan capítulos enteros (decidido el 07-12-2026)

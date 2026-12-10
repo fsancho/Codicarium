@@ -1,5 +1,5 @@
 @echo off
-rem MIS LIBROS: doble clic para abrir la biblioteca en el navegador (biblioteca/biblioteca.jl).
+rem MIS CODICES: doble clic para abrir la biblioteca en el navegador (biblioteca/biblioteca.jl).
 rem Para cerrarla (y los paneles que se hayan abierto desde ella), cierra esta ventana.
 rem Si faltan Julia o git, ofrece instalarlos (con winget, el instalador de Windows) y sigue sin cerrar la ventana.
 rem (BIBLIOTECA_SOLO_COMPROBAR=1: solo dice donde estan Julia y git, sin abrir nada; para probar este fichero)
@@ -9,7 +9,7 @@ cd /d "%~dp0"
 call :buscar_julia
 if not defined JULIA (
   echo.
-  echo   Hace falta Julia ^(el lenguaje con el que funcionan los libros^), y no esta en este ordenador.
+  echo   Hace falta Julia ^(el lenguaje con el que funcionan los codices^), y no esta en este ordenador.
   call :instalar Julialang.Juliaup "Julia" "https://julialang.org/install/"
   call :buscar_julia
 )
@@ -24,7 +24,7 @@ if not defined JULIA (
 call :buscar_git
 if not defined GIT (
   echo.
-  echo   Hace falta git ^(guarda las versiones de cada libro^), y no esta en este ordenador.
+  echo   Hace falta git ^(guarda las versiones de cada codice^), y no esta en este ordenador.
   call :instalar Git.Git "git" "https://git-scm.com/downloads"
   call :buscar_git
 )
@@ -41,7 +41,7 @@ if "%BIBLIOTECA_SOLO_COMPROBAR%"=="1" (
   echo git: %GIT%
   exit /b 0
 )
-echo Abriendo "Mis libros"... (la primera vez prepara lo que necesita: puede tardar unos minutos)
+echo Abriendo "Mis codices"... (la primera vez prepara lo que necesita: puede tardar unos minutos)
 "%JULIA%" --startup-file=no biblioteca\biblioteca.jl
 if errorlevel 1 pause
 exit /b 0

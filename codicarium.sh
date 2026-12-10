@@ -1,5 +1,5 @@
 #!/bin/sh
-# MIS LIBROS: abre la biblioteca en el navegador (biblioteca/biblioteca.jl). En Mac, con doble clic, como codicarium.command
+# MIS CÓDICES: abre la biblioteca en el navegador (biblioteca/biblioteca.jl). En Mac, con doble clic, como codicarium.command
 # (es el mismo fichero: cópialo con ese nombre). Para cerrarla, cierra la ventana de la terminal o pulsa Ctrl+C.
 # Si falta Julia, ofrece instalarla (con juliaup, el instalador oficial); si falta git, dice cómo instalarlo.
 # (BIBLIOTECA_SOLO_COMPROBAR=1: solo dice dónde están Julia y git, sin abrir nada; para probar este fichero)
@@ -12,7 +12,7 @@ buscar_julia() {
 }
 buscar_julia
 if [ -z "$JULIA" ]; then
-  echo "Hace falta Julia (el lenguaje con el que funcionan los libros), y no está en este ordenador."
+  echo "Hace falta Julia (el lenguaje con el que funcionan los códices), y no está en este ordenador."
   printf "¿La instalo ahora con juliaup, el instalador oficial (https://julialang.org/install/)? [s/N] "
   read -r r
   case "$r" in
@@ -28,7 +28,7 @@ fi
 
 # git (en Mac, con las herramientas de Xcode; en Linux, con el gestor de paquetes, que pide la contraseña)
 if ! command -v git >/dev/null 2>&1; then
-  echo "Hace falta git (guarda las versiones de cada libro), y no está en este ordenador."
+  echo "Hace falta git (guarda las versiones de cada códice), y no está en este ordenador."
   if [ "$(uname)" = "Darwin" ]; then
     echo "Se abre el instalador de las herramientas de Xcode (incluye git): acéptalo y vuelve a abrir este fichero."
     xcode-select --install 2>/dev/null
@@ -41,5 +41,5 @@ fi
 if [ "$BIBLIOTECA_SOLO_COMPROBAR" = "1" ]; then
   echo "Julia: $JULIA"; echo "git: $(command -v git)"; exit 0
 fi
-echo 'Abriendo «Mis libros»… (la primera vez prepara lo que necesita: puede tardar unos minutos)'
+echo 'Abriendo «Mis códices»… (la primera vez prepara lo que necesita: puede tardar unos minutos)'
 exec "$JULIA" --startup-file=no biblioteca/biblioteca.jl
