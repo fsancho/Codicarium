@@ -192,7 +192,8 @@ nombre de cada botón (el que se usa en esta ayuda: «Imagen», «LaTeX…», «
 `escribir.html`, cada botón lleva su nombre y `data-ico`; `ponerIconos()` lo cambia por el icono al cargar.
 
 Dos modos: «Texto y vista» (el texto completo y la página al lado: para escribir y crear páginas) y «Sobre la página»
-(solo la página; doble clic en un párrafo, título, lista o bloque abre su fuente en una caja encima: para retocar). El
+(solo la página; doble clic en un párrafo, título, lista o bloque abre su fuente en una caja encima: para retocar; el
+«＋» que sale al pasar el ratón por un bloque, en su esquina de abajo a la izquierda, añade un párrafo nuevo tras él). El
 segundo pide la vista con `?marcas=1`: cada bloque lleva una marca invisible con su línea (`Editor.marcar`), solo donde
 no cambia lo que se ve (comprobado con todos los capítulos de dos códices).
 

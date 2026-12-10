@@ -1006,8 +1006,31 @@ function instalarPagina() {
     .trozo-caja .trozo-ayuda { font: 12px Georgia, serif; color: #667; padding: .25em .8em; border-top: 1px solid #e6e1cc;
                   display: flex; gap: 1em; background: #faf6e4; border-radius: 0 0 6px 6px; }
     .trozo-oculto { visibility: hidden; }
-    span[data-l] { display: inline; }`;
+    span[data-l] { display: inline; }
+    .trozo-mas { position: absolute; z-index: 9998; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #1d3a5f;
+                 background: #fff; color: #1d3a5f; font: bold 16px/19px Georgia, serif; text-align: center; cursor: pointer;
+                 padding: 0; box-shadow: 0 1px 4px rgba(0,0,0,.15); display: none; }
+    .trozo-mas:hover { background: #1d3a5f; color: #fff; }
+    .trozo-nuevo-tras { outline: 2px dashed #9fb3c8; outline-offset: 3px; }`;
   d.head.append(st);
+  // «＋»: un párrafo nuevo tras el bloque que está bajo el ratón (sale en su esquina de abajo a la izquierda)
+  const mas = d.createElement('button');
+  mas.className = 'trozo-mas'; mas.type = 'button'; mas.textContent = '+';
+  mas.title = 'Añadir un párrafo aquí, después de este bloque';
+  let masDe = null;   // (se pone en la página al necesitarlo: markdeep rehace el cuerpo al dibujar y lo quitaría)
+  d.addEventListener('mousemove', e => {
+    if (MODO !== 'pagina' || TROZO) { mas.style.display = 'none'; return; }
+    if (e.target === mas) return;
+    const m = e.target.closest && !e.target.closest('[class*="TOC"], #main_nav, #site_header, .trozo-caja') ? marcaEn(e.target) : null;
+    if (!m) { mas.style.display = 'none'; masDe = null; return; }
+    const el = elementoDe(m), r = el.getBoundingClientRect(), w = vista.contentWindow;
+    masDe = el;
+    if (!mas.isConnected) d.body.append(mas);
+    Object.assign(mas.style, {display: 'block', top: (r.bottom + w.scrollY - 11) + 'px',
+                              left: Math.max(2, r.left + w.scrollX - 30) + 'px'});
+  });
+  mas.addEventListener('mousedown', e => e.stopPropagation());     // (no cierra nada: abre la caja nueva)
+  mas.addEventListener('click', e => { e.preventDefault(); if (masDe) { mas.style.display = 'none'; abrirNuevo(masDe); } });
   d.addEventListener('dblclick', e => {
     if (TROZO && TROZO.caja.contains(e.target)) return;
     e.preventDefault();
@@ -1079,12 +1102,69 @@ function abrirTrozo(m) {
   const ini = texto.value.split('\n').slice(0, a - 1).reduce((s, l) => s + l.length + 1, 0);
   texto.setSelectionRange(ini, ini);
 }
+// Un párrafo NUEVO tras un bloque de la página: una caja vacía justo debajo; al aplicarla, su texto va tras la última
+// línea del bloque (de una lista o un bloque !!!, tras el entero), separado por líneas en blanco
+function abrirNuevo(el) {
+  if (TROZO) cerrarTrozo(true);
+  const d = vista.contentDocument, w = vista.contentWindow;
+  const dentro = marcasDe().filter(m => el.contains(m)).map(m => +m.dataset.l);
+  if (!dentro.length) return;
+  // (tras el bloque que se VE: su última marca y lo que sigue hasta la primera línea en blanco que no continúa con algo
+  // sangrado —el contenido de un bloque !!!, un elemento de lista en varios párrafos—; así, lo que viene detrás sin
+  // marca —una tabla, un código— queda después del párrafo nuevo, como en la página)
+  const ultima = Math.max(...dentro), lineas = texto.value.split('\n');
+  let tras = ultima;
+  const fin = rangoDe(ultima)[1];
+  while (tras < fin) {
+    const sig = lineas[tras];                        // (la línea tras+1, contando desde 1)
+    if (sig.trim()) { tras++; continue; }
+    let k = tras; while (k < fin && !lineas[k].trim()) k++;
+    if (k < fin && /^(\s{2,}|\t)/.test(lineas[k])) { tras = k + 1; continue; }
+    break;
+  }
+  const r = el.getBoundingClientRect();
+  const caja = d.createElement('div');
+  caja.className = 'trozo-caja';
+  const ancho = Math.max(r.width, Math.min(640, d.documentElement.clientWidth - 40));
+  const izq = Math.max(10, Math.min(r.left + w.scrollX, d.documentElement.clientWidth - ancho - 10));
+  Object.assign(caja.style, {top: (r.bottom + w.scrollY + 8) + 'px', left: izq + 'px', width: ancho + 'px'});
+  caja.innerHTML = `<textarea spellcheck="true" lang="es" placeholder="El párrafo nuevo (o un bloque, una fórmula… con los botones de insertar)"></textarea>
+    <div class="trozo-ayuda"><span>nuevo, tras la línea ${tras}</span><span>Clic fuera o Ctrl+Intro: añadir · Esc: descartar</span></div>`;
+  const area = caja.querySelector('textarea');
+  d.body.append(caja);
+  const ajustar = () => { area.style.height = 'auto'; area.style.height = Math.max(area.scrollHeight, 60) + 'px'; };
+  area.addEventListener('input', ajustar);
+  area.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); cerrarTrozo(false); }
+    else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cerrarTrozo(true); }
+    else sangrar(e);
+  });
+  el.classList.add('trozo-nuevo-tras');
+  TROZO = {caja, area, nuevo: true, tras, original: '', el};
+  ajustar();
+  area.focus();
+}
 function cerrarTrozo(aplicar) {
   const t = TROZO;
   if (!t) return;
   TROZO = null;
   t.caja.remove();
-  t.el.classList.remove('trozo-oculto');
+  t.el.classList.remove('trozo-oculto', 'trozo-nuevo-tras');
+  if (t.nuevo) {
+    const nuevo = t.area.value.replace(/^\s*\n|\s+$/g, '');
+    if (!aplicar || !nuevo.trim()) return;
+    const lineas = texto.value.split('\n');
+    DESHACER.push(texto.value);
+    $('b-deshacer').disabled = false;
+    // (una línea en blanco antes y, si detrás sigue algo pegado, otra después: markdeep separa los párrafos así)
+    const ins = ['', ...nuevo.split('\n')];
+    if (t.tras < lineas.length && lineas[t.tras].trim()) ins.push('');
+    lineas.splice(t.tras, 0, ...ins);
+    texto.value = lineas.join('\n');
+    try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}
+    cambiadoSobrePagina();
+    return;
+  }
   if (!aplicar || t.area.value === t.original) return;
   const lineas = texto.value.split('\n');
   DESHACER.push(texto.value);

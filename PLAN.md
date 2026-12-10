@@ -143,9 +143,12 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       aplica y redibuja, Esc lo descarta; los botones de insertar actúan en la caja; «↶ Deshacer». Por dentro, la vista
       con `?marcas=1`: cada bloque lleva una marca invisible `<span data-l="N">` con su primera línea
       (`Editor.marcar`), solo donde no cambia nada; lo que no la lleva (código, tablas, HTML…) se edita con el bloque
-      anterior. Comprobado: los 49 capítulos de IA y Lógica se ven exactamente igual con las marcas. Falta: «＋ párrafo
-      aquí» entre bloques (hoy, línea en blanco y texto nuevo dentro de una caja); redibujar solo el trozo si la página
-      es grande y tarda.
+      anterior. Comprobado: los 49 capítulos de IA y Lógica se ven exactamente igual con las marcas. (10-12-2026) «＋»
+      entre bloques: al pasar el ratón por uno, un «＋» en su esquina de abajo a la izquierda abre una caja vacía debajo
+      y su texto va tras el bloque que se ve (la lista o el bloque `!!!` enteros; lo que sigue sin marca, como una tabla,
+      queda después), con sus líneas en blanco; los botones de insertar actúan en ella y «Deshacer» la quita. Probado
+      en el Muestrario tras un párrafo, una lista seguida de una tabla y una definición. Falta: redibujar solo el
+      trozo si la página es grande y tarda.
 - [x] (30-11-2026) Imagen: subirla al `img/` del capítulo (nombre seguro, nunca encima de otra, se comprueba que es una
       imagen; SVG sin código), registrarla en los créditos con lo que dice el autor (si es ajena: autor, fuente y
       licencia, obligatorios) e insertarla como figura con su leyenda; o insertar una que el capítulo ya tiene.
