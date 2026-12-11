@@ -102,8 +102,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   sesión, en orden. `~~~~ Julia live repl`: como la consola (expresión a expresión). `~~~~ Julia live interactivo`:
   figuras de Plots con plotly (girar, acercar); solo para 3D o figuras densas: pesan en el fichero de salidas.
 - **El lenguaje** es la primera palabra de la valla: `~~~~ Julia live`, `~~~~ Python live`, `~~~~ JS live`. Cada
-  lenguaje tiene su sesión (los bloques de uno no ven lo de otro) y su ejecutor; hoy solo Julia tiene uno (el servidor
-  del códice): un bloque de otro lenguaje se ve con su código, su resultado guardado si lo hay y un aviso. Un códice
+  lenguaje tiene su sesión (los bloques de uno no ven lo de otro) y su ejecutor: Julia, el servidor del códice;
+  JavaScript, el propio navegador (`md/ejecutor_javascript.js`: funciona también sin servidor y en la web publicada;
+  sus librerías se cargan con `cargar("x.js")`, sus figuras son un `OffscreenCanvas` o `figura(svg)`, y las
+  declaraciones `let`/`const`/`class` de primer nivel se pueden redefinir, como en la consola del navegador). Un bloque
+  de un lenguaje sin ejecutor se ve con su código, su resultado guardado si lo hay y un aviso. Un códice
   con más de un lenguaje lo declara en `libro.toml` (`[codigo]` es el principal; `[codigo.python]`, con sus carpetas).
   Los bloques de una página los reconoce SIEMPRE `Julia/Servidor/src/bloques.jl` (`bloques_de_pagina`), y en la
   página, `md/markdeep-plus.js` (clase `lenguaje-…`): nunca otra expresión regular propia.

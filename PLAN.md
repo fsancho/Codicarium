@@ -446,9 +446,18 @@ herramientas del autor pueden seguir en Julia (el taller).
       principal y `[codigo.<lenguaje>]` los demás (`lenguajes_codigo`; `aplicar.jl` los escribe en `LIBRO.lenguajes`
       si hay más de uno); el botón «Código ejecutable» del editor usa el principal. Comprobado: los 796 bloques de los
       seis repositorios, iguales con el reconocedor nuevo; una página con Julia, Python y JS, con y sin servidor.
-- [ ] 2. JavaScript EN EL NAVEGADOR, sin servidor: sesión aislada por página (iframe o worker), consola capturada,
-      valor de la última expresión; funciona también en la web publicada. Un servidor Node solo para npm o ficheros
-      (~1 sesión).
+- [x] (11-12-2026) 2. JavaScript EN EL NAVEGADOR, sin servidor (`~~~~ JS live`): `md/ejecutor_javascript.js`, que
+      `ejecutable.js` carga la primera vez (los ejecutores del navegador, `window.LibroEjecutores[lenguaje]`; el del
+      servidor, las mismas cuatro operaciones: sesión, ejecutar, reiniciar, detener). Un WEB WORKER por página: un
+      bucle infinito no cuelga la página y «Detener» lo corta. Cada bloque, un script del worker (importScripts): sus
+      declaraciones quedan para los siguientes; las `let`/`const`/`class` de primer nivel pasan a `var` para poder
+      volver a ejecutarlo. El valor de la última expresión sin analizador (la sentencia final más larga que compila
+      como expresión, comprobado con `new Function`), mostrado como en una consola (objetos, Map, Set, clases; las
+      promesas, resueltas); `console.*`; errores con la línea del bloque; modo consola (`live repl`), sentencia a
+      sentencia; figuras (un `OffscreenCanvas` como valor, o `figura(x)` con un canvas o un SVG); librerías del
+      códice con `cargar("x.js")` (`[codigo.javascript] librerias`, o `Javascript/Librerias`). Sin `await` de primer
+      nivel. Probado sin servidor y junto a bloques de Julia con él. Pendiente, si un códice lo pide: un servidor Node
+      para npm o ficheros.
 - [ ] 3. Python con servidor local propio (biblioteca estándar: `http.server`, `exec` sobre un diccionario por página,
       `ast` para el valor de la última expresión, figuras de matplotlib en PNG y de plotly en su JSON, que ya dibuja
       plotly.js), arranque y paquete con `uv` (~2 sesiones). Alternativa sin instalación: Pyodide en el navegador
