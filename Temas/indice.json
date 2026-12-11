@@ -2,7 +2,89 @@
  "descripcion": "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
  "partes": [
   {
-   "titulo": "Parte I · Números",
+   "titulo": "Parte I · Para el lector",
+   "capitulos": [
+    {
+     "carpeta": "Leer_un_Codice",
+     "titulo": "Leer un códice",
+     "descripcion": "La portada, el índice y la navegación; notas, pestañas y citas; el mapa de conceptos, los itinerarios y los cursos; el asistente",
+     "numerado": true
+    },
+    {
+     "carpeta": "Ejecutar_el_Codigo",
+     "titulo": "Ejecutar el código",
+     "descripcion": "Los bloques ejecutables desde el lado del lector: ejecutar, editar, reiniciar; sin servidor y con él; las prácticas",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Parte II · Para el autor",
+   "capitulos": [
+    {
+     "carpeta": "Crear_un_Codice",
+     "titulo": "Crear un códice",
+     "descripcion": "El Scriptorium, un códice nuevo, libro.toml, qué es del sistema y qué del códice, y cómo se pone al día el sistema",
+     "numerado": true
+    },
+    {
+     "carpeta": "Escribir_un_Capitulo",
+     "titulo": "Escribir un capítulo",
+     "descripcion": "Markdeep y lo que añade el sistema: bloques numerados, notas, pestañas, páginas incrustadas, citas, figuras y escollos",
+     "numerado": true
+    },
+    {
+     "carpeta": "Codigo_Ejecutable",
+     "titulo": "El código ejecutable",
+     "descripcion": "Bloques que se ejecutan en la página: modos, lenguajes (Julia, Python, JavaScript), resultados guardados, figuras, el lienzo vivo y three.js, y los lenguajes juntos: la pizarra y julia()",
+     "numerado": true
+    },
+    {
+     "carpeta": "Librerias_y_Practicas",
+     "titulo": "Librerías y prácticas",
+     "descripcion": "El código del códice: librerías, prácticas y proyectos; docstrings y la ayuda emergente; choques de nombres",
+     "numerado": true
+    },
+    {
+     "carpeta": "Mapa_de_Conceptos",
+     "titulo": "Mapa de conceptos e itinerarios",
+     "descripcion": "Conceptos, apariciones y requisitos; proponerlos con un modelo y aceptarlos; itinerarios",
+     "numerado": true
+    },
+    {
+     "carpeta": "Cursos_de_un_Codice",
+     "titulo": "Cursos",
+     "descripcion": "Un curso es un itinerario sobre el códice para una asignatura: qué capítulos, qué secciones, en qué orden",
+     "numerado": true
+    },
+    {
+     "carpeta": "Referencias_e_Imagenes",
+     "titulo": "Referencias e imágenes",
+     "descripcion": "La bibliografía verificada y el registro de créditos de las imágenes",
+     "numerado": true
+    },
+    {
+     "carpeta": "Modelos_de_Lenguaje",
+     "titulo": "Los modelos de lenguaje",
+     "descripcion": "Lo que propone un modelo (resúmenes, preguntas, conceptos, textos de enlace) y se revisa; el asistente del lector",
+     "numerado": true
+    },
+    {
+     "carpeta": "Panel_y_Mantenimiento",
+     "titulo": "El panel y el mantenimiento",
+     "descripcion": "El panel página a página: Estado y sus piezas, Poner al día, Revisar, Contenido, Escribir, Configuración, las tareas",
+     "numerado": true
+    },
+    {
+     "carpeta": "Publicar",
+     "titulo": "Publicar",
+     "descripcion": "La web estática del códice, el paquete de prácticas para los lectores y el portal",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Provisional · El ejemplo de antes (se retirará)",
    "capitulos": [
     {
      "carpeta": "Primer_Capitulo",
@@ -14,17 +96,6 @@
      "carpeta": "Segundo_Capitulo",
      "titulo": "Medias",
      "descripcion": "La media, que se apoya en la suma",
-     "numerado": true
-    }
-   ]
-  },
-  {
-   "titulo": "Parte II · Cálculo y dibujo",
-   "capitulos": [
-    {
-     "carpeta": "Julia_y_JavaScript",
-     "titulo": "Julia y JavaScript juntos",
-     "descripcion": "Julia calcula y JavaScript dibuja en 3D: el atractor de Lorenz y una superficie, con three.js",
      "numerado": true
     }
    ]

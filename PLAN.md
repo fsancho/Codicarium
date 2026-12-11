@@ -553,3 +553,26 @@ herramientas del autor pueden seguir en Julia (el taller).
 - [ ] Un modelo en el propio navegador (propuesto el 11-12-2026): si Chrome ofrece su modelo local (Gemini Nano, API
       de prompts) a las páginas, «Explícame esto» lo usaría sin clave ni servidor. Antes: comprobar su estado para
       páginas web normales y si su calidad en español (fórmulas, código) basta.
+
+## 7. El códice de ejemplo es el tutorial (decidido el 11-12-2026)
+
+El códice de ejemplo de este repositorio pasa a ser el TUTORIAL del sistema, «Cómo se hace un códice»: se explica a sí
+mismo con sus propias herramientas. Dos partes: PARA EL LECTOR (leer un códice, ejecutar su código) y PARA EL AUTOR
+(crear, escribir, el código ejecutable, librerías, mapa, cursos, referencias, modelos de lenguaje, el panel página a
+página y el mantenimiento, publicar). Decisiones: `--ejemplo` de `nuevo_libro.jl` sigue dando un ejemplo PEQUEÑO; el
+tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/index.html` se retira a `_antiguos`
+(el enlace «Tutorial» del panel apuntará al publicado; Primeros pasos sigue).
+
+- [x] (11-12-2026) Tanda 1: la estructura (título y subtítulo en `libro.toml`; las partes; los capítulos nuevos como
+      ESBOZOS con sus secciones previstas) y el capítulo completo «El código ejecutable» (`Codigo_Ejecutable`, antes
+      «Julia y JavaScript juntos»): un bloque y la sesión; los modos; Julia, Python y JavaScript; un ejemplo en tres
+      lenguajes con pestañas sincronizadas; los resultados guardados y los criterios; el lienzo vivo (péndulo doble, el
+      ratón, three.js); la pizarra (Lorenz, la superficie, Python y JavaScript); `julia()` con deslizadores y el ajuste;
+      desde Python; cómo viajan los datos; lo que no cabe. 24 bloques, probados con servidor y sin él. De paso:
+      `Capitulos.renombrar` y `retirar` llevan con el capítulo su registro de conceptos propuestos.
+- [ ] Tandas siguientes: escribir los esbozos (a partir de `herramientas/tutorial/index.html`, las CONVENCIONES y
+      los README de las herramientas); «Librerías y prácticas» hereda la librería y las prácticas de «Primer
+      capítulo» y «Medias», que entonces se retiran; el Muestrario, como chuleta en un apéndice; «Dónde está cada cosa».
+- [ ] Publicarlo en codicarium.eu (con el portal) y retirar la página suelta del tutorial; el enlace del panel.
+- [ ] Revisar el ejemplo pequeño de `herramientas/nuevo_libro/ejemplo/` (hoy lleva el Muestrario, «Medias» y el
+      capítulo del código antiguo, «Julia y JavaScript juntos»).

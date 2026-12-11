@@ -31,6 +31,8 @@ Base.showerror(io::IO, e::ErrorCapitulo) = print(io, e.mensaje)
 
 const NOMBRE = r"^[A-Za-z][A-Za-z0-9_]*$"
 temas(raiz, c = "") = joinpath(raiz, "Temas", c)
+"El registro de los conceptos propuestos del capítulo (herramientas/mapa/propuestas/<carpeta>.json), que va con él."
+propuestas(raiz, c) = joinpath(raiz, "herramientas", "mapa", "propuestas", c * ".json")
 practicas(raiz) = carpeta_relativa(raiz, "practicas")
 
 function comprobar_nombre(c)
@@ -166,14 +168,19 @@ function renombrar(raiz, a, b; aplicar::Bool = false)
     end
     carpetas = ["Temas/$a → Temas/$b"]
     isdir(pa) && push!(carpetas, "$(practicas(raiz))/$a → $(practicas(raiz))/$b")
+    qa, qb = propuestas(raiz, a), propuestas(raiz, b)
+    isfile(qa) && !ispath(qb) && push!(carpetas, "herramientas/mapa/propuestas/$a.json → $b.json")
     res = objeto("cambios" => sort(cambios; by = x -> x["fichero"]), "carpetas" => carpetas)
     aplicar || return res
     # (primero las carpetas: si una no se puede mover —un programa la tiene abierta—, no se ha tocado ningún fichero)
     mv(temas(raiz, a), temas(raiz, b))
     isdir(pa) && mv(pa, pb)
+    movido = isfile(qa) && !ispath(qb)
+    movido && mv(qa, qb)
     for (f, (_, t)) in nuevos
         g = startswith(f, temas(raiz, a) * Base.Filesystem.path_separator) ? temas(raiz, b) * f[ncodeunits(temas(raiz, a)) + 1:end] :
-            isdir(pb) && startswith(f, pa * Base.Filesystem.path_separator) ? pb * f[ncodeunits(pa) + 1:end] : f
+            isdir(pb) && startswith(f, pa * Base.Filesystem.path_separator) ? pb * f[ncodeunits(pa) + 1:end] :
+            movido && f == qa ? qb : f
         write(g * ".tmp", t)
         reemplazar_fichero(g * ".tmp", g)
     end
@@ -208,6 +215,12 @@ function retirar(raiz, c)
         d = en_antiguos(raiz, joinpath(practicas(raiz), c))
         mv(pa, d)
         push!(movidas, "$(practicas(raiz))/$c → " * replace(relpath(d, raiz), '\\' => '/'))
+    end
+    q = propuestas(raiz, c)
+    if isfile(q)
+        d = en_antiguos(raiz, relpath(q, raiz))
+        mv(q, d)
+        push!(movidas, "herramientas/mapa/propuestas/$c.json → " * replace(relpath(d, raiz), '\\' => '/'))
     end
     # quién lo enlazaba (esos enlaces ya no llevan a ninguna parte)
     enlazan = String[]

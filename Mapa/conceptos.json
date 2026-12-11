@@ -6,12 +6,16 @@
  },
  "bloques": [
   {
-   "id": "parte_i_nume",
-   "titulo": "Parte I · Números"
+   "id": "parte_i_para",
+   "titulo": "Parte I · Para el lector"
   },
   {
-   "id": "parte_ii_cal",
-   "titulo": "Parte II · Cálculo y dibujo"
+   "id": "parte_ii_par",
+   "titulo": "Parte II · Para el autor"
+  },
+  {
+   "id": "provisional_",
+   "titulo": "Provisional · El ejemplo de antes (se retirará)"
   },
   {
    "id": "apendices",
@@ -20,35 +24,123 @@
  ],
  "unidades": [
   {
-   "id": "primer_capitulo",
-   "titulo": "Primer capítulo",
-   "bloque": "parte_i_nume",
+   "id": "leer_un_codice",
+   "titulo": "Leer un códice",
+   "bloque": "parte_i_para",
    "numero": "1",
    "orden": 0,
+   "pagina": "Leer_un_Codice/index.html"
+  },
+  {
+   "id": "ejecutar_el_codigo",
+   "titulo": "Ejecutar el código",
+   "bloque": "parte_i_para",
+   "numero": "2",
+   "orden": 1,
+   "pagina": "Ejecutar_el_Codigo/index.html"
+  },
+  {
+   "id": "crear_un_codice",
+   "titulo": "Crear un códice",
+   "bloque": "parte_ii_par",
+   "numero": "3",
+   "orden": 2,
+   "pagina": "Crear_un_Codice/index.html"
+  },
+  {
+   "id": "escribir_un_capitulo",
+   "titulo": "Escribir un capítulo",
+   "bloque": "parte_ii_par",
+   "numero": "4",
+   "orden": 3,
+   "pagina": "Escribir_un_Capitulo/index.html"
+  },
+  {
+   "id": "julia_y_javascript",
+   "titulo": "El código ejecutable",
+   "bloque": "parte_ii_par",
+   "numero": "5",
+   "orden": 4,
+   "pagina": "Codigo_Ejecutable/index.html"
+  },
+  {
+   "id": "librerias_y_practicas",
+   "titulo": "Librerías y prácticas",
+   "bloque": "parte_ii_par",
+   "numero": "6",
+   "orden": 5,
+   "pagina": "Librerias_y_Practicas/index.html"
+  },
+  {
+   "id": "mapa_de_conceptos",
+   "titulo": "Mapa de conceptos e itinerarios",
+   "bloque": "parte_ii_par",
+   "numero": "7",
+   "orden": 6,
+   "pagina": "Mapa_de_Conceptos/index.html"
+  },
+  {
+   "id": "cursos_de_un_codice",
+   "titulo": "Cursos",
+   "bloque": "parte_ii_par",
+   "numero": "8",
+   "orden": 7,
+   "pagina": "Cursos_de_un_Codice/index.html"
+  },
+  {
+   "id": "referencias_e_imagenes",
+   "titulo": "Referencias e imágenes",
+   "bloque": "parte_ii_par",
+   "numero": "9",
+   "orden": 8,
+   "pagina": "Referencias_e_Imagenes/index.html"
+  },
+  {
+   "id": "modelos_de_lenguaje",
+   "titulo": "Los modelos de lenguaje",
+   "bloque": "parte_ii_par",
+   "numero": "10",
+   "orden": 9,
+   "pagina": "Modelos_de_Lenguaje/index.html"
+  },
+  {
+   "id": "panel_y_mantenimiento",
+   "titulo": "El panel y el mantenimiento",
+   "bloque": "parte_ii_par",
+   "numero": "11",
+   "orden": 10,
+   "pagina": "Panel_y_Mantenimiento/index.html"
+  },
+  {
+   "id": "publicar",
+   "titulo": "Publicar",
+   "bloque": "parte_ii_par",
+   "numero": "12",
+   "orden": 11,
+   "pagina": "Publicar/index.html"
+  },
+  {
+   "id": "primer_capitulo",
+   "titulo": "Primer capítulo",
+   "bloque": "provisional_",
+   "numero": "13",
+   "orden": 12,
    "pagina": "Primer_Capitulo/index.html"
   },
   {
    "id": "segundo_capitulo",
    "titulo": "Medias",
-   "bloque": "parte_i_nume",
-   "numero": "2",
-   "orden": 1,
+   "bloque": "provisional_",
+   "numero": "14",
+   "orden": 13,
    "pagina": "Segundo_Capitulo/index.html"
-  },
-  {
-   "id": "julia_y_javascript",
-   "titulo": "Julia y JavaScript juntos",
-   "bloque": "parte_ii_cal",
-   "numero": "3",
-   "orden": 2,
-   "pagina": "Julia_y_JavaScript/index.html"
   },
   {
    "id": "muestrario",
    "titulo": "Muestrario",
    "bloque": "apendices",
    "numero": "A",
-   "orden": 3,
+   "orden": 14,
    "pagina": "Muestrario/index.html"
   }
  ],

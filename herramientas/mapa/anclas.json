@@ -1,4 +1,513 @@
 {
+ "Leer_un_Codice/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Leer un códice",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "La portada y el índice",
+   "ancla": "la_portada_y_el_%C3%ADndice"
+  },
+  {
+   "nivel": 2,
+   "texto": "Dentro de un capítulo",
+   "ancla": "dentro_de_un_cap%C3%ADtulo"
+  },
+  {
+   "nivel": 2,
+   "texto": "Las referencias",
+   "ancla": "las_referencias"
+  },
+  {
+   "nivel": 2,
+   "texto": "El mapa de conceptos",
+   "ancla": "el_mapa_de_conceptos"
+  },
+  {
+   "nivel": 2,
+   "texto": "Itinerarios y cursos",
+   "ancla": "itinerarios_y_cursos"
+  },
+  {
+   "nivel": 2,
+   "texto": "Autoevaluación y resúmenes",
+   "ancla": "autoevaluaci%C3%B3n_y_res%C3%BAmenes"
+  },
+  {
+   "nivel": 2,
+   "texto": "El asistente",
+   "ancla": "el_asistente"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Ejecutar_el_Codigo/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Ejecutar el código",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Los botones de un bloque",
+   "ancla": "los_botones_de_un_bloque"
+  },
+  {
+   "nivel": 2,
+   "texto": "Sin instalar nada",
+   "ancla": "sin_instalar_nada"
+  },
+  {
+   "nivel": 2,
+   "texto": "El servidor del códice",
+   "ancla": "el_servidor_del_c%C3%B3dice"
+  },
+  {
+   "nivel": 2,
+   "texto": "Cuando algo falla",
+   "ancla": "cuando_algo_falla"
+  },
+  {
+   "nivel": 2,
+   "texto": "Las prácticas",
+   "ancla": "las_pr%C3%A1cticas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Crear_un_Codice/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Crear un códice",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "El Scriptorium",
+   "ancla": "el_scriptorium"
+  },
+  {
+   "nivel": 2,
+   "texto": "Un códice nuevo",
+   "ancla": "un_c%C3%B3dice_nuevo"
+  },
+  {
+   "nivel": 2,
+   "texto": "La configuración",
+   "ancla": "la_configuraci%C3%B3n"
+  },
+  {
+   "nivel": 2,
+   "texto": "Sistema y contenido",
+   "ancla": "sistema_y_contenido"
+  },
+  {
+   "nivel": 2,
+   "texto": "Servidores acompañantes",
+   "ancla": "servidores_acompa%C3%B1antes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Escribir_un_Capitulo/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Escribir un capítulo",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "La página",
+   "ancla": "la_p%C3%A1gina"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los bloques",
+   "ancla": "los_bloques"
+  },
+  {
+   "nivel": 2,
+   "texto": "Notas al margen y pestañas",
+   "ancla": "notas_al_margen_y_pesta%C3%B1as"
+  },
+  {
+   "nivel": 2,
+   "texto": "Páginas incrustadas",
+   "ancla": "p%C3%A1ginas_incrustadas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Citas y referencias",
+   "ancla": "citas_y_referencias"
+  },
+  {
+   "nivel": 2,
+   "texto": "Figuras y diagramas",
+   "ancla": "figuras_y_diagramas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Normas del texto",
+   "ancla": "normas_del_texto"
+  },
+  {
+   "nivel": 2,
+   "texto": "Escollos conocidos",
+   "ancla": "escollos_conocidos"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Codigo_Ejecutable/index.html": [
+  {
+   "nivel": 1,
+   "texto": "El código ejecutable",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Un bloque ejecutable",
+   "ancla": "un_bloque_ejecutable"
+  },
+  {
+   "nivel": 3,
+   "texto": "Los modos",
+   "ancla": "un_bloque_ejecutable/los_modos"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los lenguajes",
+   "ancla": "los_lenguajes"
+  },
+  {
+   "nivel": 3,
+   "texto": "Julia",
+   "ancla": "los_lenguajes/julia"
+  },
+  {
+   "nivel": 3,
+   "texto": "Python",
+   "ancla": "los_lenguajes/python"
+  },
+  {
+   "nivel": 3,
+   "texto": "JavaScript",
+   "ancla": "los_lenguajes/javascript"
+  },
+  {
+   "nivel": 3,
+   "texto": "Un mismo ejemplo en varios lenguajes",
+   "ancla": "los_lenguajes/un_mismo_ejemplo_en_varios_lenguajes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los resultados guardados",
+   "ancla": "los_resultados_guardados"
+  },
+  {
+   "nivel": 2,
+   "texto": "El lienzo vivo",
+   "ancla": "el_lienzo_vivo"
+  },
+  {
+   "nivel": 3,
+   "texto": "Animar",
+   "ancla": "el_lienzo_vivo/animar"
+  },
+  {
+   "nivel": 3,
+   "texto": "El ratón y el teclado",
+   "ancla": "el_lienzo_vivo/el_rat%C3%B3n_y_el_teclado"
+  },
+  {
+   "nivel": 3,
+   "texto": "En 3D, con three.js",
+   "ancla": "el_lienzo_vivo/en_3d_con_threejs"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los lenguajes juntos",
+   "ancla": "los_lenguajes_juntos"
+  },
+  {
+   "nivel": 3,
+   "texto": "La pizarra: compartir y compartido",
+   "ancla": "los_lenguajes_juntos/la_pizarra_compartir_y_compartido"
+  },
+  {
+   "nivel": 3,
+   "texto": "Una superficie",
+   "ancla": "los_lenguajes_juntos/una_superficie"
+  },
+  {
+   "nivel": 3,
+   "texto": "Python y JavaScript",
+   "ancla": "los_lenguajes_juntos/python_y_javascript"
+  },
+  {
+   "nivel": 2,
+   "texto": "De JavaScript (y Python) a Julia",
+   "ancla": "de_javascript_y_python_julia"
+  },
+  {
+   "nivel": 3,
+   "texto": "El atractor, con deslizadores",
+   "ancla": "de_javascript_y_python_julia/el_atractor_con_deslizadores"
+  },
+  {
+   "nivel": 3,
+   "texto": "Un ajuste con el ratón",
+   "ancla": "de_javascript_y_python_julia/un_ajuste_con_el_rat%C3%B3n"
+  },
+  {
+   "nivel": 3,
+   "texto": "Desde Python",
+   "ancla": "de_javascript_y_python_julia/desde_python"
+  },
+  {
+   "nivel": 3,
+   "texto": "Cómo viajan los datos",
+   "ancla": "de_javascript_y_python_julia/c%C3%B3mo_viajan_los_datos"
+  },
+  {
+   "nivel": 2,
+   "texto": "Lo que no cabe en el navegador",
+   "ancla": "lo_que_no_cabe_en_el_navegador"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Librerias_y_Practicas/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Librerías y prácticas",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Librerías",
+   "ancla": "librer%C3%ADas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Docstrings y ayuda emergente",
+   "ancla": "docstrings_y_ayuda_emergente"
+  },
+  {
+   "nivel": 2,
+   "texto": "Prácticas",
+   "ancla": "pr%C3%A1cticas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Choques de nombres",
+   "ancla": "choques_de_nombres"
+  },
+  {
+   "nivel": 2,
+   "texto": "Las huellas",
+   "ancla": "las_huellas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Mapa_de_Conceptos/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Mapa de conceptos e itinerarios",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Conceptos y requisitos",
+   "ancla": "conceptos_y_requisitos"
+  },
+  {
+   "nivel": 2,
+   "texto": "Proponer y aceptar",
+   "ancla": "proponer_y_aceptar"
+  },
+  {
+   "nivel": 2,
+   "texto": "Itinerarios",
+   "ancla": "itinerarios"
+  },
+  {
+   "nivel": 2,
+   "texto": "Conceptos comunes",
+   "ancla": "conceptos_comunes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Cursos_de_un_Codice/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Cursos",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Un curso",
+   "ancla": "un_curso"
+  },
+  {
+   "nivel": 2,
+   "texto": "Quitar lo avanzado",
+   "ancla": "quitar_lo_avanzado"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Referencias_e_Imagenes/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Referencias e imágenes",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "La bibliografía",
+   "ancla": "la_bibliograf%C3%ADa"
+  },
+  {
+   "nivel": 2,
+   "texto": "Las imágenes",
+   "ancla": "las_im%C3%A1genes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Modelos_de_Lenguaje/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Los modelos de lenguaje",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "La configuración",
+   "ancla": "la_configuraci%C3%B3n"
+  },
+  {
+   "nivel": 2,
+   "texto": "Lo que propone",
+   "ancla": "lo_que_propone"
+  },
+  {
+   "nivel": 2,
+   "texto": "Revisar",
+   "ancla": "revisar"
+  },
+  {
+   "nivel": 2,
+   "texto": "El asistente del lector",
+   "ancla": "el_asistente_del_lector"
+  },
+  {
+   "nivel": 2,
+   "texto": "Bloques con un modelo",
+   "ancla": "bloques_con_un_modelo"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Panel_y_Mantenimiento/index.html": [
+  {
+   "nivel": 1,
+   "texto": "El panel y el mantenimiento",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Estado",
+   "ancla": "estado"
+  },
+  {
+   "nivel": 2,
+   "texto": "Poner al día",
+   "ancla": "poner_al_d%C3%ADa"
+  },
+  {
+   "nivel": 2,
+   "texto": "Las páginas del panel",
+   "ancla": "las_p%C3%A1ginas_del_panel"
+  },
+  {
+   "nivel": 2,
+   "texto": "Las tareas",
+   "ancla": "las_tareas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Guardar y copias",
+   "ancla": "guardar_y_copias"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Publicar/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Publicar",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "La web",
+   "ancla": "la_web"
+  },
+  {
+   "nivel": 2,
+   "texto": "El paquete de prácticas",
+   "ancla": "el_paquete_de_pr%C3%A1cticas"
+  },
+  {
+   "nivel": 2,
+   "texto": "El portal",
+   "ancla": "el_portal"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
  "Primer_Capitulo/index.html": [
   {
    "nivel": 1,
@@ -41,48 +550,6 @@
    "nivel": 2,
    "texto": "Referencias",
    "ancla": "referencias"
-  }
- ],
- "Julia_y_JavaScript/index.html": [
-  {
-   "nivel": 1,
-   "texto": "Julia y JavaScript juntos",
-   "ancla": null
-  },
-  {
-   "nivel": 2,
-   "texto": "El atractor de Lorenz",
-   "ancla": "el_atractor_de_lorenz"
-  },
-  {
-   "nivel": 2,
-   "texto": "Una superficie",
-   "ancla": "una_superficie"
-  },
-  {
-   "nivel": 2,
-   "texto": "De JavaScript a Julia",
-   "ancla": "de_javascript_julia"
-  },
-  {
-   "nivel": 3,
-   "texto": "El atractor, con deslizadores",
-   "ancla": "de_javascript_julia/el_atractor_con_deslizadores"
-  },
-  {
-   "nivel": 3,
-   "texto": "Un ajuste con el ratón",
-   "ancla": "de_javascript_julia/un_ajuste_con_el_rat%C3%B3n"
-  },
-  {
-   "nivel": 3,
-   "texto": "Desde Python",
-   "ancla": "de_javascript_julia/desde_python"
-  },
-  {
-   "nivel": 2,
-   "texto": "Cómo se comparten los datos",
-   "ancla": "c%C3%B3mo_se_comparten_los_datos"
   }
  ],
  "Muestrario/index.html": [

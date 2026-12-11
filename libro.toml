@@ -9,9 +9,9 @@
 # del libro» (herramientas/configuracion/aplicar.jl).
 
 [libro]
-titulo = "Códice de ejemplo"
+titulo = "Cómo se hace un códice"
 # (se muestra bajo el título de la portada; puede llevar HTML sencillo)
-subtitulo = ""
+subtitulo = "El códice de ejemplo del sistema, que se explica a sí mismo: para quien lo lee y para quien escribe el suyo"
 autor = "Fernando Sancho Caparrini"
 autor_url = ""
 # (el año del © en el pie de las páginas)
