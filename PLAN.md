@@ -153,8 +153,11 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       y su texto va tras el bloque que se ve (la lista o el bloque `!!!` enteros; lo que sigue sin marca, como una tabla,
       queda después), con sus líneas en blanco; los botones de insertar actúan en ella y «Deshacer» la quita. Probado
       en el Muestrario tras un párrafo, una lista seguida de una tabla y una definición.
-- [ ] «Sobre la página»: redibujar solo el trozo cambiado (hoy se redibuja la página entera tras cada cambio), si una
-      página grande tarda; solo si el autor lo nota.
+- [x] (11-12-2026) Redibujar tras cada cambio sin parpadeo: medido, un capítulo entero tarda de 1 a 3,5 s (lo marca
+      el número de fórmulas: 750–840 en Procesos de Decisión de Markov de IA y Complementos de FYPI), así que NO se
+      redibuja solo el trozo (frágil con la numeración, las citas y las notas al margen): DOBLE VISTA, la página nueva
+      se dibuja oculta encima de la vieja y la sustituye ya colocada a la misma altura (`recargarVista` de
+      `escribir.html`; mientras, la vieja no se edita). Probado en los dos modos con el Muestrario y Complementos.
 - [x] (30-11-2026) Imagen: subirla al `img/` del capítulo (nombre seguro, nunca encima de otra, se comprueba que es una
       imagen; SVG sin código), registrarla en los créditos con lo que dice el autor (si es ajena: autor, fuente y
       licencia, obligatorios) e insertarla como figura con su leyenda; o insertar una que el capítulo ya tiene.

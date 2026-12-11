@@ -116,6 +116,9 @@
   #resaltado .tp { color: #a8a8b4; }                                       /* | tablas */
   #lado-vista { position: relative; min-height: 0; }
   #vista { width: 100%; height: 100%; border: none; background: #fff; }
+  /* (la doble vista: la página nueva se dibuja oculta encima de la que se ve, con su mismo tamaño) */
+  #lado-vista iframe.vista-preparando { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: none;
+                                        background: #fff; visibility: hidden; }
   #vista-actualizando { position: absolute; top: .4em; right: .8em; font-size: .78em; color: var(--gris); background: rgba(255,255,255,.9);
                         padding: .1em .5em; border-radius: 4px; display: none; }
   /* los avisos, bajo el texto */
@@ -367,7 +370,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const mensaje = (tipo, html) => { $('mensajes').innerHTML = html ? `<div class="aviso ${tipo}">${html}</div>` : ''; };
 
-const texto = $('texto'), vista = $('vista');
+const texto = $('texto');
+let vista = $('vista');   // (let: la doble vista la sustituye por la nueva, recargarVista)
 let CAP = null;            // la carpeta del capítulo abierto
 let HUELLA = '';           // la del fichero cuando se abrió o se guardó (para no pisar cambios de fuera)
 let GUARDADO = '';         // el texto tal como está en el fichero
@@ -412,7 +416,7 @@ function abrir(carpeta) {
     texto.setSelectionRange(0, 0); texto.scrollTop = 0;
     pintarAvisos(d.avisos); marcarEstado(); posicion();
     altura = 0; seccionVista = null; DESHACER.length = 0; $('b-deshacer').disabled = true;
-    vista.src = urlVista();
+    cargarVista();
   }).catch(e => mensaje('error', esc(e.message)));
 }
 
@@ -489,13 +493,79 @@ function irASeccion(titulo) {
   vista.contentWindow.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + vista.contentWindow.scrollY - 20));
   return true;
 }
+// DOBLE VISTA: tras un cambio, la página nueva se dibuja en un iframe OCULTO, encima del que se ve; cuando markdeep y
+// MathJax han terminado y su altura no se mueve, se lleva a la misma altura (o a la sección del cursor) y sustituye a la
+// vieja. Así no se ve parpadear ni saltar la página mientras se rehace (en un capítulo con muchas fórmulas, 1–3 s;
+// medido el 11-12-2026). Mientras se prepara, la vieja no se edita (sus líneas ya no son las del texto).
+let PREPARANDO = null;
 function recargarVista() {
-  try { altura = vista.contentWindow.scrollY || 0; vista.contentWindow.location.reload(); }
-  catch (e) { vista.src = vista.src; }
+  if (!CAP) return;
+  try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}
+  if (PREPARANDO) PREPARANDO.remove();
+  const nuevo = document.createElement('iframe');
+  nuevo.className = 'vista-preparando';
+  nuevo.title = vista.title;
+  PREPARANDO = nuevo;
+  // (al meterlo en la página, Chrome carga antes about:blank y avisa de ese «load»: solo cuenta el de la página)
+  const alCargar = () => {
+    let blanco = true; try { blanco = nuevo.contentWindow.location.href === 'about:blank'; } catch (e) {}
+    if (blanco) return;
+    nuevo.removeEventListener('load', alCargar);
+    esperarDibujo(nuevo).then(() => {
+      if (PREPARANDO !== nuevo) return;                  // (otro cambio lo ha dejado viejo antes de estar listo)
+      colocarVista(nuevo);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (PREPARANDO !== nuevo) return;
+        PREPARANDO = null;
+        const viejo = vista;
+        viejo.removeAttribute('id'); nuevo.id = 'vista'; nuevo.className = '';
+        vista = nuevo;
+        viejo.remove();
+        nuevo.addEventListener('load', () => vistaLista(true));
+        vistaLista(false);
+      }));
+    });
+  };
+  nuevo.addEventListener('load', alCargar);
+  nuevo.src = urlVista();
+  $('lado-vista').insertBefore(nuevo, $('vista-actualizando'));
 }
-vista.addEventListener('load', () => {
+// Hasta que la página está dibujada: las marcas de las líneas (las pone markdeep al dibujar), MathJax terminado y la
+// altura quieta 0,3 s. Como mucho, 10 s: entonces se enseña como esté.
+function esperarDibujo(marco) {
+  const fin = Date.now() + 10000, espera = ms => new Promise(r => setTimeout(r, ms));
+  return (async () => {
+    try {
+      const w = marco.contentWindow, d = marco.contentDocument;
+      while (Date.now() < fin && !d.querySelector('span[data-l]')) await espera(50);
+      const dibujada = Date.now();
+      while (Date.now() < fin && !(w.MathJax && w.MathJax.startup && w.MathJax.startup.promise)) {
+        // (una página sin fórmulas no carga MathJax: si en medio segundo no ha pedido su script, no lo hará)
+        if (!d.querySelector('script[src*="mathjax" i]') && Date.now() - dibujada > 500) break;
+        await espera(50);
+      }
+      if (w.MathJax && w.MathJax.startup && w.MathJax.startup.promise)
+        await Promise.race([w.MathJax.startup.promise, espera(Math.max(0, fin - Date.now()))]);
+      let h = -1, quieta = 0;
+      while (Date.now() < fin && quieta < 3) { await espera(100); const n = d.body.scrollHeight; quieta = n === h ? quieta + 1 : 0; h = n; }
+    } catch (e) {}
+  })();
+}
+// La altura a la que se ve: la de antes o, en «Texto y vista», la sección del cursor si se escribe en otra
+function colocarVista(marco) {
+  const s = seccionDelCursor(), otra = MODO === 'texto' && s !== null && s !== seccionVista;
+  seccionVista = s;
+  try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}   // (por si se ha desplazado mientras se preparaba)
+  const antes = vista; vista = marco;
+  try { if (!(otra && irASeccion(s)) && altura) marco.contentWindow.scrollTo(0, altura); } catch (e) {}
+  vista = antes;
+}
+// Lo que se hace con la página que se ve, al cargarla: quitar el aviso, prepararla para editar y, si se cargó directamente
+// (abrir un capítulo, cambiar de modo), volver a la altura insistiendo, que markdeep tarda en dibujar
+function vistaLista(insistir) {
   $('vista-actualizando').style.display = 'none';
   if (MODO === 'pagina') instalarPagina();
+  if (!insistir) return;
   const y = altura, s = seccionDelCursor(), otra = MODO === 'texto' && s !== null && s !== seccionVista;
   seccionVista = s;
   [150, 500, 1000, 1800].forEach(t => setTimeout(() => {
@@ -504,7 +574,13 @@ vista.addEventListener('load', () => {
       if (y && Math.abs(vista.contentWindow.scrollY - y) > 5) vista.contentWindow.scrollTo(0, y);
     } catch (e) {}
   }, t));
-});
+}
+vista.addEventListener('load', () => vistaLista(true));
+// Cargar la página directamente (abrir un capítulo, cambiar de modo): lo que se estuviera preparando ya no vale
+function cargarVista() {
+  if (PREPARANDO) { PREPARANDO.remove(); PREPARANDO = null; }
+  vista.src = urlVista();
+}
 $('b-vista').onclick = () => {
   const z = $('zona'); z.classList.toggle('sin-vista');
   conmutador('b-vista', !z.classList.contains('sin-vista'));
@@ -976,7 +1052,7 @@ function ponerModo(nuevo) {
   try { localStorage.setItem('escribir.modo', MODO); } catch (e) {}
   if (!CAP) return;
   try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}
-  vista.src = urlVista();
+  cargarVista();
 }
 document.querySelectorAll('.modos button').forEach(b => b.onclick = () => ponerModo(b.dataset.modo));
 $('b-deshacer').onclick = () => {
@@ -1019,7 +1095,7 @@ function instalarPagina() {
   mas.title = 'Añadir un párrafo aquí, después de este bloque';
   let masDe = null;   // (se pone en la página al necesitarlo: markdeep rehace el cuerpo al dibujar y lo quitaría)
   d.addEventListener('mousemove', e => {
-    if (MODO !== 'pagina' || TROZO) { mas.style.display = 'none'; return; }
+    if (MODO !== 'pagina' || TROZO || PREPARANDO) { mas.style.display = 'none'; return; }
     if (e.target === mas) return;
     const m = e.target.closest && !e.target.closest('[class*="TOC"], #main_nav, #site_header, .trozo-caja') ? marcaEn(e.target) : null;
     if (!m) { mas.style.display = 'none'; masDe = null; return; }
@@ -1071,6 +1147,7 @@ function elementoDe(m) {
   return m.closest('.admonition') || m.closest('ul, ol') || m.closest('p, h1, h2, h3, h4, h5, h6, blockquote, table, li') || m.parentElement;
 }
 function abrirTrozo(m) {
+  if (PREPARANDO) return;     // (se está dibujando la página nueva: esta ya no corresponde al texto)
   if (TROZO) cerrarTrozo(true);
   const d = vista.contentDocument, w = vista.contentWindow;
   const [a, b] = rangoDe(+m.dataset.l);
@@ -1105,6 +1182,7 @@ function abrirTrozo(m) {
 // Un párrafo NUEVO tras un bloque de la página: una caja vacía justo debajo; al aplicarla, su texto va tras la última
 // línea del bloque (de una lista o un bloque !!!, tras el entero), separado por líneas en blanco
 function abrirNuevo(el) {
+  if (PREPARANDO) return;
   if (TROZO) cerrarTrozo(true);
   const d = vista.contentDocument, w = vista.contentWindow;
   const dentro = marcasDe().filter(m => el.contains(m)).map(m => +m.dataset.l);
