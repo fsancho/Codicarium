@@ -475,8 +475,13 @@ herramientas del autor pueden seguir en Julia (el taller).
       estándar (`http.server`, `exec` sobre un diccionario por página, `ast`), figuras en PNG, arranque y paquete con
       `uv` (~2 sesiones). Y, aparte: Pyodide necesita conexión la primera vez; el paquete de prácticas (sin red en
       algún aula) podría llevar su copia.
-- [ ] Inferencia Causal: convertir sus 22 bloques `~~~~ python` en `Python live` y declarar `[codigo.python]`. Los de
-      causal-learn funcionarían ya; los de dowhy (la mayoría del apéndice «Inferencia Causal en Python») no, sin 3b.
+- [x] (11-12-2026) Inferencia Causal: `[codigo.python]` declarado y 6 de sus 22 bloques `~~~~ python`, ya `Python live`
+      (los que generan las muestras con numpy y pandas en «Modelos causales basados en grafos» y «Variables no
+      observadas», y PC y FCI con causal-learn, que ahora escriben el grafo en vez de dibujarlo con Graphviz, que no
+      hay en el navegador). Con el ejecutor, `TQDM_DISABLE=1`: sin barras de progreso en la salida.
+- [ ] Inferencia Causal, los otros 16: los de dowhy (14) esperan a 3b; y varios del apéndice «Inferencia Causal en
+      Python» (también los 2 de causal-learn) son trozos sin sus datos (`df_data`, `causal_graph`, `nx_graph`, `data`
+      no se definen en Python): para ejecutarlos, cada página necesitaría su bloque que genere la muestra.
 - [ ] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
       JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`) (~2–3 sesiones; la parte
       que más se tiende a subestimar).
