@@ -6,7 +6,7 @@ saber programar ni usar la terminal: se escribe en el navegador, en tu ordenador
 programas, todo es abierto: texto plano, Julia y git.</p>
 
 <p class="indice-pagina"><a href="#pasos">Los pasos</a> <a href="#necesitas">Qué necesitas</a> <a href="#panel">El panel</a>
-<a href="#escribir">Escribir</a> <a href="#publicar">Publicar</a> <a href="#bibliotheca">Entrar en la Bibliotheca</a>
+<a href="#escribir">Escribir</a> <a href="#codigo">Código ejecutable</a> <a href="#publicar">Publicar</a> <a href="#bibliotheca">Entrar en la Bibliotheca</a>
 <a href="#tecnico">Por dentro</a> <a href="#documentacion">Documentación</a></p>
 
 <h3 id="pasos">Los pasos</h3>
@@ -46,6 +46,17 @@ lector. Una barra inserta secciones, bloques numerados (definiciones, teoremas, 
 margen, citas, imágenes y bloques de código ejecutable. Las referencias se comprueban contra Crossref, arXiv y OpenLibrary;
 las imágenes se registran con su autoría y su licencia.</p>
 
+<h3 id="codigo">Código ejecutable</h3>
+<p>Un bloque de código con la palabra <code>live</code> tras su lenguaje se ejecuta en la página: el lector lo cambia, lo
+vuelve a ejecutar y ve su salida, su valor y sus figuras. Hoy, en Julia, Python o JavaScript.</p>
+<div class="partes">
+  <div class="parte"><b>El lenguaje, en la valla</b><p><code>~~~~ Julia live</code>, <code>~~~~ Python live</code> o <code>~~~~ JS live</code>; con <code>repl</code>, como en la consola, expresión a expresión. El botón «Código ejecutable» del editor lo inserta en el lenguaje del códice.</p></div>
+  <div class="parte"><b>Dónde se ejecuta</b><p>Julia, en un servidor que arranca el lector en su ordenador; en la web, cada bloque muestra el resultado que guarda el panel. Python (con Pyodide) y JavaScript, en el navegador del lector: sin instalar nada, también en la web publicada.</p></div>
+  <div class="parte"><b>Tus librerías</b><p>Cada lenguaje tiene su carpeta de librerías del códice, que los bloques cargan sin ruta: <code>include("x.jl")</code>, <code>import x</code>, <code>cargar("x.js")</code>. En Python, los paquetes se cargan solos al importarlos.</p></div>
+  <div class="parte"><b>Varios lenguajes en un códice</b><p>Uno principal y los demás, en la configuración, cada uno con su sesión. En pestañas sincronizadas, un mismo ejemplo en dos lenguajes: el lector elige el suyo una vez.</p></div>
+  <div class="parte"><b>Lo que no cabe en el navegador</b><p>Los paquetes de Python con código compilado sin versión para el navegador (PyTorch, TensorFlow, numba…) no funcionan con Pyodide: esos bloques se quedan, de momento, como código para leer.</p></div>
+</div>
+
 <h3 id="publicar">Publicar</h3>
 <div class="dos">
   <div><b>En GitHub Pages</b><p>Gratis y con un botón desde el panel. Si el repositorio del códice es privado, su web se publica en otro repositorio, público y solo para ella: las fuentes siguen privadas.</p></div>
@@ -65,7 +76,7 @@ rellena). Lo que se ve en la Bibliotheca se elige en la configuración del códi
 <div class="partes">
   <div class="parte"><b>Sistema y contenido, separados</b><p>El taller (estilo y scripts de las páginas, servidor, panel y herramientas) vive en su propio repositorio y se instala en cada códice; el códice solo tiene lo suyo. Una herramienta pone al día el taller de un códice sin tocar lo que su autor haya cambiado.</p></div>
   <div class="parte"><b>Texto plano y git</b><p>Capítulos en markdeep, registros en JSON, configuración en TOML: todo legible y con historial. «Guardar versión» es un commit; «Historial», volver a cualquiera.</p></div>
-  <div class="parte"><b>Julia</b><p>El código del códice (librerías, prácticas, proyectos) y todas las herramientas del taller están en Julia. Los bloques de las páginas los ejecuta un servidor local que arranca el lector.</p></div>
+  <div class="parte"><b>Julia</b><p>Todas las herramientas del taller están en Julia, y el código del códice (librerías, prácticas, proyectos), en Julia o en otro lenguaje. Los bloques de Julia de las páginas los ejecuta un servidor local que arranca el lector; los de Python y JavaScript, su navegador.</p></div>
   <div class="parte"><b>Lo derivado, al día</b><p>Cada pieza sabe de qué depende (por huellas del código y fechas): cambiar un comentario no obliga a rehacer nada; cambiar una librería marca las páginas que la usan.</p></div>
   <div class="parte"><b>Modelos de lenguaje, bajo control</b><p>Una capa opcional: lo que proponen va a la cola de revisión, y las respuestas de los bloques que los usan se graban para que el códice funcione sin ellos.</p></div>
   <div class="parte"><b>Abierto</b><p>Código con licencia MIT; los textos, con la licencia que elija cada autor. Sin servidores propios ni cuentas: cada códice es una web estática.</p></div>

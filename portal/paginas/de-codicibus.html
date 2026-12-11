@@ -24,13 +24,19 @@
   <div>
     <h3>Capítulos con código que se ejecuta</h3>
     <p>El texto lleva definiciones, teoremas, ejemplos y ejercicios numerados, fórmulas, notas al margen y citas con su
-    referencia completa. Y bloques de código <b>ejecutables</b>, en Julia, Python o JavaScript: los de Python y
-    JavaScript se ejecutan en el propio navegador, sin instalar nada; los de Julia, sin instalar nada, muestran su
-    resultado guardado (texto y figuras) y, con el paquete de prácticas, se ejecutan. En todos, el lector cambia el
-    código y lo vuelve a ejecutar en la propia página.</p>
+    referencia completa. Y bloques de código <b>ejecutables</b>, en Julia, Python o JavaScript: el lector cambia el
+    código y lo vuelve a ejecutar en la propia página, y ve su salida, su valor y sus figuras.</p>
   </div>
   <figure class="captura"><img src="capturas/lector-capitulo.jpg" alt="Un capítulo con un bloque de código y su resultado: una búsqueda en un laberinto" loading="lazy">
     <figcaption>Un bloque ejecutable: el código, su salida y la figura que dibuja.</figcaption></figure>
+</div>
+
+<div class="partes">
+  <div class="parte"><b>Julia</b><p>Sin instalar nada, cada bloque muestra su resultado guardado. Con el paquete de prácticas, un servidor en tu ordenador lo ejecuta con las librerías del códice; también figuras que se giran y se acercan.</p></div>
+  <div class="parte"><b>Python</b><p>En el propio navegador, con <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a>: sin instalar nada, también en la web. numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib… y los paquetes de PyPI escritos solo en Python, que se cargan al importarlos.</p></div>
+  <div class="parte"><b>JavaScript</b><p>También en el navegador, sin nada más: el valor de cada expresión, como en su consola, y figuras en un canvas o en SVG.</p></div>
+  <div class="parte"><b>Como un cuaderno</b><p>Los bloques de una página comparten lo que definen; si ejecutas uno, antes se ejecutan los que necesita. Se editan en la página, se detienen si tardan y, en modo consola, van expresión a expresión.</p></div>
+  <div class="parte"><b>En tu lenguaje</b><p>Un códice puede dar un mismo ejemplo en dos lenguajes, en pestañas: eliges el tuyo una vez y las demás páginas lo recuerdan.</p></div>
 </div>
 
 <div class="dos">
@@ -134,8 +140,8 @@
 <section id="formas">
 <h2>Formas de usarlo</h2>
 <div class="partes">
-  <div class="parte"><b>Leer en línea</b><p>Sin instalar nada: el texto, las figuras, el mapa, los cursos, la autoevaluación y los resultados guardados de cada bloque.</p></div>
-  <div class="parte"><b>Leer y ejecutar</b><p>Con el paquete de prácticas: los bloques se ejecutan y se modifican en la página, y las prácticas se trabajan en VS Code.</p></div>
+  <div class="parte"><b>Leer en línea</b><p>Sin instalar nada: el texto, las figuras, el mapa, los cursos, la autoevaluación, los bloques de Python y JavaScript, que se ejecutan en el navegador, y los resultados guardados de los de Julia.</p></div>
+  <div class="parte"><b>Leer y ejecutar</b><p>Con el paquete de prácticas: los bloques de Julia se ejecutan y se modifican en la página, y las prácticas se trabajan en VS Code.</p></div>
   <div class="parte"><b>En un aula sin internet</b><p>El códice entero en un USB, con Julia dentro, que arranca en cualquier ordenador.</p></div>
   <div class="parte"><b>Con tu modelo de lenguaje</b><p>El asistente usa el modelo que elijas, local o de un servicio; sin él, el códice funciona igual.</p></div>
   <div class="parte"><b>Como profesor</b><p>Un curso propio sobre un códice: tu itinerario por sus capítulos, sin copiar el códice.</p></div>
