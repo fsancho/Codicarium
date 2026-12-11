@@ -458,10 +458,25 @@ herramientas del autor pueden seguir en Julia (el taller).
       códice con `cargar("x.js")` (`[codigo.javascript] librerias`, o `Javascript/Librerias`). Sin `await` de primer
       nivel. Probado sin servidor y junto a bloques de Julia con él. Pendiente, si un códice lo pide: un servidor Node
       para npm o ficheros.
-- [ ] 3. Python con servidor local propio (biblioteca estándar: `http.server`, `exec` sobre un diccionario por página,
-      `ast` para el valor de la última expresión, figuras de matplotlib en PNG y de plotly en su JSON, que ya dibuja
-      plotly.js), arranque y paquete con `uv` (~2 sesiones). Alternativa sin instalación: Pyodide en el navegador
-      (WebAssembly; numpy, pandas, matplotlib; 10–20 MB la primera vez) (~1 sesión más).
+- [x] (11-12-2026) 3. Python EN EL NAVEGADOR con Pyodide, por defecto (`~~~~ Python live`): `md/ejecutor_python.js`,
+      con la misma interfaz que el de JavaScript. Pyodide 314.0.8 (Python 3.14) desde su CDN (`VERSION_PYODIDE`), en un
+      worker de TIPO MÓDULO (desde la 314 no admite los clásicos). Variables compartidas entre los bloques de la
+      página; valor de la última expresión (su repr; un `;` lo calla); `print` y avisos; trazas de error desde el
+      bloque (con las líneas de las librerías); modo consola (`>>>`, sentencia a sentencia, con `ast`); figuras de
+      matplotlib (las que quedan abiertas, en PNG, como Jupyter); `await` de primer nivel; «Detener» corta el worker.
+      Paquetes: los de Pyodide se cargan solos al importarlos; los demás, de PyPI con micropip si son solo Python
+      (`NOMBRES_EN_PYPI` cuando el import no se llama como el paquete: `causallearn` → `causal-learn`). Las librerías
+      del códice (`[codigo.python] librerias`, o `Python/Librerias`) se importan sin más: un buscador de módulos al
+      final de `sys.meta_path` las lee de la web (módulos y paquetes). La primera vez: ~4 s Python, ~13 s con pandas
+      y matplotlib, ~18 s causal-learn (después, en la caché del navegador: 2, 5 y 7 s). Probado sin servidor:
+      causal-learn (PC) funciona; dowhy 0.14 NO (exige cvxpy y numba, con código nativo sin versión para
+      WebAssembly), y tampoco PyTorch, TensorFlow ni JAX.
+- [ ] 3b. Servidor de Python local, SOLO si un códice lo necesita (dowhy en Inferencia Causal; PyTorch): biblioteca
+      estándar (`http.server`, `exec` sobre un diccionario por página, `ast`), figuras en PNG, arranque y paquete con
+      `uv` (~2 sesiones). Y, aparte: Pyodide necesita conexión la primera vez; el paquete de prácticas (sin red en
+      algún aula) podría llevar su copia.
+- [ ] Inferencia Causal: convertir sus 22 bloques `~~~~ python` en `Python live` y declarar `[codigo.python]`. Los de
+      causal-learn funcionarían ya; los de dowhy (la mayoría del apéndice «Inferencia Causal en Python») no, sin 3b.
 - [ ] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
       JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`) (~2–3 sesiones; la parte
       que más se tiende a subestimar).

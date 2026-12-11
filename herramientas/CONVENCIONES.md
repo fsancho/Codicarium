@@ -105,7 +105,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   lenguaje tiene su sesión (los bloques de uno no ven lo de otro) y su ejecutor: Julia, el servidor del códice;
   JavaScript, el propio navegador (`md/ejecutor_javascript.js`: funciona también sin servidor y en la web publicada;
   sus librerías se cargan con `cargar("x.js")`, sus figuras son un `OffscreenCanvas` o `figura(svg)`, y las
-  declaraciones `let`/`const`/`class` de primer nivel se pueden redefinir, como en la consola del navegador). Un bloque
+  declaraciones `let`/`const`/`class` de primer nivel se pueden redefinir, como en la consola del navegador); Python,
+  también el navegador, con Pyodide (`md/ejecutor_python.js`: como un cuaderno de Jupyter; los paquetes se cargan
+  solos al importarlos, los de Pyodide —numpy, pandas, scipy, scikit-learn, statsmodels, networkx, matplotlib…— y
+  los de PyPI escritos solo en Python; las librerías del códice, con `import x`; necesita conexión la primera vez y
+  NO admite paquetes con código nativo sin versión para WebAssembly: PyTorch, TensorFlow, numba, cvxpy…). Un bloque
   de un lenguaje sin ejecutor se ve con su código, su resultado guardado si lo hay y un aviso. Un códice
   con más de un lenguaje lo declara en `libro.toml` (`[codigo]` es el principal; `[codigo.python]`, con sus carpetas).
   Los bloques de una página los reconoce SIEMPRE `Julia/Servidor/src/bloques.jl` (`bloques_de_pagina`), y en la
