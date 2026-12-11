@@ -570,6 +570,12 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       ratón, three.js); la pizarra (Lorenz, la superficie, Python y JavaScript); `julia()` con deslizadores y el ajuste;
       desde Python; cómo viajan los datos; lo que no cabe. 24 bloques, probados con servidor y sin él. De paso:
       `Capitulos.renombrar` y `retirar` llevan con el capítulo su registro de conceptos propuestos.
+- [x] (11-12-2026) Sin actualización en cascada, dicho y avisado: al volver a ejecutar un bloque, la página apaga
+      la salida de los siguientes ya ejecutados (los de su lenguaje; todos, si comparte algo) con un aviso y ofrece
+      «▶ Ejecutarlos»; al editar un bloque, su salida avisa de que es la del código de antes (`md/ejecutable.js`:
+      `marcarSiguientes`, `revisarEdicion`; sin avisos cuando los bloques los ejecuta una llamada a `julia()`). En el
+      capítulo, «Sin actualización en cascada» con un ejemplo. Y el bloque del histograma ya no FALLA sin Python (un
+      error cortaba los bloques de JavaScript posteriores, que lo ejecutan antes).
 - [ ] Tandas siguientes: escribir los esbozos (a partir de `herramientas/tutorial/index.html`, las CONVENCIONES y
       los README de las herramientas); «Librerías y prácticas» hereda la librería y las prácticas de «Primer
       capítulo» y «Medias», que entonces se retiran; el Muestrario, como chuleta en un apéndice; «Dónde está cada cosa».

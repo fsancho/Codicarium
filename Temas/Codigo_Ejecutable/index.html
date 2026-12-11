@@ -49,6 +49,35 @@ end
 **Reiniciar** empieza la sesión de cero (lo definido se olvida). Mientras un bloque trabaja, su botón pasa a ser
 **Detener**, que corta el cálculo (y reinicia la sesión de su lenguaje).
 
+### Sin actualización en cascada
+
+Compartir la sesión no es lo mismo que estar enlazados. Si el lector cambia un bloque y lo vuelve a ejecutar, **los
+siguientes no se actualizan solos**: es lo que pasa en un cuaderno de Jupyter, y no en uno reactivo como Pluto, donde
+cada cambio rehace lo que depende de él. Los bloques siguientes que ya se habían ejecutado conservan su salida, que
+puede haber quedado desfasada. La página la apaga, lo avisa y, bajo el bloque que se ha vuelto a ejecutar, ofrece
+«▶ Ejecutarlos», que los vuelve a ejecutar en orden. Avisa de los de su mismo lenguaje y, si el bloque ha compartido
+algo en la pizarra (lo veremos en [Los lenguajes juntos](#los_lenguajes_juntos)), de los de todos.
+
+Pruébalo con estos dos bloques: ejecuta el segundo (la página ejecuta antes el primero); luego edita el primero, pon
+`paso = 5` y ejecútalo. La salida del segundo se queda como estaba, apagada y con su aviso, hasta que lo vuelves a
+ejecutar.
+
+~~~~ Julia live
+paso = 3
+~~~~
+
+~~~~ Julia live
+collect(0:paso:30)
+~~~~
+
+Hacia atrás, en cambio, sí hay algo automático: al ejecutar un bloque, la página ejecuta antes los anteriores de su
+lenguaje que **no se han ejecutado** en esta sesión. Los que ya se ejecutaron no se repiten, aunque se hayan editado
+después: mientras se edita un bloque, su salida avisa de que es la del código de antes. Y **Reiniciar** lo deja todo
+por ejecutar.
+
+Los resultados guardados no tienen este problema: `guardar_resultados.jl` ejecuta la página entera, en orden y desde
+cero.
+
 ### Los modos
 
 La valla puede llevar, detrás de `live`, el MODO del bloque:
@@ -524,22 +553,24 @@ compartir("histograma", {"cuentas": cuentas, "bordes": bordes})
 f"media {muestras.mean():.3f}, desviación {muestras.std():.3f}"
 ~~~~
 
-…y JavaScript lo dibuja como una figura (un `OffscreenCanvas`). Como lo compartido por Python no se guarda, el bloque
-comprueba que ya está: si no, pide ejecutar antes el de Python (la página solo ejecuta sola los bloques anteriores del
-MISMO lenguaje).
+…y JavaScript lo dibuja como una figura (un `OffscreenCanvas`). Lo compartido por Python no se guarda, y la página
+solo ejecuta sola los bloques anteriores del MISMO lenguaje: el bloque comprueba que el histograma ya está y, si no,
+lo dice (sin fallar: un error cortaría también los bloques de JavaScript que vienen después, que lo ejecutan antes).
 
 ~~~~ JS live
-if (!compartido.histograma) throw new Error('ejecuta antes el bloque de Python, que calcula el histograma');
-const {cuentas, bordes} = compartido.histograma;
-const c = new OffscreenCanvas(480, 200), g = c.getContext('2d');
-const mayor = Math.max(...cuentas), ancho = 460 / cuentas.length;
-g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 480, 200);
-cuentas.forEach((n, i) => {
-  const alto = 180 * n / mayor;
-  g.fillStyle = 'hsl(205, 45%, ' + (35 + 30 * i / cuentas.length) + '%)';
-  g.fillRect(10 + i * ancho, 190 - alto, ancho - 2, alto);
-});
-c
+function dibujarHistograma({cuentas}) {
+  const c = new OffscreenCanvas(480, 200), g = c.getContext('2d');
+  const mayor = Math.max(...cuentas), ancho = 460 / cuentas.length;
+  g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 480, 200);
+  cuentas.forEach((n, i) => {
+    const alto = 180 * n / mayor;
+    g.fillStyle = 'hsl(205, 45%, ' + (35 + 30 * i / cuentas.length) + '%)';
+    g.fillRect(10 + i * ancho, 190 - alto, ancho - 2, alto);
+  });
+  return c;
+}
+compartido.histograma ? dibujarHistograma(compartido.histograma)
+                      : 'falta el histograma: ejecuta antes el bloque de Python'
 ~~~~
 
 ## De JavaScript (y Python) a Julia

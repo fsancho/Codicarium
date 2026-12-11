@@ -99,7 +99,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 ## 3. Bloques ejecutables
 
 - `~~~~ Julia live` (o con comillas): botones Ejecutar, Editar y Reiniciar; los bloques de una página comparten
-  sesión, en orden. `~~~~ Julia live repl`: como la consola (expresión a expresión). `~~~~ Julia live interactivo`:
+  sesión, en orden, SIN ACTUALIZACIÓN EN CASCADA (como Jupyter, no como Pluto): al volver a ejecutar un bloque, los
+  siguientes ya ejecutados conservan su salida; la página la apaga con un aviso y ofrece «▶ Ejecutarlos» (los de su
+  lenguaje, y todos si el bloque comparte algo). Un bloque que dependa de otro lenguaje no debe FALLAR si falta lo
+  compartido (cortaría los bloques posteriores de su lenguaje, que lo ejecutan antes): que lo diga. `~~~~ Julia live repl`: como la consola (expresión a expresión). `~~~~ Julia live interactivo`:
   figuras de Plots con plotly (girar, acercar); solo para 3D o figuras densas: pesan en el fichero de salidas.
 - **El lenguaje** es la primera palabra de la valla: `~~~~ Julia live`, `~~~~ Python live`, `~~~~ JS live`. Cada
   lenguaje tiene su sesión (los bloques de uno no ven lo de otro) y su ejecutor: Julia, el servidor del códice;
