@@ -103,6 +103,11 @@ media([2.0, 4.0, 9.0])
   `include` sin ruta). No la cambies.
 - Un bloque **`Julia live`** se ejecuta en el servidor del códice, con botones Ejecutar, Editar y Reiniciar. Los bloques
   de una página comparten sesión, en orden. Que sean rápidos (segundos) y, si usan azar, con semilla.
+- El lenguaje es la primera palabra de la valla: también **`Python live`** y **`JS live`** (JavaScript), que se ejecutan
+  en el propio navegador del lector, sin servidor y también en la web publicada (Python, con
+  [Pyodide](https://pyodide.org): numpy, pandas, scikit-learn, matplotlib… y los paquetes de PyPI escritos solo en
+  Python; no PyTorch). Cada lenguaje tiene su sesión. Un códice con más de un lenguaje los declara en `libro.toml`
+  (`[codigo.python]`, con la carpeta de sus librerías).
 - Las **notas al margen** (`^[…]`), las fórmulas (entre `$`), las tablas y los diagramas son los de markdeep.
 
 **Para añadirlo al códice**: copia la carpeta de un capítulo, escríbelo y ve al panel, **Índice**. Tu carpeta aparece

@@ -113,6 +113,19 @@ t == 100 * 101 ÷ 2
 
 Con `~~~~ Julia live interactivo`, las figuras de Plots se pueden girar y acercar (para 3D o figuras densas).
 
+El lenguaje es la primera palabra de la valla. Los bloques de Python (`~~~~ Python live`, con Pyodide) y de
+JavaScript (`~~~~ JS live`) se ejecutan en el propio navegador, sin servidor y también en la web publicada; cada
+lenguaje tiene su sesión:
+
+~~~~ Python live
+triangulares = [n * (n + 1) // 2 for n in range(1, 7)]
+triangulares
+~~~~
+
+~~~~ JS live
+Array.from({length: 6}, (_, i) => (i + 1) * (i + 2) / 2)
+~~~~
+
 ## Figuras y diagramas
 
 ![Figura [fig-triangulares]: Los cuatro primeros números triangulares. La dibuja `img/figuras.jl`, que la vuelve a

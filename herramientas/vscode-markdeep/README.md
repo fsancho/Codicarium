@@ -12,8 +12,9 @@ Resaltado de sintaxis para documentos [markdeep](https://casual-effects.com/mark
 - **Fórmulas** `$...$`, `$$...$$`, `\(...\)` y `\[...\]`, con los comandos de LaTeX (dentro, `_`
   y `*` no se toman como cursiva).
 - **Referencias de markdeep-plus**: `$^#$`, `$^{#etiqueta}$`, `[[#etiqueta]]`.
-- **Código**: los bloques `~~~~ Julia live` (o con comillas) se resaltan como Julia (con la
-  extensión de Julia instalada); los demás, como bloques de código.
+- **Código**: los bloques ejecutables se resaltan según su lenguaje, la primera palabra de la valla
+  (`~~~~ Julia live`, con la extensión de Julia instalada; `~~~~ Python live`, `~~~~ JS live`); los
+  demás, como bloques de código.
 - **Etiquetas HTML** sueltas en el texto (`<details>`, `<center>`...) y la primera línea de
   cabecera (`<meta ...><script ...><plaintext>`), como HTML.
 - Plegado por sangría (cada bloque `!!!` se puede plegar) y `Ctrl+/` comenta con `<!-- -->`.
