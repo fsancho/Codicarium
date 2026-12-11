@@ -460,4 +460,17 @@ herramientas del autor pueden seguir en Julia (el taller).
       ella («configura el tuyo» / «cambiarlo»), y la ventana del servidor y el LEEME del paquete la nombran. De paso,
       `/api/salud` solo dice que hay asistente si hay una DIRECCIÓN configurada (antes bastaba con que existiera el
       fichero). Probado contra un servicio falso (clave mala, lista, prueba, guardado, clave no reutilizada con otra
-      dirección, orígenes rechazados) y el asistente de punta a punta; con un servicio real, no.
+      dirección, orígenes rechazados) y el asistente de punta a punta; con un servicio real, el autor en IA (11-12-2026).
+- [x] (11-12-2026) «Explícame esto»: al seleccionar un trozo, junto a «Pregunta sobre esto» (si hay modelo), un botón
+      que lo explica (`/api/explicar-seleccion`, `Asistente.explicar_seleccion`). Se le manda al modelo: (1) lo que
+      rodea al trozo (el párrafo y el anterior, o el recuadro `!!!` entero si es corto, con su tipo y título; capítulo ›
+      sección › subsección); (2) el trozo en su forma original (las fórmulas en LaTeX, sacadas de MathJax; si es
+      código, el bloque entero, su salida y la ayuda de las funciones de las librerías que usa, de `ejecutable.js`);
+      (4) el orden de lectura (`Temas/indice.json`: capítulos de antes y de después; los fragmentos de capítulos
+      posteriores van marcados y no se usan para explicar, solo «lo verás en…»). Puede añadir lo que no está en el
+      libro, en un párrafo «Fuera del libro:» que se ve aparte. Después, «Más sencillo», «Con un ejemplo» y «¿Qué
+      necesito saber antes?» (este, con los requisitos del mapa). Una duda escrita sobre el trozo también va por aquí.
+      Probado con un modelo falso que guarda lo que recibe.
+- [ ] Siguientes fuentes para «Explícame esto» (propuestas el 11-12-2026): (3) los conceptos de la sección en el
+      mapa (no solo los que nombra el trozo), (5) el perfil del lector (`[asistente] lectores` ya va; quizá el curso
+      que sigue) y (6) una búsqueda mejor para trozos con poca palabra (una fórmula sola).
