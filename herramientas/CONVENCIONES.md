@@ -109,7 +109,9 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   JavaScript, el propio navegador (`md/ejecutor_javascript.js`: funciona también sin servidor y en la web publicada;
   sus librerías se cargan con `cargar("x.js")` y los módulos ES con `import("url").then(…)`; sus figuras son un
   `OffscreenCanvas` o `figura(svg)`, o un LIENZO VIVO, `lienzo(ancho, alto)`, que se ve al momento bajo el bloque
-  (animaciones, WebGL con three.js, eventos del ratón y el teclado); y las
+  (animaciones, WebGL con three.js, eventos del ratón y el teclado; un bloque con animación o eventos va ENTRE
+  LLAVES, `{ … }`, para que sus nombres sean solo suyos: los bloques comparten el espacio global, y si otro
+  redefine `g`, la animación dibujaría en su lienzo); y las
   declaraciones `let`/`const`/`class` de primer nivel se pueden redefinir, como en la consola del navegador); Python,
   también el navegador, con Pyodide (`md/ejecutor_python.js`: como un cuaderno de Jupyter; los paquetes se cargan
   solos al importarlos, los de Pyodide —numpy, pandas, scipy, scikit-learn, statsmodels, networkx, matplotlib…— y

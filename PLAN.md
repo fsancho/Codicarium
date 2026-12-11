@@ -576,6 +576,11 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       `marcarSiguientes`, `revisarEdicion`; sin avisos cuando los bloques los ejecuta una llamada a `julia()`). En el
       capítulo, «Sin actualización en cascada» con un ejemplo. Y el bloque del histograma ya no FALLA sin Python (un
       error cortaba los bloques de JavaScript posteriores, que lo ejecutan antes).
+- [x] (11-12-2026) Los dibujos se mezclaban (el péndulo, ejecutado antes, seguía dibujando en el lienzo del ajuste):
+      los bloques de JavaScript comparten el espacio global y la animación buscaba `g` en cada fotograma, que otro
+      bloque había redefinido. Regla nueva (CONVENCIONES §3 y una nota en el capítulo): un bloque con animación o
+      eventos va ENTRE LLAVES. Aplicada al péndulo, el ratón, el ajuste y la animación del Muestrario (también el de
+      la plantilla).
 - [ ] Tandas siguientes: escribir los esbozos (a partir de `herramientas/tutorial/index.html`, las CONVENCIONES y
       los README de las herramientas); «Librerías y prácticas» hereda la librería y las prácticas de «Primer
       capítulo» y «Medias», que entonces se retiran; el Muestrario, como chuleta en un apéndice; «Dónde está cada cosa».

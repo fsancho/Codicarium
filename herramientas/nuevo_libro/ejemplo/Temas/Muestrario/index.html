@@ -129,19 +129,21 @@ Array.from({length: 6}, (_, i) => (i + 1) * (i + 2) / 2)
 Con `lienzo(ancho, alto)`, un bloque de JavaScript dibuja en vivo bajo sí mismo (animaciones, WebGL, el ratón):
 
 ~~~~ JS live
-const c = lienzo(320, 120), g = c.getContext('2d');
-let t = 0;
-function paso() {
-  g.clearRect(0, 0, 320, 120);
-  for (let n = 1; n <= 6; n++) {          // los números triangulares, latiendo
-    const r = 6 + 3 * n + 4 * Math.sin(t / 15 + n);
-    g.beginPath(); g.arc(n * 48 - 8, 60, r, 0, 2 * Math.PI);
-    g.fillStyle = 'hsl(' + (200 + 20 * n) + ', 50%, 40%)'; g.fill();
+{   // (entre llaves: sus nombres son solo suyos; si no, otro bloque que redefina `g` recibiría este dibujo)
+  const c = lienzo(320, 120), g = c.getContext('2d');
+  let t = 0;
+  function paso() {
+    g.clearRect(0, 0, 320, 120);
+    for (let n = 1; n <= 6; n++) {          // los números triangulares, latiendo
+      const r = 6 + 3 * n + 4 * Math.sin(t / 15 + n);
+      g.beginPath(); g.arc(n * 48 - 8, 60, r, 0, 2 * Math.PI);
+      g.fillStyle = 'hsl(' + (200 + 20 * n) + ', 50%, 40%)'; g.fill();
+    }
+    t++;
+    requestAnimationFrame(paso);
   }
-  t++;
-  requestAnimationFrame(paso);
+  paso();
 }
-paso();
 ~~~~
 
 Y en 3D, con WebGL y [three.js](https://threejs.org), que el bloque importa de su CDN: la pila gira sola; arrastra para
