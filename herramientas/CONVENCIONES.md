@@ -126,7 +126,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   Julia de la página con `julia(código, variables)` (una promesa con el valor como datos; las variables llegan con
   su tipo: una lista de filas iguales de números, una matriz), y pone CONTROLES sobre su lienzo,
   `deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`: pequeñas aplicaciones en
-  las que JavaScript atiende al lector y Julia calcula. Antes, la página ejecuta los bloques de Julia anteriores que
+  las que JavaScript atiende al lector y Julia calcula. Desde Python, `await julia(código, variables)` (las variables,
+  un diccionario; un error de Julia, `ErrorDeJulia`). Antes, la página ejecuta los bloques de Julia anteriores que
   falten. NECESITA EL SERVIDOR: en la web publicada, la promesa se rechaza con un aviso (el bloque debe verse bien
   sin él: lo inicial, con lo compartido y guardado).
 - Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, en el primer puerto

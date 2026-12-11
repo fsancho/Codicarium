@@ -103,11 +103,18 @@
    "huella": "e9f9194e1ffb"
   },
   {
+   "ancla": "de_javascript_julia/desde_python",
+   "titulo": "Desde Python",
+   "nivel": 3,
+   "cuerpo": "Un bloque de Python también puede pedir a Julia que calcule: `await julia(código, variables)` (con `await`: la\nrespuesta llega del servidor), con las variables en un diccionario. Aquí, Python recibe la trayectoria, la convierte\nen un array de numpy y la dibuja con matplotlib, vista de lado ($x$ frente a $z$):\n\n~~~~ Python live\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.array(await julia(\"lorenz(ρ = ρ, pasos = 8000)\", {\"ρ\": 28}))\nplt.figure(figsize=(6, 3.5))\nplt.plot(t[:, 0], t[:, 2], lw=0.4)\nplt.xlabel(\"x\"); plt.ylabel(\"z\")\nprint(f\"{len(t)} puntos; z entre {t[:, 2].min():.1f} y {t[:, 2].max():.1f}\")\n~~~~\n\nUn error de Julia llega a Python como `ErrorDeJulia`, con su mensaje; también, sin servidor, el aviso de que falta.",
+   "huella": "1e7b4e7f4db6"
+  },
+  {
    "ancla": "c%C3%B3mo_se_comparten_los_datos",
    "titulo": "Cómo se comparten los datos",
    "nivel": 2,
-   "cuerpo": "`compartir(nombre, valor)` convierte el valor en datos que cualquier lenguaje entiende:\n\n- los números, redondeados a 6 cifras significativas (`compartir(nombre, valor; digitos = 10)` para más);\n- los vectores y las tuplas, listas; una **matriz**, la lista de sus **filas** (por eso la trayectoria, de\n  $8001 \\times 3$, llega como 8001 puntos $[x, y, z]$);\n- una NamedTuple o un diccionario, un objeto con sus claves (`compartido.superficie.z`); cualquier otra estructura,\n  un objeto con sus campos.\n\nCada nombre guarda lo último que se compartió con él. Lo leen los bloques de JavaScript (`compartido.nombre`) y los de\nPython (`compartido[\"nombre\"]`), que también pueden compartir lo suyo. Hasta dos millones de números por bloque: más\nallá, mejor reducir los datos en Julia antes de compartirlos (el resultado guardado viaja con la página).\n\nAl revés, las variables de `julia(código, variables)` llegan a Julia con su tipo: una lista de enteros, un\n`Vector{Int}`; de números, un `Vector{Float64}`; una lista de filas de números de la misma longitud, una\n**matriz** (los puntos $[x, y]$, una matriz $n \\times 2$); un objeto, un `Dict{String, Any}`. El valor del código\nvuelve con las reglas de `compartir` (con 10 cifras significativas).",
-   "huella": "bbd55715a6fe"
+   "cuerpo": "`compartir(nombre, valor)` convierte el valor en datos que cualquier lenguaje entiende:\n\n- los números, redondeados a 6 cifras significativas (`compartir(nombre, valor; digitos = 10)` para más);\n- los vectores y las tuplas, listas; una **matriz**, la lista de sus **filas** (por eso la trayectoria, de\n  $8001 \\times 3$, llega como 8001 puntos $[x, y, z]$);\n- una NamedTuple o un diccionario, un objeto con sus claves (`compartido.superficie.z`); cualquier otra estructura,\n  un objeto con sus campos.\n\nCada nombre guarda lo último que se compartió con él. Lo leen los bloques de JavaScript (`compartido.nombre`) y los de\nPython (`compartido[\"nombre\"]`), que también pueden compartir lo suyo. Hasta dos millones de números por bloque: más\nallá, mejor reducir los datos en Julia antes de compartirlos (el resultado guardado viaja con la página).\n\nAl revés, las variables de `julia(código, variables)` (desde JavaScript o desde Python, donde un array de numpy\nviaja como sus listas) llegan a Julia con su tipo: una lista de enteros, un\n`Vector{Int}`; de números, un `Vector{Float64}`; una lista de filas de números de la misma longitud, una\n**matriz** (los puntos $[x, y]$, una matriz $n \\times 2$); un objeto, un `Dict{String, Any}`. El valor del código\nvuelve con las reglas de `compartir` (con 10 cifras significativas).",
+   "huella": "753daebdf828"
   }
  ],
  "Muestrario/index.html": [

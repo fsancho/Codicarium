@@ -476,7 +476,11 @@ herramientas del autor pueden seguir en Julia (el taller).
         tras otra) y CONTROLES, `deslizador` y `boton` (los cambios que llegan mientras se atiende uno se juntan).
         En el capítulo del ejemplo: el atractor con deslizadores σ y ρ, y un ajuste por mínimos cuadrados con puntos
         que se añaden con el ratón (`ajustar_polinomio`). Sin servidor, un aviso. Pendiente, si hace falta:
-        `julia(…)` desde Python; más controles (casilla, lista); una caché de llamadas.
+        más controles (casilla, lista); una caché de llamadas.
+      - [x] (11-12-2026) `await julia(código, variables)` también desde Python (`md/ejecutor_python.js`: la pide el
+        worker a la página por el mismo puente que JavaScript; las variables, un diccionario pasado por `a_datos`, así
+        que un array de numpy viaja como sus listas; un error de Julia, `ErrorDeJulia`). Ejemplo «Desde Python» en el
+        capítulo «Julia y JavaScript juntos» (la trayectoria de Lorenz, con numpy y matplotlib).
 - [x] (11-12-2026) 3. Python EN EL NAVEGADOR con Pyodide, por defecto (`~~~~ Python live`): `md/ejecutor_python.js`,
       con la misma interfaz que el de JavaScript. Pyodide 314.0.8 (Python 3.14) desde su CDN (`VERSION_PYODIDE`), en un
       worker de TIPO MÓDULO (desde la 314 no admite los clásicos). Variables compartidas entre los bloques de la
