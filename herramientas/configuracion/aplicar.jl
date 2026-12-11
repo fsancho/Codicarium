@@ -5,8 +5,8 @@ PLAN_SISTEMA_JULIA.md, F1: hace lo mismo que aplicar.py)
 Casi todo lee libro.toml al arrancar (el servidor del libro, el paquete, las herramientas), pero algunas cosas tienen que
 estar escritas en ficheros que el navegador carga tal cual, antes de poder leer nada:
 
-  - md/tema.js:  var LIBRO = {titulo, librerias, clave, autor, anio, licencias…, acento, scripts, estilos}: la barra
-                 superior y el pie de licencia de todas las páginas, la carpeta de las librerías (ayuda y bloques
+  - md/tema.js:  var LIBRO = {titulo, librerias, clave, autor, anio, licencias…, acento, web, asistente, lectores,
+                 scripts, estilos}: la barra superior y el pie de licencia de todas las páginas, la carpeta de las librerías (ayuda y bloques
                  ejecutables), el nombre del paquete, el color de acento y los scripts y estilos propios del libro
   - index.html:  el «# título», el subtítulo, el autor (con su enlace) y la afiliación de la portada
   - Mapa/index.html: la línea de licencia de su ventana de ayuda y la del color de acento (el mapa no carga md/tema.js)
@@ -63,7 +63,11 @@ function lineas_esperadas(raiz)
     # ([estilo]: el color de acento; solo colores CSS sencillos, que van tal cual a una hoja de estilo)
     acento, suave = color_css(d("estilo", "acento")), color_css(d("estilo", "acento_suave"))
     !isempty(acento) && isempty(suave) && (suave = "color-mix(in srgb, $acento 30%, white)")
-    opcionales = [k => v for (k, v) in ("acento" => acento, "acento_suave" => suave) if !isempty(v)]
+    # ([web] url y [asistente]: la pregunta que el lector copia para un chat —md/asistente.js— se presenta como la que
+    # manda el servidor del códice, y enlaza los fragmentos a la web publicada)
+    opcionales = [k => v for (k, v) in ("acento" => acento, "acento_suave" => suave, "web" => d("web", "url"),
+                                        "asistente" => d("asistente", "descripcion"), "lectores" => d("asistente", "lectores"))
+                  if !isempty(v)]
     linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *
                   (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") * "};"

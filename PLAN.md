@@ -474,3 +474,17 @@ herramientas del autor pueden seguir en Julia (el taller).
 - [ ] Siguientes fuentes para «Explícame esto» (propuestas el 11-12-2026): (3) los conceptos de la sección en el
       mapa (no solo los que nombra el trozo), (5) el perfil del lector (`[asistente] lectores` ya va; quizá el curso
       que sigue) y (6) una búsqueda mejor para trozos con poca palabra (una fórmula sola).
+- [x] (11-12-2026) «📋 Copiar para un chat», para TODOS los lectores (con modelo, sin él y sin servidor): junto a
+      «Redactar una respuesta» / «Explícamelo» (y solo, si no hay modelo), copia la misma petición que el servidor
+      manda al modelo —instrucciones, contexto del trozo y fragmentos, cada uno con su enlace a la web del códice— en UN
+      texto para pegar en el chat que use el lector (si el navegador no deja copiar, el texto queda a la vista para
+      Ctrl+C). «Explícame esto» sale ahora siempre al seleccionar. Las instrucciones del asistente están en UN sitio,
+      `md/asistente_instrucciones.js` (JSON tras el «=»), que leen el servidor y las páginas (el paquete de prácticas
+      lo lleva); `aplicar.jl` pasa a `window.LIBRO` la web y la presentación del asistente (`[web] url`,
+      `[asistente] descripcion` y `lectores`).
+- [ ] «Llévate el libro a tu chat» (propuesto el 11-12-2026): el capítulo (o el libro) en texto, con sus enlaces, más
+      unas instrucciones (citar, marcar lo de fuera, no resolver ejercicios), para subirlo UNA vez a un proyecto de
+      ChatGPT o Claude, o a NotebookLM, y conversar con él. Una pieza del panel que se rehace con «Poner al día».
+- [ ] Un modelo en el propio navegador (propuesto el 11-12-2026): si Chrome ofrece su modelo local (Gemini Nano, API
+      de prompts) a las páginas, «Explícame esto» lo usaría sin clave ni servidor. Antes: comprobar su estado para
+      páginas web normales y si su calidad en español (fórmulas, código) basta.

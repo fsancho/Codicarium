@@ -125,6 +125,9 @@ function preparar_carpeta(dest)
     for f in ("Project.toml", "Manifest.toml", "llm.toml.ejemplo", "LICENSE", "LICENCIA.md", "libro.toml")   # (libro.toml: lo lee arrancar.jl)
         cp(joinpath(RAIZ, f), joinpath(dest, f))
     end
+    # (las instrucciones del asistente: las lee el servidor, Julia/Servidor/src/asistente.jl; el resto de md/ es de la web)
+    mkpath(joinpath(dest, "md"))
+    cp(joinpath(RAIZ, "md", "asistente_instrucciones.js"), joinpath(dest, "md", "asistente_instrucciones.js"))
 
     # 2. Julia/, sin lo que no es para los alumnos
     n, bytes = 0, 0
