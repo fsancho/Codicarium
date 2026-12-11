@@ -434,8 +434,18 @@ herramientas del autor pueden seguir en Julia (el taller).
   forma de sus prácticas y de su paquete. Julia es el primer caso de ese contrato, no la excepción.
 
 **Fases.**
-- [ ] 1. El sistema consciente del lenguaje, sin añadir ninguno: vallas por lenguaje, rótulos y modo consola,
-      `libro.toml`, que `guardar_resultados` elija el ejecutor (~1 sesión).
+- [x] (11-12-2026) 1. El sistema consciente del lenguaje, sin añadir ninguno. Un solo reconocedor de bloques,
+      `Julia/Servidor/src/bloques.jl` (`bloques_de_pagina`: código, lenguaje, consola, interactivo; sin los que solo se
+      MUESTRAN), que usan `guardar_resultados`, el panel y las cifras del portal (antes, cuatro copias de una expresión
+      que solo veía Julia; `guardar_resultados` contaba también los bloques de muestra de las guías). En la página,
+      markdeep descarta el lenguaje: `markdeep-plus.js` lo deja en la clase `lenguaje-…` y `ejecutable.js` da a cada
+      lenguaje su sesión, su indicador de consola (`julia>`, `>>>`, `>`) y sus rótulos, y a cada uno su EJECUTOR
+      (tabla `EJECUTORES`: hoy, Julia en el servidor, que lo dice en `/api/salud` → `lenguajes` y rechaza los demás).
+      Un bloque sin ejecutor: su código, su resultado guardado si lo hay y un aviso. `guardar_resultados` apunta esos
+      bloques sin resultado (así la página y el panel los emparejan por posición). `libro.toml`: `[codigo]` es el
+      principal y `[codigo.<lenguaje>]` los demás (`lenguajes_codigo`; `aplicar.jl` los escribe en `LIBRO.lenguajes`
+      si hay más de uno); el botón «Código ejecutable» del editor usa el principal. Comprobado: los 796 bloques de los
+      seis repositorios, iguales con el reconocedor nuevo; una página con Julia, Python y JS, con y sin servidor.
 - [ ] 2. JavaScript EN EL NAVEGADOR, sin servidor: sesión aislada por página (iframe o worker), consola capturada,
       valor de la última expresión; funciona también en la web publicada. Un servidor Node solo para npm o ficheros
       (~1 sesión).

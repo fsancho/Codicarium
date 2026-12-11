@@ -376,6 +376,7 @@ let CAP = null;            // la carpeta del capítulo abierto
 let HUELLA = '';           // la del fichero cuando se abrió o se guardó (para no pisar cambios de fuera)
 let GUARDADO = '';         // el texto tal como está en el fichero
 let AYUDAS = {etiquetas: [], referencias: []};
+let LENGUAJE = 'julia';     // el lenguaje principal del códice (libro.toml), el de «Código ejecutable»
 let relojVista = null;
 
 // ── Los capítulos ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -409,7 +410,7 @@ function abrir(carpeta) {
   mensaje('', '');
   texto.disabled = true;
   return api('capitulo?carpeta=' + encodeURIComponent(carpeta)).then(d => {
-    CAP = carpeta; HUELLA = d.huella; GUARDADO = d.texto; AYUDAS = d.ayudas;
+    CAP = carpeta; HUELLA = d.huella; GUARDADO = d.texto; AYUDAS = d.ayudas; LENGUAJE = d.lenguaje || 'julia';
     $('capitulo').value = carpeta;
     history.replaceState(null, '', '/escribir?capitulo=' + encodeURIComponent(carpeta));
     texto.value = d.texto; texto.disabled = false;
@@ -961,7 +962,12 @@ const INSERTAR = {
   cursiva: () => { const s = seleccion() || 'texto'; poner(`*${s}*`, 1, 1 + s.length); },
   enlace: () => { const s = seleccion() || 'texto del enlace'; poner(`[${s}](https://)`, s.length + 3, s.length + 11); },
   formula: () => { const s = seleccion() || 'x^2'; poner(`$${s}$`, 1, 1 + s.length); },
-  codigo: () => { const s = seleccion() || '# tu código de Julia'; enLineaPropia('~~~~ Julia live\n' + s + '\n~~~~', 16, 16 + s.length); },
+  // (en el lenguaje principal del códice, el primero de libro.toml: `~~~~ Julia live`, `~~~~ Python live`…)
+  codigo: () => {
+    const n = {julia: 'Julia', python: 'Python', javascript: 'JS'}[LENGUAJE] || LENGUAJE.charAt(0).toUpperCase() + LENGUAJE.slice(1);
+    const valla = '~~~~ ' + n + ' live\n', s = seleccion() || (LENGUAJE === 'javascript' ? '// ' : '# ') + 'tu código de ' + n;
+    enLineaPropia(valla + s + '\n~~~~', valla.length, valla.length + s.length);
+  },
   margen: () => { const s = 'el texto de la nota'; poner(` ^[${s}]`, 3, 3 + s.length); },
 };
 const sinTrozo = () => MODO === 'pagina' && !TROZO &&

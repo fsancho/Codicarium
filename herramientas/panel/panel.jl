@@ -99,68 +99,12 @@ end
 mas_reciente(ps) = isempty(ps) ? 0.0 : maximum(mtime, ps)
 fecha(t) = t == 0 ? "—" : Dates.format(unix2datetime(t) + (now() - now(UTC)), "dd-mm HH:MM")
 
-# (la misma función que Julia/Servidor/guardar_resultados.jl: así se ven los mismos bloques)
-"""
-Los bloques ejecutables de una página (el texto fuente de markdeep), sin la sangría de su valla:
-una lista de (código, consola, interactivo): consola = true en los bloques `~~~~ Julia live repl`,
-interactivo = true en los `~~~~ Julia live interactivo`.
-"""
-function bloques_ejecutables(texto)
-    lineas = split(replace(texto, "\r\n" => "\n"), '\n')
-    bloques = Tuple{String, Bool, Bool}[]
-    i = 1
-    while i <= length(lineas)
-        # "Julia live", pero también "Julia linenumbers live" (como en markdeep, `live` es una
-        # clase más del bloque y puede ir acompañada de otras)
-        m = match(r"^([ \t]*)(~{3,}|`{3,})[ \t]*julia(?:[ \t]+\w+)*[ \t]+live(?:[ \t]+\w+)*[ \t]*$"i, lineas[i])
-        if m === nothing
-            i += 1
-            continue
-        end
-        sangria = length(m.captures[1])
-        consola = occursin(r"\brepl\b"i, lineas[i])
-        interactivo = occursin(r"\binteractivo\b"i, lineas[i])
-        cuerpo = String[]
-        i += 1
-        while i <= length(lineas) && !occursin(r"^[ \t]*(~{3,}|`{3,})[ \t]*$", lineas[i])
-            l = lineas[i]
-            # quitar la sangría de la valla (si la línea la tiene)
-            push!(cuerpo, length(l) >= sangria && all(isspace, l[1:sangria]) ? l[sangria+1:end] : lstrip(l))
-            i += 1
-        end
-        push!(bloques, (join(rstrip.(cuerpo), '\n'), consola, interactivo))
-        i += 1
-    end
-    return bloques
-end
+# Los bloques ejecutables de una página, de cualquier lenguaje (los mismos que ven la página y guardar_resultados.jl):
+# bloques_de_pagina(texto) → (codigo, lenguaje, consola, interactivo, linea) de cada uno, sin los que solo se MUESTRAN
+include(joinpath(RAIZ, "Julia", "Servidor", "src", "bloques.jl"))
+using .Bloques
 
-# Quita el contenido de los bloques NO ejecutables (p. ej. un ~~~~none que MUESTRA un bloque
-# live de ejemplo, como en la guía del servidor): sus líneas no son bloques de verdad
-function sin_bloques_normales(texto)
-    lineas = split(replace(texto, "\r\n" => "\n"), '\n')
-    quedan = String[]
-    i = 1
-    while i <= length(lineas)
-        m = match(r"^[ \t]*(~{3,}|`{3,})(.*)$", lineas[i])
-        if m !== nothing && !isempty(strip(m.captures[2])) && !occursin(r"\blive\b"i, m.captures[2])
-            valla = m.captures[1]
-            # (como en markdeep, se cierra con una valla del mismo carácter, igual o MÁS larga)
-            cierra(l) = (s = strip(l); !isempty(s) && all(==(valla[1]), s) && length(s) >= length(valla))
-            i += 1
-            while i <= length(lineas) && !cierra(lineas[i])
-                i += 1
-            end
-            i += 1
-            continue
-        end
-        push!(quedan, lineas[i])
-        i += 1
-    end
-    return join(quedan, '\n')
-end
-bloques_de_pagina(texto) = bloques_ejecutables(sin_bloques_normales(texto))
-
-"Las páginas con bloques ejecutables (`~~~~ Julia live`...)."
+"Las páginas con bloques ejecutables (`~~~~ Julia live`, `~~~~ Python live`…)."
 paginas_live() = ficheros(RAIZ, p -> endswith(p, ".html") && !occursin("Cursos", p) &&
                           occursin("live", read(p, String)) && !isempty(bloques_de_pagina(read(p, String))))
 salidas_de(p) = replace(p, r"\.html$" => ".salidas.js")
@@ -182,7 +126,7 @@ function situacion_salidas(p, huellas_cache = Dict{String, String}())
     catch
         return "salidas ilegibles"
     end
-    actuales = [normalizar(c) for (c, _, _) in bloques_de_pagina(pagina)]
+    actuales = [normalizar(b.codigo) for b in bloques_de_pagina(pagina)]
     distintos = length(actuales) != length(guardados) ? max(length(actuales), length(guardados)) :
                 count(k -> actuales[k] != guardados[k], eachindex(actuales))
     distintos > 0 && return "código cambiado en $distintos de $(length(actuales)) bloques"
@@ -832,6 +776,7 @@ function leer_capitulo(carpeta)
     r = herramienta(() -> Editor.leer(RAIZ, carpeta))
     r["ayudas"] = herramienta(() -> Editor.ayudas(RAIZ, r["texto"]))
     r["avisos"] = herramienta(() -> Editor.comprobar(RAIZ, r["texto"]))
+    r["lenguaje"] = first(first(lenguajes_codigo(RAIZ)))     # (el principal: el del botón «Código ejecutable»)
     delete!(BORRADORES, capitulo_rel(carpeta))
     return r
 end

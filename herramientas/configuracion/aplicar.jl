@@ -58,6 +58,7 @@ function lineas_esperadas(raiz)
               "licencia_textos_url" => url_licencia(lic_textos, idioma), "licencia_codigo" => lic_codigo]
     # ([web] scripts y estilos: los scripts y las hojas de estilo propios del libro —en md/libro/—, que tema.js carga en
     # todas las páginas, tras los del sistema; sin ellos, la línea no los lleva)
+    lenguajes = lenguajes_codigo(raiz)
     lista(k) = [string(s) for s in (verdadero(dato(c, "web", k)) ? dato(c, "web", k) : []) if verdadero(s)]
     scripts, estilos = lista("scripts"), lista("estilos")
     # ([estilo]: el color de acento; solo colores CSS sencillos, que van tal cual a una hoja de estilo)
@@ -70,7 +71,11 @@ function lineas_esperadas(raiz)
                   if !isempty(v)]
     linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *
-                  (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") * "};"
+                  (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") *
+                  # (los LENGUAJES del código, solo si hay más de uno: el de cada bloque ejecutable y la carpeta de sus
+                  #  librerías —md/ejecutable.js—; el primero es el principal)
+                  (length(lenguajes) < 2 ? "" : ", lenguajes: {" *
+                      join(["$(replace(l, r"[^a-z0-9]" => "")): '$(js(d["librerias"]))'" for (l, d) in lenguajes], ", ") * "}") * "};"
     # El mapa no carga md/tema.js: su color, en una línea <style> (vacía si el libro usa el del sistema)
     estilo_mapa = "<style id=\"estilo-libro\">" *
                   (isempty(acento) ? "" : "html:root { --acento: $acento; --acento-claro: $suave; --acento-suave: $suave; }") * "</style>"

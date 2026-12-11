@@ -47,6 +47,8 @@ acento = ""
 acento_suave = ""
 
 [codigo]
+# el lenguaje PRINCIPAL del código (el de los bloques `~~~~ Julia live`) y sus carpetas; si el códice usa otro más,
+# una subtabla con las suyas, p. ej. [codigo.python] librerias = "Python/Librerias" (bloques `~~~~ Python live`)
 lenguaje = "julia"
 librerias = "{{librerias}}"
 practicas = "{{practicas}}"

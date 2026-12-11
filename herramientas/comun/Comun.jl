@@ -6,7 +6,7 @@ escriben en Julia y corren en el entorno del SISTEMA, `Julia/Servidor` (no en el
 módulo propio que hace `using ..Comun` (o `using .Comun` tras incluirlo), así el panel puede cargar muchas en su
 proceso sin que choquen sus nombres. Aquí está lo que todas comparten:
 
-  - la configuración del libro (`configuracion_libro`, `dato`, `carpeta_codigo`, `incluidos`, `ficheros_julia`…,
+  - la configuración del libro (`configuracion_libro`, `dato`, `carpeta_codigo`, `lenguajes_codigo`, `incluidos`, `ficheros_julia`…,
     de Julia/Servidor/src/configuracion.jl) y `carpeta_relativa` (la carpeta del código como «Julia/Librerias»);
   - JSON IGUAL que el de las herramientas de Python a las que sustituyen (`leer_json`, `json_texto`): mismo orden de
     las claves, mismos separadores, mismos escapes y mismos números, para que migrar una herramienta no cambie ni un
@@ -25,10 +25,13 @@ for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[
 
 
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "bloques.jl"))   # los bloques ejecutables de una página
+using .Bloques
 include(joinpath(@__DIR__, "entidades_html.jl"))
 include(joinpath(@__DIR__, "reemplazar.jl"))
 
-export RAIZ_SISTEMA, configuracion_libro, dato, carpeta_codigo, carpeta_relativa, incluidos, ficheros_julia,
+export RAIZ_SISTEMA, configuracion_libro, dato, carpeta_codigo, lenguajes_codigo, carpeta_relativa, incluidos, ficheros_julia,
+       bloques_de_pagina, lenguaje_normalizado,
        ruta_libreria, leer_json, json_texto, leer_texto, escribir_texto, casa_comodin, casa_algun_comodin,
        ruta_desde, desescapar_html, objeto, texto_python, verdadero, Objeto, copiar_con_fecha, recorrer, sustituir_con, FIN_TEXTO_PYTHON, lineas_python, codificar_url,
        reemplazar_fichero, titulo_sin_nivel, seccion_avanzada

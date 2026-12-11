@@ -101,6 +101,12 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - `~~~~ Julia live` (o con comillas): botones Ejecutar, Editar y Reiniciar; los bloques de una página comparten
   sesión, en orden. `~~~~ Julia live repl`: como la consola (expresión a expresión). `~~~~ Julia live interactivo`:
   figuras de Plots con plotly (girar, acercar); solo para 3D o figuras densas: pesan en el fichero de salidas.
+- **El lenguaje** es la primera palabra de la valla: `~~~~ Julia live`, `~~~~ Python live`, `~~~~ JS live`. Cada
+  lenguaje tiene su sesión (los bloques de uno no ven lo de otro) y su ejecutor; hoy solo Julia tiene uno (el servidor
+  del códice): un bloque de otro lenguaje se ve con su código, su resultado guardado si lo hay y un aviso. Un códice
+  con más de un lenguaje lo declara en `libro.toml` (`[codigo]` es el principal; `[codigo.python]`, con sus carpetas).
+  Los bloques de una página los reconoce SIEMPRE `Julia/Servidor/src/bloques.jl` (`bloques_de_pagina`), y en la
+  página, `md/markdeep-plus.js` (clase `lenguaje-…`): nunca otra expresión regular propia.
 - Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, en el primer puerto
   libre entre el 8100 y el 8119, que las páginas encuentran solas con `md/servidor.js`; nunca un puerto fijo). Sin
   servidor, cada bloque muestra el resultado guardado en `index.salidas.js`, que genera

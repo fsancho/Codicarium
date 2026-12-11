@@ -44,14 +44,14 @@ areas(v) = v isa AbstractVector ? String[strip(string(x)) for x in v if !isempty
 
 """
 Las cifras del códice, para su ficha: capítulos (unidades del mapa), conceptos, bloques ejecutables (las vallas
-`Julia live` de sus páginas), prácticas (ficheros .jl de la carpeta de prácticas) e imágenes registradas.
+`live` de sus páginas, de cualquier lenguaje), prácticas (ficheros .jl de la carpeta de prácticas) e imágenes registradas.
 """
 function cifras(raiz, mapa)
     bloques = 0
     for u in mapa["unidades"]
         p = joinpath(raiz, "Temas", u["pagina"])
         isfile(p) || continue
-        bloques += count(_ -> true, eachmatch(r"^[ \t]*(?:~{3,}|`{3,})[ \t]*julia(?:[ \t]+\w+)*[ \t]+live\b"mi, read(p, String)))
+        bloques += length(bloques_de_pagina(read(p, String)))
     end
     dir = joinpath(raiz, carpeta_relativa(raiz, "practicas"))
     practicas = isdir(dir) ? count(f -> endswith(f, ".jl"), (f for (_, _, fs) in walkdir(dir) for f in fs)) : 0
