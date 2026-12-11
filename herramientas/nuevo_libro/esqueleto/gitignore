@@ -18,6 +18,8 @@ desktop.ini
 
 # Configuración personal del modelo de lenguaje (contiene la clave): solo se sube la plantilla
 llm.toml
+llm.toml.*
+!llm.toml.ejemplo
 
 # Cachés de Python
 __pycache__/

@@ -29,7 +29,7 @@ using Main.Comun
 using SHA, JSON, Printf
 
 # Lo que NUNCA se guarda: por el nombre y por el contenido (patrones de credenciales conocidos, de confianza alta)
-const NOMBRES_SECRETOS = r"(^|/)(llm\.toml|\.env(\..*)?|id_(rsa|ed25519|ecdsa)|.*\.pem|.*\.p12|.*\.pfx|credentials.*\.json|.*secret.*\.json)$"i
+const NOMBRES_SECRETOS = r"(^|/)(llm\.toml(\.(?!ejemplo$)[^/]+)?|\.env(\..*)?|id_(rsa|ed25519|ecdsa)|.*\.pem|.*\.p12|.*\.pfx|credentials.*\.json|.*secret.*\.json)$"i
 const CONTENIDO_SECRETO = [
     (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "una clave privada"),
     (r"\bsk-[A-Za-z0-9_-]{20,}", "una clave de API («sk-…»)"),

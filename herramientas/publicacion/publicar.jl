@@ -69,7 +69,7 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     # 1. Lo que se publica: lo que está en git, menos lo excluido
     ficheros = [f for f in split(git(raiz, "ls-files", "-z"), '\0') if !isempty(f)]
     publica = [String(f) for f in ficheros if !excluido(f) && isfile(joinpath(raiz, f))]
-    any(f -> basename(f) == "llm.toml", publica) &&
+    any(f -> occursin(r"^llm\.toml(\.(?!ejemplo$).+)?$", basename(f)), publica) &&   # (también sus copias, llm.toml.anterior…)
         throw(Alto("ALTO: se iba a publicar un llm.toml (con la clave del modelo de lenguaje). No se ha copiado nada."))
 
     # Cambios sin commit en lo que se publica (se copia lo que hay en disco, que puede no ser lo del repositorio)
