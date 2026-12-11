@@ -294,8 +294,8 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       cuando la forma es el nombre de los dos conceptos).
 - [ ] Parecidos de NOMBRE DISTINTO: la búsqueda solo empareja nombres o alias iguales; que un modelo (o incrustaciones)
       proponga también parejas que se llaman distinto («medida invariante» / «distribución estacionaria» sin alias común).
-- [ ] NetLogo no está en la lista de «Mis códices» de este ordenador: sus conceptos se leen de su web (se añade con
-      «Añadir un códice que ya tengo»). La página tarda unos 5 s en cargar (lee los mapas de todos los códices).
+- [ ] La página «Conceptos comunes» tarda unos 5 s en cargar (lee los mapas de todos los códices). (NetLogo, que el
+      10-12 faltaba en «Mis códices» de este ordenador, ya está: comprobado el 11-12-2026.)
 - [x] (10-12-2026) USAR el mapa común (decidido con el autor: primero 1 y 2):
       1. En cada códice, «En otros códices» en la ficha de cada concepto del mapa (y «También en: …» en la ficha
          flotante): el mismo concepto en otros códices y los relacionados, con enlace a su sección y a buscarlo en el
