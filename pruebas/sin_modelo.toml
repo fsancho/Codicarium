@@ -1,0 +1,2 @@
+# Configuración del modelo para PRUEBAS: vacía, sin dirección. El servidor del códice arranca SIN asistente, como el de
+# un lector que no ha configurado su modelo. Uso: CODICE_LLM_CONFIG=pruebas/sin_modelo.toml al arrancar el servidor.

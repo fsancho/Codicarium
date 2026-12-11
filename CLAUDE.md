@@ -13,7 +13,9 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
   (`herramientas/nuevo_libro/sistema_libro.jl`; en el esqueleto de un libro nuevo, el hueco `{{sistema}}`).
 - **Qué es sistema**: lo que lista `sistema.toml` (incluir menos excluir). Es lo que se propaga a los libros con
   `actualizar_sistema.jl`. El resto de la raíz es de este repositorio y no viaja: `README.md`, `CLAUDE.md`, `PLAN.md`,
-  `diseno/`, la APLICACIÓN Scriptorium (`biblioteca/` y sus lanzadores `scriptorium.bat` y `scriptorium.sh`: la puerta de entrada del
+  `diseno/`, las skills de Claude Code (`.claude/skills/`: `propagar-y-publicar`, `probar-en-navegador`; se ponen al
+  día cuando cambia el procedimiento que describen), sus herramientas de prueba (`pruebas/`: Chrome sin ventana y un
+  modelo de lenguaje falso), la APLICACIÓN Scriptorium (`biblioteca/` y sus lanzadores `scriptorium.bat` y `scriptorium.sh`: la puerta de entrada del
   autor, que crea y abre libros; este repositorio es lo que se instala), el PORTAL de libros (`portal/`: la lista de
   fichas, el generador de su web estática y el registro de los conceptos comunes a los códices, que se revisa en
   la página «Conceptos comunes» del Scriptorium) y el LIBRO DE EJEMPLO (`libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`,

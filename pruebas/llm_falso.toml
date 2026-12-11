@@ -1,0 +1,5 @@
+# Configuración del modelo para PRUEBAS: apunta al modelo falso (pruebas/modelo_falso.jl). No lleva ninguna clave real.
+# Uso: CODICE_LLM_CONFIG=pruebas/llm_falso.toml al arrancar el servidor del códice.
+url = "http://127.0.0.1:18778/v1"
+clave = "falsa"
+modelo = "modelo-eco"
