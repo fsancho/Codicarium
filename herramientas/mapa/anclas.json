@@ -61,6 +61,21 @@
   },
   {
    "nivel": 2,
+   "texto": "De JavaScript a Julia",
+   "ancla": "de_javascript_julia"
+  },
+  {
+   "nivel": 3,
+   "texto": "El atractor, con deslizadores",
+   "ancla": "de_javascript_julia/el_atractor_con_deslizadores"
+  },
+  {
+   "nivel": 3,
+   "texto": "Un ajuste con el ratón",
+   "ancla": "de_javascript_julia/un_ajuste_con_el_rat%C3%B3n"
+  },
+  {
+   "nivel": 2,
    "texto": "Cómo se comparten los datos",
    "ancla": "c%C3%B3mo_se_comparten_los_datos"
   }

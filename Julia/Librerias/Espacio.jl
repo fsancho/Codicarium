@@ -48,3 +48,19 @@ Los valores `z = f(x, y)` en la rejilla `xs × ys`: `(x = xs, y = ys, z = Z)`, c
 (una fila por cada `y`).
 """
 malla(f, xs, ys) = (x = collect(xs), y = collect(ys), z = [f(x, y) for y in ys, x in xs])
+
+"""
+    ajustar_polinomio(puntos, grado) -> Vector{Float64}
+
+Los coeficientes `[a₀, a₁, …, a_grado]` del polinomio `a₀ + a₁x + … + a_grado xᵍʳᵃᵈᵒ` que mejor se ajusta a los
+`puntos` (una matriz n×2, una fila `[x y]` por punto) por MÍNIMOS CUADRADOS: la fila de cada punto en `A` es
+`[1 x x² … xᵍʳᵃᵈᵒ]` y se busca el `a` que hace `A a` lo más parecido posible a `y`. Es la solución de las
+ECUACIONES NORMALES, `(AᵀA) a = Aᵀy`; un `λ` diminuto en la diagonal las mantiene resolubles aunque haya menos
+puntos que coeficientes, o puntos con la misma `x` (entonces, de todas las soluciones, una de coeficientes pequeños).
+"""
+function ajustar_polinomio(puntos::AbstractMatrix, grado::Integer; λ = 1e-9)
+    x, y = puntos[:, 1], puntos[:, 2]
+    A = [xi^k for xi in x, k in 0:grado]
+    regularizacion = [i == j ? λ : 0.0 for i in 0:grado, j in 0:grado]
+    return (A' * A + regularizacion) \ (A' * y)
+end

@@ -4,7 +4,8 @@
 Cada lenguaje, en lo suyo: **Julia calcula** (una trayectoria, una superficie) y **JavaScript dibuja**, en el navegador,
 una escena en 3D con WebGL y [three.js](https://threejs.org) que se gira con el ratón. Los une una pizarra de la página:
 un bloque de Julia deja sus datos con `compartir(nombre, valor)` y un bloque de JavaScript posterior los lee en
-`compartido.nombre`.
+`compartido.nombre`. Y al revés: un bloque de JavaScript puede pedir a Julia que calcule, con `julia(código,
+variables)`, cada vez que el lector mueve un deslizador o pulsa en el dibujo ([De JavaScript a Julia](#de_javascript_julia)).
 
 !!!note: También sin servidor
     Lo que comparte un bloque de Julia se guarda con su resultado. Sin el servidor del códice, el bloque de JavaScript
@@ -140,6 +141,122 @@ Promise.all([
 })
 ~~~~
 
+## De JavaScript a Julia
+
+El camino de vuelta: `julia(código, variables)`, en un bloque de JavaScript, pide a la sesión de Julia de la página
+que ejecute el código, con las `variables` (un objeto, `{nombre: valor}`) ya definidas, y da una promesa con su valor
+como datos. Si faltan los bloques de Julia anteriores (los que cargan la librería), la página los ejecuta antes. Con
+`deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`, el bloque pone controles sobre
+su lienzo: así se hace una pequeña aplicación en la que **JavaScript atiende al lector y dibuja, y Julia calcula**.
+
+!!!warn: Necesita el servidor del códice
+    `julia(…)` calcula en el servidor del códice: en la web publicada no lo hay. Sin él, el atractor se dibuja con los
+    datos guardados, pero al mover un deslizador aparece el aviso; y el ajuste no se calcula.
+
+### El atractor, con deslizadores
+
+El mismo atractor, ahora con $\sigma$ y $\rho$ en dos deslizadores: al moverlos, JavaScript pide a Julia la
+trayectoria nueva y la vuelve a dibujar. Mientras Julia calcula, los cambios que llegan se juntan en uno: el dibujo
+acaba siempre con los últimos valores.
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const c = lienzo(520, 400);
+  const render = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const escena = new THREE.Scene();
+  escena.background = new THREE.Color(0xf4f1ea);
+  const camara = new THREE.PerspectiveCamera(45, 520 / 400, 0.1, 1000);
+  camara.up.set(0, 0, 1);
+  camara.position.set(0, -80, 20);
+  const geometria = new THREE.BufferGeometry();
+  escena.add(new THREE.Line(geometria, new THREE.LineBasicMaterial({vertexColors: true})));
+
+  function dibujar(puntos) {                         // [[x, y, z], …], centrada en el origen
+    const posiciones = [], colores = [], color = new THREE.Color();
+    puntos.forEach(([x, y, z], i) => {
+      posiciones.push(x, y, z);
+      color.setHSL(0.62 * (1 - i / puntos.length), 0.75, 0.45);
+      colores.push(color.r, color.g, color.b);
+    });
+    geometria.setAttribute('position', new THREE.Float32BufferAttribute(posiciones, 3));
+    geometria.setAttribute('color', new THREE.Float32BufferAttribute(colores, 3));
+    geometria.center();
+  }
+  dibujar(compartido.lorenz);                        // al empezar, la que calculó Julia arriba
+
+  // Los deslizadores: cada cambio, una trayectoria nueva calculada por Julia
+  let σ = 10, ρ = 28;
+  const recalcular = () => julia('lorenz(σ = σ, ρ = ρ, pasos = 8000)', {σ, ρ}).then(dibujar);
+  deslizador('σ', {min: 1, max: 20, valor: σ, paso: 0.5}, v => { σ = v; return recalcular(); });
+  deslizador('ρ', {min: 1, max: 60, valor: ρ, paso: 0.5}, v => { ρ = v; return recalcular(); });
+
+  const controles = new OrbitControls(camara, c);
+  controles.enableDamping = true;
+  controles.autoRotate = true;
+  render.setAnimationLoop(() => { controles.update(); render.render(escena, camara); });
+})
+~~~~
+
+### Un ajuste con el ratón
+
+Cada pulsación en el lienzo añade un punto; JavaScript los manda a Julia, que busca el polinomio del grado elegido
+más cercano a ellos por **mínimos cuadrados** (`ajustar_polinomio`, en la librería, busca el $a$ que hace $A\,a$ lo más
+parecido posible a $y$: resuelve las ecuaciones normales, $A^T\!A\,a = A^T y$), y dibuja la curva con los coeficientes que vuelven. Los puntos llegan a Julia como una
+matriz $n \times 2$, una fila por punto.
+
+~~~~ JS live
+const c = lienzo(520, 320), g = c.getContext('2d');
+const puntos = [[-0.8, -0.5], [-0.4, 0.3], [0, 0.1], [0.4, 0.5], [0.8, -0.2]];   // [x, y], entre -1 y 1
+let grado = 3, coeficientes = null, aviso = '';
+
+const enPantalla = ([x, y]) => [(x + 1) / 2 * c.width, (1 - y) / 2 * c.height];
+const polinomio = x => coeficientes.reduceRight((s, a) => s * x + a, 0);         // (Horner)
+
+function dibujar() {
+  g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = '#ccc'; g.beginPath();
+  g.moveTo(0, c.height / 2); g.lineTo(c.width, c.height / 2);
+  g.moveTo(c.width / 2, 0); g.lineTo(c.width / 2, c.height); g.stroke();
+  if (coeficientes) {
+    g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const x = -1 + i / 100, [px, py] = enPantalla([x, polinomio(x)]);
+      i ? g.lineTo(px, py) : g.moveTo(px, py);
+    }
+    g.stroke(); g.lineWidth = 1;
+  }
+  g.fillStyle = '#1d3a5f';
+  puntos.forEach(p => { const [px, py] = enPantalla(p); g.beginPath(); g.arc(px, py, 4, 0, 2 * Math.PI); g.fill(); });
+  g.fillStyle = '#555'; g.font = '13px sans-serif';
+  g.fillText(aviso || (puntos.length + ' puntos · grado ' + grado), 10, 20);
+}
+
+function ajustar() {
+  if (puntos.length < 2) { coeficientes = null; dibujar(); return; }
+  return julia('ajustar_polinomio(puntos, grado)', {puntos, grado})
+    .then(a => { coeficientes = a; aviso = ''; dibujar(); })
+    .catch(e => { aviso = /servidor/.test(e.message) ? 'Sin el servidor del códice, Julia no puede ajustar'
+                                                      : e.message.split('\n')[0]; dibujar(); });
+}
+
+c.addEventListener('pointerdown', e => {
+  puntos.push([e.offsetX / c.clientWidth * 2 - 1, 1 - e.offsetY / c.clientHeight * 2]);
+  ajustar();
+});
+deslizador('grado', {min: 1, max: 9, valor: grado, paso: 1}, v => { grado = v; return ajustar(); });
+boton('Borrar los puntos', () => { puntos.length = 0; ajustar(); });
+dibujar();
+ajustar();
+'pulsa en el lienzo para añadir puntos'
+~~~~
+
+!!!ejercicio:# Demasiado grado
+    Con siete u ocho puntos, sube el grado hasta 9: la curva pasa por todos los puntos, pero oscila con violencia
+    entre ellos. ¿Qué grado describe mejor la nube de puntos, si se añade uno nuevo?
+
 ## Cómo se comparten los datos
 
 `compartir(nombre, valor)` convierte el valor en datos que cualquier lenguaje entiende:
@@ -153,3 +270,8 @@ Promise.all([
 Cada nombre guarda lo último que se compartió con él. Lo leen los bloques de JavaScript (`compartido.nombre`) y los de
 Python (`compartido["nombre"]`), que también pueden compartir lo suyo. Hasta dos millones de números por bloque: más
 allá, mejor reducir los datos en Julia antes de compartirlos (el resultado guardado viaja con la página).
+
+Al revés, las variables de `julia(código, variables)` llegan a Julia con su tipo: una lista de enteros, un
+`Vector{Int}`; de números, un `Vector{Float64}`; una lista de filas de números de la misma longitud, una
+**matriz** (los puntos $[x, y]$, una matriz $n \times 2$); un objeto, un `Dict{String, Any}`. El valor del código
+vuelve con las reglas de `compartir` (con 10 cifras significativas).

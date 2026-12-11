@@ -470,8 +470,13 @@ herramientas del autor pueden seguir en Julia (el taller).
       servidor, JavaScript dibuja lo que Julia calculó. Capítulo nuevo del ejemplo, «Julia y JavaScript juntos»
       (Parte II · Cálculo y dibujo; librería `Espacio.jl`: `rk4`, `lorenz`, `malla`): el atractor de Lorenz y una
       superficie con three.js.
-      - [ ] El camino opuesto, JavaScript → Julia: interfaces interactivos (deslizadores, clics en el lienzo) que
-        recalculan en Julia. Hablado con el autor el 11-12-2026; para otros códices.
+      - [x] (11-12-2026) El camino opuesto, JavaScript → Julia: `julia(código, variables)` en un bloque de JavaScript
+        (la página hace `/api/ejecutar` con `datos: true` y `variables`: el servidor define las variables en la sesión,
+        `de_datos`, y devuelve el valor con `a_datos`; antes, los bloques de Julia anteriores que falten; una llamada
+        tras otra) y CONTROLES, `deslizador` y `boton` (los cambios que llegan mientras se atiende uno se juntan).
+        En el capítulo del ejemplo: el atractor con deslizadores σ y ρ, y un ajuste por mínimos cuadrados con puntos
+        que se añaden con el ratón (`ajustar_polinomio`). Sin servidor, un aviso. Pendiente, si hace falta:
+        `julia(…)` desde Python; más controles (casilla, lista); una caché de llamadas.
 - [x] (11-12-2026) 3. Python EN EL NAVEGADOR con Pyodide, por defecto (`~~~~ Python live`): `md/ejecutor_python.js`,
       con la misma interfaz que el de JavaScript. Pyodide 314.0.8 (Python 3.14) desde su CDN (`VERSION_PYODIDE`), en un
       worker de TIPO MÓDULO (desde la 314 no admite los clásicos). Variables compartidas entre los bloques de la

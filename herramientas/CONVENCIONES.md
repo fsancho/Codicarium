@@ -122,7 +122,13 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   de FILAS; los `NaN`, como `null`; un `struct`, sus campos; hasta 2 millones de números). Lo que comparte un bloque
   de Julia se GUARDA con su resultado en `index.salidas.js`: sin servidor (la web publicada), los bloques de
   JavaScript dibujan con los datos guardados. Así, Julia calcula y JavaScript dibuja (el capítulo «Julia y
-  JavaScript juntos» del códice de ejemplo, con three.js).
+  JavaScript juntos» del códice de ejemplo, con three.js). Y AL REVÉS: un bloque de JavaScript llama a la sesión de
+  Julia de la página con `julia(código, variables)` (una promesa con el valor como datos; las variables llegan con
+  su tipo: una lista de filas iguales de números, una matriz), y pone CONTROLES sobre su lienzo,
+  `deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`: pequeñas aplicaciones en
+  las que JavaScript atiende al lector y Julia calcula. Antes, la página ejecuta los bloques de Julia anteriores que
+  falten. NECESITA EL SERVIDOR: en la web publicada, la promesa se rechaza con un aviso (el bloque debe verse bien
+  sin él: lo inicial, con lo compartido y guardado).
 - Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, en el primer puerto
   libre entre el 8100 y el 8119, que las páginas encuentran solas con `md/servidor.js`; nunca un puerto fijo). Sin
   servidor, cada bloque muestra el resultado guardado en `index.salidas.js`, que genera
