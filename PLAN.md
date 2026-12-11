@@ -458,6 +458,11 @@ herramientas del autor pueden seguir en Julia (el taller).
       códice con `cargar("x.js")` (`[codigo.javascript] librerias`, o `Javascript/Librerias`). Sin `await` de primer
       nivel. Probado sin servidor y junto a bloques de Julia con él. Pendiente, si un códice lo pide: un servidor Node
       para npm o ficheros.
+      (11-12-2026) LIENZO VIVO: `lienzo(ancho, alto)` da al bloque un OffscreenCanvas enlazado (transferControlToOffscreen)
+      a un canvas bajo él: animaciones (requestAnimationFrame, setInterval: de la ejecución que las empezó; al volver a
+      ejecutar el bloque se paran), WebGL (three.js r170, con `import("…/+esm")`) y los eventos que el bloque escucha
+      (ratón, rueda, teclado: el OffscreenCanvas se hace pasar por un elemento; OrbitControls funciona). De paso: el
+      `import(…)` dinámico como última expresión (se espera la promesa) y la línea de los errores, siempre la del bloque.
 - [x] (11-12-2026) 3. Python EN EL NAVEGADOR con Pyodide, por defecto (`~~~~ Python live`): `md/ejecutor_python.js`,
       con la misma interfaz que el de JavaScript. Pyodide 314.0.8 (Python 3.14) desde su CDN (`VERSION_PYODIDE`), en un
       worker de TIPO MÓDULO (desde la 314 no admite los clásicos). Variables compartidas entre los bloques de la

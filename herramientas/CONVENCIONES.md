@@ -104,7 +104,9 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - **El lenguaje** es la primera palabra de la valla: `~~~~ Julia live`, `~~~~ Python live`, `~~~~ JS live`. Cada
   lenguaje tiene su sesión (los bloques de uno no ven lo de otro) y su ejecutor: Julia, el servidor del códice;
   JavaScript, el propio navegador (`md/ejecutor_javascript.js`: funciona también sin servidor y en la web publicada;
-  sus librerías se cargan con `cargar("x.js")`, sus figuras son un `OffscreenCanvas` o `figura(svg)`, y las
+  sus librerías se cargan con `cargar("x.js")` y los módulos ES con `import("url").then(…)`; sus figuras son un
+  `OffscreenCanvas` o `figura(svg)`, o un LIENZO VIVO, `lienzo(ancho, alto)`, que se ve al momento bajo el bloque
+  (animaciones, WebGL con three.js, eventos del ratón y el teclado); y las
   declaraciones `let`/`const`/`class` de primer nivel se pueden redefinir, como en la consola del navegador); Python,
   también el navegador, con Pyodide (`md/ejecutor_python.js`: como un cuaderno de Jupyter; los paquetes se cargan
   solos al importarlos, los de Pyodide —numpy, pandas, scipy, scikit-learn, statsmodels, networkx, matplotlib…— y
