@@ -10,6 +10,10 @@
    "titulo": "Parte I · Números"
   },
   {
+   "id": "parte_ii_cal",
+   "titulo": "Parte II · Cálculo y dibujo"
+  },
+  {
    "id": "apendices",
    "titulo": "Apéndices"
   }
@@ -32,11 +36,19 @@
    "pagina": "Segundo_Capitulo/index.html"
   },
   {
+   "id": "julia_y_javascript",
+   "titulo": "Julia y JavaScript juntos",
+   "bloque": "parte_ii_cal",
+   "numero": "3",
+   "orden": 2,
+   "pagina": "Julia_y_JavaScript/index.html"
+  },
+  {
    "id": "muestrario",
    "titulo": "Muestrario",
    "bloque": "apendices",
    "numero": "A",
-   "orden": 2,
+   "orden": 3,
    "pagina": "Muestrario/index.html"
   }
  ],

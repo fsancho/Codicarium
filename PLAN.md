@@ -463,6 +463,15 @@ herramientas del autor pueden seguir en Julia (el taller).
       ejecutar el bloque se paran), WebGL (three.js r170, con `import("…/+esm")`) y los eventos que el bloque escucha
       (ratón, rueda, teclado: el OffscreenCanvas se hace pasar por un elemento; OrbitControls funciona). De paso: el
       `import(…)` dinámico como última expresión (se espera la promesa) y la línea de los errores, siempre la del bloque.
+      (11-12-2026) DATOS ENTRE LENGUAJES: `compartir(nombre, valor)` (Julia en el servidor, `Ejecutor.compartir`, que lo
+      pasa a datos JSON: matrices como filas, NaN como null, structs por sus campos, máx. 2 millones de números; Python y
+      JavaScript en sus workers) y `compartido` en los demás. La página guarda una pizarra (`compartido` de
+      `ejecutable.js`), sembrada con lo que comparten los resultados guardados de Julia cuyo código no ha cambiado: sin
+      servidor, JavaScript dibuja lo que Julia calculó. Capítulo nuevo del ejemplo, «Julia y JavaScript juntos»
+      (Parte II · Cálculo y dibujo; librería `Espacio.jl`: `rk4`, `lorenz`, `malla`): el atractor de Lorenz y una
+      superficie con three.js.
+      - [ ] El camino opuesto, JavaScript → Julia: interfaces interactivos (deslizadores, clics en el lienzo) que
+        recalculan en Julia. Hablado con el autor el 11-12-2026; para otros códices.
 - [x] (11-12-2026) 3. Python EN EL NAVEGADOR con Pyodide, por defecto (`~~~~ Python live`): `md/ejecutor_python.js`,
       con la misma interfaz que el de JavaScript. Pyodide 314.0.8 (Python 3.14) desde su CDN (`VERSION_PYODIDE`), en un
       worker de TIPO MÓDULO (desde la 314 no admite los clásicos). Variables compartidas entre los bloques de la

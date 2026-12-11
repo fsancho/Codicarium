@@ -116,6 +116,13 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   con más de un lenguaje lo declara en `libro.toml` (`[codigo]` es el principal; `[codigo.python]`, con sus carpetas).
   Los bloques de una página los reconoce SIEMPRE `Julia/Servidor/src/bloques.jl` (`bloques_de_pagina`), y en la
   página, `md/markdeep-plus.js` (clase `lenguaje-…`): nunca otra expresión regular propia.
+- **Datos entre lenguajes**: un bloque deja un dato para los de otro lenguaje con `compartir(nombre, valor)` (Julia y
+  Python; en JavaScript, `compartir("nombre", valor)`), y los demás lo leen en `compartido.nombre` (JavaScript) o
+  `compartido["nombre"]` (Python). Viaja como datos (números, cadenas, listas, diccionarios; una matriz, como lista
+  de FILAS; los `NaN`, como `null`; un `struct`, sus campos; hasta 2 millones de números). Lo que comparte un bloque
+  de Julia se GUARDA con su resultado en `index.salidas.js`: sin servidor (la web publicada), los bloques de
+  JavaScript dibujan con los datos guardados. Así, Julia calcula y JavaScript dibuja (el capítulo «Julia y
+  JavaScript juntos» del códice de ejemplo, con three.js).
 - Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, en el primer puerto
   libre entre el 8100 y el 8119, que las páginas encuentran solas con `md/servidor.js`; nunca un puerto fijo). Sin
   servidor, cada bloque muestra el resultado guardado en `index.salidas.js`, que genera

@@ -1,0 +1,38 @@
+{
+ "pagina": "Primer_Capitulo/index.html",
+ "unidad": "primer_capitulo",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Primer capítulo",
+   "huella": "1e93fe1a43eb",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "una_definici%C3%B3n": {
+   "titulo": "Una definición",
+   "huella": "b03028a749ff",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "primer_capitulo.suma"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "un_bloque_ejecutable": {
+   "titulo": "Un bloque ejecutable",
+   "huella": "323cd94024bb",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

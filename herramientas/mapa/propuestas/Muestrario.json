@@ -1,0 +1,106 @@
+{
+ "pagina": "Muestrario/index.html",
+ "unidad": "muestrario",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Muestrario",
+   "huella": "9505d03c696f",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "texto": {
+   "titulo": "Texto",
+   "huella": "f8a3ac7b6fa4",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "texto/listas_y_tablas": {
+   "titulo": "Listas y tablas",
+   "huella": "ba82a2ed39b6",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "bloques": {
+   "titulo": "Bloques",
+   "huella": "3cf5b908f89d",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "c%C3%B3digo": {
+   "titulo": "Código",
+   "huella": "c54fb84003aa",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "figuras_y_diagramas": {
+   "titulo": "Figuras y diagramas",
+   "huella": "925cfbbe8fd7",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "pesta%C3%B1as": {
+   "titulo": "Pestañas",
+   "huella": "9328f9783978",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "notas_al_margen": {
+   "titulo": "Notas al margen",
+   "huella": "e8cc54fef27c",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "una_secci%C3%B3n_avanzada": {
+   "titulo": "Una sección avanzada",
+   "huella": "70a4acdfb7b1",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "citas": {
+   "titulo": "Citas",
+   "huella": "dbe75e78625f",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

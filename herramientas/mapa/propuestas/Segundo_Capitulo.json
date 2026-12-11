@@ -1,0 +1,40 @@
+{
+ "pagina": "Segundo_Capitulo/index.html",
+ "unidad": "segundo_capitulo",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Medias",
+   "huella": "f7d9628befc0",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_media": {
+   "titulo": "La media",
+   "huella": "59943c880432",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "segundo_capitulo.media"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "un_ejercicio": {
+   "titulo": "Un ejercicio",
+   "huella": "a65fafb369f4",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "segundo_capitulo.mediana"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

@@ -9,7 +9,7 @@
  },
  "edicion": "2026",
  "web": "",
- "generado": "2026-12-01",
+ "generado": "2026-12-11",
  "idioma": "es",
  "portal": {
   "area": [],
@@ -17,9 +17,9 @@
   "portada": ""
  },
  "cifras": {
-  "capitulos": 3,
+  "capitulos": 4,
   "conceptos": 3,
-  "bloques_ejecutables": 4,
+  "bloques_ejecutables": 14,
   "practicas": 2,
   "imagenes": 1
  },
@@ -27,6 +27,10 @@
   {
    "id": "parte_i_nume",
    "titulo": "Parte I · Números"
+  },
+  {
+   "id": "parte_ii_cal",
+   "titulo": "Parte II · Cálculo y dibujo"
   },
   {
    "id": "apendices",
@@ -49,6 +53,14 @@
    "numero": "2",
    "pagina": "Temas/Segundo_Capitulo/index.html",
    "descripcion": "La media, que se apoya en la suma"
+  },
+  {
+   "id": "julia_y_javascript",
+   "titulo": "Julia y JavaScript juntos",
+   "bloque": "parte_ii_cal",
+   "numero": "3",
+   "pagina": "Temas/Julia_y_JavaScript/index.html",
+   "descripcion": "Julia calcula y JavaScript dibuja en 3D: el atractor de Lorenz y una superficie, con three.js"
   },
   {
    "id": "muestrario",

@@ -1,0 +1,46 @@
+{
+ "pagina": "Julia_y_JavaScript/index.html",
+ "unidad": "julia_y_javascript",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Julia y JavaScript juntos",
+   "huella": "0eb3dd30a9a9",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_atractor_de_lorenz": {
+   "titulo": "El atractor de Lorenz",
+   "huella": "a311d55324cc",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "una_superficie": {
+   "titulo": "Una superficie",
+   "huella": "85b801c7f90d",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "c%C3%B3mo_se_comparten_los_datos": {
+   "titulo": "Cómo se comparten los datos",
+   "huella": "71f510e0928e",
+   "estado": "aceptada",
+   "fecha": "2026-12-11 18:26",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

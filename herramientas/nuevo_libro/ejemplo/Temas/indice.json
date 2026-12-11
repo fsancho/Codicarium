@@ -19,6 +19,17 @@
    ]
   },
   {
+   "titulo": "Parte II · Cálculo y dibujo",
+   "capitulos": [
+    {
+     "carpeta": "Julia_y_JavaScript",
+     "titulo": "Julia y JavaScript juntos",
+     "descripcion": "Julia calcula y JavaScript dibuja en 3D: el atractor de Lorenz y una superficie, con three.js",
+     "numerado": true
+    }
+   ]
+  },
+  {
    "titulo": "Apéndices",
    "capitulos": [
     {

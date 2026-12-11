@@ -43,6 +43,28 @@
    "ancla": "referencias"
   }
  ],
+ "Julia_y_JavaScript/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Julia y JavaScript juntos",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "El atractor de Lorenz",
+   "ancla": "el_atractor_de_lorenz"
+  },
+  {
+   "nivel": 2,
+   "texto": "Una superficie",
+   "ancla": "una_superficie"
+  },
+  {
+   "nivel": 2,
+   "texto": "Cómo se comparten los datos",
+   "ancla": "c%C3%B3mo_se_comparten_los_datos"
+  }
+ ],
  "Muestrario/index.html": [
   {
    "nivel": 1,
