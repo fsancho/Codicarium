@@ -27,13 +27,13 @@ edicion = "2026"
 
 [web]
 # dónde se publica el libro (el paquete de prácticas abre esta web al arrancar el servidor)
-url = ""
+url = "https://codicarium.eu/tutorial/"
 # webs a las que el servidor del libro permite ejecutar código (además de él mismo)
 origenes = []
 # lo que NO se publica, además de lo que nunca se publica (herramientas, notas de trabajo, entorno…): comodines desde la raíz
 # (en el repositorio del sistema: lo que es del repositorio y no del códice de ejemplo —el portal, el Scriptorium,
 # las pruebas, el diseño y sus documentos—; las herramientas que leen las páginas del códice también lo saltan)
-excluir = ["portal/*", "biblioteca/*", "pruebas/*", "diseno/*", "README.md", "CLAUDE.md", "PLAN.md", "scriptorium.bat", "scriptorium.sh"]
+excluir = [".github/*", ".claude/*", ".gitattributes", "portal/*", "biblioteca/*", "pruebas/*", "diseno/*", "README.md", "CLAUDE.md", "PLAN.md", "scriptorium.bat", "scriptorium.sh"]
 
 [codigo]
 lenguaje = "julia"

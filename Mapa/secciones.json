@@ -888,8 +888,8 @@
    "ancla": "antes_de_publicar",
    "titulo": "Antes de publicar",
    "nivel": 2,
-   "cuerpo": "El primer paso de la página es una **lista previa**: que todo esté al día (nada desfasado en Estado, la cola de\nRevisiones vacía), que la web esté configurada (`[web] url` en `libro.toml`, la dirección donde se publicará) y que\nel paquete de prácticas esté hecho. Lo que no está bien, lo dice, con su enlace para arreglarlo. Lo que se va a\npublicar desfasado es un aviso, no un bloqueo: el autor decide.\n\n![Figura [fig-lista-previa]: La lista previa de este códice, que aún no tiene web: lo que está bien, en verde; lo que\nfalta, en rojo, cada cosa con su enlace o su botón para arreglarla.](img/panel_publicar.png)",
-   "huella": "1c6904167bde"
+   "cuerpo": "El primer paso de la página es una **lista previa**: que todo esté al día (nada desfasado en Estado, la cola de\nRevisiones vacía), que la web esté configurada (`[web] url` en `libro.toml`, la dirección donde se publicará) y que\nel paquete de prácticas esté hecho. Lo que no está bien, lo dice, con su enlace para arreglarlo. Lo que se va a\npublicar desfasado es un aviso, no un bloqueo: el autor decide.\n\n![Figura [fig-lista-previa]: La lista previa de este códice cuando aún no tenía web: lo que está bien, en verde; lo que\nfalta, en rojo, cada cosa con su enlace o su botón para arreglarla.](img/panel_publicar.png)",
+   "huella": "73f926f8567b"
   },
   {
    "ancla": "guardar_en_el_repositorio",

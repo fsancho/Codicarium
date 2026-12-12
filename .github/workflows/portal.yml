@@ -1,12 +1,17 @@
 # El PORTAL DE LIBROS en GitHub Pages (PLAN.md §3, fase 4): genera portal/web/ con portal/generar.jl (lee las fichas
 # libro.json de los libros de portal/libros.toml) y lo publica. Se rehace al cambiar la lista o el generador y, cada día,
 # para recoger las fichas que los libros hayan vuelto a publicar. También a mano (Actions → Portal → Run workflow).
+# Con el portal va el TUTORIAL, el códice de ejemplo de este repositorio («Cómo se hace un códice»), en
+# codicarium.eu/tutorial/ ([web] url de libro.toml): su web es la que prepara publicar.jl, como la de cualquier códice
+# (con su paquete de prácticas), y se rehace al cambiar el códice o lo que lleva su web.
 name: Portal
 
 on:
   push:
     branches: [main]
-    paths: ["portal/**", "sistema.toml", ".github/workflows/portal.yml"]
+    paths: ["portal/**", "sistema.toml", ".github/workflows/portal.yml",
+            "index.html", "libro.toml", "libro.js", "libro.json", "LICENCIA.md", "empaquetar.jl", "Project.toml", "Manifest.toml",
+            "Temas/**", "Mapa/**", "Cursos/**", "Julia/**", "md/**", "img/**", "Bibliografia/**", "herramientas/publicacion/**"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -33,6 +38,12 @@ jobs:
         run: julia --project=Julia/Servidor -e "using Pkg; Pkg.instantiate()"
       - name: Generar el portal
         run: julia --project=Julia/Servidor portal/generar.jl
+      - name: El tutorial, en codicarium.eu/tutorial/
+        run: |
+          julia --project=Julia/Servidor herramientas/publicacion/publicar.jl
+          mkdir -p portal/web/tutorial
+          cp -r publicar/. portal/web/tutorial/
+          rm -f portal/web/tutorial/.publicacion
       - uses: actions/upload-pages-artifact@v5
         with:
           path: portal/web

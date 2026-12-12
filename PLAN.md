@@ -616,9 +616,11 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       biblioteca de códices: la ficha, «Ficha en el portal», la portada, la solicitud). Y el apéndice B, «Dónde está
       cada cosa» (lo que escribe el autor, lo que propone un modelo, lo que se deriva solo, el sistema, lo de cada
       persona, los documentos). Con esto, la Parte II está completa.
-- [ ] Para publicar el tutorial en codicarium.eu: `libro.toml` del códice de ejemplo SIN `[web] url` ni `[portal]`
-      (área, palabras, portada): decidir dónde se publica (¿en la web del portal, codicarium.eu/tutorial/, o en su
-      propio GitHub Pages?) y completarlos.
+- [x] (12-12-2026) El tutorial, publicado en codicarium.eu/tutorial/ (`[web] url`): la acción «Portal» prepara su
+      web con publicar.jl (con el paquete de prácticas) y la pone en `tutorial/` del portal; se rehace al cambiar el
+      códice. `[web] excluir` deja fuera lo que es del repositorio (.github, .claude, portal, biblioteca, pruebas,
+      diseño, documentos). La pestaña «Codicarium» del portal lo enlaza. Sin `[portal]`: no está en la Bibliotheca
+      (es el tutorial del sistema, no un códice más); si se quiere, se añade su ficha a portal/libros.toml.
 - [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,
