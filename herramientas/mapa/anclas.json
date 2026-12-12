@@ -16,6 +16,41 @@
    "ancla": "dentro_de_un_cap%C3%ADtulo"
   },
   {
+   "nivel": 3,
+   "texto": "El índice de la página",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/el_%C3%ADndice_de_la_p%C3%A1gina"
+  },
+  {
+   "nivel": 4,
+   "texto": "Un ejemplo de sección avanzada",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/el_%C3%ADndice_de_la_p%C3%A1gina/un_ejemplo_de_secci%C3%B3n_avanzada"
+  },
+  {
+   "nivel": 3,
+   "texto": "Bloques con nombre",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/bloques_con_nombre"
+  },
+  {
+   "nivel": 3,
+   "texto": "Notas al margen",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/notas_al_margen"
+  },
+  {
+   "nivel": 3,
+   "texto": "Pestañas",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/pesta%C3%B1as"
+  },
+  {
+   "nivel": 3,
+   "texto": "Fórmulas, figuras y páginas incrustadas",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/f%C3%B3rmulas_figuras_y_p%C3%A1ginas_incrustadas"
+  },
+  {
+   "nivel": 3,
+   "texto": "La ayuda del código",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/la_ayuda_del_c%C3%B3digo"
+  },
+  {
    "nivel": 2,
    "texto": "Las referencias",
    "ancla": "las_referencias"
@@ -32,8 +67,8 @@
   },
   {
    "nivel": 2,
-   "texto": "Autoevaluación y resúmenes",
-   "ancla": "autoevaluaci%C3%B3n_y_res%C3%BAmenes"
+   "texto": "Autoevaluación",
+   "ancla": "autoevaluaci%C3%B3n"
   },
   {
    "nivel": 2,
@@ -58,6 +93,16 @@
    "ancla": "los_botones_de_un_bloque"
   },
   {
+   "nivel": 3,
+   "texto": "La sesión de la página",
+   "ancla": "los_botones_de_un_bloque/la_sesi%C3%B3n_de_la_p%C3%A1gina"
+  },
+  {
+   "nivel": 3,
+   "texto": "Los modos",
+   "ancla": "los_botones_de_un_bloque/los_modos"
+  },
+  {
    "nivel": 2,
    "texto": "Sin instalar nada",
    "ancla": "sin_instalar_nada"
@@ -66,6 +111,11 @@
    "nivel": 2,
    "texto": "El servidor del códice",
    "ancla": "el_servidor_del_c%C3%B3dice"
+  },
+  {
+   "nivel": 3,
+   "texto": "Tu modelo de lenguaje",
+   "ancla": "el_servidor_del_c%C3%B3dice/tu_modelo_de_lenguaje"
   },
   {
    "nivel": 2,
@@ -506,6 +556,38 @@
    "nivel": 2,
    "texto": "El portal",
    "ancla": "el_portal"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Biblioteca_de_Codices/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Una biblioteca de códices",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Qué es una biblioteca",
+   "ancla": "qu%C3%A9_es_una_biblioteca"
+  },
+  {
+   "nivel": 2,
+   "texto": "Cómo entra un códice",
+   "ancla": "c%C3%B3mo_entra_un_c%C3%B3dice"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los conceptos comunes",
+   "ancla": "los_conceptos_comunes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Montar otra biblioteca",
+   "ancla": "montar_otra_biblioteca"
   },
   {
    "nivel": 2,

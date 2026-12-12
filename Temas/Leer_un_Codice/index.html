@@ -1,38 +1,188 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Leer un códice
 
-Un códice es un libro que se recorre de muchas formas: en orden, por un itinerario, siguiendo un curso o saltando de un concepto a lo que necesita. Este capítulo es para quien lo LEE.
+Un códice es un libro que se recorre de muchas formas: en orden, de la primera página a la última; por un
+**itinerario**, que reúne solo lo que hace falta para entender algo; siguiendo un **curso**, el recorrido que ha
+preparado un profesor para su asignatura; o saltando de un concepto a lo que necesita. Además, su código se ejecuta
+en la propia página (de eso trata [Ejecutar el código](../Ejecutar_el_Codigo/index.html)).
 
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+Este capítulo es para quien lo LEE: qué hay en cada sitio y para qué sirve. Todo lo que cuenta funciona igual en
+cualquier códice, porque es del sistema con el que se hacen, no de cada libro; y este mismo códice sirve de ejemplo:
+lo que se describe, se puede probar aquí.
 
 ## La portada y el índice
 
-Irá aquí: partes y capítulos; los apéndices; qué significa cada tarjeta.
+La [portada](../../index.html) presenta el códice (título, autor y de qué trata) y su **contenido**: los capítulos,
+agrupados en partes, cada uno en una tarjeta con su número, su título y una línea que dice de qué trata. Pulsar una
+tarjeta abre el capítulo.
+
+* Las **partes** agrupan capítulos que van juntos. La primera puede ir en una franja a todo el ancho, encima de las
+  demás (una introducción), y la última, debajo (un epílogo, los apéndices).
+* Los **apéndices** llevan una letra en vez de un número, y su página dice «Apéndice A» encima del título. Son
+  material de consulta: no hace falta leerlos en orden.
+* Algunos capítulos no llevan número (un prólogo, por ejemplo).
+
+Debajo del contenido están los **recursos** del códice: «Empieza aquí», que explica cómo preparar el ordenador para
+ejecutar el código (lo veremos en [Ejecutar el código](../Ejecutar_el_Codigo/index.html)), y el **mapa de
+conceptos**. Y, si alguna asignatura usa el códice, la lista de sus **cursos**.
+
+En cualquier página, la barra de arriba lleva de vuelta a la portada.
 
 ## Dentro de un capítulo
 
-Irá aquí: el índice lateral; las notas al margen; las pestañas (y las sincronizadas: tu lenguaje); los bloques numerados y sus citas; las secciones avanzadas.
+### El índice de la página
+
+A la izquierda, el índice de las secciones del capítulo; pulsar una lleva a ella. Si la ventana es estrecha (un móvil,
+una ventana pequeña), el índice se esconde y aparece abajo a la izquierda el botón «☰ Índice», que lo abre.
+
+Una sección con la etiqueta **avanzada** junto a su título (en el texto y en el índice) se puede saltar en una primera
+lectura: profundiza, pero lo que viene después no la necesita. Esta misma es un ejemplo:
+
+#### Un ejemplo de sección avanzada {avanzado}
+
+Esta subsección no añade nada que haga falta después; solo muestra cómo se ve la etiqueta.
+
+### Bloques con nombre
+
+Las definiciones, los teoremas, los algoritmos, los ejemplos o los ejercicios van en recuadros, cada tipo con su
+color. Los que llevan número se numeran solos, cada tipo con su cuenta, y el texto los cita por su nombre y su número:
+
+!!!def:#codice Códice
+    Libro hecho con el sistema: un texto que se recorre de muchas formas, con código que se ejecuta en la página.
+
+!!!ejemplo:#ej-citar Una cita
+    Pulsar en «[[#codice]]» lleva a la definición de antes, y ese número se pone al día solo si el autor añade otra
+    antes: nunca está escrito a mano.
+
+Hay también recuadros sin número: notas, avisos y llamadas de atención.
+
+!!!note: Una nota
+    Algo que conviene saber, pero que se puede pasar por alto.
+
+!!!warn: Un aviso
+    Algo que suele dar problemas.
+
+Un recuadro **⏭ Requiere el capítulo de…** avisa de que lo que sigue usa algo que se explica más adelante: se puede
+saltar y volver cuando se haya leído ese capítulo, que a su vez avisa con **⏮ Ahora puedes volver a…** y el enlace.
+
+Un bloque de código largo puede estar **plegado**: se ve como una franja con su título y el principio de su
+explicación, y se abre pulsando en ella.
+
+### Notas al margen
+
+Las notas no interrumpen el texto: van al margen, a la altura de su llamada^[Como esta. En una pantalla estrecha, la
+nota se abre al pulsar su número.]. Pueden llevar fórmulas, como $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$, y enlaces.
+
+### Pestañas
+
+Cuando algo se puede contar de varias formas (con un ejemplo u otro, en un lenguaje u otro), van en pestañas:
+
+:::tabs sincronizadas
+    :::tab:Julia
+        En Julia, la suma de los diez primeros números es `sum(1:10)`.
+    :::tab:Python
+        En Python, `sum(range(1, 11))`.
+    :::tab:JavaScript
+        En JavaScript, por ejemplo, `Array.from({length: 10}, (_, i) => i + 1).reduce((a, b) => a + b)`.
+
+Estas pestañas están **sincronizadas**: al elegir un lenguaje, se elige el mismo en las demás pestañas sincronizadas
+de la página, y el navegador lo recuerda en las demás páginas del códice. Basta con elegir tu lenguaje una vez. Lo
+puedes probar en [El código ejecutable](../Codigo_Ejecutable/index.html), que tiene un ejemplo en los tres.
+
+### Fórmulas, figuras y páginas incrustadas
+
+Las fórmulas se escriben como en LaTeX y se dibujan en la página: $\varphi = \frac{1 + \sqrt 5}{2}$. Las figuras y las
+tablas llevan su leyenda, numerada como los bloques. Algunos capítulos traen además **páginas incrustadas** (un
+simulador, una aplicación): no se cargan hasta que se pulsa su botón, y mientras tanto ocupa su sitio una imagen.
+
+### La ayuda del código
+
+En los bloques de código, los nombres de las funciones y los tipos de las librerías del códice van subrayados con
+puntos: al pasar el ratón por encima (o tocarlos), un recuadro muestra su firma, su explicación y dónde están
+definidos. Con un clic, el recuadro se queda fijo hasta que se pulsa fuera o Esc.
 
 ## Las referencias
 
-Irá aquí: las citas y la bibliografía de cada capítulo.
+Las citas se escriben en estilo autor-año, como «[@knuth1997]» o «{@graham1994} ya lo contaban». Al pasar el ratón
+por una se ve la referencia completa, y pulsarla lleva a la lista del final del capítulo, que tiene dos partes:
+
+* **Fuentes**: lo que se cita en el capítulo;
+* **Para saber más**: lecturas recomendadas que no se citan, a veces con una nota sobre qué aporta cada una.
+
+Las referencias del códice están verificadas (contra Crossref, arXiv u OpenLibrary): cuando una tiene DOI o una versión
+de acceso abierto, el enlace lleva a ella.
 
 ## El mapa de conceptos
 
-Irá aquí: qué es un concepto y sus requisitos; recorrerlo; qué necesito para entender esto.
+Un **concepto** es una idea con nombre que el códice explica (una definición, un algoritmo, un resultado), en una
+sección concreta. Sus **requisitos** son los conceptos que hace falta conocer antes para entenderlo, cada uno con su
+porqué. El [mapa de conceptos](../../Mapa/index.html) los dibuja todos: cada nodo es un concepto, y una flecha
+A → B dice que para entender B hace falta A (discontinua si solo es recomendable; roja si A se explica más adelante
+en el libro).
+
+* Al pasar el ratón por un concepto, una ficha con lo básico; al pulsarlo, su descripción, dónde se explica, dónde se
+  usa y sus requisitos. Con doble clic, el capítulo, en la sección donde se explica.
+* **Buscar un concepto**, arriba a la izquierda.
+* **Enfocar** un concepto reduce el mapa a él y a sus relacionados, en capas: encima, lo que necesita; debajo, lo que
+  lo necesita. **Explorar paso a paso** empieza solo con él y deja abrir sus requisitos (▲) o lo que lo usa (▼) poco
+  a poco. Esc vuelve al mapa completo.
+* Si el mismo concepto se explica en **otros códices**, el panel del concepto lo dice, con el enlace.
+
+La pregunta que el mapa contesta es «**¿qué necesito para entender esto?**». Este códice de ejemplo tiene muy pocos
+conceptos; el mapa se luce en un códice grande, donde un concepto puede depender de decenas.
 
 ## Itinerarios y cursos
 
-Irá aquí: recorridos por el códice; el de una asignatura.
+Un **itinerario** es lo que hay que estudiar para llegar a unos conceptos: se eligen los objetivos («Añadir al
+itinerario», en el mapa) y el mapa calcula todos sus requisitos, directos e indirectos, en orden de estudio (cada uno
+después de lo que necesita). Desde el panel del itinerario:
 
-## Autoevaluación y resúmenes
+* **📖 Ver como curso** monta un texto con solo lo necesario: las secciones de los objetivos y de sus requisitos
+  directos, completas y en orden; el resto de la cadena, en recuadros «Antes de seguir» que lo recuerdan en una frase,
+  con un enlace a donde se explica;
+* **🕸 Ver como grafo** muestra solo sus conceptos, numerados en orden de estudio;
+* **🔗 Copiar enlace** lo comparte, y **💾 Guardar** lo guarda en «Mis itinerarios» (solo en tu navegador).
 
-Irá aquí: las preguntas de cada capítulo.
+El **catálogo** del mapa tiene itinerarios ya preparados, con su título y su descripción.
+
+Un **curso** es el recorrido de una asignatura por el códice: qué capítulos y secciones, en qué orden, agrupados como
+los organiza el profesor. Los cursos que usan el códice salen en su portada; mientras se navega por el libro desde un
+curso, la barra de arriba ofrece volver a él.
+
+## Autoevaluación
+
+Al final de algunas secciones hay un recuadro plegable, **«¿Lo has entendido?»**, con preguntas sobre ella:
+
+* de **opciones**: al elegir una, se marca la correcta y se explica por qué (y qué error refleja la que has elegido);
+* de **código**: lo mismo, con un fragmento («¿qué devuelve?»);
+* **numéricas**: una casilla con el resultado (admite coma decimal); tras un fallo, se puede ver la solución.
+
+Cada explicación enlaza al principio de la sección, para repasarla. Lo que aciertas se recuerda solo en tu navegador,
+para mostrar cuántas llevas («2 de 3»). Las preguntas las propone un modelo de lenguaje y las revisa el autor: solo se
+publican las revisadas. Este códice de ejemplo aún no tiene ninguna.
 
 ## El asistente
 
-Irá aquí: «Pregunta al libro»; llevarte el códice a tu chat.
+Abajo a la derecha, en todas las páginas, el botón **«Pregunta al libro»** (o Ctrl+K; en Mac, ⌘+K). Escribe una
+pregunta y el asistente busca en el códice lo que mejor la responde: conceptos, secciones, funciones de las librerías,
+ejercicios, cada resultado con su enlace. Si la pregunta pide un camino («qué necesito para…») y nombra un concepto,
+sale arriba su itinerario.
+
+Esa búsqueda no necesita nada: ni servidor ni modelo de lenguaje. Con un modelo, el asistente hace más:
+
+* **✍ Redactar una respuesta**: el modelo responde solo con fragmentos del libro, que cita y enlaza;
+* al **seleccionar** un trozo del texto aparece «Pregunta sobre esto» y, con modelo, «Explícame esto», que lo explica
+  con lo que lo rodea, y deja seguir con «Más sencillo», «Con un ejemplo» o «¿Qué necesito saber antes?»;
+* bajo un error de un bloque de código, **🛟 ¿Por qué falla?** (en [Ejecutar el código](../Ejecutar_el_Codigo/index.html)).
+
+El modelo es el TUYO: se configura en el servidor del códice que arrancas en tu ordenador (lo explica [Ejecutar el
+código](../Ejecutar_el_Codigo/index.html)), con su dirección y su clave, que no salen de tu ordenador. Sin servidor ni
+modelo, **📋 Copiar para un chat** copia la pregunta con los fragmentos del libro que la responden, lista para pegarla
+en el chat de un modelo de lenguaje que ya uses.
+
+!!!att: Lo que escribe un modelo
+    Lo que redacta un modelo va siempre marcado como tal, con los fragmentos del libro en que se apoya. Léelo como lo
+    que es: una ayuda para orientarte, no el texto del autor.
 
 ## Referencias
 

@@ -1,5 +1,5 @@
 #=
-Espacio.jl — cálculos en tres dimensiones para el capítulo «Julia y JavaScript juntos» del códice de ejemplo.
+Espacio.jl — cálculos en tres dimensiones para el capítulo «El código ejecutable» del códice de ejemplo.
 
 Julia CALCULA (una trayectoria, una superficie) y no dibuja: el bloque comparte el resultado con
 `compartir(nombre, valor)` y un bloque de JavaScript lo dibuja con three.js en un lienzo vivo.

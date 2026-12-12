@@ -9,7 +9,7 @@
  },
  "edicion": "2026",
  "web": "",
- "generado": "2026-12-11",
+ "generado": "2026-12-12",
  "idioma": "es",
  "portal": {
   "area": [],
@@ -17,9 +17,9 @@
   "portada": ""
  },
  "cifras": {
-  "capitulos": 15,
+  "capitulos": 16,
   "conceptos": 3,
-  "bloques_ejecutables": 36,
+  "bloques_ejecutables": 42,
   "practicas": 2,
   "imagenes": 1
  },
@@ -31,6 +31,10 @@
   {
    "id": "parte_ii_par",
    "titulo": "Parte II · Para el autor"
+  },
+  {
+   "id": "parte_iii_pa",
+   "titulo": "Parte III · Para el bibliotecario"
   },
   {
    "id": "provisional_",
@@ -139,10 +143,18 @@
    "descripcion": "La web estática del códice, el paquete de prácticas para los lectores y el portal"
   },
   {
+   "id": "biblioteca_de_codices",
+   "titulo": "Una biblioteca de códices",
+   "bloque": "parte_iii_pa",
+   "numero": "13",
+   "pagina": "Temas/Biblioteca_de_Codices/index.html",
+   "descripcion": "El portal que reúne códices (fichas, conceptos comunes, Index rerum) y cómo se monta uno propio"
+  },
+  {
    "id": "primer_capitulo",
    "titulo": "Primer capítulo",
    "bloque": "provisional_",
-   "numero": "13",
+   "numero": "14",
    "pagina": "Temas/Primer_Capitulo/index.html",
    "descripcion": "Un capítulo de ejemplo, con un bloque ejecutable"
   },
@@ -150,7 +162,7 @@
    "id": "segundo_capitulo",
    "titulo": "Medias",
    "bloque": "provisional_",
-   "numero": "14",
+   "numero": "15",
    "pagina": "Temas/Segundo_Capitulo/index.html",
    "descripcion": "La media, que se apoya en la suma"
   },

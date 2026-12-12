@@ -84,6 +84,17 @@
    ]
   },
   {
+   "titulo": "Parte III · Para el bibliotecario",
+   "capitulos": [
+    {
+     "carpeta": "Biblioteca_de_Codices",
+     "titulo": "Una biblioteca de códices",
+     "descripcion": "El portal que reúne códices (fichas, conceptos comunes, Index rerum) y cómo se monta uno propio",
+     "numerado": true
+    }
+   ]
+  },
+  {
    "titulo": "Provisional · El ejemplo de antes (se retirará)",
    "capitulos": [
     {

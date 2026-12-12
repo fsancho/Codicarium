@@ -1,30 +1,168 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Ejecutar el código
 
-Los bloques de código de un códice se ejecutan en la propia página. Este capítulo cuenta cómo usarlos al leer; [El código ejecutable](../Codigo_Ejecutable/index.html), cómo se escriben.
-
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+Los bloques de código de un códice no son solo para leerlos: se ejecutan en la propia página, se cambian y se vuelven
+a ejecutar. Este capítulo cuenta cómo usarlos al leer; cómo se escriben lo cuenta [El código
+ejecutable](../Codigo_Ejecutable/index.html), en la parte del autor.
 
 ## Los botones de un bloque
 
-Irá aquí: Ejecutar (y Detener), Editar, Reiniciar; los bloques de una página comparten sesión, en orden.
+Un bloque ejecutable lleva la etiqueta **▶ live** en su título y, debajo, sus botones. Pruébalos con este:
+
+~~~~ Julia live
+# La suma de los n primeros números, de dos formas
+n = 100
+suma_uno_a_uno = sum(1:n)
+formula = n * (n + 1) ÷ 2
+(suma_uno_a_uno, formula)
+~~~~
+
+* **▶ Ejecutar** ejecuta el bloque y muestra debajo lo que escribe, sus figuras y el valor de la última línea (si
+  acaba en `;`, no). Mientras trabaja, el botón pasa a ser **■ Detener**.
+* **✎ Editar** (o doble clic en el código) deja cambiarlo; `Ctrl+Enter` lo ejecuta. Prueba con otro `n`.
+  **↶ Original** vuelve al código de la página.
+* **↺ Reiniciar** empieza de cero la sesión de la página: se olvida todo lo definido.
+
+### La sesión de la página
+
+Los bloques de una página comparten **sesión**, como las celdas de un cuaderno: lo que define uno lo usan los
+siguientes. Este usa la `n` del de antes:
+
+~~~~ Julia live
+cuadrados = [k^2 for k in 1:n]
+sum(cuadrados)
+~~~~
+
+Si ejecutas un bloque sin haber ejecutado los anteriores, la página los ejecuta antes, en orden. Pero no hay
+actualización **en cascada**: si cambias `n` arriba y vuelves a ejecutar ese bloque, este NO se rehace solo. La página
+lo avisa (su salida se apaga, con «puede haber quedado desfasado») y ofrece **▶ Ejecutarlos**, que vuelve a ejecutar
+los siguientes en orden. Mientras editas un bloque, su salida avisa también de que es la del código de antes.
+
+Cada lenguaje tiene su propia sesión: los bloques de Julia no ven las variables de los de Python, ni al revés (aunque
+se pueden pasar datos, como cuenta [El código ejecutable](../Codigo_Ejecutable/index.html)).
+
+### Los modos
+
+Un bloque marcado como **consola** (`repl`) se ejecuta expresión a expresión, y la salida muestra cada una con su
+resultado, como en la consola de Julia:
+
+~~~~ Julia live repl
+x = 7
+x^2
+x / 2
+~~~~
+
+Un bloque con una figura **interactiva** deja girarla y acercarla con el ratón.
 
 ## Sin instalar nada
 
-Irá aquí: Python y JavaScript, en el navegador; Julia, con su resultado guardado.
+Los bloques de **Python** y de **JavaScript** se ejecutan en el propio navegador: funcionan sin instalar nada, también
+en la web publicada del códice.
+
+:::tabs sincronizadas
+    :::tab:Python
+        ~~~~ Python live
+        # La misma suma, en Python
+        n = 100
+        sum(range(1, n + 1)), n * (n + 1) // 2
+        ~~~~
+    :::tab:JavaScript
+        ~~~~ JS live
+        // La misma suma, en JavaScript
+        const n = 100;
+        let suma = 0;
+        for (let k = 1; k <= n; k++) suma += k;
+        [suma, n * (n + 1) / 2]
+        ~~~~
+
+* **Python** funciona con [Pyodide](https://pyodide.org), Python compilado para el navegador. La primera vez que
+  ejecutas un bloque, el navegador descarga Python y los paquetes que use (unos segundos, con conexión); después
+  quedan guardados. Valen los paquetes habituales (numpy, pandas, scipy, scikit-learn, matplotlib…) y los de PyPI
+  escritos solo en Python, pero no los que tienen código compilado sin versión para el navegador (PyTorch,
+  TensorFlow…).
+* **JavaScript** es el lenguaje del propio navegador: no descarga nada. Sus bloques pueden dibujar en un **lienzo
+  vivo**, con animaciones, escenas en 3D y el ratón (hay ejemplos en [El código
+  ejecutable](../Codigo_Ejecutable/index.html)).
+
+Los bloques de **Julia** necesitan, para ejecutarse, el servidor del códice (lo que sigue). Sin él, cada bloque
+muestra el **resultado guardado** al preparar la página: se ve qué hace, pero no se puede cambiar ni volver a ejecutar.
 
 ## El servidor del códice
 
-Irá aquí: descargar el paquete de prácticas, arrancarlo, qué ve la página; la versión de las prácticas.
+El servidor es un pequeño programa de Julia que se arranca en tu ordenador y ejecuta los bloques de Julia de las
+páginas. Para tenerlo:
+
+1. **Instala Julia** (con `juliaup`, el instalador oficial).
+2. **Descarga el paquete de prácticas** del códice y descomprímelo donde quieras trabajar. Trae las librerías del
+   códice, sus prácticas, sus datos y el servidor.
+3. **Arráncalo**: en Windows, doble clic en `arrancar.bat`, dentro de la carpeta del paquete; en macOS o Linux,
+   `sh arrancar.sh` en una terminal, dentro de ella.
+
+Los detalles, paso a paso, en [Empieza aquí](../../Julia/empieza.html), en los recursos de la portada.
+
+La **primera vez**, el servidor instala los paquetes de Julia que usa el códice: necesita conexión y puede tardar
+varios minutos. Después, arrancar lleva menos de un minuto. Mientras su ventana esté abierta, los bloques de Julia de
+todas las páginas funcionan; para pararlo, se cierra la ventana (o `Ctrl+C` en ella).
+
+!!!note: Cómo lo encuentra la página
+    El servidor abre el primer puerto libre entre el 8100 y el 8119, y las páginas lo buscan ahí solas: no hay que
+    configurar nada, y se pueden tener abiertos los servidores de varios códices a la vez. La primera vez, el
+    navegador puede preguntar si permites que la página acceda a tu red local: es para hablar con el servidor de tu
+    ordenador, y hay que aceptar.
+
+!!!att: Tu trabajo, en `mis_practicas`
+    Cuando el autor publique una versión nueva del paquete, las páginas te avisarán (abajo a la derecha). Para
+    actualizar se sustituye la carpeta entera, salvo `mis_practicas`, que es para tus ficheros y no viene en las
+    actualizaciones.
+
+El servidor ejecuta código de verdad en tu ordenador, y es cuidadoso: solo escucha en tu propio ordenador, no en la
+red, y solo acepta código de sus páginas y de la web del códice. Aun así, ejecuta solo código que entiendas.
+
+### Tu modelo de lenguaje
+
+El servidor es también donde se configura, si quieres, el modelo de lenguaje del asistente (en «configura tu modelo»,
+en el panel del asistente): su dirección y su clave se quedan en tu ordenador. Con él, el asistente redacta
+respuestas con el texto del códice y explica los errores (lo que sigue). Sin él, todo lo demás funciona igual.
 
 ## Cuando algo falla
 
-Irá aquí: los errores, con la línea del bloque; «¿Por qué falla?» con el asistente.
+Un error se muestra bajo el bloque con la **línea del bloque** en que ocurrió (no la de un fichero interno). Este
+falla a propósito:
+
+~~~~ Julia live
+notas = [7.5, 9, 6]
+media_de_notas = sum(notas) / length(nota)
+~~~~
+
+Bajo un error de Julia, si has configurado tu modelo de lenguaje, aparece **🛟 ¿Por qué falla?**: manda al modelo el
+código, el error y la ayuda de las funciones del códice que usa, y su explicación sale debajo.
+
+Otros problemas frecuentes:
+
+* **Un bloque tarda demasiado**: púlsale ■ Detener, o espera: a los 60 segundos se corta solo. En los dos casos, la
+  sesión de Julia de la página empieza de cero.
+* **Los bloques de Julia dicen que arranques el servidor, y ya está en marcha**: recarga la página; si sigue igual,
+  comprueba que aceptaste el permiso de red local del navegador.
+* **Un bloque de Python dice que no encuentra un paquete**: o no está escrito solo en Python, o no hay conexión para
+  descargarlo la primera vez.
+* **Un bloque da otro resultado que el guardado**: quizá ejecutaste otro antes que cambió una variable que este usa
+  (la sesión es la de la página); ↺ Reiniciar y ejecutarlos en orden lo aclara.
 
 ## Las prácticas
 
-Irá aquí: los ficheros de cada capítulo, en VS Code, celda a celda.
+El paquete de prácticas trae, además, los ficheros de PRÁCTICAS de cada capítulo (en `Julia/Practicas/`, una carpeta
+por capítulo), para trabajar en tu ordenador con más calma que en la página. Están pensados para **VS Code** con la
+extensión de Julia:
+
+1. Abre la carpeta del paquete entera (Archivo → Abrir carpeta): así VS Code usa el entorno del códice, con sus
+   paquetes.
+2. Abre un fichero de prácticas. Cada trozo que empieza por `##` es una **celda**: ponte en ella y pulsa
+   `Mayús+Intro` para ejecutarla. Las explicaciones van entre las celdas, como comentarios.
+3. Tus propios ficheros, en `mis_practicas`; desde ellos, las librerías del códice se cargan con su ruta relativa
+   (`include("../Julia/Librerias/Nombre.jl")`).
+
+Las funciones de las librerías son las mismas que usan los bloques de las páginas, con su ayuda: lo que se aprende en
+la página se sigue usando en las prácticas.
 
 ## Referencias
 

@@ -581,6 +581,16 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       bloque había redefinido. Regla nueva (CONVENCIONES §3 y una nota en el capítulo): un bloque con animación o
       eventos va ENTRE LLAVES. Aplicada al péndulo, el ratón, el ajuste y la animación del Muestrario (también el de
       la plantilla).
+- [x] (12-12-2026) Tanda A: la Parte I, para el lector, escrita: «Leer un códice» (portada, índice, bloques, notas,
+      pestañas, referencias, mapa, itinerarios y cursos, autoevaluación, asistente; con ejemplos vivos de cada cosa)
+      y «Ejecutar el código» (botones, sesión y sin cascada, modos, Python y JavaScript sin instalar, el servidor y el
+      paquete de prácticas, tu modelo de lenguaje, los errores con un bloque que falla a propósito, las prácticas en
+      VS Code). Y una PARTE III, «Para el bibliotecario», con el esbozo «Una biblioteca de códices»: el portal
+      (codicarium.eu) se puede replicar para otras bibliotecas de códices.
+- [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
+      nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
+      (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,
+      y decidir cómo se reparte (¿una «biblioteca nueva» del Scriptorium?). Antes de escribir el capítulo.
 - [ ] Tandas siguientes: escribir los esbozos (a partir de `herramientas/tutorial/index.html`, las CONVENCIONES y
       los README de las herramientas); «Librerías y prácticas» hereda la librería y las prácticas de «Primer
       capítulo» y «Medias», que entonces se retiran; el Muestrario, como chuleta en un apéndice; «Dónde está cada cosa».

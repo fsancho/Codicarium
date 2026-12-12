@@ -14,6 +14,10 @@
    "titulo": "Parte II · Para el autor"
   },
   {
+   "id": "parte_iii_pa",
+   "titulo": "Parte III · Para el bibliotecario"
+  },
+  {
    "id": "provisional_",
    "titulo": "Provisional · El ejemplo de antes (se retirará)"
   },
@@ -120,19 +124,27 @@
    "pagina": "Publicar/index.html"
   },
   {
+   "id": "biblioteca_de_codices",
+   "titulo": "Una biblioteca de códices",
+   "bloque": "parte_iii_pa",
+   "numero": "13",
+   "orden": 12,
+   "pagina": "Biblioteca_de_Codices/index.html"
+  },
+  {
    "id": "primer_capitulo",
    "titulo": "Primer capítulo",
    "bloque": "provisional_",
-   "numero": "13",
-   "orden": 12,
+   "numero": "14",
+   "orden": 13,
    "pagina": "Primer_Capitulo/index.html"
   },
   {
    "id": "segundo_capitulo",
    "titulo": "Medias",
    "bloque": "provisional_",
-   "numero": "14",
-   "orden": 13,
+   "numero": "15",
+   "orden": 14,
    "pagina": "Segundo_Capitulo/index.html"
   },
   {
@@ -140,7 +152,7 @@
    "titulo": "Muestrario",
    "bloque": "apendices",
    "numero": "A",
-   "orden": 14,
+   "orden": 15,
    "pagina": "Muestrario/index.html"
   }
  ],
