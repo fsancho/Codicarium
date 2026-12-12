@@ -1,2 +1,2 @@
 // Copia de cursos.json para las páginas abiertas como fichero. GENERADO por herramientas/cursos/actualizar_cursos.jl: no editar a mano.
-window.LIBRO_CURSOS = {"libro": "Cómo se hace un códice", "cursos": []};
+window.LIBRO_CURSOS = {"libro": "Cómo se hace un códice", "cursos": [{"id": "taller-autores", "titulo": "Taller: escribe tu primer códice", "corto": "TALLER", "titulacion": "Un curso de EJEMPLO, para ver cómo es uno", "institucion": "Este códice", "periodo": "una tarde", "estado": "de ejemplo", "profesores": null, "descripcion": "Un taller de una tarde para quien quiere empezar su códice: leerlo, crearlo, escribir un capítulo con código, mantenerlo y publicarlo.", "pagina": "Cursos/taller-autores/index.html", "unidades": 7, "secciones_quitadas": 1}]};

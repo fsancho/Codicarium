@@ -1,0 +1,41 @@
+{
+ "id": "taller-autores",
+ "titulo": "Taller: escribe tu primer códice",
+ "corto": "TALLER",
+ "titulacion": "Un curso de EJEMPLO, para ver cómo es uno",
+ "institucion": "Este códice",
+ "periodo": "una tarde",
+ "estado": "de ejemplo",
+ "descripcion": "Un taller de una tarde para quien quiere empezar su códice: leerlo, crearlo, escribir un capítulo con código, mantenerlo y publicarlo.",
+ "itinerario": [
+  {
+   "titulo": "Antes de empezar",
+   "unidades": [
+    "leer_un_codice",
+    "ejecutar_el_codigo"
+   ],
+   "nota": "Lo que ve el lector: así sabrás qué estás haciendo."
+  },
+  {
+   "titulo": "Escribir",
+   "unidades": [
+    "crear_un_codice",
+    "escribir_un_capitulo",
+    "julia_y_javascript"
+   ]
+  },
+  {
+   "titulo": "Mantener y publicar",
+   "unidades": [
+    "panel_y_mantenimiento",
+    "publicar"
+   ]
+  }
+ ],
+ "sin": {
+  "leer_un_codice": [
+   "dentro de un capítulo/un ejemplo de sección avanzada"
+  ]
+ },
+ "itinerarios": []
+}

@@ -1,18 +1,92 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Cursos
 
-Cada asignatura que usa el códice es un curso.
+Un códice es un recurso compartido: sus capítulos, su código, sus prácticas y su mapa sirven a varias asignaturas a la
+vez. Cada asignatura que lo usa es un **curso**: un recorrido por el códice, con sus capítulos, en su orden, agrupados
+como los da el profesor, sin las secciones que no entran, y con su información práctica. El códice no cambia por
+tener cursos; solo sabe de ellos lo que dice su carpeta `Cursos/`.
 
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+Este códice tiene un curso de ejemplo, el [Taller: escribe tu primer códice](../../Cursos/taller-autores/index.html),
+que sirve para ver cada cosa.
 
 ## Un curso
 
-Irá aquí: curso.json; la página «Cursos» del panel.
+Un curso es una carpeta, `Cursos/<id>/`, con dos ficheros:
 
-## Quitar lo avanzado
+* `curso.json`: sus datos y su itinerario;
+* `index.html`: su página, una página markdeep como cualquier otra, con pestañas de información (objetivos,
+  organización, evaluación…) y, encima, el itinerario, que se dibuja solo.
 
-Irá aquí: las secciones avanzadas y el campo «sin».
+Se crea en la página **Cursos** del panel, con «＋ Curso nuevo», que pone las dos cosas: el itinerario trae TODO el
+códice, parte a parte, y se quitan los capítulos que no entren. Después, en la misma página:
+
+* **Datos**: el título y su abreviatura (la que se ve en la barra de arriba, como `TALLER`), la titulación, la
+  institución, el periodo, los profesores, una descripción y el **estado** (`en curso`, `terminado`, `en
+  preparación`…). Los cursos `en curso` salen en la portada, bajo el título del códice.
+* **Itinerario**: grupos con su título (y una nota, si se quiere), cada uno con sus capítulos; se reordenan con ↑ y
+  ↓. «Agrupar como las partes del códice» vuelve a empezar con los grupos del índice.
+* **Itinerarios recomendados**: itinerarios del catálogo del mapa que el curso sugiere; la página del curso los
+  enlaza bajo su itinerario.
+
+Al guardar, el panel lo comprueba (los capítulos existen, ninguno se repite, las secciones quitadas existen) y pone al
+día el registro de cursos del códice. El curso de ejemplo, en su `curso.json`:
+
+~~~~none
+{
+ "id": "taller-autores",
+ "titulo": "Taller: escribe tu primer códice",
+ "corto": "TALLER",
+ "estado": "de ejemplo",
+ "itinerario": [
+  {"titulo": "Antes de empezar", "unidades": ["leer_un_codice", "ejecutar_el_codigo"],
+   "nota": "Lo que ve el lector: así sabrás qué estás haciendo."},
+  {"titulo": "Escribir", "unidades": ["crear_un_codice", "escribir_un_capitulo", "julia_y_javascript"]},
+  {"titulo": "Mantener y publicar", "unidades": ["panel_y_mantenimiento", "publicar"]}
+ ],
+ "sin": {"leer_un_codice": ["dentro de un capítulo/un ejemplo de sección avanzada"]}
+}
+~~~~
+
+Los capítulos se nombran por su identificador de unidad (el del mapa de conceptos y de `libro.json`), que no cambia al
+reordenar el índice.
+
+## Lo que ve el alumno
+
+* En la **página del curso**, su itinerario: las tarjetas de sus capítulos, agrupadas como dice el curso, y lo que
+  quita de cada uno.
+* Al pasar al códice desde ella, la barra de arriba ofrece **volver al curso** mientras se navega por el códice en esa
+  pestaña.
+* Los enlaces **anterior y siguiente** de cada capítulo siguen el orden del itinerario (con el rótulo «Itinerario de
+  …»), no el del códice; los extremos llevan a la página del curso.
+* Las secciones que el curso quita se ven **atenuadas**, con el aviso «No entra en …», en el texto y en el índice
+  de la página. Siguen ahí: el alumno que quiera puede leerlas.
+
+Pruébalo: entra en el [taller](../../Cursos/taller-autores/index.html), abre «Leer un códice» desde su itinerario y
+busca la sección avanzada de ejemplo.
+
+## Quitar secciones
+
+Un curso puede quitar secciones (`##`) o subsecciones (`###`) de sus capítulos: es el campo `sin`, con las anclas de
+las secciones. Quitar una sección quita sus subsecciones; para quitar un capítulo entero, se saca del itinerario. En
+el panel, cada capítulo del itinerario tiene un botón con sus secciones, para marcarlas.
+
+* «**Quitar las avanzadas**» (en un capítulo) y «**Quitar lo avanzado de todo el itinerario**» marcan de una vez las
+  secciones que el autor señaló como avanzadas (`{avanzado}` en su título): lo prescindible en una primera lectura.
+* El panel **avisa** si una sección que entra necesita un concepto (un requisito `necesario` del mapa de conceptos)
+  que solo se explica en una sección quitada: el alumno se encontraría con algo que no se le ha contado.
+* Si una sección quitada cambia de título, y con él de ancla, el mapa lo corrige cuando la reconoce y, si no, avisa.
+
+## Versiones
+
+El códice está vivo: los cursos enlazan siempre su versión actual. Al terminar cada curso académico conviene marcar el
+estado del códice con una etiqueta de git (`edicion-2026-27`), para poder recuperar lo que se estudió ese año.
+
+## Los cursos fuera del códice
+
+Los datos de un códice están a la vista como ficheros JSON públicos, junto a su web: `libro.json` (el manifiesto: sus
+capítulos, sus recursos), `Mapa/conceptos.json`, `Cursos/cursos.json` y el `curso.json` de cada curso. Así, otra página
+(el campus virtual de una asignatura, o la biblioteca de códices, que enseña los cursos de cada uno) puede leerlos sin
+pedir nada a nadie.
 
 ## Referencias
 

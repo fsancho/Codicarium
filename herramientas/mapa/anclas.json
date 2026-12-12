@@ -21,9 +21,9 @@
    "ancla": "dentro_de_un_cap%C3%ADtulo/el_%C3%ADndice_de_la_p%C3%A1gina"
   },
   {
-   "nivel": 4,
+   "nivel": 3,
    "texto": "Un ejemplo de sección avanzada",
-   "ancla": "dentro_de_un_cap%C3%ADtulo/el_%C3%ADndice_de_la_p%C3%A1gina/un_ejemplo_de_secci%C3%B3n_avanzada"
+   "ancla": "dentro_de_un_cap%C3%ADtulo/un_ejemplo_de_secci%C3%B3n_avanzada"
   },
   {
    "nivel": 3,
@@ -476,8 +476,23 @@
   },
   {
    "nivel": 2,
-   "texto": "Quitar lo avanzado",
-   "ancla": "quitar_lo_avanzado"
+   "texto": "Lo que ve el alumno",
+   "ancla": "lo_que_ve_el_alumno"
+  },
+  {
+   "nivel": 2,
+   "texto": "Quitar secciones",
+   "ancla": "quitar_secciones"
+  },
+  {
+   "nivel": 2,
+   "texto": "Versiones",
+   "ancla": "versiones"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los cursos fuera del códice",
+   "ancla": "los_cursos_fuera_del_c%C3%B3dice"
   },
   {
    "nivel": 2,
@@ -497,9 +512,39 @@
    "ancla": "la_bibliograf%C3%ADa"
   },
   {
+   "nivel": 3,
+   "texto": "La página Referencias del panel",
+   "ancla": "la_bibliograf%C3%ADa/la_p%C3%A1gina_referencias_del_panel"
+  },
+  {
+   "nivel": 3,
+   "texto": "Verificar",
+   "ancla": "la_bibliograf%C3%ADa/verificar"
+  },
+  {
+   "nivel": 3,
+   "texto": "Las referencias en el mapa",
+   "ancla": "la_bibliograf%C3%ADa/las_referencias_en_el_mapa"
+  },
+  {
    "nivel": 2,
    "texto": "Las imágenes",
    "ancla": "las_im%C3%A1genes"
+  },
+  {
+   "nivel": 3,
+   "texto": "Cómo entra una imagen",
+   "ancla": "las_im%C3%A1genes/c%C3%B3mo_entra_una_imagen"
+  },
+  {
+   "nivel": 3,
+   "texto": "Los créditos visibles",
+   "ancla": "las_im%C3%A1genes/los_cr%C3%A9ditos_visibles"
+  },
+  {
+   "nivel": 3,
+   "texto": "Mejor, figuras propias",
+   "ancla": "las_im%C3%A1genes/mejor_figuras_propias"
   },
   {
    "nivel": 2,

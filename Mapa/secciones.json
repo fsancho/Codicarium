@@ -25,15 +25,15 @@
    "ancla": "dentro_de_un_cap%C3%ADtulo/el_%C3%ADndice_de_la_p%C3%A1gina",
    "titulo": "El índice de la página",
    "nivel": 3,
-   "cuerpo": "A la izquierda, el índice de las secciones del capítulo; pulsar una lleva a ella. Si la ventana es estrecha (un móvil,\nuna ventana pequeña), el índice se esconde y aparece abajo a la izquierda el botón «☰ Índice», que lo abre.\n\nUna sección con la etiqueta **avanzada** junto a su título (en el texto y en el índice) se puede saltar en una primera\nlectura: profundiza, pero lo que viene después no la necesita. Esta misma es un ejemplo:",
-   "huella": "5d9f00f9ef27"
+   "cuerpo": "A la izquierda, el índice de las secciones del capítulo; pulsar una lleva a ella. Si la ventana es estrecha (un móvil,\nuna ventana pequeña), el índice se esconde y aparece abajo a la izquierda el botón «☰ Índice», que lo abre.\n\nUna sección con la etiqueta **avanzada** junto a su título (en el texto y en el índice) se puede saltar en una primera\nlectura: profundiza, pero lo que viene después no la necesita. La subsección que sigue es un ejemplo.",
+   "huella": "ebab42c42a28"
   },
   {
-   "ancla": "dentro_de_un_cap%C3%ADtulo/el_%C3%ADndice_de_la_p%C3%A1gina/un_ejemplo_de_secci%C3%B3n_avanzada",
+   "ancla": "dentro_de_un_cap%C3%ADtulo/un_ejemplo_de_secci%C3%B3n_avanzada",
    "titulo": "Un ejemplo de sección avanzada",
-   "nivel": 4,
-   "cuerpo": "Esta subsección no añade nada que haga falta después; solo muestra cómo se ve la etiqueta.",
-   "huella": "2aaa3184982b",
+   "nivel": 3,
+   "cuerpo": "Esta subsección no añade nada que haga falta después; solo muestra cómo se ve la etiqueta. Un curso puede quitarla: el\ncurso de ejemplo de este códice lo hace (lo veremos en [Cursos](../Cursos_de_un_Codice/index.html)).",
+   "huella": "f8c447133bec",
    "avanzada": true
   },
   {
@@ -649,22 +649,43 @@
    "ancla": null,
    "titulo": "Cursos",
    "nivel": 1,
-   "cuerpo": "Cada asignatura que usa el códice es un curso.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "e24798a00473"
+   "cuerpo": "Un códice es un recurso compartido: sus capítulos, su código, sus prácticas y su mapa sirven a varias asignaturas a la\nvez. Cada asignatura que lo usa es un **curso**: un recorrido por el códice, con sus capítulos, en su orden, agrupados\ncomo los da el profesor, sin las secciones que no entran, y con su información práctica. El códice no cambia por\ntener cursos; solo sabe de ellos lo que dice su carpeta `Cursos/`.\n\nEste códice tiene un curso de ejemplo, el [Taller: escribe tu primer códice](../../Cursos/taller-autores/index.html),\nque sirve para ver cada cosa.",
+   "huella": "a5fffb8b508c"
   },
   {
    "ancla": "un_curso",
    "titulo": "Un curso",
    "nivel": 2,
-   "cuerpo": "Irá aquí: curso.json; la página «Cursos» del panel.",
-   "huella": "a1574a0ef4b7"
+   "cuerpo": "Un curso es una carpeta, `Cursos/<id>/`, con dos ficheros:\n\n* `curso.json`: sus datos y su itinerario;\n* `index.html`: su página, una página markdeep como cualquier otra, con pestañas de información (objetivos,\n  organización, evaluación…) y, encima, el itinerario, que se dibuja solo.\n\nSe crea en la página **Cursos** del panel, con «＋ Curso nuevo», que pone las dos cosas: el itinerario trae TODO el\ncódice, parte a parte, y se quitan los capítulos que no entren. Después, en la misma página:\n\n* **Datos**: el título y su abreviatura (la que se ve en la barra de arriba, como `TALLER`), la titulación, la\n  institución, el periodo, los profesores, una descripción y el **estado** (`en curso`, `terminado`, `en\n  preparación`…). Los cursos `en curso` salen en la portada, bajo el título del códice.\n* **Itinerario**: grupos con su título (y una nota, si se quiere), cada uno con sus capítulos; se reordenan con ↑ y\n  ↓. «Agrupar como las partes del códice» vuelve a empezar con los grupos del índice.\n* **Itinerarios recomendados**: itinerarios del catálogo del mapa que el curso sugiere; la página del curso los\n  enlaza bajo su itinerario.\n\nAl guardar, el panel lo comprueba (los capítulos existen, ninguno se repite, las secciones quitadas existen) y pone al\ndía el registro de cursos del códice. El curso de ejemplo, en su `curso.json`:\n\n~~~~none\n{\n \"id\": \"taller-autores\",\n \"titulo\": \"Taller: escribe tu primer códice\",\n \"corto\": \"TALLER\",\n \"estado\": \"de ejemplo\",\n \"itinerario\": [\n  {\"titulo\": \"Antes de empezar\", \"unidades\": [\"leer_un_codice\", \"ejecutar_el_codigo\"],\n   \"nota\": \"Lo que ve el lector: así sabrás qué estás haciendo.\"},\n  {\"titulo\": \"Escribir\", \"unidades\": [\"crear_un_codice\", \"escribir_un_capitulo\", \"julia_y_javascript\"]},\n  {\"titulo\": \"Mantener y publicar\", \"unidades\": [\"panel_y_mantenimiento\", \"publicar\"]}\n ],\n \"sin\": {\"leer_un_codice\": [\"dentro de un capítulo/un ejemplo de sección avanzada\"]}\n}\n~~~~\n\nLos capítulos se nombran por su identificador de unidad (el del mapa de conceptos y de `libro.json`), que no cambia al\nreordenar el índice.",
+   "huella": "8d2cef753217"
   },
   {
-   "ancla": "quitar_lo_avanzado",
-   "titulo": "Quitar lo avanzado",
+   "ancla": "lo_que_ve_el_alumno",
+   "titulo": "Lo que ve el alumno",
    "nivel": 2,
-   "cuerpo": "Irá aquí: las secciones avanzadas y el campo «sin».",
-   "huella": "21c742fdb455"
+   "cuerpo": "* En la **página del curso**, su itinerario: las tarjetas de sus capítulos, agrupadas como dice el curso, y lo que\n  quita de cada uno.\n* Al pasar al códice desde ella, la barra de arriba ofrece **volver al curso** mientras se navega por el códice en esa\n  pestaña.\n* Los enlaces **anterior y siguiente** de cada capítulo siguen el orden del itinerario (con el rótulo «Itinerario de\n  …»), no el del códice; los extremos llevan a la página del curso.\n* Las secciones que el curso quita se ven **atenuadas**, con el aviso «No entra en …», en el texto y en el índice\n  de la página. Siguen ahí: el alumno que quiera puede leerlas.\n\nPruébalo: entra en el [taller](../../Cursos/taller-autores/index.html), abre «Leer un códice» desde su itinerario y\nbusca la sección avanzada de ejemplo.",
+   "huella": "3c89cbcbddc1"
+  },
+  {
+   "ancla": "quitar_secciones",
+   "titulo": "Quitar secciones",
+   "nivel": 2,
+   "cuerpo": "Un curso puede quitar secciones (`##`) o subsecciones (`###`) de sus capítulos: es el campo `sin`, con las anclas de\nlas secciones. Quitar una sección quita sus subsecciones; para quitar un capítulo entero, se saca del itinerario. En\nel panel, cada capítulo del itinerario tiene un botón con sus secciones, para marcarlas.\n\n* «**Quitar las avanzadas**» (en un capítulo) y «**Quitar lo avanzado de todo el itinerario**» marcan de una vez las\n  secciones que el autor señaló como avanzadas (`{avanzado}` en su título): lo prescindible en una primera lectura.\n* El panel **avisa** si una sección que entra necesita un concepto (un requisito `necesario` del mapa de conceptos)\n  que solo se explica en una sección quitada: el alumno se encontraría con algo que no se le ha contado.\n* Si una sección quitada cambia de título, y con él de ancla, el mapa lo corrige cuando la reconoce y, si no, avisa.",
+   "huella": "45c0e821d972"
+  },
+  {
+   "ancla": "versiones",
+   "titulo": "Versiones",
+   "nivel": 2,
+   "cuerpo": "El códice está vivo: los cursos enlazan siempre su versión actual. Al terminar cada curso académico conviene marcar el\nestado del códice con una etiqueta de git (`edicion-2026-27`), para poder recuperar lo que se estudió ese año.",
+   "huella": "dab1757f9e2a"
+  },
+  {
+   "ancla": "los_cursos_fuera_del_c%C3%B3dice",
+   "titulo": "Los cursos fuera del códice",
+   "nivel": 2,
+   "cuerpo": "Los datos de un códice están a la vista como ficheros JSON públicos, junto a su web: `libro.json` (el manifiesto: sus\ncapítulos, sus recursos), `Mapa/conceptos.json`, `Cursos/cursos.json` y el `curso.json` de cada curso. Así, otra página\n(el campus virtual de una asignatura, o la biblioteca de códices, que enseña los cursos de cada uno) puede leerlos sin\npedir nada a nadie.",
+   "huella": "cf5823bcadf6"
   },
   {
    "ancla": "referencias",
@@ -679,22 +700,64 @@
    "ancla": null,
    "titulo": "Referencias e imágenes",
    "nivel": 1,
-   "cuerpo": "Nada se cita de memoria ni se usa una imagen sin saber de dónde viene.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "d089ecc6f45d"
+   "cuerpo": "Dos normas de un códice: nada se cita de memoria, y no se usa ninguna imagen sin saber de dónde viene. Para cumplirlas\nsin esfuerzo, el códice lleva dos registros, el de las REFERENCIAS y el de los CRÉDITOS de las imágenes, con sus\npáginas en el panel y unas herramientas que comprueban lo que se puede comprobar solo. Cómo se citan las referencias y\nse ponen las figuras en el texto lo contó [Escribir un capítulo](../Escribir_un_Capitulo/index.html#citas_y_referencias);\neste capítulo cuenta cómo se mantienen.",
+   "huella": "fdcf11cf6c31"
   },
   {
    "ancla": "la_bibliograf%C3%ADa",
    "titulo": "La bibliografía",
    "nivel": 2,
-   "cuerpo": "Irá aquí: referencias.json; verificarlas (Crossref, arXiv, OpenLibrary).",
-   "huella": "b177d5a30dba"
+   "cuerpo": "Las referencias del códice están en un registro, `Bibliografia/referencias.json`, en CSL-JSON (el formato de Zotero y\nde muchos gestores de referencias). Cada entrada tiene su **clave** (apellido y año: `graham1994`), con la que se cita,\nsus datos y, si se quiere, una **nota** que dice qué aporta (la que sale en «Para saber más»):\n\n~~~~none\n{\n \"id\": \"graham1994\",\n \"type\": \"book\",\n \"author\": [{\"family\": \"Graham\", \"given\": \"Ronald L.\"}, {\"family\": \"Knuth\", \"given\": \"Donald E.\"},\n            {\"family\": \"Patashnik\", \"given\": \"Oren\"}],\n \"title\": \"Concrete Mathematics: A Foundation for Computer Science\",\n \"edition\": \"2\",\n \"publisher\": \"Addison-Wesley\",\n \"issued\": {\"date-parts\": [[1994]]},\n \"ISBN\": \"9780201558029\",\n \"nota\": \"Las sumas (capítulo 2) y los números triangulares, con muchos ejercicios resueltos.\",\n \"revisado\": true\n}\n~~~~\n\nLas notas pueden ser distintas en cada capítulo (`notas_por_capitulo`), y una referencia puede llevar, además de su\nDOI, ISBN o arXiv, la dirección de una versión de **acceso abierto** (`url_abierta`), a la que llevan sus enlaces.",
+   "huella": "a402fb9101db"
+  },
+  {
+   "ancla": "la_bibliograf%C3%ADa/la_p%C3%A1gina_referencias_del_panel",
+   "titulo": "La página Referencias del panel",
+   "nivel": 3,
+   "cuerpo": "* **＋ Nueva referencia**, a mano, o **Pegar BibTeX**: el que dan Google Scholar, DBLP, arXiv o las editoriales, que\n  se convierte solo (y propone la clave).\n* **Completar desde el DOI**: rellena desde Crossref los datos que falten.\n* **✎ Editar** una entrada y, al revisarla, **✓ Revisada**, con una nota de revisión si hace falta.\n* De cada referencia, dónde se usa: qué capítulos la citan o la recomiendan.\n\nAl guardar, el panel valida el registro (claves repetidas o mal formadas, citas a claves que no existen) y pone al día\nla copia que leen las páginas. Avisa también de las referencias que no usa ningún capítulo.",
+   "huella": "a50073a41bed"
+  },
+  {
+   "ancla": "la_bibliograf%C3%ADa/verificar",
+   "titulo": "Verificar",
+   "nivel": 3,
+   "cuerpo": "**↻ Verificar** (o la tarea «Verificar todas las referencias») contrasta cada referencia con una fuente externa,\nsegún lo que tenga:\n\n| Si tiene | Se busca en |\n|---|---|\n| DOI | Crossref |\n| arXiv | arXiv |\n| ISBN | OpenLibrary |\n| nada de eso | Crossref (artículos) u OpenLibrary (libros), por su título y su primer autor; si no, Semantic Scholar |\n\nY compara el título, el año y los autores: el resultado es «coincide», «discrepancias» o «no encontrada», con lo que\nencontró, y sugerencias (el DOI que falta, un PDF abierto). Comprueba también que sus enlaces responden. Es una ayuda:\nlo que decide es la revisión del autor, que marca «revisada». Las de este códice, por ejemplo, salen con\n«discrepancias» porque OpenLibrary solo da el primer autor: se comprueba a mano, y se marcan revisadas.\n\n!!!att: Por qué tanto cuidado\n    Una referencia escrita de memoria (por una persona o por un modelo de lenguaje) puede traer mal el año, un autor o\n    el título, o no existir. Por eso: ninguna sin verificar; mejor con DOI o ISBN; mejor la versión de acceso abierto,\n    si la hay; y un ejemplo o un dato que no procede de una fuente no se le atribuye.",
+   "huella": "8632b7fdc4e1"
+  },
+  {
+   "ancla": "la_bibliograf%C3%ADa/las_referencias_en_el_mapa",
+   "titulo": "Las referencias en el mapa",
+   "nivel": 3,
+   "cuerpo": "Las referencias que se citan en la sección donde se explica un concepto son sus **fuentes**: la ficha del concepto,\nen el mapa, las enseña. Y el curso de un itinerario junta las lecturas de los capítulos que recorre.",
+   "huella": "2e16ef341c4f"
   },
   {
    "ancla": "las_im%C3%A1genes",
    "titulo": "Las imágenes",
    "nivel": 2,
-   "cuerpo": "Irá aquí: creditos.json; figuras propias y reproducibles; la revisión de imágenes.",
-   "huella": "0dab08e4d13c"
+   "cuerpo": "Cada imagen del códice está en el registro de créditos, `img/creditos.json`, con su ruta como clave:\n\n~~~~none\n\"Temas/Muestrario/img/triangulares.svg\": {\n  \"tipo\": \"figura_libro\",\n  \"origen\": \"propia\",\n  \"autor\": \"…\",\n  \"fuente\": \"Temas/Muestrario/img/figuras.jl\",\n  \"accion\": \"mantener\",\n  \"nota\": \"Generada con el script del capítulo.\",\n  \"revisado\": true,\n  \"paginas\": [\"Temas/Muestrario/index.html\"]\n}\n~~~~\n\n* El **origen**: propia, ajena con licencia libre, ajena, desconocido. Si es ajena, su **autor**, su **fuente** y su\n  **licencia**.\n* La **acción**: mantener, atribuir, sustituir, rehacerla con Julia, redibujarla, buscar una libre en Wikimedia\n  Commons…\n* **Dónde se usa** y su contexto, que pone solo el inventario.",
+   "huella": "816548bec880"
+  },
+  {
+   "ancla": "las_im%C3%A1genes/c%C3%B3mo_entra_una_imagen",
+   "titulo": "Cómo entra una imagen",
+   "nivel": 3,
+   "cuerpo": "* Desde la página **Escribir**, con el botón de imagen: se guarda en la carpeta `img/` del capítulo y se apunta en el\n  registro con lo que dice el autor (de quién es, de dónde sale, con qué licencia), ya revisada: es su declaración.\n* Si se copia a mano, el **inventario** (tarea «Inventario de imágenes», también en «Poner al día») recorre las páginas, apunta las imágenes\n  nuevas con su contexto y marca las que ya no usa nadie. Lo ya clasificado no lo toca.\n* En la página **Imágenes** del panel se clasifican las que faltan («✓ Guardar como revisada»).\n\nEn un códice que viene de otro sitio, con muchas imágenes sin clasificar, se pueden PRECLASIFICAR (un modelo de\nlenguaje propone el tipo, el origen probable y la acción, con su confianza, en un fichero de propuestas que se\nincorpora al registro); la propuesta es orientativa, y el autor decide en la misma página.",
+   "huella": "e711f0d16c2a"
+  },
+  {
+   "ancla": "las_im%C3%A1genes/los_cr%C3%A9ditos_visibles",
+   "titulo": "Los créditos visibles",
+   "nivel": 3,
+   "cuerpo": "De las imágenes ajenas que hay que atribuir salen sus **créditos**: «Imagen: autor · licencia», bajo la imagen (en su\nleyenda, si la tiene) y en su texto emergente, y la lista completa, capítulo a capítulo, en el `LICENCIA.md` del\ncódice. Se rehacen solos al guardar el registro; el panel avisa de las que no tienen autor o licencia.",
+   "huella": "2dd009bbd1c2"
+  },
+  {
+   "ancla": "las_im%C3%A1genes/mejor_figuras_propias",
+   "titulo": "Mejor, figuras propias",
+   "nivel": 3,
+   "cuerpo": "Mejor que una imagen ajena, una figura PROPIA y REPRODUCIBLE: un `img/figuras.jl` en la carpeta del capítulo que la\ndibuja, para poder rehacerla cuando cambie algo. La del Muestrario, [los números\ntriangulares](../Muestrario/index.html#figuras_y_diagramas), se hace así. Las ajenas, solo de licencia comprobada.",
+   "huella": "7ad3de3f4888"
   },
   {
    "ancla": "referencias",

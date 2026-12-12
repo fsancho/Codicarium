@@ -600,6 +600,12 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       itinerarios» (conceptos y requisitos, con la media de ejemplo; mantenerlo; proponer y aceptar; itinerarios,
       resúmenes y pegamento; conceptos comunes). El LEEME («Un capítulo nuevo», con «＋ Capítulo nuevo») y el
       Muestrario, sin enlaces a lo retirado. Pendiente: proponer los conceptos de los capítulos nuevos (LLM).
+- [x] (12-12-2026) Tanda D: «Cursos» (un curso y la página Cursos del panel; lo que ve el alumno; quitar secciones y
+      lo avanzado; versiones; los JSON públicos) con un CURSO DE EJEMPLO, `Cursos/taller-autores` («Taller: escribe tu
+      primer códice», estado «de ejemplo»), que quita la sección avanzada de ejemplo de «Leer un códice» (subida a
+      `###`: `sin` solo quita `##` y `###`). «Referencias e imágenes» (el registro CSL-JSON, la página Referencias,
+      verificar, las fuentes en el mapa; el registro de créditos, cómo entra una imagen, los créditos visibles, figuras
+      propias).
 - [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,
