@@ -17,10 +17,10 @@
   "portada": ""
  },
  "cifras": {
-  "capitulos": 16,
+  "capitulos": 14,
   "conceptos": 3,
   "bloques_ejecutables": 42,
-  "practicas": 2,
+  "practicas": 1,
   "imagenes": 1
  },
  "bloques": [
@@ -35,10 +35,6 @@
   {
    "id": "parte_iii_pa",
    "titulo": "Parte III · Para el bibliotecario"
-  },
-  {
-   "id": "provisional_",
-   "titulo": "Provisional · El ejemplo de antes (se retirará)"
   },
   {
    "id": "apendices",
@@ -149,22 +145,6 @@
    "numero": "13",
    "pagina": "Temas/Biblioteca_de_Codices/index.html",
    "descripcion": "El portal que reúne códices (fichas, conceptos comunes, Index rerum) y cómo se monta uno propio"
-  },
-  {
-   "id": "primer_capitulo",
-   "titulo": "Primer capítulo",
-   "bloque": "provisional_",
-   "numero": "14",
-   "pagina": "Temas/Primer_Capitulo/index.html",
-   "descripcion": "Un capítulo de ejemplo, con un bloque ejecutable"
-  },
-  {
-   "id": "segundo_capitulo",
-   "titulo": "Medias",
-   "bloque": "provisional_",
-   "numero": "15",
-   "pagina": "Temas/Segundo_Capitulo/index.html",
-   "descripcion": "La media, que se apoya en la suma"
   },
   {
    "id": "muestrario",

@@ -1,30 +1,185 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Librerías y prácticas
 
-El código que acompaña a los capítulos: dónde vive, cómo lo cargan las páginas y las prácticas, y cómo se mantiene.
+El código de un códice no vive solo en sus páginas. Lo que se usa en varios sitios va en sus **librerías**: ficheros
+de código, escritos para entenderse, que cargan los bloques de las páginas y los ficheros de **prácticas** con los que
+el lector trabaja en su ordenador. Este capítulo cuenta cómo se organizan, con la librería de ejemplo de este códice,
+`Ejemplo.jl`, y lo que el sistema hace con ellas: la ayuda emergente, las prácticas, los choques de nombres y qué se
+rehace cuando cambian.
 
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+## Una librería
 
-## Librerías
+Las librerías están en la carpeta que dice `libro.toml` (`[codigo] librerias`; en este códice, `Julia/Librerias`).
+Un bloque de una página carga una con `include` y su nombre, sin ruta: el servidor la busca en esa carpeta.
 
-Irá aquí: la carpeta de libro.toml; cargar unas desde otras; subcarpetas y copias de otro proyecto.
+La de este códice empieza por una idea sencilla:
+
+!!!def:#suma Suma de los primeros números
+    La **suma de los $n$ primeros números naturales** es $S(n) = 1 + 2 + \dots + n$, que vale
+    $\frac{n(n+1)}{2}$.
+
+En la librería, la función `suma_hasta` la calcula sumando uno a uno, como dice la definición (y no con la
+fórmula): así se ve el algoritmo.
+
+~~~~ Julia
+"""
+    suma_hasta(n) -> Int
+
+La suma de los `n` primeros números naturales, sumándolos uno a uno (y no con
+la fórmula n(n+1)/2: así se ve el algoritmo).
+"""
+function suma_hasta(n)
+    total = 0
+    for i in 1:n
+        total += i
+    end
+    return total
+end
+~~~~
+[Listado [lst-suma]: `suma_hasta`, en `Julia/Librerias/Ejemplo.jl`.]
+
+Desde una página, se carga y se usa:
+
+~~~~ Julia live
+include("Ejemplo.jl")
+
+suma_hasta(10), suma_hasta(100)
+~~~~
+
+Pasa el ratón por `suma_hasta` en el bloque: es la ayuda emergente, que sale del docstring (lo veremos en
+[Docstrings y ayuda emergente](#docstrings_y_ayuda_emergente)).
+
+### Los principios
+
+El sistema no impone cómo se escribe el código, pero las librerías de sus códices siguen unos principios, los de un
+libro que enseña (el `CLAUDE.md` de un códice puede cambiarlos):
+
+* **La comprensión antes que la eficiencia**: código legible, nombres expresivos en el idioma del códice, pasos
+  explícitos que reflejen el pseudocódigo del texto, y comentarios que conecten cada trozo con la teoría.
+* **Mínimas dependencias**: el lenguaje lo más puro posible; cada paquete añadido es algo más que el lector tiene que
+  instalar.
+* **Funciones como argumento** (los vecinos, la heurística, la energía…), para que un mismo algoritmo sirva a muchos
+  problemas.
+* Una librería no supone que se carga en `Main` (usa `@__MODULE__`), y es compatible con Julia 1.10.
+
+Los listados del código de las librerías, como el [[#lst-suma]], son para leerlos; los **ejemplos de uso**, en cambio,
+van en bloques ejecutables, sin la salida escrita a mano.
+
+## Una función que usa otra
+
+!!!def:#media Media aritmética
+    La **media** de $x_1, \dots, x_n$ es $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$: su suma dividida entre cuántos son.
+
+La media de los $n$ primeros números es, por la [[#suma]], $\frac{n+1}{2}$. La librería tiene una segunda función,
+`media`, y lo comprobamos:
+
+~~~~ Julia live
+include("Ejemplo.jl")
+
+n = 10
+media(1:n), (n + 1) / 2, media([2.0, 4.0, 9.0])
+~~~~
+
+Para la media hace falta la suma. En el [mapa de conceptos](../../Mapa/index.html), la media tiene como REQUISITO la
+suma (lo veremos en [Mapa de conceptos e itinerarios](../Mapa_de_Conceptos/index.html)).
+
+!!!ejercicio:#ej-mediana La mediana
+    La **mediana** es el valor central de unos datos ordenados. Escribe `mediana(xs)` en la librería, con su
+    docstring, y compárala con la media en `[1, 2, 3, 100]`. ¿Cuál describe mejor esos datos?
+
+### Librerías que cargan otras
+
+Una librería puede cargar otra de la misma carpeta sin ruta, `include("Otra.jl")`: se cargan juntas en la sesión, y
+una que ya está cargada no se vuelve a cargar (salvo que haya cambiado el fichero).
+
+Si una librería es grande, o viene de otro proyecto, puede vivir en una **subcarpeta** (`Librerias/Paquete/src/…`).
+Entonces, arriba, un fichero de ENTRADA (`Librerias/Paquete.jl`) la carga:
+
+~~~~none
+include(joinpath(@__DIR__, "Paquete", "src", "Paquete.jl"))
+using .Paquete
+~~~~
+
+y es lo que cargan las páginas y las prácticas. La ayuda emergente, las huellas y la búsqueda de choques siguen los
+`include` por toda la cadena, siempre que se escriban así: `include("x.jl")` (relativo al fichero que lo hace) o
+`include(joinpath(@__DIR__, …))`.
+
+Si la librería es una COPIA de otro proyecto, el códice declara la copia (una pieza `copias` en
+`herramientas/panel/piezas_libro.json`) y una tarea que la sincroniza (`herramientas/comprobar/copiar.jl`): el panel
+avisa cuando el original cambia.
 
 ## Docstrings y ayuda emergente
 
-Irá aquí: la firma en la primera línea; la ayuda al pasar el ratón.
+Cada función y cada tipo de una librería lleva su **docstring**, cuya primera línea sangrada es la FIRMA, con lo que
+devuelve:
+
+~~~~none
+"""
+    media(xs) -> Float64
+
+La media aritmética de los números `xs`: su suma dividida entre cuántos hay.
+"""
+~~~~
+
+De los docstrings sale la **ayuda emergente** de las páginas: en los bloques de código, los nombres de las funciones y
+los tipos de las librerías van subrayados con puntos, y al pasar el ratón se ve su firma, su explicación y dónde están
+definidos. También los nombres citados en el texto como código, si son de una librería: `media`. El índice de esa ayuda
+(`md/ayuda_julia.js`) lo rehace la tarea «Regenerar el índice de la ayuda emergente», y también lo hacen, solas, la que
+guarda los resultados de los bloques y la que prepara el paquete de prácticas.
 
 ## Prácticas
 
-Irá aquí: scripts de VS Code con celdas; ejecutarlas todas.
+Las prácticas son ficheros para trabajar en VS Code, celda a celda. Van en la carpeta de prácticas de `libro.toml`, en
+una subcarpeta con el MISMO nombre que la del capítulo: las de este, en `Julia/Practicas/Librerias_y_Practicas/`.
+Cargan las librerías con su ruta relativa:
+
+~~~~none
+#=
+Ejemplos.jl — prácticas del capítulo «Librerías y prácticas»
+
+CÓMO USARLO EN VS CODE
+  Cada bloque que empieza con «##» es una CELDA: ponte en ella y pulsa Mayús+Intro para ejecutarla.
+=#
+
+## Cargar la librería (ruta relativa desde esta carpeta)
+include("../../Librerias/Ejemplo.jl")
+
+## Comprobar la suma con la fórmula
+n = 100
+suma_hasta(n) == n * (n + 1) ÷ 2
+~~~~
+
+* Una línea que empieza por `##` es una **celda nueva**: cuidado con los dibujos hechos con caracteres (un tablero,
+  un laberinto) que empiecen así.
+* Las explicaciones, entre `#=` y `=#`. Una cadena sola justo antes de otra línea es un docstring de lo que sigue, no
+  un comentario.
+* `@which` y compañía necesitan `using InteractiveUtils` fuera de la consola.
+
+Tras tocar una librería, la tarea «**Ejecutar todas las prácticas**» comprueba que siguen funcionando. Las prácticas
+llegan al lector en el **paquete de prácticas**, con las librerías y el servidor (lo veremos en
+[Publicar](../Publicar/index.html)).
 
 ## Choques de nombres
 
-Irá aquí: librerías que se cargan juntas; buscarlos.
+Las librerías se cargan juntas en la misma sesión, así que dos de ellas pueden CHOCAR: definir el mismo nombre. Chocan
+los tipos con el mismo nombre (o un tipo y una función) y los métodos con la MISMA firma; dos métodos de una función
+con firmas distintas conviven sin problema. Los nombres internos, los que empiezan por `_`, también chocan.
+
+* Ante un choque, lo primero es **renombrar**.
+* Una librería va en su propio módulo solo si es grande, o si tiene un tipo que chocaría con otro y no se puede
+  renombrar con naturalidad.
+
+Al crear o ampliar una librería, la tarea «**Buscar choques de nombres**» los busca entre todas.
 
 ## Las huellas
 
-Irá aquí: qué se rehace cuando cambia el código (y qué no, si solo cambia un comentario).
+El panel sabe qué páginas usan cada librería (por sus `include`, siguiendo la cadena), y guarda la **huella** del
+código: un resumen de su texto SIN los comentarios. Cuando la huella cambia, avisa de que los resultados guardados de
+esas páginas pueden haber quedado desfasados, y «Poner al día» los rehace. Cambiar un comentario o un docstring no
+cambia la huella: no obliga a rehacer nada (solo la ayuda emergente, que sale de los docstrings).
+
+Así, la regla al tocar una librería: comprobar sus prácticas y los bloques de los capítulos que la usan. El panel dice
+cuáles son.
 
 ## Referencias
 

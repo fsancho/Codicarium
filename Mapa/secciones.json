@@ -526,43 +526,64 @@
    "ancla": null,
    "titulo": "Librerías y prácticas",
    "nivel": 1,
-   "cuerpo": "El código que acompaña a los capítulos: dónde vive, cómo lo cargan las páginas y las prácticas, y cómo se mantiene.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "fa27de526378"
+   "cuerpo": "El código de un códice no vive solo en sus páginas. Lo que se usa en varios sitios va en sus **librerías**: ficheros\nde código, escritos para entenderse, que cargan los bloques de las páginas y los ficheros de **prácticas** con los que\nel lector trabaja en su ordenador. Este capítulo cuenta cómo se organizan, con la librería de ejemplo de este códice,\n`Ejemplo.jl`, y lo que el sistema hace con ellas: la ayuda emergente, las prácticas, los choques de nombres y qué se\nrehace cuando cambian.",
+   "huella": "1af4b97d2928"
   },
   {
-   "ancla": "librer%C3%ADas",
-   "titulo": "Librerías",
+   "ancla": "una_librer%C3%ADa",
+   "titulo": "Una librería",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la carpeta de libro.toml; cargar unas desde otras; subcarpetas y copias de otro proyecto.",
-   "huella": "331061f72dbd"
+   "cuerpo": "Las librerías están en la carpeta que dice `libro.toml` (`[codigo] librerias`; en este códice, `Julia/Librerias`).\nUn bloque de una página carga una con `include` y su nombre, sin ruta: el servidor la busca en esa carpeta.\n\nLa de este códice empieza por una idea sencilla:\n\n!!!def:#suma Suma de los primeros números\n    La **suma de los $n$ primeros números naturales** es $S(n) = 1 + 2 + \\dots + n$, que vale\n    $\\frac{n(n+1)}{2}$.\n\nEn la librería, la función `suma_hasta` la calcula sumando uno a uno, como dice la definición (y no con la\nfórmula): así se ve el algoritmo.\n\n~~~~ Julia\n\"\"\"\n    suma_hasta(n) -> Int\n\nLa suma de los `n` primeros números naturales, sumándolos uno a uno (y no con\nla fórmula n(n+1)/2: así se ve el algoritmo).\n\"\"\"\nfunction suma_hasta(n)\n    total = 0\n    for i in 1:n\n        total += i\n    end\n    return total\nend\n~~~~\n[Listado [lst-suma]: `suma_hasta`, en `Julia/Librerias/Ejemplo.jl`.]\n\nDesde una página, se carga y se usa:\n\n~~~~ Julia live\ninclude(\"Ejemplo.jl\")\n\nsuma_hasta(10), suma_hasta(100)\n~~~~\n\nPasa el ratón por `suma_hasta` en el bloque: es la ayuda emergente, que sale del docstring (lo veremos en\n[Docstrings y ayuda emergente](#docstrings_y_ayuda_emergente)).",
+   "huella": "34d38d88baa8"
+  },
+  {
+   "ancla": "una_librer%C3%ADa/los_principios",
+   "titulo": "Los principios",
+   "nivel": 3,
+   "cuerpo": "El sistema no impone cómo se escribe el código, pero las librerías de sus códices siguen unos principios, los de un\nlibro que enseña (el `CLAUDE.md` de un códice puede cambiarlos):\n\n* **La comprensión antes que la eficiencia**: código legible, nombres expresivos en el idioma del códice, pasos\n  explícitos que reflejen el pseudocódigo del texto, y comentarios que conecten cada trozo con la teoría.\n* **Mínimas dependencias**: el lenguaje lo más puro posible; cada paquete añadido es algo más que el lector tiene que\n  instalar.\n* **Funciones como argumento** (los vecinos, la heurística, la energía…), para que un mismo algoritmo sirva a muchos\n  problemas.\n* Una librería no supone que se carga en `Main` (usa `@__MODULE__`), y es compatible con Julia 1.10.\n\nLos listados del código de las librerías, como el [[#lst-suma]], son para leerlos; los **ejemplos de uso**, en cambio,\nvan en bloques ejecutables, sin la salida escrita a mano.",
+   "huella": "0180c71f1e7b"
+  },
+  {
+   "ancla": "una_funci%C3%B3n_que_usa_otra",
+   "titulo": "Una función que usa otra",
+   "nivel": 2,
+   "cuerpo": "!!!def:#media Media aritmética\n    La **media** de $x_1, \\dots, x_n$ es $\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$: su suma dividida entre cuántos son.\n\nLa media de los $n$ primeros números es, por la [[#suma]], $\\frac{n+1}{2}$. La librería tiene una segunda función,\n`media`, y lo comprobamos:\n\n~~~~ Julia live\ninclude(\"Ejemplo.jl\")\n\nn = 10\nmedia(1:n), (n + 1) / 2, media([2.0, 4.0, 9.0])\n~~~~\n\nPara la media hace falta la suma. En el [mapa de conceptos](../../Mapa/index.html), la media tiene como REQUISITO la\nsuma (lo veremos en [Mapa de conceptos e itinerarios](../Mapa_de_Conceptos/index.html)).\n\n!!!ejercicio:#ej-mediana La mediana\n    La **mediana** es el valor central de unos datos ordenados. Escribe `mediana(xs)` en la librería, con su\n    docstring, y compárala con la media en `[1, 2, 3, 100]`. ¿Cuál describe mejor esos datos?",
+   "huella": "84b0dec8aaea"
+  },
+  {
+   "ancla": "una_funci%C3%B3n_que_usa_otra/librer%C3%ADas_que_cargan_otras",
+   "titulo": "Librerías que cargan otras",
+   "nivel": 3,
+   "cuerpo": "Una librería puede cargar otra de la misma carpeta sin ruta, `include(\"Otra.jl\")`: se cargan juntas en la sesión, y\nuna que ya está cargada no se vuelve a cargar (salvo que haya cambiado el fichero).\n\nSi una librería es grande, o viene de otro proyecto, puede vivir en una **subcarpeta** (`Librerias/Paquete/src/…`).\nEntonces, arriba, un fichero de ENTRADA (`Librerias/Paquete.jl`) la carga:\n\n~~~~none\ninclude(joinpath(@__DIR__, \"Paquete\", \"src\", \"Paquete.jl\"))\nusing .Paquete\n~~~~\n\ny es lo que cargan las páginas y las prácticas. La ayuda emergente, las huellas y la búsqueda de choques siguen los\n`include` por toda la cadena, siempre que se escriban así: `include(\"x.jl\")` (relativo al fichero que lo hace) o\n`include(joinpath(@__DIR__, …))`.\n\nSi la librería es una COPIA de otro proyecto, el códice declara la copia (una pieza `copias` en\n`herramientas/panel/piezas_libro.json`) y una tarea que la sincroniza (`herramientas/comprobar/copiar.jl`): el panel\navisa cuando el original cambia.",
+   "huella": "9f01416f8732"
   },
   {
    "ancla": "docstrings_y_ayuda_emergente",
    "titulo": "Docstrings y ayuda emergente",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la firma en la primera línea; la ayuda al pasar el ratón.",
-   "huella": "78c2c99d3969"
+   "cuerpo": "Cada función y cada tipo de una librería lleva su **docstring**, cuya primera línea sangrada es la FIRMA, con lo que\ndevuelve:\n\n~~~~none\n\"\"\"\n    media(xs) -> Float64\n\nLa media aritmética de los números `xs`: su suma dividida entre cuántos hay.\n\"\"\"\n~~~~\n\nDe los docstrings sale la **ayuda emergente** de las páginas: en los bloques de código, los nombres de las funciones y\nlos tipos de las librerías van subrayados con puntos, y al pasar el ratón se ve su firma, su explicación y dónde están\ndefinidos. También los nombres citados en el texto como código, si son de una librería: `media`. El índice de esa ayuda\n(`md/ayuda_julia.js`) lo rehace la tarea «Regenerar el índice de la ayuda emergente», y también lo hacen, solas, la que\nguarda los resultados de los bloques y la que prepara el paquete de prácticas.",
+   "huella": "744266b59dfe"
   },
   {
    "ancla": "pr%C3%A1cticas",
    "titulo": "Prácticas",
    "nivel": 2,
-   "cuerpo": "Irá aquí: scripts de VS Code con celdas; ejecutarlas todas.",
-   "huella": "c75245ddf6ce"
+   "cuerpo": "Las prácticas son ficheros para trabajar en VS Code, celda a celda. Van en la carpeta de prácticas de `libro.toml`, en\nuna subcarpeta con el MISMO nombre que la del capítulo: las de este, en `Julia/Practicas/Librerias_y_Practicas/`.\nCargan las librerías con su ruta relativa:\n\n~~~~none\n#=\nEjemplos.jl — prácticas del capítulo «Librerías y prácticas»\n\nCÓMO USARLO EN VS CODE\n  Cada bloque que empieza con «##» es una CELDA: ponte en ella y pulsa Mayús+Intro para ejecutarla.\n=#\n\n## Cargar la librería (ruta relativa desde esta carpeta)\ninclude(\"../../Librerias/Ejemplo.jl\")\n\n## Comprobar la suma con la fórmula\nn = 100\nsuma_hasta(n) == n * (n + 1) ÷ 2\n~~~~\n\n* Una línea que empieza por `##` es una **celda nueva**: cuidado con los dibujos hechos con caracteres (un tablero,\n  un laberinto) que empiecen así.\n* Las explicaciones, entre `#=` y `=#`. Una cadena sola justo antes de otra línea es un docstring de lo que sigue, no\n  un comentario.\n* `@which` y compañía necesitan `using InteractiveUtils` fuera de la consola.\n\nTras tocar una librería, la tarea «**Ejecutar todas las prácticas**» comprueba que siguen funcionando. Las prácticas\nllegan al lector en el **paquete de prácticas**, con las librerías y el servidor (lo veremos en\n[Publicar](../Publicar/index.html)).",
+   "huella": "fbc8e7ea8def"
   },
   {
    "ancla": "choques_de_nombres",
    "titulo": "Choques de nombres",
    "nivel": 2,
-   "cuerpo": "Irá aquí: librerías que se cargan juntas; buscarlos.",
-   "huella": "c1d4fc5b3912"
+   "cuerpo": "Las librerías se cargan juntas en la misma sesión, así que dos de ellas pueden CHOCAR: definir el mismo nombre. Chocan\nlos tipos con el mismo nombre (o un tipo y una función) y los métodos con la MISMA firma; dos métodos de una función\ncon firmas distintas conviven sin problema. Los nombres internos, los que empiezan por `_`, también chocan.\n\n* Ante un choque, lo primero es **renombrar**.\n* Una librería va en su propio módulo solo si es grande, o si tiene un tipo que chocaría con otro y no se puede\n  renombrar con naturalidad.\n\nAl crear o ampliar una librería, la tarea «**Buscar choques de nombres**» los busca entre todas.",
+   "huella": "af1d9984c1a6"
   },
   {
    "ancla": "las_huellas",
    "titulo": "Las huellas",
    "nivel": 2,
-   "cuerpo": "Irá aquí: qué se rehace cuando cambia el código (y qué no, si solo cambia un comentario).",
-   "huella": "4f62d7fd84ce"
+   "cuerpo": "El panel sabe qué páginas usan cada librería (por sus `include`, siguiendo la cadena), y guarda la **huella** del\ncódigo: un resumen de su texto SIN los comentarios. Cuando la huella cambia, avisa de que los resultados guardados de\nesas páginas pueden haber quedado desfasados, y «Poner al día» los rehace. Cambiar un comentario o un docstring no\ncambia la huella: no obliga a rehacer nada (solo la ayuda emergente, que sale de los docstrings).\n\nAsí, la regla al tocar una librería: comprobar sus prácticas y los bloques de los capítulos que la usan. El panel dice\ncuáles son.",
+   "huella": "e08a62efcb3f"
   },
   {
    "ancla": "referencias",
@@ -577,36 +598,43 @@
    "ancla": null,
    "titulo": "Mapa de conceptos e itinerarios",
    "nivel": 1,
-   "cuerpo": "El mapa dice qué explica el códice y qué necesita cada cosa.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "1b82aa2387ea"
+   "cuerpo": "El mapa de conceptos dice QUÉ explica el códice y QUÉ necesita cada cosa. Con él, el lector pregunta «¿qué necesito\npara entender esto?» y el códice le contesta con un itinerario: lo que hay que estudiar antes, en orden. Cómo se usa\nlo contó [Leer un códice](../Leer_un_Codice/index.html#el_mapa_de_conceptos); este capítulo cuenta cómo se hace y se\nmantiene.",
+   "huella": "bffbfb46ce37"
   },
   {
    "ancla": "conceptos_y_requisitos",
    "titulo": "Conceptos y requisitos",
    "nivel": 2,
-   "cuerpo": "Irá aquí: qué es un concepto, una aparición, un requisito necesario o recomendable.",
-   "huella": "d85208fd5d2f"
+   "cuerpo": "Un **concepto** es una idea con nombre que el códice EXPLICA: una definición, un algoritmo, un teorema, un modelo, una\ntécnica, un problema o un ejemplo clásico, una herramienta. Cada uno se define en UNA sección, la que lo explica.\n\n* Si otra sección lo vuelve a presentar (lo usa, lo pone de ejemplo, lo amplía un poco), es una **aparición** de ese\n  concepto, con su papel, no un concepto nuevo. Si lo amplía de verdad, son dos conceptos, unidos por un requisito.\n* Un **requisito** de un concepto es otro que hace falta conocer antes para entenderlo. Solo los DIRECTOS: si A\n  necesita B y B necesita C, A no lista C (el mapa ya lo sabe). Cada requisito lleva su **fuerza**, `necesario` (sin\n  él no se entiende) o `recomendable` (ayuda), y su **porqué**, en una frase.\n* Un requisito no puede estar en un capítulo POSTERIOR, salvo en una sección marcada con\n  `!!!avanzado: ⏭ Requiere el capítulo de…` (las [normas del\n  texto](../Escribir_un_Capitulo/index.html#normas_del_texto)). Un anticipo («lo veremos en…») no es un requisito.\n\nEste códice tiene tres conceptos, en [Librerías y prácticas](../Librerias_y_Practicas/index.html): la suma de los\nprimeros números, la media aritmética, que la necesita, y la mediana, para la que la media es recomendable. En\n`Mapa/conceptos.json`, la media es así:\n\n~~~~none\n{\n \"id\": \"librerias_y_practicas.media\",\n \"nombre\": \"Media aritmética\",\n \"tipo\": \"definicion\",\n \"unidad\": \"librerias_y_practicas\",\n \"descripcion\": \"La suma de unos números dividida entre cuántos hay; en la librería, media.\",\n \"alias\": [\"media\"],\n \"codigo\": [\"media\"],\n \"definido_en\": {\"unidad\": \"librerias_y_practicas\", \"seccion\": \"Una función que usa otra\", \"ancla\": \"…\"},\n \"aparece_en\": [],\n \"requisitos\": [\n  {\"id\": \"librerias_y_practicas.suma\", \"fuerza\": \"necesario\",\n   \"por_que\": \"La media se define como una suma dividida entre el número de términos.\"}\n ]\n}\n~~~~\n\nLas **unidades** del mapa (los capítulos) y sus números salen del índice del códice, y las **anclas** de las secciones,\nde las páginas ya dibujadas: el identificador de un concepto no lleva números, y no cambia al reordenar los capítulos.\n\nEn el [mapa](../../Mapa/index.html) se ven: pulsa la media y verás su requisito, con su porqué, y la sección donde\nse explica.",
+   "huella": "d1030b6162c6"
+  },
+  {
+   "ancla": "conceptos_y_requisitos/mantenerlo",
+   "titulo": "Mantenerlo",
+   "nivel": 3,
+   "cuerpo": "La tarea «**Actualizar el mapa**» (en «Poner al día», sola, cuando cambian los capítulos) lee las secciones y sus anclas\n(con Chrome; sin él, «Validar el mapa», con las anclas ya conocidas) y lo VALIDA: requisitos que no existen o se\nrepiten, ciclos y dependencias hacia delante. Si una sección se renombra, lo detecta cuando el nombre se parece y la\ncorrige; si no, avisa.\n\n| Cambio | Qué hacer |\n|---|---|\n| Retocar el texto de un capítulo | Nada |\n| Renombrar o mover secciones | Actualizar el mapa (lo hace «Poner al día») |\n| Una sección o un capítulo nuevos | Proponer sus conceptos, aceptarlos y actualizar el mapa |\n| Reordenar los capítulos | Actualizar el mapa y revisar los avisos de dependencias hacia delante |",
+   "huella": "8d8eeacc6440"
   },
   {
    "ancla": "proponer_y_aceptar",
    "titulo": "Proponer y aceptar",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la propuesta sección a sección; la bandeja.",
-   "huella": "d1e2237e28df"
+   "cuerpo": "Un mapa se puede hacer a mano, en el JSON. Pero lo normal es que lo PROPONGA un modelo de lenguaje y lo ACEPTE el\nautor, sección a sección:\n\n1. La tarea «**Proponer los conceptos de un capítulo**» manda al modelo, sección a sección, su texto, los conceptos que\n   ya existen (de ese capítulo y de los anteriores) y los criterios de arriba. El modelo propone los conceptos NUEVOS\n   que define la sección (con su tipo, su descripción, sus alias, sus funciones y sus requisitos directos), las\n   APARICIONES de los que ya existen y los que el mapa da por definidos ahí y ya no ve.\n2. Las propuestas se validan solas (identificadores nuevos, requisitos que existen y no están más adelante, sin ciclos)\n   y se guardan aparte, en `herramientas/mapa/propuestas/<capítulo>.json`, SIN PUBLICAR.\n3. En la página **Revisar** del panel, «Conceptos propuestos»: cada propuesta, para aceptarla (pasa al mapa),\n   corregirla o descartarla. Al revisar, mirar sobre todo los requisitos: son lo que más se equivoca y lo que más\n   importa.\n\nEl registro guarda la huella del texto de cada sección: si se reescribe, el panel avisa de que sus conceptos pueden\nhaber quedado viejos («Volver a proponer»). Un mapa hecho sin propuestas (a mano, o traído de otro sitio) se marca como\naceptado con la tarea «Importar el registro de conceptos de un mapa ya hecho», sin llamar a ningún modelo.",
+   "huella": "6c4749e4fab7"
   },
   {
    "ancla": "itinerarios",
    "titulo": "Itinerarios",
    "nivel": 2,
-   "cuerpo": "Irá aquí: recorridos con su texto de enlace.",
-   "huella": "3cb502976882"
+   "cuerpo": "Un **itinerario** es una lista de conceptos OBJETIVO; el mapa calcula el resto: todos sus requisitos, directos e\nindirectos, en orden de estudio. Su **curso** (`Mapa/curso.html#o=…`) monta un texto con lo necesario:\n\n* **completos**, con su sección entera: los objetivos y sus requisitos NECESARIOS directos;\n* **en resumen**, en un recuadro «Antes de seguir» con una frase y el enlace a donde se explican: el resto de la\n  cadena.\n\nEl lector hace los suyos en el mapa. El autor prepara además un **catálogo** de itinerarios, con título y descripción,\nen la página **Itinerarios** del panel (`Mapa/itinerarios.json`). Este códice tiene uno: [Lo mínimo para calcular una\nmedia](../../Mapa/curso.html#o=librerias_y_practicas.media), que estudia la media completa y recuerda la suma.\n\nLo que propone un modelo, y se revisa en la misma página:\n\n* los **resúmenes** de los conceptos para los recuadros «Antes de seguir», de uno o dos párrafos, redactados a partir\n  del texto de su sección;\n* el **pegamento** de un itinerario del catálogo («Generar el pegamento de un itinerario»): una introducción, las\n  transiciones entre secciones y un cierre, para que el curso se lea como un texto seguido. Se marca como texto\n  generado.\n\nLos dos guardan la huella del texto del que salen, y avisan cuando cambia.",
+   "huella": "01a7f3452a17"
   },
   {
    "ancla": "conceptos_comunes",
    "titulo": "Conceptos comunes",
    "nivel": 2,
-   "cuerpo": "Irá aquí: los que comparten varios códices (el registro del portal).",
-   "huella": "bf388beb75ae"
+   "cuerpo": "Varios códices pueden explicar el mismo concepto (un grafo, una probabilidad). Si están en la misma **biblioteca de\ncódices**, el bibliotecario decide qué conceptos son el mismo o están relacionados, y cada códice trae esos enlaces a\nsu mapa con la tarea «**Traer los enlaces a otros códices**»: el panel de un concepto dice dónde más se explica, con el\nenlace. Cómo se decide, en [Una biblioteca de códices](../Biblioteca_de_Codices/index.html).",
+   "huella": "5982176034bb"
   },
   {
    "ancla": "referencias",
@@ -859,66 +887,6 @@
    "huella": "07eb1baf4ba5"
   }
  ],
- "Primer_Capitulo/index.html": [
-  {
-   "ancla": null,
-   "titulo": "Primer capítulo",
-   "nivel": 1,
-   "cuerpo": "Este capítulo es un EJEMPLO que viene con el esqueleto de un libro nuevo: muestra cómo se escribe un capítulo y qué\npiezas usa. Sustitúyelo por el tuyo (o cópialo como plantilla). Está escrito en **markdeep**: Markdown dentro de un\n`.html`, con fórmulas como $\\sum_{i=1}^n i = \\frac{n(n+1)}{2}$, notas al margen ^[Una nota al margen se escribe así,\nentre `^[` y `]`, y se coloca a la altura de su llamada.] y bloques numerados.",
-   "huella": "1e93fe1a43eb"
-  },
-  {
-   "ancla": "una_definici%C3%B3n",
-   "titulo": "Una definición",
-   "nivel": 2,
-   "cuerpo": "!!!def:#suma Suma de los primeros números\n    La **suma de los $n$ primeros números naturales** es $S(n) = 1 + 2 + \\dots + n$.\n\nLas definiciones, ejemplos y ejercicios se numeran solos; para citarlos se usa su etiqueta: la [[#suma]].",
-   "huella": "b03028a749ff"
-  },
-  {
-   "ancla": "un_bloque_ejecutable",
-   "titulo": "Un bloque ejecutable",
-   "nivel": 2,
-   "cuerpo": "Un bloque `~~~~ Julia live` se ejecuta en el servidor del libro (que arranca el lector en su ordenador) con las\nlibrerías del libro, que están en la carpeta `Julia/Librerias`: basta con `include` y el nombre de la librería.\n\n~~~~ Julia live\ninclude(\"Ejemplo.jl\")\n\nsuma_hasta(10), suma_hasta(100)\n~~~~\n\nSin servidor, la página muestra los resultados guardados con la tarea del panel «Regenerar las salidas de una página».",
-   "huella": "323cd94024bb"
-  },
-  {
-   "ancla": "referencias",
-   "titulo": "Referencias",
-   "nivel": 2,
-   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
-   "huella": "07eb1baf4ba5"
-  }
- ],
- "Segundo_Capitulo/index.html": [
-  {
-   "ancla": null,
-   "titulo": "Medias",
-   "nivel": 1,
-   "cuerpo": "El segundo capítulo del LIBRO DE EJEMPLO. Usa lo que se definió en el [primero](../Primer_Capitulo/index.html): la\nmedia de unos números es su suma dividida entre cuántos hay. En el mapa de conceptos, la media tiene como requisito la\nsuma; un curso que estudie solo este capítulo recordará la suma en un recuadro «Antes de seguir».",
-   "huella": "f7d9628befc0"
-  },
-  {
-   "ancla": "la_media",
-   "titulo": "La media",
-   "nivel": 2,
-   "cuerpo": "!!!def:#media Media aritmética\n    La **media** de $x_1, \\dots, x_n$ es $\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$.\n\nLa media de los $n$ primeros números naturales es, por la fórmula de la suma, $\\frac{n+1}{2}$. Lo comprobamos con la\nlibrería del libro, que ahora tiene dos funciones:\n\n~~~~ Julia live\ninclude(\"Ejemplo.jl\")\n\nmedia(1:10), media([2.0, 4.0, 9.0])\n~~~~",
-   "huella": "59943c880432"
-  },
-  {
-   "ancla": "un_ejercicio",
-   "titulo": "Un ejercicio",
-   "nivel": 2,
-   "cuerpo": "!!!ejercicio:#ej-mediana La mediana\n    La **mediana** es el valor central de los datos ordenados. Escribe `mediana(xs)` en la librería del libro, con su\n    docstring, y compárala con la media en `[1, 2, 3, 100]`. ¿Cuál describe mejor esos datos?",
-   "huella": "a65fafb369f4"
-  },
-  {
-   "ancla": "referencias",
-   "titulo": "Referencias",
-   "nivel": 2,
-   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
-   "huella": "07eb1baf4ba5"
-  }
- ],
  "Muestrario/index.html": [
   {
    "ancla": null,
@@ -931,8 +899,8 @@
    "ancla": "texto",
    "titulo": "Texto",
    "nivel": 2,
-   "cuerpo": "Un párrafo es texto seguido; una línea en blanco empieza otro. Dentro, **negrita** (`**negrita**`), *cursiva*\n(`*cursiva*`), `código` (entre comillas invertidas), un enlace a otro capítulo, el\n[Primer capítulo](../Primer_Capitulo/index.html) (a los capítulos se les llama por su nombre, nunca por su número,\nque cambia al reordenar), y uno a una web, [markdeep](https://casual-effects.com/markdeep/).\n\nLas secciones empiezan con `##` y las subsecciones con `###`; el título del capítulo, con `#`, es solo uno.",
-   "huella": "f8a3ac7b6fa4"
+   "cuerpo": "Un párrafo es texto seguido; una línea en blanco empieza otro. Dentro, **negrita** (`**negrita**`), *cursiva*\n(`*cursiva*`), `código` (entre comillas invertidas), un enlace a otro capítulo, el\n[Librerías y prácticas](../Librerias_y_Practicas/index.html) (a los capítulos se les llama por su nombre, nunca por su número,\nque cambia al reordenar), y uno a una web, [markdeep](https://casual-effects.com/markdeep/).\n\nLas secciones empiezan con `##` y las subsecciones con `###`; el título del capítulo, con `#`, es solo uno.",
+   "huella": "e69088951522"
   },
   {
    "ancla": "texto/listas_y_tablas",

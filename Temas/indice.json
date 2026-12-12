@@ -95,23 +95,6 @@
    ]
   },
   {
-   "titulo": "Provisional · El ejemplo de antes (se retirará)",
-   "capitulos": [
-    {
-     "carpeta": "Primer_Capitulo",
-     "titulo": "Primer capítulo",
-     "descripcion": "Un capítulo de ejemplo, con un bloque ejecutable",
-     "numerado": true
-    },
-    {
-     "carpeta": "Segundo_Capitulo",
-     "titulo": "Medias",
-     "descripcion": "La media, que se apoya en la suma",
-     "numerado": true
-    }
-   ]
-  },
-  {
    "titulo": "Apéndices",
    "capitulos": [
     {

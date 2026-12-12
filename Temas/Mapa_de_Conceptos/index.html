@@ -1,26 +1,115 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Mapa de conceptos e itinerarios
 
-El mapa dice qué explica el códice y qué necesita cada cosa.
-
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+El mapa de conceptos dice QUÉ explica el códice y QUÉ necesita cada cosa. Con él, el lector pregunta «¿qué necesito
+para entender esto?» y el códice le contesta con un itinerario: lo que hay que estudiar antes, en orden. Cómo se usa
+lo contó [Leer un códice](../Leer_un_Codice/index.html#el_mapa_de_conceptos); este capítulo cuenta cómo se hace y se
+mantiene.
 
 ## Conceptos y requisitos
 
-Irá aquí: qué es un concepto, una aparición, un requisito necesario o recomendable.
+Un **concepto** es una idea con nombre que el códice EXPLICA: una definición, un algoritmo, un teorema, un modelo, una
+técnica, un problema o un ejemplo clásico, una herramienta. Cada uno se define en UNA sección, la que lo explica.
+
+* Si otra sección lo vuelve a presentar (lo usa, lo pone de ejemplo, lo amplía un poco), es una **aparición** de ese
+  concepto, con su papel, no un concepto nuevo. Si lo amplía de verdad, son dos conceptos, unidos por un requisito.
+* Un **requisito** de un concepto es otro que hace falta conocer antes para entenderlo. Solo los DIRECTOS: si A
+  necesita B y B necesita C, A no lista C (el mapa ya lo sabe). Cada requisito lleva su **fuerza**, `necesario` (sin
+  él no se entiende) o `recomendable` (ayuda), y su **porqué**, en una frase.
+* Un requisito no puede estar en un capítulo POSTERIOR, salvo en una sección marcada con
+  `!!!avanzado: ⏭ Requiere el capítulo de…` (las [normas del
+  texto](../Escribir_un_Capitulo/index.html#normas_del_texto)). Un anticipo («lo veremos en…») no es un requisito.
+
+Este códice tiene tres conceptos, en [Librerías y prácticas](../Librerias_y_Practicas/index.html): la suma de los
+primeros números, la media aritmética, que la necesita, y la mediana, para la que la media es recomendable. En
+`Mapa/conceptos.json`, la media es así:
+
+~~~~none
+{
+ "id": "librerias_y_practicas.media",
+ "nombre": "Media aritmética",
+ "tipo": "definicion",
+ "unidad": "librerias_y_practicas",
+ "descripcion": "La suma de unos números dividida entre cuántos hay; en la librería, media.",
+ "alias": ["media"],
+ "codigo": ["media"],
+ "definido_en": {"unidad": "librerias_y_practicas", "seccion": "Una función que usa otra", "ancla": "…"},
+ "aparece_en": [],
+ "requisitos": [
+  {"id": "librerias_y_practicas.suma", "fuerza": "necesario",
+   "por_que": "La media se define como una suma dividida entre el número de términos."}
+ ]
+}
+~~~~
+
+Las **unidades** del mapa (los capítulos) y sus números salen del índice del códice, y las **anclas** de las secciones,
+de las páginas ya dibujadas: el identificador de un concepto no lleva números, y no cambia al reordenar los capítulos.
+
+En el [mapa](../../Mapa/index.html) se ven: pulsa la media y verás su requisito, con su porqué, y la sección donde
+se explica.
+
+### Mantenerlo
+
+La tarea «**Actualizar el mapa**» (en «Poner al día», sola, cuando cambian los capítulos) lee las secciones y sus anclas
+(con Chrome; sin él, «Validar el mapa», con las anclas ya conocidas) y lo VALIDA: requisitos que no existen o se
+repiten, ciclos y dependencias hacia delante. Si una sección se renombra, lo detecta cuando el nombre se parece y la
+corrige; si no, avisa.
+
+| Cambio | Qué hacer |
+|---|---|
+| Retocar el texto de un capítulo | Nada |
+| Renombrar o mover secciones | Actualizar el mapa (lo hace «Poner al día») |
+| Una sección o un capítulo nuevos | Proponer sus conceptos, aceptarlos y actualizar el mapa |
+| Reordenar los capítulos | Actualizar el mapa y revisar los avisos de dependencias hacia delante |
 
 ## Proponer y aceptar
 
-Irá aquí: la propuesta sección a sección; la bandeja.
+Un mapa se puede hacer a mano, en el JSON. Pero lo normal es que lo PROPONGA un modelo de lenguaje y lo ACEPTE el
+autor, sección a sección:
+
+1. La tarea «**Proponer los conceptos de un capítulo**» manda al modelo, sección a sección, su texto, los conceptos que
+   ya existen (de ese capítulo y de los anteriores) y los criterios de arriba. El modelo propone los conceptos NUEVOS
+   que define la sección (con su tipo, su descripción, sus alias, sus funciones y sus requisitos directos), las
+   APARICIONES de los que ya existen y los que el mapa da por definidos ahí y ya no ve.
+2. Las propuestas se validan solas (identificadores nuevos, requisitos que existen y no están más adelante, sin ciclos)
+   y se guardan aparte, en `herramientas/mapa/propuestas/<capítulo>.json`, SIN PUBLICAR.
+3. En la página **Revisar** del panel, «Conceptos propuestos»: cada propuesta, para aceptarla (pasa al mapa),
+   corregirla o descartarla. Al revisar, mirar sobre todo los requisitos: son lo que más se equivoca y lo que más
+   importa.
+
+El registro guarda la huella del texto de cada sección: si se reescribe, el panel avisa de que sus conceptos pueden
+haber quedado viejos («Volver a proponer»). Un mapa hecho sin propuestas (a mano, o traído de otro sitio) se marca como
+aceptado con la tarea «Importar el registro de conceptos de un mapa ya hecho», sin llamar a ningún modelo.
 
 ## Itinerarios
 
-Irá aquí: recorridos con su texto de enlace.
+Un **itinerario** es una lista de conceptos OBJETIVO; el mapa calcula el resto: todos sus requisitos, directos e
+indirectos, en orden de estudio. Su **curso** (`Mapa/curso.html#o=…`) monta un texto con lo necesario:
+
+* **completos**, con su sección entera: los objetivos y sus requisitos NECESARIOS directos;
+* **en resumen**, en un recuadro «Antes de seguir» con una frase y el enlace a donde se explican: el resto de la
+  cadena.
+
+El lector hace los suyos en el mapa. El autor prepara además un **catálogo** de itinerarios, con título y descripción,
+en la página **Itinerarios** del panel (`Mapa/itinerarios.json`). Este códice tiene uno: [Lo mínimo para calcular una
+media](../../Mapa/curso.html#o=librerias_y_practicas.media), que estudia la media completa y recuerda la suma.
+
+Lo que propone un modelo, y se revisa en la misma página:
+
+* los **resúmenes** de los conceptos para los recuadros «Antes de seguir», de uno o dos párrafos, redactados a partir
+  del texto de su sección;
+* el **pegamento** de un itinerario del catálogo («Generar el pegamento de un itinerario»): una introducción, las
+  transiciones entre secciones y un cierre, para que el curso se lea como un texto seguido. Se marca como texto
+  generado.
+
+Los dos guardan la huella del texto del que salen, y avisan cuando cambia.
 
 ## Conceptos comunes
 
-Irá aquí: los que comparten varios códices (el registro del portal).
+Varios códices pueden explicar el mismo concepto (un grafo, una probabilidad). Si están en la misma **biblioteca de
+códices**, el bibliotecario decide qué conceptos son el mismo o están relacionados, y cada códice trae esos enlaces a
+su mapa con la tarea «**Traer los enlaces a otros códices**»: el panel de un concepto dice dónde más se explica, con el
+enlace. Cómo se decide, en [Una biblioteca de códices](../Biblioteca_de_Codices/index.html).
 
 ## Referencias
 

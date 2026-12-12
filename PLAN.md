@@ -592,6 +592,14 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       sistema y contenido, actualizar_sistema y devolver_al_sistema; servidores acompañantes) y «Escribir un capítulo»
       (la página y dónde escribirla; bloques numerados y citados; notas al margen y pestañas; el código; páginas
       incrustadas; citas; figuras y diagramas; normas del texto; escollos conocidos).
+- [x] (12-12-2026) Tanda C: «Librerías y prácticas» (una librería, con la suma; los principios; una función que usa
+      otra, con la media y el ejercicio de la mediana; librerías que cargan otras, subcarpetas y copias; docstrings y
+      ayuda emergente; prácticas; choques de nombres; huellas) hereda la librería, los tres conceptos (con ids nuevos,
+      `librerias_y_practicas.*`), el itinerario y una práctica que junta las dos de antes; «Primer capítulo» y «Medias»,
+      retirados con `Capitulos.retirar` (a `_antiguos/`), y la parte «Provisional», quitada. «Mapa de conceptos e
+      itinerarios» (conceptos y requisitos, con la media de ejemplo; mantenerlo; proponer y aceptar; itinerarios,
+      resúmenes y pegamento; conceptos comunes). El LEEME («Un capítulo nuevo», con «＋ Capítulo nuevo») y el
+      Muestrario, sin enlaces a lo retirado. Pendiente: proponer los conceptos de los capítulos nuevos (LLM).
 - [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,

@@ -65,7 +65,7 @@ un objeto con lo que interesa (y `error` si algo falla):
 ```
 
 ```bash
-node pruebas/navegador.mjs "http://127.0.0.1:8117/Temas/Segundo_Capitulo/index.html" @<scratch>/prueba.js \
+node pruebas/navegador.mjs "http://127.0.0.1:8117/Temas/Librerias_y_Practicas/index.html" @<scratch>/prueba.js \
   --espera=5000 --foto=<scratch>/x.png --elemento=".asis-redactar"
 ```
 

@@ -382,8 +382,23 @@
   },
   {
    "nivel": 2,
-   "texto": "Librerías",
-   "ancla": "librer%C3%ADas"
+   "texto": "Una librería",
+   "ancla": "una_librer%C3%ADa"
+  },
+  {
+   "nivel": 3,
+   "texto": "Los principios",
+   "ancla": "una_librer%C3%ADa/los_principios"
+  },
+  {
+   "nivel": 2,
+   "texto": "Una función que usa otra",
+   "ancla": "una_funci%C3%B3n_que_usa_otra"
+  },
+  {
+   "nivel": 3,
+   "texto": "Librerías que cargan otras",
+   "ancla": "una_funci%C3%B3n_que_usa_otra/librer%C3%ADas_que_cargan_otras"
   },
   {
    "nivel": 2,
@@ -421,6 +436,11 @@
    "nivel": 2,
    "texto": "Conceptos y requisitos",
    "ancla": "conceptos_y_requisitos"
+  },
+  {
+   "nivel": 3,
+   "texto": "Mantenerlo",
+   "ancla": "conceptos_y_requisitos/mantenerlo"
   },
   {
    "nivel": 2,
@@ -613,50 +633,6 @@
    "nivel": 2,
    "texto": "Montar otra biblioteca",
    "ancla": "montar_otra_biblioteca"
-  },
-  {
-   "nivel": 2,
-   "texto": "Referencias",
-   "ancla": "referencias"
-  }
- ],
- "Primer_Capitulo/index.html": [
-  {
-   "nivel": 1,
-   "texto": "Primer capítulo",
-   "ancla": null
-  },
-  {
-   "nivel": 2,
-   "texto": "Una definición",
-   "ancla": "una_definici%C3%B3n"
-  },
-  {
-   "nivel": 2,
-   "texto": "Un bloque ejecutable",
-   "ancla": "un_bloque_ejecutable"
-  },
-  {
-   "nivel": 2,
-   "texto": "Referencias",
-   "ancla": "referencias"
-  }
- ],
- "Segundo_Capitulo/index.html": [
-  {
-   "nivel": 1,
-   "texto": "Medias",
-   "ancla": null
-  },
-  {
-   "nivel": 2,
-   "texto": "La media",
-   "ancla": "la_media"
-  },
-  {
-   "nivel": 2,
-   "texto": "Un ejercicio",
-   "ancla": "un_ejercicio"
   },
   {
    "nivel": 2,

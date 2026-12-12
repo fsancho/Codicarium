@@ -33,7 +33,8 @@ mantenimiento que vigila que todo siga al día.
 
 ## Un capítulo nuevo
 
-1. Copia `Temas/Primer_Capitulo/` con otro nombre y escríbelo.
-2. En el panel, página «Contenido»: aparece en «Carpetas fuera del índice»; arrástralo a su parte y guarda (los números de
-   los capítulos, la portada, el mapa y los cursos se ponen al día solos).
-3. Y «Regenerar las salidas de una página» para sus bloques ejecutables.
+1. En el panel, página «Contenido», «＋ Capítulo nuevo»: crea su carpeta, con la cabecera y un esqueleto, y lo pone en
+   el índice (los números de los capítulos, la portada, el mapa y los cursos se ponen al día solos).
+2. Escríbelo en la página «Escribir» del panel (o en VS Code). Cómo se escribe cada cosa: el capítulo «Escribir un
+   capítulo» de este códice, y el Muestrario.
+3. En «Estado», «⟳ Poner al día» guarda los resultados de sus bloques ejecutables.
