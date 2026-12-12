@@ -155,6 +155,11 @@
    "ancla": "la_configuraci%C3%B3n"
   },
   {
+   "nivel": 3,
+   "texto": "Un aspecto propio",
+   "ancla": "la_configuraci%C3%B3n/un_aspecto_propio"
+  },
+  {
    "nivel": 2,
    "texto": "Sistema y contenido",
    "ancla": "sistema_y_contenido"
@@ -182,6 +187,11 @@
    "ancla": "la_p%C3%A1gina"
   },
   {
+   "nivel": 3,
+   "texto": "Dónde escribir",
+   "ancla": "la_p%C3%A1gina/d%C3%B3nde_escribir"
+  },
+  {
    "nivel": 2,
    "texto": "Los bloques",
    "ancla": "los_bloques"
@@ -190,6 +200,21 @@
    "nivel": 2,
    "texto": "Notas al margen y pestañas",
    "ancla": "notas_al_margen_y_pesta%C3%B1as"
+  },
+  {
+   "nivel": 3,
+   "texto": "Notas al margen",
+   "ancla": "notas_al_margen_y_pesta%C3%B1as/notas_al_margen"
+  },
+  {
+   "nivel": 3,
+   "texto": "Pestañas",
+   "ancla": "notas_al_margen_y_pesta%C3%B1as/pesta%C3%B1as"
+  },
+  {
+   "nivel": 2,
+   "texto": "El código",
+   "ancla": "el_c%C3%B3digo"
   },
   {
    "nivel": 2,

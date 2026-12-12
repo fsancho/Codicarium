@@ -587,6 +587,11 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       paquete de prácticas, tu modelo de lenguaje, los errores con un bloque que falla a propósito, las prácticas en
       VS Code). Y una PARTE III, «Para el bibliotecario», con el esbozo «Una biblioteca de códices»: el portal
       (codicarium.eu) se puede replicar para otras bibliotecas de códices.
+- [x] (12-12-2026) Tanda B: «Crear un códice» (lo que se necesita; el Scriptorium; un códice nuevo, desde el
+      formulario o con nuevo_libro.jl, y qué hay en su carpeta; libro.toml y la página Configuración; aspecto propio;
+      sistema y contenido, actualizar_sistema y devolver_al_sistema; servidores acompañantes) y «Escribir un capítulo»
+      (la página y dónde escribirla; bloques numerados y citados; notas al margen y pestañas; el código; páginas
+      incrustadas; citas; figuras y diagramas; normas del texto; escollos conocidos).
 - [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,

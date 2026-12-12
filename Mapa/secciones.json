@@ -191,43 +191,50 @@
    "ancla": null,
    "titulo": "Crear un códice",
    "nivel": 1,
-   "cuerpo": "Cómo empieza un códice: desde el Scriptorium o con una orden, y qué hay en su carpeta.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "dbdbe9c7cf41"
+   "cuerpo": "Aquí empieza la parte para el AUTOR. Un códice es una carpeta con sus capítulos, su código y unos pocos registros, más\nuna copia del **sistema**: el estilo y los scripts de las páginas, el servidor que ejecuta los bloques, el motor del\nmapa, el panel y las herramientas que lo mantienen. Este capítulo cuenta cómo nace esa carpeta, qué hay en ella y cómo\nse mantiene al día el sistema que lleva dentro.\n\n!!!note: Lo que necesitas\n    **[Julia](https://julialang.org)** 1.10 o posterior (para todo: las herramientas también están escritas en Julia) y\n    **git** (el historial del códice y su copia de seguridad; mejor con una cuenta en GitHub o similar). Recomendable,\n    **VS Code**. Opcionales: Chrome y Node (comprobar las anclas de las secciones, importar de LaTeX) y un **modelo de\n    lenguaje** con una API compatible con la de OpenAI (lo que se propone y se revisa: [Los modelos de\n    lenguaje](../Modelos_de_Lenguaje/index.html)).",
+   "huella": "3831dbc103fe"
   },
   {
    "ancla": "el_scriptorium",
    "titulo": "El Scriptorium",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la aplicación del autor: crear y abrir códices; «Mis códices».",
-   "huella": "0188164f49f8"
+   "cuerpo": "El **Scriptorium** es la aplicación del autor: una página en tu ordenador con tus códices, desde la que se crean, se\nabren y se ponen al día. Para tenerlo se descarga el sistema (en un zip, desde el portal de códices) y\nse abre `scriptorium.bat` (en Windows) o `scriptorium.sh` (en macOS y Linux). La primera vez prepara su entorno de\nJulia, y tarda unos minutos.\n\nCada códice de la lista tiene sus botones:\n\n* **Abrir el panel**: el panel del códice, donde se escribe y se mantiene (lo veremos en [El panel y el\n  mantenimiento](../Panel_y_Mantenimiento/index.html));\n* **Abrir su carpeta** y **Abrirlo en VS Code**;\n* **Poner al día el sistema**, cuando hay una versión nueva (más abajo, en [Sistema y contenido](#sistema_y_contenido)).\n\nDebajo, **＋ Crear un códice nuevo** y **Añadir un códice que ya tengo** (una carpeta con su `libro.toml`: aparece en\nla lista sin moverla ni copiar nada). Quitar un códice de la lista no borra nada. Y arriba, **Poner al día la\naplicación**, que trae la última versión del sistema.\n\nLa lista es tuya: se guarda en tu carpeta personal (`~/.libros-vivos/`), fuera de cualquier repositorio.",
+   "huella": "d522182e0571"
   },
   {
    "ancla": "un_c%C3%B3dice_nuevo",
    "titulo": "Un códice nuevo",
    "nivel": 2,
-   "cuerpo": "Irá aquí: nuevo_libro.jl y sus opciones; el ejemplo pequeño; el entorno de Julia.",
-   "huella": "cd560a8e6eca"
+   "cuerpo": "El formulario de «＋ Crear un códice nuevo» pide el título, el subtítulo, los autores y la carpeta (todo se puede cambiar después, en la página «Configuración» del panel), y cómo empezar:\n\n* sin más: el esqueleto, con un capítulo, una librería y una práctica de muestra, para sustituirlos;\n* **Con el códice de ejemplo**: un ejemplo pequeño, ya escrito, para ver cómo se hace cada cosa (después se cambia o\n  se borra);\n* **A partir de un libro en LaTeX**: sus fuentes se copian al códice (a `LaTeX/`; el original no se toca) y su panel\n  guía, paso a paso, hasta publicarlo («Herramientas» → «Migración desde LaTeX»). Así se hicieron *Fractales y\n  Procesos Iterados* y *NetLogo*.\n\nLo mismo se hace sin el Scriptorium, con una orden, desde la carpeta del sistema:\n\n~~~~none\njulia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl ../MiCodice --titulo \"Mi códice\" --autor \"Tu nombre\" --ejemplo --git\ncd ../MiCodice\njulia --project=. -e \"using Pkg; Pkg.instantiate()\"\n~~~~\n\nLa carpeta tiene que estar vacía (o no existir). La orden copia el sistema, pone el **esqueleto** del códice (su\n`libro.toml`, la portada, los registros vacíos) y aplica la configuración; `--ejemplo` añade el ejemplo pequeño y\n`--git` crea el repositorio con un primer commit. Otras opciones: `--subtitulo`, `--afiliacion`, `--web` (dónde se\npublicará), `--clave` (el nombre del paquete de prácticas) y las carpetas del código (`--librerias`, `--practicas`,\n`--proyectos`). La última orden prepara el entorno de Julia del códice (la primera vez, unos minutos).\n\nLo que hay en la carpeta de un códice:\n\n| Qué | Dónde |\n|---|---|\n| La configuración: título, autor, web, carpetas del código, modelos | `libro.toml` |\n| Los capítulos, uno por carpeta, con sus imágenes | `Temas/<Capítulo>/index.html` (+ `img/`) |\n| El índice: partes y capítulos, en orden | `Temas/indice.json` (la portada se genera de él) |\n| El código: librerías, prácticas y proyectos | `Julia/Librerias`, `Julia/Practicas`, `Julia/Proyectos` |\n| El mapa de conceptos y los itinerarios | `Mapa/conceptos.json`, `Mapa/itinerarios.json` |\n| Los cursos | `Cursos/<id>/curso.json` |\n| Las referencias y los créditos de las imágenes | `Bibliografia/referencias.json`, `img/creditos.json` |\n| El sistema | `md/`, `Julia/Servidor/`, `herramientas/`, el motor del mapa… |",
+   "huella": "8b6f9d575d97"
   },
   {
    "ancla": "la_configuraci%C3%B3n",
    "titulo": "La configuración",
    "nivel": 2,
-   "cuerpo": "Irá aquí: libro.toml; la página «Configuración» del panel; aspecto propio y scripts propios.",
-   "huella": "ccb343190845"
+   "cuerpo": "Todo lo propio del códice que el sistema necesita saber está en **`libro.toml`**, y se edita en la página\n**Configuración** del panel (o a mano). Sus secciones principales:\n\n~~~~none\n[libro]          título, subtítulo, autor, año, idioma, licencias, nombre_clave (el del paquete de prácticas)\n[web]            url (dónde se publica), estilos y scripts propios\n[estilo]         acento y acento_suave (el color del códice)\n[codigo]         lenguaje y carpetas: librerias, practicas, proyectos; [codigo.python], si hay otro lenguaje\n[modelos]        qué modelo de lenguaje para cada tarea (generar, juez, pegamento, asistente)\n[asistente]      cómo describe el asistente al códice y a sus lectores\n[[servidores]]   servidores acompañantes (más abajo)\n~~~~\n\nAl guardar en la página Configuración, los cambios llegan solos a las páginas: el título y los datos, a `md/tema.js`\n(que leen todas, como `window.LIBRO`) y a la portada. Si se edita a mano, la tarea «Aplicar la configuración del\ncódice» hace lo mismo.\n\nNinguna herramienta del sistema escribe a fuego algo propio de un códice (una ruta, el título): lo lee de aquí. Por\neso el mismo sistema sirve a todos.",
+   "huella": "1226b49a336b"
+  },
+  {
+   "ancla": "la_configuraci%C3%B3n/un_aspecto_propio",
+   "titulo": "Un aspecto propio",
+   "nivel": 3,
+   "cuerpo": "* El **color** del códice: `acento` (y `acento_suave`) en `[estilo]`.\n* **Hojas de estilo** propias: `estilos = [\"md/libro/estilo.css\"]` en `[web]`. Se cargan en todas las páginas después\n  de las del sistema, así que pueden redefinir sus variables (`--acento`, `--color-enlace`, los colores de cada tipo de\n  bloque, los anchos) o cualquier regla.\n* **Scripts** propios: `scripts = [\"md/libro/x.js\"]` en `[web]`, que se cargan después de los del sistema.\n\nLos ficheros propios de las páginas van siempre en **`md/libro/`**, que el sistema no toca; nunca sueltos en `md/`.",
+   "huella": "08805163f70a"
   },
   {
    "ancla": "sistema_y_contenido",
    "titulo": "Sistema y contenido",
    "nivel": 2,
-   "cuerpo": "Irá aquí: qué es de cada uno (sistema.toml); actualizar el sistema y devolverle arreglos.",
-   "huella": "a333f21c4775"
+   "cuerpo": "Un fichero es del sistema o del códice, nunca de los dos. Qué es del sistema lo dice **`sistema.toml`** (una lista de\nlo que se incluye y lo que se excluye): `md/` (salvo `md/libro/`), `Julia/Servidor/`, `herramientas/` (salvo\n`herramientas/libro/`), el motor del mapa… Todo lo demás es contenido: lo que escribes.\n\nEl sistema vive en su propio repositorio, que lleva este códice de ejemplo para probarlo. Cuando cambia, cada códice\nse pone al día con «**Poner al día el sistema**» en el Scriptorium, o con una orden desde la carpeta del sistema:\n\n~~~~none\njulia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl ../MiCodice              (qué cambiaría)\njulia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl ../MiCodice --aplicar    (hacerlo)\n~~~~\n\nLa puesta al día respeta lo que el códice haya cambiado: cada códice guarda un registro de lo que se instaló, y si un\nfichero del sistema cambió en los dos sitios, deja la versión nueva al lado (`*.sistema-nuevo`) para decidir a mano.\nPide git limpio en el códice: así, si algo sale mal, se vuelve atrás.\n\nAl revés, si un arreglo del sistema se hace trabajando en un códice, se lleva al sistema con\n`devolver_al_sistema.jl <códice> [--aplicar]` (desde el repositorio del sistema) y desde allí se reparte a los demás.\n\n!!!att: Si un códice necesita tocar el sistema\n    No se edita su copia del sistema: en la siguiente puesta al día, ese cambio chocaría. Si el códice no puede ser\n    como quiere sin tocarla, al sistema le falta un punto de personalización (un dato en `libro.toml`, un sitio para\n    ficheros propios), y se añade al sistema. Las herramientas que solo sirven a un códice van en su\n    `herramientas/libro/`, que no viaja.",
+   "huella": "95b480cae893"
   },
   {
    "ancla": "servidores_acompa%C3%B1antes",
    "titulo": "Servidores acompañantes",
    "nivel": 2,
-   "cuerpo": "Irá aquí: cuando las páginas usan otro servidor.",
-   "huella": "a0cf942f8624"
+   "cuerpo": "A veces las páginas de un códice usan OTRO servidor: por ejemplo, la aplicación de otro proyecto que calcula sus\nwidgets. El lector no tiene por qué arrancar dos cosas: el códice lo declara en `libro.toml` como **servidor\nacompañante** (`[[servidores]]`: su nombre, su carpeta, la orden que lo arranca, en qué puertos, cómo se comprueba que\nresponde y qué lleva al paquete de prácticas), y el servidor del códice lo arranca y lo para con él. Si falla, el\ncódice sigue sin él.\n\nNunca con un puerto fijo: con `puertos = [primero, último]` se lanza en el primero libre, que recibe en su orden como\n`{puerto}`, y sus páginas lo buscan en ese rango (como las del códice buscan el suyo entre el 8100 y el 8119). Los\ndetalles, en `Julia/Servidor/src/acompanantes.jl`.",
+   "huella": "e2b6ef4906d4"
   },
   {
    "ancla": "referencias",
@@ -242,64 +249,92 @@
    "ancla": null,
    "titulo": "Escribir un capítulo",
    "nivel": 1,
-   "cuerpo": "Un capítulo es una página markdeep. Este capítulo cuenta cómo se escribe, con el [Muestrario](../Muestrario/index.html) como chuleta.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "b1b4fa1c8311"
+   "cuerpo": "Un capítulo es una página escrita en [markdeep](https://casual-effects.com/markdeep): Markdown dentro de un fichero\n`.html`, que el navegador dibuja solo, sin compilar nada. El sistema le añade lo que necesita un libro: bloques\nnumerados que se citan por su nombre, notas al margen, pestañas, citas bibliográficas, código ejecutable… Este\ncapítulo cuenta cómo se escribe cada cosa. El [Muestrario](../Muestrario/index.html), en el apéndice, sirve de chuleta:\ntiene un ejemplo de todo, con su código al lado.",
+   "huella": "07d4c1871422"
   },
   {
    "ancla": "la_p%C3%A1gina",
    "titulo": "La página",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la primera línea; títulos y secciones; la página «Escribir» del panel y la extensión de VS Code.",
-   "huella": "3945da38bcde"
+   "cuerpo": "Cada capítulo es una carpeta de `Temas/` con su `index.html` (y sus imágenes en `img/`). Se crea en la página\n«Contenido» del panel, con «＋ Capítulo nuevo», que pone la carpeta, la cabecera y su sitio en el índice. Renombrarlo o\nretirarlo, también desde ahí (menú «⋯»), nunca a mano: así cambian sus rutas en todo el códice.\n\nLa página empieza con una línea técnica que no se toca: carga el estilo del códice y dice dónde están sus librerías.\nDespués, el texto:\n\n~~~~none\n<meta charset=\"utf-8\" lang=\"es\"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src=\"../../md/tema.js\" markdeep=\"2\"></script><plaintext>\n# Título del capítulo\n\nUna introducción: de qué trata y qué se aprenderá.\n\n## Una sección\n\nTexto con **negrita**, *cursiva*, `código` y una fórmula, $\\bar x = \\frac1n \\sum x_i$.\n\n### Una subsección\n\n## Referencias\n\n<div class=\"referencias\" data-lecturas=\"\"></div>\n~~~~\n\nUn solo `#`, el título; las secciones, desde `##`. La lista de referencias, al final.",
+   "huella": "9652bfab622c"
+  },
+  {
+   "ancla": "la_p%C3%A1gina/d%C3%B3nde_escribir",
+   "titulo": "Dónde escribir",
+   "nivel": 3,
+   "cuerpo": "* En la página **Escribir** del panel: el texto a la izquierda y la página a la derecha, con botones para insertar\n  cada cosa (una sección, un bloque, una fórmula, una nota al margen, una imagen, una cita, una referencia a un bloque),\n  para marcar una sección como avanzada y para **pegar un trozo de LaTeX** y convertirlo. Con la vista sola, doble\n  clic en un trozo lo abre para retocarlo. Al guardar, avisa de los escollos conocidos, de las citas que no están en\n  la bibliografía y de las referencias a etiquetas que no existen; y no pisa el fichero si otro programa lo ha\n  cambiado entre medias.\n* En **VS Code**, con la extensión de `herramientas/vscode-markdeep`, que colorea las páginas: los bloques por su\n  tipo, las fórmulas, el código según su lenguaje, las pestañas.",
+   "huella": "eb88697dc0e5"
   },
   {
    "ancla": "los_bloques",
    "titulo": "Los bloques",
    "nivel": 2,
-   "cuerpo": "Irá aquí: def, teorema, ejemplo, ejercicio…; numerarlos y citarlos por etiqueta.",
-   "huella": "32690b603427"
+   "cuerpo": "Un bloque es un recuadro con su tipo, su color y, si se quiere, su número. Se escribe con `!!!`, el tipo y el título, y\nel contenido sangrado debajo:\n\n~~~~none\n!!!def:#triangular Número triangular\n    El número $T_n = 1 + 2 + \\dots + n$.\n\n!!!teorema:# Fórmula de Gauss\n    $T_n = \\frac{n(n+1)}{2}$.\n\n!!!note: Una nota\n    Sin `#`: sin número.\n~~~~\n\nLos tipos: `def`, `teorema` (y, con su aspecto, `lema`, `proposicion`, `corolario` y `principio`), `observacion`,\n`alg`, `ejemplo`, `ejercicio`, `demo`, `note`, `warn`, `att`, `code`, `avanzado` y `side` (una nota al margen).\n\n* Con `#`, el bloque se **numera solo**, cada tipo con su cuenta: «Definición 1», «Ejemplo 3».\n* Con `#etiqueta`, además se puede **citar**: `[[#triangular]]` escribe «Definición 1», con su enlace, y\n  `[[##triangular]]` solo «1».\n* Los números **nunca se escriben a mano**: si se añade un bloque antes, todos cambian solos, y las citas con ellos.\n\nLas leyendas de markdeep (figuras, tablas y listados, como `[Tabla [piezas]: …]`) se numeran y se citan igual.\n\nUn bloque de código largo se puede **plegar**: con `<details>` como primera línea de un `!!!code`, el lector lo ve como\nuna franja con su título y el principio de su explicación, y lo abre al pulsarla.",
+   "huella": "21f332b11180"
   },
   {
    "ancla": "notas_al_margen_y_pesta%C3%B1as",
    "titulo": "Notas al margen y pestañas",
    "nivel": 2,
-   "cuerpo": "Irá aquí: en línea y en bloque; pestañas sincronizadas.",
-   "huella": "765e06f7a9b0"
+   "cuerpo": "",
+   "huella": "da39a3ee5e6b"
+  },
+  {
+   "ancla": "notas_al_margen_y_pesta%C3%B1as/notas_al_margen",
+   "titulo": "Notas al margen",
+   "nivel": 3,
+   "cuerpo": "La forma corta, en el propio texto: `texto ^[la nota]`. La nota va al margen, a la altura de su llamada, y puede llevar\nfórmulas, `código` y enlaces, y ocupar varias líneas del párrafo. Vale también en el título de un bloque o de una\nsección (el ancla y el índice no llevan su número).\n\nPara una nota larga, un bloque `!!!side:#etiqueta` y, en el texto, la llamada `$^{#etiqueta}$` (o `!!!side:#` y `$^#$`\npara la siguiente).",
+   "huella": "a68a7c8c1781"
+  },
+  {
+   "ancla": "notas_al_margen_y_pesta%C3%B1as/pesta%C3%B1as",
+   "titulo": "Pestañas",
+   "nivel": 3,
+   "cuerpo": "~~~~none\n:::tabs\n    :::tab:Primera forma\n        El contenido, sangrado.\n    :::tab:Segunda forma\n        Otro contenido.\n~~~~\n\nPueden ir dentro de un bloque `!!!` (con su sangría) y llevar bloques ejecutables. Con `:::tabs sincronizadas`, elegir\nuna pestaña elige la del mismo título en los demás bloques sincronizados, y el navegador lo recuerda en las demás\npáginas: es para mostrar lo mismo en varios lenguajes (`:::tab:Python`, `:::tab:Julia`) y que el lector elija el suyo\nuna vez. No se sincronizan títulos genéricos, como «Ejemplo 1».",
+   "huella": "a76a189a80f0"
+  },
+  {
+   "ancla": "el_c%C3%B3digo",
+   "titulo": "El código",
+   "nivel": 2,
+   "cuerpo": "Un bloque de código con la palabra `live` tras el lenguaje se ejecuta en la página:\n\n~~~~none\n```Julia live\ninclude(\"Ejemplo.jl\")\nsuma_hasta(10)\n```\n~~~~\n\nTodo lo que se puede hacer con ellos (los modos, los lenguajes, los resultados guardados, el lienzo vivo, pasar datos\nentre lenguajes) lo cuenta [El código ejecutable](../Codigo_Ejecutable/index.html). Un bloque sin `live` se muestra\ncoloreado, sin más; y uno que no es código (una salida, un dibujo con caracteres) va con la palabra `none` tras la valla.",
+   "huella": "adc62847367d"
   },
   {
    "ancla": "p%C3%A1ginas_incrustadas",
    "titulo": "Páginas incrustadas",
    "nivel": 2,
-   "cuerpo": "Irá aquí: simuladores y aplicaciones dentro del capítulo.",
-   "huella": "dc3b157b9e63"
+   "cuerpo": "Un simulador o una aplicación que el lector usa sin salir del capítulo va incrustado, en UNA línea:\n\n~~~~none\n<div class=\"incrustado\" data-src=\"incrustado/simulador.html\" data-boton=\"Probarlo aquí\" data-sobre-imagen></div>\n![Figura [fig-sim]: El simulador, antes de abrirlo.](img/simulador.png)\n~~~~\n\nNo se carga hasta que se pulsa el botón. Con `data-sobre-imagen`, ocupa el sitio de la imagen que lo sigue, que hace\nde cartel (y es lo que queda al imprimir o sin JavaScript). Si la página incrustada avisa de su alto\n(`parent.postMessage({alto: px}, '*')`), el marco se ajusta a ella. Hay un ejemplo en el\n[Muestrario](../Muestrario/index.html#figuras_y_diagramas).",
+   "huella": "1aa88ae344e4"
   },
   {
    "ancla": "citas_y_referencias",
    "titulo": "Citas y referencias",
    "nivel": 2,
-   "cuerpo": "Irá aquí: `[@id]`, `{@id}`, las lecturas recomendadas.",
-   "huella": "d0b4d684feb8"
+   "cuerpo": "Las referencias viven en el registro del códice, `Bibliografia/referencias.json` (página «Referencias» del panel), y\nse citan por su clave:\n\n| Se escribe | Se ve |\n|---|---|\n| `[@knuth1997]` | [@knuth1997] |\n| `[@knuth1997, cap. 1]` | [@knuth1997, cap. 1] |\n| `[@knuth1997; @graham1994]` | [@knuth1997; @graham1994] |\n| `{@graham1994}` | {@graham1994} |\n\nAl final del capítulo, `<div class=\"referencias\" data-lecturas=\"id1,id2\">` escribe la lista: las fuentes citadas y,\naparte, las **lecturas recomendadas** de `data-lecturas` que no se citan. Una clave que no está en el registro sale en\nrojo. Cómo se añaden y se verifican las referencias, en [Referencias e imágenes](../Referencias_e_Imagenes/index.html).",
+   "huella": "07b696d90034"
   },
   {
    "ancla": "figuras_y_diagramas",
    "titulo": "Figuras y diagramas",
    "nivel": 2,
-   "cuerpo": "Irá aquí: figuras reproducibles, créditos, diagramas de markdeep.",
-   "huella": "6758d6ed8b24"
+   "cuerpo": "Una figura es una imagen de markdeep con su leyenda numerada:\n\n~~~~none\n![Figura [fig-triangulares]: Los cuatro primeros números triangulares.](img/triangulares.svg)\n~~~~\n\nMejor figuras PROPIAS y reproducibles: un `img/figuras.jl` en el capítulo que las dibuja, para poder rehacerlas.\nCada imagen se apunta en el registro de créditos (`img/creditos.json`: origen, autor, licencia); el botón de imagen\nde la página «Escribir» lo hace solo.\n\nUn diagrama sencillo se dibuja con caracteres, en un bloque con la palabra `diagram` tras la valla, y markdeep lo convierte en un dibujo:\n\n```diagram\n+----------+     +--------------+     +----------+\n| Escribir +---->| Poner al día +---->| Publicar |\n+----------+     +--------------+     +----------+\n```",
+   "huella": "a68518d351e9"
   },
   {
    "ancla": "normas_del_texto",
    "titulo": "Normas del texto",
    "nivel": 2,
-   "cuerpo": "Irá aquí: capítulos por su nombre; dependencias hacia delante; secciones avanzadas.",
-   "huella": "7caa887fc675"
+   "cuerpo": "* **Los capítulos, por su nombre**, con su enlace; nunca por su número, que cambia al reordenar el índice.\n* **Dependencias hacia delante**: en una lectura en orden, un capítulo no da por visto lo de uno posterior. Un anticipo\n  va en futuro («lo veremos en…»). Si una sección NECESITA un capítulo posterior, empieza con\n  `!!!avanzado: ⏭ Requiere el capítulo de …`, y el capítulo posterior avisa con `!!!note: ⏮ Ahora puedes volver a…`\n  y el enlace.\n* **Secciones avanzadas**: `{avanzado}` al final del título (`## Título {avanzado}`; en «Escribir», el botón\n  «Avanzada») la marca como prescindible en una primera lectura. Se ve como una etiqueta junto al título, y los cursos\n  pueden quitarla.\n* **Las referencias, verificadas**: ninguna escrita de memoria.",
+   "huella": "39d22aa33c42"
   },
   {
    "ancla": "escollos_conocidos",
    "titulo": "Escollos conocidos",
    "nivel": 2,
-   "cuerpo": "Irá aquí: los de markdeep y cómo evitarlos.",
-   "huella": "0a4c18ae5e05"
+   "cuerpo": "Markdeep tiene manías. Las conocidas, y cómo evitarlas (la página «Escribir» avisa de varias):\n\n* Una valla de código con un **espacio al final** (`~~~~Julia ` y espacio) no se reconoce.\n* Un bloque **sin lenguaje** que parezca un dibujo se convierte en diagrama: ponle `none` tras la valla.\n* Dentro del HTML propio, **nada de encabezados** `h1`–`h6`: markdeep los toma por secciones y rompe la maqueta.\n* En una fórmula, `<` y `>` van **con un espacio a cada lado** (`$0 < r < 1$`): pegados a una letra, el navegador los\n  toma por una etiqueta y rompe la fórmula.\n* Markdeep **quita el número** escrito al principio de un título (`#### 2. Identificar`); para conservarlo, un carácter\n  invisible (U+2060) entre el punto y el espacio.\n* Para **mostrar** un bloque ejecutable como ejemplo (sin que se ejecute), valla exterior `~~~~none` y la interior con\n  comillas: markdeep procesa las vallas de `~` incluso dentro de una cita.\n* Las **anclas** de una subsección son `#seccion/subseccion`, en minúsculas, con `_` por los espacios y los acentos\n  codificados: compruébalas en el navegador antes de enlazarlas.",
+   "huella": "4c823a5be07c"
   },
   {
    "ancla": "referencias",
