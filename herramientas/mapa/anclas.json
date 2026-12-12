@@ -569,6 +569,11 @@
    "ancla": "lo_que_propone"
   },
   {
+   "nivel": 3,
+   "texto": "Cómo trabajan",
+   "ancla": "lo_que_propone/c%C3%B3mo_trabajan"
+  },
+  {
    "nivel": 2,
    "texto": "Revisar",
    "ancla": "revisar"

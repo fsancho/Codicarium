@@ -772,43 +772,50 @@
    "ancla": null,
    "titulo": "Los modelos de lenguaje",
    "nivel": 1,
-   "cuerpo": "Un modelo de lenguaje propone; el autor revisa. Nada se publica sin revisar.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "4874a6cf8c92"
+   "cuerpo": "Un modelo de lenguaje ayuda en dos sitios de un códice. Al AUTOR, proponiendo lo que sale del texto y da trabajo\nhacer a mano: los conceptos del mapa, las preguntas de autoevaluación, los resúmenes, los textos de enlace de los\nitinerarios. Y al LECTOR, en el asistente. La regla es la misma en los dos: **un modelo propone, y el autor revisa**.\nNada de lo que escribe un modelo se publica sin que el autor lo haya visto, y lo que ve el lector va marcado como lo\nque es.\n\nTodo es opcional: un códice sin modelo funciona entero; solo hay más trabajo a mano.",
+   "huella": "3718fd62b92e"
   },
   {
    "ancla": "la_configuraci%C3%B3n",
    "titulo": "La configuración",
    "nivel": 2,
-   "cuerpo": "Irá aquí: llm.toml (personal, nunca a git).",
-   "huella": "d0cc70772cbd"
+   "cuerpo": "Cada persona usa SU modelo, y lo configura en su fichero **`llm.toml`**: la dirección del servicio, la clave y el\nmodelo. Vale cualquier servicio con la API de OpenAI: [Ollama](https://ollama.com) en el propio ordenador (gratis y\nsin clave), el servidor de modelos de una universidad o una empresa, o un servicio comercial. El fichero tiene\n**perfiles**, uno por servicio, y dice cuál se usa:\n\n~~~~none\nperfil = \"ollama_local\"\n\n[ollama_local]\nurl = \"http://127.0.0.1:11434/v1\"\nclave = \"\"\nmodelo = \"qwen2.5:7b\"\nmodelo_embeddings = \"nomic-embed-text\"\ntiempo_limite = 300\n~~~~\n\n!!!att: La clave es tuya\n    `llm.toml` no va nunca a git, ni a la web, ni al paquete de prácticas: el sistema lo deja fuera, y no lo muestra\n    (la página Configuración del panel dice si la clave está puesta y cuántos caracteres tiene, nunca cuál es).\n\nEl autor lo edita en la página **Configuración** del panel; el lector, en la página «Configurar el modelo de lenguaje»\ndel servidor del códice, que enlaza el asistente. Hay una plantilla, `llm.toml.ejemplo`, en la raíz del códice.\n\nEn `libro.toml`, la sección `[modelos]` puede elegir un modelo distinto para cada tarea (`generar`, `juez`,\n`pegamento`, `asistente`); vacío, el del `llm.toml`. Y `[asistente]` dice cómo se presenta el códice al modelo del\nasistente.",
+   "huella": "427227a8730c"
   },
   {
    "ancla": "lo_que_propone",
    "titulo": "Lo que propone",
    "nivel": 2,
-   "cuerpo": "Irá aquí: resúmenes, preguntas, conceptos, textos de enlace; procesos a prueba de cortes.",
-   "huella": "cfe482c829ea"
+   "cuerpo": "| Qué | Para qué | Se revisa en |\n|---|---|---|\n| Conceptos del mapa | el mapa, los itinerarios, el asistente | Revisiones · Conceptos propuestos |\n| Preguntas de autoevaluación | «¿Lo has entendido?», al final de las secciones | Autoevaluación |\n| Resúmenes de los conceptos | los recuadros «Antes de seguir» de los itinerarios | Itinerarios |\n| Textos de enlace | la introducción, las transiciones y el cierre del curso de un itinerario | Itinerarios |\n| Usos de funciones y conceptos | que el asistente encuentre «el camino más corto en un laberinto» aunque el códice diga «A*» | (no se publica: va al índice del asistente) |\n\nCómo se hacen los conceptos y los itinerarios lo contó [Mapa de conceptos e\nitinerarios](../Mapa_de_Conceptos/index.html). Las **preguntas de autoevaluación** salen del texto de cada sección (dos\no tres: de opciones, numéricas y «¿qué devuelve este código?») y se COMPRUEBAN antes de que las vea el autor:\n\n* las numéricas y las de código se EJECUTAN con la librería del capítulo; si no sale lo que dicen, el modelo tiene una\n  oportunidad de corregirlas y, si sigue mal, quedan marcadas como fallo;\n* las de opciones las responde OTRO modelo sin ver la solución; si elige otra, o ve dos defendibles, quedan como\n  dudosas.\n\nEn la página del capítulo, con `?autor` en la dirección (**modo autor**), se ven todas, con su estado; sin él, solo las\nrevisadas.",
+   "huella": "502664912efa"
+  },
+  {
+   "ancla": "lo_que_propone/c%C3%B3mo_trabajan",
+   "titulo": "Cómo trabajan",
+   "nivel": 3,
+   "cuerpo": "* **A prueba de cortes**: cada sección se guarda al terminar, y una nueva ejecución sigue por donde iba. Un proceso\n  largo se puede cortar y relanzar.\n* **Con la huella del texto**: cada propuesta guarda la del texto del que sale. Si el capítulo cambia, el panel avisa\n  de lo que ha quedado desfasado, y se rehace solo eso.\n* **Sin API, si hace falta**: las herramientas pueden escribir las peticiones en un CUADERNO, que responde una persona\n  o un modelo en una conversación, y leer después sus respuestas. Así se puede usar un modelo al que no se llega por\n  la API.\n\nLas tareas con un modelo están en el panel como las demás, marcadas «(LLM)». «Poner al día» no las lanza solas: las\nlista, y se hacen al marcarlo.",
+   "huella": "75b6e130c945"
   },
   {
    "ancla": "revisar",
    "titulo": "Revisar",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la página «Revisar» del panel.",
-   "huella": "c79f487d721f"
+   "cuerpo": "La página **Revisiones** del panel junta en una cola todo lo que espera al autor, de todos los registros: conceptos\npropuestos, preguntas, resúmenes, textos de enlace, y también las referencias y las imágenes sin revisar. Para cada\nelemento: leerlo, «**✓ Revisado**», «**Quitar**» (si se puede) o «**Editar →**», que abre su editor de siempre en ese\nelemento. Se puede deshacer lo último.\n\nQué mirar: en los conceptos, sobre todo los requisitos; en las preguntas, que la respuesta correcta lo sea de verdad\ny que las incorrectas sean errores verosímiles; en los resúmenes y los textos de enlace, que no digan nada que no diga\nel códice.",
+   "huella": "b1857dcdfe3a"
   },
   {
    "ancla": "el_asistente_del_lector",
    "titulo": "El asistente del lector",
    "nivel": 2,
-   "cuerpo": "Irá aquí: cómo responde y con qué fuentes.",
-   "huella": "5dd759d3f8ec"
+   "cuerpo": "El asistente («Pregunta al libro», que se usa como contó [Leer un\ncódice](../Leer_un_Codice/index.html#el_asistente)) busca primero SIN modelo, en un índice del códice que se rehace\nsolo: los conceptos del mapa con sus resúmenes y sus requisitos, el texto de las secciones, las funciones de las\nlibrerías y los enunciados de los ejercicios (sin sus soluciones). Con el modelo del lector, redacta una respuesta\nSOLO con los fragmentos que encontró, y los cita. De los conceptos que nombra la pregunta le manda, además, su ficha y\nsus requisitos según el mapa, con su porqué: así puede decir qué hace falta saber antes.",
+   "huella": "b9a9515134d8"
   },
   {
    "ancla": "bloques_con_un_modelo",
    "titulo": "Bloques con un modelo",
    "nivel": 2,
-   "cuerpo": "Irá aquí: ModeloGrabado: grabar y reproducir.",
-   "huella": "69abaa9f8b83"
+   "cuerpo": "Un códice sobre modelos de lenguaje necesita bloques ejecutables que hablen con uno. Pero las respuestas de un modelo\nno son reproducibles, y no todos los lectores tienen el mismo. Por eso esos bloques usan **`ModeloGrabado`**, del\ncliente de modelos del sistema (`Julia/Servidor/llm/LLM.jl`):\n\n~~~~none\n# (con el cliente cargado: Julia/Servidor/llm/LLM.jl, o una librería del códice que lo incluya)\nmodelo = ModeloGrabado(\"saludos\")\npedir(modelo, \"Resume en una frase qué es un códice.\")\n~~~~\n\n`ModeloGrabado` guarda cada petición con su respuesta (en la carpeta de prácticas, `modelos/llm/saludos.json`) y la\nREPRODUCE después sin servidor de modelos, siempre igual. Una petición que no está grabada se pide en directo al\nmodelo del lector, si lo tiene.\n\n* Para grabar, el autor ejecuta los bloques con `CODICE_LLM_GRABAR=1` (o marca «grabar» en la tarea que regenera las\n  salidas de la página).\n* Cualquier cambio en el texto de un prompt es otra petición: hay que volver a grabar.",
+   "huella": "d8d166fea009"
   },
   {
    "ancla": "referencias",
@@ -823,43 +830,43 @@
    "ancla": null,
    "titulo": "El panel y el mantenimiento",
    "nivel": 1,
-   "cuerpo": "El panel vigila que todo siga al día: sabe de qué depende cada pieza y rehace lo necesario.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "89b143f9c2b3"
+   "cuerpo": "Un códice tiene muchas piezas que dependen unas de otras: los resultados guardados dependen de los bloques y de las\nlibrerías; el mapa, de las secciones; el índice del asistente, de casi todo. Mantenerlas a mano sería imposible. El\n**panel** del códice lo hace: sabe de qué depende cada pieza, dice cuáles han quedado desfasadas y las rehace en orden.\nY reúne en un sitio todo lo que el autor hace con su códice: escribir, revisar, configurar, publicar.\n\nEl panel se abre desde el Scriptorium («Abrir el panel») o con `julia herramientas/panel/panel.jl` (en Windows,\ntambién `panel.bat`), y se ve en el navegador (`http://127.0.0.1:8200`, o el siguiente puerto libre hasta el 8219: cada\ncódice tiene el suyo). Como el servidor del códice, solo escucha en tu ordenador.",
+   "huella": "b18c6a807032"
   },
   {
    "ancla": "estado",
    "titulo": "Estado",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la cadena de piezas y su estado; Primeros pasos.",
-   "huella": "def905b49c92"
+   "cuerpo": "La primera página del panel presenta el códice como una **cadena de piezas**, en cuatro columnas:\n\n| Columna | Qué hay | Ejemplos |\n|---|---|---|\n| Lo que escribe el autor | las fuentes: todo lo demás sale de aquí | los capítulos, las librerías, el índice, los registros |\n| Lo que se deriva solo | se rehace con una tarea, sin intervención; no se edita a mano | los resultados de los bloques, la ayuda emergente, las secciones y anclas, el índice del asistente |\n| Lo que propone un modelo | se rehace con un modelo y lo revisa el autor | los conceptos propuestos, las preguntas, los resúmenes |\n| Lo que se publica | lo que sale del ordenador | la web, el paquete de prácticas, el repositorio |\n\nCada pieza tiene su **estado**: *al día*, *desfasada* (algo de lo que depende ha cambiado después), *por revisar*\n(espera al autor), *quizá* (cambió un fichero, pero quizá solo en sus comentarios), *sin comprobar* o *error*. Al pulsar\nuna pieza se ve su ficha (qué es, de qué depende, qué la rehace) y, en el dibujo, todo lo que depende de ella.\n\n!!!note: Para empezar\n    En «Ayuda» están los **Primeros pasos** (lo que conviene hacer el primer día, sobre la página Estado), el recorrido\n    «**Cómo funciona**», que va señalando las columnas y las piezas, y una **Presentación** del sistema en diapositivas,\n    con los datos del propio códice.",
+   "huella": "67b428275093"
   },
   {
    "ancla": "poner_al_d%C3%ADa",
    "titulo": "Poner al día",
    "nivel": 2,
-   "cuerpo": "Irá aquí: en el panel y con poner_al_dia.jl; qué rehacer tras cada cambio.",
-   "huella": "e6997a17a6d2"
+   "cuerpo": "El botón **⟳ Poner al día** de la página Estado rehace lo desfasado, en orden: primero lo que otras piezas necesitan\n(las secciones del mapa antes que los cursos, las librerías antes que los resultados de los bloques). Lo que necesita\nun modelo de lenguaje no lo hace salvo que se marque: lo lista aparte. Lo que solo puede hacer el autor (guardar en el\nrepositorio, publicar), lo dice.\n\nLo mismo, sin abrir el panel, con una orden:\n\n~~~~none\njulia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl          (hacerlo)\njulia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl --ver    (solo decir qué haría)\njulia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl --llm    (también lo que usa un modelo)\n~~~~\n\nLa regla, que el panel aplica solo:\n\n| Si cambia… | se rehace |\n|---|---|\n| el texto de un capítulo | sus secciones y anclas (el mapa), y lo que depende de ellas: el índice del asistente, los cursos |\n| un bloque ejecutable | los resultados guardados de su página |\n| una librería | los resultados de las páginas que la usan (si cambia su código, no sus comentarios), la ayuda emergente, y conviene ejecutar las prácticas |\n| un registro (referencias, imágenes, cursos, índice) | lo que sale de él: su copia para las páginas, los créditos visibles, el manifiesto |\n\nUna buena costumbre: acabar cada sesión de trabajo con el panel sin nada desfasado, la cola de Revisiones vacía y todo\nguardado en el repositorio.",
+   "huella": "d20e2a290164"
   },
   {
    "ancla": "las_p%C3%A1ginas_del_panel",
    "titulo": "Las páginas del panel",
    "nivel": 2,
-   "cuerpo": "Irá aquí: Contenido, Escribir, Configuración, Cursos, Imágenes, Conceptos….",
-   "huella": "9805512163fe"
+   "cuerpo": "La barra de arriba lleva a las zonas de trabajo:\n\n* **Estado**: la cadena de piezas y «Poner al día».\n* **Contenido**: las partes y los capítulos, en orden. Aquí se crea un capítulo («＋ Capítulo nuevo»), se cambia de\n  sitio, se renombra o se retira (menú «⋯»), y su ✎ lo abre en **Escribir**, el editor de capítulos (lo contó\n  [Escribir un capítulo](../Escribir_un_Capitulo/index.html#la_p%C3%A1gina/d%C3%B3nde_escribir)).\n* **Revisiones**: todo lo que espera al autor, en una cola ([Los modelos de\n  lenguaje](../Modelos_de_Lenguaje/index.html#revisar)).\n* **Cursos**: los cursos del códice ([Cursos](../Cursos_de_un_Codice/index.html)).\n* **Publicar**: la lista previa, guardar en el repositorio y publicar ([Publicar](../Publicar/index.html)).\n* **Configuración**: `libro.toml` y tu `llm.toml`.\n\nBajo **Herramientas**: la lista de todas las **Tareas**, y los editores de cada registro: **Itinerarios**,\n**Autoevaluación**, **Referencias**, **Imágenes** y la **Migración desde LaTeX**, paso a paso. Bajo **Ayuda**: los\nprimeros pasos, la presentación, este tutorial y «Acerca de» (la versión del sistema del códice y sus licencias). Y al\nfinal, **Ver**: arranca el servidor del códice y lo abre como lo vería el lector, con los bloques en marcha.",
+   "huella": "ac94249d0943"
   },
   {
    "ancla": "las_tareas",
    "titulo": "Las tareas",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la lista cerrada de tareas; herramientas propias de un códice.",
-   "huella": "db4a52d99201"
+   "cuerpo": "Todo lo que el panel puede EJECUTAR es una lista CERRADA de tareas, declarada en `herramientas/panel/tareas.json`: cada\nuna con su título, cuándo hace falta, cuánto tarda, sus parámetros (una página, una casilla, un texto) y el programa\nque lanza. El panel la valida al arrancar y no ejecuta órdenes libres: un botón no puede hacer nada que no esté en la\nlista. La página **Tareas** las enseña todas, agrupadas, con su documentación.\n\nLas piezas, igual, en `herramientas/panel/piezas.json`: cada una con su columna, de qué depende, qué tarea la rehace y\ncómo se calcula su estado.\n\nUn códice puede AÑADIR las suyas sin tocar el sistema:\n\n* sus tareas, en `tareas_libro.json`, y sus piezas, en `piezas_libro.json` (con el mismo identificador que una del\n  sistema, le cambia los campos; con uno nuevo, se añade);\n* sus herramientas propias, las que solo tienen sentido para él, en `herramientas/libro/`, que no viaja a los demás\n  códices.\n\nLas herramientas del sistema están escritas en Julia, con una base común, y se ejecutan con el entorno del sistema:\n`julia --project=Julia/Servidor herramientas/<carpeta>/<herramienta>.jl`. Sus órdenes, en `herramientas/README.md`.",
+   "huella": "fe346cfe4b6e"
   },
   {
    "ancla": "guardar_y_copias",
    "titulo": "Guardar y copias",
    "nivel": 2,
-   "cuerpo": "Irá aquí: git, el repositorio, nada de secretos.",
-   "huella": "ef326475bdca"
+   "cuerpo": "La copia de seguridad de un códice es **git**: su historial, en un repositorio remoto (GitHub o similar). En el panel,\nla página Publicar tiene el paso **Guardar en el repositorio**: qué ficheros entran, un mensaje que dice qué se ha\ncambiado y por qué, y el botón que hace el commit y lo sube. Dice también si hay commits por subir o, si se trabaja en\ndos ordenadores, por traer.\n\n* Antes de guardar, el panel **busca secretos**: si un fichero parece llevar una clave (por su nombre, como\n  `llm.toml` o `.env`, o por su contenido, como una clave de API), se para y lo dice. `llm.toml` no entra nunca.\n* Desde Escribir, **Guardar versión…** guarda TODO el códice tal como está, en este ordenador (sin subirlo), con unas\n  palabras de qué ha cambiado; el **Historial** de un capítulo deja ver cualquier versión y volver a ella.\n* Lo retirado no se borra: va a `_antiguos/`.\n* Las herramientas que escriben un registro lo hacen con cuidado: primero en un fichero aparte, y luego lo ponen en su\n  sitio; si otro programa lo tiene abierto, avisan sin perder el original.",
+   "huella": "59dc8e2f9071"
   },
   {
    "ancla": "referencias",

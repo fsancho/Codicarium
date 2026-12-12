@@ -1,30 +1,115 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # El panel y el mantenimiento
 
-El panel vigila que todo siga al día: sabe de qué depende cada pieza y rehace lo necesario.
+Un códice tiene muchas piezas que dependen unas de otras: los resultados guardados dependen de los bloques y de las
+librerías; el mapa, de las secciones; el índice del asistente, de casi todo. Mantenerlas a mano sería imposible. El
+**panel** del códice lo hace: sabe de qué depende cada pieza, dice cuáles han quedado desfasadas y las rehace en orden.
+Y reúne en un sitio todo lo que el autor hace con su códice: escribir, revisar, configurar, publicar.
 
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+El panel se abre desde el Scriptorium («Abrir el panel») o con `julia herramientas/panel/panel.jl` (en Windows,
+también `panel.bat`), y se ve en el navegador (`http://127.0.0.1:8200`, o el siguiente puerto libre hasta el 8219: cada
+códice tiene el suyo). Como el servidor del códice, solo escucha en tu ordenador.
 
 ## Estado
 
-Irá aquí: la cadena de piezas y su estado; Primeros pasos.
+La primera página del panel presenta el códice como una **cadena de piezas**, en cuatro columnas:
+
+| Columna | Qué hay | Ejemplos |
+|---|---|---|
+| Lo que escribe el autor | las fuentes: todo lo demás sale de aquí | los capítulos, las librerías, el índice, los registros |
+| Lo que se deriva solo | se rehace con una tarea, sin intervención; no se edita a mano | los resultados de los bloques, la ayuda emergente, las secciones y anclas, el índice del asistente |
+| Lo que propone un modelo | se rehace con un modelo y lo revisa el autor | los conceptos propuestos, las preguntas, los resúmenes |
+| Lo que se publica | lo que sale del ordenador | la web, el paquete de prácticas, el repositorio |
+
+Cada pieza tiene su **estado**: *al día*, *desfasada* (algo de lo que depende ha cambiado después), *por revisar*
+(espera al autor), *quizá* (cambió un fichero, pero quizá solo en sus comentarios), *sin comprobar* o *error*. Al pulsar
+una pieza se ve su ficha (qué es, de qué depende, qué la rehace) y, en el dibujo, todo lo que depende de ella.
+
+!!!note: Para empezar
+    En «Ayuda» están los **Primeros pasos** (lo que conviene hacer el primer día, sobre la página Estado), el recorrido
+    «**Cómo funciona**», que va señalando las columnas y las piezas, y una **Presentación** del sistema en diapositivas,
+    con los datos del propio códice.
 
 ## Poner al día
 
-Irá aquí: en el panel y con poner_al_dia.jl; qué rehacer tras cada cambio.
+El botón **⟳ Poner al día** de la página Estado rehace lo desfasado, en orden: primero lo que otras piezas necesitan
+(las secciones del mapa antes que los cursos, las librerías antes que los resultados de los bloques). Lo que necesita
+un modelo de lenguaje no lo hace salvo que se marque: lo lista aparte. Lo que solo puede hacer el autor (guardar en el
+repositorio, publicar), lo dice.
+
+Lo mismo, sin abrir el panel, con una orden:
+
+~~~~none
+julia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl          (hacerlo)
+julia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl --ver    (solo decir qué haría)
+julia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl --llm    (también lo que usa un modelo)
+~~~~
+
+La regla, que el panel aplica solo:
+
+| Si cambia… | se rehace |
+|---|---|
+| el texto de un capítulo | sus secciones y anclas (el mapa), y lo que depende de ellas: el índice del asistente, los cursos |
+| un bloque ejecutable | los resultados guardados de su página |
+| una librería | los resultados de las páginas que la usan (si cambia su código, no sus comentarios), la ayuda emergente, y conviene ejecutar las prácticas |
+| un registro (referencias, imágenes, cursos, índice) | lo que sale de él: su copia para las páginas, los créditos visibles, el manifiesto |
+
+Una buena costumbre: acabar cada sesión de trabajo con el panel sin nada desfasado, la cola de Revisiones vacía y todo
+guardado en el repositorio.
 
 ## Las páginas del panel
 
-Irá aquí: Contenido, Escribir, Configuración, Cursos, Imágenes, Conceptos….
+La barra de arriba lleva a las zonas de trabajo:
+
+* **Estado**: la cadena de piezas y «Poner al día».
+* **Contenido**: las partes y los capítulos, en orden. Aquí se crea un capítulo («＋ Capítulo nuevo»), se cambia de
+  sitio, se renombra o se retira (menú «⋯»), y su ✎ lo abre en **Escribir**, el editor de capítulos (lo contó
+  [Escribir un capítulo](../Escribir_un_Capitulo/index.html#la_p%C3%A1gina/d%C3%B3nde_escribir)).
+* **Revisiones**: todo lo que espera al autor, en una cola ([Los modelos de
+  lenguaje](../Modelos_de_Lenguaje/index.html#revisar)).
+* **Cursos**: los cursos del códice ([Cursos](../Cursos_de_un_Codice/index.html)).
+* **Publicar**: la lista previa, guardar en el repositorio y publicar ([Publicar](../Publicar/index.html)).
+* **Configuración**: `libro.toml` y tu `llm.toml`.
+
+Bajo **Herramientas**: la lista de todas las **Tareas**, y los editores de cada registro: **Itinerarios**,
+**Autoevaluación**, **Referencias**, **Imágenes** y la **Migración desde LaTeX**, paso a paso. Bajo **Ayuda**: los
+primeros pasos, la presentación, este tutorial y «Acerca de» (la versión del sistema del códice y sus licencias). Y al
+final, **Ver**: arranca el servidor del códice y lo abre como lo vería el lector, con los bloques en marcha.
 
 ## Las tareas
 
-Irá aquí: la lista cerrada de tareas; herramientas propias de un códice.
+Todo lo que el panel puede EJECUTAR es una lista CERRADA de tareas, declarada en `herramientas/panel/tareas.json`: cada
+una con su título, cuándo hace falta, cuánto tarda, sus parámetros (una página, una casilla, un texto) y el programa
+que lanza. El panel la valida al arrancar y no ejecuta órdenes libres: un botón no puede hacer nada que no esté en la
+lista. La página **Tareas** las enseña todas, agrupadas, con su documentación.
+
+Las piezas, igual, en `herramientas/panel/piezas.json`: cada una con su columna, de qué depende, qué tarea la rehace y
+cómo se calcula su estado.
+
+Un códice puede AÑADIR las suyas sin tocar el sistema:
+
+* sus tareas, en `tareas_libro.json`, y sus piezas, en `piezas_libro.json` (con el mismo identificador que una del
+  sistema, le cambia los campos; con uno nuevo, se añade);
+* sus herramientas propias, las que solo tienen sentido para él, en `herramientas/libro/`, que no viaja a los demás
+  códices.
+
+Las herramientas del sistema están escritas en Julia, con una base común, y se ejecutan con el entorno del sistema:
+`julia --project=Julia/Servidor herramientas/<carpeta>/<herramienta>.jl`. Sus órdenes, en `herramientas/README.md`.
 
 ## Guardar y copias
 
-Irá aquí: git, el repositorio, nada de secretos.
+La copia de seguridad de un códice es **git**: su historial, en un repositorio remoto (GitHub o similar). En el panel,
+la página Publicar tiene el paso **Guardar en el repositorio**: qué ficheros entran, un mensaje que dice qué se ha
+cambiado y por qué, y el botón que hace el commit y lo sube. Dice también si hay commits por subir o, si se trabaja en
+dos ordenadores, por traer.
+
+* Antes de guardar, el panel **busca secretos**: si un fichero parece llevar una clave (por su nombre, como
+  `llm.toml` o `.env`, o por su contenido, como una clave de API), se para y lo dice. `llm.toml` no entra nunca.
+* Desde Escribir, **Guardar versión…** guarda TODO el códice tal como está, en este ordenador (sin subirlo), con unas
+  palabras de qué ha cambiado; el **Historial** de un capítulo deja ver cualquier versión y volver a ella.
+* Lo retirado no se borra: va a `_antiguos/`.
+* Las herramientas que escriben un registro lo hacen con cuidado: primero en un fichero aparte, y luego lo ponen en su
+  sitio; si otro programa lo tiene abierto, avisan sin perder el original.
 
 ## Referencias
 

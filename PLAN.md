@@ -606,6 +606,11 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       `###`: `sin` solo quita `##` y `###`). «Referencias e imágenes» (el registro CSL-JSON, la página Referencias,
       verificar, las fuentes en el mapa; el registro de créditos, cómo entra una imagen, los créditos visibles, figuras
       propias).
+- [x] (12-12-2026) Tanda E: «Los modelos de lenguaje» (llm.toml y sus perfiles, [modelos] y [asistente]; lo que
+      propone y dónde se revisa; las preguntas comprobadas; a prueba de cortes, con huella, sin API con un cuaderno;
+      Revisiones; el asistente del lector; ModeloGrabado) y «El panel y el mantenimiento» (Estado: las cuatro columnas
+      y los estados; Poner al día y su regla; las páginas del panel; las tareas y las piezas, y las del códice; guardar
+      y copias: el repositorio, los secretos, las versiones desde Escribir).
 - [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,

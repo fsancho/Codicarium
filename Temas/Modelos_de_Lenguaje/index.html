@@ -1,30 +1,117 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Los modelos de lenguaje
 
-Un modelo de lenguaje propone; el autor revisa. Nada se publica sin revisar.
+Un modelo de lenguaje ayuda en dos sitios de un códice. Al AUTOR, proponiendo lo que sale del texto y da trabajo
+hacer a mano: los conceptos del mapa, las preguntas de autoevaluación, los resúmenes, los textos de enlace de los
+itinerarios. Y al LECTOR, en el asistente. La regla es la misma en los dos: **un modelo propone, y el autor revisa**.
+Nada de lo que escribe un modelo se publica sin que el autor lo haya visto, y lo que ve el lector va marcado como lo
+que es.
 
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+Todo es opcional: un códice sin modelo funciona entero; solo hay más trabajo a mano.
 
 ## La configuración
 
-Irá aquí: llm.toml (personal, nunca a git).
+Cada persona usa SU modelo, y lo configura en su fichero **`llm.toml`**: la dirección del servicio, la clave y el
+modelo. Vale cualquier servicio con la API de OpenAI: [Ollama](https://ollama.com) en el propio ordenador (gratis y
+sin clave), el servidor de modelos de una universidad o una empresa, o un servicio comercial. El fichero tiene
+**perfiles**, uno por servicio, y dice cuál se usa:
+
+~~~~none
+perfil = "ollama_local"
+
+[ollama_local]
+url = "http://127.0.0.1:11434/v1"
+clave = ""
+modelo = "qwen2.5:7b"
+modelo_embeddings = "nomic-embed-text"
+tiempo_limite = 300
+~~~~
+
+!!!att: La clave es tuya
+    `llm.toml` no va nunca a git, ni a la web, ni al paquete de prácticas: el sistema lo deja fuera, y no lo muestra
+    (la página Configuración del panel dice si la clave está puesta y cuántos caracteres tiene, nunca cuál es).
+
+El autor lo edita en la página **Configuración** del panel; el lector, en la página «Configurar el modelo de lenguaje»
+del servidor del códice, que enlaza el asistente. Hay una plantilla, `llm.toml.ejemplo`, en la raíz del códice.
+
+En `libro.toml`, la sección `[modelos]` puede elegir un modelo distinto para cada tarea (`generar`, `juez`,
+`pegamento`, `asistente`); vacío, el del `llm.toml`. Y `[asistente]` dice cómo se presenta el códice al modelo del
+asistente.
 
 ## Lo que propone
 
-Irá aquí: resúmenes, preguntas, conceptos, textos de enlace; procesos a prueba de cortes.
+| Qué | Para qué | Se revisa en |
+|---|---|---|
+| Conceptos del mapa | el mapa, los itinerarios, el asistente | Revisiones · Conceptos propuestos |
+| Preguntas de autoevaluación | «¿Lo has entendido?», al final de las secciones | Autoevaluación |
+| Resúmenes de los conceptos | los recuadros «Antes de seguir» de los itinerarios | Itinerarios |
+| Textos de enlace | la introducción, las transiciones y el cierre del curso de un itinerario | Itinerarios |
+| Usos de funciones y conceptos | que el asistente encuentre «el camino más corto en un laberinto» aunque el códice diga «A*» | (no se publica: va al índice del asistente) |
+
+Cómo se hacen los conceptos y los itinerarios lo contó [Mapa de conceptos e
+itinerarios](../Mapa_de_Conceptos/index.html). Las **preguntas de autoevaluación** salen del texto de cada sección (dos
+o tres: de opciones, numéricas y «¿qué devuelve este código?») y se COMPRUEBAN antes de que las vea el autor:
+
+* las numéricas y las de código se EJECUTAN con la librería del capítulo; si no sale lo que dicen, el modelo tiene una
+  oportunidad de corregirlas y, si sigue mal, quedan marcadas como fallo;
+* las de opciones las responde OTRO modelo sin ver la solución; si elige otra, o ve dos defendibles, quedan como
+  dudosas.
+
+En la página del capítulo, con `?autor` en la dirección (**modo autor**), se ven todas, con su estado; sin él, solo las
+revisadas.
+
+### Cómo trabajan
+
+* **A prueba de cortes**: cada sección se guarda al terminar, y una nueva ejecución sigue por donde iba. Un proceso
+  largo se puede cortar y relanzar.
+* **Con la huella del texto**: cada propuesta guarda la del texto del que sale. Si el capítulo cambia, el panel avisa
+  de lo que ha quedado desfasado, y se rehace solo eso.
+* **Sin API, si hace falta**: las herramientas pueden escribir las peticiones en un CUADERNO, que responde una persona
+  o un modelo en una conversación, y leer después sus respuestas. Así se puede usar un modelo al que no se llega por
+  la API.
+
+Las tareas con un modelo están en el panel como las demás, marcadas «(LLM)». «Poner al día» no las lanza solas: las
+lista, y se hacen al marcarlo.
 
 ## Revisar
 
-Irá aquí: la página «Revisar» del panel.
+La página **Revisiones** del panel junta en una cola todo lo que espera al autor, de todos los registros: conceptos
+propuestos, preguntas, resúmenes, textos de enlace, y también las referencias y las imágenes sin revisar. Para cada
+elemento: leerlo, «**✓ Revisado**», «**Quitar**» (si se puede) o «**Editar →**», que abre su editor de siempre en ese
+elemento. Se puede deshacer lo último.
+
+Qué mirar: en los conceptos, sobre todo los requisitos; en las preguntas, que la respuesta correcta lo sea de verdad
+y que las incorrectas sean errores verosímiles; en los resúmenes y los textos de enlace, que no digan nada que no diga
+el códice.
 
 ## El asistente del lector
 
-Irá aquí: cómo responde y con qué fuentes.
+El asistente («Pregunta al libro», que se usa como contó [Leer un
+códice](../Leer_un_Codice/index.html#el_asistente)) busca primero SIN modelo, en un índice del códice que se rehace
+solo: los conceptos del mapa con sus resúmenes y sus requisitos, el texto de las secciones, las funciones de las
+librerías y los enunciados de los ejercicios (sin sus soluciones). Con el modelo del lector, redacta una respuesta
+SOLO con los fragmentos que encontró, y los cita. De los conceptos que nombra la pregunta le manda, además, su ficha y
+sus requisitos según el mapa, con su porqué: así puede decir qué hace falta saber antes.
 
 ## Bloques con un modelo
 
-Irá aquí: ModeloGrabado: grabar y reproducir.
+Un códice sobre modelos de lenguaje necesita bloques ejecutables que hablen con uno. Pero las respuestas de un modelo
+no son reproducibles, y no todos los lectores tienen el mismo. Por eso esos bloques usan **`ModeloGrabado`**, del
+cliente de modelos del sistema (`Julia/Servidor/llm/LLM.jl`):
+
+~~~~none
+# (con el cliente cargado: Julia/Servidor/llm/LLM.jl, o una librería del códice que lo incluya)
+modelo = ModeloGrabado("saludos")
+pedir(modelo, "Resume en una frase qué es un códice.")
+~~~~
+
+`ModeloGrabado` guarda cada petición con su respuesta (en la carpeta de prácticas, `modelos/llm/saludos.json`) y la
+REPRODUCE después sin servidor de modelos, siempre igual. Una petición que no está grabada se pide en directo al
+modelo del lector, si lo tiene.
+
+* Para grabar, el autor ejecuta los bloques con `CODICE_LLM_GRABAR=1` (o marca «grabar» en la tarea que regenera las
+  salidas de la página).
+* Cualquier cambio en el texto de un prompt es otra petición: hay que volver a grabar.
 
 ## Referencias
 
