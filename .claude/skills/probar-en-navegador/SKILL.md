@@ -69,6 +69,10 @@ node pruebas/navegador.mjs "http://127.0.0.1:8117/Temas/Librerias_y_Practicas/in
   --espera=5000 --foto=<scratch>/x.png --elemento=".asis-redactar"
 ```
 
+La ventana mide 1300 × 3200 (casi toda la página cabe sin desplazarse); `--ancho=` y `--alto=` la cambian (un alto
+normal, p. ej. `--alto=700`, para las páginas que ocupan la ventana, como el mapa). Las capturas que se quedan en el
+códice de ejemplo (las figuras del tutorial) no se sacan a mano: `herramientas/libro/capturas/capturas.jl`.
+
 Lo que conviene saber del DOM:
 
 - markdeep: bloques `!!!` → `div.admonition.<tipo>` con `.admonition-title`; código ejecutable → `div.live > div.ej > pre`;

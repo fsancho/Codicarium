@@ -38,6 +38,10 @@ actualización **en cascada**: si cambias `n` arriba y vuelves a ejecutar ese bl
 lo avisa (su salida se apaga, con «puede haber quedado desfasado») y ofrece **▶ Ejecutarlos**, que vuelve a ejecutar
 los siguientes en orden. Mientras editas un bloque, su salida avisa también de que es la del código de antes.
 
+![Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después,
+otra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a
+ejecutarlo.](img/cascada.png)
+
 Cada lenguaje tiene su propia sesión: los bloques de Julia no ven las variables de los de Python, ni al revés (aunque
 se pueden pasar datos, como cuenta [El código ejecutable](../Codigo_Ejecutable/index.html)).
 

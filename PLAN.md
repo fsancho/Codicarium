@@ -627,5 +627,15 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       los README de las herramientas); «Librerías y prácticas» hereda la librería y las prácticas de «Primer
       capítulo» y «Medias», que entonces se retiran; el Muestrario, como chuleta en un apéndice; «Dónde está cada cosa».
 - [ ] Publicarlo en codicarium.eu (con el portal) y retirar la página suelta del tutorial; el enlace del panel.
-- [ ] Revisar el ejemplo pequeño de `herramientas/nuevo_libro/ejemplo/` (hoy lleva el Muestrario, «Medias» y el
-      capítulo del código antiguo, «Julia y JavaScript juntos»).
+- [x] (12-12-2026) Tanda G: el ejemplo pequeño de `herramientas/nuevo_libro/ejemplo/` revisado. Se queda como está
+      («Primer capítulo» del esqueleto, «Medias», «Julia y JavaScript juntos» y el Muestrario), pero: el ajuste con el
+      ratón, ENTRE LLAVES (le faltaba el arreglo de los dibujos mezclados); el Muestrario, al día con el del códice de
+      ejemplo (páginas incrustadas, pestañas dentro de un bloque, sección avanzada; con su `incrustado/`); y
+      nuevo_libro.jl dice lo que trae y que el tutorial completo es el códice de ejemplo del sistema.
+- [x] (12-12-2026) Capturas en el tutorial: 14 figuras (la portada y el mapa en «Leer un códice»; el aviso de la
+      cascada; las páginas Configuración, Contenido, Escribir, Cursos, Referencias, Imágenes, Estado y Publicar del
+      panel; la ayuda emergente; el curso de un itinerario y la página de un curso). Las saca, reproducibles,
+      `herramientas/libro/capturas/capturas.jl` (propia de este códice: arranca servidor y panel en el 8117 y el 8217,
+      sin modelo de lenguaje, y una acción de JavaScript por captura con pruebas/navegador.mjs, que gana `--alto`).
+      En el registro de créditos, como capturas propias. Pendiente: la del Scriptorium (sale la lista personal de
+      códices de quien la saca: haría falta otro registro) y alguna del asistente (necesita un modelo).

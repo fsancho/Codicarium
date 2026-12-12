@@ -12,5 +12,201 @@
    "Temas/Muestrario/index.html"
   ],
   "contexto": []
+ },
+ "Temas/Leer_un_Codice/img/portada.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Leer_un_Codice/img/mapa.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Ejecutar_el_Codigo/img/cascada.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejecutar_el_Codigo/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Crear_un_Codice/img/panel_configuracion.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Crear_un_Codice/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Escribir_un_Capitulo/img/panel_contenido.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Escribir_un_Capitulo/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Escribir_un_Capitulo/img/panel_escribir.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Escribir_un_Capitulo/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Librerias_y_Practicas/img/ayuda.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Librerias_y_Practicas/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Mapa_de_Conceptos/img/itinerario.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Mapa_de_Conceptos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Cursos_de_un_Codice/img/panel_cursos.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Cursos_de_un_Codice/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Cursos_de_un_Codice/img/curso.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Cursos_de_un_Codice/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Referencias_e_Imagenes/img/panel_referencias.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Referencias_e_Imagenes/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Referencias_e_Imagenes/img/panel_imagenes.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Referencias_e_Imagenes/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Panel_y_Mantenimiento/img/panel_estado.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Panel_y_Mantenimiento/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Publicar/img/panel_publicar.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publicar/index.html"
+  ],
+  "contexto": []
  }
 }

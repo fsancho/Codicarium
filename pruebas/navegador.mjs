@@ -6,6 +6,7 @@
 //   --foto=x.png       captura de la página (o de --elemento) en ese fichero
 //   --elemento=css     el elemento que se captura (si no, la ventana entera)
 //   --ancho=px         ancho de la ventana (1300)
+//   --alto=px          alto de la ventana (3200: casi toda la página cabe; menos, para las páginas que ocupan la ventana)
 //
 // La expresión puede ser asíncrona (se espera su promesa) y su valor se imprime como JSON. Al final, los errores de
 // JavaScript de la página (ERRORES: …) y los mensajes de consola de tipo error. Sin dependencias: Node 22+ (fetch y
@@ -19,7 +20,7 @@ import { join } from 'node:path';
 import { createServer } from 'node:net';
 
 const [, , URL_, EXPR_, ...resto] = process.argv;
-if (!URL_ || !EXPR_) { console.error('uso: node pruebas/navegador.mjs <url> <expresión | @fichero.js> [--espera=ms] [--foto=x.png] [--elemento=css] [--ancho=px]'); process.exit(2); }
+if (!URL_ || !EXPR_) { console.error('uso: node pruebas/navegador.mjs <url> <expresión | @fichero.js> [--espera=ms] [--foto=x.png] [--elemento=css] [--ancho=px] [--alto=px]'); process.exit(2); }
 const op = Object.fromEntries(resto.map(a => a.replace(/^--/, '').split(/=(.*)/s).slice(0, 2)));
 const EXPR = EXPR_.startsWith('@') ? readFileSync(EXPR_.slice(1), 'utf8') : EXPR_;
 
@@ -34,7 +35,7 @@ if (!CHROME) { console.error('No encuentro Chrome: pon su ruta en la variable CH
 const puerto = await new Promise(r => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 const perfil = mkdtempSync(join(tmpdir(), 'navegador-'));
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${puerto}`, `--user-data-dir=${perfil}`,
-  `--window-size=${op.ancho || 1300},3200`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
+  `--window-size=${op.ancho || 1300},${op.alto || 3200}`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const acabar = code => { try { chrome.kill(); } catch {} setTimeout(() => { try { rmSync(perfil, { recursive: true, force: true }); } catch {} process.exit(code); }, 300); };
 
