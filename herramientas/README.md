@@ -115,7 +115,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 
 `img/creditos.json` es el registro de las imágenes que usan las páginas (una entrada por imagen: páginas, contexto, tipo, origen, autor, fuente, licencia, acción, nota, la propuesta de una preclasificación automática y si el autor la ha revisado). Se revisa desde la página **Imágenes** del panel (miniaturas, filtros, «Guardar como revisada»).
 
-- `julia --project=Julia/Servidor herramientas/imagenes/inventario.jl`: añade al registro las imágenes nuevas (sin tocar lo clasificado) y marca las que ya no se usan; las infografías «de un vistazo» entran como propias.
+- `julia --project=Julia/Servidor herramientas/imagenes/inventario.jl`: añade al registro las imágenes nuevas (sin tocar lo clasificado) y marca las que ya no se usan; las infografías «de un vistazo» entran como propias. No cuenta las imágenes escritas como código (ejemplos entre vallas o en `…`) ni las de las páginas que el códice no publica (`[web] excluir`).
 - `julia --project=Julia/Servidor herramientas/imagenes/fusionar_propuestas.jl`: incorpora las propuestas de una preclasificación (`herramientas/imagenes/propuestas_*.json`).
 - `herramientas/imagenes/editar.jl`: lo usa el panel para guardar (conserva el orden y el formato del fichero).
 - `node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada.jpg "siglas=…&l1=…&l2=…&l3=…&autor=…&anio=…" 300`:

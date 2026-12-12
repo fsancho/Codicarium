@@ -7,7 +7,10 @@ PLAN_SISTEMA_JULIA.md, F3: hace lo mismo que inventario.py)
 Recorre las páginas del libro, apunta cada imagen que usan (local; las externas, aparte) con las páginas en que aparece
 y su CONTEXTO (texto alternativo y líneas cercanas), y la añade al registro si no estaba. Lo ya clasificado NO se toca:
 se puede ejecutar cuantas veces haga falta. Las imágenes que ya no usa ninguna página se marcan con "sin_uso": true.
-Se salta lo que git ignora (.gitignore): p. ej. la copia de otro proyecto dentro del libro, o publicar/.
+Se salta lo que git ignora (.gitignore): p. ej. la copia de otro proyecto dentro del libro, o publicar/; y las páginas
+que el códice no publica (`[web] excluir` de libro.toml: sus imágenes no son del códice).
+No cuenta las imágenes escritas como CÓDIGO (en un bloque entre vallas, ``` o ~~~, o en `…`): son ejemplos de cómo se
+pone una imagen, no imágenes de la página.
 La portada del códice (`[portal] portada` de libro.toml) y su original (`…_original.png`) cuentan como en uso.
 
 Cada entrada (clave = ruta desde la raíz):
@@ -71,6 +74,35 @@ function paginas(raiz)
     return sort(res)
 end
 
+# El texto sin el CÓDIGO: los bloques entre vallas (``` o ~~~, de 3 o más, también sangrados) y el código en línea
+# (`…`, ``…``) se vuelven espacios. Cada trozo ocupa lo mismo en bytes y los saltos de línea se quedan: las posiciones
+# de lo demás no cambian. Una imagen en un ejemplo de código («![Figura [x]: …](img/x.png)», para enseñar cómo se pone)
+# no es una imagen de la página. Una valla sin cerrar llega hasta el final, como en markdeep.
+const VALLA = r"^[ \t]*(`{3,}|~{3,})"
+const CODIGO_EN_LINEA = r"(`+)[^`\n][^\n]*?\1"
+en_blanco(x) = " "^ncodeunits(x)
+function sin_codigo(texto)
+    lineas = split(texto, '\n')
+    valla = ""                                         # la valla abierta («~~~~», «```»…) o "" fuera de un bloque
+    for (i, l) in enumerate(lineas)
+        if isempty(valla)
+            m = match(VALLA, l)
+            if m === nothing
+                lineas[i] = replace(l, CODIGO_EN_LINEA => en_blanco)
+            else
+                valla = m[1]; lineas[i] = en_blanco(l)
+            end
+        else
+            m = match(VALLA, l)
+            # (cierra una valla del mismo carácter, al menos tan larga, sola en su línea)
+            m !== nothing && m[1][1] == valla[1] && length(m[1]) >= length(valla) &&
+                isempty(strip(l[m.offset + ncodeunits(m.match):end])) && (valla = "")
+            lineas[i] = en_blanco(l)
+        end
+    end
+    return join(lineas, '\n')
+end
+
 # Las páginas que otra INCRUSTA (<div class="incrustado" data-src="…">, md/incrustados.js): un simulador, una
 # aplicación… son páginas ajenas, no texto del libro (la de NetLogo Web lleva todo su JavaScript, con textos que
 # parecían imágenes). Rutas normalizadas desde la raíz, como las de las imágenes.
@@ -94,7 +126,9 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
     usos = Pair{String, Any}[]                         # ruta => {paginas, contexto, vistazo, alt} (en orden de aparición)
     indice_usos = Dict{String, Int}()
     externas = Pair{String, Vector{String}}[]
-    lista = [p for p in paginas(raiz) if !any(x -> occursin(x, p), EXCLUIR)]
+    no_publicadas = String[string(x) for x in dato(configuracion_libro(raiz), "web", "excluir", String[])]
+    lista = [p for p in paginas(raiz) if !any(x -> occursin(x, p), EXCLUIR) &&
+                                         !casa_algun_comodin(replace(p, '\\' => '/'), no_publicadas)]
     ajenas = incrustadas(raiz, lista)
     for pagina in lista
         norm(pagina) in ajenas && continue
@@ -104,7 +138,7 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
         lineas = split(texto, '\n')
         # (en el texto entero, no línea a línea: una imagen con la leyenda en dos líneas no se veía)
         inicios = [1; [i + 1 for i in findall(==('\n'), texto)]]       # dónde empieza cada línea
-        for m in eachmatch(IMAGEN, texto)
+        for m in eachmatch(IMAGEN, sin_codigo(texto))  # (las posiciones son las mismas que en `texto`)
             n = searchsortedlast(inicios, m.offset); linea = lineas[n]
             begin
                 alt, src = something(m[1], ""), something(m[2], m[3])

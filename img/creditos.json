@@ -1,60 +1,4 @@
 {
- "Temas/Muestrario/img/triangulares.svg": {
-  "tipo": "figura_libro",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Temas/Muestrario/img/figuras.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Generada con el script del capítulo.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Muestrario/index.html"
-  ],
-  "contexto": []
- },
- "Temas/Leer_un_Codice/img/portada.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Leer_un_Codice/index.html"
-  ],
-  "contexto": []
- },
- "Temas/Leer_un_Codice/img/mapa.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Leer_un_Codice/index.html"
-  ],
-  "contexto": []
- },
- "Temas/Ejecutar_el_Codigo/img/cascada.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Ejecutar_el_Codigo/index.html"
-  ],
-  "contexto": []
- },
  "Temas/Crear_un_Codice/img/panel_configuracion.png": {
   "tipo": "captura",
   "origen": "propia",
@@ -67,77 +11,11 @@
   "paginas": [
    "Temas/Crear_un_Codice/index.html"
   ],
-  "contexto": []
- },
- "Temas/Escribir_un_Capitulo/img/panel_contenido.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Escribir_un_Capitulo/index.html"
+  "contexto": [
+   "códice» hace lo mismo. ![Figura [fig-configuracion]: La página Configuración del panel: la sección `[libro]` de `libro.toml` de este códice. Debajo siguen las demás secciones y, aparte, `llm.toml`, que es de cada persona.](img/panel_configuracion.png)"
   ],
-  "contexto": []
- },
- "Temas/Escribir_un_Capitulo/img/panel_escribir.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Escribir_un_Capitulo/index.html"
-  ],
-  "contexto": []
- },
- "Temas/Librerias_y_Practicas/img/ayuda.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Librerias_y_Practicas/index.html"
-  ],
-  "contexto": []
- },
- "Temas/Mapa_de_Conceptos/img/itinerario.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Mapa_de_Conceptos/index.html"
-  ],
-  "contexto": []
- },
- "Temas/Cursos_de_un_Codice/img/panel_cursos.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Cursos_de_un_Codice/index.html"
-  ],
-  "contexto": []
+  "alt": "Figura [fig-configuracion]: La página Configuración del panel: la sección           de              de este\ncódice. Debajo siguen las demás secciones y, aparte,           , que es de cada persona.",
+  "existe": true
  },
  "Temas/Cursos_de_un_Codice/img/curso.png": {
   "tipo": "captura",
@@ -151,9 +29,13 @@
   "paginas": [
    "Temas/Cursos_de_un_Codice/index.html"
   ],
-  "contexto": []
+  "contexto": [
+   "de la página. Siguen ahí: el alumno que quiera puede leerlas. ![Figura [fig-curso]: La página del curso de ejemplo: su itinerario, con las tarjetas de sus capítulos en sus grupos («Sin: …», lo que quita), y su información en pestañas.](img/curso.png)"
+  ],
+  "alt": "Figura [fig-curso]: La página del curso de ejemplo: su itinerario, con las tarjetas de sus capítulos en sus grupos\n(«Sin: …», lo que quita), y su información en pestañas.",
+  "existe": true
  },
- "Temas/Referencias_e_Imagenes/img/panel_referencias.png": {
+ "Temas/Cursos_de_un_Codice/img/panel_cursos.png": {
   "tipo": "captura",
   "origen": "propia",
   "autor": "Fernando Sancho Caparrini",
@@ -163,11 +45,15 @@
   "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
   "revisado": true,
   "paginas": [
-   "Temas/Referencias_e_Imagenes/index.html"
+   "Temas/Cursos_de_un_Codice/index.html"
   ],
-  "contexto": []
+  "contexto": [
+   "enlaza bajo su itinerario. ![Figura [fig-panel-cursos]: La página Cursos del panel, con el curso de ejemplo: sus datos y, debajo, su itinerario en tres grupos. A la derecha, los capítulos que no entran; en «Leer un códice», la etiqueta «sin 1 de 15 secciones».](img/panel_cursos.png)"
+  ],
+  "alt": "Figura [fig-panel-cursos]: La página Cursos del panel, con el curso de ejemplo: sus datos y, debajo, su itinerario\nen tres grupos. A la derecha, los capítulos que no entran; en «Leer un códice», la etiqueta «sin 1 de 15 secciones».",
+  "existe": true
  },
- "Temas/Referencias_e_Imagenes/img/panel_imagenes.png": {
+ "Temas/Ejecutar_el_Codigo/img/cascada.png": {
   "tipo": "captura",
   "origen": "propia",
   "autor": "Fernando Sancho Caparrini",
@@ -177,9 +63,139 @@
   "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
   "revisado": true,
   "paginas": [
-   "Temas/Referencias_e_Imagenes/index.html"
+   "Temas/Ejecutar_el_Codigo/index.html"
   ],
-  "contexto": []
+  "contexto": [
+   "los siguientes en orden. Mientras editas un bloque, su salida avisa también de que es la del código de antes. ![Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después, otra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a ejecutarlo.](img/cascada.png)"
+  ],
+  "alt": "Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después,\notra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a\nejecutarlo.",
+  "existe": true
+ },
+ "Temas/Escribir_un_Capitulo/img/panel_contenido.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Escribir_un_Capitulo/index.html"
+  ],
+  "contexto": [
+   "retirarlo, también desde ahí (menú «⋯»), nunca a mano: así cambian sus rutas en todo el códice. ![Figura [fig-contenido]: La página Contenido del panel, con las dos primeras partes de este códice. Cada fila es un capítulo: su carpeta, su título, su línea de la portada y, a la derecha, sus botones (✎ lo abre en Escribir; «⋯», para renombrarlo o retirarlo).](img/panel_contenido.png)"
+  ],
+  "alt": "Figura [fig-contenido]: La página Contenido del panel, con las dos primeras partes de este códice. Cada fila es un\ncapítulo: su carpeta, su título, su línea de la portada y, a la derecha, sus botones (✎ lo abre en Escribir; «⋯», para\nrenombrarlo o retirarlo).",
+  "existe": true
+ },
+ "Temas/Escribir_un_Capitulo/img/panel_escribir.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Escribir_un_Capitulo/index.html"
+  ],
+  "contexto": [
+   "tipo, las fórmulas, el código según su lenguaje, las pestañas. ![Figura [fig-escribir]: La página Escribir del panel, con el principio del capítulo «Leer un códice»: el texto a la izquierda, con la barra de botones encima, y la página como la verá el lector a la derecha.](img/panel_escribir.png)"
+  ],
+  "alt": "Figura [fig-escribir]: La página Escribir del panel, con el principio del capítulo «Leer un códice»: el texto a la\nizquierda, con la barra de botones encima, y la página como la verá el lector a la derecha.",
+  "existe": true
+ },
+ "Temas/Leer_un_Codice/img/mapa.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": [
+   "* Si el mismo concepto se explica en **otros códices**, el panel del concepto lo dice, con el enlace. ![Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma); debajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se explica, sus requisitos con su porqué y el código que la implement"
+  ],
+  "alt": "Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma);\ndebajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se\nexplica, sus requisitos con su porqué y el código que la implementa.",
+  "existe": true
+ },
+ "Temas/Leer_un_Codice/img/portada.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": [
+   "tarjeta abre el capítulo. ![Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres partes y una tarjeta por capítulo.](img/portada.png)"
+  ],
+  "alt": "Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres\npartes y una tarjeta por capítulo.",
+  "existe": true
+ },
+ "Temas/Librerias_y_Practicas/img/ayuda.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Librerias_y_Practicas/index.html"
+  ],
+  "contexto": [
+   "guarda los resultados de los bloques y la que prepara el paquete de prácticas. ![Figura [fig-ayuda]: La ayuda emergente de `media`, con el ratón sobre ella en el bloque de [Una función que usa otra](#una_funci%C3%B3n_que_usa_otra): su firma, su docstring y el fichero y la línea donde está definida.](img/ayuda.png)"
+  ],
+  "alt": "Figura [fig-ayuda]: La ayuda emergente de        , con el ratón sobre ella en el bloque de [Una función que usa\notra](#una_funci%C3%B3n_que_usa_otra): su firma, su docstring y el fichero y la línea donde está definida.",
+  "existe": true
+ },
+ "Temas/Mapa_de_Conceptos/img/itinerario.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Mapa_de_Conceptos/index.html"
+  ],
+  "contexto": [
+   "media](../../Mapa/curso.html#o=librerias_y_practicas.media), que estudia la media completa y recuerda la suma. ![Figura [fig-itinerario]: El curso de ese itinerario: lo que reúne y cómo leerlo y, después, sus secciones en orden de estudio, cada una con el enlace a su capítulo.](img/itinerario.png)"
+  ],
+  "alt": "Figura [fig-itinerario]: El curso de ese itinerario: lo que reúne y cómo leerlo y, después, sus secciones en orden\nde estudio, cada una con el enlace a su capítulo.",
+  "existe": true
+ },
+ "Temas/Muestrario/img/triangulares.svg": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Temas/Muestrario/img/figuras.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con el script del capítulo.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Muestrario/index.html"
+  ],
+  "contexto": [
+   "## Figuras y diagramas ![Figura [fig-triangulares]: Los cuatro primeros números triangulares. La dibuja `img/figuras.jl`, que la vuelve a generar; está, como toda imagen, en el registro de créditos.](img/triangulares.svg)"
+  ],
+  "alt": "Figura [fig-triangulares]: Los cuatro primeros números triangulares. La dibuja                 , que la vuelve a\ngenerar; está, como toda imagen, en el registro de créditos.",
+  "existe": true
  },
  "Temas/Panel_y_Mantenimiento/img/panel_estado.png": {
   "tipo": "captura",
@@ -193,7 +209,11 @@
   "paginas": [
    "Temas/Panel_y_Mantenimiento/index.html"
   ],
-  "contexto": []
+  "contexto": [
+   "una pieza se ve su ficha (qué es, de qué depende, qué la rehace) y, en el dibujo, todo lo que depende de ella. ![Figura [fig-estado]: La página Estado del panel de este códice. Arriba, el resumen (cuántas piezas hay en cada estado), los problemas para recorrer uno a uno y «Poner al día»; debajo, las cuatro columnas, con las líneas de lo que depende de cada pieza.](img/panel_estado.png)"
+  ],
+  "alt": "Figura [fig-estado]: La página Estado del panel de este códice. Arriba, el resumen (cuántas piezas hay en cada estado),\nlos problemas para recorrer uno a uno y «Poner al día»; debajo, las cuatro columnas, con las líneas de lo que depende\nde cada pieza.",
+  "existe": true
  },
  "Temas/Publicar/img/panel_publicar.png": {
   "tipo": "captura",
@@ -207,6 +227,46 @@
   "paginas": [
    "Temas/Publicar/index.html"
   ],
-  "contexto": []
+  "contexto": [
+   "publicar desfasado es un aviso, no un bloqueo: el autor decide. ![Figura [fig-lista-previa]: La lista previa de este códice, que aún no tiene web: lo que está bien, en verde; lo que falta, en rojo, cada cosa con su enlace o su botón para arreglarla.](img/panel_publicar.png)"
+  ],
+  "alt": "Figura [fig-lista-previa]: La lista previa de este códice, que aún no tiene web: lo que está bien, en verde; lo que\nfalta, en rojo, cada cosa con su enlace o su botón para arreglarla.",
+  "existe": true
+ },
+ "Temas/Referencias_e_Imagenes/img/panel_imagenes.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Referencias_e_Imagenes/index.html"
+  ],
+  "contexto": [
+   "* **Dónde se usa** y su contexto, que pone solo el inventario. ![Figura [fig-imagenes]: La página Imágenes del panel: la ficha de créditos de una imagen, con su miniatura, dónde se usa y sus datos, que se guardan como revisados.](img/panel_imagenes.png)"
+  ],
+  "alt": "Figura [fig-imagenes]: La página Imágenes del panel: la ficha de créditos de una imagen, con su miniatura, dónde se\nusa y sus datos, que se guardan como revisados.",
+  "existe": true
+ },
+ "Temas/Referencias_e_Imagenes/img/panel_referencias.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Referencias_e_Imagenes/index.html"
+  ],
+  "contexto": [
+   "la copia que leen las páginas. Avisa también de las referencias que no usa ningún capítulo. ![Figura [fig-referencias]: La página Referencias del panel, con las dos referencias de este códice. De cada una, lo que dice el registro frente a lo que encontró la verificación (en naranja, lo que no coincide), los enlaces para comprobarla, dónde se usa y su nota de revisión.](img/panel_referencias.png)"
+  ],
+  "alt": "Figura [fig-referencias]: La página Referencias del panel, con las dos referencias de este códice. De cada una,\nlo que dice el registro frente a lo que encontró la verificación (en naranja, lo que no coincide), los enlaces para\ncomprobarla, dónde se usa y su nota de revisión.",
+  "existe": true
  }
 }
