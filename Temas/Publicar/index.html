@@ -1,22 +1,95 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Publicar
 
-Publicar es preparar la web del códice y el paquete que se descargan los lectores.
+Publicar un códice es ponerlo al alcance de sus lectores, que reciben dos cosas: su **web**, con las páginas, el mapa,
+los cursos y el asistente (todo estático: vale cualquier alojamiento), y su **paquete de prácticas**, que se
+descargan para ejecutar el código en su ordenador. Si quiere, el códice entra además en una **biblioteca de
+códices**, como la del portal del sistema. Todo se hace desde la página **Publicar** del panel, en tres pasos.
 
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+## Antes de publicar
+
+El primer paso de la página es una **lista previa**: que todo esté al día (nada desfasado en Estado, la cola de
+Revisiones vacía), que la web esté configurada (`[web] url` en `libro.toml`, la dirección donde se publicará) y que
+el paquete de prácticas esté hecho. Lo que no está bien, lo dice, con su enlace para arreglarlo. Lo que se va a
+publicar desfasado es un aviso, no un bloqueo: el autor decide.
+
+## Guardar en el repositorio
+
+Lo que se publica es lo que está en git. El segundo paso guarda el códice en su repositorio: enseña qué ficheros
+entran, pide un mensaje (qué se ha cambiado y por qué), y hace el commit y lo sube, tras comprobar que ningún fichero
+lleva un secreto. (Los detalles, en [El panel y el
+mantenimiento](../Panel_y_Mantenimiento/index.html#guardar_y_copias).)
+
+La primera vez, el repositorio del códice hay que conectarlo con uno en GitHub (o similar): se crea allí, vacío, y
+después `git remote add origin <dirección>` y `git push -u origin main`.
 
 ## La web
 
-Irá aquí: publicar/, GitHub Pages, comprobar que se sirve.
+El tercer paso prepara la carpeta **`publicar/`**: copia SOLO lo que está en git y es para la web, y añade el paquete de
+prácticas. Así no se puede subir por error nada que no esté en el repositorio (ni `llm.toml`, ni un fichero suelto de
+pruebas). Se queda fuera lo que no es para el lector: las herramientas, `_antiguos/`, los documentos de trabajo, el
+entorno del autor, las notas de revisión de la bibliografía, y lo que diga `[web] excluir` en `libro.toml`.
+
+Después, dos caminos:
+
+* **GitHub Pages**, con un botón: la web se sube a la rama `gh-pages` del repositorio del códice y queda en
+  `https://<usuario>.github.io/<repositorio>/`. La primera vez hay que activar Pages en el repositorio (Settings →
+  Pages → «Deploy from a branch» → `gh-pages`), y el panel lo dice con el enlace. Si el repositorio del códice es
+  privado, la web puede ir a OTRO, público y solo para ella (`[web] publicar_en`).
+* **Otro servidor**: se sube el CONTENIDO de `publicar/` (o el zip que se puede pedir con él) a cualquier alojamiento
+  web. Es una web estática: no necesita nada en el servidor.
+
+Lo mismo con órdenes:
+
+~~~~none
+julia --project=Julia/Servidor herramientas/publicacion/publicar.jl          (prepara publicar/; con --zip, también el zip)
+julia --project=Julia/Servidor herramientas/publicacion/github_pages.jl      (la prepara y la sube a GitHub Pages)
+~~~~
+
+En la web publicada, los bloques de Python y de JavaScript funcionan como en el ordenador del autor; los de Julia
+enseñan sus resultados guardados, y se ejecutan cuando el lector arranca el servidor de su paquete de prácticas.
 
 ## El paquete de prácticas
 
-Irá aquí: lo que se lleva el lector para ejecutar en su ordenador.
+El paquete es un zip, `descargas/<clave>-practicas.zip` (la clave es `nombre_clave` de `libro.toml`), que se publica
+con la web, siempre con el mismo nombre: el enlace de «Empieza aquí» no cambia. Lleva:
 
-## El portal
+* el **entorno** del códice (los paquetes de Julia que usa) y la plantilla del `llm.toml`, nunca uno con clave;
+* las **librerías** y las **prácticas**, con sus datos, y el **servidor** del códice;
+* los lanzadores, `arrancar.bat` y `arrancar.sh`, un `LEEME.txt` y la carpeta `mis_practicas/`, que es del lector y no
+  viene en las actualizaciones;
+* los servidores acompañantes que lo digan en `libro.toml`.
 
-Irá aquí: la ficha del códice en el portal.
+Lleva también su **fecha**: el servidor se la dice a las páginas, y si en la web hay un paquete más nuevo, avisan al
+lector para que lo descargue. Preparar la publicación rehace el paquete cuando hace falta (si cambiaron las librerías,
+las prácticas, el servidor o el entorno); a mano, `julia empaquetar.jl` desde la raíz del códice.
+
+Antes de anunciarlo, conviene **probarlo como un alumno**: `herramientas/publicacion/probar_paquete.jl` descarga el
+paquete publicado, lo descomprime en una carpeta temporal, lo arranca y comprueba que el servidor responde, que acepta
+la web del códice y que ejecuta código. Con `--depot-limpio`, como en un ordenador donde nunca se ha usado Julia; con
+`--julia=1.10`, con la versión más antigua que se admite.
+
+### El códice en un USB
+
+Para un aula donde no se puede instalar nada, `herramientas/usb/preparar_usb.jl <carpeta>` prepara el paquete con un
+Julia portable y todos sus paquetes ya instalados y compilados: se enchufa el USB, `arrancar.bat`, y funciona. Con
+`--paginas` lleva también la web, y no necesita ni internet.
+
+## En una biblioteca de códices
+
+Una biblioteca de códices (como la del portal del sistema) no recibe ficheros ni tiene cuentas: es una LISTA de
+fichas. La FICHA de un códice es su `libro.json`, que se publica con su web: el título, el autor, la descripción, las
+licencias, sus cifras (capítulos, conceptos, bloques ejecutables, prácticas) y sus recursos; y sus cursos salen del
+registro de cursos, que se publica a su lado. Para entrar:
+
+1. Publicar el códice, para que su ficha esté en internet.
+2. Elegir lo que se ve en la biblioteca, en la página Configuración del panel, «Ficha en el portal»: sus materias, unas
+   palabras para buscarlo y una imagen de **portada**. El sistema sabe pintar una, como la de un códice antiguo, con
+   su capitular, su título y su autor (`herramientas/imagenes/portada/`).
+3. Pedirlo una vez: la página Publicar deja preparada la solicitud (un formulario en el repositorio del sistema).
+
+Después, la ficha se pone al día sola cada vez que el códice se publica. Cómo se lleva una biblioteca lo cuenta [Una
+biblioteca de códices](../Biblioteca_de_Codices/index.html).
 
 ## Referencias
 

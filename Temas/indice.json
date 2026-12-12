@@ -103,6 +103,13 @@
      "descripcion": "Todo lo que puede llevar un capítulo, con un ejemplo de cada cosa",
      "numerado": true,
      "letra": "A"
+    },
+    {
+     "carpeta": "Donde_Esta_Cada_Cosa",
+     "titulo": "Dónde está cada cosa",
+     "descripcion": "Las carpetas y los ficheros de un códice, qué es cada uno y con qué se edita",
+     "numerado": true,
+     "letra": "B"
     }
    ]
   }

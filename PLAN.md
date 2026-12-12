@@ -611,6 +611,14 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       Revisiones; el asistente del lector; ModeloGrabado) y «El panel y el mantenimiento» (Estado: las cuatro columnas
       y los estados; Poner al día y su regla; las páginas del panel; las tareas y las piezas, y las del códice; guardar
       y copias: el repositorio, los secretos, las versiones desde Escribir).
+- [x] (12-12-2026) Tanda F: «Publicar» (la lista previa; guardar en el repositorio; la web, en publicar/, con GitHub
+      Pages o en otro servidor; el paquete de prácticas, probarlo como un alumno, el códice en un USB; entrar en una
+      biblioteca de códices: la ficha, «Ficha en el portal», la portada, la solicitud). Y el apéndice B, «Dónde está
+      cada cosa» (lo que escribe el autor, lo que propone un modelo, lo que se deriva solo, el sistema, lo de cada
+      persona, los documentos). Con esto, la Parte II está completa.
+- [ ] Para publicar el tutorial en codicarium.eu: `libro.toml` del códice de ejemplo SIN `[web] url` ni `[portal]`
+      (área, palabras, portada): decidir dónde se publica (¿en la web del portal, codicarium.eu/tutorial/, o en su
+      propio GitHub Pages?) y completarlos.
 - [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,

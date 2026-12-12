@@ -1,0 +1,103 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Dónde está cada cosa
+
+Las carpetas y los ficheros de un códice, qué es cada uno y con qué se edita. Es una chuleta: lo que explican los
+capítulos de la parte del autor, ordenado por dónde vive. La otra chuleta, la de cómo se escribe cada cosa en una
+página, es el [Muestrario](../Muestrario/index.html).
+
+## Lo que escribe el autor
+
+| Qué | Dónde | Se edita en |
+|---|---|---|
+| La configuración del códice | `libro.toml` | panel, Configuración |
+| La portada | `index.html` (su «Contenido» se genera del índice) | a mano, salvo el contenido |
+| El índice: partes y capítulos, en orden | `Temas/indice.json` | panel, Contenido |
+| Los capítulos | `Temas/<Capítulo>/index.html`, con sus imágenes en `img/` | panel, Escribir; o VS Code |
+| Las librerías | `Julia/Librerias/` (o lo que diga `[codigo] librerias`) | VS Code |
+| Las prácticas | `Julia/Practicas/<Capítulo>/` | VS Code |
+| Los proyectos | `Julia/Proyectos/` | VS Code |
+| El mapa de conceptos | `Mapa/conceptos.json` | panel, Revisiones (lo que propone un modelo); o a mano |
+| El catálogo de itinerarios | `Mapa/itinerarios.json` | panel, Itinerarios |
+| Los cursos | `Cursos/<id>/curso.json` y su `index.html` | panel, Cursos |
+| Las referencias | `Bibliografia/referencias.json` | panel, Referencias |
+| Los créditos de las imágenes | `img/creditos.json` | panel, Imágenes |
+| Los estilos y scripts propios de las páginas | `md/libro/` | VS Code |
+| Lo que el códice añade al panel | `herramientas/panel/piezas_libro.json` y `tareas_libro.json` | a mano |
+| Las herramientas propias del códice | `herramientas/libro/` | VS Code |
+
+## Lo que propone un modelo y revisa el autor
+
+| Qué | Dónde |
+|---|---|
+| Las propuestas de conceptos (sin publicar) | `herramientas/mapa/propuestas/<Capítulo>.json` |
+| Las preguntas de autoevaluación (todas) | `herramientas/asistente/preguntas/<Capítulo>.json` |
+| Las preguntas revisadas, las que se publican | `Temas/<Capítulo>/index.preguntas.js` |
+| Los resúmenes de los conceptos | `Mapa/resumenes.json` |
+| Los textos de enlace de los itinerarios | `Mapa/pegamentos.json` |
+| Los usos de funciones y conceptos, para el asistente | `herramientas/asistente/usos.json` |
+| Las respuestas grabadas de los bloques con un modelo | `modelos/llm/`, en la carpeta de prácticas |
+
+## Lo que se deriva solo
+
+Nunca se editan a mano: los rehace «Poner al día».
+
+| Qué | Dónde |
+|---|---|
+| Los resultados guardados de los bloques | `Temas/<Capítulo>/index.salidas.js` |
+| Las secciones y sus anclas | `Mapa/secciones.json`, `herramientas/mapa/anclas.json` |
+| Las copias para las páginas (que no pueden leer un JSON abiertas como fichero) | `Mapa/conceptos.js`, `Mapa/itinerarios.js`, `Bibliografia/referencias.js`, `img/creditos.js`, `Cursos/cursos.js`, `Cursos/<id>/curso.js` |
+| Las fuentes de cada concepto | `Mapa/fuentes.js` |
+| La ayuda emergente | `md/ayuda_julia.js` |
+| El índice del asistente | `md/asistente_indice.js` |
+| El manifiesto del códice (su ficha) | `libro.json` |
+| El registro de cursos | `Cursos/cursos.json` |
+| Los créditos visibles | `LICENCIA.md` (entre sus marcas) |
+| La verificación de las referencias | `Bibliografia/verificacion.json` |
+| La línea de datos del códice en las páginas | `md/tema.js` (`var LIBRO`) |
+| El paquete de prácticas | `descargas/` (no va a git) |
+| Lo que se publica | `publicar/` (no va a git) |
+
+## El sistema
+
+Lo que lista `sistema.toml`: no se edita en el códice, viene del repositorio del sistema y se pone al día desde allí
+([Crear un códice](../Crear_un_Codice/index.html#sistema_y_contenido)).
+
+| Qué | Dónde |
+|---|---|
+| El estilo y los scripts de las páginas | `md/` (salvo `md/libro/`) |
+| El servidor que ejecuta los bloques, y el cliente de modelos | `Julia/Servidor/` |
+| El motor del mapa y de los cursos de los itinerarios | `Mapa/index.html`, `Mapa/mapa.js`, `Mapa/curso.html`… |
+| El panel y las herramientas | `herramientas/` (salvo `herramientas/libro/` y lo propio del códice) |
+| El generador del paquete de prácticas | `empaquetar.jl` |
+| La lista de lo que es sistema | `sistema.toml` |
+
+## Lo que es de cada persona
+
+Fuera de git, nunca se publica ni se copia:
+
+| Qué | Dónde |
+|---|---|
+| Tu modelo de lenguaje y su clave | `llm.toml`, en la raíz del códice (o en `mis_practicas/`, en el paquete) |
+| Tu lista de códices del Scriptorium | `~/.libros-vivos/` |
+| El trabajo del lector con el paquete | `mis_practicas/` |
+
+## Los documentos
+
+| Qué | Dónde |
+|---|---|
+| Las convenciones del sistema (cómo se escriben las páginas y el código) | `herramientas/CONVENCIONES.md` |
+| Lo propio del códice, para quien trabaje en él con Claude Code (importa las convenciones) | `CLAUDE.md` |
+| Las órdenes de cada herramienta | `herramientas/README.md` |
+| Cómo se lleva un libro de LaTeX a un códice | `herramientas/importar/DE_LATEX_A_CODICE.md` |
+| Los primeros pasos del códice | `LEEME.md` |
+
+!!!note: ¿Ya tienes un libro escrito?
+    Si sus capítulos ya existen en otro sitio, el sistema se pone en esa misma carpeta sin tocar lo que hay:
+    `nuevo_libro.jl <carpeta> --titulo "…" --autor "…" --carpeta-existente --sin-ejemplos`. El índice sale con los
+    capítulos que encuentre en `Temas/` (se ordenan después en la página Contenido) y, con `--ignorar "Carpeta"`, git
+    no ve las carpetas que no son del códice. Si el libro está en LaTeX, mejor el camino guiado del Scriptorium
+    ([Crear un códice](../Crear_un_Codice/index.html#un_c%C3%B3dice_nuevo)).
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

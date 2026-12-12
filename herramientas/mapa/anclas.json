@@ -639,6 +639,16 @@
   },
   {
    "nivel": 2,
+   "texto": "Antes de publicar",
+   "ancla": "antes_de_publicar"
+  },
+  {
+   "nivel": 2,
+   "texto": "Guardar en el repositorio",
+   "ancla": "guardar_en_el_repositorio"
+  },
+  {
+   "nivel": 2,
    "texto": "La web",
    "ancla": "la_web"
   },
@@ -648,9 +658,14 @@
    "ancla": "el_paquete_de_pr%C3%A1cticas"
   },
   {
+   "nivel": 3,
+   "texto": "El códice en un USB",
+   "ancla": "el_paquete_de_pr%C3%A1cticas/el_c%C3%B3dice_en_un_usb"
+  },
+  {
    "nivel": 2,
-   "texto": "El portal",
-   "ancla": "el_portal"
+   "texto": "En una biblioteca de códices",
+   "ancla": "en_una_biblioteca_de_c%C3%B3dices"
   },
   {
    "nivel": 2,
@@ -745,6 +760,48 @@
    "nivel": 2,
    "texto": "Citas",
    "ancla": "citas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Referencias",
+   "ancla": "referencias"
+  }
+ ],
+ "Donde_Esta_Cada_Cosa/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Dónde está cada cosa",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Lo que escribe el autor",
+   "ancla": "lo_que_escribe_el_autor"
+  },
+  {
+   "nivel": 2,
+   "texto": "Lo que propone un modelo y revisa el autor",
+   "ancla": "lo_que_propone_un_modelo_y_revisa_el_autor"
+  },
+  {
+   "nivel": 2,
+   "texto": "Lo que se deriva solo",
+   "ancla": "lo_que_se_deriva_solo"
+  },
+  {
+   "nivel": 2,
+   "texto": "El sistema",
+   "ancla": "el_sistema"
+  },
+  {
+   "nivel": 2,
+   "texto": "Lo que es de cada persona",
+   "ancla": "lo_que_es_de_cada_persona"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los documentos",
+   "ancla": "los_documentos"
   },
   {
    "nivel": 2,

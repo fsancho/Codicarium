@@ -17,7 +17,7 @@
   "portada": ""
  },
  "cifras": {
-  "capitulos": 14,
+  "capitulos": 15,
   "conceptos": 3,
   "bloques_ejecutables": 42,
   "practicas": 1,
@@ -153,6 +153,14 @@
    "numero": "A",
    "pagina": "Temas/Muestrario/index.html",
    "descripcion": "Todo lo que puede llevar un capítulo, con un ejemplo de cada cosa"
+  },
+  {
+   "id": "donde_esta_cada_cosa",
+   "titulo": "Dónde está cada cosa",
+   "bloque": "apendices",
+   "numero": "B",
+   "pagina": "Temas/Donde_Esta_Cada_Cosa/index.html",
+   "descripcion": "Las carpetas y los ficheros de un códice, qué es cada uno y con qué se edita"
   }
  ],
  "recursos": {

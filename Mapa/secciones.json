@@ -881,29 +881,50 @@
    "ancla": null,
    "titulo": "Publicar",
    "nivel": 1,
-   "cuerpo": "Publicar es preparar la web del códice y el paquete que se descargan los lectores.\n\n!!!note: En preparación\n    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.",
-   "huella": "5ae54d65878d"
+   "cuerpo": "Publicar un códice es ponerlo al alcance de sus lectores, que reciben dos cosas: su **web**, con las páginas, el mapa,\nlos cursos y el asistente (todo estático: vale cualquier alojamiento), y su **paquete de prácticas**, que se\ndescargan para ejecutar el código en su ordenador. Si quiere, el códice entra además en una **biblioteca de\ncódices**, como la del portal del sistema. Todo se hace desde la página **Publicar** del panel, en tres pasos.",
+   "huella": "a17ff1045b57"
+  },
+  {
+   "ancla": "antes_de_publicar",
+   "titulo": "Antes de publicar",
+   "nivel": 2,
+   "cuerpo": "El primer paso de la página es una **lista previa**: que todo esté al día (nada desfasado en Estado, la cola de\nRevisiones vacía), que la web esté configurada (`[web] url` en `libro.toml`, la dirección donde se publicará) y que\nel paquete de prácticas esté hecho. Lo que no está bien, lo dice, con su enlace para arreglarlo. Lo que se va a\npublicar desfasado es un aviso, no un bloqueo: el autor decide.",
+   "huella": "897f9ec33d35"
+  },
+  {
+   "ancla": "guardar_en_el_repositorio",
+   "titulo": "Guardar en el repositorio",
+   "nivel": 2,
+   "cuerpo": "Lo que se publica es lo que está en git. El segundo paso guarda el códice en su repositorio: enseña qué ficheros\nentran, pide un mensaje (qué se ha cambiado y por qué), y hace el commit y lo sube, tras comprobar que ningún fichero\nlleva un secreto. (Los detalles, en [El panel y el\nmantenimiento](../Panel_y_Mantenimiento/index.html#guardar_y_copias).)\n\nLa primera vez, el repositorio del códice hay que conectarlo con uno en GitHub (o similar): se crea allí, vacío, y\ndespués `git remote add origin <dirección>` y `git push -u origin main`.",
+   "huella": "ba8f10fec931"
   },
   {
    "ancla": "la_web",
    "titulo": "La web",
    "nivel": 2,
-   "cuerpo": "Irá aquí: publicar/, GitHub Pages, comprobar que se sirve.",
-   "huella": "883fa894c40c"
+   "cuerpo": "El tercer paso prepara la carpeta **`publicar/`**: copia SOLO lo que está en git y es para la web, y añade el paquete de\nprácticas. Así no se puede subir por error nada que no esté en el repositorio (ni `llm.toml`, ni un fichero suelto de\npruebas). Se queda fuera lo que no es para el lector: las herramientas, `_antiguos/`, los documentos de trabajo, el\nentorno del autor, las notas de revisión de la bibliografía, y lo que diga `[web] excluir` en `libro.toml`.\n\nDespués, dos caminos:\n\n* **GitHub Pages**, con un botón: la web se sube a la rama `gh-pages` del repositorio del códice y queda en\n  `https://<usuario>.github.io/<repositorio>/`. La primera vez hay que activar Pages en el repositorio (Settings →\n  Pages → «Deploy from a branch» → `gh-pages`), y el panel lo dice con el enlace. Si el repositorio del códice es\n  privado, la web puede ir a OTRO, público y solo para ella (`[web] publicar_en`).\n* **Otro servidor**: se sube el CONTENIDO de `publicar/` (o el zip que se puede pedir con él) a cualquier alojamiento\n  web. Es una web estática: no necesita nada en el servidor.\n\nLo mismo con órdenes:\n\n~~~~none\njulia --project=Julia/Servidor herramientas/publicacion/publicar.jl          (prepara publicar/; con --zip, también el zip)\njulia --project=Julia/Servidor herramientas/publicacion/github_pages.jl      (la prepara y la sube a GitHub Pages)\n~~~~\n\nEn la web publicada, los bloques de Python y de JavaScript funcionan como en el ordenador del autor; los de Julia\nenseñan sus resultados guardados, y se ejecutan cuando el lector arranca el servidor de su paquete de prácticas.",
+   "huella": "a041538e76c8"
   },
   {
    "ancla": "el_paquete_de_pr%C3%A1cticas",
    "titulo": "El paquete de prácticas",
    "nivel": 2,
-   "cuerpo": "Irá aquí: lo que se lleva el lector para ejecutar en su ordenador.",
-   "huella": "7db0bfb3cf98"
+   "cuerpo": "El paquete es un zip, `descargas/<clave>-practicas.zip` (la clave es `nombre_clave` de `libro.toml`), que se publica\ncon la web, siempre con el mismo nombre: el enlace de «Empieza aquí» no cambia. Lleva:\n\n* el **entorno** del códice (los paquetes de Julia que usa) y la plantilla del `llm.toml`, nunca uno con clave;\n* las **librerías** y las **prácticas**, con sus datos, y el **servidor** del códice;\n* los lanzadores, `arrancar.bat` y `arrancar.sh`, un `LEEME.txt` y la carpeta `mis_practicas/`, que es del lector y no\n  viene en las actualizaciones;\n* los servidores acompañantes que lo digan en `libro.toml`.\n\nLleva también su **fecha**: el servidor se la dice a las páginas, y si en la web hay un paquete más nuevo, avisan al\nlector para que lo descargue. Preparar la publicación rehace el paquete cuando hace falta (si cambiaron las librerías,\nlas prácticas, el servidor o el entorno); a mano, `julia empaquetar.jl` desde la raíz del códice.\n\nAntes de anunciarlo, conviene **probarlo como un alumno**: `herramientas/publicacion/probar_paquete.jl` descarga el\npaquete publicado, lo descomprime en una carpeta temporal, lo arranca y comprueba que el servidor responde, que acepta\nla web del códice y que ejecuta código. Con `--depot-limpio`, como en un ordenador donde nunca se ha usado Julia; con\n`--julia=1.10`, con la versión más antigua que se admite.",
+   "huella": "edbcd9f5ce3d"
   },
   {
-   "ancla": "el_portal",
-   "titulo": "El portal",
+   "ancla": "el_paquete_de_pr%C3%A1cticas/el_c%C3%B3dice_en_un_usb",
+   "titulo": "El códice en un USB",
+   "nivel": 3,
+   "cuerpo": "Para un aula donde no se puede instalar nada, `herramientas/usb/preparar_usb.jl <carpeta>` prepara el paquete con un\nJulia portable y todos sus paquetes ya instalados y compilados: se enchufa el USB, `arrancar.bat`, y funciona. Con\n`--paginas` lleva también la web, y no necesita ni internet.",
+   "huella": "c8e0d10775e6"
+  },
+  {
+   "ancla": "en_una_biblioteca_de_c%C3%B3dices",
+   "titulo": "En una biblioteca de códices",
    "nivel": 2,
-   "cuerpo": "Irá aquí: la ficha del códice en el portal.",
-   "huella": "4abdefcb5ac1"
+   "cuerpo": "Una biblioteca de códices (como la del portal del sistema) no recibe ficheros ni tiene cuentas: es una LISTA de\nfichas. La FICHA de un códice es su `libro.json`, que se publica con su web: el título, el autor, la descripción, las\nlicencias, sus cifras (capítulos, conceptos, bloques ejecutables, prácticas) y sus recursos; y sus cursos salen del\nregistro de cursos, que se publica a su lado. Para entrar:\n\n1. Publicar el códice, para que su ficha esté en internet.\n2. Elegir lo que se ve en la biblioteca, en la página Configuración del panel, «Ficha en el portal»: sus materias, unas\n   palabras para buscarlo y una imagen de **portada**. El sistema sabe pintar una, como la de un códice antiguo, con\n   su capitular, su título y su autor (`herramientas/imagenes/portada/`).\n3. Pedirlo una vez: la página Publicar deja preparada la solicitud (un formulario en el repositorio del sistema).\n\nDespués, la ficha se pone al día sola cada vez que el códice se publica. Cómo se lleva una biblioteca lo cuenta [Una\nbiblioteca de códices](../Biblioteca_de_Codices/index.html).",
+   "huella": "d918f2bfe891"
   },
   {
    "ancla": "referencias",
@@ -1042,6 +1063,64 @@
    "nivel": 2,
    "cuerpo": "<div class=\"referencias\" data-lecturas=\"knuth1997\"></div>",
    "huella": "b98d067cabd3"
+  }
+ ],
+ "Donde_Esta_Cada_Cosa/index.html": [
+  {
+   "ancla": null,
+   "titulo": "Dónde está cada cosa",
+   "nivel": 1,
+   "cuerpo": "Las carpetas y los ficheros de un códice, qué es cada uno y con qué se edita. Es una chuleta: lo que explican los\ncapítulos de la parte del autor, ordenado por dónde vive. La otra chuleta, la de cómo se escribe cada cosa en una\npágina, es el [Muestrario](../Muestrario/index.html).",
+   "huella": "fd2375a8d339"
+  },
+  {
+   "ancla": "lo_que_escribe_el_autor",
+   "titulo": "Lo que escribe el autor",
+   "nivel": 2,
+   "cuerpo": "| Qué | Dónde | Se edita en |\n|---|---|---|\n| La configuración del códice | `libro.toml` | panel, Configuración |\n| La portada | `index.html` (su «Contenido» se genera del índice) | a mano, salvo el contenido |\n| El índice: partes y capítulos, en orden | `Temas/indice.json` | panel, Contenido |\n| Los capítulos | `Temas/<Capítulo>/index.html`, con sus imágenes en `img/` | panel, Escribir; o VS Code |\n| Las librerías | `Julia/Librerias/` (o lo que diga `[codigo] librerias`) | VS Code |\n| Las prácticas | `Julia/Practicas/<Capítulo>/` | VS Code |\n| Los proyectos | `Julia/Proyectos/` | VS Code |\n| El mapa de conceptos | `Mapa/conceptos.json` | panel, Revisiones (lo que propone un modelo); o a mano |\n| El catálogo de itinerarios | `Mapa/itinerarios.json` | panel, Itinerarios |\n| Los cursos | `Cursos/<id>/curso.json` y su `index.html` | panel, Cursos |\n| Las referencias | `Bibliografia/referencias.json` | panel, Referencias |\n| Los créditos de las imágenes | `img/creditos.json` | panel, Imágenes |\n| Los estilos y scripts propios de las páginas | `md/libro/` | VS Code |\n| Lo que el códice añade al panel | `herramientas/panel/piezas_libro.json` y `tareas_libro.json` | a mano |\n| Las herramientas propias del códice | `herramientas/libro/` | VS Code |",
+   "huella": "d452fd6cbd91"
+  },
+  {
+   "ancla": "lo_que_propone_un_modelo_y_revisa_el_autor",
+   "titulo": "Lo que propone un modelo y revisa el autor",
+   "nivel": 2,
+   "cuerpo": "| Qué | Dónde |\n|---|---|\n| Las propuestas de conceptos (sin publicar) | `herramientas/mapa/propuestas/<Capítulo>.json` |\n| Las preguntas de autoevaluación (todas) | `herramientas/asistente/preguntas/<Capítulo>.json` |\n| Las preguntas revisadas, las que se publican | `Temas/<Capítulo>/index.preguntas.js` |\n| Los resúmenes de los conceptos | `Mapa/resumenes.json` |\n| Los textos de enlace de los itinerarios | `Mapa/pegamentos.json` |\n| Los usos de funciones y conceptos, para el asistente | `herramientas/asistente/usos.json` |\n| Las respuestas grabadas de los bloques con un modelo | `modelos/llm/`, en la carpeta de prácticas |",
+   "huella": "23a03810c5ee"
+  },
+  {
+   "ancla": "lo_que_se_deriva_solo",
+   "titulo": "Lo que se deriva solo",
+   "nivel": 2,
+   "cuerpo": "Nunca se editan a mano: los rehace «Poner al día».\n\n| Qué | Dónde |\n|---|---|\n| Los resultados guardados de los bloques | `Temas/<Capítulo>/index.salidas.js` |\n| Las secciones y sus anclas | `Mapa/secciones.json`, `herramientas/mapa/anclas.json` |\n| Las copias para las páginas (que no pueden leer un JSON abiertas como fichero) | `Mapa/conceptos.js`, `Mapa/itinerarios.js`, `Bibliografia/referencias.js`, `img/creditos.js`, `Cursos/cursos.js`, `Cursos/<id>/curso.js` |\n| Las fuentes de cada concepto | `Mapa/fuentes.js` |\n| La ayuda emergente | `md/ayuda_julia.js` |\n| El índice del asistente | `md/asistente_indice.js` |\n| El manifiesto del códice (su ficha) | `libro.json` |\n| El registro de cursos | `Cursos/cursos.json` |\n| Los créditos visibles | `LICENCIA.md` (entre sus marcas) |\n| La verificación de las referencias | `Bibliografia/verificacion.json` |\n| La línea de datos del códice en las páginas | `md/tema.js` (`var LIBRO`) |\n| El paquete de prácticas | `descargas/` (no va a git) |\n| Lo que se publica | `publicar/` (no va a git) |",
+   "huella": "a5b460d22537"
+  },
+  {
+   "ancla": "el_sistema",
+   "titulo": "El sistema",
+   "nivel": 2,
+   "cuerpo": "Lo que lista `sistema.toml`: no se edita en el códice, viene del repositorio del sistema y se pone al día desde allí\n([Crear un códice](../Crear_un_Codice/index.html#sistema_y_contenido)).\n\n| Qué | Dónde |\n|---|---|\n| El estilo y los scripts de las páginas | `md/` (salvo `md/libro/`) |\n| El servidor que ejecuta los bloques, y el cliente de modelos | `Julia/Servidor/` |\n| El motor del mapa y de los cursos de los itinerarios | `Mapa/index.html`, `Mapa/mapa.js`, `Mapa/curso.html`… |\n| El panel y las herramientas | `herramientas/` (salvo `herramientas/libro/` y lo propio del códice) |\n| El generador del paquete de prácticas | `empaquetar.jl` |\n| La lista de lo que es sistema | `sistema.toml` |",
+   "huella": "780449827a18"
+  },
+  {
+   "ancla": "lo_que_es_de_cada_persona",
+   "titulo": "Lo que es de cada persona",
+   "nivel": 2,
+   "cuerpo": "Fuera de git, nunca se publica ni se copia:\n\n| Qué | Dónde |\n|---|---|\n| Tu modelo de lenguaje y su clave | `llm.toml`, en la raíz del códice (o en `mis_practicas/`, en el paquete) |\n| Tu lista de códices del Scriptorium | `~/.libros-vivos/` |\n| El trabajo del lector con el paquete | `mis_practicas/` |",
+   "huella": "d65fb671ad80"
+  },
+  {
+   "ancla": "los_documentos",
+   "titulo": "Los documentos",
+   "nivel": 2,
+   "cuerpo": "| Qué | Dónde |\n|---|---|\n| Las convenciones del sistema (cómo se escriben las páginas y el código) | `herramientas/CONVENCIONES.md` |\n| Lo propio del códice, para quien trabaje en él con Claude Code (importa las convenciones) | `CLAUDE.md` |\n| Las órdenes de cada herramienta | `herramientas/README.md` |\n| Cómo se lleva un libro de LaTeX a un códice | `herramientas/importar/DE_LATEX_A_CODICE.md` |\n| Los primeros pasos del códice | `LEEME.md` |\n\n!!!note: ¿Ya tienes un libro escrito?\n    Si sus capítulos ya existen en otro sitio, el sistema se pone en esa misma carpeta sin tocar lo que hay:\n    `nuevo_libro.jl <carpeta> --titulo \"…\" --autor \"…\" --carpeta-existente --sin-ejemplos`. El índice sale con los\n    capítulos que encuentre en `Temas/` (se ordenan después en la página Contenido) y, con `--ignorar \"Carpeta\"`, git\n    no ve las carpetas que no son del códice. Si el libro está en LaTeX, mejor el camino guiado del Scriptorium\n    ([Crear un códice](../Crear_un_Codice/index.html#un_c%C3%B3dice_nuevo)).",
+   "huella": "56064eef2f03"
+  },
+  {
+   "ancla": "referencias",
+   "titulo": "Referencias",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
   }
  ]
 }
