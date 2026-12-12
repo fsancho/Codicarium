@@ -204,6 +204,18 @@ Un diagrama se dibuja con caracteres, en un bloque de tres comillas invertidas c
 +-------+        +-------+        +--------+
 ```
 
+Una página aparte que el lector puede usar sin salir del capítulo (un simulador, una aplicación) se
+INCRUSTA: no se carga hasta que se pulsa su botón y, si la página avisa de su alto, se ajusta a él.
+Con `data-sobre-imagen` ocupa el sitio de la imagen que la sigue, que hace de cartel:
+
+```none
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Probarlo aquí" data-titulo="Números triangulares" data-nota="Página de ejemplo"></div>
+```
+
+(todo en UNA línea: markdeep no reconoce una etiqueta partida en dos)
+
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Probarlo aquí" data-titulo="Números triangulares" data-nota="Página de ejemplo"></div>
+
 ## Pestañas
 
 :::tabs
@@ -212,6 +224,35 @@ Un diagrama se dibuja con caracteres, en un bloque de tres comillas invertidas c
    :::tab:Sumando
       $1 + 2 + \dots + 100 = 5050$, sumando uno a uno (es lo que hace `suma_hasta`).
 
+Las pestañas también pueden ir DENTRO de un bloque `!!!`, con su sangría, y llevar bloques ejecutables:
+
+!!!ejemplo:# Una suma, en dos lenguajes
+    El mismo cálculo en Python, para leerlo, y en Julia, para ejecutarlo:
+
+    :::tabs sincronizadas
+       :::tab:Python
+          ~~~~ python
+          sum(range(1, 101))
+          ~~~~
+       :::tab:Julia
+          ~~~~ Julia live
+          sum(1:100)
+          ~~~~
+
+    Con `:::tabs sincronizadas`, las pestañas van SINCRONIZADAS: al elegir una, se elige la del mismo título en los
+    demás bloques sincronizados de la página (como este, que viene a continuación), y el navegador lo recuerda en las
+    demás páginas. Sin esa palabra (como el primero), cada bloque es independiente.
+
+:::tabs sincronizadas
+   :::tab:Python
+      ~~~~ python
+      [n * (n + 1) // 2 for n in range(1, 7)]
+      ~~~~
+   :::tab:Julia
+      ~~~~ Julia live
+      [suma_hasta(n) for n in 1:6]
+      ~~~~
+
 ## Notas al margen
 
 Además de las notas en línea, una nota puede escribirse aparte, como bloque, y llamarse por su
@@ -219,6 +260,12 @@ etiqueta$^{#nota-bloque}$.
 
 !!!side:#nota-bloque
     Una nota escrita como bloque `!!!side:#etiqueta` y llamada con `$^{#etiqueta}$`: útil para las notas largas.
+
+## Una sección avanzada {avanzado}
+
+Al final del título de una sección, `{avanzado}` la marca como AVANZADA: se puede dejar para una segunda lectura, y un
+curso puede quitarla sin quitar el resto del capítulo. La marca no sale en el texto ni cambia el ancla de la sección: en
+su lugar, una etiqueta junto al título (también en el índice).
 
 ## Citas
 

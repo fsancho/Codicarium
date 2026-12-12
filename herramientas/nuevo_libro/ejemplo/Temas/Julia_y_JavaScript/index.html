@@ -208,48 +208,50 @@ parecido posible a $y$: resuelve las ecuaciones normales, $A^T\!A\,a = A^T y$), 
 matriz $n \times 2$, una fila por punto.
 
 ~~~~ JS live
-const c = lienzo(520, 320), g = c.getContext('2d');
-const puntos = [[-0.8, -0.5], [-0.4, 0.3], [0, 0.1], [0.4, 0.5], [0.8, -0.2]];   // [x, y], entre -1 y 1
-let grado = 3, coeficientes = null, aviso = '';
+{   // (entre llaves: sus nombres son solo suyos; si no, otro bloque que use g o c dibujaría aquí)
+  const c = lienzo(520, 320), g = c.getContext('2d');
+  const puntos = [[-0.8, -0.5], [-0.4, 0.3], [0, 0.1], [0.4, 0.5], [0.8, -0.2]];   // [x, y], entre -1 y 1
+  let grado = 3, coeficientes = null, aviso = '';
 
-const enPantalla = ([x, y]) => [(x + 1) / 2 * c.width, (1 - y) / 2 * c.height];
-const polinomio = x => coeficientes.reduceRight((s, a) => s * x + a, 0);         // (Horner)
+  const enPantalla = ([x, y]) => [(x + 1) / 2 * c.width, (1 - y) / 2 * c.height];
+  const polinomio = x => coeficientes.reduceRight((s, a) => s * x + a, 0);         // (Horner)
 
-function dibujar() {
-  g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, c.width, c.height);
-  g.strokeStyle = '#ccc'; g.beginPath();
-  g.moveTo(0, c.height / 2); g.lineTo(c.width, c.height / 2);
-  g.moveTo(c.width / 2, 0); g.lineTo(c.width / 2, c.height); g.stroke();
-  if (coeficientes) {
-    g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      const x = -1 + i / 100, [px, py] = enPantalla([x, polinomio(x)]);
-      i ? g.lineTo(px, py) : g.moveTo(px, py);
+  function dibujar() {
+    g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = '#ccc'; g.beginPath();
+    g.moveTo(0, c.height / 2); g.lineTo(c.width, c.height / 2);
+    g.moveTo(c.width / 2, 0); g.lineTo(c.width / 2, c.height); g.stroke();
+    if (coeficientes) {
+      g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = -1 + i / 100, [px, py] = enPantalla([x, polinomio(x)]);
+        i ? g.lineTo(px, py) : g.moveTo(px, py);
+      }
+      g.stroke(); g.lineWidth = 1;
     }
-    g.stroke(); g.lineWidth = 1;
+    g.fillStyle = '#1d3a5f';
+    puntos.forEach(p => { const [px, py] = enPantalla(p); g.beginPath(); g.arc(px, py, 4, 0, 2 * Math.PI); g.fill(); });
+    g.fillStyle = '#555'; g.font = '13px sans-serif';
+    g.fillText(aviso || (puntos.length + ' puntos · grado ' + grado), 10, 20);
   }
-  g.fillStyle = '#1d3a5f';
-  puntos.forEach(p => { const [px, py] = enPantalla(p); g.beginPath(); g.arc(px, py, 4, 0, 2 * Math.PI); g.fill(); });
-  g.fillStyle = '#555'; g.font = '13px sans-serif';
-  g.fillText(aviso || (puntos.length + ' puntos · grado ' + grado), 10, 20);
-}
 
-function ajustar() {
-  if (puntos.length < 2) { coeficientes = null; dibujar(); return; }
-  return julia('ajustar_polinomio(puntos, grado)', {puntos, grado})
-    .then(a => { coeficientes = a; aviso = ''; dibujar(); })
-    .catch(e => { aviso = /servidor/.test(e.message) ? 'Sin el servidor del códice, Julia no puede ajustar'
-                                                      : e.message.split('\n')[0]; dibujar(); });
-}
+  function ajustar() {
+    if (puntos.length < 2) { coeficientes = null; dibujar(); return; }
+    return julia('ajustar_polinomio(puntos, grado)', {puntos, grado})
+      .then(a => { coeficientes = a; aviso = ''; dibujar(); })
+      .catch(e => { aviso = /servidor/.test(e.message) ? 'Sin el servidor del códice, Julia no puede ajustar'
+                                                        : e.message.split('\n')[0]; dibujar(); });
+  }
 
-c.addEventListener('pointerdown', e => {
-  puntos.push([e.offsetX / c.clientWidth * 2 - 1, 1 - e.offsetY / c.clientHeight * 2]);
+  c.addEventListener('pointerdown', e => {
+    puntos.push([e.offsetX / c.clientWidth * 2 - 1, 1 - e.offsetY / c.clientHeight * 2]);
+    ajustar();
+  });
+  deslizador('grado', {min: 1, max: 9, valor: grado, paso: 1}, v => { grado = v; return ajustar(); });
+  boton('Borrar los puntos', () => { puntos.length = 0; ajustar(); });
+  dibujar();
   ajustar();
-});
-deslizador('grado', {min: 1, max: 9, valor: grado, paso: 1}, v => { grado = v; return ajustar(); });
-boton('Borrar los puntos', () => { puntos.length = 0; ajustar(); });
-dibujar();
-ajustar();
+}
 'pulsa en el lienzo para añadir puntos'
 ~~~~
 

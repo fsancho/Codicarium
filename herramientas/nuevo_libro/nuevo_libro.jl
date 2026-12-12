@@ -6,8 +6,10 @@ lo mismo que nuevo_libro.py)
 
 Opciones: --subtitulo, --autor-url, --afiliacion, --anio, --clave (nombre en clave: el del paquete de prácticas),
 --web (dónde se publicará), --librerias / --practicas / --proyectos (carpetas del código, dentro de Julia/), --git
-(hace además «git init» y un primer commit), --ejemplo (el LIBRO DE EJEMPLO del tutorial, herramientas/tutorial: dos
-capítulos, una librería con dos funciones, tres conceptos con un requisito entre capítulos y un itinerario).
+(hace además «git init» y un primer commit), --ejemplo (un EJEMPLO PEQUEÑO, herramientas/nuevo_libro/ejemplo, encima del
+esqueleto: dos capítulos, «Primer capítulo» y «Medias», una librería con dos funciones y tres conceptos con un requisito
+entre capítulos y un itinerario; «Julia y JavaScript juntos», con su librería Espacio.jl; y el Muestrario, en un apéndice.
+El tutorial completo es el códice de ejemplo del repositorio del sistema, «Cómo se hace un códice»).
 Para MIGRAR un códice anterior: --carpeta-existente (la carpeta ya tiene contenido: se añade todo SIN sobrescribir nada),
 --sin-ejemplos (sin capítulo, librería ni práctica de ejemplo; Temas/indice.json, con los capítulos que haya en Temas/) e
 --ignorar "A,B" (carpetas que git no debe ver, p. ej. una copia de otro proyecto).
@@ -190,7 +192,8 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         salida = IOBuffer()
         bien = herramienta_del_libro(destino, "herramientas", "indice", "indice.jl"; io = salida)   # (la portada, con los dos)
         println(io, "   Libro de ejemplo: $n ficheros más (un segundo capítulo que se apoya en el primero, otra función en la " *
-                    "librería, su práctica, tres conceptos en el mapa, un itinerario y un apéndice, «Muestrario», con todo " *
+                    "librería, su práctica, tres conceptos en el mapa, un itinerario, «Julia y JavaScript juntos» y un " *
+                    "apéndice, «Muestrario», con todo " *
                     "lo que puede llevar un capítulo)." *
                     (bien ? "" : "\n   ¡Ojo! indice.jl ha fallado:\n" * String(take!(salida))))
     end
