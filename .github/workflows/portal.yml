@@ -41,6 +41,14 @@ jobs:
       - name: El tutorial, en codicarium.eu/tutorial/
         run: |
           julia --project=Julia/Servidor herramientas/publicacion/publicar.jl
+          # Las ANOTACIONES de trabajo entre el autor y Claude («<!-- CLAUDE: … -->», «<!-- NOTA: … -->») no se ven en
+          # la página, pero sí en su código fuente y en lo que se deriva del texto (el cuerpo de las secciones en
+          # Mapa/secciones.js y .json, el índice del asistente): se quitan de la copia que se publica y, si queda
+          # alguna (un comentario sin cerrar), no se publica nada (la web sigue como estaba)
+          find publicar \( -name '*.html' -o -name '*.js' -o -name '*.json' \) -exec perl -0pi -e 's/<!--\s*(?:CLAUDE|NOTA)\b.*?-->//gs' {} +
+          if grep -rlE '<!--[[:space:]]*(CLAUDE|NOTA)' publicar --include='*.html' --include='*.js' --include='*.json'; then
+            echo "::error::Quedan anotaciones CLAUDE o NOTA sin cerrar en esos ficheros: no se publica"; exit 1
+          fi
           mkdir -p portal/web/tutorial
           cp -r publicar/. portal/web/tutorial/
           rm -f portal/web/tutorial/.publicacion
