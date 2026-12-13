@@ -82,15 +82,26 @@ function lineas_esperadas(raiz)
     derechos = (!isempty(anio) || !isempty(autor)) ? "© " * join(filter(!isempty, [anio, autor]), " ") * " · " : ""
     u = url_licencia(lic_textos, idioma)
     textos = isempty(u) ? lic_textos : "<a href=\"$u\" rel=\"license\">$lic_textos</a>"
-    pie_mapa = "  <p class=\"licencia\">$(derechos)Textos: $textos · Código: <a href=\"../LICENSE\">$lic_codigo</a> · " *
-               "Cytoscape.js (MIT) · <a href=\"../LICENCIA.md\">Detalles</a></p>"
+    # (las palabras, con data-t: md/idioma.js las pone en el idioma del códice)
+    lang = isempty(idioma) ? "es" : idioma
+    pie_mapa = "  <p class=\"licencia\">$(derechos)<span data-t>Textos:</span> $textos · <span data-t>Código:</span> " *
+               "<a href=\"../LICENSE\">$lic_codigo</a> · Cytoscape.js (MIT) · <a href=\"../LICENCIA.md\" data-t>Detalles</a></p>"
     cambios = Any[
         ("md/tema.js", r"^var LIBRO = \{titulo: .*\};$", linea_libro, "datos del libro para las páginas (título, autor, licencias…)"),
         ("Mapa/index.html", r"^\s*<p class=\"licencia\">.*</p>\s*$", pie_mapa, "pie de licencia del mapa"),
+        ("Mapa/index.html", r"^<html lang=\"[^\"]*\">\s*$", "<html lang=\"$lang\">", "idioma del mapa"),
         # (en un libro anterior a esta línea no está: se pone tras la de mapa.css)
         ("Mapa/index.html", r"^<style id=\"estilo-libro\">.*</style>\s*$", estilo_mapa, "color de acento del mapa",
          r"^<link rel=\"stylesheet\" href=\"mapa\.css\">"),
         ("index.html", r"^# .*$", "# $titulo", "título de la portada")]
+    # (la página de un curso montado desde un itinerario: su primera línea, con el lang del códice, que markdeep usa
+    #  para sus propios textos, «Tabla de Contenidos»/«Contents»…)
+    curso = joinpath(raiz, "Mapa", "curso.html")
+    if isfile(curso)
+        l1 = rstrip(first(split(read(curso, String), '\n')))
+        push!(cambios, ("Mapa/curso.html", r"^<meta charset=\"utf-8\" lang=\"", replace(l1, r"lang=\"[^\"]*\"" => "lang=\"$lang\""; count = 1),
+                        "idioma de la página de los cursos montados"))
+    end
     if !isempty(subtitulo)
         push!(cambios, ("index.html", r"^<div class=\"portada-sub\">(?!.*afiliacion).*</div>\s*$",   # (la primera: la de la afiliación va tras el autor)
                         "<div class=\"portada-sub\">$subtitulo</div>", "subtítulo de la portada"))

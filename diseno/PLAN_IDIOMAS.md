@@ -131,15 +131,26 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
       las páginas HTML fijas— y la de error 404; el paquete de prácticas lleva los catálogos; `CODICE_IDIOMA=en` fuerza
       el idioma del servidor para probarlo. Sin traducir aún: `Julia/Servidor/index.html`, la ayuda del servidor, que
       es documentación —fase 3— y el aviso de puertos ocupados de puertos.jl): los mensajes que llegan al lector (errores, tiempo agotado, sin servidor).
-- [ ] **1.7 Lo que se genera**: la portada (Contenido, Recursos, Cursos que usan este libro), «Capítulo N · Parte I»,
-      las páginas de curso y el motor del mapa; las páginas nuevas, con el `lang` del códice (capítulos, cursos,
-      esqueleto de un códice nuevo).
+- [x] **1.7 Lo que se genera** (13-12-2026): el motor del mapa (`Mapa/mapa.js` y `curso.js` con t(); `Mapa/index.html`
+      con `data-t`, que `mapa.js` traduce antes de conectar sus controles —`traducirPagina` quita la marca, así que
+      traducir dos veces no rehace nada—; el `lang` del mapa y de `Mapa/curso.html` lo pone `aplicar.jl` desde
+      libro.toml; «texto generado», variable CSS); «Capítulo N · Part I» (`cursos.js` reconoce la palabra «Parte» en el
+      idioma del códice); las páginas nuevas con el `lang` y los textos de muestra en el idioma del códice (`t()` de
+      Julia en las herramientas: `Comun` incluye `Julia/Servidor/src/idioma.jl`; un capítulo, `capitulos.jl`; un curso,
+      `nuevo_curso.jl`); un códice nuevo con `nuevo_libro.jl --idioma en` (el esqueleto marca sus textos con
+      `{{t:…}}`: portada —Contents, Resources, Courses that use this codex—, índice y primer capítulo; `{{idioma}}` en
+      libro.toml y en el lang de sus páginas); `indice.jl` y `actualizar_mapa.jl` reconocen «## Contents». Con
+      `?idioma=en` en la dirección, también los textos de markdeep («Contents», «Figure») salen en ese idioma.
+      `traducciones.jl` lee también el mapa, esas herramientas y los `{{t:…}}` del esqueleto: 616 textos, todos en
+      inglés. Sin traducir aún: `Julia/empieza.html` del esqueleto (la guía de instalación, documentación —fase 3—),
+      el `CLAUDE.md` y el `LEEME.md` del esqueleto, el códice de ejemplo de `--ejemplo` y la entrada estructurada que
+      se manda al modelo para los textos de enlace de un curso (`plan_curso.js`, con el paso 1.9). El Scriptorium
+      acepta `idioma` al crear un códice, pero su formulario aún no lo pregunta (fase 2).
 - [ ] **1.9 El asistente en otro idioma**: la búsqueda solo entiende español (palabras vacías, raíces, las
       expresiones de intención de `asistente.js`: «qué necesito para…», «pregúntame…»); las etiquetas que se mandan al
       modelo o se copian para un chat («Requisitos», «Usos típicos», el fragmento del mapa) y la marca «Fuera del
       libro» de las respuestas, con las instrucciones a los modelos (`md/asistente_instrucciones.js` y el servidor).
-- [ ] **Detalles que quedan** (vistos en el paso 1.4): `cursos.js` reconoce «Parte …» en el título de una parte (en
-      inglés, «Part …»; paso 1.7); la autoevaluación lee la coma como decimal (en inglés, «1,000»); «En la expresión:»
+- [ ] **Detalles que quedan** (vistos en el paso 1.4): la autoevaluación lee la coma como decimal (en inglés, «1,000»); «En la expresión:»
       que se manda al modelo al explicar un error.
 - [ ] **1.8 Comprobarlo**: un códice de prueba en inglés (de `nuevo_libro.jl`, temporal) y la comprobación de textos
       sin traducir (la primera parte de la pieza «Traducciones»). Ya hecha la herramienta,

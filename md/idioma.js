@@ -38,6 +38,14 @@
                  IDIOMA_ORIGEN;
     var codigo = String(pedido).toLowerCase().split(/[-_]/)[0] || IDIOMA_ORIGEN;
 
+    // (?idioma=: la página entera, como si fuera de ese idioma; también los textos que pone markdeep, «Figure»…, que
+    //  los elige por el lang de la página)
+    if (enLaDireccion) {
+        var meta = document.querySelector('meta[lang]');
+        if (meta) { meta.setAttribute('lang', codigo); }
+        document.documentElement.setAttribute('lang', codigo);
+    }
+
     var catalogos = window.CODICE_TRADUCCIONES = window.CODICE_TRADUCCIONES || {};
     if (codigo !== IDIOMA_ORIGEN && !catalogos[codigo] && document.currentScript) {
         // (síncrono, como los demás scripts de tema.js: así está antes de que se dibuje nada)
@@ -77,7 +85,7 @@
     // el catálogo (las hojas los usan con su texto en español detrás: content: var(--t-salida, "salida"))
     if (codigo !== IDIOMA_ORIGEN) {
         document.addEventListener('DOMContentLoaded', function () {
-            var css = {'--t-avanzado': t('avanzado'), '--t-salida': t('salida')};
+            var css = {'--t-avanzado': t('avanzado'), '--t-salida': t('salida'), '--t-texto-generado': t('texto generado')};
             var st = document.createElement('style');
             st.id = 'textos-idioma';
             st.textContent = ':root { ' + Object.keys(css).map(function (k) {
@@ -91,11 +99,17 @@
     var clave = function (s) { return String(s).replace(/\s+/g, ' ').trim(); };
     function traducirPagina(raiz) {
         if (codigo === IDIOMA_ORIGEN) { return; }
-        (raiz || document).querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t(clave(e.innerHTML)); });
+        // (cada elemento, una sola vez: se le quita la marca al traducirlo, así que llamarla de nuevo —p. ej., un script
+        // que traduce la página antes de conectar sus controles, y luego DOMContentLoaded— no rehace nada)
+        (raiz || document).querySelectorAll('[data-t]').forEach(function (e) {
+            e.removeAttribute('data-t');
+            e.innerHTML = t(clave(e.innerHTML));
+        });
         (raiz || document).querySelectorAll('*').forEach(function (e) {
-            Array.prototype.forEach.call(e.attributes, function (a) {
+            Array.prototype.slice.call(e.attributes).forEach(function (a) {
                 if (a.name.indexOf('data-t-') === 0) {
                     var nombre = a.name.slice(7);
+                    e.removeAttribute(a.name);
                     if (e.hasAttribute(nombre)) { e.setAttribute(nombre, t(clave(e.getAttribute(nombre)))); }
                 }
             });

@@ -112,7 +112,10 @@
             if (!u) { return; }
             if (u.numero) {
                 var parte = L.bloques.filter(function (b) { return b.id === u.bloque; })[0];
-                var nombreParte = parte && /^Parte /.test(parte.titulo) ? parte.titulo.split(' · ')[0] : '';
+                // («Parte I · …», o su nombre en el idioma del códice: «Part I · …»)
+                var palabraParte = t('Parte');
+                var esParte = parte && (/^Parte /.test(parte.titulo) || parte.titulo.indexOf(palabraParte + ' ') === 0);
+                var nombreParte = esParte ? parte.titulo.split(' · ')[0] : '';
                 var div = document.createElement('div');
                 div.className = 'capitulo-num';
                 div.textContent = numeroUnidad(u) + (/^[0-9]+$/.test(u.numero) && nombreParte ? ' · ' + nombreParte : '');

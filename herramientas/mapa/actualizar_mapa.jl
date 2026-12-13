@@ -52,7 +52,9 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     # ── 1. Unidades desde la portada ──
     f_portada = joinpath(raiz, "index.html")
     portada = replace(read(f_portada, String), "\r\n" => "\n", "\r" => "\n")
-    seccion = occursin("## Contenido", portada) ? "## Contenido" : "## Temario"
+    # (la sección del índice: «## Contenido», o su nombre en el idioma del códice, «## Contents»; antes, «## Temario»)
+    cabeceras = ["## Contenido", "## Contents", "## Temario"]
+    seccion = cabeceras[something(findfirst(s -> occursin(s, portada), cabeceras), 1)]
     temario = split(split(portada, seccion; limit = 2)[2], "\n## "; limit = 2)[1]
     # Numeración CORRELATIVA en todo el libro, en el orden de las tarjetas (una tarjeta sin número no se numera)
     contador = 0

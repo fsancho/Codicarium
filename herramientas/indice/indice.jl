@@ -156,7 +156,7 @@ function portada_nueva(raiz, indice)
         return texto, texto[1:prevind(texto, first(a))] * bloque * texto[nextind(texto, last(b)):end]
     end
     # (la primera vez: lo que hay entre «## Contenido» y la sección siguiente)
-    m = match(r"(?s)(## (?:Contenido|Temario)[ \t]*\r?\n\r?\n)(.*?)(\r?\n\r?\n## )", texto)
+    m = match(r"(?s)(## (?:Contenido|Temario|Contents)[ \t]*\r?\n\r?\n)(.*?)(\r?\n\r?\n## )", texto)
     m === nothing && throw(ErrorIndice("index.html: no encuentro la sección «## Contenido» (ni las marcas del índice)"))
     ini = m.offsets[2]
     return texto, texto[1:prevind(texto, ini)] * bloque * texto[ini+ncodeunits(m[2]):end]
@@ -179,7 +179,7 @@ end
 "El índice que describe la portada actual (para crear indice.json la primera vez)."
 function desde_portada(raiz)
     texto = replace(read(portada(raiz), String), "\r\n" => "\n", "\r" => "\n")
-    m = match(r"(?s)## (?:Contenido|Temario)[ \t]*\n(.*?)\n## ", texto)
+    m = match(r"(?s)## (?:Contenido|Temario|Contents)[ \t]*\n(.*?)\n## ", texto)
     m === nothing && throw(ErrorIndice("index.html: no encuentro la sección «## Contenido»"))
     partes = Any[]
     for trozo in split(m[1], "<div class=\"bloque-tit\">")[2:end]

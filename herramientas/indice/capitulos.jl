@@ -21,6 +21,8 @@ isdefined(Main, :Indice) || Base.include(Main, joinpath(@__DIR__, "indice.jl"))
 module Capitulos
 
 using Main.Comun
+using Main.Comun.Idioma: t
+import Main.Comun.Idioma
 import Main.Indice
 using JSON, Dates, Unicode, TOML
 
@@ -64,7 +66,7 @@ function cabecera(raiz)
         m === nothing || return String(m[1])
     end
     lib = carpeta_relativa(raiz, "librerias")
-    return "<meta charset=\"utf-8\" lang=\"es\"><script>libroLive = {folder: '$lib'};</script>" *
+    return "<meta charset=\"utf-8\" lang=\"$(Idioma.idioma_del_libro(raiz))\"><script>libroLive = {folder: '$lib'};</script>" *
            "<script src=\"../../md/tema.js\" markdeep=\"2\"></script><plaintext>"
 end
 
@@ -86,10 +88,11 @@ function nuevo(raiz, datos)
     isempty(partes) && throw(ErrorCapitulo("el índice no tiene partes: crea antes una en la página «Contenido»"))
     i = get(datos, "parte", length(partes) - 1)
     (i isa Integer && 0 <= i < length(partes)) || throw(ErrorCapitulo("parte no válida"))
+    Idioma.cargar!(raiz)                # (el texto de muestra, en el idioma del códice)
     texto = cabecera(raiz) * "\n# $titulo\n\n" *
-            "Escribe aquí la introducción del capítulo: de qué trata y qué se aprenderá en él.\n\n" *
-            "## Primera sección\n\nEl texto de la primera sección.\n\n" *
-            "## Referencias\n\n<div class=\"referencias\" data-lecturas=\"\"></div>\n"
+            t("Escribe aquí la introducción del capítulo: de qué trata y qué se aprenderá en él.") * "\n\n" *
+            "## " * t("Primera sección") * "\n\n" * t("El texto de la primera sección.") * "\n\n" *
+            "## " * t("Referencias") * "\n\n<div class=\"referencias\" data-lecturas=\"\"></div>\n"
     mkpath(temas(raiz, c))
     escribir_texto(joinpath(temas(raiz, c), "index.html"), texto)
     cap = objeto("carpeta" => c, "titulo" => titulo,

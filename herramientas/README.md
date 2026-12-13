@@ -331,10 +331,12 @@ el motor del mapa, el panel y estas herramientas) y cuáles, dentro de esas carp
 este códice en el panel está en `panel/piezas_libro.json` y `panel/tareas_libro.json`. Las carpetas del código se leen
 de libro.toml (`[codigo]`): ninguna herramienta debe escribir `Julia/IALib` a mano (usar `carpeta_codigo`).
 
-    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta vacía> --titulo "…" --autor "…" [--web URL] [--git]
+    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta vacía> --titulo "…" --autor "…" [--web URL] [--idioma en] [--git]
 
 copia el sistema, pone el esqueleto (portada, un capítulo con un bloque ejecutable, una librería y una práctica de
-ejemplo, registros vacíos) y aplica la configuración. Para MIGRAR un códice anterior (la carpeta ya tiene sus capítulos
+ejemplo, registros vacíos) y aplica la configuración. Con `--idioma` (por omisión, `es`), el códice nace en ese idioma:
+su `libro.toml`, el `lang` de sus páginas y los textos del esqueleto marcados `{{t:…}}`, traducidos con los catálogos
+de `md/idiomas/` (un texto nuevo del esqueleto que el lector vea, también con `{{t:…}}`). Para MIGRAR un códice anterior (la carpeta ya tiene sus capítulos
 en `Temas/`): `--carpeta-existente` (no sobrescribe nada de lo que haya), `--sin-ejemplos` (sin capítulo, librería ni
 práctica de ejemplo; el índice, con los capítulos que encuentre) e `--ignorar "Carpeta1,Carpeta2"` (a `.gitignore`).
 Primer caso: «Lógica Computacional» (25-11-2026). Para ACTUALIZAR el sistema de un códice ya creado (desde el

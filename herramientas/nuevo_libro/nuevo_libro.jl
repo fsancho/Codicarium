@@ -4,7 +4,8 @@ lo mismo que nuevo_libro.py)
 
     julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta> --titulo "…" --autor "…" [opciones]
 
-Opciones: --subtitulo, --autor-url, --afiliacion, --anio, --clave (nombre en clave: el del paquete de prácticas),
+Opciones: --subtitulo, --autor-url, --afiliacion, --anio, --idioma (el del códice: es, en…; con él salen su libro.toml, el
+lang de sus páginas y los textos {{t:…}} del esqueleto, traducidos con los catálogos de md/idiomas/), --clave (nombre en clave: el del paquete de prácticas),
 --web (dónde se publicará), --librerias / --practicas / --proyectos (carpetas del código, dentro de Julia/), --git
 (hace además «git init» y un primer commit), --ejemplo (un EJEMPLO PEQUEÑO, herramientas/nuevo_libro/ejemplo, encima del
 esqueleto: dos capítulos, «Primer capítulo» y «Medias», una librería con dos funciones y tres conceptos con un requisito
@@ -30,6 +31,8 @@ isdefined(Main, :SistemaLibro) || Base.include(Main, joinpath(@__DIR__, "sistema
 module NuevoLibro
 
 using Main.Comun
+using Main.Comun.Idioma: t
+import Main.Comun.Idioma
 using Main.SistemaLibro
 import Main.SistemaLibro: herramienta_del_libro
 using Dates, Unicode
@@ -40,14 +43,14 @@ const EJEMPLO = joinpath(@__DIR__, "ejemplo")        # (--ejemplo: encima del es
 toml_cadena(v) = replace(string(v), "\\" => "\\\\", "\"" => "\\\"")
 
 # ── Los argumentos (como argparse: los mismos nombres, valores por defecto y códigos de salida) ──
-const CON_VALOR = ["titulo", "autor", "subtitulo", "autor-url", "afiliacion", "anio", "clave", "web", "librerias",
+const CON_VALOR = ["titulo", "autor", "subtitulo", "autor-url", "afiliacion", "anio", "idioma", "clave", "web", "librerias",
                    "practicas", "proyectos", "ignorar"]
 const BANDERAS = ["git", "ejemplo", "carpeta-existente", "sin-ejemplos"]
 struct ErrorArgumentos <: Exception
     mensaje::String
 end
 function leer_argumentos(args)
-    o = Dict{String, Any}("subtitulo" => "", "autor-url" => "", "afiliacion" => "", "anio" => string(year(today())),
+    o = Dict{String, Any}("subtitulo" => "", "autor-url" => "", "afiliacion" => "", "anio" => string(year(today())), "idioma" => "es",
                           "clave" => "", "web" => "", "librerias" => "Julia/Librerias", "practicas" => "Julia/Practicas",
                           "proyectos" => "Julia/Proyectos", "ignorar" => "")
     foreach(b -> o[b] = false, BANDERAS)
@@ -115,6 +118,9 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
                     r"[^A-Za-z0-9]" => "")      # (sin las tildes: «Álgebra…» → AlgebraParaCuriosos)
     isempty(clave) && (clave = "Libro")
     occursin(r"^[A-Za-z][A-Za-z0-9_-]*$", clave) || throw(ErrorLibro("--clave: letras, cifras, _ y - (empezando por letra)"))
+    idioma = String(strip(string(get(o, "idioma", "es"))))
+    occursin(r"^[a-z]{2,3}$", idioma) || throw(ErrorLibro("--idioma: el código del idioma (es, en, fr…)"))
+    Idioma.cargar!(raiz; codigo = idioma)          # (para los textos {{t:…}} del esqueleto)
     web = o["web"]
     !isempty(web) && !occursin(r"^https?://\S+$", web) && throw(ErrorLibro("--web: una dirección que empiece por http:// o https://"))
     origen_web = isempty(web) ? "" : match(r"^(https?://[^/]+)", web)[1]
@@ -126,7 +132,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         "autor_url" => o["autor-url"], "autor_enlace" => enlace, "afiliacion" => o["afiliacion"], "anio" => o["anio"],
         "clave" => clave, "web" => web, "origenes" => isempty(origen_web) ? "" : "\"$origen_web\"",
         "librerias" => o["librerias"], "practicas" => o["practicas"], "proyectos" => o["proyectos"],
-        "sistema" => nombre_sistema(raiz),
+        "idioma" => idioma, "sistema" => nombre_sistema(raiz),
         "ruta_librerias" => replace(relpath(o["librerias"], practica), '\\' => '/'))
     en_toml = Dict(k => toml_cadena(v) for (k, v) in datos)
     en_toml["origenes"] = datos["origenes"]
@@ -155,6 +161,9 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
             libre(d) || continue
             texto = replace(read(origen, String), "\r\n" => "\n", "\r" => "\n")
             valores = rel == "libro.toml" ? en_toml : datos
+            # ({{t:Texto}}: el texto, en el idioma del códice, con los datos como huecos, {librerias}; la comprobación de
+            #  traducciones los busca en el esqueleto)
+            texto = replace(texto, r"\{\{t:(.*?)\}\}"s => m -> t(chop(m; head = 4, tail = 2); (Symbol(k) => v for (k, v) in datos)...))
             texto = replace(texto, r"\{\{(\w+)\}\}" => m -> get(valores, m[3:end-2], m))
             escribir_texto(d, texto)
             n += 1

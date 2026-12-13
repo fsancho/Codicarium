@@ -29,6 +29,9 @@ include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "bloques.jl")
 using .Bloques
 include(joinpath(@__DIR__, "entidades_html.jl"))
 include(joinpath(@__DIR__, "reemplazar.jl"))
+# (t y tn, los del servidor del códice: los textos que una herramienta ESCRIBE en las páginas del códice —un capítulo o
+#  un curso nuevos—, en su idioma. En la herramienta: using Main.Comun.Idioma: t, tn; e Idioma.cargar!(raiz) antes)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "idioma.jl"))
 
 export RAIZ_SISTEMA, configuracion_libro, dato, carpeta_codigo, lenguajes_codigo, carpeta_relativa, incluidos, ficheros_julia,
        bloques_de_pagina, lenguaje_normalizado,

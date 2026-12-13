@@ -25,10 +25,16 @@ using JSON
 const IDIOMA_ORIGEN = "es"
 # Dónde se buscan los textos (rutas desde la raíz, con comodines): los scripts de las páginas, sin los minificados de
 # otros ni los índices que se derivan de cada códice, y el servidor del códice (Julia/Servidor/src/idioma.jl: t y tn
-# en Julia, con los mismos catálogos)
-const CARPETAS = ["md", joinpath("Julia", "Servidor")]
-const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.html"]   # («*» vale también «/»)
-const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*"]
+# en Julia, con los mismos catálogos), el motor del mapa de conceptos, las herramientas que ESCRIBEN páginas del códice
+# (un capítulo o un curso nuevos) y los textos {{t:…}} del esqueleto de un códice nuevo (nuevo_libro.jl)
+const ESQUELETO = "herramientas/nuevo_libro/esqueleto"
+const CARPETAS = ["md", joinpath("Julia", "Servidor"), "Mapa", "herramientas"]
+const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.html", "Mapa/*.js", "Mapa/index.html",
+                 "herramientas/indice/capitulos.jl", "herramientas/cursos/nuevo_curso.jl", ESQUELETO * "/*"]   # («*» vale también «/»)
+const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*",
+                    # (los datos del mapa de cada códice, que se generan)
+                    "Mapa/conceptos.js", "Mapa/secciones.js", "Mapa/itinerarios.js", "Mapa/fuentes.js",
+                    "Mapa/otros_codices.js", "Mapa/pegamentos.js", "Mapa/resumenes.js"]
 const CATALOGOS = "md/idiomas"
 
 # Una cadena literal de JavaScript ('…' o "…") a partir de la posición i (la comilla): su valor y dónde acaba
@@ -83,13 +89,22 @@ function textos_del_sistema(raiz)
     textos = NamedTuple[]
     for rel in ficheros_con_textos(raiz)
         s = read(joinpath(raiz, rel), String)
+        if startswith(rel, ESQUELETO * "/")              # (del esqueleto, solo los {{t:…}}: lo demás es su texto)
+            for m in eachmatch(r"\{\{t:(.*?)\}\}"s, s)
+                push!(textos, (clave = m[1], plural = false, fichero = rel,
+                               linea = count(==('\n'), SubString(s, 1, m.offset)) + 1))
+            end
+            continue
+        end
         endswith(rel, ".html") && textos_fijos!(textos, s, rel)
         for m in eachmatch(r"(?<![\w.$])(t|tn)\(", s)
             i = m.offset + length(m.match)
             linea = count(==('\n'), SubString(s, 1, m.offset)) + 1
             # (en una línea de COMENTARIO, // o * de /* … */, es un ejemplo, no un texto: md/idioma.js explica así t())
             ini = something(findprev('\n', s, m.offset), 0)
-            occursin(r"^\s*(//|\*|/\*|#)", SubString(s, ini + 1, m.offset)) && continue
+            # (salvo «## $(t(…))»: un título de markdeep dentro de una cadena de Julia, la página que escribe una herramienta)
+            antes = SubString(s, ini + 1, prevind(s, m.offset))
+            occursin(r"^\s*(//|\*|/\*|#)", antes) && !occursin(r"^\s*#+ \$\($", antes) && continue
             # (tn: se salta el primer argumento, el número, hasta la coma de primer nivel)
             if m.captures[1] == "tn"
                 nivel = 0

@@ -17,7 +17,7 @@ autor_url = "{{autor_url}}"
 # (el año del © en el pie de las páginas)
 anio = "{{anio}}"
 afiliacion = "{{afiliacion}}"
-idioma = "es"
+idioma = "{{idioma}}"
 # nombre en clave del proyecto: el del paquete de prácticas (carpeta y .zip)
 nombre_clave = "{{clave}}"
 licencia_textos = "CC BY-NC-SA 4.0"

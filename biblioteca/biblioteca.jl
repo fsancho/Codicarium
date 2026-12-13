@@ -346,7 +346,7 @@ function crear(datos)
     isabspath(carpeta) || error("La carpeta tiene que ser una ruta completa (p. ej. $(joinpath(homedir(), "Libros", "MiLibro"))).")
     o = Dict{String, Any}("carpeta" => carpeta, "titulo" => titulo, "autor" => autor,
                           "subtitulo" => strip(string(get(datos, "subtitulo", ""))), "autor-url" => "", "afiliacion" => "",
-                          "anio" => string(year(today())), "clave" => "", "web" => "", "librerias" => "Julia/Librerias",
+                          "anio" => string(year(today())), "idioma" => strip(string(get(datos, "idioma", "es"))), "clave" => "", "web" => "", "librerias" => "Julia/Librerias",
                           "practicas" => "Julia/Practicas", "proyectos" => "Julia/Proyectos", "ignorar" => "",
                           "git" => true, "ejemplo" => get(datos, "ejemplo", false) === true, "carpeta-existente" => false,
                           "sin-ejemplos" => false)
