@@ -125,6 +125,24 @@
   "alt": "Figura [fig-escribir]: La página Escribir del panel, con el principio del capítulo «Leer un códice»: el texto a la\nizquierda, con la barra de botones encima, y la página como la verá el lector a la derecha.",
   "existe": true
  },
+ "Temas/Escribir_un_Capitulo/img/panel_escribir_pagina.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Escribir_un_Capitulo/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-escribir-pagina]: La misma página en el modo «Sobre la página»: solo la vista, y un doble clic en un párrafo lo abre en su sitio para retocarlo (al pulsar fuera, el cambio pasa al texto).](img/panel_escribir_pagina.png)"
+  ],
+  "alt": "Figura [fig-escribir-pagina]: La misma página en el modo «Sobre la página»: solo la vista, y un doble clic en un párrafo lo abre en su sitio para retocarlo (al pulsar fuera, el cambio pasa al texto).",
+  "existe": true
+ },
  "Temas/Leer_un_Codice/img/mapa.png": {
   "tipo": "captura",
   "origen": "propia",

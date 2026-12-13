@@ -38,6 +38,7 @@ const CAPTURAS = [
     "panel_configuracion"=> ("Crear_un_Codice",        :panel,    "/configuracion", 1200, 3200),
     "panel_contenido"    => ("Escribir_un_Capitulo",   :panel,    "/contenido", 1200, 3200),
     "panel_escribir"     => ("Escribir_un_Capitulo",   :panel,    "/escribir?capitulo=Leer_un_Codice", 1300, 800),
+    "panel_escribir_pagina" => ("Escribir_un_Capitulo", :panel,    "/escribir?capitulo=Leer_un_Codice", 1300, 800),
     "ayuda"              => ("Librerias_y_Practicas",  :servidor, "/Temas/Librerias_y_Practicas/index.html", 1200, 3200),
     "itinerario"         => ("Mapa_de_Conceptos",      :servidor, "/Mapa/curso.html#o=librerias_y_practicas.media", 1200, 3200),
     "panel_cursos"       => ("Cursos_de_un_Codice",    :panel,    "/cursos", 1200, 3200),

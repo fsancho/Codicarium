@@ -1,24 +1,17 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Escribir un capítulo
 
-Un capítulo es una página escrita en [markdeep](https://casual-effects.com/markdeep): Markdown dentro de un fichero
-`.html`, que el navegador dibuja solo, sin compilar nada. El sistema le añade lo que necesita un libro: bloques
-numerados que se citan por su nombre, notas al margen, pestañas, citas bibliográficas, código ejecutable… Este
-capítulo cuenta cómo se escribe cada cosa. El [Muestrario](../Muestrario/index.html), en el apéndice, sirve de chuleta:
-tiene un ejemplo de todo, con su código al lado.
+Un capítulo es una página escrita en [markdeep](https://casual-effects.com/markdeep): Markdown dentro de un fichero `.html`, que el navegador dibuja solo, sin compilar nada. El sistema le añade lo que necesita un libro: bloques numerados que se citan por su nombre, notas al margen, pestañas, citas bibliográficas, código ejecutable… 
+
+Este capítulo cuenta cómo se escribe cada cosa. El [Muestrario](../Muestrario/index.html), en el apéndice, sirve de chuleta: tiene un ejemplo de todo, con su código al lado.
 
 ## La página
 
-Cada capítulo es una carpeta de `Temas/` con su `index.html` (y sus imágenes en `img/`). Se crea en la página
-«Contenido» del panel, con «＋ Capítulo nuevo», que pone la carpeta, la cabecera y su sitio en el índice. Renombrarlo o
-retirarlo, también desde ahí (menú «⋯»), nunca a mano: así cambian sus rutas en todo el códice.
+Cada capítulo es una carpeta de `Temas/` con su `index.html` (y sus imágenes en `img/`). Se crea en la página «Contenido» del panel, con «＋ Capítulo nuevo», que pone la carpeta, la cabecera y su sitio en el índice. Renombrarlo o retirarlo, también desde ahí (menú «⋯»), nunca a mano: así cambian sus rutas en todo el códice.
 
-![Figura [fig-contenido]: La página Contenido del panel, con las dos primeras partes de este códice. Cada fila es un
-capítulo: su carpeta, su título, su línea de la portada y, a la derecha, sus botones (✎ lo abre en Escribir; «⋯», para
-renombrarlo o retirarlo).](img/panel_contenido.png)
+![Figura [fig-contenido]: La página Contenido del panel, con las dos primeras partes de este códice. Cada fila es un capítulo: su carpeta, su título, su línea de la portada y, a la derecha, sus botones (✎ lo abre en Escribir; «⋯», para renombrarlo o retirarlo).](img/panel_contenido.png)
 
-La página empieza con una línea técnica que no se toca: carga el estilo del códice y dice dónde están sus librerías.
-Después, el texto:
+La página empieza con una línea técnica que no se toca: carga el estilo del códice y dice dónde están sus librerías. Después, el texto:
 
 ~~~~none
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
@@ -41,22 +34,16 @@ Un solo `#`, el título; las secciones, desde `##`. La lista de referencias, al 
 
 ### Dónde escribir
 
-* En la página **Escribir** del panel: el texto a la izquierda y la página a la derecha, con botones para insertar
-  cada cosa (una sección, un bloque, una fórmula, una nota al margen, una imagen, una cita, una referencia a un bloque),
-  para marcar una sección como avanzada y para **pegar un trozo de LaTeX** y convertirlo. Con la vista sola, doble
-  clic en un trozo lo abre para retocarlo. Al guardar, avisa de los escollos conocidos, de las citas que no están en
-  la bibliografía y de las referencias a etiquetas que no existen; y no pisa el fichero si otro programa lo ha
-  cambiado entre medias.
-* En **VS Code**, con la extensión de `herramientas/vscode-markdeep`, que colorea las páginas: los bloques por su
-  tipo, las fórmulas, el código según su lenguaje, las pestañas.
+* En la página **Escribir** del panel: el texto a la izquierda y la página a la derecha, con botones para insertar cada cosa (una sección, un bloque, una fórmula, una nota al margen, una imagen, una cita, una referencia a un bloque), para marcar una sección como avanzada y para **pegar un trozo de LaTeX** y convertirlo. Con la vista sola, doble clic en un trozo lo abre para retocarlo. Al guardar, avisa de los escollos conocidos, de las citas que no están en la bibliografía y de las referencias a etiquetas que no existen; y no pisa el fichero si otro programa lo ha cambiado entre medias.
+* En **VS Code**, con la extensión de `herramientas/vscode-markdeep`, que colorea las páginas: los bloques por su tipo, las fórmulas, el código según su lenguaje, las pestañas.
 
-![Figura [fig-escribir]: La página Escribir del panel, con el principio del capítulo «Leer un códice»: el texto a la
-izquierda, con la barra de botones encima, y la página como la verá el lector a la derecha.](img/panel_escribir.png)
+![Figura [fig-escribir]: La página Escribir del panel, con el principio del capítulo «Leer un códice»: el texto a la izquierda, con la barra de botones encima, y la página como la verá el lector a la derecha.](img/panel_escribir.png)
+
+![Figura [fig-escribir-pagina]: La misma página en el modo «Sobre la página»: solo la vista, y un doble clic en un párrafo lo abre en su sitio para retocarlo (al pulsar fuera, el cambio pasa al texto).](img/panel_escribir_pagina.png)
 
 ## Los bloques
 
-Un bloque es un recuadro con su tipo, su color y, si se quiere, su número. Se escribe con `!!!`, el tipo y el título, y
-el contenido sangrado debajo:
+Un bloque sigue las convenciones de Markdown (y MarkDeep), es un recuadro con su tipo, su color y, si se quiere, su número. Se escribe con `!!!`, el tipo y el título, y el contenido sangrado debajo:
 
 ~~~~none
 !!!def:#triangular Número triangular
@@ -69,29 +56,23 @@ el contenido sangrado debajo:
     Sin `#`: sin número.
 ~~~~
 
-Los tipos: `def`, `teorema` (y, con su aspecto, `lema`, `proposicion`, `corolario` y `principio`), `observacion`,
-`alg`, `ejemplo`, `ejercicio`, `demo`, `note`, `warn`, `att`, `code`, `avanzado` y `side` (una nota al margen).
+Los tipos admitidos son: `def`, `teorema` (y, con su aspecto, `lema`, `proposicion`, `corolario` y `principio`), `observacion`, `alg`, `ejemplo`, `ejercicio`, `demo`, `note`, `warn`, `att`, `code`, `avanzado` y `side` (una nota al margen).
 
-* Con `#`, el bloque se **numera solo**, cada tipo con su cuenta: «Definición 1», «Ejemplo 3».
-* Con `#etiqueta`, además se puede **citar**: `[[#triangular]]` escribe «Definición 1», con su enlace, y
-  `[[##triangular]]` solo «1».
+* Con `#`, el bloque se **numera solo**, cada tipo con su propio numerador: «Definición 1», «Ejemplo 3».
+* Con `#etiqueta`, además se puede **citar**: `[[#triangular]]` escribe «Definición 1», con su enlace, y `[[##triangular]]` solo «1».
 * Los números **nunca se escriben a mano**: si se añade un bloque antes, todos cambian solos, y las citas con ellos.
 
 Las leyendas de markdeep (figuras, tablas y listados, como `[Tabla [piezas]: …]`) se numeran y se citan igual.
 
-Un bloque de código largo se puede **plegar**: con `<details>` como primera línea de un `!!!code`, el lector lo ve como
-una franja con su título y el principio de su explicación, y lo abre al pulsarla.
+Un bloque de código largo se puede **plegar**: con `<details>` como primera línea de un `!!!code`, el lector lo ve como una franja con su título y el principio de su explicación, y lo abre al pulsarla.
 
 ## Notas al margen y pestañas
 
 ### Notas al margen
 
-La forma corta, en el propio texto: `texto ^[la nota]`. La nota va al margen, a la altura de su llamada, y puede llevar
-fórmulas, `código` y enlaces, y ocupar varias líneas del párrafo. Vale también en el título de un bloque o de una
-sección (el ancla y el índice no llevan su número).
+La forma corta, en el propio texto: `texto ^[la nota]`. La nota va al margen, a la altura de su llamada, y puede llevar fórmulas, `código` y enlaces, y ocupar varias líneas del párrafo. Vale también en el título de un bloque o de una sección (el ancla y el índice no llevan su número).
 
-Para una nota larga, un bloque `!!!side:#etiqueta` y, en el texto, la llamada `$^{#etiqueta}$` (o `!!!side:#` y `$^#$`
-para la siguiente).
+Para una nota larga, un bloque `!!!side:#etiqueta` y, en el texto, la llamada `$^{#etiqueta}$` (o `!!!side:#` y `$^#$` para la siguiente).
 
 ### Pestañas
 
@@ -103,14 +84,11 @@ para la siguiente).
         Otro contenido.
 ~~~~
 
-Pueden ir dentro de un bloque `!!!` (con su sangría) y llevar bloques ejecutables. Con `:::tabs sincronizadas`, elegir
-una pestaña elige la del mismo título en los demás bloques sincronizados, y el navegador lo recuerda en las demás
-páginas: es para mostrar lo mismo en varios lenguajes (`:::tab:Python`, `:::tab:Julia`) y que el lector elija el suyo
-una vez. No se sincronizan títulos genéricos, como «Ejemplo 1».
+Pueden ir dentro de un bloque `!!!` (con su sangría) y llevar bloques ejecutables. Con `:::tabs sincronizadas`, elegir una pestaña elige la del mismo título en los demás bloques sincronizados, y el navegador lo recuerda en las demás páginas: está pensado para mostrar lo mismo en varios lenguajes (`:::tab:Python`, `:::tab:Julia`) y que el lector elija el suyo una vez. No se sincronizan títulos genéricos, como «Ejemplo 1».
 
 ## El código
 
-Un bloque de código con la palabra `live` tras el lenguaje se ejecuta en la página:
+Un bloque de código con la palabra `live` tras el lenguaje se ejecuta en la propia página:
 
 ~~~~none
 ```Julia live
@@ -119,9 +97,7 @@ suma_hasta(10)
 ```
 ~~~~
 
-Todo lo que se puede hacer con ellos (los modos, los lenguajes, los resultados guardados, el lienzo vivo, pasar datos
-entre lenguajes) lo cuenta [El código ejecutable](../Codigo_Ejecutable/index.html). Un bloque sin `live` se muestra
-coloreado, sin más; y uno que no es código (una salida, un dibujo con caracteres) va con la palabra `none` tras la valla.
+Todo lo que se puede hacer con ellos (los modos, los lenguajes, los resultados guardados, el lienzo vivo, pasar datos entre lenguajes) lo cuenta [El código ejecutable](../Codigo_Ejecutable/index.html). Un bloque sin `live` se muestra coloreado, sin más; y uno que no es código (una salida, un dibujo con caracteres) va con la palabra `none` tras la valla.
 
 ## Páginas incrustadas
 
@@ -132,15 +108,11 @@ Un simulador o una aplicación que el lector usa sin salir del capítulo va incr
 ![Figura [fig-sim]: El simulador, antes de abrirlo.](img/simulador.png)
 ~~~~
 
-No se carga hasta que se pulsa el botón. Con `data-sobre-imagen`, ocupa el sitio de la imagen que lo sigue, que hace
-de cartel (y es lo que queda al imprimir o sin JavaScript). Si la página incrustada avisa de su alto
-(`parent.postMessage({alto: px}, '*')`), el marco se ajusta a ella. Hay un ejemplo en el
-[Muestrario](../Muestrario/index.html#figuras_y_diagramas).
+No se carga hasta que se pulsa el botón. Con `data-sobre-imagen`, ocupa el sitio de la imagen que lo sigue, que hace de cartel (y es lo que queda al imprimir o sin JavaScript). Si la página incrustada avisa de su alto (`parent.postMessage({alto: px}, '*')`), el marco se ajusta a ella. Hay un ejemplo en el [Muestrario](../Muestrario/index.html#figuras_y_diagramas).
 
 ## Citas y referencias
 
-Las referencias viven en el registro del códice, `Bibliografia/referencias.json` (página «Referencias» del panel), y
-se citan por su clave:
+Las referencias viven en el registro del códice, `Bibliografia/referencias.json` (página «Referencias» del panel), y se citan por su clave:
 
 | Se escribe | Se ve |
 |---|---|
@@ -149,9 +121,7 @@ se citan por su clave:
 | `[@knuth1997; @graham1994]` | [@knuth1997; @graham1994] |
 | `{@graham1994}` | {@graham1994} |
 
-Al final del capítulo, `<div class="referencias" data-lecturas="id1,id2">` escribe la lista: las fuentes citadas y,
-aparte, las **lecturas recomendadas** de `data-lecturas` que no se citan. Una clave que no está en el registro sale en
-rojo. Cómo se añaden y se verifican las referencias, en [Referencias e imágenes](../Referencias_e_Imagenes/index.html).
+Al final del capítulo, `<div class="referencias" data-lecturas="id1,id2">` escribe la lista: las fuentes citadas y, aparte, las **lecturas recomendadas** de `data-lecturas` que no se citan. Una clave que no está en el registro sale en rojo. Cómo se añaden y se verifican las referencias, en [Referencias e imágenes](../Referencias_e_Imagenes/index.html).
 
 ## Figuras y diagramas
 
@@ -161,9 +131,7 @@ Una figura es una imagen de markdeep con su leyenda numerada:
 ![Figura [fig-triangulares]: Los cuatro primeros números triangulares.](img/triangulares.svg)
 ~~~~
 
-Mejor figuras PROPIAS y reproducibles: un `img/figuras.jl` en el capítulo que las dibuja, para poder rehacerlas.
-Cada imagen se apunta en el registro de créditos (`img/creditos.json`: origen, autor, licencia); el botón de imagen
-de la página «Escribir» lo hace solo.
+Mejor figuras PROPIAS y reproducibles: un `img/figuras.jl` en el capítulo que las dibuja, para poder rehacerlas. Cada imagen se apunta en el registro de créditos (`img/creditos.json`: origen, autor, licencia); el botón de imagen de la página «Escribir» lo hace solo.
 
 Un diagrama sencillo se dibuja con caracteres, en un bloque con la palabra `diagram` tras la valla, y markdeep lo convierte en un dibujo:
 
@@ -176,13 +144,8 @@ Un diagrama sencillo se dibuja con caracteres, en un bloque con la palabra `diag
 ## Normas del texto
 
 * **Los capítulos, por su nombre**, con su enlace; nunca por su número, que cambia al reordenar el índice.
-* **Dependencias hacia delante**: en una lectura en orden, un capítulo no da por visto lo de uno posterior. Un anticipo
-  va en futuro («lo veremos en…»). Si una sección NECESITA un capítulo posterior, empieza con
-  `!!!avanzado: ⏭ Requiere el capítulo de …`, y el capítulo posterior avisa con `!!!note: ⏮ Ahora puedes volver a…`
-  y el enlace.
-* **Secciones avanzadas**: `{avanzado}` al final del título (`## Título {avanzado}`; en «Escribir», el botón
-  «Avanzada») la marca como prescindible en una primera lectura. Se ve como una etiqueta junto al título, y los cursos
-  pueden quitarla.
+* **Dependencias hacia delante**: en una lectura en orden, un capítulo no da por visto lo de uno posterior. Un anticipo   va en futuro («lo veremos en…»). Si una sección NECESITA un capítulo posterior, empieza con `!!!avanzado: ⏭ Requiere el capítulo de …`, y el capítulo posterior avisa con `!!!note: ⏮ Ahora puedes volver a…` y el enlace.
+* **Secciones avanzadas**: `{avanzado}` al final del título (`## Título {avanzado}`; en «Escribir», el botón «Avanzada») la marca como prescindible en una primera lectura. Se ve como una etiqueta junto al título, y los cursos  pueden quitarla.
 * **Las referencias, verificadas**: ninguna escrita de memoria.
 
 ## Escollos conocidos

@@ -10,3 +10,4 @@ escribieron allí; lo que sigue abierto en ellos es trabajo del sistema y se con
 | `PLAN_SISTEMA_JULIA.md` | el paso de las herramientas de Python a Julia (cerrado) |
 | `PLAN_ITINERARIOS.md` | el mapa de conceptos, los itinerarios y los cursos como recorridos sobre un libro |
 | `PLAN_ASISTENTE.md` | el asistente del lector (chat sobre el libro) |
+| `PLAN_IDIOMAS.md` | el sistema en varios idiomas (español e inglés): lo medido, lo que hay que construir, fases y coste (13-12-2026; escrito ya aquí) |

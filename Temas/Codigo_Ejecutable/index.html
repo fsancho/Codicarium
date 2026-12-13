@@ -1,14 +1,9 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # El código ejecutable
 
-En un códice, el código no es una imagen del código: **se ejecuta en la propia página**. El lector pulsa «Ejecutar», ve
-el resultado, cambia lo que quiera y lo vuelve a ejecutar. Este capítulo cuenta, para quien escribe un códice, todo lo
-que puede hacer un bloque ejecutable: sus modos, sus lenguajes (Julia, Python y JavaScript) y dónde se ejecuta cada
-uno, qué ve el lector sin instalar nada, cómo se dibuja en vivo (también en 3D, con three.js) y cómo trabajan juntos
-varios lenguajes en una misma página. Cada cosa, con su ejemplo: todos los bloques de este capítulo se pueden ejecutar.
+En un códice, el código no es una imagen del código: **se ejecuta en la propia página**. El lector pulsa «Ejecutar», ve el resultado, cambia lo que quiera y lo vuelve a ejecutar. Este capítulo cuenta, para quien escribe un códice, todo lo que puede hacer un bloque ejecutable: sus modos, sus lenguajes (Julia, Python y JavaScript, por el momento) y dónde se ejecuta cada uno, qué ve el lector sin instalar nada, cómo se dibuja en vivo (también en 3D, con three.js) y cómo trabajan juntos varios lenguajes en una misma página. Cada cosa, con su ejemplo: todos los bloques de este capítulo se pueden ejecutar.
 
-Cómo los usa el lector (los botones, el servidor, las prácticas) se cuenta en
-[Ejecutar el código](../Ejecutar_el_Codigo/index.html).
+Cómo los usa el lector (los botones, el servidor, las prácticas) se cuenta en [Ejecutar el código](../Ejecutar_el_Codigo/index.html).
 
 ## Un bloque ejecutable
 
@@ -22,13 +17,9 @@ size(trayectoria)
 ```
 ~~~~
 
-(con cuatro virgulillas, `~~~~ Julia live`, o con tres comillas invertidas, como aquí). La página le pone debajo los
-botones **Ejecutar**, **Editar** y **Reiniciar**, y un espacio para su salida: lo que escribe, su **valor** (el de su
-última expresión, salvo si acaba en `;`) y sus figuras.
+(con cuatro virgulillas, `~~~~ Julia live`, o con tres comillas invertidas, como aquí). La página le pone debajo los botones **Ejecutar**, **Editar** y **Reiniciar**, y un espacio para su salida: lo que escribe, su **valor** (el de su última expresión, salvo si acaba en `;`) y sus figuras.
 
-Los bloques de una página **comparten sesión**, en orden, como las celdas de un cuaderno de Jupyter: lo que define uno
-lo usan los siguientes. Si el lector ejecuta un bloque sin haber ejecutado los anteriores, la página los ejecuta antes
-(los de su mismo lenguaje: cada lenguaje tiene su propia sesión). Este define una función…
+Los bloques de una página **comparten sesión**, en orden, como las celdas de un cuaderno de Jupyter: lo que define uno lo usan los siguientes. Si el lector ejecuta un bloque sin haber ejecutado los anteriores, la página los ejecuta antes (los de su mismo lenguaje: cada lenguaje tiene su propia sesión). Este define una función…
 
 ~~~~ Julia live
 "El máximo común divisor de a y b, por el algoritmo de Euclides."
@@ -46,20 +37,13 @@ end
 [mcd(84, n) for n in 1:12]
 ~~~~
 
-**Reiniciar** empieza la sesión de cero (lo definido se olvida). Mientras un bloque trabaja, su botón pasa a ser
-**Detener**, que corta el cálculo (y reinicia la sesión de su lenguaje).
+**Reiniciar** empieza la sesión de cero (lo definido se olvida). Mientras un bloque trabaja, su botón pasa a ser **Detener**, que corta el cálculo (y reinicia la sesión de su lenguaje).
 
 ### Sin actualización en cascada
 
-Compartir la sesión no es lo mismo que estar enlazados. Si el lector cambia un bloque y lo vuelve a ejecutar, **los
-siguientes no se actualizan solos**: es lo que pasa en un cuaderno de Jupyter, y no en uno reactivo como Pluto, donde
-cada cambio rehace lo que depende de él. Los bloques siguientes que ya se habían ejecutado conservan su salida, que
-puede haber quedado desfasada. La página la apaga, lo avisa y, bajo el bloque que se ha vuelto a ejecutar, ofrece
-«▶ Ejecutarlos», que los vuelve a ejecutar en orden. Avisa de los de su mismo lenguaje y, si el bloque ha compartido
-algo en la pizarra (lo veremos en [Los lenguajes juntos](#los_lenguajes_juntos)), de los de todos.
+Compartir la sesión no es lo mismo que estar enlazados. Si el lector cambia un bloque y lo vuelve a ejecutar, **los siguientes no se actualizan solos**: es lo que pasa en un cuaderno de Jupyter, y no en uno reactivo como Pluto, donde cada cambio rehace lo que depende de él. Los bloques siguientes que ya se habían ejecutado conservan su salida, que puede haber quedado desfasada. La página la apaga, lo avisa y, bajo el bloque que se ha vuelto a ejecutar, ofrece «▶ Ejecutarlos», que los vuelve a ejecutar en orden. Avisa de los de su mismo lenguaje y, si el bloque ha compartido algo en la pizarra (lo veremos en [Los lenguajes juntos](#los_lenguajes_juntos)), de los de todos.
 
-Pruébalo con estos dos bloques: ejecuta el segundo (la página ejecuta antes el primero); luego edita el primero, pon
-`paso = 5` y ejecútalo. La salida del segundo se queda como estaba, apagada y con su aviso, hasta que lo vuelves a
+Pruébalo con estos dos bloques: ejecuta el segundo (la página ejecuta antes el primero); luego edita el primero, pon `paso = 5` y ejecútalo. La salida del segundo se queda como estaba, apagada y con su aviso, hasta que lo vuelves a
 ejecutar.
 
 ~~~~ Julia live
@@ -70,17 +54,13 @@ paso = 3
 collect(0:paso:30)
 ~~~~
 
-Hacia atrás, en cambio, sí hay algo automático: al ejecutar un bloque, la página ejecuta antes los anteriores de su
-lenguaje que **no se han ejecutado** en esta sesión. Los que ya se ejecutaron no se repiten, aunque se hayan editado
-después: mientras se edita un bloque, su salida avisa de que es la del código de antes. Y **Reiniciar** lo deja todo
-por ejecutar.
+Hacia atrás, en cambio, sí hay algo automático: al ejecutar un bloque, la página ejecuta antes los anteriores de su lenguaje que **no se han ejecutado** en esta sesión. Los que ya se ejecutaron no se repiten, aunque se hayan editado después: mientras se edita un bloque, su salida avisa de que es la del código de antes. Y **Reiniciar** lo deja todo por ejecutar.
 
-Los resultados guardados no tienen este problema: `guardar_resultados.jl` ejecuta la página entera, en orden y desde
-cero.
+Los resultados guardados no tienen este problema: `guardar_resultados.jl` ejecuta la página entera, en orden y desde cero.
 
 ### Los modos
 
-La valla puede llevar, detrás de `live`, el MODO del bloque:
+La valla puede llevar, detrás de `live`, el MODO del bloque ^[También funciona para Python (`Python live repl`, tras `>>>`) y JavaScript (`JS live repl`, tras `>`).]:
 
 | Valla | Modo | Para qué |
 |---|---|---|
@@ -88,8 +68,7 @@ La valla puede llevar, detrás de `live`, el MODO del bloque:
 | `Julia live repl` | consola | expresión a expresión, cada una con su resultado, como en la consola de Julia (`julia>`) |
 | `Julia live interactivo` | figuras interactivas | las figuras de Plots se pueden girar y acercar (con plotly) |
 
-El modo consola sirve para enseñar paso a paso: cada expresión con su resultado, y un error no detiene las demás.
-También existe para Python (`Python live repl`, tras `>>>`) y JavaScript (`JS live repl`, tras `>`):
+El modo consola sirve para enseñar paso a paso: cada expresión con su resultado, y un error no detiene las demás:
 
 ~~~~ Julia live repl
 a, b = 84, 30
@@ -98,8 +77,7 @@ mcd(a, b)
 mcd(a, b) == gcd(a, b)
 ~~~~
 
-Una figura de Plots se ve como imagen. Con `interactivo`, además, se gira y se acerca con el ratón; úsalo solo para 3D o
-figuras densas, porque la figura interactiva pesa en el fichero de resultados guardados:
+Una figura de `Plots` se ve como imagen. En Julia, con `interactivo`, además, se gira y se acerca con el ratón; úsalo solo para 3D o figuras densas, porque la figura interactiva pesa en el fichero de resultados guardados:
 
 ~~~~ Julia live interactivo
 using Plots
@@ -110,8 +88,7 @@ surface(xs, xs, f, legend = false)
 
 ## Los lenguajes
 
-El lenguaje es la **primera palabra de la valla**. Cada uno tiene su sesión (los bloques de uno no ven las variables de
-otro) y su EJECUTOR:
+El lenguaje es la **primera palabra de la valla**. Cada uno tiene su sesión (los bloques de uno no ven las variables de otro) y su EJECUTOR:
 
 | Lenguaje | Valla | Dónde se ejecuta | Sin servidor (en la web publicada) |
 |---|---|---|---|
@@ -119,19 +96,13 @@ otro) y su EJECUTOR:
 | Python | `~~~~ Python live` | en el **navegador**, con [Pyodide](https://pyodide.org) | se ejecuta igual |
 | JavaScript | `~~~~ JS live` | en el **navegador**, en un hilo aparte (un *web worker*) | se ejecuta igual |
 
-Un bloque de un lenguaje que el códice no sabe ejecutar se ve con su código, su resultado guardado si lo tiene y un
-aviso.
+Un bloque de un lenguaje que el códice no sabe ejecutar se ve con su código, su resultado guardado si lo tiene y un aviso.
 
 ### Julia
 
-Julia es el lenguaje principal de los códices del autor de este sistema, y el único que necesita el **servidor del
-códice**: el lector lo arranca en su ordenador (`julia Julia/Servidor/arrancar.jl`, o desde el paquete de prácticas) y
-las páginas lo encuentran solas. Los `include` de un bloque se buscan en la carpeta de las librerías del códice (la de
-`[codigo] librerias` en `libro.toml`, que la página declara en su primera línea), y las funciones de las librerías
-llevan su **ayuda emergente**: pasa el ratón por `lorenz` en el bloque de Julia de «La pizarra», más abajo.
+Julia es el lenguaje principal de los códices del autor de este sistema, y el único que necesita el **servidor del códice**: el lector lo arranca en su ordenador (`julia Julia/Servidor/arrancar.jl`, o desde el paquete de prácticas) y las páginas lo encuentran solas. Los `include` de un bloque se buscan en la carpeta de las librerías del códice (la de `[codigo] librerias` en `libro.toml`, que la página declara en su primera línea), y las funciones de las librerías llevan su **ayuda emergente**: pasa el ratón por `lorenz` en el bloque de Julia de «La pizarra», más abajo.
 
-Lo que escribe un bloque (`println`, `@show`), su valor y sus figuras (las de Plots, como valor o con `display`) se ven
-bajo él:
+Lo que escribe un bloque (`println`, `@show`), su valor y sus figuras (las de Plots, como valor o con `display`) se ven bajo él:
 
 ~~~~ Julia live
 using Plots
@@ -150,10 +121,7 @@ tiradas = rand(1:6, 1000)
 
 ### Python
 
-Python se ejecuta en el navegador del lector con Pyodide, Python compilado a WebAssembly: no hace falta instalar
-nada, y funciona también en la web publicada. Es como un cuaderno de Jupyter: el valor de la última expresión (su
-`repr`; un `;` lo calla), lo que escribe `print`, las figuras de matplotlib que quedan abiertas (sin `plt.show()`) y
-`await` en el primer nivel. La primera vez tarda unos segundos (descarga Python y los paquetes); después, nada.
+Python se ejecuta en el navegador del lector con Pyodide, Python compilado a WebAssembly: no hace falta instalar nada, y funciona también en la web publicada. Es como un cuaderno de Jupyter: el valor de la última expresión (su `repr`; un `;` lo calla), lo que escribe `print`, las figuras de matplotlib que quedan abiertas (sin `plt.show()`) y `await` en el primer nivel. La primera vez tarda unos segundos (descarga Python y los paquetes); después, nada.
 
 ~~~~ Python live
 import numpy as np
@@ -167,17 +135,11 @@ plt.legend()
 f"{len(x)} puntos"
 ~~~~
 
-Los **paquetes** se cargan solos al importarlos: los que trae Pyodide (numpy, pandas, scipy, scikit-learn, statsmodels,
-networkx, matplotlib…) y los de PyPI escritos solo en Python. Las librerías del códice (`[codigo.python] librerias`)
-se importan sin más, `import x`. No caben los paquetes con código nativo sin versión para WebAssembly: PyTorch,
-TensorFlow, numba, cvxpy…
+Los **paquetes** se cargan solos al importarlos: los que trae Pyodide (numpy, pandas, scipy, scikit-learn, statsmodels, networkx, matplotlib…) y los de PyPI escritos solo en Python. Las librerías del códice (`[codigo.python] librerias`) se importan sin más, `import x`. No funcionan los paquetes con código nativo sin versión para WebAssembly: PyTorch, TensorFlow, numba, cvxpy, … (es posible que en el futuro se construya una solución adicional que trabaja con servidor propio, como con Julia).
 
 ### JavaScript
 
-JavaScript se ejecuta en el navegador, en un hilo aparte: un bucle que no termina no cuelga la página, y «Detener» lo
-corta. Se ve el valor de la última expresión (como en la consola del navegador: objetos, `Map`, `Set`, las promesas ya
-resueltas) y lo que escribe `console.log`. Las declaraciones `let`, `const` y `class` de primer nivel se pueden volver a
-ejecutar (pasan a `var`, como en la consola).
+JavaScript se ejecuta en el navegador, en un hilo aparte de la propia página: un bucle que no termina no cuelga la página, y «Detener» lo corta. Se ve el valor de la última expresión (como en la consola del navegador: objetos, `Map`, `Set`, las promesas ya resueltas) y lo que escribe `console.log`. Las declaraciones `let`, `const` y `class` de primer nivel se pueden volver a ejecutar (pasan a `var`, como en la consola).
 
 ~~~~ JS live
 const primos = [];
@@ -205,16 +167,11 @@ figura(svg.join(''));
 lados.length + ' polígonos regulares'
 ~~~~
 
-Las librerías del códice se cargan con `cargar("Ejemplo.js")` (las de `[codigo.javascript] librerias`), y los módulos
-de la web con `import("url")`: si la última expresión del bloque es una promesa, el bloque la espera. No hay `await` de
-primer nivel (un bloque es un script, no un módulo): se encadena con `.then(…)`.
+Las librerías del códice se cargan con `cargar("Ejemplo.js")` (las de `[codigo.javascript] librerias`), y los módulos de la web con `import("url")`: si la última expresión del bloque es una promesa, el bloque la espera. No hay `await` de primer nivel (un bloque es un script, no un módulo): se encadena con `.then(…)`.
 
 ### Un mismo ejemplo en varios lenguajes
 
-Un códice puede usar más de un lenguaje: el principal es `[codigo]` en `libro.toml`, y cada uno de los demás lleva su
-apartado (`[codigo.python]`, con sus carpetas). Para dar UN MISMO ejemplo en varios lenguajes, unas **pestañas
-sincronizadas**: el lector elige su lenguaje una vez, y todas las pestañas sincronizadas del códice se lo recuerdan.
-Aquí, el algoritmo de Euclides con sus pasos:
+Un códice puede usar más de un lenguaje: el principal es `[codigo]` en `libro.toml`, y cada uno de los demás lleva su apartado (`[codigo.python]`, con sus carpetas). Para dar UN MISMO ejemplo en varios lenguajes, unas **pestañas sincronizadas**: el lector elige su lenguaje una vez, y todas las pestañas sincronizadas del códice se lo recuerdan. Aquí, el algoritmo de Euclides con sus pasos:
 
 :::tabs sincronizadas
     :::tab:Julia
@@ -252,47 +209,32 @@ Aquí, el algoritmo de Euclides con sus pasos:
 
 ## Los resultados guardados
 
-Sin el servidor del códice (en la web publicada, o si el lector no lo ha arrancado), los bloques de Julia muestran su
-**resultado guardado**: el de la última vez que el autor los ejecutó. Se guardan junto a la página
-(`index.html` → `index.salidas.js`, que se publica con ella):
+Sin el servidor del códice (en la web publicada, o si el lector no lo ha arrancado), los bloques de Julia muestran su **resultado guardado**: el de la última vez que el autor los ejecutó. Se guardan junto a la página (`index.html` → `index.salidas.js`, que se publica con ella):
 
 ~~~~none
 julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Capítulo>/index.html
 ~~~~
 
-No hace falta recordarlo: el panel sabe cuándo un resultado ha quedado viejo (ha cambiado el bloque, o el código de una
-librería que usa; un comentario no cuenta) y lo rehace con «Poner al día». Los bloques de Python y JavaScript no
-guardan resultado: se ejecutan siempre en el navegador del lector.
+No hace falta recordarlo: el panel sabe cuándo un resultado ha quedado viejo (ha cambiado el bloque, o el código de una librería que usa; un comentario no cuenta) y lo rehace con «Poner al día». Los bloques de Python y JavaScript no guardan resultado: se ejecutan siempre en el navegador del lector.
 
 Algunos criterios para que un bloque funcione bien en todas partes:
 
 - que tarde poco: menos de unos 15 segundos (el límite es 60);
 - con **semilla** si hay azar;
-- sin rutas absolutas: el servidor ejecuta en una carpeta temporal (los ficheros de datos, con
-  `joinpath(@__DIR__, …)`);
+- sin rutas absolutas: el servidor ejecuta en una carpeta temporal (los ficheros de datos, con `joinpath(@__DIR__, …)`);
 - sin salida escrita a mano: si el texto enseña cómo se usa una función, que sea un bloque ejecutable;
-- con un modelo de lenguaje, `ModeloGrabado("nombre")`, que graba las respuestas y las reproduce (lo cuenta
-  [Los modelos de lenguaje](../Modelos_de_Lenguaje/index.html)).
+- con un modelo de lenguaje, `ModeloGrabado("nombre")`, que graba las respuestas y las reproduce (lo cuenta [Los modelos de lenguaje](../Modelos_de_Lenguaje/index.html)).
 
 ## El lienzo vivo
 
-Con `lienzo(ancho, alto)`, un bloque de JavaScript pone bajo sí mismo un **lienzo vivo**: lo que dibuja en él se ve al
-momento, así que puede animar (con `requestAnimationFrame` o `setInterval`), atender al ratón y al teclado, y dibujar
-en 3D con WebGL. Es un `OffscreenCanvas` enlazado a un `canvas` de la página. Cada bloque tiene uno; al volver a
-ejecutarlo, sus animaciones anteriores se paran.
+Con `lienzo(ancho, alto)`, un bloque de JavaScript pone bajo sí mismo un **lienzo vivo**: lo que dibuja en él se ve al momento, así que puede animar (con `requestAnimationFrame` o `setInterval`), atender al ratón y al teclado, y dibujar en 3D con WebGL. Es un `OffscreenCanvas` enlazado a un `canvas` de la página. Cada bloque tiene uno; al volver a ejecutarlo, sus animaciones anteriores se paran.
 
 !!!warn: Cada lienzo, con sus propios nombres
-    Los bloques de JavaScript de una página comparten sus nombres, como las celdas de un cuaderno. Una animación o un
-    evento siguen vivos cuando su bloque ya ha acabado, y buscan sus nombres cada vez que se ejecutan. Si otro bloque
-    vuelve a definir `g` (o `c`, o `paso`…), la animación del primero dibujaría en el lienzo del segundo: los dos
-    dibujos se mezclarían. Por eso los bloques de esta sección van **entre llaves**, `{ … }`: lo que declaran dentro
-    con `const`, `let` o `function` es solo suyo. Lo que tenga que quedar para los bloques siguientes, fuera de las
-    llaves. Los de three.js no lo necesitan: su código ya va dentro de una función, la del `.then(…)`.
+    Los bloques de JavaScript de una página comparten sus nombres, como las celdas de un cuaderno. Una animación o un evento siguen vivos cuando su bloque ya ha acabado, y buscan sus nombres cada vez que se ejecutan. Si otro bloque vuelve a definir `g` (o `c`, o `paso`…), la animación del primero dibujaría en el lienzo del segundo: los dos dibujos se mezclarían. Por eso los bloques de esta sección van **entre llaves**, `{ … }`: lo que declaran dentro con `const`, `let` o `function` es solo suyo. Lo que tenga que quedar para los bloques siguientes, fuera de las llaves. Los de three.js no lo necesitan: su código ya va dentro de una función, la del `.then(…)`.
 
 ### Animar
 
-Un péndulo doble: dos péndulos colgados uno del otro, cuyo movimiento es caótico. El bloque integra sus ecuaciones
-paso a paso y dibuja la estela del extremo:
+Un péndulo doble: dos péndulos colgados uno del otro, cuyo movimiento es caótico. El bloque integra sus ecuaciones paso a paso y dibuja la estela del extremo:
 
 ~~~~ JS live
 {   // (entre llaves: sus nombres son solo suyos, ver la nota)
@@ -343,9 +285,7 @@ paso a paso y dibuja la estela del extremo:
 
 ### El ratón y el teclado
 
-El lienzo recibe los eventos que el bloque escucha, con `addEventListener`, como un `canvas` de la página: el ratón
-(`pointerdown`, `pointermove`…, con `offsetX` y `offsetY`), la rueda (`wheel`) y el teclado (`keydown`, tras pulsar en
-el lienzo). Aquí se dibuja arrastrando, y la tecla `b` lo borra:
+El lienzo recibe los eventos que el bloque escucha, con `addEventListener`, como un `canvas` de la página: el ratón (`pointerdown`, `pointermove`…, con `offsetX` y `offsetY`), la rueda (`wheel`) y el teclado (`keydown`, tras pulsar en el lienzo). Aquí se dibuja arrastrando, y la tecla `b` lo borra:
 
 ~~~~ JS live
 {   // (entre llaves: sus nombres son solo suyos, ver la nota)
@@ -373,9 +313,7 @@ el lienzo). Aquí se dibuja arrastrando, y la tecla `b` lo borra:
 
 ### En 3D, con three.js
 
-El lienzo admite WebGL, y con él [three.js](https://threejs.org), que el bloque importa de su CDN con `import(…)`. El
-lienzo se hace pasar por un elemento de la página, así que funcionan también sus controles de cámara (`OrbitControls`:
-arrastrar para girar, la rueda para acercarse). Un nudo toroidal que gira solo:
+El lienzo admite WebGL, y con él [three.js](https://threejs.org), que el bloque importa de su CDN con `import(…)`. El lienzo se hace pasar por un elemento de la página, así que funcionan también sus controles de cámara (`OrbitControls`: arrastrar para girar, la rueda para acercarse). Un nudo toroidal que gira solo:
 
 ~~~~ JS live
 Promise.all([
@@ -409,26 +347,19 @@ Promise.all([
 
 ## Los lenguajes juntos
 
-Cada lenguaje, en lo suyo: **Julia calcula** y **JavaScript dibuja**, o JavaScript atiende al lector y Julia
-recalcula. Los bloques de lenguajes distintos no ven sus variables, pero se pasan DATOS por una pizarra de la página.
+Cada lenguaje, en lo suyo: **Julia calcula** y **JavaScript dibuja**, o JavaScript atiende al lector y Julia recalcula. Los bloques de lenguajes distintos no ven sus variables, pero se pasan DATOS por una _pizarra_ que proporciona el sistema de la página.
 
 ### La pizarra: compartir y compartido
 
-Un bloque deja un dato con `compartir(nombre, valor)` (en Julia, también `compartir(:nombre, valor)`), y los bloques de
-otros lenguajes que vienen después lo leen en `compartido.nombre` (JavaScript) o `compartido["nombre"]` (Python). Bajo
-el bloque que comparte aparece «⇄ comparte nombre».
+Un bloque deja un dato con `compartir(nombre, valor)` (en Julia, también `compartir(:nombre, valor)`), y los bloques de otros lenguajes que vienen después lo leen en `compartido.nombre` (JavaScript) o `compartido["nombre"]` (Python). Bajo el bloque que comparte aparece «⇄ comparte nombre».
 
-Lo que comparte un bloque de **Julia** se guarda con su resultado. Sin el servidor del códice, el bloque de JavaScript
-dibuja los datos guardados: la escena se ve y se gira igual. Con el servidor, se puede cambiar el cálculo, volver a
-ejecutarlo y dibujar el resultado nuevo.
+Lo que comparte un bloque de **Julia** se guarda con su resultado. De esta forma, sin el servidor del códice, el bloque de JavaScript es capaz de dibujar los datos guardados: la escena se ve y se gira igual. Con el servidor, se puede cambiar el cálculo, volver a ejecutarlo y dibujar el resultado nuevo.
 
 En 1963, Edward Lorenz simplificó un modelo de la convección en la atmósfera a tres ecuaciones:
 
 $$ x' = \sigma (y - x), \qquad y' = x (\rho - z) - y, \qquad z' = x y - \beta z $$
 
-Con $\sigma = 10$, $\rho = 28$ y $\beta = 8/3$, la trayectoria no se detiene ni se repite: da vueltas alrededor de dos
-puntos, saltando de uno a otro sin un orden aparente. Julia la calcula con el método de Runge-Kutta de orden 4
-(`rk4`, en la librería del códice, recibe el campo como una función) y la comparte, una fila $[x\ y\ z]$ por instante:
+Con $\sigma = 10$, $\rho = 28$ y $\beta = 8/3$, la trayectoria no se detiene ni se repite: da vueltas alrededor de dos puntos, saltando de uno a otro sin un orden aparente. Julia la calcula con el método de Runge-Kutta de orden 4 (`rk4`, en la librería del códice, recibe el campo como una función) y la comparte, una fila $[x\ y\ z]$ por instante:
 
 ~~~~ Julia live
 include("Espacio.jl")
@@ -438,8 +369,7 @@ compartir(:lorenz, trayectoria)
 size(trayectoria)
 ~~~~
 
-JavaScript la recibe como una lista de puntos y la dibuja como una línea que se va trazando, del azul del principio al
-rojo del final:
+JavaScript la recibe como una lista de puntos y la dibuja como una línea que se va trazando, del azul del principio al rojo del final:
 
 ~~~~ JS live
 Promise.all([
@@ -482,14 +412,11 @@ Promise.all([
 ~~~~
 
 !!!ejercicio:# Otros valores de ρ
-    Con el servidor del códice, cambia $\rho$ en el bloque de Julia, ejecútalo y vuelve a ejecutar el de JavaScript.
-    Con $\rho = 14$ la trayectoria acaba en uno de los dos puntos; con $\rho = 28$, el atractor; ¿y con $\rho = 100$?
+    Con el servidor del códice, cambia $\rho$ en el bloque de Julia, ejecútalo y vuelve a ejecutar el de JavaScript. Con $\rho = 14$ la trayectoria acaba en uno de los dos puntos; con $\rho = 28$, el atractor; ¿y con $\rho = 100$?
 
 ### Una superficie
 
-Julia calcula ahora los valores de una función de dos variables en una rejilla de $80 \times 80$ puntos (`malla`, en
-la misma librería): una onda que se apaga al alejarse del centro. Una NamedTuple llega a JavaScript como un objeto
-con sus claves:
+Julia calcula ahora los valores de una función de dos variables en una rejilla de $80 \times 80$ puntos (`malla`, en la misma librería): una onda que se apaga al alejarse del centro. Una NamedTuple llega a JavaScript como un objeto con sus claves:
 
 ~~~~ Julia live
 f(x, y) = sin(x) * cos(y) * exp(-(x^2 + y^2) / 20)
@@ -552,8 +479,7 @@ Promise.all([
 
 ### Python y JavaScript
 
-La pizarra no es solo de Julia: Python y JavaScript también comparten. Python cuenta aquí cuántas de 2000 muestras de
-una normal caen en cada intervalo (con numpy, y una semilla), y lo comparte; un array de numpy viaja como su lista:
+La pizarra no es solo de Julia: Python y JavaScript también comparten. Python cuenta aquí cuántas de 2000 muestras de una normal caen en cada intervalo (con numpy, y una semilla), y lo comparte; un array de numpy viaja como su lista:
 
 ~~~~ Python live
 import numpy as np
@@ -565,9 +491,7 @@ compartir("histograma", {"cuentas": cuentas, "bordes": bordes})
 f"media {muestras.mean():.3f}, desviación {muestras.std():.3f}"
 ~~~~
 
-…y JavaScript lo dibuja como una figura (un `OffscreenCanvas`). Lo compartido por Python no se guarda, y la página
-solo ejecuta sola los bloques anteriores del MISMO lenguaje: el bloque comprueba que el histograma ya está y, si no,
-lo dice (sin fallar: un error cortaría también los bloques de JavaScript que vienen después, que lo ejecutan antes).
+…y JavaScript lo dibuja como una figura (un `OffscreenCanvas`). Lo compartido por Python no se guarda, y la página solo ejecuta automáticamente los bloques anteriores del MISMO lenguaje: el bloque comprueba que el histograma ya está y, si no, lo dice (sin fallar: un error cortaría también los bloques de JavaScript que vienen después, que lo ejecutan antes).
 
 ~~~~ JS live
 function dibujarHistograma({cuentas}) {
@@ -587,21 +511,14 @@ compartido.histograma ? dibujarHistograma(compartido.histograma)
 
 ## De JavaScript (y Python) a Julia
 
-El camino de vuelta: `julia(código, variables)`, en un bloque de JavaScript, pide a la sesión de Julia de la página
-que ejecute el código, con las `variables` (un objeto, `{nombre: valor}`) ya definidas, y da una promesa con su valor
-como datos. Si faltan los bloques de Julia anteriores (los que cargan la librería), la página los ejecuta antes. Con
-`deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`, el bloque pone controles sobre
-su lienzo: así se hace una pequeña aplicación en la que **JavaScript atiende al lector y dibuja, y Julia calcula**.
+El camino de vuelta: `julia(código, variables)`, en un bloque de JavaScript, pide a la sesión de Julia de la página que ejecute el código, con las `variables` (un objeto, `{nombre: valor}`) ya definidas, y da una promesa con su valor como datos. Si faltan los bloques de Julia anteriores (los que cargan la librería), la página los ejecuta antes. Con `deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`, el bloque pone controles sobre su lienzo: así se hace una pequeña aplicación en la que **JavaScript atiende al lector y dibuja, y Julia calcula**.
 
 !!!warn: Necesita el servidor del códice
-    `julia(…)` calcula en el servidor del códice: en la web publicada no lo hay. Sin él, el atractor se dibuja con los
-    datos guardados, pero al mover un deslizador aparece el aviso; y el ajuste no se calcula.
+    `julia(…)` calcula en el servidor del códice: en la web publicada no lo hay. Sin él, el atractor se dibuja con los datos guardados, pero al mover un deslizador aparece el aviso; y el ajuste no se calcula.
 
 ### El atractor, con deslizadores
 
-El mismo atractor, ahora con $\sigma$ y $\rho$ en dos deslizadores: al moverlos, JavaScript pide a Julia la
-trayectoria nueva y la vuelve a dibujar. Mientras Julia calcula, los cambios que llegan se juntan en uno: el dibujo
-acaba siempre con los últimos valores.
+El mismo atractor, ahora con $\sigma$ y $\rho$ en dos deslizadores: al moverlos, JavaScript pide a Julia la trayectoria nueva y la vuelve a dibujar. Mientras Julia calcula, los cambios que llegan se juntan en uno: el dibujo acaba siempre con los últimos valores.
 
 ~~~~ JS live
 Promise.all([
@@ -646,10 +563,7 @@ Promise.all([
 
 ### Un ajuste con el ratón
 
-Cada pulsación en el lienzo añade un punto; JavaScript los manda a Julia, que busca el polinomio del grado elegido
-más cercano a ellos por **mínimos cuadrados** (`ajustar_polinomio`, en la librería, busca el $a$ que hace $A\,a$ lo más
-parecido posible a $y$: resuelve las ecuaciones normales, $A^T\!A\,a = A^T y$), y dibuja la curva con los coeficientes que vuelven. Los puntos llegan a Julia como una
-matriz $n \times 2$, una fila por punto.
+Cada pulsación en el lienzo añade un punto; JavaScript los manda a Julia, que busca el polinomio del grado elegido más cercano a ellos por **mínimos cuadrados** (`ajustar_polinomio`, en la librería, busca el $a$ que hace $A\,a$ lo más parecido posible a $y$: resuelve las ecuaciones normales, $A^T\!A\,a = A^T y$), y dibuja la curva con los coeficientes que vuelven. Los puntos llegan a Julia como una matriz $n \times 2$, una fila por punto.
 
 ~~~~ JS live
 {   // (entre llaves: sus nombres son solo suyos, ver la nota)
@@ -700,14 +614,11 @@ matriz $n \times 2$, una fila por punto.
 ~~~~
 
 !!!ejercicio:# Demasiado grado
-    Con siete u ocho puntos, sube el grado hasta 9: la curva pasa por todos los puntos, pero oscila con violencia
-    entre ellos. ¿Qué grado describe mejor la nube de puntos, si se añade uno nuevo?
+    Con siete u ocho puntos, sube el grado hasta 9: la curva pasa por todos los puntos, pero oscila con violencia entre ellos. ¿Qué grado describe mejor la nube de puntos, si se añade uno nuevo?
 
 ### Desde Python
 
-Un bloque de Python también puede pedir a Julia que calcule: `await julia(código, variables)` (con `await`: la
-respuesta llega del servidor), con las variables en un diccionario. Aquí, Python recibe la trayectoria, la convierte
-en un array de numpy y la dibuja con matplotlib, vista de lado ($x$ frente a $z$):
+Un bloque de Python también puede pedir a Julia que calcule: `await julia(código, variables)` (con `await`: la respuesta llega del servidor), con las variables en un diccionario. Aquí, Python recibe la trayectoria, la convierte en un array de numpy y la dibuja con matplotlib, vista de lado ($x$ frente a $z$):
 
 ~~~~ Python live
 import numpy as np
@@ -726,29 +637,22 @@ Un error de Julia llega a Python como `ErrorDeJulia`, con su mensaje; también, 
 
 `compartir(nombre, valor)` convierte el valor en datos que cualquier lenguaje entiende:
 
-- los números, redondeados a 6 cifras significativas (`compartir(nombre, valor; digitos = 10)` para más); los que no
-  son finitos (`NaN`, `Inf`), `null`;
-- los vectores y las tuplas, listas; una **matriz**, la lista de sus **filas** (por eso la trayectoria, de
-  $8001 \times 3$, llega como 8001 puntos $[x, y, z]$);
-- una NamedTuple o un diccionario, un objeto con sus claves (`compartido.superficie.z`); cualquier otra estructura,
-  un objeto con sus campos.
+- los números, redondeados a 6 cifras significativas (`compartir(nombre, valor; digitos = 10)` para más); 
+- los que no son finitos (`NaN`, `Inf`), `null`;
+- los vectores y las tuplas, listas; 
+- una **matriz**, la lista de sus **filas** (por eso la trayectoria, de $8001 \times 3$, llega como 8001 puntos $[x, y, z]$);
+- una NamedTuple o un diccionario, un objeto con sus claves (`compartido.superficie.z`); 
+- cualquier otra estructura, un objeto con sus campos.
 
-Cada nombre guarda lo último que se compartió con él. Hasta dos millones de números por bloque: más allá, mejor
-reducir los datos antes de compartirlos (el resultado guardado viaja con la página).
+Cada nombre guarda lo último que se compartió con él. Hasta dos millones de números por bloque: más allá, mejor reducir los datos antes de compartirlos (el resultado guardado viaja con la página).
 
-Al revés, las variables de `julia(código, variables)` (desde JavaScript o desde Python, donde un array de numpy
-viaja como sus listas) llegan a Julia con su tipo: una lista de enteros, un
-`Vector{Int}`; de números, un `Vector{Float64}`; una lista de filas de números de la misma longitud, una
-**matriz** (los puntos $[x, y]$, una matriz $n \times 2$); un objeto, un `Dict{String, Any}`. El valor del código
-vuelve con las reglas de `compartir` (con 10 cifras significativas).
+Al revés, las variables de `julia(código, variables)` (desde JavaScript o desde Python, donde un array de numpy viaja como sus listas) llegan a Julia con su tipo: una lista de enteros, un `Vector{Int}`; de números, un `Vector{Float64}`; una lista de filas de números de la misma longitud, una **matriz** (los puntos $[x, y]$, una matriz $n \times 2$); un objeto, un `Dict{String, Any}`. El valor del código vuelve con las reglas de `compartir` (con 10 cifras significativas).
 
 ## Lo que no cabe en el navegador
 
 Python y JavaScript en el navegador cubren mucho, pero no todo:
 
-- los paquetes de Python con código nativo sin versión para WebAssembly (PyTorch, TensorFlow, numba, cvxpy…) no se
-  pueden instalar en Pyodide; un códice que los necesite tendrá que ejecutar Python en su servidor (está previsto, aún
-  no hecho);
+- los paquetes de Python con código nativo sin versión para WebAssembly (PyTorch, TensorFlow, numba, cvxpy…) no se pueden instalar en Pyodide; un códice que los necesite tendrá que ejecutar Python en su servidor (está previsto, aún no hecho);
 - JavaScript no tiene `npm` ni acceso a los ficheros del lector: solo lo que se carga de la web;
 - `julia(…)` necesita el servidor del códice, que solo existe en el ordenador del lector.
 

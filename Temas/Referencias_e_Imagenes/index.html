@@ -1,17 +1,15 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Referencias e imágenes
 
-Dos normas de un códice: nada se cita de memoria, y no se usa ninguna imagen sin saber de dónde viene. Para cumplirlas
-sin esfuerzo, el códice lleva dos registros, el de las REFERENCIAS y el de los CRÉDITOS de las imágenes, con sus
-páginas en el panel y unas herramientas que comprueban lo que se puede comprobar solo. Cómo se citan las referencias y
-se ponen las figuras en el texto lo contó [Escribir un capítulo](../Escribir_un_Capitulo/index.html#citas_y_referencias);
-este capítulo cuenta cómo se mantienen.
+Dos normas de un códice: 
+1. nada se cita de memoria, y 
+2. no se usa ninguna imagen sin saber de dónde viene. 
+
+Para cumplirlas sin esfuerzo, el códice lleva dos registros, el de las REFERENCIAS y el de los CRÉDITOS de las imágenes, con sus páginas en el panel y unas herramientas que comprueban lo que se puede comprobar solo. Cómo se citan las referencias y se ponen las figuras en el texto lo contó [Escribir un capítulo](../Escribir_un_Capitulo/index.html#citas_y_referencias); este capítulo cuenta cómo se mantienen.
 
 ## La bibliografía
 
-Las referencias del códice están en un registro, `Bibliografia/referencias.json`, en CSL-JSON (el formato de Zotero y
-de muchos gestores de referencias). Cada entrada tiene su **clave** (apellido y año: `graham1994`), con la que se cita,
-sus datos y, si se quiere, una **nota** que dice qué aporta (la que sale en «Para saber más»):
+Las referencias del códice están en un registro, `Bibliografia/referencias.json`, en CSL-JSON (el formato de Zotero y de muchos gestores de referencias). Cada entrada tiene su **clave** (apellido y año: `graham1994`), con la que se cita, sus datos y, si se quiere, una **nota** que dice qué aporta (la que sale en «Para saber más»):
 
 ~~~~none
 {
@@ -29,28 +27,22 @@ sus datos y, si se quiere, una **nota** que dice qué aporta (la que sale en «P
 }
 ~~~~
 
-Las notas pueden ser distintas en cada capítulo (`notas_por_capitulo`), y una referencia puede llevar, además de su
-DOI, ISBN o arXiv, la dirección de una versión de **acceso abierto** (`url_abierta`), a la que llevan sus enlaces.
+Las notas pueden ser distintas en cada capítulo (`notas_por_capitulo`), y una referencia puede llevar, además de su DOI, ISBN o arXiv, la dirección de una versión de **acceso abierto** (`url_abierta`), a la que llevan sus enlaces.
 
 ### La página Referencias del panel
 
-* **＋ Nueva referencia**, a mano, o **Pegar BibTeX**: el que dan Google Scholar, DBLP, arXiv o las editoriales, que
-  se convierte solo (y propone la clave).
+* **＋ Nueva referencia**, a mano, o **Pegar BibTeX**: el que dan Google Scholar, DBLP, arXiv o las editoriales, que   se convierte solo (y propone la clave).
 * **Completar desde el DOI**: rellena desde Crossref los datos que falten.
 * **✎ Editar** una entrada y, al revisarla, **✓ Revisada**, con una nota de revisión si hace falta.
 * De cada referencia, dónde se usa: qué capítulos la citan o la recomiendan.
 
-Al guardar, el panel valida el registro (claves repetidas o mal formadas, citas a claves que no existen) y pone al día
-la copia que leen las páginas. Avisa también de las referencias que no usa ningún capítulo.
+Al guardar, el panel valida el registro (claves repetidas o mal formadas, citas a claves que no existen) y pone al día la copia que leen las páginas. Avisa también de las referencias que no usa ningún capítulo.
 
-![Figura [fig-referencias]: La página Referencias del panel, con las dos referencias de este códice. De cada una,
-lo que dice el registro frente a lo que encontró la verificación (en naranja, lo que no coincide), los enlaces para
-comprobarla, dónde se usa y su nota de revisión.](img/panel_referencias.png)
+![Figura [fig-referencias]: La página Referencias del panel, con las dos referencias de este códice. De cada una, lo que dice el registro frente a lo que encontró la verificación (en naranja, lo que no coincide), los enlaces para comprobarla, dónde se usa y su nota de revisión.](img/panel_referencias.png)
 
 ### Verificar
 
-**↻ Verificar** (o la tarea «Verificar todas las referencias») contrasta cada referencia con una fuente externa,
-según lo que tenga:
+**↻ Verificar** (o la tarea «Verificar todas las referencias») contrasta cada referencia con una fuente externa, según lo que tenga:
 
 | Si tiene | Se busca en |
 |---|---|
@@ -59,20 +51,14 @@ según lo que tenga:
 | ISBN | OpenLibrary |
 | nada de eso | Crossref (artículos) u OpenLibrary (libros), por su título y su primer autor; si no, Semantic Scholar |
 
-Y compara el título, el año y los autores: el resultado es «coincide», «discrepancias» o «no encontrada», con lo que
-encontró, y sugerencias (el DOI que falta, un PDF abierto). Comprueba también que sus enlaces responden. Es una ayuda:
-lo que decide es la revisión del autor, que marca «revisada». Las de este códice, por ejemplo, salen con
-«discrepancias» porque OpenLibrary solo da el primer autor: se comprueba a mano, y se marcan revisadas.
+Y compara el título, el año y los autores: el resultado es «coincide», «discrepancias» o «no encontrada», con lo que encontró, y sugerencias (el DOI que falta, un PDF abierto). Comprueba también que sus enlaces responden. Es una ayuda: lo que decide es la revisión del autor, que marca «revisada». Las de este códice, por ejemplo, salen con «discrepancias» porque OpenLibrary solo da el primer autor: se comprueba a mano, y se marcan revisadas.
 
 !!!att: Por qué tanto cuidado
-    Una referencia escrita de memoria (por una persona o por un modelo de lenguaje) puede traer mal el año, un autor o
-    el título, o no existir. Por eso: ninguna sin verificar; mejor con DOI o ISBN; mejor la versión de acceso abierto,
-    si la hay; y un ejemplo o un dato que no procede de una fuente no se le atribuye.
+    Una referencia escrita de memoria (por una persona o por un modelo de lenguaje) puede traer mal el año, un autor o el título, o no existir. Por eso: ninguna sin verificar; mejor con DOI o ISBN; mejor la versión de acceso abierto, si la hay; y un ejemplo o un dato que no procede de una fuente no se le atribuye.
 
 ### Las referencias en el mapa
 
-Las referencias que se citan en la sección donde se explica un concepto son sus **fuentes**: la ficha del concepto,
-en el mapa, las enseña. Y el curso de un itinerario junta las lecturas de los capítulos que recorre.
+Las referencias que se citan en la sección donde se explica un concepto son sus **fuentes**: la ficha del concepto, en el mapa, las enseña. Y el curso de un itinerario junta las lecturas de los capítulos que recorre.
 
 ## Las imágenes
 
@@ -91,38 +77,27 @@ Cada imagen del códice está en el registro de créditos, `img/creditos.json`, 
 }
 ~~~~
 
-* El **origen**: propia, ajena con licencia libre, ajena, desconocido. Si es ajena, su **autor**, su **fuente** y su
-  **licencia**.
-* La **acción**: mantener, atribuir, sustituir, rehacerla con Julia, redibujarla, buscar una libre en Wikimedia
-  Commons…
+* El **origen**: propia, ajena con licencia libre, ajena, desconocido. Si es ajena, su **autor**, su **fuente** y su **licencia**.
+* La **acción**: mantener, atribuir, sustituir, rehacerla con Julia, redibujarla, buscar una libre en Wikimedia Commons…
 * **Dónde se usa** y su contexto, que pone solo el inventario.
 
-![Figura [fig-imagenes]: La página Imágenes del panel: la ficha de créditos de una imagen, con su miniatura, dónde se
-usa y sus datos, que se guardan como revisados.](img/panel_imagenes.png)
+![Figura [fig-imagenes]: La página Imágenes del panel: la ficha de créditos de una imagen, con su miniatura, dónde se usa y sus datos, que se guardan como revisados.](img/panel_imagenes.png)
 
 ### Cómo entra una imagen
 
-* Desde la página **Escribir**, con el botón de imagen: se guarda en la carpeta `img/` del capítulo y se apunta en el
-  registro con lo que dice el autor (de quién es, de dónde sale, con qué licencia), ya revisada: es su declaración.
-* Si se copia a mano, el **inventario** (tarea «Inventario de imágenes», también en «Poner al día») recorre las páginas, apunta las imágenes
-  nuevas con su contexto y marca las que ya no usa nadie. Lo ya clasificado no lo toca.
+* Desde la página **Escribir**, con el botón de imagen: se guarda en la carpeta `img/` del capítulo y se apunta en el registro con lo que dice el autor (de quién es, de dónde sale, con qué licencia), ya revisada: es su declaración.
+* Si se copia a mano, el **inventario** (tarea «Inventario de imágenes», también en «Poner al día») recorre las páginas, apunta las imágenes nuevas con su contexto y marca las que ya no usa nadie. Lo ya clasificado no lo toca.
 * En la página **Imágenes** del panel se clasifican las que faltan («✓ Guardar como revisada»).
 
-En un códice que viene de otro sitio, con muchas imágenes sin clasificar, se pueden PRECLASIFICAR (un modelo de
-lenguaje propone el tipo, el origen probable y la acción, con su confianza, en un fichero de propuestas que se
-incorpora al registro); la propuesta es orientativa, y el autor decide en la misma página.
+En un códice que viene de otro sitio, con muchas imágenes sin clasificar, se pueden PRECLASIFICAR (un modelo de lenguaje propone el tipo, el origen probable y la acción, con su confianza, en un fichero de propuestas que se incorpora al registro); la propuesta es orientativa, y el autor decide en la misma página.
 
 ### Los créditos visibles
 
-De las imágenes ajenas que hay que atribuir salen sus **créditos**: «Imagen: autor · licencia», bajo la imagen (en su
-leyenda, si la tiene) y en su texto emergente, y la lista completa, capítulo a capítulo, en el `LICENCIA.md` del
-códice. Se rehacen solos al guardar el registro; el panel avisa de las que no tienen autor o licencia.
+De las imágenes ajenas que hay que atribuir salen sus **créditos**: «Imagen: autor · licencia», bajo la imagen (en su leyenda, si la tiene) y en su texto emergente, y la lista completa, capítulo a capítulo, en el `LICENCIA.md` del códice. Se rehacen solos al guardar el registro; el panel avisa de las que no tienen autor o licencia.
 
 ### Mejor, figuras propias
 
-Mejor que una imagen ajena, una figura PROPIA y REPRODUCIBLE: un `img/figuras.jl` en la carpeta del capítulo que la
-dibuja, para poder rehacerla cuando cambie algo. La del Muestrario, [los números
-triangulares](../Muestrario/index.html#figuras_y_diagramas), se hace así. Las ajenas, solo de licencia comprobada.
+Mejor que una imagen ajena, una figura PROPIA y REPRODUCIBLE: un `img/figuras.jl` en la carpeta del capítulo que la dibuja, para poder rehacerla cuando cambie algo. La del Muestrario, [los números triangulares](../Muestrario/index.html#figuras_y_diagramas), se hace así. Las ajenas, solo de licencia comprobada.
 
 ## Referencias
 

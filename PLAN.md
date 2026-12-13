@@ -639,5 +639,21 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       panel; la ayuda emergente; el curso de un itinerario y la página de un curso). Las saca, reproducibles,
       `herramientas/libro/capturas/capturas.jl` (propia de este códice: arranca servidor y panel en el 8117 y el 8217,
       sin modelo de lenguaje, y una acción de JavaScript por captura con pruebas/navegador.mjs, que gana `--alto`).
-      En el registro de créditos, como capturas propias. Pendiente: la del Scriptorium (sale la lista personal de
-      códices de quien la saca: haría falta otro registro) y alguna del asistente (necesita un modelo).
+      En el registro de créditos, como capturas propias. La del Scriptorium, hecha el 13-12-2026 (de uno APARTE,
+      con un registro temporal y solo el códice de IA). Pendiente: alguna del asistente (necesita un modelo).
+
+## 8. El sistema en varios idiomas (propuesta, 13-12-2026; sin decidir)
+
+Para más autores y para presentarlo fuera (JuliaCon): el SISTEMA en español e inglés (el idioma de cada códice es
+cosa de su autor). Análisis completo, con lo medido, las fases y el coste: `diseno/PLAN_IDIOMAS.md`. En resumen: lo
+caro es preparar el sistema (unas 3.000 cadenas visibles en el código, y lo que escribe el autor en español), no
+traducir; ~17–26 sesiones en cuatro fases (1, que un códice en inglés se lea en inglés; 2, que el autor trabaje en
+inglés; 3, documentación y tutorial; 4, el portal), ~1–2 semanas de revisión del autor, y después un 15–25 % más en
+cada cambio con textos visibles. Para una charla bastan las fases 1 y 2 y parte del tutorial (~15 sesiones).
+
+- [ ] Si se hace y cuándo (las fechas de la convocatoria de JuliaCon 2027, sin mirar).
+- [ ] El nombre en inglés: *codex / codices*; Scriptorium, Bibliotheca e Index rerum se quedan (latín).
+- [ ] Lo que escribe el autor: alias en inglés solo en las páginas y el código (`!!!theorem`, `{advanced}`, `share()`,
+      `canvas()`, `slider()`…; recomendado) o también en las claves de `libro.toml` y los JSON.
+- [ ] El código fuente, en español (recomendado), con una guía en inglés para quien contribuya.
+- [ ] El tutorial en inglés: un códice aparte (recomendado) o un «códice multilingüe» (funcionalidad nueva).

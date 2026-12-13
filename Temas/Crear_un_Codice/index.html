@@ -30,34 +30,44 @@ Encima de la lista, **＋ Crear un códice nuevo** y **Añadir un códice que ya
 
 La lista es tuya: se guarda en tu carpeta personal (`~/.libros-vivos/`), fuera de cualquier repositorio.
 
-Arriba, el Scriptorium tiene cuatro pestañas. **Inicio** es la lista de tus códices, la de la figura. **Mantenimiento** trabaja con todos a la vez: una tabla con el estado de cada uno (si su sistema está al día, si tiene cambios sin guardar o sin subir, qué piezas tiene desfasadas y qué espera revisión) y, con los que marques, uno tras otro, lo mismo que harías en el panel de cada uno: ponerlos al día, guardarlos y subirlos, publicar su web o probar su paquete de prácticas. Desde ella también se traen al sistema los arreglos hechos trabajando en un códice y se lleva el sistema a todos (más abajo, en [Sistema y contenido](#sistema_y_contenido)). Las otras dos miran a los códices como conjunto. **Portal y referencias** genera y publica el portal de códices, trae a cada códice los enlaces a los conceptos de los demás y señala las referencias que están en varios códices con datos que chocan o que le faltan a alguno. **Conceptos comunes** busca los conceptos que se repiten entre códices para decidir si son el mismo, si están relacionados o si no tienen que ver (con la propuesta de un modelo de lenguaje, si se quiere). Estas dos sirven sobre todo a quien cuida de una biblioteca de códices: las veremos en [Una biblioteca de códices](../Biblioteca_de_Codices/index.html).
+Arriba, el Scriptorium tiene cuatro pestañas. 
+* **Inicio**: es la lista de tus códices, la de la figura. 
+* **Mantenimiento**: trabaja con todos a la vez: una tabla con el estado de cada uno (si su sistema está al día, si tiene cambios sin guardar o sin subir, qué piezas tiene desfasadas y qué espera revisión) y, con los que marques, uno tras otro, lo mismo que harías en el panel de cada uno: ponerlos al día, guardarlos y subirlos, publicar su web o probar su paquete de prácticas. Desde ella también se traen al sistema los arreglos hechos trabajando en un códice y se lleva el sistema a todos (más abajo, en [Sistema y contenido](#sistema_y_contenido)). Las otras dos pestañas miran a los códices como conjunto. 
+* **Portal y referencias**: genera y publica el portal de códices, trae a cada códice los enlaces que apuntan a los conceptos de los demás y señala las referencias que están en varios códices con datos que chocan o que le faltan a alguno. 
+* **Conceptos comunes**: busca los conceptos que se repiten entre códices para decidir si son el mismo, si están relacionados o si no tienen que ver (con la propuesta de un modelo de lenguaje, si se quiere). 
+
+Estas dos últimas pestañas sirven, sobre todo, a quien cuida de una biblioteca de códices: las veremos en [Una biblioteca de códices](../Biblioteca_de_Codices/index.html).
 
 ## Un códice nuevo
 
 El formulario de «＋ Crear un códice nuevo» pide el título, el subtítulo, los autores y la carpeta (todo se puede cambiar después, en la página «Configuración» del panel), y cómo empezar:
 
-* sin más: el esqueleto, con un capítulo, una librería y una práctica de muestra, para sustituirlos;
-* **Con el códice de ejemplo**: un ejemplo pequeño, ya escrito, para ver cómo se hace cada cosa (después se cambia o
-  se borra);
-* **A partir de un libro en LaTeX**: sus fuentes se copian al códice (a `LaTeX/`; el original no se toca) y su panel
-  guía, paso a paso, hasta publicarlo («Herramientas» → «Migración desde LaTeX»). Así se hicieron *Fractales y
-  Procesos Iterados* y *NetLogo*.
+* Proporciona, sin más: el esqueleto, con un capítulo, una librería y una práctica de muestra, para sustituirlos;
+* **Con el códice de ejemplo**: un ejemplo pequeño, ya escrito, para ver cómo se hace cada cosa (después se cambia o se borra);
+* **A partir de un libro en LaTeX**: sus fuentes se copian al códice (a `LaTeX/`; el original no se toca) y su panel guía, paso a paso, hasta publicarlo («Herramientas» → «Migración desde LaTeX»). Así se hicieron *Fractales y Procesos Iterados* y *NetLogo*.
 
-Lo mismo se hace sin el Scriptorium, con una orden, desde la carpeta del sistema:
+Todo lo que se hace desde Scriptorium es en realidad una carátula de procesos que se ejecutan desde la librería de Julia:
 
-~~~~none
-julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl ../MiCodice --titulo "Mi códice" --autor "Tu nombre" --ejemplo --git
-cd ../MiCodice
-julia --project=. -e "using Pkg; Pkg.instantiate()"
-~~~~
+!!!note:Usando Julia
+    Lo mismo se hace sin Scriptorium, con una orden, desde la carpeta del sistema:
 
-La carpeta tiene que estar vacía (o no existir). La orden copia el sistema, pone el **esqueleto** del códice (su
-`libro.toml`, la portada, los registros vacíos) y aplica la configuración; `--ejemplo` añade el ejemplo pequeño y
-`--git` crea el repositorio con un primer commit. Otras opciones: `--subtitulo`, `--afiliacion`, `--web` (dónde se
-publicará), `--clave` (el nombre del paquete de prácticas) y las carpetas del código (`--librerias`, `--practicas`,
-`--proyectos`). La última orden prepara el entorno de Julia del códice (la primera vez, unos minutos).
+    ~~~~none
+    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl ../MiCodice --titulo "Mi códice" --autor "Tu nombre" --ejemplo --git
+    cd ../MiCodice
+    julia --project=. -e "using Pkg; Pkg.instantiate()"
+    ~~~~
 
-Lo que hay en la carpeta de un códice:
+    La carpeta suministrada tiene que estar vacía (o no existir). 
+
+    La primera orden:
+    - copia el sistema, pone el **esqueleto** del códice (su `libro.toml`, la portada, los registros vacíos) y aplica la configuración; 
+    - `--ejemplo` añade el ejemplo pequeño y 
+    - `--git` crea el repositorio con un primer commit. 
+    - Otras opciones: `--subtitulo`, `--afiliacion`, `--web` (dónde se publicará), `--clave` (el nombre del paquete de prácticas) y las carpetas del código (`--librerias`, `--practicas`, `--proyectos`). 
+
+    La última orden prepara el entorno de Julia del códice (la primera vez, unos minutos).
+
+Sea cual sea el método seguido, el resultado es el mismo, y lo que se obtiene en la carpeta de un códice es:
 
 | Qué | Dónde |
 |---|---|
@@ -72,8 +82,7 @@ Lo que hay en la carpeta de un códice:
 
 ## La configuración
 
-Todo lo propio del códice que el sistema necesita saber está en **`libro.toml`**, y se edita en la página
-**Configuración** del panel (o a mano). Sus secciones principales:
+Todo lo propio del códice que el sistema necesita saber está en **`libro.toml`**, y se edita en la página **Configuración** del panel (o a mano). Sus secciones principales son:
 
 ~~~~none
 [libro]          título, subtítulo, autor, año, idioma, licencias, nombre_clave (el del paquete de prácticas)
@@ -85,17 +94,15 @@ Todo lo propio del códice que el sistema necesita saber está en **`libro.toml`
 [[servidores]]   servidores acompañantes (más abajo)
 ~~~~
 
-Al guardar en la página Configuración, los cambios llegan solos a las páginas: el título y los datos, a `md/tema.js`
-(que leen todas, como `window.LIBRO`) y a la portada. Si se edita a mano, la tarea «Aplicar la configuración del
-códice» hace lo mismo.
+Al guardar en la página Configuración, los cambios llegan solos a las páginas: el título y los datos, a `md/tema.js` (que leen todas, como `window.LIBRO`) y a la portada. Si se edita a mano, la tarea «Aplicar la configuración del códice» hace lo mismo.
 
-![Figura [fig-configuracion]: La página Configuración del panel: la sección `[libro]` de `libro.toml` de este
-códice. Debajo siguen las demás secciones y, aparte, `llm.toml`, que es de cada persona.](img/panel_configuracion.png)
+![Figura [fig-configuracion]: La página Configuración del panel: la sección `[libro]` de `libro.toml` de este códice. Debajo siguen las demás secciones y, aparte, `llm.toml`, que es de cada persona.](img/panel_configuracion.png)
 
-Ninguna herramienta del sistema escribe a fuego algo propio de un códice (una ruta, el título): lo lee de aquí. Por
-eso el mismo sistema sirve a todos.
+Ninguna herramienta del sistema escribe a fuego algo propio de un códice (una ruta, el título), todo lo lee de aquí. Por eso el mismo sistema sirve a todos.
 
 ### Un aspecto propio
+
+Aunque no se ha diseñado como una herramienta para personalizar el estilo de los códices (algo que se puede hacer modificando los `CSS` adecuados sin mucha complejidad), sí proporciona algunas pequeñas ayudas para personalizar lo más básico:
 
 * El **color** del códice: `acento` (y `acento_suave`) en `[estilo]`.
 * **Hojas de estilo** propias: `estilos = ["md/libro/estilo.css"]` en `[web]`. Se cargan en todas las páginas después
@@ -103,46 +110,36 @@ eso el mismo sistema sirve a todos.
   bloque, los anchos) o cualquier regla.
 * **Scripts** propios: `scripts = ["md/libro/x.js"]` en `[web]`, que se cargan después de los del sistema.
 
-Los ficheros propios de las páginas van siempre en **`md/libro/`**, que el sistema no toca; nunca sueltos en `md/`.
+Los ficheros propios de las páginas van siempre en **`md/libro/`**, que el sistema no toca; nunca deben ir sueltos en `md/`.
 
 ## Sistema y contenido
 
-Un fichero es del sistema o del códice, nunca de los dos. Qué es del sistema lo dice **`sistema.toml`** (una lista de
-lo que se incluye y lo que se excluye): `md/` (salvo `md/libro/`), `Julia/Servidor/`, `herramientas/` (salvo
-`herramientas/libro/`), el motor del mapa… Todo lo demás es contenido: lo que escribes.
+Hay una división estricta entre los ficheros del sistema y los de un códice concreto: un fichero es del sistema o del códice, nunca de los dos. 
 
-El sistema vive en su propio repositorio, que lleva este códice de ejemplo para probarlo. Cuando cambia, cada códice
-se pone al día con «**Poner al día el sistema**» en el Scriptorium, o con una orden desde la carpeta del sistema:
+- Qué es del sistema lo dice **`sistema.toml`** (una lista de lo que se incluye y lo que se excluye): `md/` (salvo `md/libro/`), `Julia/Servidor/`, `herramientas/` (salvo `herramientas/libro/`), el motor del mapa… 
+- Todo lo demás es contenido: lo que escribes.
+
+El sistema vive en su propio repositorio. Cuando cambia, cada códice se pone al día con «**Poner al día el sistema**» en el Scriptorium, o con una orden desde la carpeta del sistema:
 
 ~~~~none
 julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl ../MiCodice              (qué cambiaría)
 julia --project=Julia/Servidor herramientas/nuevo_libro/actualizar_sistema.jl ../MiCodice --aplicar    (hacerlo)
 ~~~~
 
-La puesta al día respeta lo que el códice haya cambiado: cada códice guarda un registro de lo que se instaló, y si un
-fichero del sistema cambió en los dos sitios, deja la versión nueva al lado (`*.sistema-nuevo`) para decidir a mano.
-Pide git limpio en el códice: así, si algo sale mal, se vuelve atrás.
+La puesta al día respeta lo que el códice haya cambiado: cada códice guarda un registro de lo que se instaló, y si un fichero del sistema cambió en los dos sitios, deja la versión nueva al lado (`*.sistema-nuevo`) para decidir a mano. Todo el proceso pide un git limpio en el códice: así, si algo sale mal, se vuelve atrás.
 
-Al revés, si un arreglo del sistema se hace trabajando en un códice, se lleva al sistema con
-`devolver_al_sistema.jl <códice> [--aplicar]` (desde el repositorio del sistema) y desde allí se reparte a los demás.
+Al revés, si un arreglo del sistema se hace trabajando en un códice, se lleva al sistema con `devolver_al_sistema.jl <códice> [--aplicar]` (desde el repositorio del sistema) y desde allí se reparte a los demás.
 
 !!!att: Si un códice necesita tocar el sistema
-    No se edita su copia del sistema: en la siguiente puesta al día, ese cambio chocaría. Si el códice no puede ser
-    como quiere sin tocarla, al sistema le falta un punto de personalización (un dato en `libro.toml`, un sitio para
-    ficheros propios), y se añade al sistema. Las herramientas que solo sirven a un códice van en su
-    `herramientas/libro/`, que no viaja.
+    No se edita su copia del sistema: si no, en la siguiente puesta al día, ese cambio chocaría. Si el códice no puede ser como quiere sin tocarla, al sistema le falta un punto de personalización (un dato en `libro.toml`, un sitio para ficheros propios), y se añade al sistema. Las herramientas que solo sirven a un códice van en su `herramientas/libro/`, que no viaja.
 
 ## Servidores acompañantes
 
-A veces las páginas de un códice usan OTRO servidor: por ejemplo, la aplicación de otro proyecto que calcula sus
-widgets. El lector no tiene por qué arrancar dos cosas: el códice lo declara en `libro.toml` como **servidor
-acompañante** (`[[servidores]]`: su nombre, su carpeta, la orden que lo arranca, en qué puertos, cómo se comprueba que
-responde y qué lleva al paquete de prácticas), y el servidor del códice lo arranca y lo para con él. Si falla, el
-códice sigue sin él.
+A veces las páginas de un códice usan OTRO servidor: por ejemplo, la aplicación de otro proyecto que calcula sus widgets. 
 
-Nunca con un puerto fijo: con `puertos = [primero, último]` se lanza en el primero libre, que recibe en su orden como
-`{puerto}`, y sus páginas lo buscan en ese rango (como las del códice buscan el suyo entre el 8100 y el 8119). Los
-detalles, en `Julia/Servidor/src/acompanantes.jl`.
+Para estos casos, el sistema está pensado para que el lector no tenga por qué arrancar dos servicios: el códice lo declara en `libro.toml` como **servidor acompañante** (`[[servidores]]`: su nombre, su carpeta, la orden que lo arranca, en qué puertos, cómo se comprueba que responde y qué lleva al paquete de prácticas), y el servidor del códice lo arranca y lo para con él. De esta forma, incluso si algún servicio falla, el códice sigue sin él y muestra lo que puede.
+
+Además, los servicios nunca hacen uso de un puerto fijo: con `puertos = [primero, último]` se lanza en el primero libre, que recibe en su orden como `{puerto}`, y sus páginas lo buscan en ese rango (como las del códice buscan el suyo entre el 8100 y el 8119)^[Si te interesa, puedes ver más detalles sobre esta opción en `Julia/Servidor/src/acompanantes.jl`.].
 
 ## Referencias
 
