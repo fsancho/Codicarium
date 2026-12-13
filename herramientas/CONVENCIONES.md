@@ -141,6 +141,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   un diccionario; un error de Julia, `ErrorDeJulia`). Antes, la página ejecuta los bloques de Julia anteriores que
   falten. NECESITA EL SERVIDOR: en la web publicada, la promesa se rechaza con un aviso (el bloque debe verse bien
   sin él: lo inicial, con lo compartido y guardado).
+- **La API de los bloques en inglés** (para un códice en inglés; valen también en cualquier otro): `share` por
+  `compartir` (en Julia, `share(name, value; digits = 6)`), `shared` por `compartido`, y en JavaScript `canvas`,
+  `slider(name, {min, max, value, step}, onChange)`, `button`, `load` y `figure` por `lienzo`, `deslizador`,
+  `boton`, `cargar` y `figura`; en Python, `JuliaError` por `ErrorDeJulia`. `julia(…)` se llama igual.
 - Los ejecuta el **servidor del códice** que arranca el lector (`julia Julia/Servidor/arrancar.jl`, en el primer puerto
   libre entre el 8100 y el 8119, que las páginas encuentran solas con `md/servidor.js`; nunca un puerto fijo). Sin
   servidor, cada bloque muestra el resultado guardado en `index.salidas.js`, que genera

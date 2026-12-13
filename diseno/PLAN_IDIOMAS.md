@@ -122,7 +122,8 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
       reciben la tabla de sus textos ya traducida; probado con los bloques ejecutados, y en español la página sale
       idéntica a la de antes. Para previsualizar: `?idioma=en` en la dirección) (`md/`): bloques ejecutables y sus ejecutores, asistente, autoevaluación, cursos,
       referencias, créditos, incrustados, índice móvil, plegables, ayuda emergente, servidor.
-- [ ] **1.5 La API de los bloques**, con alias: `share`/`shared`, `canvas`, `slider`, `button`, `load`, `figure` (JS
+- [x] **1.5 La API de los bloques** (13-12-2026; también `JuliaError` en Python y las opciones `value` y `step` del
+      deslizador. Sin alias, por ahora, la librería de modelos de lenguaje de Julia: `ModeloGrabado`, `responder`…), con alias: `share`/`shared`, `canvas`, `slider`, `button`, `load`, `figure` (JS
       y Python), `share` en Julia.
 - [ ] **1.6 El servidor**: los mensajes que llegan al lector (errores, tiempo agotado, sin servidor).
 - [ ] **1.7 Lo que se genera**: la portada (Contenido, Recursos, Cursos que usan este libro), «Capítulo N · Parte I»,

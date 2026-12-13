@@ -28,3 +28,35 @@ block types, markdeep's own captions and the labels of the executable blocks. It
 ~~~~ Julia live
 1 + 1
 ~~~~
+
+## The block API in English
+
+Julia shares, JavaScript and Python read (`share`, `shared`), Python catches a Julia error (`JuliaError`), and a
+JavaScript block draws on a live canvas with controls (`canvas`, `slider`, `button`).
+
+~~~~ Julia live
+share("triangles", [k * (k + 1) ÷ 2 for k in 1:5])
+~~~~
+
+~~~~ JS live
+shared.triangles.join(", ")
+~~~~
+
+~~~~ Python live
+share("doubled", [2 * x for x in shared["triangles"]])
+try:
+    await julia("error(\"on purpose\")")
+except JuliaError as e:
+    print("caught a JuliaError")
+shared["triangles"][-1]
+~~~~
+
+~~~~ JS live
+{
+    const c = canvas(240, 60), g = c.getContext("2d");
+    const draw = n => { g.clearRect(0, 0, 240, 60); for (let i = 0; i < n; i++) g.fillRect(10 + 22 * i, 20, 16, 16); };
+    draw(slider("squares", {min: 1, max: 10, value: 4, step: 1}, draw));
+    button("Reset", () => draw(4));
+    shared.doubled ? shared.doubled.join(" ") : "run the Python block first"
+}
+~~~~

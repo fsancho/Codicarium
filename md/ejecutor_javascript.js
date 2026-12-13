@@ -191,11 +191,23 @@
         }
         self.deslizador = function (nombre, opciones, alCambiar) {
             var o = opciones || {}, min = Number(o.min !== undefined ? o.min : 0), max = Number(o.max !== undefined ? o.max : 1);
-            var valor = Number(o.valor !== undefined ? o.valor : (min + max) / 2);
-            control('deslizador', nombre, {min: min, max: max, valor: valor, paso: Number(o.paso || (max - min) / 100)}, alCambiar);
+            var dado = o.valor !== undefined ? o.valor : o.value;      // (value y step: las opciones con su nombre en inglés)
+            var valor = Number(dado !== undefined ? dado : (min + max) / 2);
+            control('deslizador', nombre, {min: min, max: max, valor: valor, paso: Number(o.paso || o.step || (max - min) / 100)},
+                    alCambiar);
             return valor;
         };
         self.boton = function (nombre, alPulsar) { control('boton', nombre, {}, alPulsar); };
+        // Los mismos con su nombre en INGLÉS (diseno/PLAN_IDIOMAS.md, fase 1, paso 1.5): share, shared, canvas, slider,
+        // button, load, figure. Son la misma función (se llaman al usarse: lienzo se define más abajo); shared es
+        // compartido, que cambia en cada ejecución.
+        self.share = function () { return self.compartir.apply(self, arguments); };
+        Object.defineProperty(self, 'shared', {get: function () { return self.compartido; }, configurable: true});
+        self.canvas = function () { return self.lienzo.apply(self, arguments); };
+        self.slider = function () { return self.deslizador.apply(self, arguments); };
+        self.button = function () { return self.boton.apply(self, arguments); };
+        self.load = function () { return self.cargar.apply(self, arguments); };
+        self.figure = function () { return self.figura.apply(self, arguments); };
 
         // ── El LIENZO VIVO: lienzo(ancho, alto) da un OffscreenCanvas enlazado a un canvas de la página, bajo el
         //    bloque: lo que se dibuja en él se ve al momento (también una animación, con requestAnimationFrame).

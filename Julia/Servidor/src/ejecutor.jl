@@ -104,6 +104,8 @@ function sesion(pagina::String)
         Core.eval(modulo, :(eval(x) = Core.eval($modulo, x)))
         Core.eval(modulo, :(include(ruta) = $incluir($modulo, $cargados, ruta)))
         Core.eval(modulo, :(compartir(nombre, valor; digitos = 6) = $compartir(nombre, valor; digitos)))
+        # (en inglés, share: diseno/PLAN_IDIOMAS.md, fase 1, paso 1.5)
+        Core.eval(modulo, :(share(name, value; digits = 6) = $compartir(name, value; digitos = digits)))
         Sesion(modulo, PROCESO * "-" * string(CONTADOR[]), mktempdir())
     end
 end
