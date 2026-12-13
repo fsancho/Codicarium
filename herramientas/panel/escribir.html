@@ -1133,17 +1133,30 @@ function instalarPagina() {
   mas.className = 'trozo-mas'; mas.type = 'button'; mas.textContent = '+';
   mas.title = 'Añadir un párrafo aquí, después de este bloque';
   let masDe = null;   // (se pone en la página al necesitarlo: markdeep rehace el cuerpo al dibujar y lo quitaría)
+  // Para poder LLEGAR al «+» (está en el margen, fuera del bloque): mientras el ratón está cerca de él no se mueve, y al
+  // salir de los bloques no se esconde enseguida, sino un poco después
+  let relojMas = 0;
+  const esconderMas = () => { mas.style.display = 'none'; masDe = null; };
   d.addEventListener('mousemove', e => {
-    if (MODO !== 'pagina' || TROZO || PREPARANDO) { mas.style.display = 'none'; return; }
-    if (e.target === mas) return;
+    if (MODO !== 'pagina' || TROZO || PREPARANDO) { clearTimeout(relojMas); esconderMas(); return; }
+    if (e.target === mas) { clearTimeout(relojMas); return; }
+    if (masDe && mas.style.display === 'block') {
+      const b = mas.getBoundingClientRect();
+      if (Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2)) < 50) { clearTimeout(relojMas); return; }
+    }
     const m = e.target.closest && !e.target.closest('[class*="TOC"], #main_nav, #site_header, .trozo-caja') ? marcaEn(e.target) : null;
-    if (!m) { mas.style.display = 'none'; masDe = null; return; }
-    const el = elementoDe(m), r = el.getBoundingClientRect(), w = vista.contentWindow;
+    if (!m) { clearTimeout(relojMas); relojMas = setTimeout(esconderMas, 700); return; }   // (también sobre el índice o la caja)
+    const el = elementoDe(m);
+    // (en el margen o entre bloques, lo que hay bajo el ratón es el contenedor: su marca no es la de un bloque cercano)
+    if (e.target !== el && e.target.contains(el)) { clearTimeout(relojMas); relojMas = setTimeout(esconderMas, 700); return; }
+    clearTimeout(relojMas);
+    const r = el.getBoundingClientRect(), w = vista.contentWindow;
     masDe = el;
     if (!mas.isConnected) d.body.append(mas);
     Object.assign(mas.style, {display: 'block', top: (r.bottom + w.scrollY - 11) + 'px',
                               left: Math.max(2, r.left + w.scrollX - 30) + 'px'});
   });
+  mas.addEventListener('mouseenter', () => clearTimeout(relojMas));
   mas.addEventListener('mousedown', e => e.stopPropagation());     // (no cierra nada: abre la caja nueva)
   mas.addEventListener('click', e => { e.preventDefault(); if (masDe) { mas.style.display = 'none'; abrirNuevo(masDe); } });
   d.addEventListener('dblclick', e => {
