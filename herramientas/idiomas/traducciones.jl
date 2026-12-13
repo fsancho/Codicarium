@@ -2,7 +2,7 @@
 traducciones.jl — los TEXTOS DEL SISTEMA en otros idiomas: qué falta por traducir y qué sobra (diseno/PLAN_IDIOMAS.md,
 en el repositorio del sistema; fase 1, paso 1.8).
 
-    julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl                  # comprobar todos los idiomas
+    julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl [--estricto]     # comprobar todos los idiomas
     julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl --fusionar en a.json [b.json…]
 
 Los scripts del sistema pasan cada texto visible por `t('…')` o `tn(n, '…', '…')` de md/idioma.js, con el texto en
@@ -11,7 +11,8 @@ md/idiomas/<código>.js: un objeto JSON (clave española → traducción, o {"on
 dentro de una línea de JavaScript.
 
   - Comprobar: por idioma, los textos SIN TRADUCIR (con su fichero y línea) y las traducciones HUÉRFANAS (claves que
-    ya no usa el código: p. ej. porque se retocó el texto en español). Sale con 1 si falta algo.
+    ya no usa el código: p. ej. porque se retocó el texto en español). Con --estricto, sale con 1 si falta algo (para
+    una comprobación automática; en el panel, la tarea solo informa: lo que falta lo dice la pieza «Traducciones»).
   - --fusionar: añade al catálogo las traducciones de unos JSON (las que propone un modelo o una persona) y lo reescribe
     en el ORDEN en que salen los textos en el código, con las huérfanas al final (no se borran: se ven y se deciden).
 =#
@@ -182,27 +183,49 @@ function escribir_catalogo(raiz, codigo, cabecera, pares)
 end
 
 """
+    estado(raiz) -> (textos, usos, idiomas, idioma_libro)
+
+Lo que miran la comprobación y la pieza «Traducciones» del panel: cuántos textos tiene el sistema y, por idioma con
+catálogo, `(codigo, traducciones, faltan, sobran)` (los que faltan, con su fichero y línea; los que sobran, sus
+claves). `idioma_libro` es el de libro.toml («es» si no lo dice): si no es el español y no tiene catálogo, todo lo que el
+sistema pone en sus páginas sale en español.
+"""
+function estado(raiz)
+    textos = textos_del_sistema(raiz)
+    claves = Set(x.clave for x in textos)
+    porIdioma = map(idiomas(raiz)) do codigo
+        _, cat = leer_catalogo(raiz, codigo)
+        (codigo = codigo, traducciones = length(cat),
+         faltan = unique(x -> x.clave, [x for x in textos if !haskey(cat, x.clave)]),
+         sobran = [String(k) for k in keys(cat) if !(k in claves)])
+    end
+    return (textos = length(claves), usos = length(textos), idiomas = porIdioma,
+            idioma_libro = Comun.Idioma.idioma_del_libro(raiz))
+end
+
+"""
     comprobar(raiz; io = stdout) -> Bool
 
 Por idioma: los textos sin traducir y las traducciones huérfanas. `true` si no falta nada.
 """
 function comprobar(raiz; io = stdout)
-    textos = textos_del_sistema(raiz)
-    claves = Set(x.clave for x in textos)
+    e = estado(raiz)
     todo_bien = true
-    println(io, "$(length(claves)) textos del sistema ($(length(textos)) usos) en ", join(FUENTES, ", "))
-    for codigo in idiomas(raiz)
-        _, cat = leer_catalogo(raiz, codigo)
-        faltan = unique(x -> x.clave, [x for x in textos if !haskey(cat, x.clave)])
-        sobran = [k for k in keys(cat) if !(k in claves)]
-        println(io, "\n[$codigo] $(length(cat)) traducciones; sin traducir: $(length(faltan)); huérfanas: $(length(sobran))")
-        for x in faltan
+    println(io, "$(e.textos) textos del sistema ($(e.usos) usos) en ", join(FUENTES, ", "))
+    for i in e.idiomas
+        println(io, "\n[$(i.codigo)] $(i.traducciones) traducciones; sin traducir: $(length(i.faltan)); huérfanas: $(length(i.sobran))")
+        for x in i.faltan
             println(io, "  falta  $(x.fichero):$(x.linea)  ", repr(x.clave))
         end
-        for k in sobran
+        for k in i.sobran
             println(io, "  sobra  ", repr(k))
         end
-        isempty(faltan) || (todo_bien = false)
+        isempty(i.faltan) || (todo_bien = false)
+    end
+    if e.idioma_libro != IDIOMA_ORIGEN && !(e.idioma_libro in idiomas(raiz))
+        println(io, "\nEl idioma del códice, «$(e.idioma_libro)», no tiene catálogo (md/idiomas/$(e.idioma_libro).js): ",
+                "lo que el sistema pone en sus páginas sale en español.")
+        todo_bien = false
     end
     return todo_bien
 end
@@ -246,7 +269,8 @@ function main(args)
         fusionar(raiz, args[2], args[3:end])
         return 0
     end
-    return comprobar(raiz) ? 0 : 1
+    bien = comprobar(raiz)
+    return (bien || !("--estricto" in args)) ? 0 : 1
 end
 
 end # module

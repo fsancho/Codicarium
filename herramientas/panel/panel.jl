@@ -686,7 +686,9 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
           "tutorial/primeros_pasos.jl",
 # (el importador de LaTeX: «LaTeX…» en «Escribir» y «＋ Importar de LaTeX…» en «Contenido»; y la migración de un libro
 #  entero, paso a paso: la página «Migración desde LaTeX»)
-"importar/latex.jl", "importar/migracion.jl")
+"importar/latex.jl", "importar/migracion.jl",
+# (la pieza «Traducciones»: los catálogos de md/idiomas/ frente a los textos del sistema)
+"idiomas/traducciones.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 herramienta(f) = try f() catch e; error(sprint(showerror, e)) end

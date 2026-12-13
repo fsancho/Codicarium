@@ -162,8 +162,10 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
   ejemplo de `ejemplo/`), ponerle al día el sistema (`actualizar_sistema.jl`) y traer de él los arreglos del sistema
   (`devolver_al_sistema.jl`).
 - `idiomas/`: los textos del sistema en otros idiomas (diseno/PLAN_IDIOMAS.md): `traducciones.jl` comprueba, por idioma,
-  qué textos de `t('…')` de los scripts de `md/` faltan en su catálogo (`md/idiomas/<código>.js`) y cuáles sobran, y
-  con `--fusionar <idioma> <fragmento.json>…` añade traducciones al catálogo (en el orden del código).
+  qué textos de `t('…')` del sistema (los scripts de `md/`, el servidor, el mapa, las herramientas que escriben páginas
+  y los `{{t:…}}` del esqueleto) faltan en su catálogo (`md/idiomas/<código>.js`) y cuáles sobran (`--estricto`: sale
+  con 1 si falta algo), y con `--fusionar <idioma> <fragmento.json>…` añade traducciones al catálogo (en el orden del
+  código). En el panel, la pieza «Traducciones» (lo mismo, en la página «Estado») y su tarea.
 - `importar/`: traer material hecho en LaTeX (`latex.jl`, y `tikz.mjs` para los dibujos TikZ).
 - `tutorial/`: el tutorial para otros autores (`index.html`: hacer un códice con este sistema, con el códice de ejemplo) y
   los «Primeros pasos» de la página «Estado» del panel (`primeros_pasos.jl`: cada paso se marca solo, por lo que ya tiene

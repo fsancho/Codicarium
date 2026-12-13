@@ -259,7 +259,7 @@ cambian sus rutas en todo el códice. La primera parte
   Una herramienta que ESCRIBE una página del códice (un capítulo, un curso nuevos) pone sus textos de muestra con el
   mismo `t()` (`using Main.Comun.Idioma: t` e `Idioma.cargar!(raiz)`) y el `lang` del códice; en el esqueleto de un
   códice nuevo, `{{t:texto}}`.
-  `julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl` dice qué falta traducir.
+  `julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl` (y, en el panel, la pieza «Traducciones») dice qué falta traducir.
 
 ## 8. Al trabajar con Claude Code en un códice
 

@@ -152,6 +152,12 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
       libro» de las respuestas, con las instrucciones a los modelos (`md/asistente_instrucciones.js` y el servidor).
 - [ ] **Detalles que quedan** (vistos en el paso 1.4): la autoevaluación lee la coma como decimal (en inglés, «1,000»); «En la expresión:»
       que se manda al modelo al explicar un error.
-- [ ] **1.8 Comprobarlo**: un códice de prueba en inglés (de `nuevo_libro.jl`, temporal) y la comprobación de textos
-      sin traducir (la primera parte de la pieza «Traducciones»). Ya hecha la herramienta,
-      `herramientas/idiomas/traducciones.jl` (comprobar y fusionar); falta su pieza en el panel.
+- [x] **1.8 Comprobarlo** (14-12-2026): la pieza «Traducciones» del panel (capa «lo que se deriva solo»; regla
+      `traducciones` de `reglas.jl`, con `Traducciones.estado`): desfasada si un catálogo de `md/idiomas/` tiene textos
+      sin traducir o traducciones huérfanas, error si el idioma del códice no tiene catálogo; su tarea, «Comprobar las
+      traducciones…», da la lista (no entra en «Poner al día»: traducir lo hace una persona, o, más adelante, un modelo
+      que proponga las que faltan para revisarlas en «Revisar» —la segunda parte de la pieza, §3, punto 6—).
+      `traducciones.jl --estricto` sale con 1 si falta algo. Y un códice de prueba en inglés (`nuevo_libro.jl --idioma
+      en`, temporal): portada, capítulo con su bloque ejecutado desde la página (botones, «Output»), mapa, curso nuevo,
+      un capítulo nuevo y la consola del servidor, todo en inglés; el panel, con la pieza al día y desfasada al quitar
+      una traducción, añadir una huérfana o poner `idioma = "fr"`.

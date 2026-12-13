@@ -287,13 +287,40 @@ function regla_otros_codices(r, E)
     Dict("base" => ["aldia", detalle * " (comprobado $cuando)"], "posibles" => posibles)
 end
 
+# Las TRADUCCIONES de los textos del sistema (herramientas/idiomas/traducciones.jl; diseno/PLAN_IDIOMAS.md, §3,
+# punto 6): por idioma con catálogo, los textos que el código del sistema pone en las páginas (t('…')) y aún no tienen
+# traducción, y las traducciones huérfanas (de un texto en español que ya no existe: se retocó). Y un error si el
+# idioma del códice no tiene catálogo. (Más adelante, un modelo propondrá las que faltan, para revisarlas.)
+function regla_traducciones(r, E)
+    e = try Traducciones.estado(RAIZ) catch err
+        return Dict("base" => ["error", "No se han podido leer los catálogos: " * sprint(showerror, err)])
+    end
+    lista = accion_tarea("traducciones", Dict{String, Any}(), "Ver la lista")
+    probs = Any[]
+    for i in e.idiomas
+        nf, ns = length(i.faltan), length(i.sobran)
+        nf > 0 && push!(probs, problema("[$(i.codigo)] $(nf == 1 ? "1 texto" : "$nf textos") sin traducir (p. ej. «$(first(i.faltan[1].clave, 60))», " *
+                                        "en $(i.faltan[1].fichero))", "desfasada", lista))
+        ns > 0 && push!(probs, problema("[$(i.codigo)] $(ns == 1 ? "1 traducción huérfana" : "$ns traducciones huérfanas") (su texto en español " *
+                                        "ya no está en el código: ¿se retocó?)", "desfasada", lista))
+    end
+    codigos = [i.codigo for i in e.idiomas]
+    if e.idioma_libro != "es" && !(e.idioma_libro in codigos)
+        push!(probs, problema("El idioma del códice, «$(e.idioma_libro)», no tiene catálogo (md/idiomas/$(e.idioma_libro).js): " *
+                              "lo que el sistema pone en sus páginas sale en español", "error"))
+    end
+    detalle = "$(e.textos) textos del sistema" * (isempty(codigos) ? "; sin catálogos" :
+              "; " * join(["$(i.codigo): $(isempty(i.faltan) ? "todos traducidos" : "faltan $(length(i.faltan))")" for i in e.idiomas], ", "))
+    Dict("base" => ["aldia", detalle], "problemas" => probs)
+end
+
 const REGLAS = Dict(
     "configuracion" => regla_configuracion, "conceptos" => regla_conceptos, "copias" => regla_copias, "indice" => regla_indice,
     "fuente" => regla_fuente, "fechas" => regla_fechas, "revision" => regla_revision,
     "salidas" => regla_salidas, "modelos" => regla_modelos, "paquete" => regla_paquete,
     "resumenes" => regla_resumenes, "pegamento" => regla_pegamento, "preguntas" => regla_preguntas,
     "grabaciones" => regla_grabaciones, "web" => regla_web, "git" => regla_git,
-    "otros_codices" => regla_otros_codices)
+    "otros_codices" => regla_otros_codices, "traducciones" => regla_traducciones)
 
 # ── «Poner al día» (PLAN_PANEL.md, fase 4) ──
 # El PLAN: las tareas que arreglan los problemas de las piezas, en orden de dependencias (como make: primero lo que

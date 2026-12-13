@@ -236,6 +236,18 @@
    ]
   },
   {
+   "id": "traducciones",
+   "seccion": "Idiomas",
+   "titulo": "Comprobar las traducciones de los textos del sistema",
+   "cuando": "Tras tocar los textos que el sistema pone en las páginas (md/, el servidor, el mapa): lista, por idioma, los que faltan por traducir en md/idiomas/ y las traducciones huérfanas.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/idiomas/traducciones.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
    "id": "otros_codices",
    "seccion": "Mapa de conceptos",
    "titulo": "Traer los enlaces a otros códices",

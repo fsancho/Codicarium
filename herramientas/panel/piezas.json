@@ -328,6 +328,23 @@
    }
   },
   {
+   "id": "traducciones",
+   "capa": "derivada",
+   "nombre": "Traducciones",
+   "que": "Los textos que el sistema pone en las páginas (botones, avisos, nombres de los bloques, el mapa…) en cada idioma con catálogo (md/idiomas/): los que faltan por traducir y los huérfanos.",
+   "por_que": "Un códice en otro idioma (libro.toml, [libro] idioma) se lee entero en su idioma solo si el catálogo de ese idioma tiene todos los textos del sistema.",
+   "ficheros": "md/idiomas/*.js",
+   "depende_de": [
+    "configuracion"
+   ],
+   "se_publica": true,
+   "tarea": "traducciones",
+   "comando": "julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl",
+   "regla": {
+    "tipo": "traducciones"
+   }
+  },
+  {
    "id": "otros_codices",
    "capa": "derivada",
    "nombre": "Enlaces a otros códices",
