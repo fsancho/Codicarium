@@ -94,7 +94,11 @@
   #resaltado .ca { color: #9a9aa8; }                                       /* la cabecera <meta…><plaintext> */
   #resaltado .ti { color: #0b4f8a; font-weight: bold; }                    /* # títulos */
   #resaltado .bq { font-weight: bold; color: var(--color-bloque, #1d3a5f); background: color-mix(in srgb, var(--color-bloque, #1d3a5f) 10%, transparent); }
-  #resaltado .et { color: #a0522d; }                                       /* #etiqueta */
+  /* las líneas de un bloque !!!: una barra de su color en el margen izquierdo y un fondo suave (el margen negativo y el
+     relleno se compensan: el texto queda donde estaba y se parte igual) */
+  #resaltado #lineas > .bloque { margin-left: -1em; padding-left: 1em; box-shadow: inset 4px 0 0 var(--color-bloque);
+                                 background: color-mix(in srgb, var(--color-bloque) 6%, transparent); }
+  #resaltado .et { color: #a0522d; }                                      /* #etiqueta */
   #resaltado .tb { color: #333; font-weight: bold; }                       /* el título de un bloque !!! */
   #resaltado .pe { color: #6a1b9a; font-weight: bold; }                    /* :::tabs, :::tab: */
   #resaltado .ma { color: #7b3f9e; }                                       /* $fórmulas$ */
@@ -682,8 +686,36 @@ function textoConSiguiente(l, estado) {
   }
   return enLinea(l);
 }
+// El bloque !!! al que pertenece cada línea (su color, o null): desde su cabecera, las líneas más sangradas que ella y las
+// vacías entre ellas (no las del final). Si hay bloques dentro de otros, el de dentro. Lo que hay en una valla de código no
+// abre bloques. Se pinta con una barra a la izquierda y un fondo suave en toda la línea, también en las filas en que se
+// parte una línea larga (solo fondo: no cambia la forma de partir las líneas).
+function bloquesDeLineas(lineas) {
+  const sangria = l => { let n = 0; for (const c of l) { if (c === ' ') n++; else if (c === '\t') n += 4 - n % 4; else break; } return n; };
+  const color = new Array(lineas.length).fill(null), pila = [];
+  let valla = null;
+  lineas.forEach((l, k) => {
+    const vacia = !l.trim();
+    if (!vacia) {
+      const s = sangria(l);
+      while (pila.length && s <= pila[pila.length - 1].sangria) {
+        const b = pila.pop();
+        for (let j = k - 1; j > b.desde && !lineas[j].trim(); j--) color[j] = pila.length ? pila[pila.length - 1].color : null;
+      }
+    }
+    if (pila.length) color[k] = pila[pila.length - 1].color;
+    const f = l.match(/^\s*(~{3,}|`{3,})/);
+    if (valla) { if (f && f[1][0] === valla[0] && f[1].length >= valla.length && !l.slice(l.indexOf(f[1]) + f[1].length).trim()) valla = null; return; }
+    if (f) { valla = f[1]; return; }
+    const m = l.match(/^\s*!!!\s*([A-Za-z][\w-]*)/);
+    if (m) { const c = COLOR_BLOQUE[m[1]] || '#1d3a5f'; color[k] = c; pila.push({sangria: sangria(l), color: c, desde: k}); }
+  });
+  for (let j = lineas.length - 1; j >= 0 && !lineas[j].trim(); j--) color[j] = null;
+  return color;
+}
 function colorearLineas(lineas) {
   const estado = {valla: null, lenguaje: '', formula: false, comentario: false};
+  const enBloque = bloquesDeLineas(lineas);
   return lineas.map((l, k) => {
     let m, h;
     if (estado.valla) {
@@ -718,7 +750,8 @@ function colorearLineas(lineas) {
       h = esc(m[1]) + (m[2] ? span('li', esc(m[2])) : '') + textoConSiguiente(m[3], estado);
       if (/^\s*\|/.test(l)) h = h.replace(/\|/g, span('tp', '|'));
     }
-    return '<div>' + (h || '&#8203;') + '</div>';
+    const b = enBloque[k];
+    return (b ? `<div class="bloque" style="--color-bloque:${b}">` : '<div>') + (h || '&#8203;') + '</div>';
   });
 }
 let firmaEditor = '', lineasPrevias = [], altos = [], anchoPrevio = 0, lineaActual = 0;
