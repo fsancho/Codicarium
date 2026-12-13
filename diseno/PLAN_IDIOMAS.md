@@ -150,8 +150,10 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
       expresiones de intención de `asistente.js`: «qué necesito para…», «pregúntame…»); las etiquetas que se mandan al
       modelo o se copian para un chat («Requisitos», «Usos típicos», el fragmento del mapa) y la marca «Fuera del
       libro» de las respuestas, con las instrucciones a los modelos (`md/asistente_instrucciones.js` y el servidor).
-- [ ] **Detalles que quedan** (vistos en el paso 1.4): la autoevaluación lee la coma como decimal (en inglés, «1,000»); «En la expresión:»
-      que se manda al modelo al explicar un error.
+- [x] **Detalles que quedan** (vistos en el paso 1.4; hechos el 14-12-2026): la autoevaluación lee los números con el
+      separador del idioma (en inglés, «1,000» es mil y «12,345.6», con comas de miles; una coma suelta, «3,14», sigue
+      valiendo como decimal; en español, como siempre); «En la expresión: …», que se manda al modelo al explicar un
+      error, con t().
 - [x] **1.8 Comprobarlo** (14-12-2026): la pieza «Traducciones» del panel (capa «lo que se deriva solo»; regla
       `traducciones` de `reglas.jl`, con `Traducciones.estado`): desfasada si un catálogo de `md/idiomas/` tiene textos
       sin traducir o traducciones huérfanas, error si el idioma del códice no tiene catálogo; su tarea, «Comprobar las

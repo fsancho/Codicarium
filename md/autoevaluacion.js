@@ -341,8 +341,14 @@
         }).join('');
     }
 
+    // (el separador decimal del idioma del códice: «,» en español, «.» en inglés)
+    var COMA_DECIMAL = (1.5).toLocaleString(I18N ? I18N.codigo : 'es').indexOf(',') >= 0;
     function numero(s) {
-        var tx = String(s).trim().replace(/\s/g, '').replace(',', '.');
+        var tx = String(s).trim().replace(/\s/g, '');
+        // (con punto decimal, «1,000» o «12,345.6» llevan comas de MILES: se quitan; una coma suelta, «3,14», se toma
+        //  como decimal, por si el lector la usa)
+        if (!COMA_DECIMAL && /^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(tx)) { tx = tx.replace(/,/g, ''); }
+        tx = tx.replace(',', '.');
         return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(tx) ? parseFloat(tx) : NaN;
     }
     function conComa(x) {

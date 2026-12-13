@@ -549,7 +549,8 @@
         var error = r.error, codigo = codigoDe(b);
         if (!error && r.consola) {                 // modo consola: el primer error, con la expresión que lo dio
             var e = r.consola.filter(function (x) { return x.error; })[0];
-            if (e) { error = 'En la expresión: ' + e.codigo + '\n' + e.error; }
+            // (va al modelo, como el resto de lo que le llega, en el idioma del códice)
+            if (e) { error = t('En la expresión: {codigo}', {codigo: e.codigo}) + '\n' + e.error; }
         }
         // (la ayuda de las librerías y las instrucciones de «¿Por qué falla?» son, hoy, de Julia)
         if (b.lenguaje !== 'julia') { return; }

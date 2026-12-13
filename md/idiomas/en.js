@@ -543,6 +543,7 @@
 "✗ sin conexión con el servidor": "✗ no connection to the server",
 "julia(): para calcular con Julia hace falta el servidor del códice en marcha (julia Julia/Servidor/arrancar.jl); en la web publicada no lo hay": "julia(): computing with Julia needs the codex server running (julia Julia/Servidor/arrancar.jl); the published website doesn't have it",
 "julia(): ha fallado un bloque de Julia anterior de la página": "julia(): an earlier Julia block on the page has failed",
+"En la expresión: {codigo}": "In the expression: {codigo}",
 "🛟 ¿Por qué falla?": "🛟 Why does it fail?",
 " lo explica el modelo de tu servidor del libro (tu llm.toml)": " explained by the model of your book's server (your llm.toml)",
 "Pensando en el error… {s} s": "Thinking about the error… {s} s",
