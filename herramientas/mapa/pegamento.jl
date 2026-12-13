@@ -166,7 +166,7 @@ function planteamiento_proyecto(titulo)
     ruta = joinpath(RAIZ, "Julia", "Proyectos", "index.html")
     isfile(ruta) || return ""
     lineas = split(replace(read(ruta, String), "\r\n" => "\n"), '\n')
-    k = findfirst(l -> startswith(l, "!!!ejercicio") && occursin("**" * titulo * "**", l), lineas)
+    k = findfirst(l -> occursin(r"^!!!(?:ejercicio|exercise)"i, l) && occursin("**" * titulo * "**", l), lineas)
     k === nothing && return ""
     texto = String[]
     pide = false

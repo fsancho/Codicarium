@@ -34,16 +34,33 @@ export RAIZ_SISTEMA, configuracion_libro, dato, carpeta_codigo, lenguajes_codigo
        bloques_de_pagina, lenguaje_normalizado,
        ruta_libreria, leer_json, json_texto, leer_texto, escribir_texto, casa_comodin, casa_algun_comodin,
        ruta_desde, desescapar_html, objeto, texto_python, verdadero, Objeto, copiar_con_fecha, recorrer, sustituir_con, FIN_TEXTO_PYTHON, lineas_python, codificar_url,
-       reemplazar_fichero, titulo_sin_nivel, seccion_avanzada
+       reemplazar_fichero, titulo_sin_nivel, seccion_avanzada, ALIAS_BLOQUES, tipo_bloque, es_bloque
 
 # ───────────────────── el NIVEL de una sección (PLAN.md §4): «## Título {avanzado}» ─────────────────────
 # El autor marca una sección como avanzada al final de su título; markdeep-plus quita la marca del texto (el ancla no
 # cambia) y la convierte en una etiqueta. Las herramientas que leen los títulos del texto fuente la quitan con esto.
-const MARCA_AVANZADO = r"[ \t]*\{avanzad[oa]\}[ \t]*$"i
+# (en inglés, `{advanced}`: diseno/PLAN_IDIOMAS.md, fase 1)
+const MARCA_AVANZADO = r"[ \t]*\{(?:avanzad[oa]|advanced)\}[ \t]*$"i
 "El título de una sección sin su marca de nivel (`Búsqueda bidireccional {avanzado}` → `Búsqueda bidireccional`)."
 titulo_sin_nivel(t) = replace(String(t), MARCA_AVANZADO => "")
 "¿Lleva el título de la sección la marca `{avanzado}`?"
 seccion_avanzada(t) = occursin(MARCA_AVANZADO, String(t))
+
+# ───────────────────── los TIPOS de los bloques !!!, también con su nombre en inglés ─────────────────────
+# El autor de un códice en inglés escribe `!!!theorem`, `!!!exercise`… (diseno/PLAN_IDIOMAS.md, fase 1): son ALIAS del
+# tipo de siempre, que es el que usan las herramientas, las clases de las páginas y los colores. Esta tabla tiene su
+# COPIA en md/markdeep-plus.js (ALIAS_BLOQUES) y en el editor (herramientas/panel/escribir.html): si cambia, en los tres.
+const ALIAS_BLOQUES = Dict("definition" => "def", "theorem" => "teorema", "lemma" => "lema",
+                           "proposition" => "proposicion", "corollary" => "corolario", "principle" => "principio",
+                           "remark" => "observacion", "algorithm" => "alg", "example" => "ejemplo",
+                           "exercise" => "ejercicio", "proof" => "demo", "advanced" => "avanzado")
+"El tipo de un bloque `!!!` con su nombre de siempre (`theorem` → `teorema`; los demás, en minúsculas, tal cual)."
+tipo_bloque(t) = (k = lowercase(String(t)); get(ALIAS_BLOQUES, k, k))
+"¿Es `linea` la cabecera de un bloque `!!!` de ese tipo (o de su alias: `es_bloque(l, \"ejercicio\")` vale para `!!!exercise`)?"
+function es_bloque(linea, tipo)
+    m = match(r"^[ \t]*!!![ \t]*([A-Za-z][\w-]*)", String(linea))
+    return m !== nothing && tipo_bloque(m[1]) == tipo
+end
 
 "La raíz del libro en el que está este sistema (herramientas/comun/ → ../..), sin separador final (como en Python)."
 const RAIZ_SISTEMA = rstrip(normpath(joinpath(@__DIR__, "..", "..")), ['\\', '/'])

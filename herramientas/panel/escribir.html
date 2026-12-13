@@ -626,6 +626,10 @@ const COLOR_BLOQUE = {def: '#1565c0', teorema: '#6a1b9a', lema: '#6a1b9a', propo
   principio: '#6a1b9a', observacion: '#0277bd',
   alg: '#00695c', ejemplo: '#2e7d32', ejercicio: '#d35400', demo: '#5d4037', note: '#0277bd', warn: '#c62828', att: '#c62828',
   code: '#455a64', avanzado: '#4527a0', side: '#795548'};
+// (los tipos con su nombre en inglés, alias de los de siempre: COPIA de ALIAS_BLOQUES de herramientas/comun/Comun.jl)
+Object.entries({definition: 'def', theorem: 'teorema', lemma: 'lema', proposition: 'proposicion', corollary: 'corolario',
+  principle: 'principio', remark: 'observacion', algorithm: 'alg', example: 'ejemplo', exercise: 'ejercicio',
+  proof: 'demo', advanced: 'avanzado'}).forEach(([alias, tipo]) => { COLOR_BLOQUE[alias] = COLOR_BLOQUE[tipo]; });
 const COMENTARIO_CODIGO = {netlogo: ';', julia: '#', python: '#', r: '#', bash: '#', sh: '#', toml: '#', javascript: '//', js: '//'};
 const span = (clase, html) => `<span class="${clase}">${html}</span>`;
 // (una fórmula: los \comandos de LaTeX, con su color)

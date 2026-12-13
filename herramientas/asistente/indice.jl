@@ -190,7 +190,7 @@ function docs_ejercicios(raiz, ruta_pagina, tipo, nombre_pagina)
                            "u" => ruta_pagina * (isempty(actual["etiq"]) ? "" : "#mdp-" * actual["etiq"])))
     end
     for l in lineas
-        m = match(r"^!!!ejercicio:#([\w-]*)\s*(.*)$", l)
+        m = match(r"^!!!(?:ejercicio|exercise):#([\w-]*)\s*(.*)$"i, l)    # (exercise: el alias en inglés, Comun.ALIAS_BLOQUES)
         h = match(r"^(#{2,3})\s+(.*?)\s*$", l)
         if m !== nothing
             cerrar()

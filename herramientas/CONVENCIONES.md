@@ -62,6 +62,12 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   `!!!def:# Título`, `!!!ejercicio:#etiqueta Título`, `!!!code:# Julia` («Código N»). Sin `#`, no se numeran.
   NUNCA se escriben números a mano: se cita por etiqueta, `[[#etiqueta]]` («Definición 4») o `[[##etiqueta]]` («4»).
   Las leyendas nativas de markdeep (`[Listado [x]: …]`, `Figura`, `Tabla`, en español) también se citan así.
+- **Un códice en otro idioma** (`[libro] idioma` de `libro.toml`, p. ej. `"en"`; y `lang="en"` en la primera línea de
+  sus páginas): lo que el sistema pone en ellas sale en ese idioma (los nombres de los bloques, «Figure»…; catálogos en
+  `md/idiomas/`, sin terminar: `diseno/PLAN_IDIOMAS.md`, en el repositorio del sistema). En inglés, los tipos de bloque
+  también con su nombre en inglés (`definition`, `theorem`, `lemma`, `proposition`, `corollary`, `principle`,
+  `remark`, `algorithm`, `example`, `exercise`, `proof`, `advanced`), las leyendas nativas en inglés (`Figure`,
+  `Table`, `Listing`) y `{advanced}` por `{avanzado}`.
 - **Notas al margen**: en línea, `texto ^[la nota, con $fórmulas$ y [enlaces](url)]`; o `!!!side:#` (y la llamada
   `$^#$`, o `!!!side:#etiq` + `$^{#etiq}$`). Se colocan solas a la altura de su llamada. La nota en línea puede
   ocupar varias líneas del párrafo y llevar `código` (sus corchetes no cuentan). Ambas valen también en el título de un
@@ -241,6 +247,10 @@ cambian sus rutas en todo el códice. La primera parte
   que no cargan `Comun`). NUNCA `mv(tmp, x; force = true)`: en Windows, si otro programa tiene el fichero abierto
   (Nextcloud mientras lo sube, un editor), `mv` lo BORRA para reintentar y el registro desaparece (pasó al revisar
   imágenes, 26-11-2026). `reemplazar_fichero` reintenta sin borrar y, si no puede, avisa con el original intacto.
+
+- **Los textos que el sistema pone en las páginas** (al tocar `md/`): cada texto visible pasa por `t("…")` (o
+  `tn(n, "uno", "varios")`) de `md/idioma.js`, con el texto en español como clave y siempre LITERAL; su traducción, en
+  los catálogos `md/idiomas/<código>.js`.
 
 ## 8. Al trabajar con Claude Code en un códice
 

@@ -54,7 +54,7 @@ function lineas_esperadas(raiz)
     anio, idioma = d("libro", "anio"), d("libro", "idioma")
     lic_textos, lic_codigo = d("libro", "licencia_textos"), d("libro", "licencia_codigo")
     campos = ["titulo" => titulo, "librerias" => carpeta_relativa(raiz, "librerias"), "clave" => d("libro", "nombre_clave"),
-              "autor" => autor, "anio" => anio, "licencia_textos" => lic_textos,
+              "idioma" => (isempty(idioma) ? "es" : idioma), "autor" => autor, "anio" => anio, "licencia_textos" => lic_textos,
               "licencia_textos_url" => url_licencia(lic_textos, idioma), "licencia_codigo" => lic_codigo]
     # ([web] scripts y estilos: los scripts y las hojas de estilo propios del libro —en md/libro/—, que tema.js carga en
     # todas las páginas, tras los del sistema; sin ellos, la línea no los lleva)

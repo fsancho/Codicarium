@@ -102,3 +102,29 @@ propuesta puede enviarse antes de tener el sistema traducido: lo traducido tiene
 - [x] (13-12-2026) El tutorial en inglés: un códice aparte (p. ej. codicarium.eu/en/…), no un «códice multilingüe».
 - [x] (13-12-2026) El enfoque: N idiomas, el texto en español como clave y la pieza «Traducciones» (§3).
 - [x] (13-12-2026) Cuándo: la fase 1 cuando se pueda; la 2, parcial, si se presenta en JuliaCon 2027 (§5).
+
+## 7. La fase 1, paso a paso (empezada el 13-12-2026)
+
+Que un códice con `idioma = "en"` en `libro.toml` se lea entero en inglés. El idioma del CÓDICE manda en lo que ve el
+lector; el español es el idioma de origen (sin catálogo: es la clave de cada texto).
+
+- [x] **1.1 La base** (13-12-2026): `md/idioma.js` (`t("texto", {datos})`, `tn(n, "uno", "varios")`, el idioma del códice), los
+      catálogos `md/idiomas/<código>.js` (JSON dentro de una línea de JavaScript: los lee también Julia), el idioma en
+      `window.LIBRO` (aplicar.jl) y una página de prueba en inglés (`pruebas/idioma/`).
+- [x] **1.2 Lo que escribe el autor** (13-12-2026; la extensión de VS Code y la comprobación del editor no
+      distinguen tipos, así que no cambian): alias en inglés de los tipos de `!!!` y de `{advanced}`, con UNA tabla en Julia
+      (`Comun.jl`) y su copia en `markdeep-plus.js` (que los traduce al tipo de siempre antes de dibujar); el editor
+      (colores y comprobación), la extensión de VS Code, el mapa y el asistente.
+- [x] **1.3 markdeep-plus** (13-12-2026; los textos de las hojas de estilo, «avanzado» y «salida», con variables
+      CSS `--t-…` que pone idioma.js): los nombres de los bloques numerados, las leyendas nativas de markdeep en inglés (Figure,
+      Table, Listing) y sus avisos.
+- [ ] **1.4 Los scripts del lector** (`md/`): bloques ejecutables y sus ejecutores, asistente, autoevaluación, cursos,
+      referencias, créditos, incrustados, índice móvil, plegables, ayuda emergente, servidor.
+- [ ] **1.5 La API de los bloques**, con alias: `share`/`shared`, `canvas`, `slider`, `button`, `load`, `figure` (JS
+      y Python), `share` en Julia.
+- [ ] **1.6 El servidor**: los mensajes que llegan al lector (errores, tiempo agotado, sin servidor).
+- [ ] **1.7 Lo que se genera**: la portada (Contenido, Recursos, Cursos que usan este libro), «Capítulo N · Parte I»,
+      las páginas de curso y el motor del mapa; las páginas nuevas, con el `lang` del códice (capítulos, cursos,
+      esqueleto de un códice nuevo).
+- [ ] **1.8 Comprobarlo**: un códice de prueba en inglés (de `nuevo_libro.jl`, temporal) y la comprobación de textos
+      sin traducir (la primera parte de la pieza «Traducciones»).
