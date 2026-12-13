@@ -48,10 +48,10 @@
         return p;
     }
     function fichas(texto) {
-        var out = [], t = normalizar(texto);
+        var out = [], nt = normalizar(texto);
         // Las palabras con guion cuentan también juntas: «Q-learning» → qlearning (y learning), «k-medias» → kmedias
-        (t.match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) || []).forEach(function (p) { out.push(raiz(p.replace(/-/g, ''))); });
-        (t.match(/[a-z0-9_!]+/g) || []).forEach(function (p) {
+        (nt.match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) || []).forEach(function (p) { out.push(raiz(p.replace(/-/g, ''))); });
+        (nt.match(/[a-z0-9_!]+/g) || []).forEach(function (p) {
             p = p.replace(/!+$/, '');
             if (p.length < 2 || VACIAS.has(p)) return;
             out.push(raiz(p));
@@ -241,6 +241,10 @@
     if (typeof document === 'undefined') return;          // (en Node: solo el núcleo)
 
     // ------------------------------------------------------------ la página
+    // Los textos, en el idioma del códice (md/idioma.js; sin él, en español)
+    var I18N = window.CODICE_IDIOMA, t = I18N ? I18N.t : function (s, d) {
+        return d ? String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in d ? d[k] : m; }) : s; };
+    var tn = I18N ? I18N.tn : function (n, uno, varios, d) { return t(n === 1 ? uno : varios, Object.assign({n: n}, d)); };
     var RAIZ = new URL('../', document.currentScript.src).href;
     var MD = document.currentScript.src.replace(/[^/]*$/, '');
     var pagina = decodeURIComponent(location.href.split('#')[0].split('?')[0]).replace(decodeURIComponent(RAIZ), '');
@@ -277,7 +281,7 @@
                 buscador = crearBuscador((window.LIBRO_ASISTENTE || {}).docs || []);
                 ok(buscador);
             };
-            s.onerror = function () { mal(new Error('no se ha podido leer md/asistente_indice.js')); };
+            s.onerror = function () { mal(new Error(t('no se ha podido leer md/asistente_indice.js'))); };
             document.head.appendChild(s);
         });
         return cargando;
@@ -296,16 +300,16 @@
         for (var i = 0; i < n; i++) elegidos.push(cs[Math.floor(i * paso)]);
         var largo = cs.reduce(function (m, d) { return (d.it && d.it[0]) > ((m.it && m.it[0]) || 1) ? d : m; }, {});
         var lista = elegidos.filter(function (d) { return d !== largo; }).map(function (d) { return d.ti; });
-        if (largo.ti) lista.push('¿Qué necesito para entender «' + largo.ti + '»?');
+        if (largo.ti) lista.push(t('¿Qué necesito para entender «{concepto}»?', {concepto: largo.ti}));
         return lista;
     }
 
     function pintarAyuda() {
         var ejemplos = buscador ? ejemplosDelLibro() : [];
         if (!buscador) cargarIndice().then(function () { if (zona.querySelector('.asis-ayuda')) pintarAyuda(); }, function () {});
-        zona.innerHTML = '<p class="asis-nota asis-ayuda">Escribe una duda o un tema. El asistente busca en el libro (conceptos, ' +
-            'secciones, funciones de las librerías y enunciados de ejercicios) y te enlaza lo que mejor responde.</p>' +
-            (ejemplos.length ? '<p class="asis-nota">Por ejemplo: ' + ejemplos.map(function (e) {
+        zona.innerHTML = '<p class="asis-nota asis-ayuda">' +
+            t('Escribe una duda o un tema. El asistente busca en el libro (conceptos, secciones, funciones de las librerías y enunciados de ejercicios) y te enlaza lo que mejor responde.') + '</p>' +
+            (ejemplos.length ? '<p class="asis-nota">' + t('Por ejemplo:') + ' ' + ejemplos.map(function (e) {
                 return '<button type="button" class="asis-ejemplo">' + esc(e) + '</button>';
             }).join(' ') + '</p>' : '');
         zona.querySelectorAll('.asis-ejemplo').forEach(function (bt) {
@@ -319,9 +323,10 @@
     // El enlace al curso que monta el mapa (Mapa/curso.html) con un itinerario hasta el concepto
     function itinerarioDe(d) {
         if (!d.id || !d.it || d.it[0] < 2) return '';
-        return a('Mapa/curso.html#o=' + encodeURIComponent(d.id), 'asis-itin', '🧭 Itinerario para llegar aquí',
-                 'Un curso montado con lo que hace falta para «' + d.ti + '»') +
-               ' <span class="asis-ruta">' + d.it[0] + ' conceptos de ' + d.it[1] + (d.it[1] === 1 ? ' capítulo' : ' capítulos') + '</span>';
+        return a('Mapa/curso.html#o=' + encodeURIComponent(d.id), 'asis-itin', t('🧭 Itinerario para llegar aquí'),
+                 t('Un curso montado con lo que hace falta para «{concepto}»', {concepto: d.ti})) +
+               ' <span class="asis-ruta">' + tn(d.it[1], '{conceptos} conceptos de {n} capítulo', '{conceptos} conceptos de {n} capítulos',
+                                               {conceptos: d.it[0]}) + '</span>';
     }
 
     function grupo(titulo, items) {
@@ -350,50 +355,53 @@
             prueba = conceptoNombrado(res, texto, function (d) { return true; }) ||
                      (res.filter(function (r) { return r.doc.t === 'c'; })[0] || {}).doc || null;
             if (prueba) {
-                html += '<div class="asis-prueba md" id="asis-prueba"><h4 class="asis-grupo">Ponte a prueba: ' + esc(prueba.ti) +
-                    '</h4></div>';
+                html += '<div class="asis-prueba md" id="asis-prueba"><h4 class="asis-grupo">' +
+                    t('Ponte a prueba: {concepto}', {concepto: esc(prueba.ti)}) + '</h4></div>';
             }
         }
         // Si la pregunta pide un camino Y nombra un concepto (su nombre o un alias, tal cual), el itinerario hasta él,
         // destacado arriba. Si nombra varios, el de nombre más largo («Q-learning con una red» antes que «Q-learning»).
         var meta = !prueba && INTENCION_RUTA.test(texto) ? conceptoNombrado(res, texto, itinerarioDe) : null;
         if (meta) {
-            html += '<div class="asis-ruta-destacada">Para llegar a <strong>' + esc(meta.ti) + '</strong>: ' +
-                    itinerarioDe(meta) + '<br><span class="asis-ruta">El curso reúne, en orden de estudio, las ' +
-                    'secciones que hacen falta (completas las más cercanas; el resto, en resumen).</span></div>';
+            html += '<div class="asis-ruta-destacada">' +
+                    t('Para llegar a <strong>{concepto}</strong>: {itinerario}', {concepto: esc(meta.ti), itinerario: itinerarioDe(meta)}) +
+                    '<br><span class="asis-ruta">' +
+                    t('El curso reúne, en orden de estudio, las secciones que hacen falta (completas las más cercanas; el resto, en resumen).') +
+                    '</span></div>';
         }
-        html += grupo('Conceptos', por.c.map(function (d) {
+        html += grupo(t('Conceptos'), por.c.map(function (d) {
             return '<div class="asis-res"><a class="asis-tit" href="' + esc(enlace(d.u)) + '"' + destino(d.u) + '>' + esc(d.ti) + '</a>' +
                 '<div class="asis-ruta">' + esc(d.ru) + '</div>' +
                 '<div class="asis-txt">' + resaltar(d.tx, q) + '</div>' +
-                (d.rq && d.rq.length ? '<div class="asis-req">Necesita: ' + d.rq.map(esc).join(', ') + '</div>' : '') +
-                (d.re ? '<details class="asis-mas"><summary>Lo mínimo para usarlo</summary>' + resaltar(d.re, q) + '</details>' : '') +
+                (d.rq && d.rq.length ? '<div class="asis-req">' + t('Necesita: {lista}', {lista: d.rq.map(esc).join(', ')}) + '</div>' : '') +
+                (d.re ? '<details class="asis-mas"><summary>' + t('Lo mínimo para usarlo') + '</summary>' + resaltar(d.re, q) + '</details>' : '') +
                 (itinerarioDe(d) ? '<div class="asis-itinerario">' + itinerarioDe(d) + '</div>' : '') +
                 '</div>';
         }));
-        html += grupo('Itinerarios', por.i.map(function (d) {
+        html += grupo(t('Itinerarios'), por.i.map(function (d) {
             return '<div class="asis-res">' + a(d.u, 'asis-tit', '🧭 ' + esc(d.ti)) +
-                '<div class="asis-ruta">' + esc(d.ru) + ' · ' + d.it[0] + ' conceptos de ' + d.it[1] + ' capítulos</div>' +
+                '<div class="asis-ruta">' + esc(d.ru) + ' · ' +
+                tn(d.it[1], '{conceptos} conceptos de {n} capítulos', '{conceptos} conceptos de {n} capítulos', {conceptos: d.it[0]}) + '</div>' +
                 '<div class="asis-txt">' + resaltar(d.tx, q) + '</div></div>';
         }));
-        html += grupo('En el libro', por.s.map(function (d) {
+        html += grupo(t('En el libro'), por.s.map(function (d) {
             return '<div class="asis-res"><a class="asis-tit" href="' + esc(enlace(d.u)) + '"' + destino(d.u) + '>' + esc(d.ti) + '</a>' +
                 '<div class="asis-ruta">' + esc(d.ru) + '</div>' +
                 '<div class="asis-txt">' + resaltar(fragmento(d.tx, q), q) + '</div></div>';
         }));
-        html += grupo('En las librerías', por.f.map(function (d) {
+        html += grupo(t('En las librerías'), por.f.map(function (d) {
             return '<div class="asis-res"><a class="asis-tit" href="' + esc(enlace(d.u)) + '"' + destino(d.u) + '><code>' + esc(d.ti) + '</code></a>' +
                 ' <span class="asis-ruta">' + esc(d.ru) + '</span>' +
                 (d.fi ? '<pre class="asis-firma">' + esc(d.fi) + '</pre>' : '') +
                 (d.tx ? '<div class="asis-txt">' + resaltar(fragmento(d.tx, q, 26), q) + '</div>' : '') + '</div>';
         }));
-        html += grupo('Ejercicios y proyectos', por.ep.map(function (d) {
+        html += grupo(t('Ejercicios y proyectos'), por.ep.map(function (d) {
             return '<div class="asis-res"><a class="asis-tit" href="' + esc(enlace(d.u)) + '"' + destino(d.u) + '>' + esc(d.ti) + '</a>' +
                 '<div class="asis-ruta">' + esc(d.ru) + '</div>' +
                 '<div class="asis-txt">' + resaltar(fragmento(d.tx, q, 26), q) + '</div></div>';
         }));
-        zona.innerHTML = html || '<p class="asis-nota">No he encontrado nada en el libro con esas palabras. Prueba con ' +
-            'otras (el nombre de un algoritmo, de un concepto o de una función).</p>';
+        zona.innerHTML = html || '<p class="asis-nota">' +
+            t('No he encontrado nada en el libro con esas palabras. Prueba con otras (el nombre de un algoritmo, de un concepto o de una función).') + '</p>';
         var hueco = document.getElementById('asis-prueba');
         if (hueco) {
             var pagina = String(prueba.u || '').replace(/^Temas\//, '').split('#')[0];
@@ -401,11 +409,11 @@
                 var caja = hueco.querySelector('details.autoeval');
                 if (caja) { caja.open = true; caja.dispatchEvent(new Event('toggle')); }
                 if (!n) {
-                    hueco.insertAdjacentHTML('beforeend', '<p class="asis-nota">Aún no hay preguntas de autoevaluación ' +
-                        'de este concepto. Prueba con otro, o mira los recuadros «¿Lo has entendido?» al final de las secciones de su capítulo.</p>');
+                    hueco.insertAdjacentHTML('beforeend', '<p class="asis-nota">' +
+                        t('Aún no hay preguntas de autoevaluación de este concepto. Prueba con otro, o mira los recuadros «¿Lo has entendido?» al final de las secciones de su capítulo.') + '</p>');
                 } else if (n > 5) {
-                    hueco.insertAdjacentHTML('beforeend', '<p class="asis-nota">Hay ' + n + ' preguntas de este concepto: ' +
-                        'el resto, en ' + a(prueba.u, 'asis-tit', 'su capítulo') + '.</p>');
+                    hueco.insertAdjacentHTML('beforeend', '<p class="asis-nota">' +
+                        t('Hay {n} preguntas de este concepto: el resto, en {enlace}.', {n: n, enlace: a(prueba.u, 'asis-tit', t('su capítulo'))}) + '</p>');
                 }
             }).catch(function () { hueco.remove(); });
         }
@@ -528,8 +536,9 @@
 
     function redactar(caja, texto, frag) {
         var t0 = Date.now(), reloj;
-        caja.innerHTML = '<p class="asis-nota">Redactando una respuesta a partir de ' + frag.length +
-            ' fragmentos del libro… <span class="asis-reloj">0 s</span></p>';
+        caja.innerHTML = '<p class="asis-nota">' +
+            tn(frag.length, 'Redactando una respuesta a partir de {n} fragmentos del libro…', 'Redactando una respuesta a partir de {n} fragmentos del libro…') +
+            ' <span class="asis-reloj">0 s</span></p>';
         reloj = setInterval(function () {
             var r = caja.querySelector('.asis-reloj');
             if (r) r.textContent = Math.round((Date.now() - t0) / 1000) + ' s';
@@ -540,12 +549,12 @@
         }).then(function (r) { return r.json(); }).then(function (j) {
             clearInterval(reloj);
             if (j.error) throw new Error(j.error);
-            pintarRespuesta(caja, j, frag, 'Fuentes de esta respuesta',
-                'Redactada por ' + j.modelo + ' (' + j.segundos + ' s) solo con fragmentos del libro. ' +
-                'Puede equivocarse: compruébalo en las fuentes.');
+            pintarRespuesta(caja, j, frag, t('Fuentes de esta respuesta'),
+                t('Redactada por {modelo} ({segundos} s) solo con fragmentos del libro. Puede equivocarse: compruébalo en las fuentes.',
+                  {modelo: j.modelo, segundos: j.segundos}));
         }).catch(function (e) {
             clearInterval(reloj);
-            caja.innerHTML = '<p class="asis-nota">No se ha podido redactar la respuesta: ' + esc(e.message) + '</p>';
+            caja.innerHTML = '<p class="asis-nota">' + t('No se ha podido redactar la respuesta: {error}', {error: esc(e.message)}) + '</p>';
         });
     }
 
@@ -639,8 +648,8 @@
         var b = nodo.closest('.admonition');
         if (!b) return null;
         var tipo = Array.prototype.filter.call(b.classList, function (c) { return c !== 'admonition'; })[0] || '';
-        var t = b.querySelector('.admonition-title');
-        return {tipo: tipo, titulo: t ? textoDe(t, tex) : ''};
+        var tit = b.querySelector('.admonition-title');
+        return {tipo: tipo, titulo: tit ? textoDe(tit, tex) : ''};
     }
 
     // Todo lo que se manda de una selección (su rango, el nodo en que empieza y su texto, tal como se ve)
@@ -689,7 +698,7 @@
         return mapa.concat(fragmentosConMapa(b, res, busqueda, 6).filter(function (f) { return !ya.has(f.u); })).slice(0, 7);
     }
 
-    var SEGUIMIENTOS = [['sencillo', 'Más sencillo'], ['ejemplo', 'Con un ejemplo'], ['requisitos', '¿Qué necesito saber antes?']];
+    var SEGUIMIENTOS = [['sencillo', t('Más sencillo')], ['ejemplo', t('Con un ejemplo')], ['requisitos', t('¿Qué necesito saber antes?')]];
 
     // Los fragmentos y los datos de la explicación de un trozo (c: contextoDe): lo que se manda al servidor y lo que se
     // copia para un chat. `pregunta`: la duda del lector (puede faltar); `seguimiento`: sencillo, ejemplo o requisitos
@@ -713,8 +722,8 @@
     // Pide la explicación de un trozo (c: contextoDe) y la dibuja en `caja`; `anterior`: la explicación que se sigue
     function explicarSeleccion(caja, c, pregunta, seguimiento, anterior) {
         var t0 = Date.now(), reloj, frag = [];
-        caja.innerHTML = '<p class="asis-nota">' + (seguimiento ? 'Pensándolo otra vez' : 'Explicando el trozo seleccionado') +
-            '… <span class="asis-reloj">0 s</span></p>';
+        caja.innerHTML = '<p class="asis-nota">' + (seguimiento ? t('Pensándolo otra vez…') : t('Explicando el trozo seleccionado…')) +
+            ' <span class="asis-reloj">0 s</span></p>';
         reloj = setInterval(function () {
             var r = caja.querySelector('.asis-reloj');
             if (r) r.textContent = Math.round((Date.now() - t0) / 1000) + ' s';
@@ -728,10 +737,9 @@
         }).then(function (r) { return r.json(); }).then(function (j) {
             clearInterval(reloj);
             if (j.error) throw new Error(j.error);
-            pintarRespuesta(caja, j, frag, 'Fuentes de esta explicación',
-                'Explicada por ' + j.modelo + ' (' + String(j.segundos).replace('.', ',') + ' s) con el texto que rodea ' +
-                'al trozo y fragmentos del libro; lo marcado «Fuera del libro» no sale de él. Puede equivocarse: ' +
-                'compruébalo en las fuentes.');
+            pintarRespuesta(caja, j, frag, t('Fuentes de esta explicación'),
+                t('Explicada por {modelo} ({segundos} s) con el texto que rodea al trozo y fragmentos del libro; lo marcado «Fuera del libro» no sale de él. Puede equivocarse: compruébalo en las fuentes.',
+                  {modelo: j.modelo, segundos: String(j.segundos).replace('.', (1.5).toLocaleString(I18N ? I18N.codigo : 'es').charAt(1))}));
             var seguir = document.createElement('div');
             seguir.className = 'asis-seguir';
             seguir.innerHTML = SEGUIMIENTOS.map(function (s) {
@@ -754,7 +762,7 @@
             });
         }).catch(function (e) {
             clearInterval(reloj);
-            caja.innerHTML = '<p class="asis-nota">No se ha podido explicar: ' + esc(e.message) + '</p>';
+            caja.innerHTML = '<p class="asis-nota">' + t('No se ha podido explicar: {error}', {error: esc(e.message)}) + '</p>';
         });
     }
 
@@ -770,7 +778,7 @@
             var s = document.createElement('script');
             s.src = MD + 'asistente_instrucciones.js';
             s.onload = function () { ok(window.LIBRO_INSTRUCCIONES); };
-            s.onerror = function () { instrucciones = null; mal(new Error('no se han podido leer las instrucciones del asistente')); };
+            s.onerror = function () { instrucciones = null; mal(new Error(t('no se han podido leer las instrucciones del asistente'))); };
             document.head.appendChild(s);
         });
         return instrucciones;
@@ -778,7 +786,7 @@
     function rellenar(lineas) {
         var L = window.LIBRO || {}, desc = L.asistente ? ', ' + L.asistente : '';
         return lineas.join('\n').replace(' {lectores}', L.lectores ? ' ' + L.lectores : '')
-            .replace('{presentacion}', 'Eres el asistente del libro «' + (L.titulo || document.title) + '»' + desc + '.').trim();
+            .replace('{presentacion}', t('Eres el asistente del libro «{titulo}»{descripcion}.', {titulo: L.titulo || document.title, descripcion: desc})).trim();
     }
     // El enlace de un fragmento: a la web publicada si el códice tiene una; si no, a donde se está leyendo
     function enlaceWeb(u) {
@@ -788,32 +796,33 @@
     function textoFragmentos(frag) {
         return frag.slice(0, 10).map(function (f, k) {
             return '[' + (k + 1) + '] ' + recortar(f.ti, 200) + ' — ' + recortar(f.ru, 200) +
-                (f.posterior ? ' (de un capítulo posterior)' : '') + '\n' + enlaceWeb(f.u) + '\n' + recortar(f.tx, 1500);
+                (f.posterior ? ' ' + t('(de un capítulo posterior)') : '') + '\n' + enlaceWeb(f.u) + '\n' + recortar(f.tx, 1500);
         }).join('\n\n');
     }
     // El mensaje de una pregunta (como Asistente.preguntar)
     function mensajePregunta(pregunta, frag) {
-        return 'El lector está en la página: ' + enlaceWeb(pagina) + '\n\nFragmentos del libro:\n\n' + textoFragmentos(frag) +
-            '\n\nPregunta del lector: ' + pregunta;
+        return t('El lector está en la página: {pagina}', {pagina: enlaceWeb(pagina)}) + '\n\n' + t('Fragmentos del libro:') + '\n\n' +
+            textoFragmentos(frag) + '\n\n' + t('Pregunta del lector: {pregunta}', {pregunta: pregunta});
     }
     // El mensaje de un trozo seleccionado (como Asistente.explicar_seleccion)
     function mensajeSeleccion(d, I) {
-        var u = ['Página del libro: ' + enlaceWeb(pagina)];
-        if (d.ruta) u.push('Dónde está el trozo: ' + d.ruta);
-        if (d.bloque && d.bloque.tipo) u.push('Está dentro de un recuadro del libro de tipo «' + d.bloque.tipo + '»' +
-                                              (d.bloque.titulo ? ': ' + d.bloque.titulo : ''));
-        if (d.orden) u.push('\nOrden de lectura: el lector está en el capítulo «' + d.orden.capitulo + '». ' +
-            (d.orden.anteriores.length ? 'Ya ha leído (van antes): ' + d.orden.anteriores.join('; ') + '.' : 'Es el primero del libro.') +
-            (d.orden.posteriores.length ? ' Aún no ha leído (van después): ' + d.orden.posteriores.join('; ') + '.' : ''));
-        if (d.entorno) u.push('\nTexto que rodea al trozo:\n"""\n' + d.entorno + '\n"""');
-        u.push('\nTrozo seleccionado:\n"""\n' + d.seleccion + '\n"""');
+        var u = [t('Página del libro: {pagina}', {pagina: enlaceWeb(pagina)})];
+        if (d.ruta) u.push(t('Dónde está el trozo: {ruta}', {ruta: d.ruta}));
+        if (d.bloque && d.bloque.tipo) u.push(d.bloque.titulo
+            ? t('Está dentro de un recuadro del libro de tipo «{tipo}»: {titulo}', {tipo: d.bloque.tipo, titulo: d.bloque.titulo})
+            : t('Está dentro de un recuadro del libro de tipo «{tipo}»', {tipo: d.bloque.tipo}));
+        if (d.orden) u.push('\n' + t('Orden de lectura: el lector está en el capítulo «{capitulo}».', {capitulo: d.orden.capitulo}) + ' ' +
+            (d.orden.anteriores.length ? t('Ya ha leído (van antes): {lista}.', {lista: d.orden.anteriores.join('; ')}) : t('Es el primero del libro.')) +
+            (d.orden.posteriores.length ? ' ' + t('Aún no ha leído (van después): {lista}.', {lista: d.orden.posteriores.join('; ')}) : ''));
+        if (d.entorno) u.push('\n' + t('Texto que rodea al trozo:') + '\n"""\n' + d.entorno + '\n"""');
+        u.push('\n' + t('Trozo seleccionado:') + '\n"""\n' + d.seleccion + '\n"""');
         if (d.codigo && d.codigo.codigo) {
-            u.push('\nEl trozo está en este bloque de código:\n```julia\n' + d.codigo.codigo + '\n```');
-            if (d.codigo.salida) u.push('Su salida:\n```\n' + recortar(d.codigo.salida, 1500) + '\n```');
+            u.push('\n' + t('El trozo está en este bloque de código:') + '\n```julia\n' + d.codigo.codigo + '\n```');
+            if (d.codigo.salida) u.push(t('Su salida:') + '\n```\n' + recortar(d.codigo.salida, 1500) + '\n```');
         }
-        if (d.fragmentos.length) u.push('\nFragmentos del libro relacionados:\n\n' + textoFragmentos(d.fragmentos));
-        if (d.pregunta) u.push('\nLo que preguntó el lector sobre este trozo: ' + d.pregunta);
-        u.push('\n' + (d.seguimiento ? rellenar(I.seguimientos[d.seguimiento]) : d.pregunta ? 'Respóndele.' : 'Explícale este trozo.'));
+        if (d.fragmentos.length) u.push('\n' + t('Fragmentos del libro relacionados:') + '\n\n' + textoFragmentos(d.fragmentos));
+        if (d.pregunta) u.push('\n' + t('Lo que preguntó el lector sobre este trozo: {pregunta}', {pregunta: d.pregunta}));
+        u.push('\n' + (d.seguimiento ? rellenar(I.seguimientos[d.seguimiento]) : d.pregunta ? t('Respóndele.') : t('Explícale este trozo.')));
         return u.join('\n');
     }
     function paraChat(I, clave, mensaje) {
@@ -823,12 +832,12 @@
     function copiarTexto(texto) {
         if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
         return new Promise(function (ok, mal) {
-            var t = document.createElement('textarea');
-            t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0';
-            document.body.appendChild(t); t.select();
+            var ta = document.createElement('textarea');
+            ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
             var hecho = false;
             try { hecho = document.execCommand('copy'); } catch (e) { /* (sin permiso) */ }
-            t.remove();
+            ta.remove();
             hecho ? ok() : mal(new Error('el navegador no deja copiar'));
         });
     }
@@ -836,25 +845,25 @@
     function botonCopiar(obtener) {
         var caja = document.createElement('span');
         caja.className = 'asis-copiar';
-        caja.innerHTML = '<button type="button" title="Copia la pregunta, con los fragmentos del libro, para pegarla en el ' +
-            'chat de un modelo de lenguaje">📋 Copiar para un chat</button>';
+        caja.innerHTML = '<button type="button" title="' +
+            esc(t('Copia la pregunta, con los fragmentos del libro, para pegarla en el chat de un modelo de lenguaje')) + '">' +
+            t('📋 Copiar para un chat') + '</button>';
         caja.querySelector('button').addEventListener('click', function () {
             var aviso = caja.parentNode.querySelector('.asis-copiado') || document.createElement('div');
             aviso.className = 'asis-copiado asis-ruta';
             caja.parentNode.appendChild(aviso);
-            aviso.textContent = 'Preparando…';
+            aviso.textContent = t('Preparando…');
             Promise.resolve().then(obtener).then(function (texto) {
-                var ver = '<details><summary>Ver lo que se copia (' + texto.length.toLocaleString('es') + ' caracteres)</summary>' +
+                var ver = '<details><summary>' +
+                          t('Ver lo que se copia ({n} caracteres)', {n: texto.length.toLocaleString(I18N ? I18N.codigo : 'es')}) + '</summary>' +
                           '<textarea readonly rows="8">' + esc(texto) + '</textarea></details>';
                 return copiarTexto(texto).then(function () {
-                    aviso.innerHTML = '✔ Copiada. Pégala en el chat que uses (ChatGPT, Claude, Gemini, Copilot, el de tu ' +
-                        'universidad…). Si sigues preguntando allí, seguirá las mismas reglas. Puede equivocarse: ' +
-                        'comprueba las citas [n] en sus enlaces.' + ver;
+                    aviso.innerHTML = t('✔ Copiada. Pégala en el chat que uses (ChatGPT, Claude, Gemini, Copilot, el de tu universidad…). Si sigues preguntando allí, seguirá las mismas reglas. Puede equivocarse: comprueba las citas [n] en sus enlaces.') + ver;
                 }, function () {
-                    aviso.innerHTML = 'El navegador no ha dejado copiarla: selecciónala aquí y cópiala con Ctrl+C.' + ver;
+                    aviso.innerHTML = t('El navegador no ha dejado copiarla: selecciónala aquí y cópiala con Ctrl+C.') + ver;
                     var d = aviso.querySelector('details'); d.open = true; d.querySelector('textarea').select();
                 });
-            }).catch(function (e) { aviso.textContent = 'No se ha podido preparar: ' + e.message; });
+            }).catch(function (e) { aviso.textContent = t('No se ha podido preparar: {error}', {error: e.message}); });
         });
         return caja;
     }
@@ -865,7 +874,7 @@
         // Con un trozo seleccionado: se busca con sus palabras y las de la duda, y al modelo se le manda, además, lo
         // que lo rodea en la página (explicarSeleccion)
         var busqueda = contexto ? texto + ' ' + contexto.texto : texto, paraModelo = texto;
-        zona.innerHTML = '<p class="asis-nota">Buscando…</p>';
+        zona.innerHTML = '<p class="asis-nota">' + t('Buscando…') + '</p>';
         cargarIndice().then(function (b) {
             var res = b.buscar(busqueda, {pagina: pagina, seccion: contexto && normalizar(contexto.seccion)}).slice(0, 200);
             pintar(res, b.fichas(busqueda));
@@ -890,14 +899,17 @@
                     redactarYa = false;
                     // sin modelo: copiarla para un chat; y, con servidor, la página para configurar uno
                     acciones.appendChild(botonCopiar(paraCopiar));
-                    acciones.insertAdjacentHTML('beforeend', ' <span class="asis-ruta">' + (c ? 'para que te lo explique' : 'para que te responda') +
-                        ' el chat de un modelo de lenguaje que uses' +
-                        (conServidor ? '; o ' + enlaceModelo('configura tu modelo') + ' y te ' + (c ? 'lo explica' : 'responde') + ' aquí' : '') +
-                        '.</span>');
+                    var config = {enlace: enlaceModelo(t('configura tu modelo'))};
+                    acciones.insertAdjacentHTML('beforeend', ' <span class="asis-ruta">' + (c
+                        ? (conServidor ? t('para que te lo explique el chat de un modelo de lenguaje que uses; o {enlace} y te lo explica aquí.', config)
+                                       : t('para que te lo explique el chat de un modelo de lenguaje que uses.'))
+                        : (conServidor ? t('para que te responda el chat de un modelo de lenguaje que uses; o {enlace} y te responde aquí.', config)
+                                       : t('para que te responda el chat de un modelo de lenguaje que uses.'))) +
+                        '</span>');
                     return;
                 }
-                acciones.innerHTML = '<button type="button" class="asis-pedir">✍ ' + (c && !texto ? 'Explícamelo' : 'Redactar una respuesta') + '</button> ' +
-                    '<span class="asis-ruta">con tu modelo de lenguaje (' + enlaceModelo('cambiarlo') + ')</span> ';
+                acciones.innerHTML = '<button type="button" class="asis-pedir">✍ ' + (c && !texto ? t('Explícamelo') : t('Redactar una respuesta')) + '</button> ' +
+                    '<span class="asis-ruta">' + t('con tu modelo de lenguaje ({enlace})', {enlace: enlaceModelo(t('cambiarlo'))}) + '</span> ';
                 acciones.appendChild(botonCopiar(paraCopiar));
                 var salida = document.createElement('div');
                 caja.appendChild(salida);
@@ -919,11 +931,11 @@
     function fijarContexto(c) {
         contexto = c;
         chip.hidden = !c;
-        entrada.placeholder = c ? 'Tu duda sobre él (opcional)' : 'Escribe una duda o un tema…';
+        entrada.placeholder = c ? t('Tu duda sobre él (opcional)') : t('Escribe una duda o un tema…');
         if (c) {
-            var t = (c.original || c.texto).replace(/\s+/g, ' ');     // (con las fórmulas en LaTeX: el texto dibujado las pierde)
-            var corto = t.length > 140 ? t.slice(0, 140) + '…' : t;
-            chip.querySelector('.asis-contexto-txt').innerHTML = 'Sobre: «' + esc(corto) + '»' +
+            var tx = (c.original || c.texto).replace(/\s+/g, ' ');     // (con las fórmulas en LaTeX: el texto dibujado las pierde)
+            var corto = tx.length > 140 ? tx.slice(0, 140) + '…' : tx;
+            chip.querySelector('.asis-contexto-txt').innerHTML = t('Sobre: «{texto}»', {texto: esc(corto)}) +
                 (c.seccion ? ' <span class="asis-ruta">(' + esc(c.seccion) + ')</span>' : '');
         }
     }
@@ -945,9 +957,9 @@
         flotante.className = 'asis-flotantes';
         flotante.hidden = true;
         flotante.innerHTML = '<button type="button" class="asis-flotante" data-que="preguntar">' +
-            '<span aria-hidden="true">?</span> Pregunta sobre esto</button>' +
+            '<span aria-hidden="true">?</span> ' + t('Pregunta sobre esto') + '</button>' +
             '<button type="button" class="asis-flotante" data-que="explicar">' +
-            '<span aria-hidden="true">✍</span> Explícame esto</button>';
+            '<span aria-hidden="true">✍</span> ' + t('Explícame esto') + '</button>';
         document.body.appendChild(flotante);
         var elegido = null, espera = null;
 
@@ -997,24 +1009,25 @@
         var boton = document.createElement('button');
         boton.type = 'button';
         boton.className = 'asis-boton';
-        boton.title = 'Pregunta al libro (Ctrl+K)';
-        boton.innerHTML = '<span aria-hidden="true">?</span> Pregunta al libro';
+        boton.title = t('Pregunta al libro (Ctrl+K)');
+        boton.innerHTML = '<span aria-hidden="true">?</span> ' + t('Pregunta al libro');
         document.body.appendChild(boton);
 
         panel = document.createElement('div');
         panel.className = 'asis-panel';
         panel.hidden = true;
         panel.setAttribute('role', 'dialog');
-        panel.setAttribute('aria-label', 'Pregunta al libro');
+        panel.setAttribute('aria-label', t('Pregunta al libro'));
         panel.innerHTML =
-            '<div class="asis-cab"><strong>Pregunta al libro</strong>' +
-            '<button type="button" class="asis-cerrar" aria-label="Cerrar">×</button></div>' +
+            '<div class="asis-cab"><strong>' + t('Pregunta al libro') + '</strong>' +
+            '<button type="button" class="asis-cerrar" aria-label="' + esc(t('Cerrar')) + '">×</button></div>' +
             '<div class="asis-contexto" hidden><span class="asis-contexto-txt"></span>' +
-            '<button type="button" class="asis-contexto-quitar" aria-label="Quitar el fragmento" title="Quitar el fragmento">×</button></div>' +
-            '<form class="asis-form"><input type="search" class="asis-entrada" placeholder="Escribe una duda o un tema…" ' +
-            'aria-label="Tu pregunta"><button type="submit">Buscar</button></form>' +
+            '<button type="button" class="asis-contexto-quitar" aria-label="' + esc(t('Quitar el fragmento')) + '" title="' +
+            esc(t('Quitar el fragmento')) + '">×</button></div>' +
+            '<form class="asis-form"><input type="search" class="asis-entrada" placeholder="' + esc(t('Escribe una duda o un tema…')) + '" ' +
+            'aria-label="' + esc(t('Tu pregunta')) + '"><button type="submit">' + t('Buscar') + '</button></form>' +
             '<div class="asis-zona" aria-live="polite"></div>' +
-            '<div class="asis-pie">Busca en el libro, sin modelo de lenguaje: cada resultado enlaza a donde se explica.</div>';
+            '<div class="asis-pie">' + t('Busca en el libro, sin modelo de lenguaje: cada resultado enlaza a donde se explica.') + '</div>';
         document.body.appendChild(panel);
         entrada = panel.querySelector('.asis-entrada');
         zona = panel.querySelector('.asis-zona');

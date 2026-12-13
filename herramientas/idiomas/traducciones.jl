@@ -1,0 +1,224 @@
+#=
+traducciones.jl — los TEXTOS DEL SISTEMA en otros idiomas: qué falta por traducir y qué sobra (diseno/PLAN_IDIOMAS.md,
+en el repositorio del sistema; fase 1, paso 1.8).
+
+    julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl                  # comprobar todos los idiomas
+    julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl --fusionar en a.json [b.json…]
+
+Los scripts del sistema pasan cada texto visible por `t('…')` o `tn(n, '…', '…')` de md/idioma.js, con el texto en
+español como clave y siempre LITERAL: así se encuentran todos leyendo el código. Cada idioma tiene su catálogo,
+md/idiomas/<código>.js: un objeto JSON (clave española → traducción, o {"one": …, "other": …} para los plurales)
+dentro de una línea de JavaScript.
+
+  - Comprobar: por idioma, los textos SIN TRADUCIR (con su fichero y línea) y las traducciones HUÉRFANAS (claves que
+    ya no usa el código: p. ej. porque se retocó el texto en español). Sale con 1 si falta algo.
+  - --fusionar: añade al catálogo las traducciones de unos JSON (las que propone un modelo o una persona) y lo reescribe
+    en el ORDEN en que salen los textos en el código, con las huérfanas al final (no se borran: se ven y se deciden).
+=#
+isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+
+module Traducciones
+
+using Main.Comun
+using JSON
+
+const IDIOMA_ORIGEN = "es"
+# Dónde se buscan los textos (rutas desde la raíz, con comodines): los scripts de las páginas, sin los minificados de
+# otros ni los índices que se derivan de cada códice
+const FUENTES = ["md/*.js"]
+const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*"]
+const CATALOGOS = "md/idiomas"
+
+# Una cadena literal de JavaScript ('…' o "…") a partir de la posición i (la comilla): su valor y dónde acaba
+function literal(s, i)
+    q = s[i]
+    io = IOBuffer()
+    j = nextind(s, i)
+    while j <= ncodeunits(s)
+        c = s[j]
+        if c == '\\'
+            j = nextind(s, j)
+            e = s[j]
+            if e == 'n'
+                write(io, '\n')
+            elseif e == 't'
+                write(io, '\t')
+            elseif e == 'u'
+                write(io, Char(parse(Int, s[nextind(s, j):nextind(s, j, 4)]; base = 16)))
+                j = nextind(s, j, 4)
+            else
+                write(io, e)
+            end
+        elseif c == q
+            return String(take!(io)), j
+        elseif c == '\n'
+            return nothing, j                              # (no era una cadena: una comilla suelta)
+        else
+            write(io, c)
+        end
+        j = nextind(s, j)
+    end
+    return nothing, j
+end
+
+"Los scripts donde se buscan los textos (rutas desde la raíz, con «/»): los de FUENTES que no están en SIN_TEXTOS."
+function ficheros_con_textos(raiz)
+    res = String[]
+    for (carpeta, _, ficheros) in recorrer(joinpath(raiz, "md")), f in ficheros      # (las FUENTES están en md/)
+        rel = replace(relpath(joinpath(carpeta, f), raiz), '\\' => '/')
+        casa_algun_comodin(rel, FUENTES) && !casa_algun_comodin(rel, SIN_TEXTOS) && push!(res, rel)
+    end
+    return sort(res)
+end
+
+"""
+    textos_del_sistema(raiz) -> Vector{NamedTuple}
+
+Los textos de `t('…')` y `tn(n, '…', '…')` de los scripts del sistema, en orden: (clave, plural, fichero, linea). En
+`tn`, la clave es el PLURAL (el tercer argumento) y `uno` el singular.
+"""
+function textos_del_sistema(raiz)
+    textos = NamedTuple[]
+    for rel in ficheros_con_textos(raiz)
+        s = read(joinpath(raiz, rel), String)
+        for m in eachmatch(r"(?<![\w.$])(t|tn)\(", s)
+            i = m.offset + length(m.match)
+            linea = count(==('\n'), SubString(s, 1, m.offset)) + 1
+            # (en una línea de COMENTARIO, // o * de /* … */, es un ejemplo, no un texto: md/idioma.js explica así t())
+            ini = something(findprev('\n', s, m.offset), 0)
+            occursin(r"^\s*(//|\*|/\*)", SubString(s, ini + 1, m.offset)) && continue
+            # (tn: se salta el primer argumento, el número, hasta la coma de primer nivel)
+            if m.captures[1] == "tn"
+                nivel = 0
+                while i <= ncodeunits(s)
+                    c = s[i]
+                    c in ('(', '[', '{') && (nivel += 1)
+                    c in (')', ']', '}') && (nivel -= 1)
+                    (c == ',' && nivel == 0) && break
+                    i = nextind(s, i)
+                end
+                i = nextind(s, i)
+            end
+            while i <= ncodeunits(s) && isspace(s[i]); i = nextind(s, i); end
+            i <= ncodeunits(s) && s[i] in ('\'', '"') || continue        # (no es un literal: la comprobación no lo ve)
+            uno, j = literal(s, i)
+            uno === nothing && continue
+            if m.captures[1] == "tn"
+                j = nextind(s, j)
+                while j <= ncodeunits(s) && (isspace(s[j]) || s[j] == ','); j = nextind(s, j); end
+                j <= ncodeunits(s) && s[j] in ('\'', '"') || continue
+                varios, _ = literal(s, j)
+                varios === nothing && continue
+                push!(textos, (clave = varios, plural = true, fichero = rel, linea = linea))
+            else
+                push!(textos, (clave = uno, plural = false, fichero = rel, linea = linea))
+            end
+        end
+    end
+    return textos
+end
+
+"Los idiomas con catálogo (`en`, …)."
+idiomas(raiz) = sort([replace(f, r"\.js$" => "") for f in readdir(joinpath(raiz, CATALOGOS)) if endswith(f, ".js")])
+
+"""
+    leer_catalogo(raiz, codigo) -> (cabecera, catalogo::JSON.Object)
+
+El catálogo de un idioma: los comentarios de antes de la asignación y el objeto, en su orden.
+"""
+function leer_catalogo(raiz, codigo)
+    ruta = joinpath(raiz, CATALOGOS, codigo * ".js")
+    isfile(ruta) || return ("", JSON.parse("{}"))
+    s = replace(read(ruta, String), "\r\n" => "\n")
+    k = findfirst(r"^\(window\.CODICE_TRADUCCIONES"m, s)
+    k === nothing && error("$ruta: no encuentro la línea «(window.CODICE_TRADUCCIONES ||= {})[…] = {»")
+    cabecera = s[1:prevind(s, first(k))]
+    a = findnext('{', s, findnext(" = ", s, first(k)).start)
+    b = findlast('}', s)
+    return cabecera, JSON.parse(s[a:b])
+end
+
+function escribir_catalogo(raiz, codigo, cabecera, pares)
+    ruta = joinpath(raiz, CATALOGOS, codigo * ".js")
+    io = IOBuffer()
+    print(io, cabecera, "(window.CODICE_TRADUCCIONES ||= {})[\"", codigo, "\"] = {\n")
+    print(io, join([json_texto(k) * ": " * json_texto(v) for (k, v) in pares], ",\n"))
+    print(io, "\n};\n")
+    tmp = ruta * ".tmp"
+    write(tmp, String(take!(io)))
+    reemplazar_fichero(tmp, ruta)
+end
+
+"""
+    comprobar(raiz; io = stdout) -> Bool
+
+Por idioma: los textos sin traducir y las traducciones huérfanas. `true` si no falta nada.
+"""
+function comprobar(raiz; io = stdout)
+    textos = textos_del_sistema(raiz)
+    claves = Set(x.clave for x in textos)
+    todo_bien = true
+    println(io, "$(length(claves)) textos del sistema ($(length(textos)) usos) en ", join(FUENTES, ", "))
+    for codigo in idiomas(raiz)
+        _, cat = leer_catalogo(raiz, codigo)
+        faltan = unique(x -> x.clave, [x for x in textos if !haskey(cat, x.clave)])
+        sobran = [k for k in keys(cat) if !(k in claves)]
+        println(io, "\n[$codigo] $(length(cat)) traducciones; sin traducir: $(length(faltan)); huérfanas: $(length(sobran))")
+        for x in faltan
+            println(io, "  falta  $(x.fichero):$(x.linea)  ", repr(x.clave))
+        end
+        for k in sobran
+            println(io, "  sobra  ", repr(k))
+        end
+        isempty(faltan) || (todo_bien = false)
+    end
+    return todo_bien
+end
+
+"""
+    fusionar(raiz, codigo, fragmentos; io = stdout)
+
+Añade al catálogo de `codigo` las traducciones de los JSON `fragmentos` (las que ya estaban se conservan; si un
+fragmento trae otra distinta para la misma clave, gana la del fragmento y se avisa) y lo reescribe en el orden del código.
+"""
+function fusionar(raiz, codigo, fragmentos; io = stdout)
+    cabecera, cat = leer_catalogo(raiz, codigo)
+    nuevas = Dict{String, Any}()
+    for f in fragmentos
+        for (k, v) in leer_json(f)
+            if haskey(cat, k) && cat[k] != v
+                println(io, "  cambia  ", repr(k), ": ", repr(cat[k]), " → ", repr(v))
+            end
+            nuevas[k] = v
+        end
+    end
+    todas = merge(Dict{String, Any}(String(k) => v for (k, v) in cat), nuevas)
+    orden = String[]
+    vistos = Set{String}()
+    for x in textos_del_sistema(raiz)
+        x.clave in vistos && continue
+        push!(vistos, x.clave)
+        haskey(todas, x.clave) && push!(orden, x.clave)
+    end
+    huerfanas = [String(k) for k in vcat(collect(keys(cat)), collect(keys(nuevas))) if !(String(k) in vistos)]
+    orden = vcat(orden, unique(huerfanas))
+    escribir_catalogo(raiz, codigo, cabecera, [k => todas[k] for k in orden])
+    println(io, "md/idiomas/$codigo.js: $(length(orden)) traducciones ($(length(nuevas)) de los fragmentos; ",
+            "$(length(unique(huerfanas))) huérfanas, al final)")
+end
+
+function main(args)
+    raiz = RAIZ_SISTEMA
+    if !isempty(args) && args[1] == "--fusionar"
+        length(args) >= 3 || (println(stderr, "uso: traducciones.jl --fusionar <idioma> <fragmento.json>…"); return 2)
+        fusionar(raiz, args[2], args[3:end])
+        return 0
+    end
+    return comprobar(raiz) ? 0 : 1
+end
+
+end # module
+
+if abspath(PROGRAM_FILE) == @__FILE__
+    exit(Traducciones.main(ARGS))
+end

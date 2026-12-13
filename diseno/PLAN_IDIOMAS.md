@@ -118,7 +118,9 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
 - [x] **1.3 markdeep-plus** (13-12-2026; los textos de las hojas de estilo, «avanzado» y «salida», con variables
       CSS `--t-…` que pone idioma.js): los nombres de los bloques numerados, las leyendas nativas de markdeep en inglés (Figure,
       Table, Listing) y sus avisos.
-- [ ] **1.4 Los scripts del lector** (`md/`): bloques ejecutables y sus ejecutores, asistente, autoevaluación, cursos,
+- [x] **1.4 Los scripts del lector** (13-12-2026: 259 textos en 13 scripts; los workers de JavaScript y Python
+      reciben la tabla de sus textos ya traducida; probado con los bloques ejecutados, y en español la página sale
+      idéntica a la de antes. Para previsualizar: `?idioma=en` en la dirección) (`md/`): bloques ejecutables y sus ejecutores, asistente, autoevaluación, cursos,
       referencias, créditos, incrustados, índice móvil, plegables, ayuda emergente, servidor.
 - [ ] **1.5 La API de los bloques**, con alias: `share`/`shared`, `canvas`, `slider`, `button`, `load`, `figure` (JS
       y Python), `share` en Julia.
@@ -126,5 +128,13 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
 - [ ] **1.7 Lo que se genera**: la portada (Contenido, Recursos, Cursos que usan este libro), «Capítulo N · Parte I»,
       las páginas de curso y el motor del mapa; las páginas nuevas, con el `lang` del códice (capítulos, cursos,
       esqueleto de un códice nuevo).
+- [ ] **1.9 El asistente en otro idioma**: la búsqueda solo entiende español (palabras vacías, raíces, las
+      expresiones de intención de `asistente.js`: «qué necesito para…», «pregúntame…»); las etiquetas que se mandan al
+      modelo o se copian para un chat («Requisitos», «Usos típicos», el fragmento del mapa) y la marca «Fuera del
+      libro» de las respuestas, con las instrucciones a los modelos (`md/asistente_instrucciones.js` y el servidor).
+- [ ] **Detalles que quedan** (vistos en el paso 1.4): `cursos.js` reconoce «Parte …» en el título de una parte (en
+      inglés, «Part …»; paso 1.7); la autoevaluación lee la coma como decimal (en inglés, «1,000»); «En la expresión:»
+      que se manda al modelo al explicar un error.
 - [ ] **1.8 Comprobarlo**: un códice de prueba en inglés (de `nuevo_libro.jl`, temporal) y la comprobación de textos
-      sin traducir (la primera parte de la pieza «Traducciones»).
+      sin traducir (la primera parte de la pieza «Traducciones»). Ya hecha la herramienta,
+      `herramientas/idiomas/traducciones.jl` (comprobar y fusionar); falta su pieza en el panel.

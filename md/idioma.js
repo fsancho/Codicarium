@@ -3,8 +3,8 @@
 // repositorio del sistema)
 //
 // Lo carga tema.js antes que ningún otro script. El idioma es el de libro.toml ([libro] idioma, que llega en
-// window.LIBRO.idioma); si no, el lang de la página; si no, español. Una página puede imponer otro antes de tema.js:
-// <script>codiceIdioma = 'en';</script> (para probar).
+// window.LIBRO.idioma); si no, el lang de la página; si no, español. Para probar o previsualizar otro: ?idioma=en en la
+// dirección de la página, o <script>codiceIdioma = 'en';</script> antes de tema.js.
 //
 // En los scripts del sistema, cada texto visible pasa por t(), con el texto EN ESPAÑOL como clave:
 //     var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
@@ -27,7 +27,10 @@
         var m = document.querySelector('meta[lang]');
         return (m && m.getAttribute('lang')) || document.documentElement.getAttribute('lang') || '';
     }
-    var pedido = window.codiceIdioma || (window.LIBRO && window.LIBRO.idioma) || langDeLaPagina() || IDIOMA_ORIGEN;
+    var enLaDireccion = '';
+    try { enLaDireccion = new URLSearchParams(location.search).get('idioma') || ''; } catch (e) { /* (sin URLSearchParams) */ }
+    var pedido = enLaDireccion || window.codiceIdioma || (window.LIBRO && window.LIBRO.idioma) || langDeLaPagina() ||
+                 IDIOMA_ORIGEN;
     var codigo = String(pedido).toLowerCase().split(/[-_]/)[0] || IDIOMA_ORIGEN;
 
     var catalogos = window.CODICE_TRADUCCIONES = window.CODICE_TRADUCCIONES || {};
