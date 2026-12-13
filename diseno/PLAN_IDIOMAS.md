@@ -30,9 +30,16 @@ de los documentos.
 
 ## 3. Lo que hay que construir, además de traducir
 
-1. **Un sistema de traducción.** En el navegador, `t("clave")` con un catálogo por idioma (`md/`, panel,
-   Scriptorium, mapa); en Julia, lo mismo para el servidor y las herramientas. Lo difícil son las cadenas que se
-   componen con datos: plurales («1 fichero / 3 ficheros»), concordancias, HTML dentro del texto.
+1. **Un sistema de traducción.** En el navegador, `t("…")` con un catálogo por idioma (`md/`, panel, Scriptorium,
+   mapa); en Julia, lo mismo para el servidor y las herramientas. Decidido (13-12-2026):
+   - **N idiomas, no dos**: un catálogo por idioma (p. ej. `idiomas/en.json`), el mismo para el navegador y para
+     Julia. Cuesta lo mismo que dos, y un tercer idioma (portugués, catalán…) es un fichero, sin tocar el código.
+   - **La clave es el texto en español** (como gettext): `t("Ejecutar")`, no `t("bloque.boton.ejecutar")`. El código
+     se sigue leyendo igual, sin traducción sale el español y preparar el sistema es casi mecánico (envolver las
+     cadenas que ya hay). Si se retoca el texto en español, su traducción queda huérfana: lo avisa la comprobación
+     (punto 6).
+   - Lo difícil son las cadenas que se componen con datos: plurales («1 fichero / 3 ficheros»), concordancias, HTML
+     dentro del texto (con huecos con nombre: `t("{n} ficheros", {n})`).
 2. **Dos idiomas independientes.** El del CÓDICE (`[libro] idioma` de `libro.toml`, que ya existe) manda en lo que
    ve el lector: los botones de los bloques, «Figura / Figure», «Definición / Definition», la portada, los cursos, los
    avisos. El del AUTOR (una preferencia del Scriptorium) manda en el panel y las herramientas. Así, un autor
@@ -43,8 +50,10 @@ de los documentos.
 4. **Las instrucciones a los modelos**, una versión por idioma, y la respuesta en el idioma del códice.
 5. **Lo que se genera**: la portada («Contenido», «Recursos», «Cursos que usan este libro»), «Capítulo N · Parte I»,
    las páginas de curso, el LEEME y el paquete de prácticas.
-6. **Las comprobaciones**: un códice de ejemplo en inglés como banco de pruebas y una herramienta que avise de las
-   claves sin traducir (una pieza más del panel).
+6. **Las comprobaciones y las traducciones, en el panel**: un códice de ejemplo en inglés como banco de pruebas, y
+   una PIEZA «Traducciones» (decidido, 13-12-2026): busca los `t("…")` del sistema y, si hay textos sin traducir o
+   traducciones huérfanas, queda desfasada; un modelo propone las que faltan y se aceptan en «Revisiones», como los
+   conceptos o los resúmenes. Así nadie tiene que acordarse de traducir: lo dice el panel.
 
 ## 4. El esfuerzo, por fases
 
@@ -59,28 +68,37 @@ En SESIONES de trabajo como las de diciembre de 2026 (unas horas de Claude cada 
 | **4. Portal bilingüe** | las pestañas en los dos idiomas; la Bibliotheca, con fichas de ambos | 1–2 | poco |
 | **Total** | | **~17–26** | **~1–2 semanas repartidas** |
 
-**Coste continuo**: cada cambio con textos visibles, un 15–25 % más (dos idiomas, el catálogo, probar los dos). Una
-regla en CONVENCIONES y la comprobación de claves sin traducir.
+**Coste continuo**: sin más, cada cambio con textos visibles costaría un 15–25 % más (dos idiomas, el catálogo,
+probar los dos). Con la pieza «Traducciones» (§3, punto 6), mucho menos: traducir pasa a ser revisar lo que propone
+el modelo. Una regla en CONVENCIONES («todo texto visible, con `t`»).
+
+**El orden**: la fase 1 primero, haya charla o no (es la de más valor por su coste). La 2, la más cara, puede hacerse
+por partes: para una demostración bastan el Scriptorium, las páginas Estado y Escribir y las tareas que se enseñen
+(~4–6 sesiones en vez de 8–12).
 
 Cada fase deja algo útil aunque no lleguen las siguientes: con la 1, alguien ya puede publicar un códice en inglés
 aunque el panel siga en español.
 
 ## 5. Para JuliaCon
 
-Bastarían las fases 1 y 2 y la parte del tutorial que se enseñe (la Parte I y «El código ejecutable», ~6.000
-palabras), más el README en inglés: unas 15 sesiones, y la demostración funciona entera en inglés. Las fechas de la
-convocatoria de JuliaCon 2027 no se han mirado: fijarlas antes de planificar.
+Bastarían la fase 1, la 2 en parte (la de la demostración) y la parte del tutorial que se enseñe (la Parte I y «El
+código ejecutable», ~6.000 palabras), más el README en inglés: unas 9–11 sesiones, y la demostración funciona entera
+en inglés.
+
+Las fechas (miradas el 13-12-2026, sujetas a cambios): JuliaCon Global 2027 será en Tallinn (Estonia); la convocatoria
+principal abre a principios de febrero de 2027 y dura dos meses (hasta ~abril); la de minisimposios cierra el
+15-01-2027 y después abre la de talleres. Las fechas del congreso aún no están publicadas (otros años, en verano). La
+propuesta puede enviarse antes de tener el sistema traducido: lo traducido tiene que estar para el congreso.
 
 ## 6. Decisiones (resumen en PLAN.md §8)
 
-- [ ] El nombre en inglés: *codex / codices* (lo natural). Scriptorium, Bibliotheca e Index rerum, en latín, sirven
-      en los dos idiomas.
-- [ ] Lo que escribe el autor. Recomendado: ALIAS en inglés solo para lo que se escribe en las páginas y el código
+- [x] (13-12-2026) El nombre en inglés: *codex / codices*. Scriptorium, Bibliotheca e Index rerum, en latín, sirven en
+      los dos idiomas.
+- [x] (13-12-2026) Lo que escribe el autor: ALIAS en inglés solo para lo que se escribe en las páginas y el código
       (`!!!theorem`, `{advanced}`, `share()`, `canvas()`, `slider()`…); `libro.toml` y los JSON siguen en español,
-      detrás de la página Configuración. La otra opción, alias también en las claves de configuración, dobla los casos
-      y la documentación.
-- [ ] El código fuente: identificadores y comentarios en español (recomendado): traducirlos es enorme, con riesgo de
-      romper cosas y sin beneficio para el usuario; a quien contribuya le basta una guía en inglés.
-- [ ] El tutorial en inglés: un códice aparte (recomendado; p. ej. codicarium.eu/en/…) o un «códice multilingüe»,
-      una funcionalidad nueva que no se recomienda ahora.
-- [ ] Si se hace, y cuándo: fases 1 y 2 antes de una charla; el calendario, según la convocatoria.
+      detrás de la página Configuración.
+- [x] (13-12-2026) El código fuente: identificadores y comentarios en español; para quien contribuya, una guía en
+      inglés.
+- [x] (13-12-2026) El tutorial en inglés: un códice aparte (p. ej. codicarium.eu/en/…), no un «códice multilingüe».
+- [x] (13-12-2026) El enfoque: N idiomas, el texto en español como clave y la pieza «Traducciones» (§3).
+- [x] (13-12-2026) Cuándo: la fase 1 cuando se pueda; la 2, parcial, si se presenta en JuliaCon 2027 (§5).

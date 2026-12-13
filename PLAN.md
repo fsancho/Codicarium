@@ -658,18 +658,21 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       este códice; las piezas, en svg.jl), con los colores de las capas de la página Estado; el de las dependencias,
       dibujado con los datos de herramientas/panel/piezas.json. Sirven también para presentar el sistema (JuliaCon).
 
-## 8. El sistema en varios idiomas (propuesta, 13-12-2026; sin decidir)
+## 8. El sistema en varios idiomas (propuesta del 13-12-2026; decisiones tomadas el mismo día)
 
-Para más autores y para presentarlo fuera (JuliaCon): el SISTEMA en español e inglés (el idioma de cada códice es
-cosa de su autor). Análisis completo, con lo medido, las fases y el coste: `diseno/PLAN_IDIOMAS.md`. En resumen: lo
-caro es preparar el sistema (unas 3.000 cadenas visibles en el código, y lo que escribe el autor en español), no
-traducir; ~17–26 sesiones en cuatro fases (1, que un códice en inglés se lea en inglés; 2, que el autor trabaje en
-inglés; 3, documentación y tutorial; 4, el portal), ~1–2 semanas de revisión del autor, y después un 15–25 % más en
-cada cambio con textos visibles. Para una charla bastan las fases 1 y 2 y parte del tutorial (~15 sesiones).
+Para más autores y para presentarlo fuera (JuliaCon): el SISTEMA en varios idiomas, empezando por el inglés (el idioma
+de cada códice es cosa de su autor). Análisis completo, con lo medido, las fases y el coste: `diseno/PLAN_IDIOMAS.md`.
+En resumen: lo caro es preparar el sistema (unas 3.000 cadenas visibles en el código, y lo que escribe el autor en
+español), no traducir; ~17–26 sesiones en cuatro fases (1, que un códice en inglés se lea en inglés; 2, que el autor
+trabaje en inglés; 3, documentación y tutorial; 4, el portal), ~1–2 semanas de revisión del autor. El enfoque: un
+catálogo por idioma (N idiomas, no dos), el texto en español como clave (`t("Ejecutar")`) y las traducciones como una
+PIEZA del panel que propone un modelo y se revisa (así el coste continuo baja del 15–25 % de cada cambio).
 
-- [ ] Si se hace y cuándo (las fechas de la convocatoria de JuliaCon 2027, sin mirar).
-- [ ] El nombre en inglés: *codex / codices*; Scriptorium, Bibliotheca e Index rerum se quedan (latín).
-- [ ] Lo que escribe el autor: alias en inglés solo en las páginas y el código (`!!!theorem`, `{advanced}`, `share()`,
-      `canvas()`, `slider()`…; recomendado) o también en las claves de `libro.toml` y los JSON.
-- [ ] El código fuente, en español (recomendado), con una guía en inglés para quien contribuya.
-- [ ] El tutorial en inglés: un códice aparte (recomendado) o un «códice multilingüe» (funcionalidad nueva).
+- [x] (13-12-2026) El nombre en inglés: *codex / codices*; Scriptorium, Bibliotheca e Index rerum se quedan (latín).
+- [x] (13-12-2026) Lo que escribe el autor: alias en inglés solo en las páginas y el código (`!!!theorem`,
+      `{advanced}`, `share()`, `canvas()`, `slider()`…); `libro.toml` y los JSON siguen en español.
+- [x] (13-12-2026) El código fuente, en español, con una guía en inglés para quien contribuya.
+- [x] (13-12-2026) El tutorial en inglés: un códice aparte.
+- [x] (13-12-2026) Cuándo: la fase 1 cuando se pueda (vale sin charla); la 2, parcial (Scriptorium, Estado, Escribir y
+      las tareas que se enseñen), si se presenta en JuliaCon 2027 (Tallinn; convocatoria principal de febrero a
+      ~abril de 2027; la propuesta puede ir antes de tener el sistema traducido).
