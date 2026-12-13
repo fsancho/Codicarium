@@ -24,8 +24,10 @@ using JSON
 
 const IDIOMA_ORIGEN = "es"
 # Dónde se buscan los textos (rutas desde la raíz, con comodines): los scripts de las páginas, sin los minificados de
-# otros ni los índices que se derivan de cada códice
-const FUENTES = ["md/*.js"]
+# otros ni los índices que se derivan de cada códice, y el servidor del códice (Julia/Servidor/src/idioma.jl: t y tn
+# en Julia, con los mismos catálogos)
+const CARPETAS = ["md", joinpath("Julia", "Servidor")]
+const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.html"]   # («*» vale también «/»)
 const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*"]
 const CATALOGOS = "md/idiomas"
 
@@ -64,7 +66,7 @@ end
 "Los scripts donde se buscan los textos (rutas desde la raíz, con «/»): los de FUENTES que no están en SIN_TEXTOS."
 function ficheros_con_textos(raiz)
     res = String[]
-    for (carpeta, _, ficheros) in recorrer(joinpath(raiz, "md")), f in ficheros      # (las FUENTES están en md/)
+    for c in CARPETAS, (carpeta, _, ficheros) in recorrer(joinpath(raiz, c)), f in ficheros
         rel = replace(relpath(joinpath(carpeta, f), raiz), '\\' => '/')
         casa_algun_comodin(rel, FUENTES) && !casa_algun_comodin(rel, SIN_TEXTOS) && push!(res, rel)
     end
@@ -81,12 +83,13 @@ function textos_del_sistema(raiz)
     textos = NamedTuple[]
     for rel in ficheros_con_textos(raiz)
         s = read(joinpath(raiz, rel), String)
+        endswith(rel, ".html") && textos_fijos!(textos, s, rel)
         for m in eachmatch(r"(?<![\w.$])(t|tn)\(", s)
             i = m.offset + length(m.match)
             linea = count(==('\n'), SubString(s, 1, m.offset)) + 1
             # (en una línea de COMENTARIO, // o * de /* … */, es un ejemplo, no un texto: md/idioma.js explica así t())
             ini = something(findprev('\n', s, m.offset), 0)
-            occursin(r"^\s*(//|\*|/\*)", SubString(s, ini + 1, m.offset)) && continue
+            occursin(r"^\s*(//|\*|/\*|#)", SubString(s, ini + 1, m.offset)) && continue
             # (tn: se salta el primer argumento, el número, hasta la coma de primer nivel)
             if m.captures[1] == "tn"
                 nivel = 0
@@ -116,6 +119,20 @@ function textos_del_sistema(raiz)
         end
     end
     return textos
+end
+
+# (los textos FIJOS de una página HTML: los elementos data-t, con su contenido como clave, y los atributos data-t-x,
+#  con el valor del atributo x; md/idioma.js, traducirPagina)
+clave_fija(s) = strip(replace(s, r"\s+" => " "))
+function textos_fijos!(textos, s, rel)
+    linea(k) = count(==('\n'), SubString(s, 1, k)) + 1
+    for m in eachmatch(r"<(\w+)\b([^>]*)\bdata-t\b(?!-)([^>]*)>(.*?)</\1>"s, s)
+        push!(textos, (clave = clave_fija(m[4]), plural = false, fichero = rel, linea = linea(m.offset)))
+    end
+    for m in eachmatch(r"<\w+\b[^>]*\bdata-t-([\w-]+)\b[^>]*>"s, s), a in eachmatch(r"\bdata-t-([\w-]+)", m.match)
+        v = match(Regex("\\s" * a[1] * "=\"([^\"]*)\""), m.match)
+        v === nothing || push!(textos, (clave = clave_fija(v[1]), plural = false, fichero = rel, linea = linea(m.offset)))
+    end
 end
 
 "Los idiomas con catálogo (`en`, …)."

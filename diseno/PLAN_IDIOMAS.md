@@ -125,7 +125,12 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
 - [x] **1.5 La API de los bloques** (13-12-2026; también `JuliaError` en Python y las opciones `value` y `step` del
       deslizador. Sin alias, por ahora, la librería de modelos de lenguaje de Julia: `ModeloGrabado`, `responder`…), con alias: `share`/`shared`, `canvas`, `slider`, `button`, `load`, `figure` (JS
       y Python), `share` en Julia.
-- [ ] **1.6 El servidor**: los mensajes que llegan al lector (errores, tiempo agotado, sin servidor).
+- [x] **1.6 El servidor** (13-12-2026: `Julia/Servidor/src/idioma.jl`, el t() de Julia con los mismos catálogos y
+      sin dependencias —lo usan el servidor, su proceso de trabajo y guardar_resultados.jl—; los errores de los bloques,
+      la consola al arrancar, la página «Configurar el modelo de lenguaje» —con `data-t`, que md/idioma.js traduce en
+      las páginas HTML fijas— y la de error 404; el paquete de prácticas lleva los catálogos; `CODICE_IDIOMA=en` fuerza
+      el idioma del servidor para probarlo. Sin traducir aún: `Julia/Servidor/index.html`, la ayuda del servidor, que
+      es documentación —fase 3— y el aviso de puertos ocupados de puertos.jl): los mensajes que llegan al lector (errores, tiempo agotado, sin servidor).
 - [ ] **1.7 Lo que se genera**: la portada (Contenido, Recursos, Cursos que usan este libro), «Capítulo N · Parte I»,
       las páginas de curso y el motor del mapa; las páginas nuevas, con el `lang` del códice (capítulos, cursos,
       esqueleto de un códice nuevo).

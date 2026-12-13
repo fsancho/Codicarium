@@ -254,7 +254,9 @@ cambian sus rutas en todo el códice. La primera parte
 
 - **Los textos que el sistema pone en las páginas** (al tocar `md/`): cada texto visible pasa por `t("…")` (o
   `tn(n, "uno", "varios")`) de `md/idioma.js`, con el texto en español como clave y siempre LITERAL; su traducción, en
-  los catálogos `md/idiomas/<código>.js`.
+  los catálogos `md/idiomas/<código>.js`. En el servidor del códice, igual con el `t("…"; hueco = valor)` de
+  `Julia/Servidor/src/idioma.jl`; en una página HTML de texto fijo, el atributo `data-t` (y `data-t-title`…).
+  `julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl` dice qué falta traducir.
 
 ## 8. Al trabajar con Claude Code en un códice
 

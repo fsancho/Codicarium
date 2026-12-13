@@ -18,6 +18,11 @@
 // un objeto JSON (comillas dobles, sin comas al final) dentro de una línea de JavaScript, para que lo lea también Julia:
 //     (window.CODICE_TRADUCCIONES ||= {})["en"] = { "Ejecutar": "Run", "{n} bloques": {"one": "{n} block", "other": "{n} blocks"} };
 // Un texto sin traducir sale en español: la página funciona igual, y la comprobación lo avisa.
+//
+// En una página HTML con texto fijo (las del servidor o del panel, no las de markdeep): cada elemento con el atributo
+// data-t se traduce entero al cargar, con su contenido (el HTML, con los espacios seguidos y los saltos de línea
+// juntados en uno, sin los de los extremos) como clave; data-t-title, data-t-placeholder… traducen ese atributo.
+// La comprobación también los encuentra.
 // =====================================================================
 (function () {
     'use strict';
@@ -82,7 +87,31 @@
         });
     }
 
+    // (los elementos data-t de una página HTML fija: ver arriba)
+    var clave = function (s) { return String(s).replace(/\s+/g, ' ').trim(); };
+    function traducirPagina(raiz) {
+        if (codigo === IDIOMA_ORIGEN) { return; }
+        (raiz || document).querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t(clave(e.innerHTML)); });
+        (raiz || document).querySelectorAll('*').forEach(function (e) {
+            Array.prototype.forEach.call(e.attributes, function (a) {
+                if (a.name.indexOf('data-t-') === 0) {
+                    var nombre = a.name.slice(7);
+                    if (e.hasAttribute(nombre)) { e.setAttribute(nombre, t(clave(e.getAttribute(nombre)))); }
+                }
+            });
+        });
+        if (document.documentElement.lang) { document.documentElement.lang = codigo; }
+    }
+    if (document.querySelector && codigo !== IDIOMA_ORIGEN) {
+        document.addEventListener('DOMContentLoaded', function () {
+            if (document.querySelector('[data-t]') || document.querySelector('[data-t-title], [data-t-placeholder], [data-t-aria-label]')) {
+                traducirPagina();
+            }
+        });
+    }
+
     window.CODICE_IDIOMA = {
+        traducirPagina: traducirPagina,
         codigo: codigo,                // 'es', 'en'… (para Intl: toLocaleString(CODICE_IDIOMA.codigo))
         origen: codigo === IDIOMA_ORIGEN,
         t: t,

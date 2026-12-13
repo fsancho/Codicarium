@@ -128,6 +128,10 @@ function preparar_carpeta(dest)
     # (las instrucciones del asistente: las lee el servidor, Julia/Servidor/src/asistente.jl; el resto de md/ es de la web)
     mkpath(joinpath(dest, "md"))
     cp(joinpath(RAIZ, "md", "asistente_instrucciones.js"), joinpath(dest, "md", "asistente_instrucciones.js"))
+    # (y los textos en el idioma del códice: los catálogos los lee el servidor, Julia/Servidor/src/idioma.jl, y con
+    #  md/idioma.js se traduce su página «Configurar el modelo de lenguaje»)
+    cp(joinpath(RAIZ, "md", "idioma.js"), joinpath(dest, "md", "idioma.js"))
+    isdir(joinpath(RAIZ, "md", "idiomas")) && cp(joinpath(RAIZ, "md", "idiomas"), joinpath(dest, "md", "idiomas"))
 
     # 2. Julia/, sin lo que no es para los alumnos
     n, bytes = 0, 0
