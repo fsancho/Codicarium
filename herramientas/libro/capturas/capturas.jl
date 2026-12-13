@@ -12,6 +12,12 @@
 # (JavaScript que se ejecuta en la página con pruebas/navegador.mjs: espera a que se dibuje, pulsa lo que haga falta
 # y marca el recuadro que se captura) más ayudas.js. Necesita Node 22+ y Chrome o Edge.
 #
+# El SCRIPTORIUM se captura de uno APARTE (el de quien ejecuta esto, con su lista personal de códices, no se toca): una
+# copia de este repositorio en una carpeta temporal (otra raíz: no se confunde con el que esté abierto), con una carpeta
+# personal temporal (HOME y USERPROFILE; los paquetes de Julia, los de siempre) cuyo registro lleva un solo códice: el de
+# IA, si está al lado de este repositorio (../InteligenciaArtificial), o si no el de ejemplo de la copia. Su puerto, el
+# primero libre entre el 8090 y el 8099. Lo arranca solo si se pide una captura suya, y lo cierra al acabar.
+#
 # Ojo: el repositorio es PÚBLICO. Antes de guardar una captura nueva, mírala: ni rutas de tu ordenador, ni
 # direcciones, ni claves.
 #
@@ -21,9 +27,11 @@ const RAIZ = normpath(joinpath(@__DIR__, "..", "..", ".."))
 const ACCIONES = joinpath(@__DIR__, "acciones")
 const SERVIDOR = 8117
 const PANEL = 8217
+const SCRIPTORIUM = Ref(0)                             # (su puerto, cuando está en marcha)
 
-# nombre => (capítulo donde va, dirección —:servidor o :panel— y ruta, ancho y alto de la ventana)
+# nombre => (capítulo donde va, dirección —:servidor, :panel o :scriptorium— y ruta, ancho y alto de la ventana)
 const CAPTURAS = [
+    "scriptorium"        => ("Crear_un_Codice",        :scriptorium, "/", 1000, 700),
     "portada"            => ("Leer_un_Codice",         :servidor, "/index.html", 1200, 3200),
     "mapa"               => ("Leer_un_Codice",         :servidor, "/Mapa/index.html#c=librerias_y_practicas.media", 1200, 640),
     "cascada"            => ("Ejecutar_el_Codigo",     :servidor, "/Temas/Ejecutar_el_Codigo/index.html", 1100, 3200),
@@ -40,7 +48,7 @@ const CAPTURAS = [
     "panel_publicar"     => ("Publicar",               :panel,    "/publicar", 1200, 3200),
 ]
 
-using Sockets
+using Sockets, JSON
 libre(p) = try close(Sockets.connect("127.0.0.1", p)); false catch; true end
 
 function esperar_a(url; segundos = 240)
@@ -70,6 +78,35 @@ function arrancar()
     return [servidor, panel]
 end
 
+function arrancar_scriptorium()
+    tmp = mktempdir()
+    sistema, casa = joinpath(tmp, "sistema"), joinpath(tmp, "casa")
+    run(`git clone -q $RAIZ $sistema`)
+    ia = normpath(joinpath(RAIZ, "..", "InteligenciaArtificial"))
+    codice = isfile(joinpath(ia, "libro.toml")) ? rstrip(ia, ['\\', '/']) : sistema
+    mkpath(joinpath(casa, ".libros-vivos"))
+    write(joinpath(casa, ".libros-vivos", "biblioteca.json"),
+          JSON.json(Dict("libros" => [Dict("ruta" => codice, "anadido" => "2026-12-13")], "carpeta_libros" => casa), 1))
+    jl = Base.julia_cmd()
+    run(Cmd(`$jl --startup-file=no --project=Julia/Servidor -e "using Pkg; Pkg.instantiate()"`; dir = sistema))
+    entorno = ["HOME" => casa, "USERPROFILE" => casa, "CODICE_NO_NAVEGADOR" => "1",
+               "JULIA_DEPOT_PATH" => join(DEPOT_PATH, Sys.iswindows() ? ";" : ":")]
+    proceso = run(pipeline(addenv(Cmd(`$jl --startup-file=no biblioteca/biblioteca.jl`; dir = sistema), entorno...);
+                           stdout = devnull, stderr = devnull); wait = false)
+    # (su puerto: el que dice ser el Scriptorium de la copia)
+    for _ in 1:300
+        for p in 8090:8099
+            libre(p) && continue
+            r = try read(pipeline(`curl -s -f http://127.0.0.1:$p/quien`; stderr = devnull), String) catch; "" end
+            occursin("biblioteca", r) && try normpath(JSON.parse(r)["biblioteca"]) == normpath(sistema) catch; false end &&
+                return proceso, p, tmp
+        end
+        sleep(1)
+    end
+    kill(proceso)
+    error("El Scriptorium aparte no ha arrancado")
+end
+
 function capturar(nombre, (capitulo, donde, ruta, ancho, alto))
     accion = joinpath(ACCIONES, nombre * ".js")
     codigo = "(async () => {\n" * read(joinpath(@__DIR__, "ayudas.js"), String) * "\n" * read(accion, String) *
@@ -79,7 +116,7 @@ function capturar(nombre, (capitulo, donde, ruta, ancho, alto))
     carpeta = joinpath(RAIZ, "Temas", capitulo, "img")
     mkpath(carpeta)
     foto = joinpath(carpeta, nombre * ".png")
-    url = "http://127.0.0.1:$(donde === :panel ? PANEL : SERVIDOR)$ruta"
+    url = "http://127.0.0.1:$(donde === :panel ? PANEL : donde === :scriptorium ? SCRIPTORIUM[] : SERVIDOR)$ruta"
     salida = read(Cmd(`node pruebas/navegador.mjs $url @$tmp --espera=1500 --ancho=$ancho --alto=$alto --foto=$foto '--elemento=#__marco'`;
                       dir = RAIZ), String)
     rm(tmp; force = true)
@@ -92,7 +129,12 @@ function main(pedidas)
     desconocidas = setdiff(pedidas, first.(CAPTURAS))
     isempty(desconocidas) || error("No hay capturas con esos nombres: $(join(desconocidas, ", "))")
     lista = isempty(pedidas) ? CAPTURAS : filter(c -> first(c) in pedidas, CAPTURAS)
-    procesos = arrancar()
+    procesos = any(c -> last(c)[2] !== :scriptorium, lista) ? arrancar() : Base.Process[]
+    temporal = ""
+    if any(c -> last(c)[2] === :scriptorium, lista)
+        proceso, SCRIPTORIUM[], temporal = arrancar_scriptorium()
+        push!(procesos, proceso)
+    end
     fallos = 0
     try
         for (nombre, datos) in lista
@@ -100,6 +142,7 @@ function main(pedidas)
         end
     finally
         foreach(kill, procesos)
+        isempty(temporal) || (sleep(2); try rm(temporal; recursive = true, force = true) catch; end)
     end
     fallos == 0 || (println("$fallos capturas fallaron"); exit(1))
 end

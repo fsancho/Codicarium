@@ -1,37 +1,36 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Crear un códice
 
-Aquí empieza la parte para el AUTOR. Un códice es una carpeta con sus capítulos, su código y unos pocos registros, más
-una copia del **sistema**: el estilo y los scripts de las páginas, el servidor que ejecuta los bloques, el motor del
-mapa, el panel y las herramientas que lo mantienen. Este capítulo cuenta cómo nace esa carpeta, qué hay en ella y cómo
-se mantiene al día el sistema que lleva dentro.
+Aquí empieza la parte para el AUTOR. Un códice es una carpeta con sus capítulos, su código y unos pocos registros, más una copia del **sistema**: el estilo y los scripts de las páginas, el servidor que ejecuta los bloques, el motor del mapa, el panel y las herramientas que lo mantienen. Este capítulo cuenta cómo nace esa carpeta, qué hay en ella y cómo se mantiene al día el sistema que lleva dentro.
+
+Todo lo que forma un códice son **ficheros de texto plano**: los capítulos (markdeep, texto con unas pocas marcas), el código (`.jl`, `.py`, `.js`), los registros (JSON) y la configuración (TOML). Se leen y se cambian con cualquier editor, git guarda su historia línea a línea y nada depende de un programa concreto (qué es cada fichero: [Dónde está cada cosa](../Donde_Esta_Cada_Cosa/index.html)). Es el sistema el que, a partir de ellos, monta el códice como una unidad, y casi todo lo hace en el **navegador del lector**: al abrir una página, la convierte en el capítulo, con su formato, sus bloques numerados, sus fórmulas, sus notas y sus citas; dibuja el mapa, los itinerarios y los cursos a partir de sus registros; y ejecuta los bloques de Python y JavaScript. Solo los de Julia necesitan algo más: el servidor del códice, en el ordenador del lector. Lo demás lo derivan del texto, una vez, las herramientas del autor: los resultados guardados de los bloques, las secciones y sus anclas, la ayuda del código.
 
 !!!note: Lo que necesitas
-    **[Julia](https://julialang.org)** 1.10 o posterior (para todo: las herramientas también están escritas en Julia) y
-    **git** (el historial del códice y su copia de seguridad; mejor con una cuenta en GitHub o similar). Recomendable,
-    **VS Code**. Opcionales: Chrome y Node (comprobar las anclas de las secciones, importar de LaTeX) y un **modelo de
-    lenguaje** con una API compatible con la de OpenAI (lo que se propone y se revisa: [Los modelos de
-    lenguaje](../Modelos_de_Lenguaje/index.html)).
+    * **[Julia](https://julialang.org)** 1.10 o posterior (para todo: las herramientas también están escritas en Julia) y 
+    * **git** (el historial del códice y su copia de seguridad; mejor con una cuenta en GitHub o similar). 
+
+    Recomendable,
+    * **VS Code**. 
+    * Opcionales: **Chrome** y **Node** (comprobar las anclas de las secciones, importar de LaTeX) y un 
+    * **Modelo de lenguaje** con una API compatible con la de OpenAI (lo que se propone y se revisa: [Los modelos de lenguaje](../Modelos_de_Lenguaje/index.html)).
 
 ## El Scriptorium
 
-El **Scriptorium** es la aplicación del autor: una página en tu ordenador con tus códices, desde la que se crean, se
-abren y se ponen al día. Para tenerlo se descarga el sistema (en un zip, desde el portal de códices) y
-se abre `scriptorium.bat` (en Windows) o `scriptorium.sh` (en macOS y Linux). La primera vez prepara su entorno de
-Julia, y tarda unos minutos.
+El **Scriptorium** es la aplicación del autor: una página en tu ordenador con tus códices, desde la que se crean, se abren y se ponen al día. Para tenerlo se descarga el sistema (en un zip, desde el portal de códices) y se abre `scriptorium.bat` (en Windows) o `scriptorium.sh` (en macOS y Linux). La primera vez prepara su entorno de Julia, y tarda unos minutos.
 
-Cada códice de la lista tiene sus botones:
+![Figura [fig-scriptorium]: El Scriptorium, con un códice en la lista (el de Inteligencia Artificial): su título, su descripción, su autor, su carpeta y los enlaces a su web y a sus repositorios; el estado de su sistema; y sus botones. «⋯» despliega los demás: abrir su carpeta, abrirlo en VS Code, leerlo con el código en marcha y quitarlo de la lista. Arriba, las pestañas del Scriptorium.](img/scriptorium.png)
 
-* **Abrir el panel**: el panel del códice, donde se escribe y se mantiene (lo veremos en [El panel y el
-  mantenimiento](../Panel_y_Mantenimiento/index.html));
+Cada códice de la lista tiene botones para las tareas fundamentales:
+
+* **Abrir el panel**: el panel del códice, donde se escribe y se mantiene (lo veremos en [El panel y el mantenimiento](../Panel_y_Mantenimiento/index.html));
 * **Abrir su carpeta** y **Abrirlo en VS Code**;
 * **Poner al día el sistema**, cuando hay una versión nueva (más abajo, en [Sistema y contenido](#sistema_y_contenido)).
 
-Debajo, **＋ Crear un códice nuevo** y **Añadir un códice que ya tengo** (una carpeta con su `libro.toml`: aparece en
-la lista sin moverla ni copiar nada). Quitar un códice de la lista no borra nada. Y arriba, **Poner al día la
-aplicación**, que trae la última versión del sistema.
+Encima de la lista, **＋ Crear un códice nuevo** y **Añadir un códice que ya tengo** (una carpeta con su `libro.toml`: aparece en la lista sin moverla ni copiar nada). Quitar un códice de la lista no borra nada. Y arriba, **Poner al día la aplicación**, que trae la última versión del sistema.
 
 La lista es tuya: se guarda en tu carpeta personal (`~/.libros-vivos/`), fuera de cualquier repositorio.
+
+Arriba, el Scriptorium tiene cuatro pestañas. **Inicio** es la lista de tus códices, la de la figura. **Mantenimiento** trabaja con todos a la vez: una tabla con el estado de cada uno (si su sistema está al día, si tiene cambios sin guardar o sin subir, qué piezas tiene desfasadas y qué espera revisión) y, con los que marques, uno tras otro, lo mismo que harías en el panel de cada uno: ponerlos al día, guardarlos y subirlos, publicar su web o probar su paquete de prácticas. Desde ella también se traen al sistema los arreglos hechos trabajando en un códice y se lleva el sistema a todos (más abajo, en [Sistema y contenido](#sistema_y_contenido)). Las otras dos miran a los códices como conjunto. **Portal y referencias** genera y publica el portal de códices, trae a cada códice los enlaces a los conceptos de los demás y señala las referencias que están en varios códices con datos que chocan o que le faltan a alguno. **Conceptos comunes** busca los conceptos que se repiten entre códices para decidir si son el mismo, si están relacionados o si no tienen que ver (con la propuesta de un modelo de lenguaje, si se quiere). Estas dos sirven sobre todo a quien cuida de una biblioteca de códices: las veremos en [Una biblioteca de códices](../Biblioteca_de_Codices/index.html).
 
 ## Un códice nuevo
 

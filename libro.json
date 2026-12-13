@@ -9,7 +9,7 @@
  },
  "edicion": "2026",
  "web": "https://codicarium.eu/tutorial/",
- "generado": "2026-12-12",
+ "generado": "2026-12-13",
  "idioma": "es",
  "portal": {
   "area": [],
@@ -21,7 +21,7 @@
   "conceptos": 3,
   "bloques_ejecutables": 42,
   "practicas": 1,
-  "imagenes": 15
+  "imagenes": 16
  },
  "bloques": [
   {

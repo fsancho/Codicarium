@@ -17,6 +17,24 @@
   "alt": "Figura [fig-configuracion]: La página Configuración del panel: la sección           de              de este\ncódice. Debajo siguen las demás secciones y, aparte,           , que es de cada persona.",
   "existe": true
  },
+ "Temas/Crear_un_Codice/img/scriptorium.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de un Scriptorium aparte (con un solo códice); se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Crear_un_Codice/index.html"
+  ],
+  "contexto": [
+   "El **Scriptorium** es la aplicación del autor: una página en tu ordenador con tus códices, desde la que se crean, se abren y se ponen al día. Para tenerlo se descarga el sistema (en un zip, desde el portal de códices) y se abre `scriptorium.bat` (en Windows) o `scriptorium.sh` (en macOS y Linux). La primera vez prepara su entorno de Julia, y tarda unos minutos. ![Figura [fig-scriptorium]: El Scrip"
+  ],
+  "alt": "Figura [fig-scriptorium]: El Scriptorium, con un códice en la lista (el de Inteligencia Artificial): su título, su descripción, su autor, su carpeta y los enlaces a su web y a sus repositorios; el estado de su sistema; y sus botones. «⋯» despliega los demás: abrir su carpeta, abrirlo en VS Code, leerlo con el código en marcha y quitarlo de la lista. Arriba, las pestañas del Scriptorium.",
+  "existe": true
+ },
  "Temas/Cursos_de_un_Codice/img/curso.png": {
   "tipo": "captura",
   "origen": "propia",
@@ -66,9 +84,9 @@
    "Temas/Ejecutar_el_Codigo/index.html"
   ],
   "contexto": [
-   "los siguientes en orden. Mientras editas un bloque, su salida avisa también de que es la del código de antes. ![Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después, otra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a ejecutarlo.](img/cascada.png)"
+   "Si ejecutas un bloque sin haber ejecutado los anteriores, la página los ejecuta antes, en orden. Pero no hay actualización **en cascada**: si cambias `n` arriba y vuelves a ejecutar ese bloque, este NO se rehace solo. La página lo avisa (su salida se apaga, con «puede haber quedado desfasado») y ofrece **▶ Ejecutarlos**, que vuelve a ejecutar los siguientes en orden. Mientras editas un bloque, su "
   ],
-  "alt": "Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después,\notra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a\nejecutarlo.",
+  "alt": "Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después, otra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a ejecutarlo.",
   "existe": true
  },
  "Temas/Escribir_un_Capitulo/img/panel_contenido.png": {
@@ -120,9 +138,9 @@
    "Temas/Leer_un_Codice/index.html"
   ],
   "contexto": [
-   "* Si el mismo concepto se explica en **otros códices**, el panel del concepto lo dice, con el enlace. ![Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma); debajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se explica, sus requisitos con su porqué y el código que la implement"
+   "* Si el mismo concepto se explica en **otros códices**, el panel del concepto indica dónde, con el enlace. ![Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma); debajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se explica, sus requisitos con su porqué y el código que la impl"
   ],
-  "alt": "Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma);\ndebajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se\nexplica, sus requisitos con su porqué y el código que la implementa.",
+  "alt": "Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma); debajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se explica, sus requisitos con su porqué y el código que la implementa.",
   "existe": true
  },
  "Temas/Leer_un_Codice/img/portada.png": {
@@ -138,9 +156,9 @@
    "Temas/Leer_un_Codice/index.html"
   ],
   "contexto": [
-   "tarjeta abre el capítulo. ![Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres partes y una tarjeta por capítulo.](img/portada.png)"
+   "La [portada](../../index.html) presenta el códice (título, autor y de qué trata) y su **contenido**: los capítulos, agrupados en partes, cada uno en una tarjeta con su número, su título y una línea que dice de qué trata. Pulsar una tarjeta abre el capítulo. ![Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres partes y una tarjeta por cap"
   ],
-  "alt": "Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres\npartes y una tarjeta por capítulo.",
+  "alt": "Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres partes y una tarjeta por capítulo.",
   "existe": true
  },
  "Temas/Librerias_y_Practicas/img/ayuda.png": {
@@ -228,9 +246,9 @@
    "Temas/Publicar/index.html"
   ],
   "contexto": [
-   "publicar desfasado es un aviso, no un bloqueo: el autor decide. ![Figura [fig-lista-previa]: La lista previa de este códice, que aún no tiene web: lo que está bien, en verde; lo que falta, en rojo, cada cosa con su enlace o su botón para arreglarla.](img/panel_publicar.png)"
+   "publicar desfasado es un aviso, no un bloqueo: el autor decide. ![Figura [fig-lista-previa]: La lista previa de este códice cuando aún no tenía web: lo que está bien, en verde; lo que falta, en rojo, cada cosa con su enlace o su botón para arreglarla.](img/panel_publicar.png)"
   ],
-  "alt": "Figura [fig-lista-previa]: La lista previa de este códice, que aún no tiene web: lo que está bien, en verde; lo que\nfalta, en rojo, cada cosa con su enlace o su botón para arreglarla.",
+  "alt": "Figura [fig-lista-previa]: La lista previa de este códice cuando aún no tenía web: lo que está bien, en verde; lo que\nfalta, en rojo, cada cosa con su enlace o su botón para arreglarla.",
   "existe": true
  },
  "Temas/Referencias_e_Imagenes/img/panel_imagenes.png": {
