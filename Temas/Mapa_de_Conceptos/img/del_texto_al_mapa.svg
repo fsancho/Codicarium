@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Del texto al mapa de conceptos">
+<!-- Del texto al mapa de conceptos. Generado por herramientas/libro/diagramas/diagramas.jl: no editar a mano. -->
+<defs><marker id="pb5735a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker><marker id="pb5735ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker>
+<marker id="p618043" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a593d6"/></marker><marker id="p618043i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a593d6"/></marker>
+<marker id="pddb22d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker><marker id="pddb22di" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="21.0" y="20.0" width="150.0" height="51.5" rx="7" fill="#9aa5b1"/>
+<rect x="26.0" y="20.0" width="145.0" height="51.5" rx="7" fill="#fff"/>
+<rect x="21.0" y="20.0" width="150.0" height="51.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="35.0" y="41.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Los capítulos</text>
+<text x="35.0" y="59.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Temas/…/index.html</text>
+<rect x="257.0" y="20.0" width="150.0" height="51.5" rx="7" fill="#7fa7c9"/>
+<rect x="262.0" y="20.0" width="145.0" height="51.5" rx="7" fill="#fff"/>
+<rect x="257.0" y="20.0" width="150.0" height="51.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="271.0" y="41.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Las secciones</text>
+<text x="271.0" y="59.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">secciones.json</text>
+<rect x="493.0" y="20.0" width="150.0" height="51.5" rx="7" fill="#a593d6"/>
+<rect x="498.0" y="20.0" width="145.0" height="51.5" rx="7" fill="#fff"/>
+<rect x="493.0" y="20.0" width="150.0" height="51.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="507.0" y="41.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Propuestas</text>
+<text x="507.0" y="59.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">propuestas/</text>
+<rect x="729.0" y="20.0" width="150.0" height="67.5" rx="7" fill="#9aa5b1"/>
+<rect x="734.0" y="20.0" width="145.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="729.0" y="20.0" width="150.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="743.0" y="41.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Revisiones</text>
+<text x="743.0" y="59.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el autor acepta,</text>
+<text x="743.0" y="75.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">corrige o descarta</text>
+<path d="M171.0,40.6 L257.0,40.6" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<text x="214.0" y="60.6" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Actualizar</text>
+<text x="214.0" y="74.6" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">el mapa</text>
+<path d="M407.0,40.6 L493.0,40.6" fill="none" stroke="#a593d6" stroke-width="1.6" marker-end="url(#p618043)"/>
+<text x="450.0" y="60.6" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a593d6" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">un modelo,</text>
+<text x="450.0" y="74.6" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#a593d6" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">sección a sección</text>
+<path d="M643.0,40.6 L729.0,47.0" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<text x="686.0" y="63.8" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">a la</text>
+<text x="686.0" y="77.8" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">bandeja</text>
+<rect x="600.0" y="150.0" width="280.0" height="99.5" rx="7" fill="#9aa5b1"/>
+<rect x="605.0" y="150.0" width="275.0" height="99.5" rx="7" fill="#fff"/>
+<rect x="600.0" y="150.0" width="280.0" height="99.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1.5"/>
+<text x="614.0" y="171.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El mapa de conceptos</text>
+<text x="614.0" y="189.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Mapa/conceptos.json</text>
+<text x="614.0" y="205.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">cada concepto, en UNA sección; sus</text>
+<text x="614.0" y="221.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">requisitos directos (necesario o</text>
+<text x="614.0" y="237.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">recomendable), cada uno con su porqué</text>
+<path d="M804.0,87.5 L804.0,150.0" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<text x="832.0" y="122.8" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">acepta</text>
+<text x="590.0" y="238.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="end">o a mano, en el JSON</text>
+<text x="21.0" y="160.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">Un concepto es una idea con nombre que el códice EXPLICA,</text>
+<text x="21.0" y="178.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">en una sección; si otra la usa, es una aparición.</text>
+<rect x="21.0" y="330.0" width="150.0" height="67.5" rx="7" fill="#7cb88a"/>
+<rect x="26.0" y="330.0" width="145.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="21.0" y="330.0" width="150.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="35.0" y="351.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El mapa</text>
+<text x="35.0" y="369.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">buscar, enfocar,</text>
+<text x="35.0" y="385.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">explorar paso a paso</text>
+<path d="M633.6,249.5 C633.6,300.0 96.0,270.0 96.0,330.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" marker-end="url(#pddb22d)"/>
+<rect x="257.0" y="330.0" width="150.0" height="67.5" rx="7" fill="#7cb88a"/>
+<rect x="262.0" y="330.0" width="145.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="257.0" y="330.0" width="150.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="271.0" y="351.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Itinerarios y cursos</text>
+<text x="271.0" y="369.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">los requisitos de</text>
+<text x="271.0" y="385.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">algo, en orden</text>
+<path d="M703.6,249.5 C703.6,300.0 332.0,270.0 332.0,330.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" marker-end="url(#pddb22d)"/>
+<rect x="493.0" y="330.0" width="150.0" height="67.5" rx="7" fill="#7fa7c9"/>
+<rect x="498.0" y="330.0" width="145.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="493.0" y="330.0" width="150.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="507.0" y="351.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El asistente</text>
+<text x="507.0" y="369.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">«qué necesito</text>
+<text x="507.0" y="385.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">para…»</text>
+<path d="M773.6,249.5 C773.6,300.0 568.0,270.0 568.0,330.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" marker-end="url(#pddb22d)"/>
+<rect x="729.0" y="330.0" width="150.0" height="67.5" rx="7" fill="#c9a227"/>
+<rect x="734.0" y="330.0" width="145.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="729.0" y="330.0" width="150.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="743.0" y="351.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Otros códices</text>
+<text x="743.0" y="369.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el mismo concepto,</text>
+<text x="743.0" y="385.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">o uno relacionado</text>
+<path d="M843.6,249.5 C843.6,300.0 804.0,270.0 804.0,330.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" marker-end="url(#pddb22d)" marker-start="url(#pddb22di)"/>
+</svg>

@@ -134,6 +134,8 @@ La puesta al día respeta lo que el códice haya cambiado: cada códice guarda u
 
 Al revés, si un arreglo del sistema se hace trabajando en un códice, se lleva al sistema con `devolver_al_sistema.jl <códice> [--aplicar]` (desde el repositorio del sistema) y desde allí se reparte a los demás.
 
+![Figura [fig-sistema]: El sistema y los códices: cada códice lleva su contenido y una copia del sistema, que se pone al día desde el repositorio del sistema; un arreglo hecho en un códice vuelve al sistema, y desde allí llega a los demás.](img/sistema_y_codices.svg)
+
 !!!att: Si un códice necesita tocar el sistema
     No se edita su copia del sistema: si no, en la siguiente puesta al día, ese cambio chocaría. Si el códice no puede ser como quiere sin tocarla, al sistema le falta un punto de personalización (un dato en `libro.toml`, un sitio para ficheros propios), y se añade al sistema. Las herramientas que solo sirven a un códice van en su `herramientas/libro/`, que no viaja.
 

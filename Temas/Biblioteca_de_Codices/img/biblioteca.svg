@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Cómo se conectan los códices de una biblioteca">
+<!-- Cómo se conectan los códices de una biblioteca. Generado por herramientas/libro/diagramas/diagramas.jl: no editar a mano. -->
+<defs><marker id="pb5735a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker><marker id="pb5735ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker>
+<marker id="pddb22d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker><marker id="pddb22di" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker>
+<marker id="p263bdd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fa7c9"/></marker><marker id="p263bddi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fa7c9"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="10.0" y="30.0" width="240.0" height="67.5" rx="7" fill="#7cb88a"/>
+<rect x="15.0" y="30.0" width="235.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="10.0" y="30.0" width="240.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="24.0" y="51.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Inteligencia Artificial · su web</text>
+<text x="24.0" y="69.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">libro.json</tspan>: su ficha</text>
+<text x="24.0" y="85.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">Mapa/</tspan>: sus conceptos</text>
+<rect x="10.0" y="138.0" width="240.0" height="67.5" rx="7" fill="#7cb88a"/>
+<rect x="15.0" y="138.0" width="235.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="10.0" y="138.0" width="240.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="24.0" y="159.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Lógica Informática · su web</text>
+<text x="24.0" y="177.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">libro.json</tspan>: su ficha</text>
+<text x="24.0" y="193.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">Mapa/</tspan>: sus conceptos</text>
+<rect x="10.0" y="246.0" width="240.0" height="67.5" rx="7" fill="#7cb88a"/>
+<rect x="15.0" y="246.0" width="235.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="10.0" y="246.0" width="240.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="24.0" y="267.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Fractales · su web</text>
+<text x="24.0" y="285.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">libro.json</tspan>: su ficha</text>
+<text x="24.0" y="301.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">Mapa/</tspan>: sus conceptos</text>
+<rect x="330.0" y="120.0" width="230.0" height="83.5" rx="7" fill="#1d3a5f"/>
+<rect x="335.0" y="120.0" width="225.0" height="83.5" rx="7" fill="#fff"/>
+<rect x="330.0" y="120.0" width="230.0" height="83.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="344.0" y="141.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La acción del portal</text>
+<text x="344.0" y="159.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">cada día, y al cambiar</text>
+<text x="344.0" y="175.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">portal/</tspan>: recoge las</text>
+<text x="344.0" y="191.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">fichas publicadas</text>
+<rect x="640.0" y="70.0" width="250.0" height="99.5" rx="7" fill="#7cb88a"/>
+<rect x="645.0" y="70.0" width="245.0" height="99.5" rx="7" fill="#fff"/>
+<rect x="640.0" y="70.0" width="250.0" height="99.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1.5"/>
+<text x="654.0" y="91.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">codicarium.eu</text>
+<text x="654.0" y="109.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Bibliotheca: las fichas</text>
+<text x="654.0" y="125.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Index rerum: los conceptos</text>
+<text x="654.0" y="141.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">de todos, con sus enlaces</text>
+<text x="654.0" y="157.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">De codicibus: el sistema</text>
+<rect x="330.0" y="300.0" width="260.0" height="99.5" rx="7" fill="#c9a227"/>
+<rect x="335.0" y="300.0" width="255.0" height="99.5" rx="7" fill="#fff"/>
+<rect x="330.0" y="300.0" width="260.0" height="99.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="344.0" y="321.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Conceptos comunes</text>
+<text x="344.0" y="339.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">en el Scriptorium, el</text>
+<text x="344.0" y="355.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">bibliotecario decide: el mismo</text>
+<text x="344.0" y="371.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">concepto, o relacionado</text>
+<text x="344.0" y="387.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">portal/conceptos.json</text>
+<path d="M250.0,63.8 C290.0,63.8 300.0,161.8 330.0,161.8" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<path d="M250.0,171.8 C290.0,171.8 300.0,161.8 330.0,161.8" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<path d="M250.0,279.8 C290.0,279.8 300.0,161.8 330.0,161.8" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<path d="M560.0,161.8 C600.0,161.8 600.0,119.8 640.0,119.8" fill="none" stroke="#1d3a5f" stroke-width="2" marker-end="url(#pddb22d)"/>
+<text x="598.0" y="96.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1d3a5f" font-weight="normal" font-style="italic" text-anchor="middle">lo genera</text>
+<text x="598.0" y="111.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1d3a5f" font-weight="normal" font-style="italic" text-anchor="middle">y lo publica</text>
+<path d="M460.0,300.0 L445.0,203.5" fill="none" stroke="#1d3a5f" stroke-width="1.8" marker-end="url(#pddb22d)"/>
+<path d="M765.0,169.5 L765.0,440.0 Q765.0,450.0 755.0,450.0 L140.0,450.0 Q130.0,450.0 130.0,440.0 L130.0,313.5" fill="none" stroke="#7fa7c9" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#p263bdd)"/>
+<text x="447.5" y="442.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#7fa7c9" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Traer los enlaces: el mapa de cada códice enseña los mismos conceptos y los relacionados de los demás</text>
+</svg>

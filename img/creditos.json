@@ -556,5 +556,185 @@
   ],
   "alt": "Figura [fig-guardar]: «Guardar en el repositorio», en la página Publicar del panel: la rama, lo que falta por guardar, subir o traer, el aviso si hay piezas desfasadas y el mensaje del commit.",
   "existe": true
+ },
+ "Temas/Biblioteca_de_Codices/img/biblioteca.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Biblioteca_de_Codices/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-biblioteca]: Cómo se conectan los códices de una biblioteca: cada uno publica su ficha y sus conceptos con su web; la acción del portal los recoge y publica la biblioteca; el bibliotecario decide qué conceptos son el mismo o están relacionados, y cada códice trae esos enlaces a su mapa.](img/biblioteca.svg)"
+  ],
+  "alt": "Figura [fig-biblioteca]: Cómo se conectan los códices de una biblioteca: cada uno publica su ficha y sus conceptos con su web; la acción del portal los recoge y publica la biblioteca; el bibliotecario decide qué conceptos son el mismo o están relacionados, y cada códice trae esos enlaces a su mapa.",
+  "existe": true
+ },
+ "Temas/Codigo_Ejecutable/img/lenguajes_juntos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Codigo_Ejecutable/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-lenguajes]: Los lenguajes de una página: cada uno tiene su sesión; lo que uno comparte lo leen los demás (lo que comparte Julia se guarda además con su resultado, para la web sin servidor), y desde JavaScript o Python se le puede pedir a Julia que calcule.](img/lenguajes_juntos.svg)"
+  ],
+  "alt": "Figura [fig-lenguajes]: Los lenguajes de una página: cada uno tiene su sesión; lo que uno comparte lo leen los demás (lo que comparte Julia se guarda además con su resultado, para la web sin servidor), y desde JavaScript o Python se le puede pedir a Julia que calcule.",
+  "existe": true
+ },
+ "Temas/Crear_un_Codice/img/sistema_y_codices.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Crear_un_Codice/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-sistema]: El sistema y los códices: cada códice lleva su contenido y una copia del sistema, que se pone al día desde el repositorio del sistema; un arreglo hecho en un códice vuelve al sistema, y desde allí llega a los demás.](img/sistema_y_codices.svg)"
+  ],
+  "alt": "Figura [fig-sistema]: El sistema y los códices: cada códice lleva su contenido y una copia del sistema, que se pone al día desde el repositorio del sistema; un arreglo hecho en un códice vuelve al sistema, y desde allí llega a los demás.",
+  "existe": true
+ },
+ "Temas/Donde_Esta_Cada_Cosa/img/codice_por_capas.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Donde_Esta_Cada_Cosa/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-capas]: El códice por capas: lo que escribe el autor; lo que se deriva de ello («⟳ Poner al día»); lo que propone un modelo de lenguaje, que vuelve al autor para que lo revise; y lo que se publica. Debajo, el sistema, que viene de su propio repositorio, y lo de cada persona, que no sale de su ordenador. Los colores son los de la página Estado del panel.](img/codice_por_capas.svg)"
+  ],
+  "alt": "Figura [fig-capas]: El códice por capas: lo que escribe el autor; lo que se deriva de ello («⟳ Poner al día»); lo que propone un modelo de lenguaje, que vuelve al autor para que lo revise; y lo que se publica. Debajo, el sistema, que viene de su propio repositorio, y lo de cada persona, que no sale de su ordenador. Los colores son los de la página Estado del panel.",
+  "existe": true
+ },
+ "Temas/Ejecutar_el_Codigo/img/donde_se_ejecuta.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejecutar_el_Codigo/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-donde]: Dónde se ejecuta cada bloque: los de Python y JavaScript, en el propio navegador; los de Julia, en el servidor del códice que arrancas en tu ordenador (viene en el paquete de prácticas). Si no está en marcha, la página muestra el resultado guardado.](img/donde_se_ejecuta.svg)"
+  ],
+  "alt": "Figura [fig-donde]: Dónde se ejecuta cada bloque: los de Python y JavaScript, en el propio navegador; los de Julia, en el servidor del códice que arrancas en tu ordenador (viene en el paquete de prácticas). Si no está en marcha, la página muestra el resultado guardado.",
+  "existe": true
+ },
+ "Temas/Leer_un_Codice/img/recorridos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-recorridos]: Cinco formas de recorrer un mismo códice (aquí, cuatro capítulos de tres secciones): en orden; un curso, que deja fuera un capítulo y una sección avanzada; un itinerario hacia un objetivo, con sus requisitos completos o en resumen; el mapa, de un concepto hacia lo que necesita; y el asistente, de una pregunta a las secciones que la responden.](img/recorridos.svg)"
+  ],
+  "alt": "Figura [fig-recorridos]: Cinco formas de recorrer un mismo códice (aquí, cuatro capítulos de tres secciones): en orden; un curso, que deja fuera un capítulo y una sección avanzada; un itinerario hacia un objetivo, con sus requisitos completos o en resumen; el mapa, de un concepto hacia lo que necesita; y el asistente, de una pregunta a las secciones que la responden.",
+  "existe": true
+ },
+ "Temas/Mapa_de_Conceptos/img/del_texto_al_mapa.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Mapa_de_Conceptos/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-del-texto]: Del texto al mapa: las secciones salen de los capítulos; un modelo propone sus conceptos, sección a sección; el autor los acepta en Revisiones, y de ese registro salen el mapa, los itinerarios y sus cursos, las respuestas del asistente y los enlaces a otros códices.](img/del_texto_al_mapa.svg)"
+  ],
+  "alt": "Figura [fig-del-texto]: Del texto al mapa: las secciones salen de los capítulos; un modelo propone sus conceptos, sección a sección; el autor los acepta en Revisiones, y de ese registro salen el mapa, los itinerarios y sus cursos, las respuestas del asistente y los enlaces a otros códices.",
+  "existe": true
+ },
+ "Temas/Modelos_de_Lenguaje/img/ciclo_revision.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Modelos_de_Lenguaje/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-ciclo]: El ciclo de lo que propone un modelo: sale del texto de una sección (con su huella), se comprueba si se puede, lo revisa el autor y solo entonces se publica. Si el texto cambia, lo propuesto queda desfasado y se rehace solo eso.](img/ciclo_revision.svg)"
+  ],
+  "alt": "Figura [fig-ciclo]: El ciclo de lo que propone un modelo: sale del texto de una sección (con su huella), se comprueba si se puede, lo revisa el autor y solo entonces se publica. Si el texto cambia, lo propuesto queda desfasado y se rehace solo eso.",
+  "existe": true
+ },
+ "Temas/Panel_y_Mantenimiento/img/si_cambias_libreria.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Panel_y_Mantenimiento/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-cascada-libreria]: Lo que se rehace si cambia una librería, dibujado con las dependencias de `herramientas/panel/piezas.json`: cada pieza, en la columna de su camino más largo desde la librería y con el color de su capa. «⟳ Poner al día» lo rehace en ese orden, de izquierda a derecha.](img/si_cambias_libreria.svg)"
+  ],
+  "alt": "Figura [fig-cascada-libreria]: Lo que se rehace si cambia una librería, dibujado con las dependencias de `herramientas/panel/piezas.json`: cada pieza, en la columna de su camino más largo desde la librería y con el color de su capa. «⟳ Poner al día» lo rehace en ese orden, de izquierda a derecha.",
+  "existe": true
+ },
+ "Temas/Publicar/img/del_ordenador_a_la_web.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Diagrama propio de este códice; se rehace con herramientas/libro/diagramas/diagramas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publicar/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-publicar]: Del ordenador a la web: los tres pasos de la página Publicar y adónde va cada cosa: la historia, al repositorio; las páginas, a la web; el código, al paquete de prácticas; y la ficha del códice, al portal.](img/del_ordenador_a_la_web.svg)"
+  ],
+  "alt": "Figura [fig-publicar]: Del ordenador a la web: los tres pasos de la página Publicar y adónde va cada cosa: la historia, al repositorio; las páginas, a la web; el código, al paquete de prácticas; y la ficha del códice, al portal.",
+  "existe": true
  }
 }

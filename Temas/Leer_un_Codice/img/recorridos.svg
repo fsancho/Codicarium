@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Las formas de recorrer un códice">
+<!-- Las formas de recorrer un códice. Generado por herramientas/libro/diagramas/diagramas.jl: no editar a mano. -->
+<defs><marker id="pddb22d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker><marker id="pddb22di" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker>
+<marker id="p9e3462" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8f62"/></marker><marker id="p9e3462i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f8f62"/></marker>
+<marker id="pd519eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c07a1e"/></marker><marker id="pd519ebi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c07a1e"/></marker>
+<marker id="p378409" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b8a8a"/></marker><marker id="p378409i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b8a8a"/></marker>
+<marker id="p502e7c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b0453f"/></marker><marker id="p502e7ci" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b0453f"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="196.0" y="8.0" width="162.0" height="372.0" rx="10" fill="#b8c2cc" fill-opacity="0.08" stroke="#b8c2cc" stroke-opacity="0.55"/>
+<text x="277.0" y="30.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">Capítulo 1</text>
+<text x="223.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">1.1</text>
+<line x1="223.0" y1="58.0" x2="223.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="277.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">1.2</text>
+<line x1="277.0" y1="58.0" x2="277.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="331.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">1.3</text>
+<line x1="331.0" y1="58.0" x2="331.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="376.0" y="8.0" width="162.0" height="372.0" rx="10" fill="#b8c2cc" fill-opacity="0.08" stroke="#b8c2cc" stroke-opacity="0.55"/>
+<text x="457.0" y="30.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">Capítulo 2</text>
+<text x="403.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">2.1</text>
+<line x1="403.0" y1="58.0" x2="403.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="457.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">2.2</text>
+<line x1="457.0" y1="58.0" x2="457.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="511.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">2.3</text>
+<line x1="511.0" y1="58.0" x2="511.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="556.0" y="8.0" width="162.0" height="372.0" rx="10" fill="#b8c2cc" fill-opacity="0.08" stroke="#b8c2cc" stroke-opacity="0.55"/>
+<text x="637.0" y="30.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">Capítulo 3</text>
+<text x="583.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">3.1</text>
+<line x1="583.0" y1="58.0" x2="583.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="637.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">3.2</text>
+<line x1="637.0" y1="58.0" x2="637.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="691.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">3.3</text>
+<line x1="691.0" y1="58.0" x2="691.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="736.0" y="8.0" width="162.0" height="372.0" rx="10" fill="#b8c2cc" fill-opacity="0.08" stroke="#b8c2cc" stroke-opacity="0.55"/>
+<text x="817.0" y="30.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">Capítulo 4</text>
+<text x="763.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">4.1</text>
+<line x1="763.0" y1="58.0" x2="763.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="817.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">4.2</text>
+<line x1="817.0" y1="58.0" x2="817.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="871.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="middle">4.3</text>
+<line x1="871.0" y1="58.0" x2="871.0" y2="372.0" stroke="#dfe5eb" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="10.0" y="90.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#1d3a5f" font-weight="700" font-style="normal" text-anchor="start">En orden</text>
+<text x="10.0" y="107.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">del principio al final</text>
+<text x="10.0" y="152.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#4f8f62" font-weight="700" font-style="normal" text-anchor="start">Un curso</text>
+<text x="10.0" y="169.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">lo que elige el profesor</text>
+<text x="10.0" y="214.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#c07a1e" font-weight="700" font-style="normal" text-anchor="start">Un itinerario</text>
+<text x="10.0" y="231.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">solo lo necesario para algo</text>
+<text x="10.0" y="276.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#2b8a8a" font-weight="700" font-style="normal" text-anchor="start">El mapa</text>
+<text x="10.0" y="293.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">de un concepto a lo que necesita</text>
+<text x="10.0" y="338.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#b0453f" font-weight="700" font-style="normal" text-anchor="start">El asistente</text>
+<text x="10.0" y="355.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">de una pregunta a la respuesta</text>
+<path d="M223.0,92.0 L893.0,92.0" fill="none" stroke="#1d3a5f" stroke-width="2.2" marker-end="url(#pddb22d)"/>
+<circle cx="223.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="277.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="331.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="403.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="457.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="511.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="583.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="637.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="691.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="763.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="817.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<circle cx="871.0" cy="92.0" r="6.0" fill="#1d3a5f"/>
+<line x1="223.0" y1="154.0" x2="457.0" y2="154.0" stroke="#4f8f62" stroke-width="2.2"/>
+<path d="M457.0,154.0 L763.0,154.0" fill="none" stroke="#4f8f62" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M763.0,154.0 L893.0,154.0" fill="none" stroke="#4f8f62" stroke-width="2.2" marker-end="url(#p9e3462)"/>
+<circle cx="223.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="277.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="331.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="403.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="457.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="763.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="817.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="871.0" cy="154.0" r="6.0" fill="#4f8f62"/>
+<circle cx="511.0" cy="154.0" r="5.0" fill="#fff" stroke="#b8c2cc" stroke-width="2"/>
+<text x="511.0" y="174.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle">avanzada</text>
+<text x="637.0" y="174.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle">no entra</text>
+<path d="M285.0,216.0 C397.0,182.0 463.0,182.0 574.0,216.0" fill="none" stroke="#c07a1e" stroke-width="2.2" marker-end="url(#pd519eb)"/>
+<path d="M591.0,216.0 C633.0,190.0 767.0,190.0 806.0,216.0" fill="none" stroke="#c07a1e" stroke-width="2.2" marker-end="url(#pd519eb)"/>
+<circle cx="277.0" cy="216.0" r="6.0" fill="#fff" stroke="#c07a1e" stroke-width="2"/>
+<circle cx="583.0" cy="216.0" r="6.0" fill="#c07a1e"/>
+<circle cx="817.0" cy="216.0" r="10.0" fill="#fff" stroke="#c07a1e" stroke-width="2.5"/>
+<circle cx="817.0" cy="216.0" r="5.5" fill="#c07a1e"/>
+<text x="277.0" y="237.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle">en resumen</text>
+<text x="817.0" y="240.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle">objetivo</text>
+<path d="M809.0,278.0 C767.0,252.0 633.0,252.0 592.0,278.0" fill="none" stroke="#2b8a8a" stroke-width="2.2" marker-end="url(#p378409)"/>
+<path d="M575.0,278.0 C463.0,244.0 397.0,244.0 286.0,278.0" fill="none" stroke="#2b8a8a" stroke-width="2.2" marker-end="url(#p378409)"/>
+<text x="457.0" y="298.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle">hacia lo que necesita</text>
+<circle cx="817.0" cy="278.0" r="7.0" fill="#2b8a8a"/>
+<circle cx="583.0" cy="278.0" r="6.0" fill="#2b8a8a"/>
+<circle cx="277.0" cy="278.0" r="6.0" fill="#2b8a8a"/>
+<rect x="192.0" y="327.0" width="26.0" height="26.0" rx="13.0" fill="#b0453f"/>
+<text x="205.0" y="345.4" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">?</text>
+<path d="M220.0,340.0 C356.0,300.0 423.0,300.0 574.0,340.0" fill="none" stroke="#b0453f" stroke-width="2.2" marker-end="url(#p502e7c)"/>
+<path d="M220.0,344.0 C316.0,370.0 357.0,370.0 448.0,343.0" fill="none" stroke="#b0453f" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#p502e7c)"/>
+<circle cx="583.0" cy="340.0" r="6.0" fill="#b0453f"/>
+<circle cx="457.0" cy="340.0" r="5.0" fill="#fff" stroke="#b0453f" stroke-width="2"/>
+<circle cx="206.0" cy="406.0" r="6.0" fill="#1d3a5f"/>
+<text x="218.0" y="410.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">se lee entera</text>
+<circle cx="330.0" cy="406.0" r="6.0" fill="#fff" stroke="#1d3a5f" stroke-width="2"/>
+<text x="342.0" y="410.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">en resumen, o un resultado más</text>
+<circle cx="552.0" cy="406.0" r="9.0" fill="#fff" stroke="#1d3a5f" stroke-width="2.5"/>
+<circle cx="552.0" cy="406.0" r="4.5" fill="#1d3a5f"/>
+<text x="568.0" y="410.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el objetivo</text>
+<text x="660.0" y="410.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">(las secciones: 1.1, 1.2…)</text>
+</svg>

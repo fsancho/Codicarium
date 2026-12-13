@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 436" width="900" height="436" role="img" aria-label="El sistema y los códices">
+<!-- El sistema y los códices. Generado por herramientas/libro/diagramas/diagramas.jl: no editar a mano. -->
+<defs><marker id="pddb22d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker><marker id="pddb22di" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker>
+<marker id="p618043" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a593d6"/></marker><marker id="p618043i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a593d6"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20.0" y="70.0" width="270.0" height="147.5" rx="7" fill="#1d3a5f"/>
+<rect x="25.0" y="70.0" width="265.0" height="147.5" rx="7" fill="#fff"/>
+<rect x="20.0" y="70.0" width="270.0" height="147.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1.5"/>
+<text x="34.0" y="91.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El repositorio del sistema</text>
+<text x="34.0" y="109.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">sistema.toml</tspan>: qué es sistema</text>
+<text x="34.0" y="125.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">md/</tspan> · <tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">Julia/Servidor/</tspan></text>
+<text x="34.0" y="141.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">herramientas/</tspan> · <tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">Mapa/mapa.js</tspan>…</text>
+<text x="34.0" y="157.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"></text>
+<text x="34.0" y="173.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">y el códice de ejemplo, este</text>
+<text x="34.0" y="189.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">tutorial: todo cambio del sistema</text>
+<text x="34.0" y="205.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">se prueba aquí antes de llevarlo</text>
+<rect x="600.0" y="14.0" width="280.0" height="96.0" rx="7" fill="#fff"/>
+<rect x="600.0" y="14.0" width="280.0" height="96.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="610.0" y="35.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Inteligencia Artificial</text>
+<rect x="612.0" y="48.0" width="124.0" height="50.0" rx="7" fill="#9aa5b1"/>
+<rect x="617.0" y="48.0" width="119.0" height="50.0" rx="7" fill="#fff"/>
+<rect x="612.0" y="48.0" width="124.0" height="50.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="626.0" y="68.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">su contenido</text>
+<text x="626.0" y="85.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">lo que escribes</text>
+<rect x="744.0" y="48.0" width="124.0" height="50.0" rx="7" fill="#1d3a5f"/>
+<rect x="749.0" y="48.0" width="119.0" height="50.0" rx="7" fill="#fff"/>
+<rect x="744.0" y="48.0" width="124.0" height="50.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="758.0" y="68.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">su copia del</text>
+<text x="758.0" y="85.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">sistema</text>
+<rect x="600.0" y="126.0" width="280.0" height="96.0" rx="7" fill="#fff"/>
+<rect x="600.0" y="126.0" width="280.0" height="96.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="610.0" y="147.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Lógica Informática</text>
+<rect x="612.0" y="160.0" width="124.0" height="50.0" rx="7" fill="#9aa5b1"/>
+<rect x="617.0" y="160.0" width="119.0" height="50.0" rx="7" fill="#fff"/>
+<rect x="612.0" y="160.0" width="124.0" height="50.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="626.0" y="180.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">su contenido</text>
+<text x="626.0" y="197.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">lo que escribes</text>
+<rect x="744.0" y="160.0" width="124.0" height="50.0" rx="7" fill="#1d3a5f"/>
+<rect x="749.0" y="160.0" width="119.0" height="50.0" rx="7" fill="#fff"/>
+<rect x="744.0" y="160.0" width="124.0" height="50.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="758.0" y="180.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">su copia del</text>
+<text x="758.0" y="197.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">sistema</text>
+<rect x="600.0" y="238.0" width="280.0" height="96.0" rx="7" fill="#fff"/>
+<rect x="600.0" y="238.0" width="280.0" height="96.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="610.0" y="259.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Tu códice</text>
+<rect x="612.0" y="272.0" width="124.0" height="50.0" rx="7" fill="#9aa5b1"/>
+<rect x="617.0" y="272.0" width="119.0" height="50.0" rx="7" fill="#fff"/>
+<rect x="612.0" y="272.0" width="124.0" height="50.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="626.0" y="292.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">su contenido</text>
+<text x="626.0" y="309.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">lo que escribes</text>
+<rect x="744.0" y="272.0" width="124.0" height="50.0" rx="7" fill="#1d3a5f"/>
+<rect x="749.0" y="272.0" width="119.0" height="50.0" rx="7" fill="#fff"/>
+<rect x="744.0" y="272.0" width="124.0" height="50.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="758.0" y="292.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">su copia del</text>
+<text x="758.0" y="309.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">sistema</text>
+<path d="M290.0,111.3 C450.0,111.3 470.0,73.5 600.0,73.5" fill="none" stroke="#1d3a5f" stroke-width="2" marker-end="url(#pddb22d)"/>
+<path d="M290.0,126.0 C450.0,126.0 470.0,185.5 600.0,185.5" fill="none" stroke="#1d3a5f" stroke-width="2" marker-end="url(#pddb22d)"/>
+<path d="M290.0,140.8 C450.0,140.8 470.0,297.5 600.0,297.5" fill="none" stroke="#1d3a5f" stroke-width="2" marker-end="url(#pddb22d)"/>
+<text x="445.0" y="116.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="12" fill="#1d3a5f" font-weight="normal" font-style="normal" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">actualizar_sistema.jl</text>
+<text x="445.0" y="132.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1d3a5f" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">«Poner al día el sistema»</text>
+<path d="M600.0,326.3 C470.0,326.3 209.0,330.0 209.0,217.5" fill="none" stroke="#a593d6" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#p618043)"/>
+<text x="430.0" y="330.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="12" fill="#a593d6" font-weight="normal" font-style="normal" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">devolver_al_sistema.jl</text>
+<text x="430.0" y="346.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#a593d6" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">un arreglo hecho trabajando en un códice</text>
+<rect x="20.0" y="366.0" width="860.0" height="65.5" rx="7" fill="#c9a227"/>
+<rect x="25.0" y="366.0" width="855.0" height="65.5" rx="7" fill="#fff"/>
+<rect x="20.0" y="366.0" width="860.0" height="65.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="34.0" y="386.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El Scriptorium</text>
+<text x="34.0" y="404.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">tu lista de códices (<tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" font-style="normal">~/.libros-vivos/</tspan>): los crea, los abre y pone al día el sistema de cada uno.</text>
+<text x="34.0" y="419.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Si un fichero del sistema cambió en los dos sitios, deja la versión nueva al lado (<tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" font-style="normal">*.sistema-nuevo</tspan>) para decidir a mano.</text>
+</svg>

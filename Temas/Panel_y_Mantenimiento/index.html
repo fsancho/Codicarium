@@ -27,6 +27,8 @@ Cada pieza tiene su **estado**: *al día*, *desfasada* (algo de lo que depende h
 
 El botón **⟳ Poner al día** de la página Estado rehace lo desfasado, en orden: primero lo que otras piezas necesitan (las secciones del mapa antes que los cursos, las librerías antes que los resultados de los bloques). Lo que necesita un modelo de lenguaje no lo hace salvo que se marque: lo lista aparte. Lo que solo puede hacer el autor (guardar en el repositorio, publicar), lo dice.
 
+![Figura [fig-cascada-libreria]: Lo que se rehace si cambia una librería, dibujado con las dependencias de `herramientas/panel/piezas.json`: cada pieza, en la columna de su camino más largo desde la librería y con el color de su capa. «⟳ Poner al día» lo rehace en ese orden, de izquierda a derecha.](img/si_cambias_libreria.svg)
+
 Lo mismo, sin abrir el panel, con una orden:
 
 ~~~~none

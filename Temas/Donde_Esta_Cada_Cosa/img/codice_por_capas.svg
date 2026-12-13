@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="El códice por capas">
+<!-- El códice por capas. Generado por herramientas/libro/diagramas/diagramas.jl: no editar a mano. -->
+<defs><marker id="pddb22d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker><marker id="pddb22di" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker>
+<marker id="p618043" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a593d6"/></marker><marker id="p618043i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a593d6"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="25.0" y="10.0" width="160.0" height="44.0" rx="22.0" fill="#9aa5b1"/>
+<text x="105.0" y="29.1" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">Lo escribe</text>
+<text x="105.0" y="44.6" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">el autor</text>
+<rect x="255.0" y="10.0" width="160.0" height="44.0" rx="22.0" fill="#7fa7c9"/>
+<text x="335.0" y="29.1" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">Se deriva</text>
+<text x="335.0" y="44.6" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">solo</text>
+<rect x="485.0" y="10.0" width="160.0" height="44.0" rx="22.0" fill="#a593d6"/>
+<text x="565.0" y="29.1" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">Lo propone</text>
+<text x="565.0" y="44.6" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">un modelo</text>
+<rect x="715.0" y="10.0" width="160.0" height="44.0" rx="22.0" fill="#7cb88a"/>
+<text x="795.0" y="36.9" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">Se publica</text>
+<path d="M189.0,32.0 L251.0,32.0" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#pddb22d)"/>
+<text x="220.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#1d3a5f" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">⟳ Poner al día</text>
+<path d="M419.0,32.0 L481.0,32.0" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#pddb22d)"/>
+<text x="450.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#1d3a5f" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">propone</text>
+<path d="M649.0,32.0 L711.0,32.0" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#pddb22d)"/>
+<text x="680.0" y="50.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#1d3a5f" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Publicar</text>
+<rect x="10.0" y="66.0" width="190.0" height="392.0" rx="10" fill="#9aa5b1" fill-opacity="0.1" stroke="#9aa5b1" stroke-opacity="0.55"/>
+<rect x="240.0" y="66.0" width="190.0" height="392.0" rx="10" fill="#7fa7c9" fill-opacity="0.1" stroke="#7fa7c9" stroke-opacity="0.55"/>
+<rect x="470.0" y="66.0" width="190.0" height="392.0" rx="10" fill="#a593d6" fill-opacity="0.1" stroke="#a593d6" stroke-opacity="0.55"/>
+<rect x="700.0" y="66.0" width="190.0" height="392.0" rx="10" fill="#7cb88a" fill-opacity="0.1" stroke="#7cb88a" stroke-opacity="0.55"/>
+<rect x="20.0" y="78.0" width="170.0" height="50.5" rx="7" fill="#9aa5b1"/>
+<rect x="25.0" y="78.0" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="20.0" y="78.0" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="34.0" y="99.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La configuración</text>
+<text x="34.0" y="116.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">libro.toml</text>
+<rect x="20.0" y="137.5" width="170.0" height="66.0" rx="7" fill="#9aa5b1"/>
+<rect x="25.0" y="137.5" width="165.0" height="66.0" rx="7" fill="#fff"/>
+<rect x="20.0" y="137.5" width="170.0" height="66.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="34.0" y="158.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Los capítulos</text>
+<text x="34.0" y="176.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Temas/&lt;Cap&gt;/index.html</text>
+<text x="34.0" y="191.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Temas/indice.json</text>
+<rect x="20.0" y="212.5" width="170.0" height="66.0" rx="7" fill="#9aa5b1"/>
+<rect x="25.0" y="212.5" width="165.0" height="66.0" rx="7" fill="#fff"/>
+<rect x="20.0" y="212.5" width="170.0" height="66.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="34.0" y="233.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El código</text>
+<text x="34.0" y="251.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Julia/Librerias/</text>
+<text x="34.0" y="266.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Julia/Practicas/</text>
+<rect x="20.0" y="287.5" width="170.0" height="81.5" rx="7" fill="#9aa5b1"/>
+<rect x="25.0" y="287.5" width="165.0" height="81.5" rx="7" fill="#fff"/>
+<rect x="20.0" y="287.5" width="170.0" height="81.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="34.0" y="308.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Mapa, itinerarios, cursos</text>
+<text x="34.0" y="326.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Mapa/conceptos.json</text>
+<text x="34.0" y="341.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Mapa/itinerarios.json</text>
+<text x="34.0" y="357.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Cursos/&lt;id&gt;/curso.json</text>
+<rect x="20.0" y="378.0" width="170.0" height="81.5" rx="7" fill="#9aa5b1"/>
+<rect x="25.0" y="378.0" width="165.0" height="81.5" rx="7" fill="#fff"/>
+<rect x="20.0" y="378.0" width="170.0" height="81.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="34.0" y="399.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Referencias e imágenes</text>
+<text x="34.0" y="416.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Bibliografia/</text>
+<text x="34.0" y="432.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">referencias.json</text>
+<text x="34.0" y="447.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">img/creditos.json</text>
+<rect x="250.0" y="78.0" width="170.0" height="50.5" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="78.0" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="250.0" y="78.0" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="99.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Resultados de los bloques</text>
+<text x="264.0" y="116.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">index.salidas.js</text>
+<rect x="250.0" y="137.5" width="170.0" height="50.5" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="137.5" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="250.0" y="137.5" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="158.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Secciones y anclas</text>
+<text x="264.0" y="176.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Mapa/secciones.json</text>
+<rect x="250.0" y="197.0" width="170.0" height="50.5" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="197.0" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="250.0" y="197.0" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="218.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La ayuda emergente</text>
+<text x="264.0" y="235.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">md/ayuda_julia.js</text>
+<rect x="250.0" y="256.5" width="170.0" height="50.5" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="256.5" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="250.0" y="256.5" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="277.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El índice del asistente</text>
+<text x="264.0" y="295.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">md/asistente_indice.js</text>
+<rect x="250.0" y="316.0" width="170.0" height="66.0" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="316.0" width="165.0" height="66.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="316.0" width="170.0" height="66.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="337.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Copias para las páginas</text>
+<text x="264.0" y="354.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Mapa/conceptos.js</text>
+<text x="264.0" y="370.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Cursos/cursos.js…</text>
+<rect x="250.0" y="391.0" width="170.0" height="50.5" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="391.0" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="250.0" y="391.0" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="412.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La ficha del códice</text>
+<text x="264.0" y="429.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">libro.json</text>
+<rect x="480.0" y="78.0" width="170.0" height="66.0" rx="7" fill="#a593d6"/>
+<rect x="485.0" y="78.0" width="165.0" height="66.0" rx="7" fill="#fff"/>
+<rect x="480.0" y="78.0" width="170.0" height="66.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="494.0" y="99.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Conceptos propuestos</text>
+<text x="494.0" y="116.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">herramientas/mapa/</text>
+<text x="494.0" y="132.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">  propuestas/</text>
+<rect x="480.0" y="153.0" width="170.0" height="66.0" rx="7" fill="#a593d6"/>
+<rect x="485.0" y="153.0" width="165.0" height="66.0" rx="7" fill="#fff"/>
+<rect x="480.0" y="153.0" width="170.0" height="66.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="494.0" y="174.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Preguntas</text>
+<text x="494.0" y="191.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">de autoevaluación</text>
+<text x="494.0" y="207.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">index.preguntas.js</text>
+<rect x="480.0" y="228.0" width="170.0" height="50.5" rx="7" fill="#a593d6"/>
+<rect x="485.0" y="228.0" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="480.0" y="228.0" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="494.0" y="249.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Resúmenes</text>
+<text x="494.0" y="266.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Mapa/resumenes.json</text>
+<rect x="480.0" y="287.5" width="170.0" height="50.5" rx="7" fill="#a593d6"/>
+<rect x="485.0" y="287.5" width="165.0" height="50.5" rx="7" fill="#fff"/>
+<rect x="480.0" y="287.5" width="170.0" height="50.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="494.0" y="308.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Textos de enlace</text>
+<text x="494.0" y="326.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Mapa/pegamentos.json</text>
+<rect x="710.0" y="78.0" width="170.0" height="66.0" rx="7" fill="#7cb88a"/>
+<rect x="715.0" y="78.0" width="165.0" height="66.0" rx="7" fill="#fff"/>
+<rect x="710.0" y="78.0" width="170.0" height="66.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="724.0" y="99.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El repositorio</text>
+<text x="724.0" y="116.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">todo lo que escribes,</text>
+<text x="724.0" y="132.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">en git (GitHub…)</text>
+<rect x="710.0" y="153.0" width="170.0" height="66.0" rx="7" fill="#7cb88a"/>
+<rect x="715.0" y="153.0" width="165.0" height="66.0" rx="7" fill="#fff"/>
+<rect x="710.0" y="153.0" width="170.0" height="66.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="724.0" y="174.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La web</text>
+<text x="724.0" y="191.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">publicar/ →</text>
+<text x="724.0" y="207.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">GitHub Pages</text>
+<rect x="710.0" y="228.0" width="170.0" height="81.5" rx="7" fill="#7cb88a"/>
+<rect x="715.0" y="228.0" width="165.0" height="81.5" rx="7" fill="#fff"/>
+<rect x="710.0" y="228.0" width="170.0" height="81.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="724.0" y="249.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El paquete de prácticas</text>
+<text x="724.0" y="266.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.0" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">descargas/</text>
+<text x="724.0" y="282.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">librerías, prácticas</text>
+<text x="724.0" y="297.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">y el servidor</text>
+<path d="M565.0,458.0 L565.0,476.0 Q565.0,486.0 555.0,486.0 L115.0,486.0 Q105.0,486.0 105.0,476.0 L105.0,458.0" fill="none" stroke="#a593d6" stroke-width="1.8" marker-end="url(#p618043)"/>
+<text x="335.0" y="502.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#a593d6" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Revisiones: el autor revisa y acepta (nada se publica sin revisar)</text>
+<rect x="10.0" y="512.0" width="600.0" height="118.0" rx="10" fill="#1d3a5f" fill-opacity="0.07" stroke="#1d3a5f" stroke-opacity="0.55"/>
+<text x="22.0" y="534.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="700" font-style="normal" text-anchor="start" letter-spacing="0.8">EL SISTEMA</text>
+<text x="22.0" y="551.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">viene de su repositorio y se pone al día desde allí (sistema.toml)</text>
+<text x="24.0" y="574.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">md/</text>
+<text x="152.0" y="574.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el estilo y los scripts de las páginas</text>
+<text x="24.0" y="591.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Julia/Servidor/</text>
+<text x="152.0" y="591.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el servidor que ejecuta los bloques</text>
+<text x="24.0" y="608.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">herramientas/</text>
+<text x="152.0" y="608.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el panel y las herramientas (y el motor del mapa, Mapa/mapa.js…)</text>
+<rect x="630.0" y="512.0" width="260.0" height="118.0" rx="10" fill="#c9a227" fill-opacity="0.1" stroke="#c9a227" stroke-opacity="0.55"/>
+<text x="642.0" y="534.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="700" font-style="normal" text-anchor="start" letter-spacing="0.8">DE CADA PERSONA</text>
+<text x="642.0" y="551.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">fuera de git: nunca se publica</text>
+<text x="644.0" y="574.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">llm.toml</text>
+<text x="772.0" y="574.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">tu modelo y su clave</text>
+<text x="644.0" y="591.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">~/.libros-vivos/</text>
+<text x="772.0" y="591.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">tus códices</text>
+<text x="644.0" y="608.0" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">mis_practicas/</text>
+<text x="772.0" y="608.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">lo del lector</text>
+</svg>

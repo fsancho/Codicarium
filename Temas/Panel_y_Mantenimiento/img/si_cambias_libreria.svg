@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 518" width="920" height="518" role="img" aria-label="Lo que se rehace si cambia una pieza">
+<!-- Lo que se rehace si cambia una pieza. Generado por herramientas/libro/diagramas/diagramas.jl: no editar a mano. -->
+<defs><marker id="p22629a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8796a5"/></marker><marker id="p22629ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8796a5"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="40.0" y="10.0" width="120.0" height="28.0" rx="14.0" fill="#1d3a5f"/>
+<text x="100.0" y="28.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#fff" font-weight="600" font-style="normal" text-anchor="middle">Cambias</text>
+<rect x="10.0" y="222.0" width="180.0" height="40.0" rx="7" fill="#9aa5b1"/>
+<rect x="15.0" y="222.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="10.0" y="222.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#1d3a5f" stroke-width="2.5"/>
+<text x="24.0" y="242.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Librerías de Julia</text>
+<rect x="280.0" y="10.0" width="120.0" height="28.0" rx="14.0" fill="#fff" stroke="#1d3a5f" stroke-width="1.5"/>
+<text x="340.0" y="28.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">Se rehace</text>
+<rect x="250.0" y="60.0" width="180.0" height="40.0" rx="7" fill="#a593d6"/>
+<rect x="255.0" y="60.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="60.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="80.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Usos de funciones y conceptos</text>
+<rect x="250.0" y="114.0" width="180.0" height="40.0" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="114.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="114.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="134.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Ayuda emergente</text>
+<rect x="250.0" y="168.0" width="180.0" height="40.0" rx="7" fill="#9aa5b1"/>
+<rect x="255.0" y="168.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="168.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="188.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Prácticas y proyectos</text>
+<rect x="250.0" y="222.0" width="180.0" height="40.0" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="222.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="222.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="242.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Resultados de los bloques</text>
+<rect x="250.0" y="276.0" width="180.0" height="40.0" rx="7" fill="#7fa7c9"/>
+<rect x="255.0" y="276.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="276.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="296.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Modelos entrenados</text>
+<rect x="250.0" y="330.0" width="180.0" height="40.0" rx="7" fill="#a593d6"/>
+<rect x="255.0" y="330.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="330.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="350.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Preguntas de autoevaluación</text>
+<rect x="250.0" y="384.0" width="180.0" height="40.0" rx="7" fill="#a593d6"/>
+<rect x="255.0" y="384.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="250.0" y="384.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="264.0" y="404.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Respuestas grabadas</text>
+<rect x="520.0" y="10.0" width="120.0" height="28.0" rx="14.0" fill="#fff" stroke="#1d3a5f" stroke-width="1.5"/>
+<text x="580.0" y="28.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">Y después</text>
+<rect x="490.0" y="195.0" width="180.0" height="40.0" rx="7" fill="#7fa7c9"/>
+<rect x="495.0" y="195.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="490.0" y="195.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="504.0" y="215.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Índice del asistente</text>
+<rect x="490.0" y="249.0" width="180.0" height="40.0" rx="7" fill="#7cb88a"/>
+<rect x="495.0" y="249.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="490.0" y="249.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="504.0" y="269.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Paquete de prácticas</text>
+<rect x="760.0" y="10.0" width="120.0" height="28.0" rx="14.0" fill="#fff" stroke="#1d3a5f" stroke-width="1.5"/>
+<text x="820.0" y="28.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">Y al final</text>
+<rect x="730.0" y="222.0" width="180.0" height="40.0" rx="7" fill="#7cb88a"/>
+<rect x="735.0" y="222.0" width="175.0" height="40.0" rx="7" fill="#fff"/>
+<rect x="730.0" y="222.0" width="180.0" height="40.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="744.0" y="242.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La web</text>
+<path d="M190.0,242.0 C230.0,242.0 210.0,188.0 250.0,188.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M190.0,242.0 C230.0,242.0 210.0,242.0 250.0,242.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M190.0,242.0 C230.0,242.0 210.0,134.0 250.0,134.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M190.0,242.0 C230.0,242.0 210.0,296.0 250.0,296.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,134.0 C470.0,134.0 450.0,215.0 490.0,215.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,80.0 C470.0,80.0 450.0,215.0 490.0,215.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M190.0,242.0 C230.0,242.0 210.0,350.0 250.0,350.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M190.0,242.0 C230.0,242.0 210.0,80.0 250.0,80.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M190.0,242.0 C230.0,242.0 210.0,404.0 250.0,404.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,242.0 C470.0,242.0 690.0,242.0 730.0,242.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,134.0 C470.0,134.0 690.0,242.0 730.0,242.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M670.0,215.0 C710.0,215.0 690.0,242.0 730.0,242.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,350.0 C470.0,350.0 690.0,242.0 730.0,242.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M190.0,242.0 C230.0,242.0 450.0,269.0 490.0,269.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,188.0 C470.0,188.0 450.0,269.0 490.0,269.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,296.0 C470.0,296.0 450.0,269.0 490.0,269.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<path d="M430.0,404.0 C470.0,404.0 450.0,269.0 490.0,269.0" fill="none" stroke="#8796a5" stroke-width="1.4" marker-end="url(#p22629a)"/>
+<rect x="10" y="482" width="14" height="12" rx="3" fill="#9aa5b1"/>
+<text x="30.0" y="492.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">lo escribe el autor</text>
+<rect x="159.7" y="482" width="14" height="12" rx="3" fill="#7fa7c9"/>
+<text x="179.7" y="492.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">se deriva solo</text>
+<rect x="277.9" y="482" width="14" height="12" rx="3" fill="#a593d6"/>
+<text x="297.9" y="492.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">lo propone un modelo (solo si se marca)</text>
+<rect x="553.5999999999999" y="482" width="14" height="12" rx="3" fill="#7cb88a"/>
+<text x="573.6" y="492.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">se publica</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" role="img" aria-label="Dónde se ejecuta cada bloque">
+<!-- Dónde se ejecuta cada bloque. Generado por herramientas/libro/diagramas/diagramas.jl: no editar a mano. -->
+<defs><marker id="pddb22d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker><marker id="pddb22di" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker>
+<marker id="p263bdd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fa7c9"/></marker><marker id="p263bddi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fa7c9"/></marker>
+<marker id="pb5735a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker><marker id="pb5735ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="10.0" y="10.0" width="545.0" height="430.0" rx="10" fill="#b8c2cc" fill-opacity="0.1" stroke="#b8c2cc" stroke-opacity="0.55"/>
+<text x="22.0" y="32.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="700" font-style="normal" text-anchor="start" letter-spacing="0.8">TU NAVEGADOR</text>
+<text x="22.0" y="49.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">la página, en la web del códice o en tu ordenador</text>
+<rect x="575.0" y="10.0" width="315.0" height="430.0" rx="10" fill="#c9a227" fill-opacity="0.09" stroke="#c9a227" stroke-opacity="0.55"/>
+<text x="587.0" y="32.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#1d3a5f" font-weight="700" font-style="normal" text-anchor="start" letter-spacing="0.8">TU ORDENADOR</text>
+<text x="587.0" y="49.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">lo que arrancas tú</text>
+<rect x="40.0" y="64.0" width="228.0" height="236.0" rx="7" fill="#9aa5b1"/>
+<rect x="45.0" y="64.0" width="223.0" height="236.0" rx="7" fill="#fff"/>
+<rect x="40.0" y="64.0" width="228.0" height="236.0" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="54.0" y="85.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La página del capítulo</text>
+<text x="54.0" y="103.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">(markdeep + markdeep-plus)</text>
+<rect x="56.0" y="128.0" width="196.0" height="34.0" rx="17.0" fill="#fff" stroke="#1d3a5f" stroke-width="1.5"/>
+<text x="154.0" y="149.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">~~~~ Julia live</text>
+<rect x="56.0" y="188.0" width="196.0" height="34.0" rx="17.0" fill="#fff" stroke="#1d3a5f" stroke-width="1.5"/>
+<text x="154.0" y="209.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">~~~~ Python live</text>
+<rect x="56.0" y="248.0" width="196.0" height="34.0" rx="17.0" fill="#fff" stroke="#1d3a5f" stroke-width="1.5"/>
+<text x="154.0" y="269.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="middle">~~~~ JS live</text>
+<rect x="330.0" y="168.0" width="208.0" height="83.5" rx="7" fill="#b8c2cc"/>
+<rect x="335.0" y="168.0" width="203.0" height="83.5" rx="7" fill="#fff"/>
+<rect x="330.0" y="168.0" width="208.0" height="83.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="344.0" y="189.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Pyodide</text>
+<text x="344.0" y="207.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Python compilado a</text>
+<text x="344.0" y="223.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">WebAssembly; los paquetes,</text>
+<text x="344.0" y="239.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">la primera vez, de internet</text>
+<rect x="330.0" y="276.0" width="208.0" height="67.5" rx="7" fill="#b8c2cc"/>
+<rect x="335.0" y="276.0" width="203.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="330.0" y="276.0" width="208.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="344.0" y="297.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El propio navegador</text>
+<text x="344.0" y="315.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">JavaScript: no descarga nada;</text>
+<text x="344.0" y="331.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el lienzo vivo, three.js</text>
+<rect x="40.0" y="360.0" width="498.0" height="51.5" rx="7" fill="#7fa7c9"/>
+<rect x="45.0" y="360.0" width="493.0" height="51.5" rx="7" fill="#fff"/>
+<rect x="40.0" y="360.0" width="498.0" height="51.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="54.0" y="381.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Los resultados guardados</text>
+<text x="54.0" y="399.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">Temas/&lt;Capítulo&gt;/index.salidas.js</tspan>: lo que dio cada bloque al preparar la página</text>
+<rect x="593.0" y="70.0" width="280.0" height="99.5" rx="7" fill="#1d3a5f"/>
+<rect x="598.0" y="70.0" width="275.0" height="99.5" rx="7" fill="#fff"/>
+<rect x="593.0" y="70.0" width="280.0" height="99.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="607.0" y="91.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El servidor del códice</text>
+<text x="607.0" y="109.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">Julia, en el primer puerto libre</text>
+<text x="607.0" y="125.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">entre el 8100 y el 8119;</text>
+<text x="607.0" y="141.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">una sesión por página;</text>
+<text x="607.0" y="157.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">arrancar.bat</tspan> · <tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">sh arrancar.sh</tspan></text>
+<rect x="593.0" y="236.0" width="200.0" height="83.5" rx="7" fill="#c9a227"/>
+<rect x="598.0" y="236.0" width="195.0" height="83.5" rx="7" fill="#fff"/>
+<rect x="593.0" y="236.0" width="200.0" height="83.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="607.0" y="257.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">Tu modelo</text>
+<text x="607.0" y="275.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">llm.toml</tspan> (opcional):</text>
+<text x="607.0" y="291.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">«¿Por qué falla?»</text>
+<text x="607.0" y="307.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">y el asistente</text>
+<rect x="593.0" y="350.0" width="280.0" height="67.5" rx="7" fill="#7cb88a"/>
+<rect x="598.0" y="350.0" width="275.0" height="67.5" rx="7" fill="#fff"/>
+<rect x="593.0" y="350.0" width="280.0" height="67.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
+<text x="607.0" y="371.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">El paquete de prácticas</text>
+<text x="607.0" y="389.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">el servidor, las librerías, las</text>
+<text x="607.0" y="405.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">prácticas y los datos</text>
+<path d="M252.0,145.0 L593.0,111.8" fill="none" stroke="#1d3a5f" stroke-width="2" marker-end="url(#pddb22d)"/>
+<text x="422.5" y="121.4" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1d3a5f" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">si está en marcha</text>
+<path d="M56.0,145.0 L34.0,145.0 Q24.0,145.0 24.0,155.0 L24.0,330.0 Q24.0,340.0 34.0,340.0 L44.9,340.0 Q54.9,340.0 54.9,350.0 L54.9,360.0" fill="none" stroke="#7fa7c9" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#p263bdd)"/>
+<text x="60.0" y="336.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#7fa7c9" font-weight="normal" font-style="italic" text-anchor="start">si no, el resultado guardado</text>
+<path d="M252.0,205.0 L330.0,197.2" fill="none" stroke="#1d3a5f" stroke-width="2" marker-end="url(#pddb22d)"/>
+<path d="M252.0,265.0 L290.0,265.0 Q300.0,265.0 300.0,275.0 L300.0,293.0 Q300.0,303.0 310.0,303.0 L330.0,303.0" fill="none" stroke="#1d3a5f" stroke-width="2" marker-end="url(#pddb22d)"/>
+<path d="M693.0,236.0 L693.8,169.5" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<text x="700.0" y="222.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="start">lo usa</text>
+<path d="M845.0,350.0 L845.0,169.5" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
+<text x="846.0" y="300.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" fill="#5b6b7b" font-weight="normal" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">lo trae</text>
+</svg>

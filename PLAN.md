@@ -651,6 +651,12 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       de ejemplo del códice de IA (md/asistente.js: ahora salen de los conceptos del propio códice); navegador.mjs, si
       el elemento queda fuera de la ventana, se desplaza hasta él en vez de agrandarla (la página se recolocaba y la
       captura salía corrida); capturas.jl, `CAPTURAS_REUSAR=1` para probar acciones con servidor y panel ya en marcha.
+- [x] (13-12-2026) Diagramas en el tutorial: diez, de flujos y conexiones (el códice por capas; las formas de
+      recorrerlo; dónde se ejecuta cada bloque; los lenguajes juntos; el sistema y los códices; del texto al mapa; el
+      ciclo de lo que propone un modelo; lo que se rehace si cambia una librería; del ordenador a la web; cómo se
+      conectan los códices de una biblioteca). SVG que genera `herramientas/libro/diagramas/diagramas.jl` (propia de
+      este códice; las piezas, en svg.jl), con los colores de las capas de la página Estado; el de las dependencias,
+      dibujado con los datos de herramientas/panel/piezas.json. Sirven también para presentar el sistema (JuliaCon).
 
 ## 8. El sistema en varios idiomas (propuesta, 13-12-2026; sin decidir)
 
