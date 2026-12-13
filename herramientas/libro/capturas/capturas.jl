@@ -18,6 +18,10 @@
 # IA, si está al lado de este repositorio (../InteligenciaArtificial), o si no el de ejemplo de la copia. Su puerto, el
 # primero libre entre el 8090 y el 8099. Lo arranca solo si se pide una captura suya, y lo cierra al acabar.
 #
+# Para probar una acción nueva sin arrancar cada vez el servidor y el panel: arrancarlos a mano en el 8117 y el 8217
+# (con las mismas variables de entorno de arrancar(), abajo) y ejecutar esto con CAPTURAS_REUSAR=1. Para recortar
+# algo que se mueve al cambiar lo de encima (un bloque que ejecuta antes los anteriores), marcoDentro de ayudas.js.
+#
 # Ojo: el repositorio es PÚBLICO. Antes de guardar una captura nueva, mírala: ni rutas de tu ordenador, ni
 # direcciones, ni claves.
 #
@@ -47,6 +51,20 @@ const CAPTURAS = [
     "panel_imagenes"     => ("Referencias_e_Imagenes", :panel,    "/imagenes", 1200, 3200),
     "panel_estado"       => ("Panel_y_Mantenimiento",  :panel,    "/", 1200, 3200),
     "panel_publicar"     => ("Publicar",               :panel,    "/publicar", 1200, 3200),
+    "mapa_itinerario"    => ("Leer_un_Codice",         :servidor, "/Mapa/index.html#c=librerias_y_practicas.mediana", 1200, 700),
+    "asistente"          => ("Leer_un_Codice",         :servidor, "/Temas/Mapa_de_Conceptos/index.html", 1200, 800),
+    "empieza"            => ("Ejecutar_el_Codigo",     :servidor, "/Julia/empieza.html", 1100, 800),
+    "lienzo_3d"          => ("Ejecutar_el_Codigo",      :servidor, "/Temas/Codigo_Ejecutable/index.html", 1100, 1400),
+    "atractor"           => ("Codigo_Ejecutable",      :servidor, "/Temas/Codigo_Ejecutable/index.html", 1100, 1400),
+    "panel_itinerarios"  => ("Mapa_de_Conceptos",      :panel,    "/itinerarios", 1200, 800),
+    "panel_revisiones"   => ("Modelos_de_Lenguaje",    :panel,    "/revisiones", 1200, 800),
+    "panel_modelos"      => ("Modelos_de_Lenguaje",    :panel,    "/configuracion", 1200, 3200),
+    "panel_tareas"       => ("Panel_y_Mantenimiento",  :panel,    "/tareas", 1200, 800),
+    "panel_guardar"      => ("Publicar",               :panel,    "/publicar", 1200, 3200),
+    "scriptorium_nuevo"  => ("Crear_un_Codice",        :scriptorium, "/", 1000, 1400),
+    "scriptorium_mantenimiento" => ("Crear_un_Codice", :scriptorium, "/todos", 1200, 900),
+    "scriptorium_portal" => ("Biblioteca_de_Codices",  :scriptorium, "/comun", 1200, 900),
+    "portal"             => ("Biblioteca_de_Codices",  :servidor, "/portal/web/index.html", 1200, 800),
 ]
 
 using Sockets, JSON
@@ -64,6 +82,8 @@ function esperar_a(url; segundos = 240)
 end
 
 function arrancar()
+    # CAPTURAS_REUSAR=1: el servidor y el panel ya están en marcha en sus puertos (para probar acciones una a una)
+    get(ENV, "CAPTURAS_REUSAR", "") == "1" && return Base.Process[]
     for p in (SERVIDOR, PANEL)
         libre(p) || error("El puerto $p está ocupado: cierra lo que lo use (o cambia SERVIDOR y PANEL en capturas.jl)")
     end

@@ -641,6 +641,16 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       sin modelo de lenguaje, y una acción de JavaScript por captura con pruebas/navegador.mjs, que gana `--alto`).
       En el registro de créditos, como capturas propias. La del Scriptorium, hecha el 13-12-2026 (de uno APARTE,
       con un registro temporal y solo el códice de IA). Pendiente: alguna del asistente (necesita un modelo).
+- [x] (13-12-2026) El tutorial, más visual y con enlaces: 14 capturas más (el itinerario en el mapa y «Pregunta al
+      libro» sin modelo; «Empieza aquí» y un lienzo en 3D; el formulario de un códice nuevo y la pestaña Mantenimiento
+      del Scriptorium; el atractor con deslizadores; las páginas Itinerarios, Configuración [modelos], Revisiones,
+      Tareas y «Guardar en el repositorio» del panel; el portal y la pestaña «Portal y referencias»), y unos 95 enlaces
+      a las herramientas externas que nombra (Julia, VS Code, git, GitHub, markdeep, Pyodide, three.js, los paquetes
+      de Python, Crossref…: la primera mención de cada una en cada capítulo). Se descartaron las capturas que repetían
+      lo que el capítulo ya muestra en vivo. Arreglos al hacerlo: el asistente tenía escritas a fuego las preguntas
+      de ejemplo del códice de IA (md/asistente.js: ahora salen de los conceptos del propio códice); navegador.mjs, si
+      el elemento queda fuera de la ventana, se desplaza hasta él en vez de agrandarla (la página se recolocaba y la
+      captura salía corrida); capturas.jl, `CAPTURAS_REUSAR=1` para probar acciones con servidor y panel ya en marcha.
 
 ## 8. El sistema en varios idiomas (propuesta, 13-12-2026; sin decidir)
 

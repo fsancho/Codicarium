@@ -3,16 +3,16 @@
 
 Aquí empieza la parte para el AUTOR. Un códice es una carpeta con sus capítulos, su código y unos pocos registros, más una copia del **sistema**: el estilo y los scripts de las páginas, el servidor que ejecuta los bloques, el motor del mapa, el panel y las herramientas que lo mantienen. Este capítulo cuenta cómo nace esa carpeta, qué hay en ella y cómo se mantiene al día el sistema que lleva dentro.
 
-Todo lo que forma un códice son **ficheros de texto plano**: los capítulos (markdeep, texto con unas pocas marcas), el código (`.jl`, `.py`, `.js`), los registros (JSON) y la configuración (TOML). Se leen y se cambian con cualquier editor, git guarda su historia línea a línea y nada depende de un programa concreto (qué es cada fichero: [Dónde está cada cosa](../Donde_Esta_Cada_Cosa/index.html)). Es el sistema el que, a partir de ellos, monta el códice como una unidad, y casi todo lo hace en el **navegador del lector**: al abrir una página, la convierte en el capítulo, con su formato, sus bloques numerados, sus fórmulas, sus notas y sus citas; dibuja el mapa, los itinerarios y los cursos a partir de sus registros; y ejecuta los bloques de Python y JavaScript. Solo los de Julia necesitan algo más: el servidor del códice, en el ordenador del lector. Lo demás lo derivan del texto, una vez, las herramientas del autor: los resultados guardados de los bloques, las secciones y sus anclas, la ayuda del código.
+Todo lo que forma un códice son **ficheros de texto plano**: los capítulos ([markdeep](https://casual-effects.com/markdeep/), texto con unas pocas marcas), el código (`.jl`, `.py`, `.js`), los registros ([JSON](https://www.json.org/json-es.html)) y la configuración ([TOML](https://toml.io/)). Se leen y se cambian con cualquier editor, [git](https://git-scm.com) guarda su historia línea a línea y nada depende de un programa concreto (qué es cada fichero: [Dónde está cada cosa](../Donde_Esta_Cada_Cosa/index.html)). Es el sistema el que, a partir de ellos, monta el códice como una unidad, y casi todo lo hace en el **navegador del lector**: al abrir una página, la convierte en el capítulo, con su formato, sus bloques numerados, sus fórmulas, sus notas y sus citas; dibuja el mapa, los itinerarios y los cursos a partir de sus registros; y ejecuta los bloques de [Python](https://www.python.org) y [JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript). Solo los de Julia necesitan algo más: el servidor del códice, en el ordenador del lector. Lo demás lo derivan del texto, una vez, las herramientas del autor: los resultados guardados de los bloques, las secciones y sus anclas, la ayuda del código.
 
 !!!note: Lo que necesitas
     * **[Julia](https://julialang.org)** 1.10 o posterior (para todo: las herramientas también están escritas en Julia) y 
-    * **git** (el historial del códice y su copia de seguridad; mejor con una cuenta en GitHub o similar). 
+    * **git** (el historial del códice y su copia de seguridad; mejor con una cuenta en [GitHub](https://github.com) o similar). 
 
     Recomendable,
-    * **VS Code**. 
-    * Opcionales: **Chrome** y **Node** (comprobar las anclas de las secciones, importar de LaTeX) y un 
-    * **Modelo de lenguaje** con una API compatible con la de OpenAI (lo que se propone y se revisa: [Los modelos de lenguaje](../Modelos_de_Lenguaje/index.html)).
+    * **[VS Code](https://code.visualstudio.com)**. 
+    * Opcionales: **[Chrome](https://www.google.com/chrome/)** y **[Node](https://nodejs.org)** (comprobar las anclas de las secciones, importar de [LaTeX](https://www.latex-project.org)) y un 
+    * **Modelo de lenguaje** con una API compatible con la de [OpenAI](https://platform.openai.com/docs/api-reference) (lo que se propone y se revisa: [Los modelos de lenguaje](../Modelos_de_Lenguaje/index.html)).
 
 ## El Scriptorium
 
@@ -38,7 +38,11 @@ Arriba, el Scriptorium tiene cuatro pestañas.
 
 Estas dos últimas pestañas sirven, sobre todo, a quien cuida de una biblioteca de códices: las veremos en [Una biblioteca de códices](../Biblioteca_de_Codices/index.html).
 
+![Figura [fig-mantenimiento]: La pestaña Mantenimiento del Scriptorium: arriba, el estado de cada códice de la lista (aquí, solo el de IA); debajo, lo que se puede hacer con los marcados, uno tras otro.](img/scriptorium_mantenimiento.png)
+
 ## Un códice nuevo
+
+![Figura [fig-nuevo]: El formulario de «＋ Crear un códice nuevo», en el Scriptorium.](img/scriptorium_nuevo.png)
 
 El formulario de «＋ Crear un códice nuevo» pide el título, el subtítulo, los autores y la carpeta (todo se puede cambiar después, en la página «Configuración» del panel), y cómo empezar:
 

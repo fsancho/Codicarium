@@ -111,10 +111,10 @@ t = suma_hasta(100)
 t == 100 * 101 ÷ 2
 ~~~~
 
-Con `~~~~ Julia live interactivo`, las figuras de Plots se pueden girar y acercar (para 3D o figuras densas).
+Con `~~~~ Julia live interactivo`, las figuras de [Plots](https://docs.juliaplots.org) se pueden girar y acercar (para 3D o figuras densas).
 
-El lenguaje es la primera palabra de la valla. Los bloques de Python (`~~~~ Python live`, con Pyodide) y de
-JavaScript (`~~~~ JS live`) se ejecutan en el propio navegador, sin servidor y también en la web publicada; cada
+El lenguaje es la primera palabra de la valla. Los bloques de [Python](https://www.python.org) (`~~~~ Python live`, con [Pyodide](https://pyodide.org)) y de
+[JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript) (`~~~~ JS live`) se ejecutan en el propio navegador, sin servidor y también en la web publicada; cada
 lenguaje tiene su sesión:
 
 ~~~~ Python live
@@ -126,7 +126,7 @@ triangulares
 Array.from({length: 6}, (_, i) => (i + 1) * (i + 2) / 2)
 ~~~~
 
-Con `lienzo(ancho, alto)`, un bloque de JavaScript dibuja en vivo bajo sí mismo (animaciones, WebGL, el ratón):
+Con `lienzo(ancho, alto)`, un bloque de JavaScript dibuja en vivo bajo sí mismo (animaciones, [WebGL](https://developer.mozilla.org/es/docs/Web/API/WebGL_API), el ratón):
 
 ~~~~ JS live
 {   // (entre llaves: sus nombres son solo suyos; si no, otro bloque que redefina `g` recibiría este dibujo)
@@ -227,7 +227,7 @@ Con `data-sobre-imagen` ocupa el sitio de la imagen que la sigue, que hace de ca
 Las pestañas también pueden ir DENTRO de un bloque `!!!`, con su sangría, y llevar bloques ejecutables:
 
 !!!ejemplo:# Una suma, en dos lenguajes
-    El mismo cálculo en Python, para leerlo, y en Julia, para ejecutarlo:
+    El mismo cálculo en Python, para leerlo, y en [Julia](https://julialang.org), para ejecutarlo:
 
     :::tabs sincronizadas
        :::tab:Python

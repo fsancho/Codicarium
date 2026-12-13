@@ -71,7 +71,11 @@ node pruebas/navegador.mjs "http://127.0.0.1:8117/Temas/Librerias_y_Practicas/in
 
 La ventana mide 1300 × 3200 (casi toda la página cabe sin desplazarse); `--ancho=` y `--alto=` la cambian (un alto
 normal, p. ej. `--alto=700`, para las páginas que ocupan la ventana, como el mapa). Las capturas que se quedan en el
-códice de ejemplo (las figuras del tutorial) no se sacan a mano: `herramientas/libro/capturas/capturas.jl`.
+códice de ejemplo (las figuras del tutorial) no se sacan a mano: `herramientas/libro/capturas/capturas.jl`
+(`CAPTURAS_REUSAR=1` usa un servidor en el 8117 y un panel en el 8217 ya arrancados: para probar una acción nueva
+sin esperar a que arranquen cada vez). Con `--elemento`, si el elemento queda fuera de la ventana, navegador.mjs se
+desplaza hasta él: capturar más allá de la ventana la agranda, y las páginas que se recolocan al cambiar de tamaño
+saldrían corridas.
 
 Lo que conviene saber del DOM:
 

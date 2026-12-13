@@ -12,7 +12,7 @@ Todo es opcional: un códice sin modelo funciona entero; solo hay más trabajo a
 
 ## La configuración
 
-Cada persona usa SU modelo, y lo configura en su fichero **`llm.toml`**: la dirección del servicio, la clave y el modelo. Vale cualquier servicio con la API de OpenAI: [Ollama](https://ollama.com) en el propio ordenador (gratis y sin clave), el servidor de modelos de una universidad o una empresa, o un servicio comercial. El fichero tiene **perfiles**, uno por servicio, y dice cuál se usa:
+Cada persona usa SU modelo, y lo configura en su fichero **`llm.toml`**: la dirección del servicio, la clave y el modelo. Vale cualquier servicio con la API de [OpenAI](https://platform.openai.com/docs/api-reference): [Ollama](https://ollama.com) en el propio ordenador (gratis y sin clave), el servidor de modelos de una universidad o una empresa, o un servicio comercial. El fichero tiene **perfiles**, uno por servicio, y dice cuál se usa:
 
 ~~~~none
 perfil = "ollama_local"
@@ -26,11 +26,13 @@ tiempo_limite = 300
 ~~~~
 
 !!!att: La clave es tuya
-    `llm.toml` no va nunca a git, ni a la web, ni al paquete de prácticas: el sistema lo deja fuera, y no lo muestra (la página Configuración del panel dice si la clave está puesta y cuántos caracteres tiene, nunca cuál es).
+    `llm.toml` no va nunca a [git](https://git-scm.com), ni a la web, ni al paquete de prácticas: el sistema lo deja fuera, y no lo muestra (la página Configuración del panel dice si la clave está puesta y cuántos caracteres tiene, nunca cuál es).
 
 El autor lo edita en la página **Configuración** del panel; el lector, en la página «Configurar el modelo de lenguaje» del servidor del códice, que enlaza el asistente. Hay una plantilla, `llm.toml.ejemplo`, en la raíz del códice.
 
 En `libro.toml`, la sección `[modelos]` puede elegir un modelo distinto para cada tarea (`generar`, `juez`, `pegamento`, `asistente`); vacío, el del `llm.toml`. Y `[asistente]` dice cómo se presenta el códice al modelo del asistente.
+
+![Figura [fig-modelos]: La sección `[modelos]` de `libro.toml`, en la página Configuración del panel: vacías, todas las tareas usan el modelo del `llm.toml`.](img/panel_modelos.png)
 
 ## Lo que propone
 
@@ -60,6 +62,8 @@ Las tareas con un modelo están en el panel como las demás, marcadas «(LLM)».
 ## Revisar
 
 La página **Revisiones** del panel junta en una cola todo lo que espera al autor, de todos los registros: conceptos propuestos, preguntas, resúmenes, textos de enlace, y también las referencias y las imágenes sin revisar. Para cada elemento: leerlo, «**✓ Revisado**», «**Quitar**» (si se puede) o «**Editar →**», que abre su editor de siempre en ese elemento. Se puede deshacer lo último.
+
+![Figura [fig-revisiones]: La página Revisiones del panel: lo que espera al autor, por tipos (en este códice, nada).](img/panel_revisiones.png)
 
 !!!note:Qué mirar
     1. En los conceptos, sobre todo los requisitos. 

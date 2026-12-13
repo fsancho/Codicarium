@@ -9,7 +9,7 @@ Para cumplirlas sin esfuerzo, el códice lleva dos registros, el de las REFERENC
 
 ## La bibliografía
 
-Las referencias del códice están en un registro, `Bibliografia/referencias.json`, en CSL-JSON (el formato de Zotero y de muchos gestores de referencias). Cada entrada tiene su **clave** (apellido y año: `graham1994`), con la que se cita, sus datos y, si se quiere, una **nota** que dice qué aporta (la que sale en «Para saber más»):
+Las referencias del códice están en un registro, `Bibliografia/referencias.json`, en [CSL-JSON](https://citationstyles.org) (el formato de [Zotero](https://www.zotero.org) y de muchos gestores de referencias). Cada entrada tiene su **clave** (apellido y año: `graham1994`), con la que se cita, sus datos y, si se quiere, una **nota** que dice qué aporta (la que sale en «Para saber más»):
 
 ~~~~none
 {
@@ -27,12 +27,12 @@ Las referencias del códice están en un registro, `Bibliografia/referencias.jso
 }
 ~~~~
 
-Las notas pueden ser distintas en cada capítulo (`notas_por_capitulo`), y una referencia puede llevar, además de su DOI, ISBN o arXiv, la dirección de una versión de **acceso abierto** (`url_abierta`), a la que llevan sus enlaces.
+Las notas pueden ser distintas en cada capítulo (`notas_por_capitulo`), y una referencia puede llevar, además de su [DOI](https://www.doi.org), ISBN o [arXiv](https://arxiv.org), la dirección de una versión de **acceso abierto** (`url_abierta`), a la que llevan sus enlaces.
 
 ### La página Referencias del panel
 
 * **＋ Nueva referencia**, a mano, o **Pegar BibTeX**: el que dan Google Scholar, DBLP, arXiv o las editoriales, que   se convierte solo (y propone la clave).
-* **Completar desde el DOI**: rellena desde Crossref los datos que falten.
+* **Completar desde el DOI**: rellena desde [Crossref](https://www.crossref.org) los datos que falten.
 * **✎ Editar** una entrada y, al revisarla, **✓ Revisada**, con una nota de revisión si hace falta.
 * De cada referencia, dónde se usa: qué capítulos la citan o la recomiendan.
 
@@ -48,7 +48,7 @@ Al guardar, el panel valida el registro (claves repetidas o mal formadas, citas 
 |---|---|
 | DOI | Crossref |
 | arXiv | arXiv |
-| ISBN | OpenLibrary |
+| ISBN | [OpenLibrary](https://openlibrary.org) |
 | nada de eso | Crossref (artículos) u OpenLibrary (libros), por su título y su primer autor; si no, Semantic Scholar |
 
 Y compara el título, el año y los autores: el resultado es «coincide», «discrepancias» o «no encontrada», con lo que encontró, y sugerencias (el DOI que falta, un PDF abierto). Comprueba también que sus enlaces responden. Es una ayuda: lo que decide es la revisión del autor, que marca «revisada». Las de este códice, por ejemplo, salen con «discrepancias» porque OpenLibrary solo da el primer autor: se comprueba a mano, y se marcan revisadas.
@@ -78,7 +78,7 @@ Cada imagen del códice está en el registro de créditos, `img/creditos.json`, 
 ~~~~
 
 * El **origen**: propia, ajena con licencia libre, ajena, desconocido. Si es ajena, su **autor**, su **fuente** y su **licencia**.
-* La **acción**: mantener, atribuir, sustituir, rehacerla con Julia, redibujarla, buscar una libre en Wikimedia Commons…
+* La **acción**: mantener, atribuir, sustituir, rehacerla con [Julia](https://julialang.org), redibujarla, buscar una libre en Wikimedia Commons…
 * **Dónde se usa** y su contexto, que pone solo el inventario.
 
 ![Figura [fig-imagenes]: La página Imágenes del panel: la ficha de créditos de una imagen, con su miniatura, dónde se usa y sus datos, que se guardan como revisados.](img/panel_imagenes.png)

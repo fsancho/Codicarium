@@ -1,13 +1,15 @@
 <meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # El código ejecutable
 
-En un códice, el código no es una imagen del código: **se ejecuta en la propia página**. El lector pulsa «Ejecutar», ve el resultado, cambia lo que quiera y lo vuelve a ejecutar. Este capítulo cuenta, para quien escribe un códice, todo lo que puede hacer un bloque ejecutable: sus modos, sus lenguajes (Julia, Python y JavaScript, por el momento) y dónde se ejecuta cada uno, qué ve el lector sin instalar nada, cómo se dibuja en vivo (también en 3D, con three.js) y cómo trabajan juntos varios lenguajes en una misma página. Cada cosa, con su ejemplo: todos los bloques de este capítulo se pueden ejecutar.
+En un códice, el código no es una imagen del código: **se ejecuta en la propia página**. El lector pulsa «Ejecutar», ve el resultado, cambia lo que quiera y lo vuelve a ejecutar. Este capítulo cuenta, para quien escribe un códice, todo lo que puede hacer un bloque ejecutable: sus modos, sus lenguajes ([Julia](https://julialang.org), [Python](https://www.python.org) y [JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript), por el momento) y dónde se ejecuta cada uno, qué ve el lector sin instalar nada, cómo se dibuja en vivo (también en 3D, con three.js) y cómo trabajan juntos varios lenguajes en una misma página. Cada cosa, con su ejemplo: todos los bloques de este capítulo se pueden ejecutar.
 
 Cómo los usa el lector (los botones, el servidor, las prácticas) se cuenta en [Ejecutar el código](../Ejecutar_el_Codigo/index.html).
 
+![Figura [fig-atractor]: Una de las cosas que se pueden hacer: el atractor de Lorenz, que calcula Julia y dibuja JavaScript en 3D, con dos deslizadores que piden a Julia una trayectoria nueva a cada cambio (en [El atractor, con deslizadores](#de_javascript_y_python_julia/el_atractor_con_deslizadores)).](img/atractor.png)
+
 ## Un bloque ejecutable
 
-Un bloque ejecutable es un bloque de código de markdeep con la palabra `live` en su valla, detrás del lenguaje:
+Un bloque ejecutable es un bloque de código de [markdeep](https://casual-effects.com/markdeep/) con la palabra `live` en su valla, detrás del lenguaje:
 
 ~~~~none
 ```Julia live
@@ -19,7 +21,7 @@ size(trayectoria)
 
 (con cuatro virgulillas, `~~~~ Julia live`, o con tres comillas invertidas, como aquí). La página le pone debajo los botones **Ejecutar**, **Editar** y **Reiniciar**, y un espacio para su salida: lo que escribe, su **valor** (el de su última expresión, salvo si acaba en `;`) y sus figuras.
 
-Los bloques de una página **comparten sesión**, en orden, como las celdas de un cuaderno de Jupyter: lo que define uno lo usan los siguientes. Si el lector ejecuta un bloque sin haber ejecutado los anteriores, la página los ejecuta antes (los de su mismo lenguaje: cada lenguaje tiene su propia sesión). Este define una función…
+Los bloques de una página **comparten sesión**, en orden, como las celdas de un cuaderno de [Jupyter](https://jupyter.org): lo que define uno lo usan los siguientes. Si el lector ejecuta un bloque sin haber ejecutado los anteriores, la página los ejecuta antes (los de su mismo lenguaje: cada lenguaje tiene su propia sesión). Este define una función…
 
 ~~~~ Julia live
 "El máximo común divisor de a y b, por el algoritmo de Euclides."
@@ -41,7 +43,7 @@ end
 
 ### Sin actualización en cascada
 
-Compartir la sesión no es lo mismo que estar enlazados. Si el lector cambia un bloque y lo vuelve a ejecutar, **los siguientes no se actualizan solos**: es lo que pasa en un cuaderno de Jupyter, y no en uno reactivo como Pluto, donde cada cambio rehace lo que depende de él. Los bloques siguientes que ya se habían ejecutado conservan su salida, que puede haber quedado desfasada. La página la apaga, lo avisa y, bajo el bloque que se ha vuelto a ejecutar, ofrece «▶ Ejecutarlos», que los vuelve a ejecutar en orden. Avisa de los de su mismo lenguaje y, si el bloque ha compartido algo en la pizarra (lo veremos en [Los lenguajes juntos](#los_lenguajes_juntos)), de los de todos.
+Compartir la sesión no es lo mismo que estar enlazados. Si el lector cambia un bloque y lo vuelve a ejecutar, **los siguientes no se actualizan solos**: es lo que pasa en un cuaderno de Jupyter, y no en uno reactivo como [Pluto](https://plutojl.org), donde cada cambio rehace lo que depende de él. Los bloques siguientes que ya se habían ejecutado conservan su salida, que puede haber quedado desfasada. La página la apaga, lo avisa y, bajo el bloque que se ha vuelto a ejecutar, ofrece «▶ Ejecutarlos», que los vuelve a ejecutar en orden. Avisa de los de su mismo lenguaje y, si el bloque ha compartido algo en la pizarra (lo veremos en [Los lenguajes juntos](#los_lenguajes_juntos)), de los de todos.
 
 Pruébalo con estos dos bloques: ejecuta el segundo (la página ejecuta antes el primero); luego edita el primero, pon `paso = 5` y ejecútalo. La salida del segundo se queda como estaba, apagada y con su aviso, hasta que lo vuelves a
 ejecutar.
@@ -66,7 +68,7 @@ La valla puede llevar, detrás de `live`, el MODO del bloque ^[También funciona
 |---|---|---|
 | `Julia live` | normal | el bloque entero; se ve lo que escribe y el valor final |
 | `Julia live repl` | consola | expresión a expresión, cada una con su resultado, como en la consola de Julia (`julia>`) |
-| `Julia live interactivo` | figuras interactivas | las figuras de Plots se pueden girar y acercar (con plotly) |
+| `Julia live interactivo` | figuras interactivas | las figuras de [Plots](https://docs.juliaplots.org) se pueden girar y acercar (con [plotly](https://plotly.com/javascript/)) |
 
 El modo consola sirve para enseñar paso a paso: cada expresión con su resultado, y un error no detiene las demás:
 
@@ -121,7 +123,7 @@ tiradas = rand(1:6, 1000)
 
 ### Python
 
-Python se ejecuta en el navegador del lector con Pyodide, Python compilado a WebAssembly: no hace falta instalar nada, y funciona también en la web publicada. Es como un cuaderno de Jupyter: el valor de la última expresión (su `repr`; un `;` lo calla), lo que escribe `print`, las figuras de matplotlib que quedan abiertas (sin `plt.show()`) y `await` en el primer nivel. La primera vez tarda unos segundos (descarga Python y los paquetes); después, nada.
+Python se ejecuta en el navegador del lector con Pyodide, Python compilado a [WebAssembly](https://webassembly.org): no hace falta instalar nada, y funciona también en la web publicada. Es como un cuaderno de Jupyter: el valor de la última expresión (su `repr`; un `;` lo calla), lo que escribe `print`, las figuras de [matplotlib](https://matplotlib.org) que quedan abiertas (sin `plt.show()`) y `await` en el primer nivel. La primera vez tarda unos segundos (descarga Python y los paquetes); después, nada.
 
 ~~~~ Python live
 import numpy as np
@@ -135,7 +137,7 @@ plt.legend()
 f"{len(x)} puntos"
 ~~~~
 
-Los **paquetes** se cargan solos al importarlos: los que trae Pyodide (numpy, pandas, scipy, scikit-learn, statsmodels, networkx, matplotlib…) y los de PyPI escritos solo en Python. Las librerías del códice (`[codigo.python] librerias`) se importan sin más, `import x`. No funcionan los paquetes con código nativo sin versión para WebAssembly: PyTorch, TensorFlow, numba, cvxpy, … (es posible que en el futuro se construya una solución adicional que trabaja con servidor propio, como con Julia).
+Los **paquetes** se cargan solos al importarlos: los que trae Pyodide ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [statsmodels](https://www.statsmodels.org), [networkx](https://networkx.org), matplotlib…) y los de [PyPI](https://pypi.org) escritos solo en Python. Las librerías del códice (`[codigo.python] librerias`) se importan sin más, `import x`. No funcionan los paquetes con código nativo sin versión para WebAssembly: [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), [numba](https://numba.pydata.org), [cvxpy](https://www.cvxpy.org), … (es posible que en el futuro se construya una solución adicional que trabaja con servidor propio, como con Julia).
 
 ### JavaScript
 
@@ -227,7 +229,7 @@ Algunos criterios para que un bloque funcione bien en todas partes:
 
 ## El lienzo vivo
 
-Con `lienzo(ancho, alto)`, un bloque de JavaScript pone bajo sí mismo un **lienzo vivo**: lo que dibuja en él se ve al momento, así que puede animar (con `requestAnimationFrame` o `setInterval`), atender al ratón y al teclado, y dibujar en 3D con WebGL. Es un `OffscreenCanvas` enlazado a un `canvas` de la página. Cada bloque tiene uno; al volver a ejecutarlo, sus animaciones anteriores se paran.
+Con `lienzo(ancho, alto)`, un bloque de JavaScript pone bajo sí mismo un **lienzo vivo**: lo que dibuja en él se ve al momento, así que puede animar (con `requestAnimationFrame` o `setInterval`), atender al ratón y al teclado, y dibujar en 3D con [WebGL](https://developer.mozilla.org/es/docs/Web/API/WebGL_API). Es un `OffscreenCanvas` enlazado a un `canvas` de la página. Cada bloque tiene uno; al volver a ejecutarlo, sus animaciones anteriores se paran.
 
 !!!warn: Cada lienzo, con sus propios nombres
     Los bloques de JavaScript de una página comparten sus nombres, como las celdas de un cuaderno. Una animación o un evento siguen vivos cuando su bloque ya ha acabado, y buscan sus nombres cada vez que se ejecutan. Si otro bloque vuelve a definir `g` (o `c`, o `paso`…), la animación del primero dibujaría en el lienzo del segundo: los dos dibujos se mezclarían. Por eso los bloques de esta sección van **entre llaves**, `{ … }`: lo que declaran dentro con `const`, `let` o `function` es solo suyo. Lo que tenga que quedar para los bloques siguientes, fuera de las llaves. Los de three.js no lo necesitan: su código ya va dentro de una función, la del `.then(…)`.

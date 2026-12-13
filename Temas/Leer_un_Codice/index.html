@@ -65,17 +65,17 @@ Cuando algo se puede contar de varias formas alternativas (por ejemplo, usando v
 
 :::tabs sincronizadas
     :::tab:Julia
-        En Julia, la suma de los diez primeros números es `sum(1:10)`.
+        En [Julia](https://julialang.org), la suma de los diez primeros números es `sum(1:10)`.
     :::tab:Python
-        En Python, `sum(range(1, 11))`.
+        En [Python](https://www.python.org), `sum(range(1, 11))`.
     :::tab:JavaScript
-        En JavaScript, por ejemplo, `Array.from({length: 10}, (_, i) => i + 1).reduce((a, b) => a + b)`.
+        En [JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript), por ejemplo, `Array.from({length: 10}, (_, i) => i + 1).reduce((a, b) => a + b)`.
 
 Estas pestañas están **sincronizadas**, de esta forma, si muestran el lenguaje de programación de los ejemplos del texto, al elegir un lenguaje, se elige el mismo en las demás pestañas sincronizadas de la página, y el navegador lo recuerda en las demás páginas del códice. Basta con elegir tu lenguaje una vez. Lo puedes probar en [El código ejecutable](../Codigo_Ejecutable/index.html).
 
 ### Fórmulas, figuras y páginas incrustadas
 
-Las fórmulas se escriben en LaTeX y se dibujan en la página de forma _inline_: $\varphi = \frac{1 + \sqrt 5}{2}$, o en su propia línea: $$\varphi = \frac{1 + \sqrt 5}{2}$$
+Las fórmulas se escriben en [LaTeX](https://www.latex-project.org) y se dibujan en la página de forma _inline_: $\varphi = \frac{1 + \sqrt 5}{2}$, o en su propia línea: $$\varphi = \frac{1 + \sqrt 5}{2}$$
 
 Las figuras y las tablas llevan su leyenda, numerada como los bloques. Algunos capítulos traen además **páginas incrustadas** (un simulador, una aplicación): no se cargan hasta que se pulsa su botón, y mientras tanto ocupa su sitio una imagen.
 
@@ -90,7 +90,7 @@ Las citas se escriben en estilo autor-año, como «[@knuth1997]» o «{@graham19
 * **Fuentes**: las que se citan en el capítulo explícitamente;
 * **Para saber más**: lecturas recomendadas que no se citan, a veces con una nota sobre qué aporta cada una.
 
-Las referencias del códice están verificadas (contra Crossref, arXiv u OpenLibrary): cuando una tiene DOI o una versión de acceso abierto, el enlace lleva a ella.
+Las referencias del códice están verificadas (contra [Crossref](https://www.crossref.org), [arXiv](https://arxiv.org) u [OpenLibrary](https://openlibrary.org)): cuando una tiene [DOI](https://www.doi.org) o una versión de acceso abierto, el enlace lleva a ella.
 
 ## El mapa de conceptos
 
@@ -113,6 +113,8 @@ Un **itinerario** permite mostrar una trayectoria coherente pero alternativa par
 * **🕸 Ver como grafo** muestra solo sus conceptos, numerados en orden de estudio;
 * **🔗 Copiar enlace** lo comparte, y **💾 Guardar** lo guarda en «Mis itinerarios» (solo en tu navegador, no afecta al códice original).
 
+![Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.](img/mapa_itinerario.png)
+
 El **catálogo** del mapa puede contener itinerarios ya preparados por el autor, con su título y su descripción.
 
 Un **curso** es el recorrido de una asignatura por el códice: qué capítulos y secciones, en qué orden, agrupados como los organiza el profesor. Los cursos que usan el códice salen en su portada; mientras se navega por el libro desde un curso, la barra de arriba ofrece volver a él.
@@ -130,6 +132,8 @@ Cada explicación enlaza al principio de la sección, para repasarla. Lo que aci
 ## El asistente
 
 En todas las páginas puedes encontrar, abajo a la derecha, el botón **«Pregunta al libro»** (o Ctrl+K; en Mac, ⌘+K). Escribe una pregunta y el asistente busca en el códice lo que mejor la responde: conceptos, secciones, funciones de las librerías, ejercicios, cada resultado con su enlace. Si la pregunta pide un camino («qué necesito para…») y nombra un concepto, sale arriba un itinerario que te lleva a resolver tu duda.
+
+![Figura [fig-asistente]: «Pregunta al libro», sin modelo de lenguaje: lo que encuentra en el códice (los conceptos, las secciones donde se habla de ello), cada resultado con su enlace, y arriba «Copiar para un chat».](img/asistente.png)
 
 Esa búsqueda no necesita nada: ni servidor ni modelo de lenguaje, pero con un modelo configurado por el lector el asistente hace más:
 

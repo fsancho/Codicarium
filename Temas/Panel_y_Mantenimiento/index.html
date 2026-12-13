@@ -56,13 +56,15 @@ La barra de arriba lleva a las zonas de trabajo:
 * **Cursos**: los cursos del códice ([Cursos](../Cursos_de_un_Codice/index.html)).
 * **Publicar**: la lista previa, guardar en el repositorio y publicar ([Publicar](../Publicar/index.html)).
 * **Configuración**: `libro.toml` y tu `llm.toml`.
-* **Herramientas**: la lista de todas las **Tareas**, y los editores de cada registro: **Itinerarios**, **Autoevaluación**, **Referencias**, **Imágenes** y la **Migración desde LaTeX**, paso a paso. 
+* **Herramientas**: la lista de todas las **Tareas**, y los editores de cada registro: **Itinerarios**, **Autoevaluación**, **Referencias**, **Imágenes** y la **Migración desde [LaTeX](https://www.latex-project.org)**, paso a paso. 
 * **Ayuda**: los primeros pasos, la presentación, este tutorial y «Acerca de» (la versión del sistema del códice y sus licencias). 
 * **Ver**: arranca el servidor del códice y lo abre como lo vería el lector, con los bloques en marcha.
 
 ## Las tareas
 
 Todo lo que el panel puede EJECUTAR es una lista CERRADA de tareas, declarada en `herramientas/panel/tareas.json`: cada una con su título, cuándo hace falta, cuánto tarda, sus parámetros (una página, una casilla, un texto) y el programa que lanza. El panel la valida al arrancar y no ejecuta órdenes libres: un botón no puede hacer nada que no esté en la lista. La página **Tareas** las enseña todas, agrupadas, con su documentación.
+
+![Figura [fig-tareas]: La página Tareas del panel: arriba, las páginas con bloques ejecutables y el estado de sus salidas; debajo, cada tarea en su tarjeta, por grupos.](img/panel_tareas.png)
 
 Las piezas, igual, en `herramientas/panel/piezas.json`: cada una con su columna, de qué depende, qué tarea la rehace y cómo se calcula su estado.
 
@@ -71,11 +73,11 @@ Un códice puede AÑADIR las suyas sin tocar el sistema:
 * sus tareas, en `tareas_libro.json`, y sus piezas, en `piezas_libro.json` (con el mismo identificador que una del sistema, le cambia los campos; con uno nuevo, se añade);
 * sus herramientas propias, las que solo tienen sentido para él, en `herramientas/libro/`, que no viaja a los demás códices.
 
-Las herramientas del sistema están escritas en Julia, con una base común, y se ejecutan con el entorno del sistema: `julia --project=Julia/Servidor herramientas/<carpeta>/<herramienta>.jl`. Sus órdenes, en `herramientas/README.md`.
+Las herramientas del sistema están escritas en [Julia](https://julialang.org), con una base común, y se ejecutan con el entorno del sistema: `julia --project=Julia/Servidor herramientas/<carpeta>/<herramienta>.jl`. Sus órdenes, en `herramientas/README.md`.
 
 ## Guardar y copias
 
-La copia de seguridad de un códice es **git**: su historial, en un repositorio remoto (GitHub o similar). 
+La copia de seguridad de un códice es **[git](https://git-scm.com)**: su historial, en un repositorio remoto ([GitHub](https://github.com) o similar). 
 
 En el panel, la página Publicar tiene el paso **Guardar en el repositorio**: qué ficheros entran, un mensaje que dice qué se ha cambiado y por qué, y el botón que hace el commit y lo sube. Dice también si hay commits por subir o, si se trabaja en dos ordenadores, por traer.
 

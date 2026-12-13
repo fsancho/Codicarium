@@ -62,12 +62,17 @@ else console.log(JSON.stringify(r.result?.value, null, 1));
 if (op.foto) {
   let clip;
   if (op.elemento) {
-    const z = (await cmd('Runtime.evaluate', { returnByValue: true, expression:
-      `(() => { const e = document.querySelector(${JSON.stringify(op.elemento)}); if (!e) return null; const b = e.getBoundingClientRect(); return [b.x, b.y + scrollY, b.width, b.height]; })()` })).result.value;
+    // (si el elemento no cabe en lo que se ve de la ventana, se desplaza hasta él: capturar más allá de la ventana la
+    // agranda, y las páginas que se recolocan al cambiar de tamaño —markdeep, las notas al margen— lo moverían)
+    const z = (await cmd('Runtime.evaluate', { returnByValue: true, awaitPromise: true, expression:
+      `(async () => { const e = document.querySelector(${JSON.stringify(op.elemento)}); if (!e) return null;
+         let b = e.getBoundingClientRect();
+         if (b.top < 0 || b.bottom > innerHeight) { scrollTo(0, Math.max(0, b.top + scrollY - 20)); await new Promise(r => setTimeout(r, 400)); b = e.getBoundingClientRect(); }
+         return [b.x, b.y + scrollY, b.width, b.height, b.bottom <= innerHeight + 10]; })()` })).result.value;
     if (!z) console.log('AVISO: no hay ningún', op.elemento, '(captura de la ventana)');
-    else clip = { x: Math.max(0, z[0] - 10), y: Math.max(0, z[1] - 10), width: z[2] + 20, height: Math.min(z[3] + 20, 3000), scale: 1 };
+    else clip = { x: Math.max(0, z[0] - 10), y: Math.max(0, z[1] - 10), width: z[2] + 20, height: Math.min(z[3] + 20, 3000), scale: 1, cabe: z[4] };
   }
-  const s = await cmd('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!clip, ...(clip ? { clip } : {}) });
+  const s = await cmd('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!clip && !clip.cabe, ...(clip ? { clip: {x: clip.x, y: clip.y, width: clip.width, height: clip.height, scale: 1} } : {}) });
   writeFileSync(op.foto, Buffer.from(s.data, 'base64'));
   console.log('captura:', op.foto);
 }

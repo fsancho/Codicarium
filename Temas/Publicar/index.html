@@ -15,9 +15,11 @@ El primer paso de la página es ver si supera una **lista previa**: que todo est
 
 ## Guardar en el repositorio
 
-Lo que se publica es lo que está en git. El segundo paso guarda el códice en su repositorio: enseña qué ficheros entran, pide un mensaje (qué se ha cambiado y por qué), y hace el commit y lo sube, tras comprobar que ningún fichero lleva un secreto. (Los detalles, en [El panel y el mantenimiento](../Panel_y_Mantenimiento/index.html#guardar_y_copias).)
+Lo que se publica es lo que está en [git](https://git-scm.com). El segundo paso guarda el códice en su repositorio: enseña qué ficheros entran, pide un mensaje (qué se ha cambiado y por qué), y hace el commit y lo sube, tras comprobar que ningún fichero lleva un secreto. (Los detalles, en [El panel y el mantenimiento](../Panel_y_Mantenimiento/index.html#guardar_y_copias).)
 
-La primera vez, el repositorio del códice hay que conectarlo con uno en GitHub (o similar): se crea allí, vacío, y después `git remote add origin <dirección>` y `git push -u origin main`.
+![Figura [fig-guardar]: «Guardar en el repositorio», en la página Publicar del panel: la rama, lo que falta por guardar, subir o traer, el aviso si hay piezas desfasadas y el mensaje del commit.](img/panel_guardar.png)
+
+La primera vez, el repositorio del códice hay que conectarlo con uno en [GitHub](https://github.com) (o similar): se crea allí, vacío, y después `git remote add origin <dirección>` y `git push -u origin main`.
 
 ## La web
 
@@ -25,7 +27,7 @@ El tercer paso prepara la carpeta **`publicar/`**: copia SOLO lo que está en gi
 
 Después, dos caminos:
 
-* **GitHub Pages**, con un botón: la web se sube a la rama `gh-pages` del repositorio del códice y queda en   `https://<usuario>.github.io/<repositorio>/`. La primera vez hay que activar Pages en el repositorio (Settings → Pages → «Deploy from a branch» → `gh-pages`), y el panel lo dice con el enlace. Si el repositorio del códice es   privado, la web puede ir a OTRO, público y solo para ella (`[web] publicar_en`).
+* **[GitHub Pages](https://pages.github.com)**, con un botón: la web se sube a la rama `gh-pages` del repositorio del códice y queda en   `https://<usuario>.github.io/<repositorio>/`. La primera vez hay que activar Pages en el repositorio (Settings → Pages → «Deploy from a branch» → `gh-pages`), y el panel lo dice con el enlace. Si el repositorio del códice es   privado, la web puede ir a OTRO, público y solo para ella (`[web] publicar_en`).
 * **Otro servidor**: se sube el CONTENIDO de `publicar/` (o el zip que se puede pedir con él) a cualquier alojamiento web. Es una web estática: no necesita nada en el servidor.
 
 Lo mismo con órdenes:
@@ -35,7 +37,7 @@ julia --project=Julia/Servidor herramientas/publicacion/publicar.jl          (pr
 julia --project=Julia/Servidor herramientas/publicacion/github_pages.jl      (la prepara y la sube a GitHub Pages)
 ~~~~
 
-En la web publicada, los bloques de Python y de JavaScript funcionan como en el ordenador del autor; los de Julia enseñan sus resultados guardados, y se ejecutan cuando el lector arranca el servidor de su paquete de prácticas.
+En la web publicada, los bloques de [Python](https://www.python.org) y de [JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript) funcionan como en el ordenador del autor; los de [Julia](https://julialang.org) enseñan sus resultados guardados, y se ejecutan cuando el lector arranca el servidor de su paquete de prácticas.
 
 ## El paquete de prácticas
 

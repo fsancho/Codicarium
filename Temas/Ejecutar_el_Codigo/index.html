@@ -34,7 +34,7 @@ Si ejecutas un bloque sin haber ejecutado los anteriores, la página los ejecuta
 
 ![Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después, otra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a ejecutarlo.](img/cascada.png)
 
-Cada lenguaje tiene su propia sesión: los bloques de Julia no ven las variables de los de Python, ni al revés (aunque unn códice ofrece mecanismos para que se puedan pasar datos entre servidores de distintos lenguajes, como cuenta [El código ejecutable](../Codigo_Ejecutable/index.html)).
+Cada lenguaje tiene su propia sesión: los bloques de [Julia](https://julialang.org) no ven las variables de los de [Python](https://www.python.org), ni al revés (aunque unn códice ofrece mecanismos para que se puedan pasar datos entre servidores de distintos lenguajes, como cuenta [El código ejecutable](../Codigo_Ejecutable/index.html)).
 
 ### Los modos
 
@@ -50,7 +50,7 @@ Un bloque con una figura **interactiva** deja interactuar con ella, por ejemplo,
 
 ## Sin instalar nada
 
-Además de Julia, que es el lenguaje base sobre el que funciona todo el sistema, un códice admite el uso de bloques de **Python** y de **JavaScript**, que se ejecutan en el propio navegador: funcionan sin instalar nada, también
+Además de Julia, que es el lenguaje base sobre el que funciona todo el sistema, un códice admite el uso de bloques de **Python** y de **[JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript)**, que se ejecutan en el propio navegador: funcionan sin instalar nada, también
 en la web publicada del códice.
 
 :::tabs sincronizadas
@@ -69,9 +69,11 @@ en la web publicada del códice.
         [suma, n * (n + 1) / 2]
         ~~~~
 
-* **Python** funciona con [Pyodide](https://pyodide.org), Python compilado para el navegador. La primera vez que ejecutas un bloque, el navegador descarga Python y los paquetes que use (unos segundos, con conexión); después   quedan guardados. Valen los paquetes habituales (numpy, pandas, scipy, scikit-learn, matplotlib…) y los de PyPI escritos solo en Python, pero no los que tienen código compilado sin versión para el navegador (como PyTorch, TensorFlow, …).
+* **Python** funciona con [Pyodide](https://pyodide.org), Python compilado para el navegador. La primera vez que ejecutas un bloque, el navegador descarga Python y los paquetes que use (unos segundos, con conexión); después   quedan guardados. Valen los paquetes habituales ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [matplotlib](https://matplotlib.org)…) y los de [PyPI](https://pypi.org) escritos solo en Python, pero no los que tienen código compilado sin versión para el navegador (como [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), …).
 
 * **JavaScript** es el lenguaje del propio navegador: no descarga nada. Sus bloques pueden dibujar en un **lienzo vivo**, con animaciones, escenas en 3D y el ratón (hay ejemplos en [El código ejecutable](../Codigo_Ejecutable/index.html)).
+
+![Figura [fig-lienzo]: Un lienzo vivo, del capítulo [El código ejecutable](../Codigo_Ejecutable/index.html#el_lienzo_vivo/en_3d_con_threejs): una escena en 3D que gira sola y se mueve con el ratón, dibujada por un bloque de JavaScript en el navegador.](img/lienzo_3d.png)
 
 Los bloques de **Julia** necesitan, para ejecutarse, el servidor del códice (lo que sigue). Sin él, cada bloque muestra el **resultado guardado** al preparar la página: se ve qué hace, pero no se puede cambiar ni volver a ejecutar.
 
@@ -79,11 +81,13 @@ Los bloques de **Julia** necesitan, para ejecutarse, el servidor del códice (lo
 
 El servidor es un pequeño programa de Julia que se arranca en tu ordenador y ejecuta los bloques de Julia de las páginas. Para tenerlo:
 
-1. **Instala Julia** (con `juliaup`, el instalador oficial).
+1. **Instala Julia** (con [juliaup](https://github.com/JuliaLang/juliaup), el instalador oficial; las instrucciones, en [julialang.org/downloads](https://julialang.org/downloads/)).
 2. **Descarga el paquete de prácticas** del códice y descomprímelo donde quieras trabajar. Trae las librerías del códice, sus prácticas, sus datos y el servidor.
 3. **Arráncalo**: en Windows, doble clic en `arrancar.bat`, dentro de la carpeta del paquete; en macOS o Linux, `sh arrancar.sh` en una terminal, dentro de ella.
 
 Los detalles, paso a paso, los puedes encontrar en la página [Empieza aquí](../../Julia/empieza.html), en los recursos de la portada de los códices.
+
+![Figura [fig-empieza]: La página «Empieza aquí» de este códice: los cinco pasos para preparar el ordenador del lector, de instalar Julia a trabajar con las prácticas en VS Code.](img/empieza.png)
 
 La **primera vez**, el servidor instala los paquetes de Julia que usa el códice: necesita conexión y puede tardar varios minutos. Después, arrancar lleva menos de un minuto. Mientras su ventana esté abierta, los bloques de Julia de todas las páginas funcionan; para pararlo, se cierra la ventana (o `Ctrl+C` en ella).
 
@@ -120,7 +124,7 @@ Otros problemas frecuentes:
 
 ## Las prácticas
 
-Si un códice trae un paquete de prácticas, este paquete puede traer, además, los ficheros de PRÁCTICAS de cada capítulo (por ejemplo, en `Julia/Practicas/`, una carpeta por capítulo), para trabajar en tu ordenador con más calma que en la página. Están pensados para **VS Code** con la extensión de Julia:
+Si un códice trae un paquete de prácticas, este paquete puede traer, además, los ficheros de PRÁCTICAS de cada capítulo (por ejemplo, en `Julia/Practicas/`, una carpeta por capítulo), para trabajar en tu ordenador con más calma que en la página. Están pensados para **[VS Code](https://code.visualstudio.com)** con la [extensión de Julia](https://www.julia-vscode.org):
 
 1. Abre la carpeta del paquete entera (Archivo → Abrir carpeta): así VS Code usa el entorno del códice, con sus paquetes.
 2. Abre un fichero de prácticas. Cada trozo que empieza por `##` es una **celda**: ponte en ella y pulsa `Mayús+Intro` para ejecutarla. Las explicaciones van entre las celdas, como comentarios.

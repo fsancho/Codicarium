@@ -304,5 +304,257 @@
   ],
   "alt": "Figura [fig-referencias]: La página Referencias del panel, con las dos referencias de este códice. De cada una,\nlo que dice el registro frente a lo que encontró la verificación (en naranja, lo que no coincide), los enlaces para\ncomprobarla, dónde se usa y su nota de revisión.",
   "existe": true
+ },
+ "Temas/Biblioteca_de_Codices/img/portal.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Biblioteca_de_Codices/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas y las fichas de los códices, que se pueden filtrar por tema.](img/portal.png)"
+  ],
+  "alt": "Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas y las fichas de los códices, que se pueden filtrar por tema.",
+  "existe": true
+ },
+ "Temas/Biblioteca_de_Codices/img/scriptorium_portal.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Biblioteca_de_Codices/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar el portal, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.](img/scriptorium_portal.png)"
+  ],
+  "alt": "Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar el portal, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.",
+  "existe": true
+ },
+ "Temas/Codigo_Ejecutable/img/atractor.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Codigo_Ejecutable/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-atractor]: Una de las cosas que se pueden hacer: el atractor de Lorenz, que calcula Julia y dibuja JavaScript en 3D, con dos deslizadores que piden a Julia una trayectoria nueva a cada cambio (en [El atractor, con deslizadores](#de_javascript_y_python_julia/el_atractor_con_deslizadores)).](img/atractor.png)"
+  ],
+  "alt": "Figura [fig-atractor]: Una de las cosas que se pueden hacer: el atractor de Lorenz, que calcula Julia y dibuja JavaScript en 3D, con dos deslizadores que piden a Julia una trayectoria nueva a cada cambio (en [El atractor, con deslizadores](#de_javascript_y_python_julia/el_atractor_con_deslizadores)).",
+  "existe": true
+ },
+ "Temas/Crear_un_Codice/img/scriptorium_mantenimiento.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Crear_un_Codice/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-mantenimiento]: La pestaña Mantenimiento del Scriptorium: arriba, el estado de cada códice de la lista (aquí, solo el de IA); debajo, lo que se puede hacer con los marcados, uno tras otro.](img/scriptorium_mantenimiento.png)"
+  ],
+  "alt": "Figura [fig-mantenimiento]: La pestaña Mantenimiento del Scriptorium: arriba, el estado de cada códice de la lista (aquí, solo el de IA); debajo, lo que se puede hacer con los marcados, uno tras otro.",
+  "existe": true
+ },
+ "Temas/Crear_un_Codice/img/scriptorium_nuevo.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Crear_un_Codice/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-nuevo]: El formulario de «＋ Crear un códice nuevo», en el Scriptorium.](img/scriptorium_nuevo.png)"
+  ],
+  "alt": "Figura [fig-nuevo]: El formulario de «＋ Crear un códice nuevo», en el Scriptorium.",
+  "existe": true
+ },
+ "Temas/Ejecutar_el_Codigo/img/empieza.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejecutar_el_Codigo/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-empieza]: La página «Empieza aquí» de este códice: los cinco pasos para preparar el ordenador del lector, de instalar Julia a trabajar con las prácticas en VS Code.](img/empieza.png)"
+  ],
+  "alt": "Figura [fig-empieza]: La página «Empieza aquí» de este códice: los cinco pasos para preparar el ordenador del lector, de instalar Julia a trabajar con las prácticas en VS Code.",
+  "existe": true
+ },
+ "Temas/Ejecutar_el_Codigo/img/lienzo_3d.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejecutar_el_Codigo/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-lienzo]: Un lienzo vivo, del capítulo [El código ejecutable](../Codigo_Ejecutable/index.html#el_lienzo_vivo/en_3d_con_threejs): una escena en 3D que gira sola y se mueve con el ratón, dibujada por un bloque de JavaScript en el navegador.](img/lienzo_3d.png)"
+  ],
+  "alt": "Figura [fig-lienzo]: Un lienzo vivo, del capítulo [El código ejecutable](../Codigo_Ejecutable/index.html#el_lienzo_vivo/en_3d_con_threejs): una escena en 3D que gira sola y se mueve con el ratón, dibujada por un bloque de JavaScript en el navegador.",
+  "existe": true
+ },
+ "Temas/Leer_un_Codice/img/asistente.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-asistente]: «Pregunta al libro», sin modelo de lenguaje: lo que encuentra en el códice (los conceptos, las secciones donde se habla de ello), cada resultado con su enlace, y arriba «Copiar para un chat».](img/asistente.png)"
+  ],
+  "alt": "Figura [fig-asistente]: «Pregunta al libro», sin modelo de lenguaje: lo que encuentra en el códice (los conceptos, las secciones donde se habla de ello), cada resultado con su enlace, y arriba «Copiar para un chat».",
+  "existe": true
+ },
+ "Temas/Leer_un_Codice/img/mapa_itinerario.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.](img/mapa_itinerario.png)"
+  ],
+  "alt": "Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.",
+  "existe": true
+ },
+ "Temas/Mapa_de_Conceptos/img/panel_itinerarios.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Mapa_de_Conceptos/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-panel-itinerarios]: La página Itinerarios del panel, con el itinerario del catálogo de este códice: su título, sus objetivos, los enlaces a su curso y a su mapa, y su texto de enlace, que aún no se ha generado.](img/panel_itinerarios.png)"
+  ],
+  "alt": "Figura [fig-panel-itinerarios]: La página Itinerarios del panel, con el itinerario del catálogo de este códice: su título, sus objetivos, los enlaces a su curso y a su mapa, y su texto de enlace, que aún no se ha generado.",
+  "existe": true
+ },
+ "Temas/Modelos_de_Lenguaje/img/panel_modelos.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Modelos_de_Lenguaje/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-modelos]: La sección `[modelos]` de `libro.toml`, en la página Configuración del panel: vacías, todas las tareas usan el modelo del `llm.toml`.](img/panel_modelos.png)"
+  ],
+  "alt": "Figura [fig-modelos]: La sección `[modelos]` de `libro.toml`, en la página Configuración del panel: vacías, todas las tareas usan el modelo del `llm.toml`.",
+  "existe": true
+ },
+ "Temas/Modelos_de_Lenguaje/img/panel_revisiones.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Modelos_de_Lenguaje/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-revisiones]: La página Revisiones del panel: lo que espera al autor, por tipos (en este códice, nada).](img/panel_revisiones.png)"
+  ],
+  "alt": "Figura [fig-revisiones]: La página Revisiones del panel: lo que espera al autor, por tipos (en este códice, nada).",
+  "existe": true
+ },
+ "Temas/Panel_y_Mantenimiento/img/panel_tareas.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Panel_y_Mantenimiento/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-tareas]: La página Tareas del panel: arriba, las páginas con bloques ejecutables y el estado de sus salidas; debajo, cada tarea en su tarjeta, por grupos.](img/panel_tareas.png)"
+  ],
+  "alt": "Figura [fig-tareas]: La página Tareas del panel: arriba, las páginas con bloques ejecutables y el estado de sus salidas; debajo, cada tarea en su tarjeta, por grupos.",
+  "existe": true
+ },
+ "Temas/Publicar/img/panel_guardar.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publicar/index.html"
+  ],
+  "contexto": [
+   "![Figura [fig-guardar]: «Guardar en el repositorio», en la página Publicar del panel: la rama, lo que falta por guardar, subir o traer, el aviso si hay piezas desfasadas y el mensaje del commit.](img/panel_guardar.png)"
+  ],
+  "alt": "Figura [fig-guardar]: «Guardar en el repositorio», en la página Publicar del panel: la rama, lo que falta por guardar, subir o traer, el aviso si hay piezas desfasadas y el mensaje del commit.",
+  "existe": true
  }
 }
