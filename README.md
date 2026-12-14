@@ -23,7 +23,7 @@ reciben todos los códices que lo usan.
 | El SISTEMA (lo que se propaga a los códices) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
 | Las convenciones de un códice hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
 | Las herramientas y sus órdenes | [`herramientas/README.md`](herramientas/README.md) |
-| El tutorial para otros autores | `herramientas/tutorial/index.html` |
+| El tutorial para otros autores | el códice de ejemplo de este repositorio (`Temas/`), publicado en `[portal] tutorial` de `sistema.toml` |
 | Un LIBRO DE EJEMPLO, para probar el sistema aquí mismo | `libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`, `Mapa/*.json`… (su guía: [`LEEME.md`](LEEME.md)) |
 | Los documentos de diseño | [`diseno/`](diseno/) |
 | Lo pendiente | [`PLAN.md`](PLAN.md) |

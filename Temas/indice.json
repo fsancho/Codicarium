@@ -80,6 +80,12 @@
      "titulo": "Publicar",
      "descripcion": "La web estática del códice, el paquete de prácticas para los lectores y el portal",
      "numerado": true
+    },
+    {
+     "carpeta": "Idiomas",
+     "titulo": "Idiomas",
+     "descripcion": "El idioma del códice y el del autor; escribir en inglés (los nombres de los bloques y de la API); los modelos en el idioma del códice; traducir el sistema",
+     "numerado": true
     }
    ]
   },

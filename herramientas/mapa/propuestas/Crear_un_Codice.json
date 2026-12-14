@@ -1,0 +1,99 @@
+{
+ "pagina": "Crear_un_Codice/index.html",
+ "unidad": "crear_un_codice",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Crear un códice",
+   "huella": "09203d064306",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "crear_un_codice.sistema",
+    "crear_un_codice.texto_plano",
+    "crear_un_codice.montaje_en_el_navegador"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_scriptorium": {
+   "titulo": "El Scriptorium",
+   "huella": "35c10822fad6",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "crear_un_codice.scriptorium",
+    "crear_un_codice.pestana_mantenimiento",
+    "crear_un_codice.panel"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "un_c%C3%B3dice_nuevo": {
+   "titulo": "Un códice nuevo",
+   "huella": "8e09dd72a80d",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "crear_un_codice.codice_nuevo",
+    "crear_un_codice.estructura_de_la_carpeta"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_configuraci%C3%B3n": {
+   "titulo": "La configuración",
+   "huella": "a45179d80a02",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "crear_un_codice.libro_toml",
+    "crear_un_codice.aplicar_la_configuracion"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_configuraci%C3%B3n/un_aspecto_propio": {
+   "titulo": "Un aspecto propio",
+   "huella": "04fe29871b2d",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "crear_un_codice.aspecto_propio"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "sistema_y_contenido": {
+   "titulo": "Sistema y contenido",
+   "huella": "dce39613eef1",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "crear_un_codice.sistema_y_contenido",
+    "crear_un_codice.personalizar_sin_tocar_el_sistema",
+    "crear_un_codice.actualizar_sistema",
+    "crear_un_codice.devolver_al_sistema"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "servidores_acompa%C3%B1antes": {
+   "titulo": "Servidores acompañantes",
+   "huella": "7de06a2471a9",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "crear_un_codice.servidor_acompanante"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

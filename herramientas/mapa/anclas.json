@@ -673,6 +673,38 @@
    "ancla": "referencias"
   }
  ],
+ "Idiomas/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Idiomas",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "El idioma del códice",
+   "ancla": "el_idioma_del_c%C3%B3dice"
+  },
+  {
+   "nivel": 2,
+   "texto": "Escribir en el idioma del códice",
+   "ancla": "escribir_en_el_idioma_del_c%C3%B3dice"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los modelos de lenguaje, en el idioma del códice",
+   "ancla": "los_modelos_de_lenguaje_en_el_idioma_del_c%C3%B3dice"
+  },
+  {
+   "nivel": 2,
+   "texto": "El idioma del autor",
+   "ancla": "el_idioma_del_autor"
+  },
+  {
+   "nivel": 2,
+   "texto": "Traducir el sistema",
+   "ancla": "traducir_el_sistema"
+  }
+ ],
  "Biblioteca_de_Codices/index.html": [
   {
    "nivel": 1,

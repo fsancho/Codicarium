@@ -9,7 +9,7 @@
  },
  "edicion": "2026",
  "web": "https://codicarium.eu/tutorial/",
- "generado": "2026-12-13",
+ "generado": "2026-12-14",
  "idioma": "es",
  "portal": {
   "area": [],
@@ -17,8 +17,8 @@
   "portada": ""
  },
  "cifras": {
-  "capitulos": 15,
-  "conceptos": 3,
+  "capitulos": 16,
+  "conceptos": 200,
   "bloques_ejecutables": 42,
   "practicas": 1,
   "imagenes": 41
@@ -139,10 +139,18 @@
    "descripcion": "La web estática del códice, el paquete de prácticas para los lectores y el portal"
   },
   {
+   "id": "idiomas",
+   "titulo": "Idiomas",
+   "bloque": "parte_ii_par",
+   "numero": "13",
+   "pagina": "Temas/Idiomas/index.html",
+   "descripcion": "El idioma del códice y el del autor; escribir en inglés (los nombres de los bloques y de la API); los modelos en el idioma del códice; traducir el sistema"
+  },
+  {
    "id": "biblioteca_de_codices",
    "titulo": "Una biblioteca de códices",
    "bloque": "parte_iii_pa",
-   "numero": "13",
+   "numero": "14",
    "pagina": "Temas/Biblioteca_de_Codices/index.html",
    "descripcion": "El portal que reúne códices (fichas, conceptos comunes, Index rerum) y cómo se monta uno propio"
   },

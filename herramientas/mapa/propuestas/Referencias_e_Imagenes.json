@@ -1,0 +1,106 @@
+{
+ "pagina": "Referencias_e_Imagenes/index.html",
+ "unidad": "referencias_e_imagenes",
+ "secciones": {
+  "la_bibliograf%C3%ADa": {
+   "titulo": "La bibliografía",
+   "huella": "a57e0b8f14d9",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "referencias_e_imagenes.registro_de_referencias",
+    "referencias_e_imagenes.clave_de_referencia",
+    "referencias_e_imagenes.nota_de_referencia",
+    "referencias_e_imagenes.version_de_acceso_abierto"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_bibliograf%C3%ADa/la_p%C3%A1gina_referencias_del_panel": {
+   "titulo": "La página Referencias del panel",
+   "huella": "4ce234f27365",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "referencias_e_imagenes.pagina_referencias_del_panel"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_bibliograf%C3%ADa/verificar": {
+   "titulo": "Verificar",
+   "huella": "3a9ef5f6f50f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "referencias_e_imagenes.verificar_referencias",
+    "referencias_e_imagenes.referencia_de_memoria"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_bibliograf%C3%ADa/las_referencias_en_el_mapa": {
+   "titulo": "Las referencias en el mapa",
+   "huella": "44d88c6575cc",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "referencias_e_imagenes.fuentes_de_un_concepto"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_im%C3%A1genes": {
+   "titulo": "Las imágenes",
+   "huella": "0b9a2f0b362c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "referencias_e_imagenes.registro_de_creditos"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_im%C3%A1genes/c%C3%B3mo_entra_una_imagen": {
+   "titulo": "Cómo entra una imagen",
+   "huella": "646168d26d8d",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "referencias_e_imagenes.boton_de_imagen",
+    "referencias_e_imagenes.inventario_de_imagenes",
+    "referencias_e_imagenes.clasificar_imagenes"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_im%C3%A1genes/los_cr%C3%A9ditos_visibles": {
+   "titulo": "Los créditos visibles",
+   "huella": "fdce8cc24089",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "referencias_e_imagenes.creditos_visibles"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_im%C3%A1genes/mejor_figuras_propias": {
+   "titulo": "Mejor, figuras propias",
+   "huella": "fbfe9776cbae",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

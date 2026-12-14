@@ -41,6 +41,273 @@
    "definidos": [],
    "conceptos": [],
    "apariciones": []
+  },
+  "un_bloque_ejecutable": {
+   "titulo": "Un bloque ejecutable",
+   "huella": "55c3d86dab2f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "un_bloque_ejecutable/sin_actualizaci%C3%B3n_en_cascada": {
+   "titulo": "Sin actualización en cascada",
+   "huella": "f1ef5a8c475a",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "un_bloque_ejecutable/los_modos": {
+   "titulo": "Los modos",
+   "huella": "8fd701c5067c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.modo_repl",
+    "julia_y_javascript.modo_interactivo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes": {
+   "titulo": "Los lenguajes",
+   "huella": "eab7f6dab100",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.lenguaje_y_ejecutor"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes/julia": {
+   "titulo": "Julia",
+   "huella": "34ae0d2d5fb0",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.bloques_de_julia"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes/python": {
+   "titulo": "Python",
+   "huella": "8f73aafa4729",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes/javascript": {
+   "titulo": "JavaScript",
+   "huella": "c52b76ac1f1b",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.javascript_en_el_navegador",
+    "julia_y_javascript.figura_javascript"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes/un_mismo_ejemplo_en_varios_lenguajes": {
+   "titulo": "Un mismo ejemplo en varios lenguajes",
+   "huella": "523f6a26d4cb",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.codice_multilenguaje"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_resultados_guardados": {
+   "titulo": "Los resultados guardados",
+   "huella": "959bb6f2ec9d",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.guardar_resultados",
+    "julia_y_javascript.criterios_de_un_bloque"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_lienzo_vivo": {
+   "titulo": "El lienzo vivo",
+   "huella": "ff7b188cffbe",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.bloque_entre_llaves"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_lienzo_vivo/animar": {
+   "titulo": "Animar",
+   "huella": "3df053b5365f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.animacion_en_lienzo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_lienzo_vivo/el_rat%C3%B3n_y_el_teclado": {
+   "titulo": "El ratón y el teclado",
+   "huella": "dda419779864",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.eventos_del_lienzo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_lienzo_vivo/en_3d_con_threejs": {
+   "titulo": "En 3D, con three.js",
+   "huella": "f2dabf872739",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.threejs_en_el_lienzo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes_juntos": {
+   "titulo": "Los lenguajes juntos",
+   "huella": "fe03d1332283",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes_juntos/la_pizarra_compartir_y_compartido": {
+   "titulo": "La pizarra: compartir y compartido",
+   "huella": "9b4fe379989f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.pizarra",
+    "julia_y_javascript.atractor_de_lorenz"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes_juntos/una_superficie": {
+   "titulo": "Una superficie",
+   "huella": "f2f7a2685e6c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_lenguajes_juntos/python_y_javascript": {
+   "titulo": "Python y JavaScript",
+   "huella": "7c90e2961696",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "de_javascript_y_python_julia": {
+   "titulo": "De JavaScript (y Python) a Julia",
+   "huella": "cf64c893bcd6",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.julia_desde_javascript",
+    "julia_y_javascript.controles_del_lienzo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "de_javascript_y_python_julia/el_atractor_con_deslizadores": {
+   "titulo": "El atractor, con deslizadores",
+   "huella": "d417efd78b03",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "de_javascript_y_python_julia/un_ajuste_con_el_rat%C3%B3n": {
+   "titulo": "Un ajuste con el ratón",
+   "huella": "6cf900e23dbe",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.ajuste_minimos_cuadrados"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "de_javascript_y_python_julia/desde_python": {
+   "titulo": "Desde Python",
+   "huella": "89b3a1cd678c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.julia_desde_python"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "de_javascript_y_python_julia/c%C3%B3mo_viajan_los_datos": {
+   "titulo": "Cómo viajan los datos",
+   "huella": "55ea32fdc85e",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.como_viajan_los_datos"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_no_cabe_en_el_navegador": {
+   "titulo": "Lo que no cabe en el navegador",
+   "huella": "9f70e074e41c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "julia_y_javascript.limites_del_navegador"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

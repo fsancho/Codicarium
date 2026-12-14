@@ -934,6 +934,51 @@
    "huella": "07eb1baf4ba5"
   }
  ],
+ "Idiomas/index.html": [
+  {
+   "ancla": null,
+   "titulo": "Idiomas",
+   "nivel": 1,
+   "cuerpo": "Con el sistema conviven dos idiomas que no tienen por qué coincidir. Uno es el del **códice**: el de sus lectores, en el que salen los botones de los bloques, «Definición» o «Definition», la portada, el mapa y los cursos. El otro es el del **autor**: el de quien lo escribe, en el que le hablan el Scriptorium, el panel y las herramientas. Así, una autora que trabaja en español puede escribir un códice en inglés, y un autor que prefiere el inglés puede mantener un códice en español.\n\nLo que escribe el autor (los capítulos, sus títulos, las descripciones del índice, los conceptos del mapa) está en el idioma en que lo escriba: el sistema no lo traduce. Lo que el sistema pone por su cuenta sí sale en el idioma que toca.",
+   "huella": "5ba5e98b384e"
+  },
+  {
+   "ancla": "el_idioma_del_c%C3%B3dice",
+   "titulo": "El idioma del códice",
+   "nivel": 2,
+   "cuerpo": "Se elige al crearlo, en el formulario del Scriptorium (por omisión, el del autor), y queda en `libro.toml`:\n\n~~~~none\n[libro]\nidioma = \"en\"\n~~~~\n\nSe cambia en la página **Configuración** del panel; después, «Aplicar la configuración del códice» y «Poner al día», que rehacen la portada, el mapa y lo demás que se genera. Cada página lo repite en su primera línea, en el atributo `lang` (`<meta charset=\"utf-8\" lang=\"en\">`), que usa el navegador (para partir palabras, por ejemplo, o para leerla en voz alta).\n\nCon eso, el lector ve en ese idioma todo lo que el sistema pone en las páginas: los botones y avisos de los bloques ejecutables, los nombres de los bloques `!!!` («Definition 4», «Theorem 2»), las leyendas («Figure 3»), las referencias, el mapa de conceptos, los itinerarios, los cursos, la autoevaluación, el asistente (y las instrucciones que este le da a su modelo de lenguaje) y la guía del servidor del códice. Un códice nuevo en inglés nace, además, con su plantilla en inglés: el LEEME, el capítulo de ejemplo, la librería y la práctica, con sus carpetas y funciones en inglés (`First_Chapter`, `Example.jl`, `sum_up_to`).\n\nHoy los idiomas posibles son el español y el inglés. Uno nuevo es un fichero de traducciones, sin tocar el código (se cuenta al final del capítulo).",
+   "huella": "90f746636b55"
+  },
+  {
+   "ancla": "escribir_en_el_idioma_del_c%C3%B3dice",
+   "titulo": "Escribir en el idioma del códice",
+   "nivel": 2,
+   "cuerpo": "Lo que el autor escribe en las páginas y en el código tiene también su versión inglesa, para que un códice en inglés no tenga que mezclar palabras españolas en su texto:\n\n| En español | En inglés |\n|---|---|\n| `!!!def`, `!!!teorema`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!principio` | `!!!definition`, `!!!theorem`, `!!!lemma`, `!!!proposition`, `!!!corollary`, `!!!principle` |\n| `!!!observacion`, `!!!alg`, `!!!ejemplo`, `!!!ejercicio`, `!!!demo`, `!!!avanzado` | `!!!remark`, `!!!algorithm`, `!!!example`, `!!!exercise`, `!!!proof`, `!!!advanced` |\n| `## Título {avanzado}` | `## Title {advanced}` |\n| `:::tabs sincronizadas` | `:::tabs synced` |\n| `~~~~ Julia live interactivo` | `~~~~ Julia live interactive` |\n| `compartir`, `compartido` | `share`, `shared` |\n| `lienzo`, `deslizador`, `boton`, `cargar`, `figura` | `canvas`, `slider`, `button`, `load`, `figure` |\n| `ErrorDeJulia` (Python) | `JuliaError` |\n| `[Listado [x]: …]`, `Figura`, `Tabla` | `[Listing [x]: …]`, `Figure`, `Table` |\n\nLas dos formas valen en cualquier códice, sea cual sea su idioma; lo que cambia es cómo se ven: un `!!!def` en un códice en inglés sale como «Definition». El mismo bloque, en las dos versiones:\n\n:::tabs sincronizadas\n:::tab:En español\n    ~~~~none\n    !!!def:#media Media aritmética\n        La suma de los valores dividida entre cuántos son.\n\n    ```Julia live\n    compartir(:muestra, [2, 3, 5, 7])\n    ```\n    ~~~~\n:::tab:In English\n    ~~~~none\n    !!!definition:#mean Arithmetic mean\n        The sum of the values divided by how many there are.\n\n    ```Julia live\n    share(:sample, [2, 3, 5, 7])\n    ```\n    ~~~~\n\nLo que NO tiene versión inglesa son los ficheros de configuración y los registros (`libro.toml`, `Temas/indice.json`, `Mapa/conceptos.json`, `curso.json`…): sus claves siguen en español, pero el autor casi nunca los toca a mano, porque se editan desde las páginas del panel, que le hablan en su idioma.",
+   "huella": "56c1a57f7644"
+  },
+  {
+   "ancla": "los_modelos_de_lenguaje_en_el_idioma_del_c%C3%B3dice",
+   "titulo": "Los modelos de lenguaje, en el idioma del códice",
+   "nivel": 2,
+   "cuerpo": "Lo que un modelo de lenguaje propone para el códice (los conceptos de un capítulo, los resúmenes, el pegamento de los itinerarios, las preguntas de autoevaluación, los usos de las librerías) se le pide en el idioma del códice, y en él responde. También van en ese idioma los avisos que se le devuelven si su respuesta no vale y tiene que repetirla. Así, lo que llega a la bandeja de **Revisiones** ya está en el idioma de los lectores, aunque el panel que lo enseña esté en el del autor.\n\n(Ver [Los modelos de lenguaje](../Modelos_de_Lenguaje/index.html) para qué propone cada modelo y cómo se revisa.)",
+   "huella": "cf121d078bf4"
+  },
+  {
+   "ancla": "el_idioma_del_autor",
+   "titulo": "El idioma del autor",
+   "nivel": 2,
+   "cuerpo": "Es una preferencia de cada persona, no de un códice: se elige en el selector 🌐 de la barra del Scriptorium y vale para todos sus códices. Los paneles que estén abiertos la siguen sin reiniciarlos. En ese idioma salen el Scriptorium, las páginas del panel, los nombres y estados de las piezas, las tareas y lo que escriben en su consola, y los mensajes de las herramientas.\n\nPara probar el sistema en otro idioma sin cambiar la preferencia, la variable de entorno `CODICE_IDIOMA_AUTOR` (`CODICE_IDIOMA_AUTOR=en`) la impone mientras dura el proceso.",
+   "huella": "a1d4e3ef5718"
+  },
+  {
+   "ancla": "traducir_el_sistema",
+   "titulo": "Traducir el sistema",
+   "nivel": 2,
+   "cuerpo": "Esta sección es para quien quiera llevar el sistema a un idioma nuevo, o poner al día una traducción. Cada texto que el sistema enseña está escrito en español en el código, y esa frase en español es la clave de su traducción: un catálogo por idioma la empareja con su versión. Hay tres catálogos, uno por cada clase de texto:\n\n* `md/idiomas/<código>.js`: lo que ve el **lector** en las páginas del códice (viaja con el códice y se publica con su web);\n* `herramientas/idiomas/<código>.js`: lo que ve el **autor** en el panel y en las herramientas;\n* `biblioteca/idiomas/<código>.js`: el **Scriptorium**.\n\nA estos se suman las instrucciones a los modelos de lenguaje: las del asistente del lector, en `md/idiomas/asistente_<código>.js`, y las de las herramientas que proponen algo para el códice, en `herramientas/idiomas/modelos_<código>.toml`.\n\nLa pieza **Traducciones** de la página Estado del panel compara el código con los catálogos: si hay textos sin traducir (un texto nuevo, o uno que se ha retocado en español) o traducciones que ya nadie usa, queda desfasada y lo dice, idioma por idioma. Lo mismo, con una orden:\n\n~~~~none\njulia --project=Julia/Servidor herramientas/idiomas/traducciones.jl\n~~~~\n\nLas que faltan no hay que escribirlas a mano: la tarea **Proponer traducciones** (en la pieza, el botón «Proponerlas (LLM)») se las pide a un modelo de lenguaje, por tandas, con lo ya traducido como glosario para que use siempre las mismas palabras. Comprueba que cada propuesta conserva los huecos del original (`{n}`, `{fichero}`…) y las dos formas de los plurales, y las deja en la bandeja de **Revisiones**, con el texto español al lado. Allí se aceptan tal cual, se retocan antes de aceptarlas o se quitan; al aceptarlas, pasan al catálogo, y si se acepta una por error, se deshace.\n\nPara un idioma nuevo, se crea su catálogo del lector vacío (por ejemplo `md/idiomas/pt.js`, con la misma cabecera que `en.js` y un objeto vacío) y el del autor si se quiere el panel en ese idioma; desde ese momento la pieza lo cuenta, el formulario del Scriptorium lo ofrece para un códice nuevo y el modelo puede proponer todo lo que falta.",
+   "huella": "ea21a71a98b2",
+   "avanzada": true
+  }
+ ],
  "Biblioteca_de_Codices/index.html": [
   {
    "ancla": null,

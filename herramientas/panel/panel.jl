@@ -660,6 +660,25 @@ function datos_resumenes()
     return Dict("resumenes" => lista, "faltan" => faltan, "necesarios" => length(necesarios))
 end
 
+"""
+    direccion_tutorial() -> String
+
+La dirección del TUTORIAL del sistema (el códice de ejemplo de su repositorio, publicado): `[portal] tutorial` de
+sistema.toml o, si no está, la carpeta `tutorial/` de la web del portal. Con «/» al final; sin portal, "". A ella llevan los enlaces
+«Tutorial» del panel (`/tutorial`, `/tutorial/Temas/<Capítulo>/index.html`).
+"""
+function direccion_tutorial()
+    f = joinpath(RAIZ, "sistema.toml")
+    p = try isfile(f) ? get(TOML.parsefile(f), "portal", Dict()) : Dict() catch; Dict() end
+    t = string(get(p, "tutorial", ""))
+    if isempty(t)
+        web = string(get(p, "web", ""))
+        isempty(web) && return ""
+        t = rstrip(web, '/') * "/tutorial/"
+    end
+    return endswith(t, "/") ? t : t * "/"
+end
+
 # El códice, en SOLO LECTURA, para abrir desde el panel el mapa y los cursos de los itinerarios
 # (/libro/Mapa/curso.html#o=…). Solo ficheros web de la carpeta del códice; nunca llm.toml ni nada
 # de fuera (la ruta se normaliza y tiene que quedar dentro).
@@ -872,6 +891,13 @@ function atender(req::HTTP.Request)
         # (y su proceso: el Scriptorium lo usa para CERRAR el panel, que no se para al cerrar su pestaña)
         return json(Dict("libro" => ID_LIBRO, "titulo" => string(dato(configuracion_libro(RAIZ), "libro", "titulo")),
                          "pid" => getpid()))
+    elseif ruta == "/tutorial" || startswith(ruta, "/tutorial/")   # el tutorial del sistema, publicado ([portal] tutorial de sistema.toml)
+        # (/tutorial/Temas/<Capítulo>/index.html#ancla lleva a esa página; el ancla la conserva el navegador)
+        resto = ruta == "/tutorial" ? "" : ruta[length("/tutorial/")+1:end]
+        occursin(r"^[A-Za-z0-9_./-]*$", resto) && !occursin("..", resto) || return HTTP.Response(404)
+        base = direccion_tutorial()
+        isempty(base) && return HTTP.Response(404)
+        return HTTP.Response(302, ["Location" => base * resto])
     elseif startswith(ruta, "/libro")                # el códice, en solo lectura (mapa y cursos de los itinerarios)
         return fichero_libro(ruta)
     elseif startswith(ruta, "/vista/")               # la vista previa del editor (con el borrador)

@@ -1,0 +1,176 @@
+{
+ "pagina": "Leer_un_Codice/index.html",
+ "unidad": "leer_un_codice",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Leer un códice",
+   "huella": "969d2eda1423",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.codice"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_portada_y_el_%C3%ADndice": {
+   "titulo": "La portada y el índice",
+   "huella": "7169db1ffce7",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.portada_y_contenido"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "dentro_de_un_cap%C3%ADtulo/el_%C3%ADndice_de_la_p%C3%A1gina": {
+   "titulo": "El índice de la página",
+   "huella": "ea157d421d9b",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.seccion_avanzada"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "dentro_de_un_cap%C3%ADtulo/un_ejemplo_de_secci%C3%B3n_avanzada": {
+   "titulo": "Un ejemplo de sección avanzada",
+   "huella": "3b5d4d792f37",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "dentro_de_un_cap%C3%ADtulo/bloques_con_nombre": {
+   "titulo": "Bloques con nombre",
+   "huella": "fc63666b74b3",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.bloque_con_nombre",
+    "leer_un_codice.aviso_de_dependencia"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "dentro_de_un_cap%C3%ADtulo/notas_al_margen": {
+   "titulo": "Notas al margen",
+   "huella": "2cc3b7641d59",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.nota_al_margen"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "dentro_de_un_cap%C3%ADtulo/pesta%C3%B1as": {
+   "titulo": "Pestañas",
+   "huella": "a1f69c72371c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.pestanas_sincronizadas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "dentro_de_un_cap%C3%ADtulo/f%C3%B3rmulas_figuras_y_p%C3%A1ginas_incrustadas": {
+   "titulo": "Fórmulas, figuras y páginas incrustadas",
+   "huella": "d6cc5ef7052a",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.pagina_incrustada"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "dentro_de_un_cap%C3%ADtulo/la_ayuda_del_c%C3%B3digo": {
+   "titulo": "La ayuda del código",
+   "huella": "1f051004d4f7",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.ayuda_del_codigo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_referencias": {
+   "titulo": "Las referencias",
+   "huella": "6564a08a7c04",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.referencias"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_mapa_de_conceptos": {
+   "titulo": "El mapa de conceptos",
+   "huella": "75fd7d7988d5",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.concepto_y_requisito",
+    "leer_un_codice.mapa_de_conceptos"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "itinerarios_y_cursos": {
+   "titulo": "Itinerarios y cursos",
+   "huella": "c48ac3f17f5d",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.itinerario",
+    "leer_un_codice.curso"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "autoevaluaci%C3%B3n": {
+   "titulo": "Autoevaluación",
+   "huella": "bef97ba64dfa",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.autoevaluacion"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_asistente": {
+   "titulo": "El asistente",
+   "huella": "6cdb15e1036f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.asistente",
+    "leer_un_codice.asistente_con_modelo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

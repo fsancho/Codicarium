@@ -1,0 +1,150 @@
+{
+ "pagina": "Escribir_un_Capitulo/index.html",
+ "unidad": "escribir_un_capitulo",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Escribir un capítulo",
+   "huella": "3708813fb5b0",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.markdeep"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_p%C3%A1gina": {
+   "titulo": "La página",
+   "huella": "46fc7324b285",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.pagina_de_capitulo",
+    "escribir_un_capitulo.pagina_contenido"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_p%C3%A1gina/d%C3%B3nde_escribir": {
+   "titulo": "Dónde escribir",
+   "huella": "6eab04e5b9c7",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.pagina_escribir"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_bloques": {
+   "titulo": "Los bloques",
+   "huella": "7a0f4067a8af",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.bloque_numerado",
+    "escribir_un_capitulo.cita_de_bloque",
+    "escribir_un_capitulo.bloque_plegado"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "notas_al_margen_y_pesta%C3%B1as/notas_al_margen": {
+   "titulo": "Notas al margen",
+   "huella": "38b247905c1f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "notas_al_margen_y_pesta%C3%B1as/pesta%C3%B1as": {
+   "titulo": "Pestañas",
+   "huella": "9f0d076cd258",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.pestanas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_c%C3%B3digo": {
+   "titulo": "El código",
+   "huella": "e87ccbc849ff",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.valla_live"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "p%C3%A1ginas_incrustadas": {
+   "titulo": "Páginas incrustadas",
+   "huella": "104f4a1f0ab9",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "citas_y_referencias": {
+   "titulo": "Citas y referencias",
+   "huella": "7dc82b91653a",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.cita_bibliografica"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "figuras_y_diagramas": {
+   "titulo": "Figuras y diagramas",
+   "huella": "ae6a0cf6164e",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.figura_reproducible",
+    "escribir_un_capitulo.diagrama"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "normas_del_texto": {
+   "titulo": "Normas del texto",
+   "huella": "c63963040f03",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.dependencias_hacia_delante"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "escollos_conocidos": {
+   "titulo": "Escollos conocidos",
+   "huella": "4c823a5be07c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.escollos_markdeep"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

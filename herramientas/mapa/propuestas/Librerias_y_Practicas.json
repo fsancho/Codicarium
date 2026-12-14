@@ -1,0 +1,120 @@
+{
+ "pagina": "Librerias_y_Practicas/index.html",
+ "unidad": "librerias_y_practicas",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Librerías y prácticas",
+   "huella": "4c7cd5083638",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "una_librer%C3%ADa": {
+   "titulo": "Una librería",
+   "huella": "4a538f756d2e",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.suma",
+    "librerias_y_practicas.libreria"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "una_librer%C3%ADa/los_principios": {
+   "titulo": "Los principios",
+   "huella": "ea5a8945344e",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.principios_del_codigo",
+    "librerias_y_practicas.listado_y_ejemplo_de_uso"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "una_funci%C3%B3n_que_usa_otra": {
+   "titulo": "Una función que usa otra",
+   "huella": "89d02d85a10f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.media",
+    "librerias_y_practicas.mediana"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "una_funci%C3%B3n_que_usa_otra/librer%C3%ADas_que_cargan_otras": {
+   "titulo": "Librerías que cargan otras",
+   "huella": "a46ebced27dc",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.libreria_que_carga_otra",
+    "librerias_y_practicas.fichero_de_entrada",
+    "librerias_y_practicas.libreria_copiada"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "docstrings_y_ayuda_emergente": {
+   "titulo": "Docstrings y ayuda emergente",
+   "huella": "fd823430f560",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.docstring",
+    "librerias_y_practicas.indice_de_la_ayuda_emergente"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "pr%C3%A1cticas": {
+   "titulo": "Prácticas",
+   "huella": "e3e478ad7bed",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.fichero_de_practicas",
+    "librerias_y_practicas.ejecutar_todas_las_practicas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "choques_de_nombres": {
+   "titulo": "Choques de nombres",
+   "huella": "36ff786823b4",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.choque_de_nombres",
+    "librerias_y_practicas.resolver_un_choque"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_huellas": {
+   "titulo": "Las huellas",
+   "huella": "317215fbaefa",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "librerias_y_practicas.huella_del_codigo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

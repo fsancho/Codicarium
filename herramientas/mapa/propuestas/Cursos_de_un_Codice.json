@@ -1,0 +1,82 @@
+{
+ "pagina": "Cursos_de_un_Codice/index.html",
+ "unidad": "cursos_de_un_codice",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Cursos",
+   "huella": "3944fb647037",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "un_curso": {
+   "titulo": "Un curso",
+   "huella": "347beda78153",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "cursos_de_un_codice.carpeta_de_un_curso",
+    "cursos_de_un_codice.datos_de_un_curso",
+    "cursos_de_un_codice.itinerario_de_un_curso",
+    "cursos_de_un_codice.itinerarios_recomendados",
+    "cursos_de_un_codice.pagina_cursos_del_panel"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_ve_el_alumno": {
+   "titulo": "Lo que ve el alumno",
+   "huella": "a55b2acabb2d",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "cursos_de_un_codice.navegacion_desde_un_curso"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "quitar_secciones": {
+   "titulo": "Quitar secciones",
+   "huella": "281f53fed12b",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "cursos_de_un_codice.secciones_quitadas",
+    "cursos_de_un_codice.quitar_las_avanzadas",
+    "cursos_de_un_codice.aviso_de_requisito_quitado"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "versiones": {
+   "titulo": "Versiones",
+   "huella": "5deab1278279",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "cursos_de_un_codice.edicion_de_un_curso"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_cursos_fuera_del_c%C3%B3dice": {
+   "titulo": "Los cursos fuera del códice",
+   "huella": "81d2cc890eec",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "cursos_de_un_codice.datos_publicos_de_un_codice"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

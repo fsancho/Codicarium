@@ -1,0 +1,86 @@
+{
+ "pagina": "Mapa_de_Conceptos/index.html",
+ "unidad": "mapa_de_conceptos",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Mapa de conceptos e itinerarios",
+   "huella": "78f0a460377e",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "conceptos_y_requisitos": {
+   "titulo": "Conceptos y requisitos",
+   "huella": "91401821113b",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "mapa_de_conceptos.concepto",
+    "mapa_de_conceptos.aparicion",
+    "mapa_de_conceptos.requisito",
+    "mapa_de_conceptos.fuerza_de_un_requisito",
+    "mapa_de_conceptos.registro_de_conceptos",
+    "mapa_de_conceptos.unidad_del_mapa"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "conceptos_y_requisitos/mantenerlo": {
+   "titulo": "Mantenerlo",
+   "huella": "796021f991b9",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "mapa_de_conceptos.actualizar_el_mapa"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "proponer_y_aceptar": {
+   "titulo": "Proponer y aceptar",
+   "huella": "c536800f721c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "mapa_de_conceptos.proponer_conceptos",
+    "mapa_de_conceptos.aceptar_conceptos",
+    "mapa_de_conceptos.huella_del_texto_de_una_seccion"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "itinerarios": {
+   "titulo": "Itinerarios",
+   "huella": "f2a9e4f7a714",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "mapa_de_conceptos.itinerario_calculado",
+    "mapa_de_conceptos.catalogo_de_itinerarios",
+    "mapa_de_conceptos.resumen_de_un_concepto",
+    "mapa_de_conceptos.pegamento"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "conceptos_comunes": {
+   "titulo": "Conceptos comunes",
+   "huella": "9ecb6ca5f38c",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "mapa_de_conceptos.conceptos_comunes"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

@@ -625,10 +625,12 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,
       y decidir cómo se reparte (¿una «biblioteca nueva» del Scriptorium?). Antes de escribir el capítulo.
-- [ ] Tandas siguientes: escribir los esbozos (a partir de `herramientas/tutorial/index.html`, las CONVENCIONES y
-      los README de las herramientas); «Librerías y prácticas» hereda la librería y las prácticas de «Primer
-      capítulo» y «Medias», que entonces se retiran; el Muestrario, como chuleta en un apéndice; «Dónde está cada cosa».
-- [ ] Publicarlo en codicarium.eu (con el portal) y retirar la página suelta del tutorial; el enlace del panel.
+- [x] (12/14-12-2026) Tandas siguientes, hechas (las A–F de arriba). El 14-12-2026, un capítulo más, «Idiomas» (el
+      idioma del códice y el del autor, escribir en inglés, los modelos en el idioma del códice, traducir el sistema),
+      y la página suelta `herramientas/tutorial/index.html`, retirada a `_antiguos/`: los enlaces «Tutorial» del panel
+      llevan al publicado (`/tutorial` del panel redirige a `[portal] tutorial` de sistema.toml; `/tutorial/Temas/…`,
+      a un capítulo). Queda el esbozo «Una biblioteca de códices» (espera a la biblioteca replicable, arriba).
+- [x] (12-12-2026) Publicado en codicarium.eu/tutorial/ (ver arriba).
 - [x] (12-12-2026) Tanda G: el ejemplo pequeño de `herramientas/nuevo_libro/ejemplo/` revisado. Se queda como está
       («Primer capítulo» del esqueleto, «Medias», «Julia y JavaScript juntos» y el Muestrario), pero: el ajuste con el
       ratón, ENTRE LLAVES (le faltaba el arreglo de los dibujos mezclados); el Muestrario, al día con el del códice de

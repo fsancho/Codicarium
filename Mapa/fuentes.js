@@ -1,2 +1,2 @@
 // Generado por herramientas/bibliografia/fuentes_mapa.jl: las referencias citadas en la sección de cada concepto
-window.MAPA_FUENTES = {"referencias":{},"conceptos":{}};
+window.MAPA_FUENTES = {"referencias":{"graham1994":{"corto":"Graham et al. (1994)","titulo":"Concrete Mathematics: A Foundation for Computer Science","url":""},"knuth1997":{"corto":"Knuth (1997)","titulo":"The Art of Computer Programming, Volume 1: Fundamental Algorithms","url":""}},"conceptos":{"leer_un_codice.referencias":["graham1994","knuth1997"],"escribir_un_capitulo.cita_bibliografica":["graham1994","knuth1997"]}};

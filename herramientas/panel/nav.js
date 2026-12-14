@@ -30,7 +30,7 @@
     [t('Ayuda'), t('Primeros pasos, presentación, tutorial, acerca de'), 'ayuda', [
       ['/?primeros=1', t('Primeros pasos'), t('Lo que conviene hacer el primer día, en la página Estado'), 'primeros'],
       ['/presentacion', t('Presentación'), t('Cómo funciona el sistema, en diapositivas, con los datos de este códice'), 'presentacion'],
-      ['/libro/herramientas/tutorial/index.html', t('Tutorial'), t('Hacer un códice con este sistema, paso a paso'), 'tutorial'],
+      ['/tutorial', t('Tutorial'), t('Hacer un códice con este sistema, paso a paso'), 'tutorial'],
       ['/acerca', t('Acerca de'), t('El sistema, su versión en este códice y sus licencias'), 'acerca'],
     ]],
   ];

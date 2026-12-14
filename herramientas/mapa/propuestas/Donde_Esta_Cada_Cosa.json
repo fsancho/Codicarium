@@ -1,0 +1,79 @@
+{
+ "pagina": "Donde_Esta_Cada_Cosa/index.html",
+ "unidad": "donde_esta_cada_cosa",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Dónde está cada cosa",
+   "huella": "68f78b9edd74",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_escribe_el_autor": {
+   "titulo": "Lo que escribe el autor",
+   "huella": "b4a9b9108850",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_propone_un_modelo_y_revisa_el_autor": {
+   "titulo": "Lo que propone un modelo y revisa el autor",
+   "huella": "23a03810c5ee",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_se_deriva_solo": {
+   "titulo": "Lo que se deriva solo",
+   "huella": "3299ea31d5af",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_sistema": {
+   "titulo": "El sistema",
+   "huella": "780449827a18",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_es_de_cada_persona": {
+   "titulo": "Lo que es de cada persona",
+   "huella": "d65fb671ad80",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_documentos": {
+   "titulo": "Los documentos",
+   "huella": "8cf1388d447b",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "donde_esta_cada_cosa.convenciones_md",
+    "donde_esta_cada_cosa.codice_sobre_carpeta_existente"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "pagina": "Modelos_de_Lenguaje/index.html",
+ "unidad": "modelos_de_lenguaje",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Los modelos de lenguaje",
+   "huella": "682a8199f723",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_configuraci%C3%B3n": {
+   "titulo": "La configuración",
+   "huella": "6e7c0bc25a7a",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "modelos_de_lenguaje.llm_toml",
+    "modelos_de_lenguaje.perfil_de_modelo",
+    "modelos_de_lenguaje.modelos_por_tarea"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_propone": {
+   "titulo": "Lo que propone",
+   "huella": "0584e2923a03",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "modelos_de_lenguaje.comprobacion_de_las_preguntas",
+    "modelos_de_lenguaje.modo_autor",
+    "modelos_de_lenguaje.usos_de_funciones_y_conceptos"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "lo_que_propone/c%C3%B3mo_trabajan": {
+   "titulo": "Cómo trabajan",
+   "huella": "ecbe577f891f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "modelos_de_lenguaje.a_prueba_de_cortes",
+    "modelos_de_lenguaje.propuesta_desfasada",
+    "modelos_de_lenguaje.cuaderno_de_peticiones"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "revisar": {
+   "titulo": "Revisar",
+   "huella": "aa686f5f5cbf",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "modelos_de_lenguaje.bandeja_de_revisiones"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_asistente_del_lector": {
+   "titulo": "El asistente del lector",
+   "huella": "5d34870a157a",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "modelos_de_lenguaje.indice_del_asistente"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "bloques_con_un_modelo": {
+   "titulo": "Bloques con un modelo",
+   "huella": "968a92a9a891",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "modelos_de_lenguaje.modelo_grabado",
+    "modelos_de_lenguaje.grabar_respuestas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

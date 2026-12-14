@@ -1,0 +1,60 @@
+{
+ "clave": "o=librerias_y_practicas.media",
+ "entrada": {
+  "objetivos": [
+   {
+    "nombre": "Media aritmética",
+    "descripcion": "La suma de unos números dividida entre cuántos hay; en la librería, media."
+   }
+  ],
+  "tramos": "uno: todas las secciones forman una sola cadena de dependencias",
+  "capitulos_de_las_secciones": [
+   "Librerías y prácticas"
+  ],
+  "capitulos_de_repaso": [],
+  "secciones": [
+   {
+    "numero": 1,
+    "tramo": 1,
+    "relacion_con_la_anterior": "es la primera sección del curso",
+    "titulo": "Una librería",
+    "capitulo": "Librerías y prácticas",
+    "conceptos": [
+     {
+      "nombre": "Suma de los primeros números",
+      "descripcion": "La suma 1 + 2 + … + n de los n primeros números naturales, que vale n(n+1)/2; en la librería, suma_hasta."
+     }
+    ],
+    "se_recuerdan_antes": [],
+    "otros_recordados_antes": 0,
+    "viene_de": []
+   },
+   {
+    "numero": 2,
+    "tramo": 1,
+    "relacion_con_la_anterior": "directa: la sección anterior aporta requisitos inmediatos de esta (ver viene_de)",
+    "titulo": "Una función que usa otra",
+    "capitulo": "Librerías y prácticas",
+    "conceptos": [
+     {
+      "nombre": "Media aritmética",
+      "descripcion": "La suma de unos números dividida entre cuántos hay; en la librería, media."
+     }
+    ],
+    "se_recuerdan_antes": [],
+    "otros_recordados_antes": 0,
+    "viene_de": [
+     {
+      "requisito": "Suma de los primeros números",
+      "concepto": "Media aritmética",
+      "por_que": "La media se define como una suma dividida entre el número de términos."
+     }
+    ]
+   }
+  ],
+  "hilo": {
+   "descripcion": "La media aritmética y lo que necesita: la suma de los primeros números.",
+   "titulo": "Lo mínimo para calcular una media"
+  }
+ }
+}

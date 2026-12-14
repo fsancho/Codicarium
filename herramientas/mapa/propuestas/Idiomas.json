@@ -1,0 +1,85 @@
+{
+ "pagina": "Idiomas/index.html",
+ "unidad": "idiomas",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Idiomas",
+   "huella": "5ba5e98b384e",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "idiomas.dos_idiomas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_idioma_del_c%C3%B3dice": {
+   "titulo": "El idioma del códice",
+   "huella": "90f746636b55",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "idiomas.idioma_del_codice",
+    "idiomas.atributo_lang",
+    "idiomas.plantilla_en_su_idioma"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "escribir_en_el_idioma_del_c%C3%B3dice": {
+   "titulo": "Escribir en el idioma del códice",
+   "huella": "56c1a57f7644",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "idiomas.sintaxis_en_ingles"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_modelos_de_lenguaje_en_el_idioma_del_c%C3%B3dice": {
+   "titulo": "Los modelos de lenguaje, en el idioma del códice",
+   "huella": "cf121d078bf4",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "idiomas.modelos_en_el_idioma_del_codice"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_idioma_del_autor": {
+   "titulo": "El idioma del autor",
+   "huella": "a1d4e3ef5718",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "idiomas.idioma_del_autor",
+    "idiomas.codice_idioma_autor"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "traducir_el_sistema": {
+   "titulo": "Traducir el sistema",
+   "huella": "ea21a71a98b2",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "idiomas.texto_espanol_como_clave",
+    "idiomas.catalogo_de_traducciones",
+    "idiomas.pieza_traducciones",
+    "idiomas.traducciones_propuestas",
+    "idiomas.idioma_nuevo"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

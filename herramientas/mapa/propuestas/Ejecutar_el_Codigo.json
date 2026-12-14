@@ -1,0 +1,121 @@
+{
+ "pagina": "Ejecutar_el_Codigo/index.html",
+ "unidad": "ejecutar_el_codigo",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Ejecutar el código",
+   "huella": "44cb9ffc21b3",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_botones_de_un_bloque": {
+   "titulo": "Los botones de un bloque",
+   "huella": "bbe367f1b5ae",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.bloque_ejecutable"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_botones_de_un_bloque/la_sesi%C3%B3n_de_la_p%C3%A1gina": {
+   "titulo": "La sesión de la página",
+   "huella": "2eda0d5d8319",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.sesion_de_la_pagina",
+    "ejecutar_el_codigo.sin_cascada",
+    "ejecutar_el_codigo.sesion_por_lenguaje"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "los_botones_de_un_bloque/los_modos": {
+   "titulo": "Los modos",
+   "huella": "1927dbf74453",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.modos_de_un_bloque"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "sin_instalar_nada": {
+   "titulo": "Sin instalar nada",
+   "huella": "3ba6f7bacba1",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.ejecucion_en_el_navegador",
+    "ejecutar_el_codigo.pyodide",
+    "ejecutar_el_codigo.lienzo_vivo",
+    "ejecutar_el_codigo.resultado_guardado"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_servidor_del_c%C3%B3dice": {
+   "titulo": "El servidor del códice",
+   "huella": "9dbec44da2ff",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.servidor_del_codice",
+    "ejecutar_el_codigo.paquete_de_practicas",
+    "ejecutar_el_codigo.busqueda_de_puerto",
+    "ejecutar_el_codigo.mis_practicas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_servidor_del_c%C3%B3dice/tu_modelo_de_lenguaje": {
+   "titulo": "Tu modelo de lenguaje",
+   "huella": "c2fc633573f1",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.modelo_del_lector"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "cuando_algo_falla": {
+   "titulo": "Cuando algo falla",
+   "huella": "f830f08501d6",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.error_de_un_bloque",
+    "ejecutar_el_codigo.por_que_falla"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_pr%C3%A1cticas": {
+   "titulo": "Las prácticas",
+   "huella": "1d9d2d03ba83",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.practicas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

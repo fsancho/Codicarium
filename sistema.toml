@@ -71,6 +71,8 @@ excluir = [
 [portal]
 web = "https://codicarium.eu/"
 repositorio = "https://github.com/fsancho/Codicarium"
+# (y el TUTORIAL del sistema, publicado con el portal: lo enlaza el panel, «Ayuda» → Tutorial)
+tutorial = "https://codicarium.eu/tutorial/"
 
 # Líneas que escribe la CONFIGURACIÓN de cada libro dentro de ficheros del sistema (herramientas/configuracion/aplicar.jl):
 # no cuentan como cambios al actualizar el sistema de un libro, y después se reescriben con la suya.

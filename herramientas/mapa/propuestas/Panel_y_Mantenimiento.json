@@ -1,0 +1,85 @@
+{
+ "pagina": "Panel_y_Mantenimiento/index.html",
+ "unidad": "panel_y_mantenimiento",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "El panel y el mantenimiento",
+   "huella": "165c257a8795",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "estado": {
+   "titulo": "Estado",
+   "huella": "c948a0a30a90",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_y_mantenimiento.pieza",
+    "panel_y_mantenimiento.cadena_de_piezas",
+    "panel_y_mantenimiento.estado_de_una_pieza"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "poner_al_d%C3%ADa": {
+   "titulo": "Poner al día",
+   "huella": "fa742ce7cdb3",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_y_mantenimiento.poner_al_dia",
+    "panel_y_mantenimiento.que_se_rehace_tras_cada_cambio",
+    "panel_y_mantenimiento.repaso_al_acabar"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_p%C3%A1ginas_del_panel": {
+   "titulo": "Las páginas del panel",
+   "huella": "9298064e3d32",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_y_mantenimiento.paginas_del_panel"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "las_tareas": {
+   "titulo": "Las tareas",
+   "huella": "8db7bc408695",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_y_mantenimiento.tarea",
+    "panel_y_mantenimiento.personalizar_el_panel"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "guardar_y_copias": {
+   "titulo": "Guardar y copias",
+   "huella": "e93b4cd3d816",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_y_mantenimiento.git_como_copia",
+    "panel_y_mantenimiento.guardar_en_el_repositorio",
+    "panel_y_mantenimiento.buscar_secretos",
+    "panel_y_mantenimiento.guardar_version",
+    "panel_y_mantenimiento.escritura_segura_de_registros"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

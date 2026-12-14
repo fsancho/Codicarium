@@ -542,7 +542,7 @@ function primerosPasos() {
       caja.innerHTML = `<div class="primeros completa">
         <div class="primeros-cab"><b>${r.bienvenida ? t('Empieza tu códice') : t('Primeros pasos')}</b>
           <span class="nota">${t('{hechos} de {total} · se marcan solos al hacerlos', {hechos: r.hechos, total: r.total})}</span>
-          <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">${t('El tutorial completo ↗')}</a>
+          <a class="nota" href="/tutorial" target="_blank">${t('El tutorial completo ↗')}</a>
           ${r.bienvenida ? '' : `<button class="sec mini-x" id="ocultar-primeros" title="${esc(t('Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)'))}">✕</button>`}</div>
         ${r.bienvenida ? '<p>' + t('Tu códice tiene, de momento, solo los capítulos de ejemplo. Estos pasos lo llevan de aquí a publicado; esta guía se queda aquí hasta que escribas el primer capítulo tuyo (luego se puede ocultar).') + '</p>' : ''}
         <ol class="pasos-completos">${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
@@ -566,7 +566,7 @@ function primerosPasos() {
     }
     caja.innerHTML = `<div class="primeros">
       <div class="primeros-cab"><b>${t('Primeros pasos')}</b> <span class="nota">${t('{hechos} de {total} · se marcan solos al hacerlos', {hechos: r.hechos, total: r.total})}</span>
-        <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">${t('El tutorial completo ↗')}</a>
+        <a class="nota" href="/tutorial" target="_blank">${t('El tutorial completo ↗')}</a>
         <button class="sec mini-x" id="ocultar-primeros" title="${esc(t('Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)'))}">✕</button></div>
       <ol>${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
         <span class="marca">${p.hecho ? '✓' : i + 1}</span><a href="${esc(p.enlace)}">${esc(p.titulo)}</a></li>`).join('')}</ol>

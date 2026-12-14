@@ -1,0 +1,96 @@
+{
+ "pagina": "Publicar/index.html",
+ "unidad": "publicar",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Publicar",
+   "huella": "2161e2a1c352",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.publicar_un_codice"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "antes_de_publicar": {
+   "titulo": "Antes de publicar",
+   "huella": "463a705e3a3f",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.lista_previa"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "guardar_en_el_repositorio": {
+   "titulo": "Guardar en el repositorio",
+   "huella": "900e4aeec5ed",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.repositorio_remoto"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "la_web": {
+   "titulo": "La web",
+   "huella": "67ebb36567fd",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.carpeta_publicar",
+    "publicar.github_pages",
+    "publicar.web_estatica"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_paquete_de_pr%C3%A1cticas": {
+   "titulo": "El paquete de prácticas",
+   "huella": "337a6179f250",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.preparar_el_paquete",
+    "publicar.fecha_del_paquete",
+    "publicar.probar_el_paquete"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "el_paquete_de_pr%C3%A1cticas/el_c%C3%B3dice_en_un_usb": {
+   "titulo": "El códice en un USB",
+   "huella": "ef31e5244f56",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.codice_en_un_usb"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "en_una_biblioteca_de_c%C3%B3dices": {
+   "titulo": "En una biblioteca de códices",
+   "huella": "63a12971c48d",
+   "estado": "aceptada",
+   "fecha": "2026-12-14 22:32",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.biblioteca_de_codices",
+    "publicar.ficha_del_codice",
+    "publicar.solicitud_de_entrada"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}
