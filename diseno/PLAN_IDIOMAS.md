@@ -171,3 +171,68 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
       en`, temporal): portada, capítulo con su bloque ejecutado desde la página (botones, «Output»), mapa, curso nuevo,
       un capítulo nuevo y la consola del servidor, todo en inglés; el panel, con la pieza al día y desfasada al quitar
       una traducción, añadir una huérfana o poner `idioma = "fr"`.
+
+## 8. La fase 2, paso a paso (empezada el 14-12-2026)
+
+Que el AUTOR trabaje en su idioma (el panel, el Scriptorium, los mensajes de las herramientas), independiente del idioma
+del códice; y que lo que los modelos proponen para el códice se pida en el idioma del códice.
+
+- [x] **2.1 El idioma del autor** (14-12-2026): una preferencia personal, `~/.libros-vivos/preferencias.toml`
+      (`idioma = "en"`), que se elige en el Scriptorium (selector 🌐 de su barra) y siguen los paneles abiertos, sin
+      reiniciarlos; `CODICE_IDIOMA_AUTOR` la impone. En Julia, `ta`/`tna` (y `ta_dato`, `ta_luego`) de
+      `Julia/Servidor/src/idioma.jl`, con su propio catálogo; el panel y el Scriptorium ponen al principio de cada
+      página `md/idioma.js` en el idioma del autor, con sus catálogos (`window.codiceCatalogos`). Tres CONJUNTOS de
+      textos, cada uno con su catálogo, para que las páginas del lector no carguen los del autor: lector
+      (`md/idiomas/`), panel y herramientas (`herramientas/idiomas/`), Scriptorium (`biblioteca/idiomas/`, que no viaja).
+- [x] **2.2 El Scriptorium** (14-12-2026): sus páginas y su servidor, 417 textos; en el formulario de un códice
+      nuevo, su idioma (por omisión, el del autor).
+- [x] **2.3 Las páginas del panel** (14-12-2026): las quince, con su barra (nav.js) y la guía.
+- [x] **2.4 Tareas, piezas y reglas** (14-12-2026): los textos de `tareas.json` y `piezas.json` se traducen al
+      mandarlos a la página (`Traducciones.traducir_definiciones`; la comprobación los lee de esos ficheros); los
+      estados y problemas de las piezas (`reglas.jl`), los mensajes del panel (`panel.jl`, la bandeja, las tareas) y
+      el esquema de «Configuración». En total, 1.560 textos del panel, todos en inglés.
+- [x] **2.5 Los mensajes de las herramientas** (14-12-2026): lo que imprimen en la consola de las tareas y lo que
+      devuelven al panel las que carga en su proceso (configuración, índice, cursos, imágenes, referencias, mapa,
+      publicación, sistema, asistente, editor, comprobaciones), con `ta`/`tna`; las que corren en el entorno del
+      códice (resúmenes, pegamento, conceptos, autoevaluación, usos, ayuda, prácticas, choques) cargan solo
+      `Julia/Servidor/src/idioma.jl`. En total, 2.072 textos del autor, todos en inglés; en español, la salida es
+      idéntica a la de antes (comparada con la versión anterior sobre una copia de los datos). Quedan en español, a
+      propósito:
+      - lo que se ESCRIBE en ficheros del códice (cabecera de `img/creditos.js`, créditos de `LICENCIA.md`, estados de
+        `verificacion.json`, géneros de BibTeX, la nota de `Mapa/otros_codices.json` —que el panel traduce al
+        mostrarla—, los comentarios de los `.js` generados): son del códice, deberían ir en SU idioma (pendiente);
+      - lo que reconoce otro programa: los pasos del arranque del panel (`biblioteca/esperando.html`), «Hecho: … conflictos»
+        de `actualizar_sistema.jl` (`propagar.sh`), «CAMBIADO FUERA» del editor, los estados que compara la lógica
+        («al día», «quizá: …», «bien»), «contactar con el servidor» de `LLM.jl` (lo busca `pegamento.jl`);
+      - los mensajes de validación que se devuelven AL MODELO en los reintentos (conceptos, autoevaluación): deberían
+        ir en el idioma del códice, con `instrucciones_modelo` (pendiente); al autor se le traduce el envoltorio;
+      - las ayudas «uso: …» de la línea de órdenes y `asistente/comparar.jl` (para quien desarrolla el sistema).
+- [x] **2.6 Las instrucciones a los modelos que proponen para el códice** (14-12-2026): resúmenes, pegamento,
+      conceptos, autoevaluación y usos, con `instrucciones_modelo` (`herramientas/comun/instrucciones_modelo.jl`) y
+      su versión inglesa en `herramientas/idiomas/modelos_en.toml` (40 partes); en español, el mensaje al modelo es
+      idéntico. Los marcadores y valores que se analizan en la respuesta no cambian. Queda en español
+      `LLM.pedir_json` (`Julia/Servidor/llm/LLM.jl`) y los datos de `plan_curso.js` que recibe el pegamento.
+- [x] **2.7 La plantilla y el paquete** (14-12-2026): VARIANTES DE IDIOMA por fichero en el esqueleto y en el
+      ejemplo (`X.<código>.ext`, el código antes de la última extensión: `LEEME.en.md`, `index.en.html`,
+      `llm.toml.en.ejemplo`): `nuevo_libro.jl` (`poner`) copia la del idioma del códice con el nombre del original y
+      no copia las demás. En inglés: LEEME, CLAUDE.md, LICENCIA, `llm.toml.ejemplo`, `Julia/empieza.html`, la
+      librería y la práctica del esqueleto, y todo el ejemplo de `--ejemplo` (sus tres capítulos, librerías, práctica,
+      mapa, itinerario, créditos y referencias; los bloques corren). La guía del servidor, `Julia/Servidor/index.html`,
+      tiene su `index.en.html`, que enlaza `md/ejecutable.js` según el idioma del códice. Y dos palabras de las
+      páginas que no tenían versión inglesa: `:::tabs synced` y `~~~~ Julia live interactive`. Pendiente:
+      - las CARPETAS siguen en español (`Primer_Capitulo`, `Muestrario`…: las variantes son por fichero), y
+        `suma_hasta` también en la librería inglesa (la usa el `Primer_Capitulo` del esqueleto, que no tiene variante:
+        usa `{{t:…}}`);
+      - las descripciones de los JSON del esqueleto (índice, mapa, referencias) y lo que escriben las herramientas en
+        los ficheros del códice (2.5) siguen en español;
+      - `arrancar.bat` (dos comentarios y el título de su ventana, sin acentos) sigue en español;
+      - en la guía española, «el capítulo "El código ejecutable" del códice de ejemplo» nombra un capítulo de UN
+        códice desde una página del sistema (ya estaba así).
+- [ ] **2.8 Las traducciones que propone un modelo** (la segunda parte de la pieza «Traducciones»).
+- [x] **2.9 Prueba de conjunto** (14-12-2026): un códice en inglés con `--ejemplo` (lo mismo que hace «Crear» del
+      Scriptorium, sin apuntarlo en el registro personal), con su panel y el autor en inglés: el estado, «Tools», la
+      guía del servidor y las páginas del lector, en inglés (salvo el contenido del códice que no viene de una
+      variante). Quedaba en español el estado de las salidas («sin salidas»…) y de los modelos entrenados: ahora
+      `situacion_salidas` y `situacion_modelo` (panel.jl) dan el estado en español, que compara la lógica, y un
+      texto traducido para el autor.
+

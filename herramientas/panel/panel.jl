@@ -115,41 +115,50 @@ normalizar(c) = strip(join(rstrip.(split(replace(c, "\r" => ""), '\n')), '\n'), 
 """
 ¿Están al día las salidas guardadas de una página? Se compara el CÓDIGO de cada bloque con el
 guardado (lo mismo que hace la página para emparejarlos): un cambio en el texto no importa.
+Devuelve `(estado, texto)`: el estado en español, que compara la lógica («al día», «quizá: …»), y el texto para el
+autor, en su idioma.
 """
 function situacion_salidas(p, huellas_cache = Dict{String, String}())
     s = salidas_de(p)
-    isfile(s) || return "sin salidas"
+    isfile(s) || return ("sin salidas", ta("sin salidas"))
     pagina = read(p, String)
     texto = read(s, String)
     guardados = try
         [normalizar(string(b["codigo"])) for b in JSON.parse(texto[findfirst('{', texto):findlast('}', texto)])["bloques"]]
     catch
-        return "salidas ilegibles"
+        return ("salidas ilegibles", ta("salidas ilegibles"))
     end
     actuales = [normalizar(b.codigo) for b in bloques_de_pagina(pagina)]
     distintos = length(actuales) != length(guardados) ? max(length(actuales), length(guardados)) :
                 count(k -> actuales[k] != guardados[k], eachindex(actuales))
-    distintos > 0 && return "código cambiado en $distintos de $(length(actuales)) bloques"
+    distintos > 0 && return ("código cambiado en $distintos de $(length(actuales)) bloques",
+                             ta("código cambiado en {n} de {total} bloques"; n = distintos, total = length(actuales)))
     # Solo cuentan las librerías que carga ESTA página (y las que estas cargan), no todas; y si alguna es posterior, se
     # compara la HUELLA de su código (sin comentarios ni docstrings) de entonces y de hoy (huellas.jl)
     libs = librerias_de(pagina)
     est, posteriores = situacion_codigo("salidas:" * rel(p), libs, mtime(s))
-    est == :al_dia && return "al día"
+    est == :al_dia && return ("al día", ta("al día"))
     cambio = join(posteriores, ", ") * (length(posteriores) == 1 ? " ha cambiado" : " han cambiado")
-    return est == :desfasada ? "código de las librerías cambiado: " * cambio * " después" :
-                               "quizá: " * cambio * " después (¿solo comentarios?)"
+    texto = tna(length(posteriores), "{libs} ha cambiado", "{libs} han cambiado"; libs = join(posteriores, ", "))
+    return est == :desfasada ? ("código de las librerías cambiado: " * cambio * " después",
+                                ta("código de las librerías cambiado: {cambio} después"; cambio = texto)) :
+                               ("quizá: " * cambio * " después (¿solo comentarios?)",
+                                ta("{cambio} después (¿solo comentarios?)"; cambio = texto))
 end
 
 # El estado de un modelo entrenado: al día si sus pesos son posteriores a su código o si la huella del código es la
 # registrada al entrenarlo (o al confirmarlo); si no, «quizá»
-function situacion_modelo(m)
+function situacion_modelo(m)     # (como situacion_salidas: el estado, en español, y el texto para el autor)
     pesos = joinpath(RAIZ, MODELOS[m].pesos)
-    isfile(pesos) || return "no hay pesos entrenados"
+    isfile(pesos) || return ("no hay pesos entrenados", ta("no hay pesos entrenados"))
     cod = codigo_modelo(m)
     est, posteriores = situacion_codigo("modelo:" * m, cod, mtime(pesos))
-    est == :al_dia && return "al día"
-    return est == :desfasada ? "el código de " * join(posteriores, ", ") * " ha cambiado después de entrenarlo" :
-                               "quizá: " * join(posteriores, ", ") * " ha cambiado después de entrenarlo (¿solo comentarios?)"
+    est == :al_dia && return ("al día", ta("al día"))
+    libs = join(posteriores, ", ")
+    return est == :desfasada ? ("el código de " * libs * " ha cambiado después de entrenarlo",
+                                ta("el código de {libs} ha cambiado después de entrenarlo"; libs = libs)) :
+                               ("quizá: " * libs * " ha cambiado después de entrenarlo (¿solo comentarios?)",
+                                ta("{libs} ha cambiado después de entrenarlo (¿solo comentarios?)"; libs = libs))
 end
 
 # Al terminar BIEN una tarea que rehace algo, se apunta la huella del código con que se rehízo
@@ -176,7 +185,7 @@ function confirmar_huella(clave)
         carpeta, ancla = split(clave[11:end], '|'; limit = 2)
         editar_conceptos(Dict("accion" => "siguen", "carpeta" => carpeta, "ancla" => ancla))
     else
-        error("clave no válida")
+        error(ta("clave no válida"))
     end
     return Dict("ok" => true, "clave" => clave)
 end
@@ -184,7 +193,7 @@ end
 # Las piezas derivadas que el panel no comprobaba (PLAN_PANEL.md, fase 2): avisos por FECHAS de sus fuentes, que aquí
 # sí son fiables (son ficheros de datos que solo cambian cuando cambia su contenido)
 function posterior(destino, fuentes)
-    isfile(destino) || return ["no existe $(rel(destino))"]
+    isfile(destino) || return [ta("no existe {ruta}"; ruta = rel(destino))]
     [rel(f) for f in fuentes if isfile(f) && mtime(f) > mtime(destino)]
 end
 function estado_derivadas()
@@ -201,9 +210,9 @@ function estado_derivadas()
         "indice" => posterior(r("md", "asistente_indice.js"), indice_fuentes),
         # (usos.jl decide por huellas qué está desfasado; aquí solo se sabe si su documentación es posterior)
         "usos" => posterior(r("herramientas", "asistente", "usos.json"), [r("md", "ayuda_julia.js"), r("Mapa", "conceptos.json")]),
-        "web" => !isfile(marca) ? Dict("preparada" => "", "aviso" => "no hay ninguna publicación preparada en publicar/") :
+        "web" => !isfile(marca) ? Dict("preparada" => "", "aviso" => ta("no hay ninguna publicación preparada en publicar/")) :
                  Dict("preparada" => fecha(mtime(marca)),
-                      "aviso" => ultimo_commit > mtime(marca) ? "hay commits posteriores a la última publicación preparada" : ""))
+                      "aviso" => ultimo_commit > mtime(marca) ? ta("hay commits posteriores a la última publicación preparada") : ""))
 end
 librerias() = ficheros(CARPETA_LIBRERIAS, p -> endswith(p, ".jl"))
 
@@ -214,8 +223,8 @@ function estado()
     huellas_cache = Dict{String, String}()        # (páginas que cargan las mismas librerías: una sola huella)
     paginas = map(paginas_live()) do p
         s = salidas_de(p)
-        situacion = situacion_salidas(p, huellas_cache)
-        Dict("pagina" => rel(p), "salidas" => isfile(s) ? fecha(mtime(s)) : "—", "estado" => situacion,
+        situacion, texto = situacion_salidas(p, huellas_cache)
+        Dict("pagina" => rel(p), "salidas" => isfile(s) ? fecha(mtime(s)) : "—", "estado" => situacion, "texto" => texto,
              "clave" => "salidas:" * rel(p), "llm" => occursin("ModeloGrabado", read(p, String)))
     end
     ayuda = joinpath(RAIZ, "md", "ayuda_julia.js")
@@ -252,32 +261,32 @@ function estado()
              "por_bajar" => cuenta === nothing ? 0 : parse(Int, cuenta[1]), "por_subir" => cuenta === nothing ? 0 : parse(Int, cuenta[2]),
              "ultimo" => ultimo)
     catch
-        Dict("error" => "no se ha podido consultar git")
+        Dict("error" => ta("no se ha podido consultar git"))
     end
     avisos(cond, texto) = cond ? texto : ""
     return Dict(
         "paginas" => paginas,
-        "ayuda" => avisos(!isfile(ayuda) || t_libs > mtime(ayuda), "alguna librería es más reciente que el índice de la ayuda"),
+        "ayuda" => avisos(!isfile(ayuda) || t_libs > mtime(ayuda), ta("alguna librería es más reciente que el índice de la ayuda")),
         "mapa" => join(filter(!isempty, [
-            avisos(mtime(conceptos_json) > mtime(conceptos_js), "conceptos.json es más reciente que conceptos.js"),
-            avisos(mas_reciente(vcat(temas, [portada])) > mtime(anclas), "hay temas o una portada más recientes que las anclas comprobadas")]), "; "),
+            avisos(mtime(conceptos_json) > mtime(conceptos_js), ta("conceptos.json es más reciente que conceptos.js")),
+            avisos(mas_reciente(vcat(temas, [portada])) > mtime(anclas), ta("hay temas o una portada más recientes que las anclas comprobadas"))]), "; "),
         "cursos" => cursos,
         "libro" => avisos(!isfile(libro) || mtime(conceptos_json) > mtime(libro) || mtime(portada) > mtime(libro),
-                          "el mapa o la portada son más recientes que libro.json"),
+                          ta("el mapa o la portada son más recientes que libro.json")),
         # (sin_web: sin la web del códice en libro.toml no se puede hacer el paquete; reglas.jl lo dice en vez de lanzarlo)
         "paquete" => let sin_web = isempty(strip(string(dato(configuracion_libro(RAIZ), "web", "url", ""))))
                          isfile(version) ? Dict("fecha" => fecha(mtime(version)), "sin_web" => sin_web,
                                                 "aviso" => avisos(mas_reciente(julia_dist) > mtime(version),
-                                                                  "hay ficheros de Julia/ más recientes que el paquete")) :
-                                           Dict("fecha" => "—", "aviso" => "no hay paquete", "sin_web" => sin_web)
+                                                                  ta("hay ficheros de Julia/ más recientes que el paquete"))) :
+                                           Dict("fecha" => "—", "aviso" => ta("no hay paquete"), "sin_web" => sin_web)
                      end,
         # (por huella del código: un cambio solo en comentarios o docstrings no los desfasa; huellas.jl)
-        "modelos" => [(sit = situacion_modelo(m);
+        "modelos" => [((sit, texto) = situacion_modelo(m);
                        Dict("modelo" => x.nombre, "clave" => "modelo:" * m, "tarea" => x.tarea, "estado" => sit,
-                            "aviso" => sit == "al día" ? "" : sit)) for (m, x) in sort(collect(MODELOS); by = first)],
+                            "texto" => texto, "aviso" => sit == "al día" ? "" : texto)) for (m, x) in sort(collect(MODELOS); by = first)],
         "derivadas" => estado_derivadas(),
         "grabaciones" => grabaciones,
-        "config_llm" => isempty(config_llm) ? "ninguna (sin llm.toml)" : join(config_llm, ", "),
+        "config_llm" => isempty(config_llm) ? ta("ninguna (sin llm.toml)") : join(config_llm, ", "),
         "git" => git,
         "itinerarios" => resumen_itinerarios(),
         "referencias" => (try; resumen_referencias(); catch; Dict("total" => 0, "revisadas" => 0, "discrepancias" => 0); end),
@@ -306,8 +315,8 @@ struct Tarea
 end
 
 function pagina_valida(p)
-    p isa AbstractString || error("falta la página")
-    any(x -> rel(x) == p, paginas_live()) || error("página no válida: $p")
+    p isa AbstractString || error(ta("falta la página"))
+    any(x -> rel(x) == p, paginas_live()) || error(ta("página no válida: {pagina}"; pagina = p))
     return p
 end
 
@@ -336,9 +345,9 @@ const ACTUAL = Ref{Union{Ejecucion, Nothing}}(nothing)
 activa() = ACTUAL[] !== nothing && ACTUAL[].proceso !== nothing && process_running(ACTUAL[].proceso)
 
 function lanzar(id, parametros)
-    activa() && error("ya hay una tarea en marcha: espera a que termine o detenla")
+    activa() && error(ta("ya hay una tarea en marcha: espera a que termine o detenla"))
     t = get(POR_ID, id, nothing)
-    t === nothing && error("tarea desconocida")
+    t === nothing && error(ta("tarea desconocida"))
     cmd, extra = t.comando(parametros)
     entorno = merge(Dict(ENV), Dict("GKSwstype" => "nul", "JULIA_PROJECT" => RAIZ), Dict(extra))
     log = tempname() * ".log"
@@ -368,7 +377,7 @@ function informe(desde::Int)
     e === nothing && return Dict("tarea" => "", "texto" => "", "desde" => 0, "activa" => false)
     bytes = isfile(e.log) ? read(e.log) : UInt8[]
     texto = desde < length(bytes) ? String(bytes[desde+1:end]) : ""
-    return Dict("tarea" => e.tarea, "titulo" => POR_ID[e.tarea].titulo, "texto" => texto, "desde" => length(bytes),
+    return Dict("tarea" => e.tarea, "titulo" => Comun.Idioma.ta_dato(POR_ID[e.tarea].titulo), "texto" => texto, "desde" => length(bytes),
                 "activa" => activa(), "codigo" => e.codigo,
                 "segundos" => round(Int, (e.fin > 0 ? e.fin : time()) - e.inicio))
 end
@@ -425,9 +434,9 @@ end
 
 function arrancar_libro()
     libro_propio() && return estado_libro()
-    salud_libro() === nothing || error("ya hay un servidor de este códice en marcha, arrancado fuera del panel: se usa ese")
+    salud_libro() === nothing || error(ta("ya hay un servidor de este códice en marcha, arrancado fuera del panel: se usa ese"))
     puerto = something(PUERTO_FIJO_LIBRO, primero_libre(PUERTOS_LIBRO))
-    puerto_libre(puerto) || error("el puerto $puerto está ocupado (por otro programa o el servidor de otro códice)")
+    puerto_libre(puerto) || error(ta("el puerto {puerto} está ocupado (por otro programa o el servidor de otro códice)"; puerto = puerto))
     log = tempname() * ".log"
     salida = open(log, "w")
     entorno = merge(Dict(ENV), Dict("CODICE_PANEL" => "1", "CODICE_NO_NAVEGADOR" => "1", "GKSwstype" => "nul"))
@@ -453,8 +462,8 @@ function arrancar_libro()
 end
 
 function parar_libro()
-    libro_propio() || error(salud_libro() === nothing ? "el servidor del códice no está en marcha" :
-                            "el servidor del códice se arrancó fuera del panel: páralo en su ventana")
+    libro_propio() || error(salud_libro() === nothing ? ta("el servidor del códice no está en marcha") :
+                            ta("el servidor del códice se arrancó fuera del panel: páralo en su ventana"))
     p = LIBRO[].proceso
     try println(p, "parar"); flush(p) catch end
     for _ in 1:150                      # hasta 15 s para que cierre con orden (con su proceso de trabajo)
@@ -473,7 +482,7 @@ atexit(() -> libro_propio() && try parar_libro() catch end)
 # ── Abrir un fichero del códice (en VS Code o con el programa del sistema) ───────
 function abrir(ruta, con)
     p = normpath(joinpath(RAIZ, ruta))
-    (startswith(p, RAIZ) && ispath(p)) || error("ruta no válida")
+    (startswith(p, RAIZ) && ispath(p)) || error(ta("ruta no válida"))
     if con == "code" && Sys.which(Sys.iswindows() ? "code.cmd" : "code") !== nothing
         Sys.iswindows() ? run(`cmd /c code $p`; wait = false) : run(`code $p`; wait = false)
     elseif Sys.iswindows()
@@ -493,8 +502,8 @@ leer_creditos() = isfile(CREDITOS) ? JSON.parsefile(CREDITOS) : Dict{String, Any
 # Lo escribe herramientas/imagenes/editar.py (Python conserva el orden y el formato del
 # fichero, el mismo que deja inventario.py: así los cambios se ven limpios en git)
 function guardar_credito(ruta, cambios)
-    haskey(leer_creditos(), ruta) || error("imagen no registrada: $ruta")
-    all(k -> k in CAMPOS_EDITABLES, keys(cambios)) || error("campo no editable")
+    haskey(leer_creditos(), ruta) || error(ta("imagen no registrada: {ruta}"; ruta = ruta))
+    all(k -> k in CAMPOS_EDITABLES, keys(cambios)) || error(ta("campo no editable"))
     return herramienta(() -> EditarImagen.editar(RAIZ, ruta, cambios))     # (herramientas/imagenes/editar.jl, en este proceso)
 end
 
@@ -532,12 +541,12 @@ editar_referencia(orden) = herramienta(() -> EditarReferencias.editar(RAIZ, orde
 estado_preguntas() = herramienta(() -> Preguntas.estado(RAIZ))
 pendientes_preguntas() = herramienta(() -> Preguntas.pendientes(RAIZ))
 function registro_preguntas(carpeta)
-    occursin(r"^[A-Za-z0-9_]+$", carpeta) || error("capítulo no válido")
+    occursin(r"^[A-Za-z0-9_]+$", carpeta) || error(ta("capítulo no válido"))
     herramienta(() -> Preguntas.registro(RAIZ, carpeta))
 end
 editar_pregunta(orden) = herramienta(() -> Preguntas.editar(RAIZ, orden))
 function verificar_referencia(id, completar)
-    occursin(r"^[a-z][a-z0-9_-]*$", id) || error("id no válido")
+    occursin(r"^[a-z][a-z0-9_-]*$", id) || error(ta("id no válido"))
     # (bibliografia/verificar.jl y actualizar_bibliografia.jl, en este proceso; lo que cuentan, para la página)
     salida = IOBuffer()
     herramienta(() -> Verificar.verificar_todas(RAIZ, completar ? ["--completar", id] : [id]; io = salida))
@@ -580,7 +589,7 @@ function datos_itinerarios()
         clave = clave_itinerario(it["enlace"])
         objetivos = filter(!isempty, split(first(split(replace(it["enlace"], r"^o=" => ""), '&')), ','))
         Dict("entrada" => it, "clave" => clave,
-             "objetivos" => [get(nombres, o, o * " (¿no existe?)") for o in objetivos],
+             "objetivos" => [get(nombres, o, ta("{id} (¿no existe?)"; id = o)) for o in objetivos],
              "pegamento" => get(peg, clave, nothing))
     end
     sueltos = [k for k in keys(peg) if !any(x -> x["clave"] == k, lista)]
@@ -600,7 +609,7 @@ end
 
 # Lo escribe herramientas/mapa/editar_itinerarios.jl, en este proceso (conserva el orden y el formato de los ficheros)
 function editar_itinerarios(orden)
-    get(orden, "objeto", "") in ("catalogo", "pegamento", "resumen") || error("orden no válida")
+    get(orden, "objeto", "") in ("catalogo", "pegamento", "resumen") || error(ta("orden no válida"))
     return herramienta(() -> EditarItinerarios.editar(RAIZ, orden))
 end
 
@@ -691,6 +700,10 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
 "idiomas/traducciones.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
+# (los mensajes al AUTOR —errores y avisos que llegan a la página, lo que se escribe en la consola—, en su idioma: ta y tna
+#  de Comun. Lo que se ejecuta antes de esta línea —los pasos del arranque, la validación de tareas.json y piezas.json— no
+#  los tiene, y sigue en español; las funciones definidas antes sí, porque se llaman después)
+using .Comun: ta, tna, ta_luego
 herramienta(f) = try f() catch e; error(sprint(showerror, e)) end
 "«Migración desde LaTeX»: los pasos y su estado (con lo que solo sabe el panel: piezas desfasadas, bandeja y git)."
 function estado_migracion()
@@ -704,7 +717,7 @@ end
 function importar_latex(datos)
     nombre = basename(String(get(datos, "nombre", "documento.tex")))
     ext = lowercase(splitext(nombre)[2])
-    ext in (".tex", ".zip") || error("tiene que ser un .tex o un .zip con el proyecto")
+    ext in (".tex", ".zip") || error(ta("tiene que ser un .tex o un .zip con el proyecto"))
     dir = mktempdir()
     try
         f = joinpath(dir, ext == ".zip" ? "proyecto.zip" : nombre)
@@ -712,7 +725,7 @@ function importar_latex(datos)
         parte = get(datos, "parte", nothing)
         dividir = get(datos, "dividir", "capitulos")
         dividir = dividir isa Bool ? dividir : string(dividir)
-        (dividir isa Bool || dividir in ("capitulos", "secciones", "no")) || error("dividir: capitulos, secciones o no")
+        (dividir isa Bool || dividir in ("capitulos", "secciones", "no")) || error(ta("dividir: capitulos, secciones o no"))
         return ImportarLatex.importar(RAIZ, f; dividir, titulo = String(get(datos, "titulo", "")),
                                       prefijo = String(get(datos, "prefijo", "")),
                                       parte = parte isa Integer ? parte : nothing, segundo_plano = true)
@@ -794,7 +807,7 @@ function editar_capitulo(datos)
         delete!(BORRADORES, capitulo_rel(carpeta))
         return r
     end
-    error("acción desconocida: $accion")
+    error(ta("acción desconocida: {accion}"; accion = accion))
 end
 function version_antigua(carpeta, commit)
     contenido = herramienta(() -> Repositorio.version(RAIZ, capitulo_rel(carpeta), commit))
@@ -810,7 +823,7 @@ datos_configuracion() = Dict("libro" => herramienta(() -> EditarConfiguracion.le
 function guardar_configuracion(datos)
     objeto = String(get(datos, "objeto", ""))
     objeto == "libro" ? herramienta(() -> EditarConfiguracion.guardar(RAIZ, datos["cambios"])) :
-    objeto == "llm"   ? herramienta(() -> ConfiguracionLLM.guardar(RAIZ, datos["cambios"])) : error("objeto desconocido: $objeto")
+    objeto == "llm"   ? herramienta(() -> ConfiguracionLLM.guardar(RAIZ, datos["cambios"])) : error(ta("objeto desconocido: {objeto}"; objeto = objeto))
 end
 
 # ── El servidor ─────────────────────────────────────────────────────────────────
@@ -830,11 +843,15 @@ const SCRIPTS_PANEL = Dict("/nav.js" => "nav.js", "/guia.js" => "guia.js")
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
 
 function atender(req::HTTP.Request)
-    HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
+    HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, ta("Host no permitido"))
     ruta = String(first(split(req.target, '?')))
     if haskey(PAGINAS_PANEL, ruta)
         fichero = joinpath(@__DIR__, PAGINAS_PANEL[ruta])
         html = replace(read(fichero, String), "__CLAVE__" => CLAVE)
+        # (en el idioma del AUTOR, su preferencia personal, que el Scriptorium puede cambiar con el panel abierto:
+        #  md/idioma.js y el catálogo del panel, herramientas/idiomas/; diseno/PLAN_IDIOMAS.md, fase 2)
+        Comun.Idioma.al_dia_autor!(RAIZ)
+        html = Comun.Idioma.con_idioma_autor(html, "/libro/md/idioma.js", ["/libro/herramientas/idiomas/"])
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif haskey(SCRIPTS_PANEL, ruta)               # la barra de navegación y los pasos de «Cómo funciona»
         js = read(joinpath(@__DIR__, SCRIPTS_PANEL[ruta]), String)
@@ -859,9 +876,9 @@ function atender(req::HTTP.Request)
         return vista(req.target)
     elseif ruta == "/descargar/publicar.zip"         # «Publicar»: el zip de la web, para subirlo a un servidor propio
         # (un enlace no puede llevar la cabecera de la clave: va en la dirección)
-        get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "clave", "") == CLAVE || return HTTP.Response(403, "Falta la clave del panel")
+        get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "clave", "") == CLAVE || return HTTP.Response(403, ta("Falta la clave del panel"))
         z = joinpath(RAIZ, "publicar.zip")
-        isfile(z) || return HTTP.Response(404, "No hay publicar.zip: prepáralo antes")
+        isfile(z) || return HTTP.Response(404, ta("No hay publicar.zip: prepáralo antes"))
         nombre = string(dato(configuracion_libro(RAIZ), "libro", "nombre_clave", "libro")) * "-web.zip"
         return HTTP.Response(200, ["Content-Type" => "application/zip", "Content-Disposition" => "attachment; filename=\"$nombre\"",
                                    "Cache-Control" => "no-store"], read(z))
@@ -869,13 +886,14 @@ function atender(req::HTTP.Request)
         return imagen(get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "ruta", ""))
     end
     startswith(ruta, "/api/") || return HTTP.Response(404)
-    HTTP.header(req, "X-Panel-Clave", "") == CLAVE || return HTTP.Response(403, "Falta la clave del panel")
+    HTTP.header(req, "X-Panel-Clave", "") == CLAVE || return HTTP.Response(403, ta("Falta la clave del panel"))
     try
         if ruta == "/api/estado"
             return json(estado())
         elseif ruta == "/api/tareas"
-            return json([Dict("id" => t.id, "seccion" => t.seccion, "titulo" => t.titulo, "cuando" => t.cuando,
-                              "duracion" => t.duracion, "parametros" => t.parametros) for t in TAREAS])
+            # (los textos de tareas.json y piezas.json, en el idioma del autor: Traducciones.traducir_definiciones)
+            return json(Traducciones.traducir_definiciones([Dict("id" => t.id, "seccion" => t.seccion, "titulo" => t.titulo, "cuando" => t.cuando,
+                              "duracion" => t.duracion, "parametros" => t.parametros) for t in TAREAS]))
         elseif ruta == "/api/imagenes"
             return json(leer_creditos())
         elseif ruta == "/api/itinerarios" && req.method == "GET"    # (POST, más abajo: editar)
@@ -885,13 +903,15 @@ function atender(req::HTTP.Request)
         elseif ruta == "/api/referencias"
             return json(datos_referencias())
         elseif ruta == "/api/piezas_estado"                       # las piezas y el estado de cada una (reglas.jl)
-            return json(estado_piezas())
+            r = estado_piezas()
+            r["piezas"] = Traducciones.traducir_definiciones(r["piezas"])
+            return json(r)
         elseif ruta == "/api/bandeja" && req.method == "GET"      # la bandeja de revisión (POST, más abajo: marcar)
             return json(datos_bandeja())
         elseif ruta == "/api/plan_al_dia"                         # «Poner al día»: las tareas que arreglan lo desfasado, en orden
-            return json(plan_al_dia())
+            return json(Traducciones.traducir_definiciones(plan_al_dia()))
         elseif ruta == "/api/piezas"                              # las piezas del códice y sus dependencias (maqueta)
-            return HTTP.Response(200, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(leer_piezas()))
+            return HTTP.Response(200, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(Traducciones.traducir_definiciones(leer_piezas())))
         elseif ruta == "/api/preguntas" && req.method == "GET"      # (POST, más abajo: editar una)
             c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "capitulo", "")
             return json(isempty(c) ? estado_preguntas() : registro_preguntas(c))
@@ -960,39 +980,39 @@ elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya
         elseif ruta == "/api/cursos"                              # guardar un curso.json (después, la tarea «cursos»)
             accion = String(get(datos, "accion", ""))
             accion == "comprobar" && return json(herramienta(() -> EditarCurso.comprobar(RAIZ, datos["curso"])))   # (lo que quita: avisos del mapa)
-            accion == "guardar" || error("acción desconocida")
+            accion == "guardar" || error(ta("acción desconocida"))
             return json(guardar_curso(datos["curso"]))
         elseif ruta == "/api/repositorio"                         # guardar (commit + push) o traer (git al-dia)
-            activa() && error("hay una tarea en marcha: espera a que termine antes de tocar el repositorio")
+            activa() && error(ta("hay una tarea en marcha: espera a que termine antes de tocar el repositorio"))
             accion = String(get(datos, "accion", ""))
             return json(accion == "guardar" ? herramienta(() -> Repositorio.guardar(RAIZ, Dict("mensaje" => get(datos, "mensaje", ""), "huella" => get(datos, "huella", "")))) :
                         accion == "traer" ? herramienta(() -> Repositorio.traer(RAIZ)) : accion == "subir" ? herramienta(() -> Repositorio.subir(RAIZ)) :
                         accion == "conectar" ? herramienta(() -> Repositorio.conectar(RAIZ, get(datos, "url", ""))) :
-                        error("acción desconocida: $accion"))
+                        error(ta("acción desconocida: {accion}"; accion = accion)))
         elseif ruta == "/api/capitulo"                            # el editor: vista previa del borrador o guardar
             return json(editar_capitulo(datos))
         elseif ruta == "/api/imagen_subir"                        # el editor: añadir una imagen al capítulo (y a los créditos)
             return json(herramienta(() -> SubirImagen.subir(RAIZ, datos)))
         elseif ruta == "/api/version"                             # «Guardar versión»: commit local (sin subir)
-            activa() && error("hay una tarea en marcha: espera a que termine antes de guardar una versión")
+            activa() && error(ta("hay una tarea en marcha: espera a que termine antes de guardar una versión"))
             return json(herramienta(() -> Repositorio.guardar_version(RAIZ, get(datos, "mensaje", ""))))
         elseif ruta == "/api/capitulos"                           # «Contenido»: capítulo nuevo, renombrar su carpeta, retirarlo
-            activa() && error("hay una tarea en marcha: espera a que termine")
+            activa() && error(ta("hay una tarea en marcha: espera a que termine"))
             accion = String(get(datos, "accion", ""))
             return json(accion == "nuevo" ? herramienta(() -> Capitulos.nuevo(RAIZ, datos)) :
                         accion == "renombrar" ? herramienta(() -> Capitulos.renombrar(RAIZ, String(datos["carpeta"]), String(datos["nueva"]);
                                                                                      aplicar = get(datos, "aplicar", false) === true)) :
                         accion == "retirar" ? herramienta(() -> Capitulos.retirar(RAIZ, String(datos["carpeta"]))) :
-                        error("acción desconocida: $accion"))
+                        error(ta("acción desconocida: {accion}"; accion = accion)))
         elseif ruta == "/api/migracion"                           # «Migración desde LaTeX»: confirmar un paso, probar, importar…
             accion = String(get(datos, "accion", ""))
-            accion in ("probar", "importar", "regenerar") && activa() && error("hay una tarea en marcha: espera a que termine")
+            accion in ("probar", "importar", "regenerar") && activa() && error(ta("hay una tarea en marcha: espera a que termine"))
             return json(herramienta(() -> MigracionLatex.editar(RAIZ, datos)))
         elseif ruta == "/api/latex"                               # de LaTeX: un trozo (el editor) o un documento (capítulos nuevos)
     accion = String(get(datos, "accion", ""))
     accion == "convertir" && return json(herramienta(() -> ImportarLatex.fragmento(RAIZ, String(datos["carpeta"]), String(datos["tex"]))))
-    accion == "importar" || error("acción desconocida: $accion")
-    activa() && error("hay una tarea en marcha: espera a que termine")
+    accion == "importar" || error(ta("acción desconocida: {accion}"; accion = accion))
+    activa() && error(ta("hay una tarea en marcha: espera a que termine"))
     return json(herramienta(() -> importar_latex(datos)))
 elseif ruta == "/api/indice"                              # guardar el índice y reescribir la portada
             return json(guardar_indice(datos))
@@ -1007,7 +1027,7 @@ elseif ruta == "/api/indice"                              # guardar el índice y
         elseif ruta == "/api/libro"                               # arrancar, parar o reiniciar el servidor del códice
             accion = String(get(datos, "accion", ""))
             return json(accion == "arrancar" ? arrancar_libro() : accion == "parar" ? parar_libro() :
-                        accion == "reiniciar" ? reiniciar_libro() : error("acción desconocida: $accion"))
+                        accion == "reiniciar" ? reiniciar_libro() : error(ta("acción desconocida: {accion}"; accion = accion)))
         elseif ruta == "/api/abrir"
             abrir(String(datos["ruta"]), String(get(datos, "con", "code")))
             return json(Dict("ok" => true))
@@ -1022,22 +1042,21 @@ end
 # otro códice se salta: este se abre en el siguiente libre). Se dice claro, en vez del error de HTTP
 if !puerto_libre(PUERTO)
     mio = something(preguntar_puerto(PUERTO, "/quien"), Dict())
-    println(get(mio, "libro", "") == ID_LIBRO ? """
-        El panel de este códice ya está abierto en el puerto $PUERTO (busca su ventana).
-          · Se abre ahora en el navegador: http://127.0.0.1:$PUERTO
-          · Si has actualizado el panel y quieres la versión nueva, cierra esa ventana y vuelve a arrancarlo.""" : """
-        Ya hay un programa escuchando en el puerto $PUERTO (¿el panel de otro códice, o uno anterior que no dice de qué
-        libro es?).
-          · Arranca este sin puerto (busca uno libre) o en otro:  panel.bat 8201   (julia herramientas/panel/panel.jl 8201)""")
+    println(get(mio, "libro", "") == ID_LIBRO ?
+        ta("El panel de este códice ya está abierto en el puerto {puerto} (busca su ventana)."; puerto = PUERTO) * "\n" *
+        "  · " * ta("Se abre ahora en el navegador: {url}"; url = "http://127.0.0.1:$PUERTO") * "\n" *
+        "  · " * ta("Si has actualizado el panel y quieres la versión nueva, cierra esa ventana y vuelve a arrancarlo.") :
+        ta("Ya hay un programa escuchando en el puerto {puerto} (¿el panel de otro códice, o uno anterior que no dice de qué\nlibro es?)."; puerto = PUERTO) * "\n" *
+        "  · " * ta("Arranca este sin puerto (busca uno libre) o en otro:  panel.bat 8201   (julia herramientas/panel/panel.jl 8201)"))
     get(mio, "libro", "") == ID_LIBRO && get(ENV, "CODICE_NO_NAVEGADOR", "") in ("", "0") && Sys.iswindows() &&
         run(`cmd /c start "" http://127.0.0.1:$PUERTO/`; wait = false)
     exit(1)
 end
 let t = strip(replace(replace(string(dato(configuracion_libro(RAIZ), "libro", "titulo", "")), r"<[^>]*>" => " "), r"\s+" => " "))
     # (de qué códice es esta ventana, en su título: si hay varias abiertas, se sabe cuál cerrar)
-    stdout isa Base.TTY && (Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"), stdcall, Cint, (Cwstring,), "Panel: $t") :
-                                              print(stdout, "\e]0;Panel: ", t, "\a"))
-    println("Panel de mantenimiento del códice «$t» en http://127.0.0.1:$PUERTO  (Ctrl+C para cerrarlo)")
+    stdout isa Base.TTY && (Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"), stdcall, Cint, (Cwstring,), ta("Panel: {titulo}"; titulo = t)) :
+                                              print(stdout, "\e]0;", ta("Panel: {titulo}"; titulo = t), "\a"))
+    println(ta("Panel de mantenimiento del códice «{titulo}» en {url}  (Ctrl+C para cerrarlo)"; titulo = t, url = "http://127.0.0.1:$PUERTO"))
 end
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 # (la primera respuesta, aquí mismo: la primera vez, Julia compila todo lo que atiende una petición, y así no la paga

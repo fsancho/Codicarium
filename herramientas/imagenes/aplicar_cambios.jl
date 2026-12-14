@@ -51,13 +51,15 @@ function aplicar(raiz = RAIZ_SISTEMA; io = stdout)
             end
         end
         # (como Python, que escribe la lista con repr: ['a', 'b'])
-        println(io, "$nombre: $(length(get(c, "nuevas", []))) nuevas, $(length(get(c, "atribuciones", []))) atribuciones" *
-                    (isempty(faltan) ? "" : "; NO están en el registro (¿no se usan?): [" * join(["'$x'" for x in faltan], ", ") * "]"))
+        println(io, ta("{fichero}: {nuevas} nuevas, {atribuciones} atribuciones"; fichero = nombre,
+                       nuevas = length(get(c, "nuevas", [])), atribuciones = length(get(c, "atribuciones", []))) *
+                    (isempty(faltan) ? "" : ta("; NO están en el registro (¿no se usan?): [{rutas}]"; rutas = join(["'$x'" for x in faltan], ", "))))
         mv(f, joinpath(carpeta, "aplicados", nombre); force = true)
     end
     escribir_texto(fichero, json_texto(r; sangria = 1) * "\n")
     pend = [k for (k, e) in r if !(get(e, "accion", nothing) in ("mantener", "atribuir"))]
-    println(io, "$(length(r)) imágenes en el registro; $(length(pend)) por resolver (sustituir, rehacer, redibujar, Commons)")
+    println(io, ta("{n} imágenes en el registro; {pendientes} por resolver (sustituir, rehacer, redibujar, Commons)";
+                   n = length(r), pendientes = length(pend)))
     GenerarCreditos.principal(raiz; io)
 end
 

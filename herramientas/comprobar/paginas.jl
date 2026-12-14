@@ -43,14 +43,14 @@ function main(args)
     filtro = isempty(args) ? "" : args[1]
     ps = paginas(raiz, filtro)
     if isempty(ps)
-        println("No hay páginas que revisar", isempty(filtro) ? "." : " con «$filtro» en su carpeta.")
+        println(isempty(filtro) ? ta("No hay páginas que revisar.") : ta("No hay páginas que revisar con «{filtro}» en su carpeta."; filtro = filtro))
         return 0
     end
     if Sys.which("node") === nothing
-        println("Hace falta Node (22 o posterior) para abrir las páginas en Chrome sin ventana.")
+        println(ta("Hace falta Node (22 o posterior) para abrir las páginas en Chrome sin ventana."))
         return 2
     end
-    println("Revisando $(length(ps)) página$(length(ps) == 1 ? "" : "s") en Chrome sin ventana…\n")
+    println(tna(length(ps), "Revisando {n} página en Chrome sin ventana…", "Revisando {n} páginas en Chrome sin ventana…"), "\n")
     flush(stdout)
     p = run(Cmd(`node $(joinpath(@__DIR__, "paginas.mjs")) $raiz $ps`; ignorestatus = true, dir = raiz))
     return p.exitcode

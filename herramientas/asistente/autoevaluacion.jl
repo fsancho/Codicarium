@@ -31,6 +31,11 @@ using JSON, Dates, SHA, Random
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 const CARPETA_PREGUNTAS = joinpath(@__DIR__, "preguntas")
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
+# (las instrucciones al modelo, en el idioma del códice: herramientas/idiomas/modelos_<código>.toml)
+@isdefined(instrucciones_modelo) || include(joinpath(@__DIR__, "..", "comun", "instrucciones_modelo.jl"))
+# (lo que se dice al AUTOR, en su idioma: ta y tna de Julia/Servidor/src/idioma.jl, que ya ha cargado instrucciones_modelo.jl)
+using .Idioma: ta, tna
+Idioma.cargar_autor!(RAIZ)
 const CARPETA_LIBRERIAS = carpeta_codigo(RAIZ, "librerias")   # (libro.toml)
 const MODELO_POR_DEFECTO = dato(configuracion_libro(normpath(joinpath(@__DIR__, "..", ".."))), "modelos", "generar", "mlx-community--DeepSeek-V4.1-Flash-1017-oQ4e-mtp")   # (libro.toml)
 const JUEZ_POR_DEFECTO = dato(configuracion_libro(normpath(joinpath(@__DIR__, "..", ".."))), "modelos", "juez", "gpt-oss:120b")   # (libro.toml; gemma4:31b hasta el 26-11-2026, cuando LLAMUS lo retiró)
@@ -48,7 +53,7 @@ const UNIDAD = Dict(u["id"] => u for u in DATOS["unidades"])
 n_palabras(t) = length(split(strip(String(t))))
 
 # ---------------------------------------------------------------- lo que se le da al modelo
-const INSTRUCCIONES = replace(raw"""
+const INSTRUCCIONES = replace(instrucciones_modelo("autoevaluacion.preguntas", raw"""
 Eres profesor universitario y redactas las preguntas de AUTOEVALUACIÓN que aparecen al final de una sección de un
 libro de texto{libro}, en español. El lector acaba de leer la sección y quiere saber si
 la ha entendido: si falla, la explicación le dirá qué debe repasar.
@@ -81,9 +86,9 @@ Reglas obligatorias:
   en las opciones de las preguntas codigo y en RESPUESTA, punto decimal (0.812).
 - Cada pregunta se entiende sola: sin «como se ve arriba», «en el listado», «en la figura» ni referencias a ejercicios.
 - Escribe «satisfactible» (no «satisfacible»).
-""", "{libro}" => DEL_LIBRO)
+"""), "{libro}" => DEL_LIBRO)
 
-const FORMATO = raw"""
+const FORMATO = instrucciones_modelo("autoevaluacion.formato", raw"""
 Responde SOLO con las preguntas, cada una tras su marcador y con estos campos (cada campo en su propia línea, en
 mayúsculas y sin acentos; los que no tocan a un tipo se omiten):
 
@@ -113,7 +118,7 @@ EXPLICACION:
 (por qué es la correcta)
 ERRORES:
 A) (por qué es un error; solo las opciones erróneas)
-"""
+""")
 
 # ---------------------------------------------------------------- secciones de un capítulo
 # Las secciones con preguntas: niveles 2-4 con al menos MIN_PALABRAS de texto PROPIO (las subsecciones tienen las suyas).
@@ -314,7 +319,8 @@ function ejecutar_codigo(preguntas, libs)
     for f in (entrada, salida, errores)          # (en Windows, el fichero puede seguir abierto un momento)
         try rm(f; force = true) catch end
     end
-    println("    (código de $(length(casos)) pregunta(s) ejecutado en $(round(Int, time() - t0)) s$(agotado ? ", SE AGOTÓ EL TIEMPO" : ""))")
+    println("    (", ta("código de {n} pregunta(s) ejecutado en {s} s"; n = length(casos), s = round(Int, time() - t0)),
+            agotado ? ta(", SE AGOTÓ EL TIEMPO") : "", ")")
     d = Dict{String, Any}(r["id"] => r for r in res)
     for c in casos      # las que no llegaron a terminar
         haskey(d, c["id"]) || (d[c["id"]] = Dict("id" => c["id"], "ok" => false,
@@ -336,7 +342,7 @@ function describir_fallo(p, r)
     end
 end
 
-const INSTRUCCIONES_JUEZ = replace(raw"""
+const INSTRUCCIONES_JUEZ = replace(instrucciones_modelo("autoevaluacion.estudiante", raw"""
 Eres un estudiante muy cuidadoso que acaba de leer esta sección de un libro{libro}. Responde a la
 pregunta de opción múltiple usando el texto. Después di si la pregunta es AMBIGUA: si más de una opción podría
 defenderse como correcta, o ninguna lo es del todo, según el texto.
@@ -345,12 +351,16 @@ Responde SOLO con estas tres líneas:
 RESPUESTA: (letra)
 AMBIGUA: si | no
 MOTIVO: (una o dos frases)
-""", "{libro}" => DEL_LIBRO)
+"""), "{libro}" => DEL_LIBRO)
+
+# (los rótulos de lo que se le da al modelo, en el idioma del códice)
+rotulo_texto(titulo) = replace(instrucciones_modelo("autoevaluacion.etiqueta_texto", "TEXTO DE LA SECCIÓN «{titulo}»:"), "{titulo}" => titulo)
 
 function juzgar_pregunta(juez, texto, titulo, p)
     q = p["enunciado"] * (haskey(p, "codigo") ? "\n```julia\n" * p["codigo"] * "\n```" : "") * "\n" *
         join(["$(c)) $(o)" for (c, o) in zip('A':'D', p["opciones"])], "\n")
-    msj = [sistema(INSTRUCCIONES_JUEZ), usuario("TEXTO DE LA SECCIÓN «$titulo»:\n<<<\n$texto\n>>>\n\nPREGUNTA:\n$q")]
+    msj = [sistema(INSTRUCCIONES_JUEZ), usuario(rotulo_texto(titulo) * "\n<<<\n$texto\n>>>\n\n" *
+                                                  instrucciones_modelo("autoevaluacion.etiqueta_pregunta", "PREGUNTA:") * "\n$q")]
     r = responder(juez, msj; temperatura = 0.0)
     return leer_juicio(r.texto, p)
 end
@@ -390,11 +400,15 @@ function peticion(unidad, pagina, k, libs, firmas, ejercicios)
     s = SECCIONES[pagina][k]
     n = n_palabras(s["cuerpo"]) < 400 ? 2 : 3
     conceptos = conceptos_de(unidad, pagina, k)
-    texto = "ESCRIBE $n PREGUNTAS.\n\nCONCEPTOS (id: nombre — descripción):\n" *
-        join(["- $(c["id"]): $(c["nombre"]) — $(get(c, "descripcion", ""))" for c in conceptos], "\n") *
-        "\n\nLIBRERÍA ($(join(libs, ", ")); solo estas funciones y Julia básica):\n" * firmas *
-        "\n\nEJERCICIOS DEL CAPÍTULO (no los repitas):\n" * join(["- " * e for e in ejercicios], "\n") *
-        "\n\nTEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n" * texto_seccion(pagina, k) * "\n>>>"
+    # (los rótulos, en el idioma del códice)
+    texto = replace(instrucciones_modelo("autoevaluacion.escribe", "ESCRIBE {n} PREGUNTAS."), "{n}" => string(n)) * "\n\n" *
+        instrucciones_modelo("autoevaluacion.etiqueta_conceptos", "CONCEPTOS (id: nombre — descripción):") * "\n" *
+        join(["- $(c["id"]): $(c["nombre"]) — $(get(c, "descripcion", ""))" for c in conceptos], "\n") * "\n\n" *
+        replace(instrucciones_modelo("autoevaluacion.etiqueta_libreria", "LIBRERÍA ({librerias}; solo estas funciones y Julia básica):"),
+                "{librerias}" => join(libs, ", ")) * "\n" * firmas * "\n\n" *
+        instrucciones_modelo("autoevaluacion.etiqueta_ejercicios", "EJERCICIOS DEL CAPÍTULO (no los repitas):") * "\n" *
+        join(["- " * e for e in ejercicios], "\n") *
+        "\n\n" * rotulo_texto(s["titulo"]) * "\n<<<\n" * texto_seccion(pagina, k) * "\n>>>"
     return (n = n, texto = texto, ids_validos = Set(c["id"] for c in conceptos))
 end
 
@@ -421,10 +435,11 @@ function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas,
         end
         isempty(problemas) && break
         intento == 3 && break
-        push!(mensajes, usuario("Hay problemas de formato: " * join(problemas, "; ") *
-                                ". Repite SOLO esas preguntas, completas y con su marcador «=== PREGUNTA n ===»."))
+        push!(mensajes, usuario(replace(instrucciones_modelo("autoevaluacion.reintento_formato", "Hay problemas de formato: " *
+                                "{problemas}. Repite SOLO esas preguntas, completas y con su marcador «=== PREGUNTA n ===»."),
+                                "{problemas}" => join(problemas, "; "))))
     end
-    isempty(preguntas) && (println("  ✗ «$(s["titulo"])»: sin preguntas legibles"); return nothing)
+    isempty(preguntas) && (println("  ✗ ", ta("«{titulo}»: sin preguntas legibles"; titulo = s["titulo"])); return nothing)
     for (i, p) in preguntas
         p["id"] = id_pregunta(p)
         p["conceptos"] = filter(in(ids_validos), p["conceptos"])
@@ -433,10 +448,14 @@ function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas,
     res = ejecutar_codigo(collect(values(preguntas)), libs)
     malas = sort([i for (i, p) in preguntas if haskey(res, p["id"]) && !res[p["id"]]["ok"]])
     if !isempty(malas)
-        push!(mensajes, usuario("He ejecutado el código de las preguntas con la librería: " *
-            join(["en la pregunta $i, $(describir_fallo(preguntas[i], res[preguntas[i]["id"]]))" for i in malas], "; ") *
-            ". Corrige esas preguntas (el código, la respuesta o las opciones, lo que esté mal) y repítelas completas, " *
-            "con su marcador «=== PREGUNTA n ===». Recuerda: el código debe ser autocontenido."))
+        # (en el idioma del códice; lo que dice describir_fallo, que ve también el autor, en español)
+        fallo = instrucciones_modelo("autoevaluacion.fallo", "en la pregunta {i}, {fallo}")
+        push!(mensajes, usuario(replace(instrucciones_modelo("autoevaluacion.reintento_codigo",
+            "He ejecutado el código de las preguntas con la librería: {fallos}. Corrige esas preguntas (el código, la " *
+            "respuesta o las opciones, lo que esté mal) y repítelas completas, con su marcador «=== PREGUNTA n ===». " *
+            "Recuerda: el código debe ser autocontenido."),
+            "{fallos}" => join([replace(fallo, "{i}" => string(i), "{fallo}" => describir_fallo(preguntas[i], res[preguntas[i]["id"]]))
+                                for i in malas], "; "))))
         r = responder(modelo, mensajes; temperatura = 0.2)
         bloques = bloques_preguntas(r.texto)
         for i in malas
@@ -471,7 +490,8 @@ function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas,
     end
     lista = [preguntas[i] for i in sort(collect(keys(preguntas)))]
     estados = join([p["comprobacion_estado"] for p in lista], ", ")
-    println("  ✓ «$(s["titulo"])»: $(length(lista)) preguntas ($estados) en $(round(Int, time() - t0)) s")
+    println("  ✓ ", ta("«{titulo}»: {n} preguntas ({estados}) en {s} s"; titulo = s["titulo"], n = length(lista), estados = estados,
+                       s = round(Int, time() - t0)))
     for p in lista
         p["comprobacion_estado"] == "ok" || println("      $(p["comprobacion_estado"]) · $(p["tipo"]): $(first(p["comprobacion_nota"], 200))")
     end
@@ -522,7 +542,7 @@ function escribir_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, argument
         println(io, "HUELLA: ", s["huella"], "\n\n", peticion(u["id"], pagina, k, libs, firmas, ejercicios).texto, "\n\nRESPUESTA:\n")
     end
     write(fichero, String(take!(io)))
-    println("Cuaderno con $(length(hacer)) secciones: $fichero")
+    println(ta("Cuaderno con {n} secciones: {fichero}"; n = length(hacer), fichero = fichero))
 end
 
 function registrar_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, nombre_modelo)
@@ -532,8 +552,8 @@ function registrar_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, nombre_
     for k in hacer
         s = SECCIONES[pagina][k]
         huella_pedida, texto = get(respuestas, s["ancla"], ("", ""))
-        isempty(texto) && (println("  · «$(s["titulo"])»: sin respuesta en el cuaderno"); continue)
-        huella_pedida == s["huella"] || (println("  ✗ «$(s["titulo"])»: su texto ha cambiado desde que se pidió (pídela de nuevo)"); continue)
+        isempty(texto) && (println("  · ", ta("«{titulo}»: sin respuesta en el cuaderno"; titulo = s["titulo"])); continue)
+        huella_pedida == s["huella"] || (println("  ✗ ", ta("«{titulo}»: su texto ha cambiado desde que se pidió (pídela de nuevo)"; titulo = s["titulo"])); continue)
         pet = peticion(u["id"], pagina, k, libs, firmas, ejercicios)
         bloques = bloques_preguntas(texto)
         preguntas = Any[]
@@ -547,7 +567,8 @@ function registrar_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, nombre_
         end
         isempty(problemas) || println("  ✗ «$(s["titulo"])»: ", join(problemas, "; "))
         isempty(preguntas) && continue
-        length(preguntas) == pet.n || println("  · «$(s["titulo"])»: $(length(preguntas)) preguntas (se pedían $(pet.n))")
+        length(preguntas) == pet.n || println("  · ", ta("«{titulo}»: {n} preguntas (se pedían {pedidas})"; titulo = s["titulo"],
+                                                          n = length(preguntas), pedidas = pet.n))
         res = ejecutar_codigo(preguntas, libs)
         for p in preguntas
             if haskey(res, p["id"])
@@ -568,10 +589,11 @@ function registrar_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, nombre_
             "modelo" => nombre_modelo, "juez" => "", "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"), "preguntas" => preguntas)
         guardar_registro(carpeta, reg)
         hechas += 1
-        println("  ✓ «$(s["titulo"])»: $(length(preguntas)) preguntas ($(join([p["comprobacion_estado"] for p in preguntas], ", ")))")
+        println("  ✓ ", ta("«{titulo}»: {n} preguntas ({estados})"; titulo = s["titulo"], n = length(preguntas),
+                           estados = join([p["comprobacion_estado"] for p in preguntas], ", ")))
         flush(stdout)
     end
-    println("\nGuardadas: $hechas de $(length(hacer)) secciones")
+    println("\n", ta("Guardadas: {hechas} de {total} secciones"; hechas = hechas, total = length(hacer)))
 end
 
 # Las de opción múltiple que esperan al juez, en secciones que no han cambiado: (ancla, sección del registro, k, preguntas)
@@ -597,7 +619,7 @@ function escribir_cuaderno_juez(fichero, u, reg, argumentos)
             INSTRUCCIONES_JUEZ, "\nDespués:\n    autoevaluacion.jl $(join(argumentos, ' ')) --respuestas-juez=<este fichero> --juez=<quién juzga>\n")
     for (ancla, s, k, ps) in pend
         println(io, "\n\n", MARCA, ancla, " — «", s["titulo"], "»\n\nHUELLA: ", s["huella"], "\n")
-        println(io, "TEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n", texto_seccion(pagina, k), "\n>>>\n")
+        println(io, rotulo_texto(s["titulo"]), "\n<<<\n", texto_seccion(pagina, k), "\n>>>\n")
         for p in ps
             println(io, "=== PREGUNTA ", p["id"], " ===\n", p["enunciado"])
             haskey(p, "codigo") && println(io, "```julia\n", p["codigo"], "\n```")
@@ -606,7 +628,8 @@ function escribir_cuaderno_juez(fichero, u, reg, argumentos)
         println(io, "RESPUESTA:\n")
     end
     write(fichero, String(take!(io)))
-    println("Cuaderno del juez con $(sum(length(x[4]) for x in pend; init = 0)) preguntas de $(length(pend)) secciones: $fichero")
+    println(ta("Cuaderno del juez con {preguntas} preguntas de {secciones} secciones: {fichero}";
+               preguntas = sum(length(x[4]) for x in pend; init = 0), secciones = length(pend), fichero = fichero))
 end
 
 function registrar_cuaderno_juez(fichero, u, nombre_juez)
@@ -617,7 +640,7 @@ function registrar_cuaderno_juez(fichero, u, nombre_juez)
     for (ancla, s, k, ps) in pendientes_de_juez(reg, pagina)
         huella_pedida, texto = get(respuestas, ancla, ("", ""))
         isempty(texto) && continue
-        huella_pedida == s["huella"] || (println("  ✗ «$(s["titulo"])»: su texto ha cambiado desde que se pidió"); continue)
+        huella_pedida == s["huella"] || (println("  ✗ ", ta("«{titulo}»: su texto ha cambiado desde que se pidió"; titulo = s["titulo"])); continue)
         marcas = collect(eachmatch(RX_MARCA_PREGUNTA, texto))
         for (j, m) in enumerate(marcas)
             p = findfirst(q -> q["id"] == m.captures[1], ps)
@@ -633,7 +656,7 @@ function registrar_cuaderno_juez(fichero, u, nombre_juez)
         s["juez"] = nombre_juez
     end
     juzgadas > 0 && guardar_registro(carpeta, reg)
-    println("Juzgadas: $juzgadas · dudosas: $dudosas")
+    println(ta("Juzgadas: {juzgadas} · dudosas: {dudosas}"; juzgadas = juzgadas, dudosas = dudosas))
 end
 
 # ---------------------------------------------------------------- registro
@@ -655,12 +678,12 @@ end
 function main(args)
     opcion(n, def = nothing) = (a = findfirst(x -> startswith(x, "--$n="), args); a === nothing ? def : split(args[a], '='; limit = 2)[2])
     unidad = opcion("capitulo")
-    unidad === nothing && error("Falta --capitulo=<id de unidad del mapa> (p. ej. --capitulo=mdp)")
+    unidad === nothing && error(ta("Falta --capitulo=<id de unidad del mapa> (p. ej. --capitulo=mdp)"))
     if !haskey(UNIDAD, unidad)          # (también vale la carpeta del capítulo: Procesos_Decision_Markov)
         u = findfirst(x -> dirname(x["pagina"]) == unidad, collect(values(UNIDAD)))
         u === nothing || (unidad = collect(values(UNIDAD))[u]["id"])
     end
-    haskey(UNIDAD, unidad) || error("Capítulo desconocido: $unidad (ids: $(join(sort(collect(keys(UNIDAD))), ", ")))")
+    haskey(UNIDAD, unidad) || error(ta("Capítulo desconocido: {capitulo} (ids: {ids})"; capitulo = unidad, ids = join(sort(collect(keys(UNIDAD))), ", ")))
     forzar = "--forzar" in args; desfasados = "--desfasados" in args
     limite = parse(Int, opcion("limite", "1000")); filtro = opcion("seccion")
     nombres = (modelo = opcion("modelo", MODELO_POR_DEFECTO), juez = opcion("juez", JUEZ_POR_DEFECTO))
@@ -687,7 +710,7 @@ function main(args)
             end
         end
         cambiadas > 0 && guardar_registro(carpeta, reg)
-        println("Comprobadas de nuevo: $cambiadas")
+        println(ta("Comprobadas de nuevo: {n}"; n = cambiadas))
         return
     end
     hacer = Int[]
@@ -702,8 +725,9 @@ function main(args)
     argumentos = filter(a -> !any(p -> startswith(a, p), ("--pedir", "--respuestas", "--modelo=", "--juez=")), args)
     opcion("pedir-juez") === nothing || return escribir_cuaderno_juez(opcion("pedir-juez"), u, reg, argumentos)
     opcion("respuestas-juez") === nothing || return registrar_cuaderno_juez(opcion("respuestas-juez"), u, nombres.juez)
-    println("«$(u["titulo"])»: $(length(hacer)) secciones por hacer · librerías: $(join(libs, ", ")) · ",
-            "$(length(ejercicios)) ejercicios · $(nombres.modelo) (juez: $(nombres.juez))"); flush(stdout)
+    println(ta("«{titulo}»: {n} secciones por hacer · librerías: {librerias} · {ejercicios} ejercicios · {modelo} (juez: {juez})";
+               titulo = u["titulo"], n = length(hacer), librerias = join(libs, ", "), ejercicios = length(ejercicios),
+               modelo = nombres.modelo, juez = nombres.juez)); flush(stdout)
     isempty(hacer) && return
     opcion("pedir") === nothing || return escribir_cuaderno(opcion("pedir"), u, hacer, libs, firmas, ejercicios, argumentos)
     opcion("respuestas") === nothing || return registrar_cuaderno(opcion("respuestas"), u, hacer, libs, firmas, ejercicios, nombres.modelo)
@@ -724,24 +748,27 @@ function main(args)
             catch err
                 msg = sprint(showerror, err)
                 intento < length(ESPERAS) || (println("  ✗ «$(s["titulo"])»: $(first(msg, 200))"); break)
-                println("  … «$(s["titulo"])»: $(first(msg, 160)) → reintento en $(ESPERAS[intento + 1]) s"); flush(stdout)
+                println("  … ", ta("«{titulo}»: {error} → reintento en {s} s"; titulo = s["titulo"], error = first(msg, 160),
+                                   s = ESPERAS[intento + 1])); flush(stdout)
                 sleep(ESPERAS[intento + 1])
             end
         end
         if hecho === nothing
             fallos_seguidos += 1
-            fallos_seguidos >= MAX_FALLOS && (println("\n$MAX_FALLOS secciones seguidas sin respuesta: me paro (al relanzarlo sigue donde lo dejó)."); break)
+            fallos_seguidos >= MAX_FALLOS && (println("\n", ta("{n} secciones seguidas sin respuesta: me paro (al relanzarlo sigue donde lo dejó).";
+                                                               n = MAX_FALLOS)); break)
             continue
         end
         fallos_seguidos = 0
         reg = leer_registro(carpeta, pagina)          # (se relee: así se puede revisar en el panel mientras tanto)
         reg["secciones"][s["ancla"]] = hecho
         guardar_registro(carpeta, reg)
-        println("    [$n de $(length(hacer))]"); flush(stdout)
+        println("    ", ta("[{n} de {total}]"; n = n, total = length(hacer))); flush(stdout)
     end
     todas = [p for s in values(leer_registro(carpeta, pagina)["secciones"]) for p in s["preguntas"]]
     cuenta(e) = count(p -> p["comprobacion_estado"] == e, todas)
-    println("\nEn el registro: $(length(todas)) preguntas · ok $(cuenta("ok")) · dudosas $(cuenta("dudosa")) · fallos $(cuenta("fallo"))")
+    println("\n", ta("En el registro: {n} preguntas · ok {ok} · dudosas {dudosas} · fallos {fallos}"; n = length(todas),
+                     ok = cuenta("ok"), dudosas = cuenta("dudosa"), fallos = cuenta("fallo")))
 end
 
 main(ARGS)

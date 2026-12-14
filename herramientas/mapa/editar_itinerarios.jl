@@ -36,7 +36,7 @@ end
 Base.showerror(io::IO, e::ErrorItinerario) = print(io, e.mensaje)
 falla(m) = throw(ErrorItinerario(m))
 # (lo que Python daba como KeyError o StopIteration: una orden a la que le falta algo)
-campo(d, k) = haskey(d, k) ? d[k] : falla("orden no válida (falta «$k»)")
+campo(d, k) = haskey(d, k) ? d[k] : falla(ta("orden no válida (falta «{campo}»)"; campo = k))
 ahora() = Dates.format(now(), "yyyy-mm-dd HH:MM")
 
 function escribir(ruta, datos, variable, comentario)
@@ -50,19 +50,19 @@ end
 
 function validar_enlace(raiz, enlace)
     occursin(ENLACE_VALIDO, enlace) ||
-        falla("el enlace debe empezar por o= y no llevar espacios (p. ej. o=mdp.q_learning,reduccion.tsne)")
+        falla(ta("el enlace debe empezar por o= y no llevar espacios (p. ej. o=mdp.q_learning,reduccion.tsne)"))
     ids = Set(c["id"] for c in leer_json(joinpath(raiz, "Mapa", "conceptos.json"))["conceptos"])
     for parte in split(enlace, '&')
         clave, valor = occursin('=', parte) ? split(parte, '='; limit = 2) : (parte, "")
         if clave in ("o", "c", "s")
             for cid in filter(!isempty, split(valor, ','))
-                cid in ids || falla("el concepto «$cid» no existe en el mapa")
+                cid in ids || falla(ta("el concepto «{id}» no existe en el mapa"; id = cid))
             end
         elseif !(clave in ("r",))
-            falla("parámetro desconocido en el enlace: $clave")
+            falla(ta("parámetro desconocido en el enlace: {parametro}"; parametro = clave))
         end
     end
-    isempty(split(enlace, '&')[1][3:end]) && falla("el itinerario no tiene objetivos")
+    isempty(split(enlace, '&')[1][3:end]) && falla(ta("el itinerario no tiene objetivos"))
 end
 
 function catalogo(raiz, orden)
@@ -76,13 +76,13 @@ function catalogo(raiz, orden)
                          "descripcion" => strip(texto_python(get(e, "descripcion", ""))), "enlace" => strip(texto_python(get(e, "enlace", ""))))
         verdadero(get(e, "curso", nothing)) && (entrada["curso"] = strip(texto_python(e["curso"])))
         verdadero(get(e, "grupo", nothing)) && (entrada["grupo"] = strip(texto_python(e["grupo"])))
-        occursin(ID_VALIDO, entrada["id"]) || falla("id no válido: minúsculas, cifras y guiones (p. ej. busqueda-refuerzo)")
-        isempty(entrada["titulo"]) && falla("falta el título")
+        occursin(ID_VALIDO, entrada["id"]) || falla(ta("id no válido: minúsculas, cifras y guiones (p. ej. busqueda-refuerzo)"))
+        isempty(entrada["titulo"]) && falla(ta("falta el título"))
         validar_enlace(raiz, entrada["enlace"])
         original = verdadero(get(orden, "id_original", nothing)) ? orden["id_original"] : entrada["id"]
         k = findfirst(x -> x["id"] == original, lista)
         any(i -> i != k && lista[i]["id"] == entrada["id"], eachindex(lista)) &&
-            falla("ya hay otro itinerario con el id «$(entrada["id"])»")
+            falla(ta("ya hay otro itinerario con el id «{id}»"; id = entrada["id"]))
         if k !== nothing                     # el formulario del panel no envía curso ni grupo: se conservan los de antes
             for c in ("curso", "grupo")
                 !haskey(entrada, c) && haskey(lista[k], c) && (entrada[c] = lista[k][c])
@@ -94,11 +94,11 @@ function catalogo(raiz, orden)
         datos["itinerarios"] = [x for x in lista if x["id"] != id]
     elseif accion == "mover"
         k = findfirst(x -> x["id"] == campo(orden, "id"), lista)
-        k === nothing && falla("orden no válida")
+        k === nothing && falla(ta("orden no válida"))
         j = k + (get(orden, "sentido", 1) > 0 ? 1 : -1)
         1 <= j <= length(lista) && ((lista[k], lista[j]) = (lista[j], lista[k]))
     else
-        falla("acción desconocida: $accion")
+        falla(ta("acción desconocida: {accion}"; accion = accion))
     end
     escribir(ruta, datos, "MAPA_ITINERARIOS",
              "// Generado a partir de itinerarios.json por herramientas/mapa/actualizar_mapa.jl: no editar a mano.")
@@ -109,12 +109,12 @@ function pegamento(raiz, orden)
     ruta = joinpath(raiz, "Mapa", "pegamentos.json")
     datos = isfile(ruta) ? leer_json(ruta) : Objeto()
     clave = campo(orden, "clave")
-    haskey(datos, clave) || falla("ese itinerario no tiene pegamento todavía: genéralo primero")
+    haskey(datos, clave) || falla(ta("ese itinerario no tiene pegamento todavía: genéralo primero"))
     e = datos[clave]
     accion = campo(orden, "accion")
     if accion == "elegir"
         modelo = campo(orden, "modelo")
-        haskey(e["versiones"], modelo) || falla("versión desconocida: $modelo")
+        haskey(e["versiones"], modelo) || falla(ta("versión desconocida: {version}"; version = modelo))
         if get(e, "elegido", nothing) != modelo
             e["elegido"] = modelo
             e["revisado"] = false          # (otra versión: hay que volver a revisarla)
@@ -131,15 +131,15 @@ function pegamento(raiz, orden)
                          "introduccion" => strip(texto_python(get(t, "introduccion", ""))),
                          "transiciones" => objeto([texto_python(k) => strip(texto_python(v)) for (k, v) in trans]...),
                          "cierre" => strip(texto_python(get(t, "cierre", ""))))
-        (isempty(version["introduccion"]) || isempty(version["cierre"])) && falla("la introducción y el cierre no pueden quedar vacíos")
+        (isempty(version["introduccion"]) || isempty(version["cierre"])) && falla(ta("la introducción y el cierre no pueden quedar vacíos"))
         base_trans = verdadero(get(base, "transiciones", nothing)) ? base["transiciones"] : Objeto()
         Set(keys(version["transiciones"])) != Set(keys(base_trans)) && verdadero(base) &&
-            falla("las transiciones no coinciden con las de la versión de partida")
+            falla(ta("las transiciones no coinciden con las de la versión de partida"))
         e["versiones"]["editado"] = version
         e["elegido"] = "editado"
         e["revisado"] = true
     else
-        falla("acción desconocida: $accion")
+        falla(ta("acción desconocida: {accion}"; accion = accion))
     end
     escribir(ruta, datos, "MAPA_PEGAMENTOS",
              "// Generado por herramientas/mapa/pegamento.jl (copia de pegamentos.json): el «pegamento» de los itinerarios")
@@ -174,11 +174,11 @@ function resumen(raiz, orden)
     ruta = joinpath(raiz, "Mapa", "resumenes.json")
     datos = isfile(ruta) ? leer_json(ruta) : Objeto()
     cid = campo(orden, "id")
-    haskey(datos, cid) || falla("ese concepto no tiene resumen todavía: genéralo primero")
+    haskey(datos, cid) || falla(ta("ese concepto no tiene resumen todavía: genéralo primero"))
     e = datos[cid]
-    get(orden, "accion", nothing) == "guardar" || falla("acción desconocida")
+    get(orden, "accion", nothing) == "guardar" || falla(ta("acción desconocida"))
     texto = strip(texto_python(get(orden, "texto", "")))
-    isempty(texto) && falla("el resumen no puede quedar vacío")
+    isempty(texto) && falla(ta("el resumen no puede quedar vacío"))
     if texto != strip(get(e, "texto", ""))
         e["texto"] = texto
         e["editado"] = ahora()

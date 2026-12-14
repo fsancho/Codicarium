@@ -71,7 +71,7 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
         if length(enc) == length(lista) && all(e[2] == a["nivel"] for (e, a) in zip(enc, lista))
             pares = collect(zip(enc, lista))
         else
-            push!(avisos, "$pagina: $(length(enc)) encabezados en el texto y $(length(lista)) anclas: se emparejan por título")
+            push!(avisos, ta("{pagina}: {n} encabezados en el texto y {anclas} anclas: se emparejan por título"; pagina = pagina, n = length(enc), anclas = length(lista)))
             pares = Any[]
             for e in enc
                 t = titulo_sin_nivel(e[3])
@@ -96,7 +96,7 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
         for c in datos["conceptos"]
             d = verdadero(get(c, "definido_en", nothing)) ? c["definido_en"] : Objeto()
             if get(d, "unidad", nothing) == u["id"] && verdadero(get(d, "seccion", nothing)) && !(d["seccion"] in titulos)
-                push!(avisos, "$(c["id"]): sección «$(d["seccion"])» no encontrada en $pagina")
+                push!(avisos, ta("{id}: sección «{seccion}» no encontrada en {pagina}"; id = c["id"], seccion = d["seccion"], pagina = pagina))
             end
         end
     end
@@ -106,11 +106,12 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
     escribir_texto(f_js, "// Generado por herramientas/mapa/secciones.jl: el texto de los capítulos por secciones (copia de secciones.json)\n" *
                          "window.MAPA_SECCIONES = " * json_texto(salida) * ";\n")
     n = sum(length(v) for v in values(salida); init = 0)
-    println(io, "$n secciones de $(length(salida)) páginas en Mapa/secciones.json ($(@sprintf("%.0f", filesize(f_js) / 1024)) KB)")
+    println(io, ta("{n} secciones de {paginas} páginas en Mapa/secciones.json ({kb} KB)"; n = n, paginas = length(salida),
+                   kb = @sprintf("%.0f", filesize(f_js) / 1024)))
     FuentesMapa.principal(raiz; io)
     IndiceAsistente.principal(raiz; io)
     if !isempty(avisos)
-        println(io, "\nAVISOS ($(length(avisos)))")
+        println(io, "\n", ta("AVISOS ({n})"; n = length(avisos)))
         foreach(a -> println(io, "  - ", a), avisos)
     end
 end

@@ -79,7 +79,8 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
     escribir_texto(joinpath(raiz, "Mapa", "fuentes.js"),
         "// Generado por herramientas/bibliografia/fuentes_mapa.jl: las referencias citadas en la sección de cada concepto\n" *
         "window.MAPA_FUENTES = " * json_texto(objeto("referencias" => publico, "conceptos" => por_concepto); compacto = true) * ";\n")
-    println(io, "Fuentes del mapa: $(length(por_concepto)) conceptos con referencias ($(length(usadas)) referencias) en Mapa/fuentes.js")
+    println(io, ta("Fuentes del mapa: {n} conceptos con referencias ({referencias} referencias) en Mapa/fuentes.js";
+                   n = length(por_concepto), referencias = length(usadas)))
 end
 
 main(args) = (principal(); 0)

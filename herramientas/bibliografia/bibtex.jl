@@ -52,11 +52,11 @@ function leer_valor(t, i)
     partes = String[]
     while true
         while i < length(t) && isspace(t[i+1]); i += 1; end
-        i < length(t) || throw(ErrorBibtex("BibTeX incompleto"))
+        i < length(t) || throw(ErrorBibtex(ta("BibTeX incompleto")))
         if t[i+1] == '{'
             nivel, j = 0, i
             while true
-                j < length(t) || throw(ErrorBibtex("BibTeX incompleto: falta cerrar una llave"))
+                j < length(t) || throw(ErrorBibtex(ta("BibTeX incompleto: falta cerrar una llave")))
                 nivel += t[j+1] == '{' ? 1 : t[j+1] == '}' ? -1 : 0
                 nivel == 0 && break
                 j += 1
@@ -65,11 +65,11 @@ function leer_valor(t, i)
         elseif t[i+1] == '"'
             j = i + 1
             while j < length(t) && (t[j+1] != '"' || t[j] == '\\'); j += 1; end
-            j < length(t) || throw(ErrorBibtex("BibTeX incompleto: faltan unas comillas"))
+            j < length(t) || throw(ErrorBibtex(ta("BibTeX incompleto: faltan unas comillas")))
             push!(partes, String(t[i+2:j])); i = j + 1
         else
             m = match(r"^[^,}\s#]+", resto(t, i))
-            m === nothing && throw(ErrorBibtex("BibTeX: valor no válido"))
+            m === nothing && throw(ErrorBibtex(ta("BibTeX: valor no válido")))
             push!(partes, m.match); i += length(m.match)
         end
         while i < length(t) && isspace(t[i+1]); i += 1; end
@@ -90,7 +90,7 @@ function entradas(texto)
         tipo in ("comment", "preamble", "string") && continue
         i = length(texto[1:prevind(texto, m.offset)]) + length(m.match)          # (posición, en caracteres, tras la llave)
         j = findnext(==(','), t, i + 1)
-        j === nothing && throw(ErrorBibtex("BibTeX: falta la coma tras la clave"))
+        j === nothing && throw(ErrorBibtex(ta("BibTeX: falta la coma tras la clave")))
         j -= 1
         clave, i = String(strip(String(t[i+1:j]))), j + 1
         campos = Objeto()

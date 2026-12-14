@@ -67,7 +67,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   `md/idiomas/`, sin terminar: `diseno/PLAN_IDIOMAS.md`, en el repositorio del sistema). En inglés, los tipos de bloque
   también con su nombre en inglés (`definition`, `theorem`, `lemma`, `proposition`, `corollary`, `principle`,
   `remark`, `algorithm`, `example`, `exercise`, `proof`, `advanced`), las leyendas nativas en inglés (`Figure`,
-  `Table`, `Listing`) y `{advanced}` por `{avanzado}`.
+  `Table`, `Listing`), `{advanced}` por `{avanzado}`, `:::tabs synced` por `:::tabs sincronizadas` y
+  `~~~~ Julia live interactive` por `~~~~ Julia live interactivo`.
 - **Notas al margen**: en línea, `texto ^[la nota, con $fórmulas$ y [enlaces](url)]`; o `!!!side:#` (y la llamada
   `$^#$`, o `!!!side:#etiq` + `$^{#etiq}$`). Se colocan solas a la altura de su llamada. La nota en línea puede
   ocupar varias líneas del párrafo y llevar `código` (sus corchetes no cuentan). Ambas valen también en el título de un
@@ -261,6 +262,19 @@ cambian sus rutas en todo el códice. La primera parte
   códice nuevo, `{{t:texto}}`. Las instrucciones del asistente del lector a su modelo, por idioma:
   `md/idiomas/asistente_<código>.js` (traducción de `md/asistente_instrucciones.js`, con las mismas claves).
   `julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl` (y, en el panel, la pieza «Traducciones») dice qué falta traducir.
+- **Los textos para el AUTOR** (el panel, las herramientas, el Scriptorium) salen en el IDIOMA DEL AUTOR, que es una
+  preferencia personal (el selector 🌐 del Scriptorium, `~/.libros-vivos/preferencias.toml`; `CODICE_IDIOMA_AUTOR=en`
+  lo impone para probar), independiente del idioma del códice. En las páginas del panel, el mismo `t()` de
+  `md/idioma.js` (el panel lo pone en el idioma del autor, con su catálogo `herramientas/idiomas/<código>.js`); en
+  Julia, `ta("…"; hueco = valor)` y `tna(n, "uno", "varios")` (exportados por `Comun`), nunca `t`, que es el del
+  códice. Un texto de unos DATOS (los nombres y descripciones de `tareas.json` y `piezas.json`, el esquema de
+  «Configuración») se traduce al mandarlo a la página con `ta_dato`; en una tabla de Julia se marca con
+  `ta_luego("…")` para que la comprobación lo encuentre. El Scriptorium, con su catálogo `biblioteca/idiomas/`.
+  Las instrucciones a los modelos que proponen algo PARA EL CÓDICE (resúmenes, conceptos, pegamento, preguntas, usos),
+  en el idioma del códice: `instrucciones_modelo("nombre", raw"""…""")` (la versión española en el código; las
+  demás, en `herramientas/idiomas/modelos_<código>.toml`). La comprobación mira los tres conjuntos (lector, autor,
+  Scriptorium), cada uno con su catálogo; `--fusionar [autor|scriptorium] en [--sin-huerfanas] f.json` añade
+  traducciones.
 
 ## 8. Al trabajar con Claude Code en un códice
 

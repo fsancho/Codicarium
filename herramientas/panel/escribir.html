@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Escribir</title>
+<title data-t>Escribir</title>
 <style>
   /* ESCRIBIR: el editor de capítulos (PLAN.md §3, fase 2). El texto del capítulo a la izquierda y, a la derecha, la página
      tal como la verá el lector (markdeep la dibuja en el navegador: un iframe con el borrador, /vista/…). Por dentro:
@@ -186,51 +186,51 @@
 </head>
 <body>
 <header>
-  <h1>Escribir</h1>
+  <h1><span data-t>Escribir</span></h1>
   <script src="/nav.js"></script>
 </header>
 
 <div class="barra">
-  <select id="capitulo" title="El capítulo que se edita"></select>
-  <button id="guardar" data-ico="guardar" data-con-texto disabled title="Guardar el capítulo (Ctrl+S)">Guardar</button>
+  <select id="capitulo" title="El capítulo que se edita" data-t-title="El capítulo que se edita"></select>
+  <button id="guardar" data-ico="guardar" data-con-texto disabled title="Guardar el capítulo (Ctrl+S)" data-t data-t-title="Guardar el capítulo (Ctrl+S)">Guardar</button>
   <span id="estado-guardado" class="nota"></span>
-  <span class="modos" role="group" aria-label="Modo de edición">
-    <button data-modo="texto" data-ico="texto_vista" class="activo" title="El texto completo a la izquierda y la página a la derecha: para escribir y crear páginas">Texto y vista</button><button
-            data-modo="pagina" data-ico="pagina" title="Solo la página: doble clic en un trozo para retocarlo">Sobre la página</button>
+  <span class="modos" role="group" aria-label="Modo de edición" data-t-aria-label="Modo de edición">
+    <button data-modo="texto" data-ico="texto_vista" class="activo" title="El texto completo a la izquierda y la página a la derecha: para escribir y crear páginas" data-t data-t-title="El texto completo a la izquierda y la página a la derecha: para escribir y crear páginas">Texto y vista</button><button
+            data-modo="pagina" data-ico="pagina" title="Solo la página: doble clic en un trozo para retocarlo" data-t data-t-title="Solo la página: doble clic en un trozo para retocarlo">Sobre la página</button>
   </span>
-  <button class="sec solo-pagina" id="b-deshacer" data-ico="deshacer" disabled title="Deshacer el último cambio hecho sobre la página">Deshacer</button>
-  <span class="nota solo-pagina">Doble clic en un párrafo, un título o un bloque para editarlo.</span>
+  <button class="sec solo-pagina" id="b-deshacer" data-ico="deshacer" disabled title="Deshacer el último cambio hecho sobre la página" data-t data-t-title="Deshacer el último cambio hecho sobre la página">Deshacer</button>
+  <span class="nota solo-pagina" data-t>Doble clic en un párrafo, un título o un bloque para editarlo.</span>
   <div class="derecha">
-    <button class="sec" id="b-version" data-ico="version" title="Guarda una versión de todo el códice, a la que podrás volver">Guardar versión…</button>
-    <button class="sec" id="b-historial" data-ico="historial" title="Las versiones guardadas de este capítulo">Historial…</button>
-    <button class="sec solo-texto activo" id="b-colores" data-ico="colores" aria-pressed="true" title="Colorear el texto (títulos, bloques, fórmulas, código…) o verlo sin colores">Colores</button>
-    <button class="sec solo-texto activo" id="b-vista" data-ico="vista" aria-pressed="true" title="Enseñar u ocultar la vista previa">Vista previa</button>
-    <a class="ico-ayuda" data-ico="ayuda" href="/libro/herramientas/tutorial/index.html" target="_blank" title="Cómo se escribe un capítulo (se abre aparte)">Ayuda</a>
+    <button class="sec" id="b-version" data-ico="version" title="Guarda una versión de todo el códice, a la que podrás volver" data-t data-t-title="Guarda una versión de todo el códice, a la que podrás volver">Guardar versión…</button>
+    <button class="sec" id="b-historial" data-ico="historial" title="Las versiones guardadas de este capítulo" data-t data-t-title="Las versiones guardadas de este capítulo">Historial…</button>
+    <button class="sec solo-texto activo" id="b-colores" data-ico="colores" aria-pressed="true" title="Colorear el texto (títulos, bloques, fórmulas, código…) o verlo sin colores" data-t data-t-title="Colorear el texto (títulos, bloques, fórmulas, código…) o verlo sin colores">Colores</button>
+    <button class="sec solo-texto activo" id="b-vista" data-ico="vista" aria-pressed="true" title="Enseñar u ocultar la vista previa" data-t data-t-title="Enseñar u ocultar la vista previa">Vista previa</button>
+    <a class="ico-ayuda" data-ico="ayuda" href="/libro/herramientas/tutorial/index.html" target="_blank" title="Cómo se escribe un capítulo (se abre aparte)" data-t data-t-title="Cómo se escribe un capítulo (se abre aparte)">Ayuda</a>
   </div>
 </div>
 
 <div class="barra insertar" id="insertar">
-  <button class="her" data-ins="seccion" data-ico="seccion" title="Una sección nueva (## Título)">Sección</button>
-  <button class="her" data-ins="avanzada" data-ico="avanzada" title="Marcar (o desmarcar) como AVANZADA la sección en la que está el cursor: «{avanzado}» al final de su título. Se ve como una etiqueta junto al título, y los cursos pueden quitar lo avanzado">Avanzada</button>
-  <button class="her" data-ins="negrita" data-ico="negrita" title="Negrita (**texto**)">Negrita</button>
-  <button class="her" data-ins="cursiva" data-ico="cursiva" title="Cursiva (*texto*)">Cursiva</button>
-  <button class="her" data-ins="enlace" data-ico="enlace" title="Un enlace [texto](dirección)">Enlace</button>
-  <button class="her" data-ins="formula" data-ico="formula" title="Una fórmula en LaTeX ($…$)">Fórmula</button>
+  <button class="her" data-ins="seccion" data-ico="seccion" title="Una sección nueva (## Título)" data-t data-t-title="Una sección nueva (## Título)">Sección</button>
+  <button class="her" data-ins="avanzada" data-ico="avanzada" title="Marcar (o desmarcar) como AVANZADA la sección en la que está el cursor: «{avanzado}» al final de su título. Se ve como una etiqueta junto al título, y los cursos pueden quitar lo avanzado" data-t data-t-title="Marcar (o desmarcar) como AVANZADA la sección en la que está el cursor: «{avanzado}» al final de su título. Se ve como una etiqueta junto al título, y los cursos pueden quitar lo avanzado">Avanzada</button>
+  <button class="her" data-ins="negrita" data-ico="negrita" title="Negrita (**texto**)" data-t data-t-title="Negrita (**texto**)">Negrita</button>
+  <button class="her" data-ins="cursiva" data-ico="cursiva" title="Cursiva (*texto*)" data-t data-t-title="Cursiva (*texto*)">Cursiva</button>
+  <button class="her" data-ins="enlace" data-ico="enlace" title="Un enlace [texto](dirección)" data-t data-t-title="Un enlace [texto](dirección)">Enlace</button>
+  <button class="her" data-ins="formula" data-ico="formula" title="Una fórmula en LaTeX ($…$)" data-t data-t-title="Una fórmula en LaTeX ($…$)">Fórmula</button>
   <span class="sep"></span>
   <div class="menu-ins">
-    <button class="her" data-menu="m-bloque" data-ico="bloque" title="Definición, teorema, ejemplo, ejercicio…">Bloque</button>
+    <button class="her" data-menu="m-bloque" data-ico="bloque" title="Definición, teorema, ejemplo, ejercicio…" data-t data-t-title="Definición, teorema, ejemplo, ejercicio…">Bloque</button>
     <div class="desplegable" id="m-bloque"></div>
   </div>
-  <button class="her" data-ins="codigo" data-ico="codigo" title="Un bloque de Julia que el lector puede ejecutar">Código ejecutable</button>
-  <button class="her" data-ins="margen" data-ico="margen" title="Una nota al margen, a la altura de esta línea">Nota al margen</button>
-  <button class="her" id="b-imagen" data-ico="imagen" title="Añadir una imagen (se guarda en el capítulo y se apunta en los créditos)">Imagen</button>
-  <button class="her" id="b-latex" data-ico="latex" title="Pegar un trozo de LaTeX y convertirlo al formato del códice (enunciados, fórmulas, listas, dibujos TikZ…)">LaTeX…</button>
+  <button class="her" data-ins="codigo" data-ico="codigo" title="Un bloque de Julia que el lector puede ejecutar" data-t data-t-title="Un bloque de Julia que el lector puede ejecutar">Código ejecutable</button>
+  <button class="her" data-ins="margen" data-ico="margen" title="Una nota al margen, a la altura de esta línea" data-t data-t-title="Una nota al margen, a la altura de esta línea">Nota al margen</button>
+  <button class="her" id="b-imagen" data-ico="imagen" title="Añadir una imagen (se guarda en el capítulo y se apunta en los créditos)" data-t data-t-title="Añadir una imagen (se guarda en el capítulo y se apunta en los créditos)">Imagen</button>
+  <button class="her" id="b-latex" data-ico="latex" title="Pegar un trozo de LaTeX y convertirlo al formato del códice (enunciados, fórmulas, listas, dibujos TikZ…)" data-t data-t-title="Pegar un trozo de LaTeX y convertirlo al formato del códice (enunciados, fórmulas, listas, dibujos TikZ…)">LaTeX…</button>
   <div class="menu-ins">
-    <button class="her" data-menu="m-cita" data-ico="cita" title="Citar una referencia de la bibliografía del códice">Cita</button>
+    <button class="her" data-menu="m-cita" data-ico="cita" title="Citar una referencia de la bibliografía del códice" data-t data-t-title="Citar una referencia de la bibliografía del códice">Cita</button>
     <div class="desplegable" id="m-cita"></div>
   </div>
   <div class="menu-ins">
-    <button class="her" data-menu="m-ref" data-ico="referencia" title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)">Referencia</button>
+    <button class="her" data-menu="m-ref" data-ico="referencia" title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)" data-t data-t-title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)">Referencia</button>
     <div class="desplegable" id="m-ref"></div>
   </div>
 </div>
@@ -240,71 +240,71 @@
 <div id="zona">
   <div id="lado-texto">
     <div id="editor" class="coloreado"><div id="numeros" aria-hidden="true"></div><div id="capas"><pre id="resaltado" aria-hidden="true"></pre><textarea
-      id="texto" spellcheck="true" lang="es" disabled placeholder="Elige un capítulo…"></textarea></div></div>
+      id="texto" spellcheck="true" lang="es" disabled placeholder="Elige un capítulo…" data-t-placeholder="Elige un capítulo…"></textarea></div></div>
     <div id="avisos"></div>
     <div id="pie"><span id="pos">—</span><span id="cuenta"></span></div>
   </div>
-  <div id="division" title="Arrastra para cambiar el ancho del texto y de la vista (doble clic: mitad y mitad)">
-    <button id="b-a-texto" title="Llevar el texto a lo que se ve en la vista">&larr;</button>
-    <button id="b-a-vista" title="Llevar la vista a lo que se ve en el texto">&rarr;</button>
+  <div id="division" title="Arrastra para cambiar el ancho del texto y de la vista (doble clic: mitad y mitad)" data-t-title="Arrastra para cambiar el ancho del texto y de la vista (doble clic: mitad y mitad)">
+    <button id="b-a-texto" title="Llevar el texto a lo que se ve en la vista" data-t-title="Llevar el texto a lo que se ve en la vista">&larr;</button>
+    <button id="b-a-vista" title="Llevar la vista a lo que se ve en el texto" data-t-title="Llevar la vista a lo que se ve en el texto">&rarr;</button>
   </div>
   <div id="lado-vista">
-    <iframe id="vista" title="Vista previa del capítulo"></iframe>
-    <div id="vista-actualizando">actualizando…</div>
+    <iframe id="vista" title="Vista previa del capítulo" data-t-title="Vista previa del capítulo"></iframe>
+    <div id="vista-actualizando"><span data-t>actualizando…</span></div>
   </div>
 </div>
 
 <dialog id="d-version">
-  <h2>Guardar una versión</h2>
-  <p class="nota">Guarda TODO el códice tal como está ahora (no solo este capítulo), en este ordenador. Podrás ver cualquier versión
+  <h2 data-t>Guardar una versión</h2>
+  <p class="nota" data-t>Guarda TODO el códice tal como está ahora (no solo este capítulo), en este ordenador. Podrás ver cualquier versión
   y volver a ella desde «Historial». Escribe en unas palabras qué has cambiado:</p>
-  <textarea id="v-mensaje" rows="3" placeholder="p. ej. «Primer borrador de la sección de ejemplos»"></textarea>
+  <textarea id="v-mensaje" rows="3" placeholder="p. ej. «Primer borrador de la sección de ejemplos»" data-t-placeholder="p. ej. «Primer borrador de la sección de ejemplos»"></textarea>
   <div id="v-aviso"></div>
-  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="v-guardar">Guardar la versión</button></div>
+  <div class="botones"><button class="sec" data-cerrar data-t>Cancelar</button><button id="v-guardar" data-t>Guardar la versión</button></div>
 </dialog>
 
 <dialog id="d-imagen">
-  <h2>Añadir una imagen</h2>
-  <div class="pestanas"><button data-p="nueva" class="activa">Subir una nueva</button><button data-p="existentes">Ya en este capítulo</button></div>
+  <h2 data-t>Añadir una imagen</h2>
+  <div class="pestanas"><button data-p="nueva" class="activa" data-t>Subir una nueva</button><button data-p="existentes" data-t>Ya en este capítulo</button></div>
   <div id="p-nueva">
     <div class="rejilla">
-      <label for="i-fichero">Imagen</label><input type="file" id="i-fichero" accept=".png,.jpg,.jpeg,.gif,.webp,.svg,image/png,image/jpeg,image/gif,image/webp,image/svg+xml">
+      <label for="i-fichero" data-t>Imagen</label><input type="file" id="i-fichero" accept=".png,.jpg,.jpeg,.gif,.webp,.svg,image/png,image/jpeg,image/gif,image/webp,image/svg+xml">
       <span></span><img id="i-previa" alt="">
-      <label for="i-nombre">Nombre del fichero</label><input type="text" id="i-nombre" placeholder="se pone solo al elegir la imagen">
-      <label for="i-leyenda">Leyenda</label><input type="text" id="i-leyenda" placeholder="el texto que irá debajo (y que leen los lectores de pantalla)">
-      <label for="i-ancho">Tamaño</label>
-      <select id="i-ancho"><option value="">el suyo</option><option>25%</option><option>40%</option><option selected>60%</option><option>80%</option><option>100%</option></select>
-      <label>¿De quién es?</label>
+      <label for="i-nombre" data-t>Nombre del fichero</label><input type="text" id="i-nombre" placeholder="se pone solo al elegir la imagen" data-t-placeholder="se pone solo al elegir la imagen">
+      <label for="i-leyenda" data-t>Leyenda</label><input type="text" id="i-leyenda" placeholder="el texto que irá debajo (y que leen los lectores de pantalla)" data-t-placeholder="el texto que irá debajo (y que leen los lectores de pantalla)">
+      <label for="i-ancho" data-t>Tamaño</label>
+      <select id="i-ancho"><option value="" data-t>el suyo</option><option>25%</option><option>40%</option><option selected>60%</option><option>80%</option><option>100%</option></select>
+      <label data-t>¿De quién es?</label>
       <div class="origenes">
-        <label><input type="radio" name="i-origen" value="propia" checked> La he hecho yo</label>
-        <label><input type="radio" name="i-origen" value="ajena_libre"> De otra persona, con licencia libre (Creative Commons, dominio público…)</label>
-        <label><input type="radio" name="i-origen" value="ajena"> De otra persona, con su permiso</label>
+        <label><input type="radio" name="i-origen" value="propia" checked> <span data-t>La he hecho yo</span></label>
+        <label><input type="radio" name="i-origen" value="ajena_libre"> <span data-t>De otra persona, con licencia libre (Creative Commons, dominio público…)</span></label>
+        <label><input type="radio" name="i-origen" value="ajena"> <span data-t>De otra persona, con su permiso</span></label>
       </div>
       <div id="i-ajena" class="oculto">
-        <label for="i-autor">Autor</label><input type="text" id="i-autor" placeholder="quién la hizo">
-        <label for="i-fuente">De dónde sale</label><input type="text" id="i-fuente" placeholder="su dirección (p. ej. la página de Wikimedia Commons) o la referencia">
-        <label for="i-licencia">Licencia</label><input type="text" id="i-licencia" list="licencias" placeholder="p. ej. CC BY-SA 4.0">
+        <label for="i-autor" data-t>Autor</label><input type="text" id="i-autor" placeholder="quién la hizo" data-t-placeholder="quién la hizo">
+        <label for="i-fuente" data-t>De dónde sale</label><input type="text" id="i-fuente" placeholder="su dirección (p. ej. la página de Wikimedia Commons) o la referencia" data-t-placeholder="su dirección (p. ej. la página de Wikimedia Commons) o la referencia">
+        <label for="i-licencia" data-t>Licencia</label><input type="text" id="i-licencia" list="licencias" placeholder="p. ej. CC BY-SA 4.0" data-t-placeholder="p. ej. CC BY-SA 4.0">
       </div>
-      <label for="i-tipo">Tipo</label>
-      <select id="i-tipo"><option value="figura_libro">figura</option><option value="diagrama">diagrama</option><option value="grafica">gráfica</option>
-        <option value="foto">foto</option><option value="ilustracion">ilustración</option><option value="infografia">infografía</option>
-        <option value="captura">captura de pantalla</option><option value="retrato">retrato</option><option value="logo">logotipo</option>
-        <option value="animacion">animación</option><option value="otro">otro</option></select>
-      <label for="i-nota">Nota</label><input type="text" id="i-nota" placeholder="(opcional; para ti: no se publica)">
+      <label for="i-tipo" data-t>Tipo</label>
+      <select id="i-tipo"><option value="figura_libro" data-t>figura</option><option value="diagrama" data-t>diagrama</option><option value="grafica" data-t>gráfica</option>
+        <option value="foto" data-t>foto</option><option value="ilustracion" data-t>ilustración</option><option value="infografia" data-t>infografía</option>
+        <option value="captura" data-t>captura de pantalla</option><option value="retrato" data-t>retrato</option><option value="logo" data-t>logotipo</option>
+        <option value="animacion" data-t>animación</option><option value="otro" data-t>otro</option></select>
+      <label for="i-nota" data-t>Nota</label><input type="text" id="i-nota" placeholder="(opcional; para ti: no se publica)" data-t-placeholder="(opcional; para ti: no se publica)">
     </div>
     <datalist id="licencias"><option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>CC BY-NC-SA 4.0</option><option>CC0 1.0</option>
       <option>Dominio público</option><option>Con permiso del autor</option></datalist>
-    <p class="nota">Se guarda en la carpeta <code>img/</code> del capítulo y se apunta en el registro de créditos de las imágenes
+    <p class="nota" data-t>Se guarda en la carpeta <code>img/</code> del capítulo y se apunta en el registro de créditos de las imágenes
     (página <a href="/imagenes" target="_blank">Imágenes</a>), que el códice publica.</p>
   </div>
   <div id="p-existentes" style="display:none"><div class="existentes" id="i-lista"></div></div>
   <div id="i-aviso"></div>
-  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="i-anadir">Añadir e insertar</button></div>
+  <div class="botones"><button class="sec" data-cerrar data-t>Cancelar</button><button id="i-anadir" data-t>Añadir e insertar</button></div>
 </dialog>
 
 <dialog id="d-latex">
-  <h2>Pegar LaTeX</h2>
-  <p class="nota">Pega un trozo de LaTeX: se convierte al formato del códice y se inserta donde está el cursor. Pasa lo
+  <h2 data-t>Pegar LaTeX</h2>
+  <p class="nota" data-t>Pega un trozo de LaTeX: se convierte al formato del códice y se inserta donde está el cursor. Pasa lo
   habitual (secciones, enunciados de <code>\newtheorem</code>, demostraciones, fórmulas y ecuaciones numeradas, listas,
   tablas sencillas, notas al pie, citas, referencias, <code>\emph</code>…), y los dibujos <code>tikzpicture</code> se
   hacen SVG (unos segundos cada uno). Lo que no sabe convertir se queda tal cual, y se dice. Las macros de
@@ -312,16 +312,19 @@
   sus imágenes y su bibliografía: «Contenido → ＋ Importar de LaTeX…».</p>
   <textarea id="l-tex" rows="14" spellcheck="false" placeholder="\begin{theorem}\label{thm:principal} …"></textarea>
   <div id="l-aviso"></div>
-  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="l-convertir">Convertir e insertar</button></div>
+  <div class="botones"><button class="sec" data-cerrar data-t>Cancelar</button><button id="l-convertir" data-t>Convertir e insertar</button></div>
 </dialog>
 
 <dialog id="d-historial">
   <h2 id="h-titulo">Historial del capítulo</h2>
   <div id="h-cuerpo"></div>
-  <div class="botones" id="h-botones"><button class="sec" data-cerrar>Cerrar</button></div>
+  <div class="botones" id="h-botones"><button class="sec" data-cerrar data-t>Cerrar</button></div>
 </dialog>
 
 <script>
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
+// (los textos fijos de la página, traducidos ya: ponerIconos lee el nombre y la etiqueta de cada botón)
+CODICE_IDIOMA.traducirPagina();
 // ── Los ICONOS de las barras (como en los editores habituales). Cada botón lleva en el HTML su NOMBRE (el que citan la
 // ayuda y el tutorial: «Imagen», «LaTeX…», «Avanzada»…) y data-ico; aquí se cambia por el icono, y el nombre pasa a la
 // etiqueta emergente (y a aria-label, para los lectores de pantalla). Trazos propios en SVG (24×24), como los del panel
@@ -346,7 +349,7 @@ const ICONOS_ED = {
   referencia: '<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
 };
 const DEL_PANEL = {vista: 'ver', imagen: 'imagenes', latex: 'migracion', ayuda: 'ayuda'};   // (los iconos de nav.js)
-const LETRAS = {negrita: '<b>N</b>', cursiva: '<i>C</i>'};                                  // (como en los editores en español)
+const LETRAS = {negrita: t('<b>N</b>'), cursiva: t('<i>C</i>')};                                 // (como en los editores en español)
 function iconoEd(id) {
   if (DEL_PANEL[id] && window.iconoPanel) return window.iconoPanel(DEL_PANEL[id]).replace('class="ico"', 'class="ico-ed"');
   return `<svg class="ico-ed" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONOS_ED[id] || ''}</svg>`;
@@ -393,18 +396,18 @@ function cargarCapitulos() {
               p.capitulos.map(c => `<option value="${esc(c.carpeta)}">${esc(c.titulo || c.carpeta)}</option>`).join('') + '</optgroup>';
     }
     if (d.sueltas && d.sueltas.length)
-      html += `<optgroup label="Fuera del índice">` +
+      html += `<optgroup label="${esc(t('Fuera del índice'))}">` +
               d.sueltas.map(c => `<option value="${esc(c)}">${esc(d.carpetas[c] || c)}</option>`).join('') + '</optgroup>';
     sel.innerHTML = html;
     const pedido = new URLSearchParams(location.search).get('capitulo');
     const primero = sel.options.length ? sel.options[0].value : null;
     const elegido = pedido && [...sel.options].some(o => o.value === pedido) ? pedido : primero;
     if (elegido) abrir(elegido);
-    else mensaje('info', 'Este códice no tiene capítulos todavía (cada uno es una carpeta de <code>Temas/</code>).');
+    else mensaje('info', t('Este códice no tiene capítulos todavía (cada uno es una carpeta de <code>Temas/</code>).'));
   });
 }
 $('capitulo').addEventListener('change', e => {
-  if (hayCambios() && !confirm('Hay cambios sin guardar en este capítulo. ¿Cambiar de capítulo y perderlos?')) {
+  if (hayCambios() && !confirm(t('Hay cambios sin guardar en este capítulo. ¿Cambiar de capítulo y perderlos?'))) {
     e.target.value = CAP; return;
   }
   abrir(e.target.value);
@@ -431,27 +434,25 @@ function marcarEstado(txt, clase) {
   const e = $('estado-guardado');
   $('guardar').disabled = !hayCambios();
   if (txt) { e.textContent = txt; e.className = 'nota ' + (clase || ''); return; }
-  e.textContent = hayCambios() ? 'Cambios sin guardar' : (CAP ? 'Guardado' : '');
+  e.textContent = hayCambios() ? t('Cambios sin guardar') : (CAP ? t('Guardado') : '');
   e.className = 'nota ' + (hayCambios() ? 'cambios' : 'ok');
 }
 function guardar(forzar) {
   if (!hayCambios()) return Promise.resolve(true);
   const enviado = texto.value;
-  marcarEstado('Guardando…');
+  marcarEstado(t('Guardando…'));
   return api('capitulo', {accion: 'guardar', carpeta: CAP, texto: enviado, huella: HUELLA, forzar: !!forzar}).then(r => {
     HUELLA = r.huella; GUARDADO = enviado;
     pintarAvisos(r.avisos); marcarEstado();
     const errores = r.avisos.filter(a => a.tipo === 'error').length;
-    mensaje(errores ? 'info' : '', errores ? `Guardado, pero hay ${errores} error${errores > 1 ? 'es' : ''} que conviene arreglar (abajo, bajo el texto).` : '');
+    mensaje(errores ? 'info' : '', errores ? tn(errores, 'Guardado, pero hay {n} error que conviene arreglar (abajo, bajo el texto).', 'Guardado, pero hay {n} errores que conviene arreglar (abajo, bajo el texto).') : '');
     recargarVista();
     return true;
   }).catch(e => {
     marcarEstado();
     if (e.message.startsWith('CAMBIADO FUERA')) {
-      if (confirm('Este capítulo se ha cambiado FUERA del editor (otro programa) desde que lo abriste.\n\n' +
-                  'Aceptar: guardar lo tuyo encima (se pierde lo de fuera, salvo que esté en una versión guardada).\n' +
-                  'Cancelar: no guardar (copia tu texto, vuelve a abrir el capítulo y pégalo donde toque).')) return guardar(true);
-      mensaje('error', 'No se ha guardado: el capítulo cambió fuera del editor.');
+      if (confirm(t('Este capítulo se ha cambiado FUERA del editor (otro programa) desde que lo abriste.\n\nAceptar: guardar lo tuyo encima (se pierde lo de fuera, salvo que esté en una versión guardada).\nCancelar: no guardar (copia tu texto, vuelve a abrir el capítulo y pégalo donde toque).'))) return guardar(true);
+      mensaje('error', t('No se ha guardado: el capítulo cambió fuera del editor.'));
       return false;
     }
     mensaje('error', esc(e.message));
@@ -573,12 +574,12 @@ function vistaLista(insistir) {
   if (!insistir) return;
   const y = altura, s = seccionDelCursor(), otra = MODO === 'texto' && s !== null && s !== seccionVista;
   seccionVista = s;
-  [150, 500, 1000, 1800].forEach(t => setTimeout(() => {
+  [150, 500, 1000, 1800].forEach(ms => setTimeout(() => {
     try {
       if (otra && irASeccion(s)) return;
       if (y && Math.abs(vista.contentWindow.scrollY - y) > 5) vista.contentWindow.scrollTo(0, y);
     } catch (e) {}
-  }, t));
+  }, ms));
 }
 vista.addEventListener('load', () => vistaLista(true));
 // Cargar la página directamente (abrir un capítulo, cambiar de modo): lo que se estuviera preparando ya no vale
@@ -593,7 +594,7 @@ $('b-vista').onclick = () => {
 
 function pintarAvisos(avisos) {
   $('avisos').innerHTML = (avisos || []).map(a =>
-    `<div class="av ${a.tipo}" data-linea="${a.linea}" title="Ir a la línea ${a.linea}"><span class="l">línea ${a.linea}</span><span>${esc(a.mensaje)}</span></div>`).join('');
+    `<div class="av ${a.tipo}" data-linea="${a.linea}" title="${esc(t('Ir a la línea {n}', {n: a.linea}))}"><span class="l">${esc(t('línea {n}', {n: a.linea}))}</span><span>${esc(a.mensaje)}</span></div>`).join('');
 }
 $('avisos').addEventListener('click', e => {
   const a = e.target.closest('.av'); if (!a) return;
@@ -604,9 +605,9 @@ $('avisos').addEventListener('click', e => {
 function posicion() {
   const antes = texto.value.slice(0, texto.selectionStart);
   const linea = antes.split('\n').length;
-  $('pos').textContent = CAP ? `Línea ${linea}, columna ${antes.length - antes.lastIndexOf('\n')}` : '—';
+  $('pos').textContent = CAP ? t('Línea {linea}, columna {columna}', {linea, columna: antes.length - antes.lastIndexOf('\n')}) : '—';
   const palabras = (texto.value.match(/[\p{L}\p{N}]+/gu) || []).length;
-  $('cuenta').textContent = CAP ? `${palabras.toLocaleString('es')} palabras` : '';
+  $('cuenta').textContent = CAP ? tn(palabras, '{n} palabra', '{n} palabras', {n: palabras.toLocaleString(CODICE_IDIOMA.codigo)}) : '';
 }
 ['keyup', 'click', 'input'].forEach(ev => texto.addEventListener(ev, posicion));
 
@@ -633,7 +634,7 @@ Object.entries({definition: 'def', theorem: 'teorema', lemma: 'lema', propositio
 const COMENTARIO_CODIGO = {netlogo: ';', julia: '#', python: '#', r: '#', bash: '#', sh: '#', toml: '#', javascript: '//', js: '//'};
 const span = (clase, html) => `<span class="${clase}">${html}</span>`;
 // (una fórmula: los \comandos de LaTeX, con su color)
-const formula = t => t.split(/(\\(?:[A-Za-z]+|.))/).map((p, i) => i % 2 ? span('lx', esc(p)) : esc(p)).join('');
+const formula = f => f.split(/(\\(?:[A-Za-z]+|.))/).map((p, i) => i % 2 ? span('lx', esc(p)) : esc(p)).join('');
 // Lo que va dentro de una línea de texto (en el orden en que se prueba, en una sola expresión)
 const RE_EN_LINEA = new RegExp([
   '(?<cl>(?<tics>`+)[^`].*?\\k<tics>(?!`))',                                       // `código`
@@ -652,19 +653,19 @@ const RE_EN_LINEA = new RegExp([
 function enLinea(s) {
   let html = '', i = 0;
   for (const m of s.matchAll(RE_EN_LINEA)) {
-    const g = m.groups, t = m[0];
+    const g = m.groups, tr = m[0];
     html += esc(s.slice(i, m.index));
-    if (g.cl) html += span('cl', esc(t));
-    else if (g.ll || g.rf) html += span('rf', esc(t));
-    else if (g.mb || g.ma) html += span('ma', formula(t));
-    else if (g.nm) html += span('nm', '^[' + enLinea(t.slice(2, -1)) + ']');
+    if (g.cl) html += span('cl', esc(tr));
+    else if (g.ll || g.rf) html += span('rf', esc(tr));
+    else if (g.mb || g.ma) html += span('ma', formula(tr));
+    else if (g.nm) html += span('nm', '^[' + enLinea(tr.slice(2, -1)) + ']');
     else if (g.en) html += span('en', esc(g.ex) + '[' + enLinea(g.tx) + ']') + span('ur', '(' + esc(g.ur) + ')');
-    else if (g.au) html += span('en', esc(t));
-    else if (g.cm) html += span('cm', esc(t));
-    else if (g.ht) html += span('ht', esc(t));
-    else if (g.ng) html += span('ng', esc(t.slice(0, 2)) + enLinea(t.slice(2, -2)) + esc(t.slice(-2)));
-    else if (g.cu) html += span('cu', esc(t[0]) + enLinea(t.slice(1, -1)) + esc(t.slice(-1)));
-    i = m.index + t.length;
+    else if (g.au) html += span('en', esc(tr));
+    else if (g.cm) html += span('cm', esc(tr));
+    else if (g.ht) html += span('ht', esc(tr));
+    else if (g.ng) html += span('ng', esc(tr.slice(0, 2)) + enLinea(tr.slice(2, -2)) + esc(tr.slice(-2)));
+    else if (g.cu) html += span('cu', esc(tr[0]) + enLinea(tr.slice(1, -1)) + esc(tr.slice(-1)));
+    i = m.index + tr.length;
   }
   return html + esc(s.slice(i));
 }
@@ -775,9 +776,9 @@ function pintarEditor() {
   while (s < nuevas.length - p && s < previas.length - p && nuevas[nuevas.length - 1 - s] === previas[previas.length - 1 - s]) s++;
   const hijos = lineasColor.children;
   for (let k = previas.length - s - 1; k >= p; k--) hijos[k].remove();
-  const t = document.createElement('template');
-  t.innerHTML = nuevas.slice(p, nuevas.length - s).join('');
-  lineasColor.insertBefore(t.content, hijos[p] || null);
+  const plantilla = document.createElement('template');
+  plantilla.innerHTML = nuevas.slice(p, nuevas.length - s).join('');
+  lineasColor.insertBefore(plantilla.content, hijos[p] || null);
   lineasPrevias = nuevas;
   // los números de línea, con la altura de cada línea (con el mismo ancho, solo se miden las líneas cambiadas)
   const antes = altos, medir = d => d.getBoundingClientRect().height;
@@ -883,7 +884,7 @@ $('b-a-vista').onclick = () => {
     let y = a.y;
     if (b && l > a.l && b.y > a.y) y = a.y + (b.y - a.y) * (l - a.l) / (b.l - a.l);
     w.scrollTo(0, Math.max(0, y - 20));
-  } catch (e) { mensaje('error', 'No se puede sincronizar la vista: ' + esc(e.message)); }
+  } catch (e) { mensaje('error', t('No se puede sincronizar la vista: {error}', {error: esc(e.message)})); }
 };
 // ←: el texto, a la altura de lo que se ve arriba en la vista
 $('b-a-texto').onclick = () => {
@@ -897,7 +898,7 @@ $('b-a-texto').onclick = () => {
     if (b && y > a.y && b.l > a.l && b.y > a.y) l = a.l + (b.l - a.l) * (y - a.y) / (b.y - a.y);
     texto.scrollTop = Math.max(0, alturaDeLinea(l));
     numeros.scrollTop = texto.scrollTop;
-  } catch (e) { mensaje('error', 'No se puede sincronizar el texto: ' + esc(e.message)); }
+  } catch (e) { mensaje('error', t('No se puede sincronizar el texto: {error}', {error: esc(e.message)})); }
 };
 function irALinea(n) {
   const lineas = texto.value.split('\n');
@@ -939,21 +940,21 @@ function enLineaPropia(bloque, selDesde, selHasta) {
   poner(antes + bloque + despues, antes.length + selDesde, antes.length + (selHasta ?? selDesde));
 }
 const BLOQUES = [
-  ['def', 'Definición'], ['teorema', 'Teorema'], ['lema', 'Lema'], ['proposicion', 'Proposición'], ['corolario', 'Corolario'],
-  ['principio', 'Principio'], ['observacion', 'Observación'],
-  ['alg', 'Algoritmo'], ['ejemplo', 'Ejemplo'], ['ejercicio', 'Ejercicio'],
-  ['demo', 'Demostración'], ['note', 'Nota'], ['warn', 'Advertencia'], ['att', 'Atención'], ['avanzado', 'Avanzado'],
-  ['code', 'Código (listado)'], ['side', 'Nota al margen (bloque)'],
+  ['def', t('Definición')], ['teorema', t('Teorema')], ['lema', t('Lema')], ['proposicion', t('Proposición')], ['corolario', t('Corolario')],
+  ['principio', t('Principio')], ['observacion', t('Observación')],
+  ['alg', t('Algoritmo')], ['ejemplo', t('Ejemplo')], ['ejercicio', t('Ejercicio')],
+  ['demo', t('Demostración')], ['note', t('Nota')], ['warn', t('Advertencia')], ['att', t('Atención')], ['avanzado', t('Avanzado')],
+  ['code', t('Código (listado)')], ['side', t('Nota al margen (bloque)')],
 ];
-$('m-bloque').innerHTML = `<label><input type="checkbox" id="numerar" checked> numerado («Definición 3»)</label>` +
-  BLOQUES.map(([t, n]) => `<button data-bloque="${t}">${n} <small>!!!${t}</small></button>`).join('');
+$('m-bloque').innerHTML = `<label><input type="checkbox" id="numerar" checked> ${t('numerado («Definición 3»)')}</label>` +
+  BLOQUES.map(([tipo, n]) => `<button data-bloque="${tipo}">${n} <small>!!!${tipo}</small></button>`).join('');
 $('m-bloque').addEventListener('click', e => {
   const b = e.target.closest('button[data-bloque]'); if (!b) return;
   const tipo = b.dataset.bloque, num = $('numerar').checked;
-  const dentro = seleccion() || 'Escribe aquí el contenido (con su sangría de 4 espacios).';
+  const dentro = seleccion() || t('Escribe aquí el contenido (con su sangría de 4 espacios).');
   const cuerpo = dentro.split('\n').map(l => l ? '    ' + l : l).join('\n');
   const cab = `!!!${tipo}:${num ? '# ' : ' '}`;
-  const titulo = 'Título';
+  const titulo = t('Título');
   enLineaPropia(cab + titulo + '\n' + cuerpo, cab.length, cab.length + titulo.length);
   cerrarMenus();
 });
@@ -971,7 +972,7 @@ function marcarAvanzada() {
     pos += l.length + 1;
   }
   if (!titulo) {
-    mensaje('info', 'Pon el cursor dentro de la sección que quieres marcar (bajo su título «## …» o «### …»).');
+    mensaje('info', t('Pon el cursor dentro de la sección que quieres marcar (bajo su título «## …» o «### …»).'));
     return;
   }
   const m = RE_AVANZADO.exec(titulo.linea);
@@ -981,34 +982,34 @@ function marcarAvanzada() {
     el.setSelectionRange(titulo.ini + m.index, titulo.fin);
     if (!el.ownerDocument.execCommand('delete')) poner('');
     cambio = -(titulo.fin - titulo.ini - m.index);
-    mensaje('ok', 'La sección ya no está marcada como avanzada.');
+    mensaje('ok', t('La sección ya no está marcada como avanzada.'));
   } else {
     el.setSelectionRange(titulo.fin, titulo.fin);
     poner(' {avanzado}');
     cambio = ' {avanzado}'.length;
-    mensaje('ok', 'Sección marcada como avanzada: se verá una etiqueta junto a su título.');
+    mensaje('ok', t('Sección marcada como avanzada: se verá una etiqueta junto a su título.'));
   }
   // (el cursor, donde estaba)
   const c = hasta > titulo.fin ? hasta + cambio : Math.min(hasta, titulo.fin + Math.min(cambio, 0));
   el.setSelectionRange(c, c);
 }
 const INSERTAR = {
-  seccion: () => enLineaPropia('## Título de la sección', 3, 23),
+  seccion: () => { const s = t('Título de la sección'); enLineaPropia('## ' + s, 3, 3 + s.length); },
   avanzada: marcarAvanzada,
-  negrita: () => { const s = seleccion() || 'texto'; poner(`**${s}**`, 2, 2 + s.length); },
-  cursiva: () => { const s = seleccion() || 'texto'; poner(`*${s}*`, 1, 1 + s.length); },
-  enlace: () => { const s = seleccion() || 'texto del enlace'; poner(`[${s}](https://)`, s.length + 3, s.length + 11); },
+  negrita: () => { const s = seleccion() || t('texto'); poner(`**${s}**`, 2, 2 + s.length); },
+  cursiva: () => { const s = seleccion() || t('texto'); poner(`*${s}*`, 1, 1 + s.length); },
+  enlace: () => { const s = seleccion() || t('texto del enlace'); poner(`[${s}](https://)`, s.length + 3, s.length + 11); },
   formula: () => { const s = seleccion() || 'x^2'; poner(`$${s}$`, 1, 1 + s.length); },
   // (en el lenguaje principal del códice, el primero de libro.toml: `~~~~ Julia live`, `~~~~ Python live`…)
   codigo: () => {
     const n = {julia: 'Julia', python: 'Python', javascript: 'JS'}[LENGUAJE] || LENGUAJE.charAt(0).toUpperCase() + LENGUAJE.slice(1);
-    const valla = '~~~~ ' + n + ' live\n', s = seleccion() || (LENGUAJE === 'javascript' ? '// ' : '# ') + 'tu código de ' + n;
+    const valla = '~~~~ ' + n + ' live\n', s = seleccion() || (LENGUAJE === 'javascript' ? '// ' : '# ') + t('tu código de {lenguaje}', {lenguaje: n});
     enLineaPropia(valla + s + '\n~~~~', valla.length, valla.length + s.length);
   },
-  margen: () => { const s = 'el texto de la nota'; poner(` ^[${s}]`, 3, 3 + s.length); },
+  margen: () => { const s = t('el texto de la nota'); poner(` ^[${s}]`, 3, 3 + s.length); },
 };
 const sinTrozo = () => MODO === 'pagina' && !TROZO &&
-  (mensaje('info', 'Haz doble clic en un trozo de la página para editarlo: los botones insertan en él.'), true);
+  (mensaje('info', t('Haz doble clic en un trozo de la página para editarlo: los botones insertan en él.')), true);
 document.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (CAP && !sinTrozo()) INSERTAR[b.dataset.ins](); });
 
 // los menús (bloque, cita, referencia): se abren con su botón y se cierran al pulsar fuera o con Esc
@@ -1030,17 +1031,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenus(
 function pintarCitas(filtro) {
   const m = $('m-cita');
   if (!AYUDAS.referencias.length) {
-    m.innerHTML = `<div class="vacio">El códice aún no tiene referencias: se añaden en <a href="/referencias">Referencias</a> (pegando su BibTeX o su DOI).</div>`;
+    m.innerHTML = `<div class="vacio">${t('El códice aún no tiene referencias: se añaden en <a href="/referencias">Referencias</a> (pegando su BibTeX o su DOI).')}</div>`;
     return;
   }
   if (!m.querySelector('input')) {
-    m.innerHTML = `<input type="text" placeholder="Buscar por autor, año o título…"><div class="lista"></div>`;
+    m.innerHTML = `<input type="text" placeholder="${esc(t('Buscar por autor, año o título…'))}"><div class="lista"></div>`;
     m.querySelector('input').addEventListener('input', e => pintarCitas(e.target.value));
   }
   const f = filtro.toLowerCase();
   const lista = AYUDAS.referencias.filter(r => !f || (r.id + ' ' + r.texto).toLowerCase().includes(f)).slice(0, 60);
   m.querySelector('.lista').innerHTML = lista.length ? lista.map(r =>
-    `<button data-id="${esc(r.id)}">${esc(r.texto)} <small>@${esc(r.id)}</small></button>`).join('') : '<div class="vacio">Ninguna coincide.</div>';
+    `<button data-id="${esc(r.id)}">${esc(r.texto)} <small>@${esc(r.id)}</small></button>`).join('') : '<div class="vacio">' + t('Ninguna coincide.') + '</div>';
 }
 $('m-cita').addEventListener('click', e => {
   const b = e.target.closest('button[data-id]'); if (!b) return;
@@ -1051,7 +1052,7 @@ function pintarEtiquetas() {
   const m = $('m-ref');
   m.innerHTML = AYUDAS.etiquetas.length ? AYUDAS.etiquetas.map(e =>
     `<button data-etiqueta="${esc(e.etiqueta)}">${esc(NOMBRE_TIPO[e.tipo] || e.tipo)}: ${esc(e.titulo || e.etiqueta)} <small>#${esc(e.etiqueta)}</small></button>`).join('') :
-    `<div class="vacio">Este capítulo no tiene aún bloques con etiqueta. Para citar uno, ponle una al crearlo: <code>!!!def:#mi-etiqueta Título</code>.</div>`;
+    `<div class="vacio">${t('Este capítulo no tiene aún bloques con etiqueta. Para citar uno, ponle una al crearlo: <code>!!!def:#mi-etiqueta Título</code>.')}</div>`;
 }
 $('m-ref').addEventListener('click', e => {
   const b = e.target.closest('button[data-etiqueta]'); if (!b) return;
@@ -1135,7 +1136,7 @@ function instalarPagina() {
   // «＋»: un párrafo nuevo tras el bloque que está bajo el ratón (sale en su esquina de abajo a la izquierda)
   const mas = d.createElement('button');
   mas.className = 'trozo-mas'; mas.type = 'button'; mas.textContent = '+';
-  mas.title = 'Añadir un párrafo aquí, después de este bloque';
+  mas.title = t('Añadir un párrafo aquí, después de este bloque');
   let masDe = null;   // (se pone en la página al necesitarlo: markdeep rehace el cuerpo al dibujar y lo quitaría)
   // Para poder LLEGAR al «+» (está en el margen, fuera del bloque): mientras el ratón está cerca de él no se mueve, y al
   // salir de los bloques no se esconde enseguida, sino un poco después
@@ -1215,7 +1216,7 @@ function abrirTrozo(m) {
   const izq = Math.max(10, Math.min(r.left + w.scrollX, d.documentElement.clientWidth - ancho - 10));
   Object.assign(caja.style, {top: (r.top + w.scrollY - 6) + 'px', left: izq + 'px', width: ancho + 'px'});
   caja.innerHTML = `<textarea spellcheck="true" lang="es"></textarea>
-    <div class="trozo-ayuda"><span>líneas ${a}–${b}</span><span>Clic fuera o Ctrl+Intro: aplicar · Esc: descartar</span></div>`;
+    <div class="trozo-ayuda"><span>${t('líneas {a}–{b}', {a, b})}</span><span>${t('Clic fuera o Ctrl+Intro: aplicar · Esc: descartar')}</span></div>`;
   const area = caja.querySelector('textarea');
   area.value = original;
   d.body.append(caja);
@@ -1262,8 +1263,8 @@ function abrirNuevo(el) {
   const ancho = Math.max(r.width, Math.min(640, d.documentElement.clientWidth - 40));
   const izq = Math.max(10, Math.min(r.left + w.scrollX, d.documentElement.clientWidth - ancho - 10));
   Object.assign(caja.style, {top: (r.bottom + w.scrollY + 8) + 'px', left: izq + 'px', width: ancho + 'px'});
-  caja.innerHTML = `<textarea spellcheck="true" lang="es" placeholder="El párrafo nuevo (o un bloque, una fórmula… con los botones de insertar)"></textarea>
-    <div class="trozo-ayuda"><span>nuevo, tras la línea ${tras}</span><span>Clic fuera o Ctrl+Intro: añadir · Esc: descartar</span></div>`;
+  caja.innerHTML = `<textarea spellcheck="true" lang="es" placeholder="${esc(t('El párrafo nuevo (o un bloque, una fórmula… con los botones de insertar)'))}"></textarea>
+    <div class="trozo-ayuda"><span>${t('nuevo, tras la línea {n}', {n: tras})}</span><span>${t('Clic fuera o Ctrl+Intro: añadir · Esc: descartar')}</span></div>`;
   const area = caja.querySelector('textarea');
   d.body.append(caja);
   const ajustar = () => { area.style.height = 'auto'; area.style.height = Math.max(area.scrollHeight, 60) + 'px'; };
@@ -1279,31 +1280,31 @@ function abrirNuevo(el) {
   area.focus();
 }
 function cerrarTrozo(aplicar) {
-  const t = TROZO;
-  if (!t) return;
+  const tz = TROZO;
+  if (!tz) return;
   TROZO = null;
-  t.caja.remove();
-  t.el.classList.remove('trozo-oculto', 'trozo-nuevo-tras');
-  if (t.nuevo) {
-    const nuevo = t.area.value.replace(/^\s*\n|\s+$/g, '');
+  tz.caja.remove();
+  tz.el.classList.remove('trozo-oculto', 'trozo-nuevo-tras');
+  if (tz.nuevo) {
+    const nuevo = tz.area.value.replace(/^\s*\n|\s+$/g, '');
     if (!aplicar || !nuevo.trim()) return;
     const lineas = texto.value.split('\n');
     DESHACER.push(texto.value);
     $('b-deshacer').disabled = false;
     // (una línea en blanco antes y, si detrás sigue algo pegado, otra después: markdeep separa los párrafos así)
     const ins = ['', ...nuevo.split('\n')];
-    if (t.tras < lineas.length && lineas[t.tras].trim()) ins.push('');
-    lineas.splice(t.tras, 0, ...ins);
+    if (tz.tras < lineas.length && lineas[tz.tras].trim()) ins.push('');
+    lineas.splice(tz.tras, 0, ...ins);
     texto.value = lineas.join('\n');
     try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}
     cambiadoSobrePagina();
     return;
   }
-  if (!aplicar || t.area.value === t.original) return;
+  if (!aplicar || tz.area.value === tz.original) return;
   const lineas = texto.value.split('\n');
   DESHACER.push(texto.value);
   $('b-deshacer').disabled = false;
-  lineas.splice(t.a - 1, t.b - t.a + 1, ...t.area.value.split('\n'));
+  lineas.splice(tz.a - 1, tz.b - tz.a + 1, ...tz.area.value.split('\n'));
   texto.value = lineas.join('\n');
   try { altura = vista.contentWindow.scrollY || 0; } catch (e) {}
   cambiadoSobrePagina();
@@ -1337,13 +1338,13 @@ function pestana(p) {
   $('p-existentes').style.display = p === 'existentes' ? '' : 'none';
   $('i-anadir').style.display = p === 'nueva' ? '' : 'none';
   if (p === 'existentes') {
-    $('i-lista').innerHTML = '<p class="nota">Cargando…</p>';
+    $('i-lista').innerHTML = '<p class="nota">' + t('Cargando…') + '</p>';
     api('imagenes_capitulo?carpeta=' + encodeURIComponent(CAP)).then(lista => {
       $('i-lista').innerHTML = lista.length ? lista.map(i => `<div class="existente">
           <img src="/vista/Temas/${encodeURIComponent(CAP)}/img/${encodeURIComponent(i.nombre)}" alt="">
-          <div>${esc(i.nombre)}</div>${i.registrada ? '' : '<div class="sin" title="No está en el registro de créditos: complétala en la página Imágenes">sin créditos</div>'}
-          <button class="sec" data-relativa="${esc(i.relativa)}">Insertar</button></div>`).join('') :
-        '<p class="nota">Este capítulo no tiene aún imágenes en su carpeta <code>img/</code>.</p>';
+          <div>${esc(i.nombre)}</div>${i.registrada ? '' : `<div class="sin" title="${esc(t('No está en el registro de créditos: complétala en la página Imágenes'))}">${t('sin créditos')}</div>`}
+          <button class="sec" data-relativa="${esc(i.relativa)}">${t('Insertar')}</button></div>`).join('') :
+        '<p class="nota">' + t('Este capítulo no tiene aún imágenes en su carpeta <code>img/</code>.') + '</p>';
     }).catch(e => { $('i-lista').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
   }
 }
@@ -1351,8 +1352,8 @@ document.querySelectorAll('.pestanas button').forEach(b => b.onclick = () => pes
 $('i-lista').addEventListener('click', e => {
   const b = e.target.closest('button[data-relativa]'); if (!b) return;
   $('d-imagen').close();
-  const t = textoImagen(b.dataset.relativa, 'Leyenda', $('i-ancho').value);
-  enLineaPropia(t, 2, 9);
+  const leyenda = t('Leyenda');
+  enLineaPropia(textoImagen(b.dataset.relativa, leyenda, $('i-ancho').value), 2, 2 + leyenda.length);
 });
 document.querySelectorAll('input[name=i-origen]').forEach(r => r.onchange = () =>
   $('i-ajena').classList.toggle('oculto', document.querySelector('input[name=i-origen]:checked').value === 'propia'));
@@ -1360,7 +1361,7 @@ $('i-fichero').onchange = () => {
   const f = $('i-fichero').files[0];
   DATOS_IMAGEN = null;
   if (!f) return;
-  if (f.size > 15 * 1024 * 1024) { $('i-aviso').innerHTML = '<div class="aviso error">La imagen pasa de 15 MB: redúcela antes de añadirla.</div>'; return; }
+  if (f.size > 15 * 1024 * 1024) { $('i-aviso').innerHTML = '<div class="aviso error">' + t('La imagen pasa de 15 MB: redúcela antes de añadirla.') + '</div>'; return; }
   $('i-aviso').innerHTML = '';
   if (!$('i-nombre').value) $('i-nombre').value = f.name;
   const lector = new FileReader();
@@ -1371,21 +1372,21 @@ $('i-fichero').onchange = () => {
   lector.readAsDataURL(f);
 };
 $('i-anadir').onclick = () => {
-  const aviso = t => { $('i-aviso').innerHTML = `<div class="aviso error">${esc(t)}</div>`; };
-  if (!DATOS_IMAGEN) return aviso('Elige primero la imagen.');
+  const aviso = txt => { $('i-aviso').innerHTML = `<div class="aviso error">${esc(txt)}</div>`; };
+  if (!DATOS_IMAGEN) return aviso(t('Elige primero la imagen.'));
   const origen = document.querySelector('input[name=i-origen]:checked').value;
   const d = {carpeta: CAP, nombre: $('i-nombre').value.trim() || $('i-fichero').files[0].name, datos: DATOS_IMAGEN, origen,
              tipo: $('i-tipo').value, autor: $('i-autor').value, fuente: $('i-fuente').value, licencia: $('i-licencia').value, nota: $('i-nota').value};
   if (origen !== 'propia' && (!d.autor.trim() || !d.fuente.trim() || !d.licencia.trim()))
-    return aviso('Una imagen de otra persona necesita su autor, de dónde sale y su licencia: así se le atribuye en el códice.');
+    return aviso(t('Una imagen de otra persona necesita su autor, de dónde sale y su licencia: así se le atribuye en el códice.'));
   $('i-anadir').disabled = true;
   api('imagen_subir', d).then(r => {
     $('d-imagen').close();
     const leyenda = $('i-leyenda').value.trim();
     // (sola en su párrafo: markdeep la convierte en una figura con su leyenda debajo)
     enLineaPropia(textoImagen(r.relativa, leyenda, $('i-ancho').value), 2, 2 + leyenda.length);
-    if (!leyenda) mensaje('info', 'Imagen añadida sin leyenda: conviene ponerle una (el texto entre los corchetes), que es también lo que leen los lectores de pantalla.');
-    else mensaje('ok', `Imagen añadida (<code>${esc(r.ruta)}</code>) y apuntada en los créditos.`);
+    if (!leyenda) mensaje('info', t('Imagen añadida sin leyenda: conviene ponerle una (el texto entre los corchetes), que es también lo que leen los lectores de pantalla.'));
+    else mensaje('ok', t('Imagen añadida (<code>{ruta}</code>) y apuntada en los créditos.', {ruta: esc(r.ruta)}));
   }).catch(e => aviso(e.message)).finally(() => { $('i-anadir').disabled = false; });
 };
 
@@ -1400,13 +1401,13 @@ $('l-convertir').onclick = () => {
   if (!tex.trim()) return;
   const n = (tex.match(/\\begin\{tikzpicture\}/g) || []).length;
   $('l-convertir').disabled = true;
-  $('l-aviso').innerHTML = `<div class="aviso info">Convirtiendo…${n ? ` (y ${n} dibujo${n > 1 ? 's' : ''} TikZ: puede tardar un poco)` : ''}</div>`;
+  $('l-aviso').innerHTML = `<div class="aviso info">${n ? tn(n, 'Convirtiendo… (y {n} dibujo TikZ: puede tardar un poco)', 'Convirtiendo… (y {n} dibujos TikZ: puede tardar un poco)') : t('Convirtiendo…')}</div>`;
   api('latex', {accion: 'convertir', carpeta: CAP, tex}).then(r => {
     $('d-latex').close();
     enLineaPropia(r.texto);
     $('l-tex').value = '';
-    mensaje(r.informe.length ? 'info' : 'ok', 'LaTeX convertido e insertado.' + (r.informe.length ?
-      ' Revisa:<ul>' + r.informe.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : ''));
+    mensaje(r.informe.length ? 'info' : 'ok', t('LaTeX convertido e insertado.') + (r.informe.length ?
+      ' ' + t('Revisa:') + '<ul>' + r.informe.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : ''));
   }).catch(e => { $('l-aviso').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; })
     .finally(() => { $('l-convertir').disabled = false; });
 };
@@ -1421,13 +1422,13 @@ $('b-version').onclick = () => {
 };
 $('v-guardar').onclick = async () => {
   const m = $('v-mensaje').value.trim();
-  if (!m) { $('v-aviso').innerHTML = '<div class="aviso error">Escribe en unas palabras qué has cambiado.</div>'; return; }
+  if (!m) { $('v-aviso').innerHTML = '<div class="aviso error">' + t('Escribe en unas palabras qué has cambiado.') + '</div>'; return; }
   $('v-guardar').disabled = true;
   try {
-    if (hayCambios() && !(await guardar())) throw new Error('No se ha podido guardar el capítulo: la versión no se guarda.');
+    if (hayCambios() && !(await guardar())) throw new Error(t('No se ha podido guardar el capítulo: la versión no se guarda.'));
     const r = await api('version', {mensaje: m});
     $('d-version').close();
-    mensaje('ok', `Versión guardada (${r.ficheros} fichero${r.ficheros > 1 ? 's' : ''}). Puedes volver a ella desde «Historial».`);
+    mensaje('ok', tn(r.ficheros, 'Versión guardada ({n} fichero). Puedes volver a ella desde «Historial».', 'Versión guardada ({n} ficheros). Puedes volver a ella desde «Historial».'));
   } catch (e) {
     $('v-aviso').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`;
   } finally { $('v-guardar').disabled = false; }
@@ -1435,33 +1436,33 @@ $('v-guardar').onclick = async () => {
 
 $('b-historial').onclick = () => {
   if (!CAP) return;
-  $('h-titulo').textContent = 'Historial: ' + ($('capitulo').selectedOptions[0] || {}).textContent;
-  $('h-cuerpo').innerHTML = '<p class="nota">Cargando…</p>';
-  $('h-botones').innerHTML = '<button class="sec" data-cerrar>Cerrar</button>';
+  $('h-titulo').textContent = t('Historial: {capitulo}', {capitulo: ($('capitulo').selectedOptions[0] || {}).textContent});
+  $('h-cuerpo').innerHTML = '<p class="nota">' + t('Cargando…') + '</p>';
+  $('h-botones').innerHTML = '<button class="sec" data-cerrar>' + t('Cerrar') + '</button>';
   $('h-botones').querySelector('[data-cerrar]').onclick = () => $('d-historial').close();
   $('d-historial').showModal();
   api('historial?carpeta=' + encodeURIComponent(CAP)).then(vs => {
     $('h-cuerpo').innerHTML = vs.length ?
-      `<p class="nota">Las versiones guardadas en las que cambió este capítulo, de la más reciente a la más antigua.</p><div class="versiones">` +
+      `<p class="nota">${t('Las versiones guardadas en las que cambió este capítulo, de la más reciente a la más antigua.')}</p><div class="versiones">` +
       vs.map(v => `<div class="version"><span class="f">${esc(v.fecha)}</span><span class="m">${esc(v.mensaje)}</span>
-        <button class="sec" data-commit="${esc(v.commit)}">Ver</button></div>`).join('') + '</div>' :
-      '<p class="nota">Este capítulo no está aún en ninguna versión guardada (o el códice no tiene git).</p>';
+        <button class="sec" data-commit="${esc(v.commit)}">${t('Ver')}</button></div>`).join('') + '</div>' :
+      '<p class="nota">' + t('Este capítulo no está aún en ninguna versión guardada (o el códice no tiene git).') + '</p>';
   }).catch(e => { $('h-cuerpo').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
 };
 $('h-cuerpo').addEventListener('click', e => {
   const b = e.target.closest('button[data-commit]'); if (!b) return;
   const fila = b.closest('.version'), cuando = fila.querySelector('.f').textContent, que = fila.querySelector('.m').textContent;
   api(`version?carpeta=${encodeURIComponent(CAP)}&commit=${b.dataset.commit}`).then(r => {
-    $('h-cuerpo').innerHTML = `<p class="nota">El capítulo en la versión del ${esc(cuando)} («${esc(que)}»):</p><pre class="antigua">${esc(r.texto)}</pre>`;
-    $('h-botones').innerHTML = `<button class="sec" id="h-volver">← Las versiones</button><button class="sec" data-cerrar>Cerrar</button>
-      <button id="h-recuperar" title="Pone este texto en el editor; no se guarda hasta que pulses Guardar">Recuperar esta versión</button>`;
+    $('h-cuerpo').innerHTML = `<p class="nota">${t('El capítulo en la versión del {fecha} («{mensaje}»):', {fecha: esc(cuando), mensaje: esc(que)})}</p><pre class="antigua">${esc(r.texto)}</pre>`;
+    $('h-botones').innerHTML = `<button class="sec" id="h-volver">${t('← Las versiones')}</button><button class="sec" data-cerrar>${t('Cerrar')}</button>
+      <button id="h-recuperar" title="${esc(t('Pone este texto en el editor; no se guarda hasta que pulses Guardar'))}">${t('Recuperar esta versión')}</button>`;
     $('h-volver').onclick = () => $('b-historial').onclick();
     $('h-botones').querySelector('[data-cerrar]').onclick = () => $('d-historial').close();
     $('h-recuperar').onclick = () => {
       texto.focus(); texto.select(); poner(r.texto);       // (así, Ctrl+Z la deshace)
       texto.setSelectionRange(0, 0); texto.scrollTop = 0;
       $('d-historial').close();
-      mensaje('info', `Recuperado el texto de la versión del ${esc(cuando)}. Aún no está guardado: revísalo y pulsa «Guardar» (o Ctrl+Z para deshacerlo).`);
+      mensaje('info', t('Recuperado el texto de la versión del {fecha}. Aún no está guardado: revísalo y pulsa «Guardar» (o Ctrl+Z para deshacerlo).', {fecha: esc(cuando)}));
     };
   }).catch(e => { $('h-cuerpo').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
 });

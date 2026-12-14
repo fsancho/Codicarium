@@ -23,6 +23,11 @@ const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml: las carpetas del código
 const CARPETA_LIBRERIAS = carpeta_codigo(RAIZ, "librerias")
 const SALIDA = joinpath(RAIZ, "md", "ayuda_julia.js")
+# (lo que se dice al AUTOR, en su idioma: ta de Julia/Servidor/src/idioma.jl, sin dependencias: corre en el entorno del
+#  códice, donde Comun puede no cargar)
+@isdefined(Idioma) || include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "idioma.jl"))
+using .Idioma: ta, tna
+Idioma.cargar_autor!(RAIZ)
 
 # Las librerías que se CARGAN (las del primer nivel: en un libro con librerías en subcarpetas, sus ficheros de entrada)
 # y TODOS los ficheros de código (también los de las subcarpetas), por su ruta desde CARPETA_LIBRERIAS («Ejemplo.jl»,
@@ -52,7 +57,7 @@ hace_falta() = !isfile(SALIDA) || any(mtime(joinpath(CARPETA_LIBRERIAS, f)) > mt
                mtime(@__FILE__) > mtime(SALIDA)
 
 if "--si-hace-falta" in ARGS && !hace_falta()
-    println("Ayuda de las librerías: al día (", relpath(SALIDA, RAIZ), ")")
+    println(ta("Ayuda de las librerías: al día ({fichero})"; fichero = relpath(SALIDA, RAIZ)))
     exit(0)
 end
 
@@ -180,7 +185,7 @@ function recoger(mod::Module)
     end
 end
 
-println("Cargando las librerías...")
+println(ta("Cargando las librerías..."))
 # Las que otra librería incluye (p. ej. NN_Conv.jl, dentro del módulo NN) pueden no cargarse
 # solas: se recogen al cargar la que las incluye
 const INCLUIDAS = Set(vcat([incluidas(l) for l in librerias()]...))
@@ -194,7 +199,7 @@ for lib in librerias()
         Base.invokelatest(modulos!, m); Base.invokelatest(recoger, m)
     catch e
         lib in INCLUIDAS ||
-            println("  ", lib, ": no se ha podido cargar (", first(sprint(showerror, e), 120), ")")
+            println("  ", ta("{libreria}: no se ha podido cargar ({error})"; libreria = lib, error = first(sprint(showerror, e), 120)))
     end
 end
 
@@ -226,7 +231,7 @@ sin_fecha(t) = replace(replace(t, "\r\n" => "\n"), r"\"generado\":\"\d+\"" => ""
 include(joinpath(RAIZ, "herramientas", "comun", "reemplazar.jl"))
 anterior = isfile(SALIDA) ? read(SALIDA, String) : ""
 if !isempty(anterior) && sin_fecha(anterior) == sin_fecha(texto)
-    println("Ayuda de las librerías: sin cambios (", relpath(SALIDA, RAIZ), ")")
+    println(ta("Ayuda de las librerías: sin cambios ({fichero})"; fichero = relpath(SALIDA, RAIZ)))
     exit(0)
 end
 occursin("\r\n", anterior) && (texto = replace(texto, "\n" => "\r\n"))
@@ -235,5 +240,5 @@ reemplazar_fichero(SALIDA * ".tmp", SALIDA)
 # (un códice sin librerías, p. ej. recién migrado con --sin-ejemplos: ENTRADAS vacío, 0 definiciones)
 n = sum(length, values(ENTRADAS); init = 0)
 d = count(e -> !isempty(e["doc"]), Iterators.flatten(values(ENTRADAS)))
-println("Ayuda de las librerías: ", n, " definiciones (", d, " con docstring) → ", relpath(SALIDA, RAIZ),
-        " (", round(filesize(SALIDA) / 1024, digits = 1), " KB)")
+println(ta("Ayuda de las librerías: {n} definiciones ({d} con docstring) → {fichero} ({kb} KB)"; n = n, d = d,
+           fichero = relpath(SALIDA, RAIZ), kb = round(filesize(SALIDA) / 1024, digits = 1)))

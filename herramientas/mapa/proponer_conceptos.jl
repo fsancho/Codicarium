@@ -24,10 +24,15 @@ terminar; al relanzarlo sigue donde lo dejó.
 =#
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))   # (el cliente de modelos del sistema)
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
+# (las instrucciones al modelo, en el idioma del códice: herramientas/idiomas/modelos_<código>.toml)
+@isdefined(instrucciones_modelo) || include(joinpath(@__DIR__, "..", "comun", "instrucciones_modelo.jl"))
 using JSON, Dates
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))
 
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
+# (lo que se dice al AUTOR, en su idioma: ta y tna de Julia/Servidor/src/idioma.jl, que ya ha cargado instrucciones_modelo.jl)
+using .Idioma: ta, tna
+Idioma.cargar_autor!(RAIZ)
 const MODELO_POR_DEFECTO = dato(configuracion_libro(RAIZ), "modelos", "generar", "mlx-community--DeepSeek-V4.1-Flash-1017-oQ4e-mtp")
 const CARPETA_PROPUESTAS = Ref(joinpath(@__DIR__, "propuestas"))   # (--como-nuevo: propuestas/_evaluacion)
 const COMO_NUEVO = Ref(false)
@@ -41,7 +46,7 @@ const DATOS = JSON.parsefile(joinpath(RAIZ, "Mapa", "conceptos.json"))
 const SECCIONES = JSON.parsefile(joinpath(RAIZ, "Mapa", "secciones.json"))
 const UNIDAD = Dict(u["id"] => u for u in DATOS["unidades"])
 
-const INSTRUCCIONES = raw"""
+const INSTRUCCIONES = instrucciones_modelo("proponer_conceptos", raw"""
 Construyes el MAPA DE CONCEPTOS de un libro universitario (en español): un grafo con las ideas que el libro explica y
 lo que cada una necesita para entenderse. Lo usa el lector para saber qué estudiar antes de algo, y el libro para
 montar itinerarios. Te doy UNA sección del libro, los conceptos que YA están en el mapa y los que el mapa dice que se
@@ -67,9 +72,9 @@ Criterios (obligatorios):
   secciones ANTERIORES (de este capítulo o de otros), no detalles de la misma sección.
 - La DESCRIPCION, en 1-2 frases, dice qué es (no qué hace la sección); si la librería del libro lo implementa, nombra
   la función. Nombres en español, como en el texto.
-"""
+""")
 
-const FORMATO = raw"""
+const FORMATO = instrucciones_modelo("proponer_conceptos.formato", raw"""
 Responde SOLO con este formato (cada campo en su línea, en mayúsculas y sin acentos; los conceptos tras su marcador):
 
 === CONCEPTO 1 ===
@@ -90,7 +95,7 @@ REQUISITOS:
 
 === YA NO ESTAN ===
 - id de un concepto que el mapa dice definido en esta sección y que ya no se explica en el texto
-"""
+""")
 
 # ---------------------------------------------------------------- las secciones de un capítulo y lo que se le da al modelo
 # (como conceptos_propuestos.py: la introducción del capítulo —nivel 1, sin ancla; en el registro, INTRO— y las secciones
@@ -115,8 +120,9 @@ function texto_seccion(pagina, s)
     end
     t = lista[k]["cuerpo"]
     t = length(t) > MAX_FUENTE ? first(t, MAX_FUENTE) * "\n[…]" : t
-    isempty(subs) || (t *= "\n\n[Esta sección sigue con subsecciones que se tratan APARTE (no propongas sus conceptos aquí): " *
-                           join(subs, "; ") * "]")
+    isempty(subs) || (t *= "\n\n[" * replace(instrucciones_modelo("proponer_conceptos.subsecciones",
+                               "Esta sección sigue con subsecciones que se tratan APARTE (no propongas sus conceptos aquí): {lista}"),
+                               "{lista}" => join(subs, "; ")) * "]")
     return t
 end
 
@@ -228,15 +234,22 @@ definidos_en(unidad, s) = COMO_NUEVO[] ? String[] :
                                             something(c["definido_en"]["ancla"], "") == something(get(s, "ancla", nothing), "")]
 titulos_de(pagina) = join(["  "^max(0, parse(Int, string(x["nivel"])) - 2) * "- " * x["titulo"] for x in SECCIONES[pagina]], "\n")
 lista_conceptos(existentes) = join(["$(x[1]): $(x[2])" * (isempty(x[3]) ? "" : " [" * join(x[3], ", ") * "]") for x in existentes], "\n")
-const ROTULO_LISTA = "CONCEPTOS QUE YA ESTÁN EN EL MAPA (id: nombre [alias]) — los únicos que valen como requisitos y apariciones:"
-rotulo_definidos(d) = "CONCEPTOS QUE EL MAPA DICE DEFINIDOS EN ESTA SECCIÓN: " * (isempty(d) ? "ninguno" : join(d, ", "))
+# (los rótulos de lo que se le da al modelo, en el idioma del códice)
+const ROTULO_LISTA = instrucciones_modelo("proponer_conceptos.etiqueta_lista", "CONCEPTOS QUE YA ESTÁN EN EL MAPA (id: nombre [alias]) — los únicos que valen como requisitos y apariciones:")
+rotulo_definidos(d) = replace(instrucciones_modelo("proponer_conceptos.etiqueta_definidos", "CONCEPTOS QUE EL MAPA DICE DEFINIDOS EN ESTA SECCIÓN: {lista}"),
+                              "{lista}" => isempty(d) ? instrucciones_modelo("proponer_conceptos.ninguno", "ninguno") : join(d, ", "))
+rotulo_capitulo(u, unidad, pagina) =
+    replace(instrucciones_modelo("proponer_conceptos.etiqueta_capitulo", "CAPÍTULO: «{titulo}» (id del capítulo: {unidad}). Sus secciones:"),
+            "{titulo}" => u["titulo"], "{unidad}" => unidad) * "\n" * titulos_de(pagina)
+rotulo_texto(titulo) = replace(instrucciones_modelo("proponer_conceptos.etiqueta_texto", "TEXTO DE LA SECCIÓN «{titulo}»:"), "{titulo}" => titulo)
 
 "Lo que se guarda en el registro de una sección (con lo que se ha leído en la respuesta, ya validado), y su informe."
 function registro_seccion(s, r, existentes, definidos_aqui, nombre_modelo, t0)
     filter!(c -> !isempty(c["nombre"]) && !(c["id"] in Set(x[1] for x in existentes)), r.conceptos)
-    println("  ✓ «$(s["titulo"])»: $(length(r.conceptos)) conceptos nuevos" *
+    println("  ✓ " * ta("«{titulo}»: {n} conceptos nuevos"; titulo = s["titulo"], n = length(r.conceptos)) *
             (isempty(r.conceptos) ? "" : " ($(join([c["nombre"] for c in r.conceptos], "; ")))") *
-            ", $(length(r.apariciones)) apariciones" * (isempty(r.ya_no) ? "" : ", ya no están: $(join(r.ya_no, ", "))") *
+            ta(", {n} apariciones"; n = length(r.apariciones)) *
+            (isempty(r.ya_no) ? "" : ta(", ya no están: {ids}"; ids = join(r.ya_no, ", "))) *
             " · $(round(Int, time() - t0)) s"); flush(stdout)
     return Dict{String, Any}("titulo" => s["titulo"], "huella" => s["huella"],
                              "estado" => (isempty(r.conceptos) && isempty(r.apariciones)) ? "aceptada" : "propuesta",
@@ -250,10 +263,10 @@ function proponer_seccion(modelo, nombre_modelo, unidad, pagina, s, propuestos)
     definidos_aqui = definidos_en(unidad, s)
     u = UNIDAD[unidad]
     peticion = INSTRUCCIONES *
-        "\n\nCAPÍTULO: «$(u["titulo"])» (id del capítulo: $unidad). Sus secciones:\n$(titulos_de(pagina))" *
+        "\n\n" * rotulo_capitulo(u, unidad, pagina) *
         "\n\n$ROTULO_LISTA\n" * lista_conceptos(existentes) *
         "\n\n" * rotulo_definidos(definidos_aqui) *
-        "\n\nTEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n" * texto_seccion(pagina, s) * "\n>>>"
+        "\n\n" * rotulo_texto(s["titulo"]) * "\n<<<\n" * texto_seccion(pagina, s) * "\n>>>"
     mensajes = [sistema(FORMATO), usuario(peticion)]
     t0 = time()
     r = nothing
@@ -267,8 +280,10 @@ function proponer_seccion(modelo, nombre_modelo, unidad, pagina, s, propuestos)
             problemas = validar!(r, unidad, existentes, definidos_aqui)
         end
         isempty(problemas) && break
-        intento == 2 && (println("    (quedan problemas: $(join(problemas, "; ")))"); break)
-        push!(mensajes, usuario("Hay problemas: " * join(problemas, "; ") * ". Repite la respuesta COMPLETA, corregida, con el mismo formato."))
+        intento == 2 && (println("    ", ta("(quedan problemas: {problemas})"; problemas = join(problemas, "; "))); break)
+        push!(mensajes, usuario(replace(instrucciones_modelo("proponer_conceptos.reintento",
+                                "Hay problemas: {problemas}. Repite la respuesta COMPLETA, corregida, con el mismo formato."),
+                                "{problemas}" => join(problemas, "; "))))
     end
     return registro_seccion(s, r, existentes, definidos_aqui, nombre_modelo, t0)
 end
@@ -290,15 +305,15 @@ function escribir_cuaderno(fichero, unidad, pagina, hacer, propuestos)
             "de una sección valen como requisitos y apariciones en las siguientes (con su id completo: $unidad.<id>). Después:\n",
             "    proponer_conceptos.jl --capitulo=$unidad --respuestas=<este fichero> --modelo=<quién responde>\n")
     println(io, INSTRUCCIONES, "\n", FORMATO)
-    println(io, "CAPÍTULO: «$(u["titulo"])» (id del capítulo: $unidad). Sus secciones:\n$(titulos_de(pagina))\n")
+    println(io, rotulo_capitulo(u, unidad, pagina), "\n")
     println(io, ROTULO_LISTA, "\n", lista_conceptos(disponibles(unidad, propuestos)))
     for s in hacer
         println(io, "\n\n", MARCA, clave_seccion(s), " — «", s["titulo"], "»\n")
         println(io, rotulo_definidos(definidos_en(unidad, s)), "\n")
-        println(io, "TEXTO DE LA SECCIÓN «$(s["titulo"])»:\n<<<\n", texto_seccion(pagina, s), "\n>>>\n\nRESPUESTA:\n")
+        println(io, rotulo_texto(s["titulo"]), "\n<<<\n", texto_seccion(pagina, s), "\n>>>\n\nRESPUESTA:\n")
     end
     write(fichero, String(take!(io)))
-    println("Cuaderno con $(length(hacer)) secciones: $fichero")
+    println(ta("Cuaderno con {n} secciones: {fichero}"; n = length(hacer), fichero = fichero))
 end
 
 "Las respuestas de un cuaderno: clave de la sección → lo escrito tras su «RESPUESTA:» (hasta la marca siguiente)."
@@ -317,7 +332,7 @@ function registrar_cuaderno(fichero, nombre_modelo, unidad, pagina, carpeta, hac
     respuestas = leer_cuaderno(fichero)
     for s in hacer
         texto = get(respuestas, clave_seccion(s), "")
-        isempty(texto) && (println("  · «$(s["titulo"])»: sin respuesta en el cuaderno"); continue)
+        isempty(texto) && (println("  · ", ta("«{titulo}»: sin respuesta en el cuaderno"; titulo = s["titulo"])); continue)
         reg = leer_registro(carpeta, pagina, unidad)
         propuestos = [c for (a, x) in reg["secciones"] if a != clave_seccion(s) for c in get(x, "conceptos", Any[]) if !get(c, "quitado", false)]
         existentes = disponibles(unidad, propuestos)
@@ -346,12 +361,12 @@ end
 function main(args)
     opcion(n, def = nothing) = (a = findfirst(x -> startswith(x, "--$n="), args); a === nothing ? def : split(args[a], '='; limit = 2)[2])
     unidad = opcion("capitulo")
-    unidad === nothing && error("Falta --capitulo=<id de unidad del mapa o carpeta del capítulo>")
+    unidad === nothing && error(ta("Falta --capitulo=<id de unidad del mapa o carpeta del capítulo>"))
     if !haskey(UNIDAD, unidad)
         u = findfirst(x -> dirname(x["pagina"]) == unidad, collect(values(UNIDAD)))
         u === nothing || (unidad = collect(values(UNIDAD))[u]["id"])
     end
-    haskey(UNIDAD, unidad) || error("Capítulo desconocido: $unidad (ids: $(join(sort(collect(keys(UNIDAD))), ", ")))")
+    haskey(UNIDAD, unidad) || error(ta("Capítulo desconocido: {capitulo} (ids: {ids})"; capitulo = unidad, ids = join(sort(collect(keys(UNIDAD))), ", ")))
     forzar = "--forzar" in args; desfasados = "--desfasados" in args
     # --como-nuevo (para EVALUAR la herramienta en un libro con mapa): el capítulo, como si sus conceptos no estuvieran
     # en el mapa; las propuestas, aparte, para compararlas con los de verdad
@@ -374,12 +389,14 @@ function main(args)
         propuestos = [c for x in values(reg["secciones"]) for c in get(x, "conceptos", Any[]) if !get(c, "quitado", false)]
         return escribir_cuaderno(pedir, unidad, pagina, hacer, propuestos)
     elseif respuestas !== nothing
-        println("«$(u["titulo"])»: $(length(hacer)) secciones por proponer · respuestas de $respuestas ($nombre_modelo)")
+        println(ta("«{titulo}»: {n} secciones por proponer · respuestas de {fichero} ({modelo})"; titulo = u["titulo"], n = length(hacer),
+                   fichero = respuestas, modelo = nombre_modelo))
         registrar_cuaderno(respuestas, nombre_modelo, unidad, pagina, carpeta, hacer)
         todos = [c for x in values(leer_registro(carpeta, pagina, unidad)["secciones"]) for c in get(x, "conceptos", Any[])]
-        return println("\nEn el registro de «$(u["titulo"])»: $(count(c -> !get(c, "revisado", false) && !get(c, "quitado", false), todos)) conceptos por revisar.")
+        return println("\n", ta("En el registro de «{titulo}»: {n} conceptos por revisar."; titulo = u["titulo"],
+                                n = count(c -> !get(c, "revisado", false) && !get(c, "quitado", false), todos)))
     end
-    println("«$(u["titulo"])»: $(length(hacer)) secciones por proponer · $nombre_modelo"); flush(stdout)
+    println(ta("«{titulo}»: {n} secciones por proponer · {modelo}"; titulo = u["titulo"], n = length(hacer), modelo = nombre_modelo)); flush(stdout)
     isempty(hacer) && return
     paciente(m) = ModeloAPI(m.url, m.clave, m.modelo, m.modelo_embeddings, max(m.tiempo_limite, 900.0))
     modelo = paciente(ModeloAPI(; perfil, modelo = nombre_modelo))
@@ -396,22 +413,24 @@ function main(args)
             catch err
                 msg = sprint(showerror, err)
                 intento < length(ESPERAS) || (println("  ✗ «$(s["titulo"])»: $(first(msg, 200))"); break)
-                println("  … «$(s["titulo"])»: $(first(msg, 160)) → reintento en $(ESPERAS[intento + 1]) s"); flush(stdout)
+                println("  … ", ta("«{titulo}»: {error} → reintento en {s} s"; titulo = s["titulo"], error = first(msg, 160),
+                                   s = ESPERAS[intento + 1])); flush(stdout)
                 sleep(ESPERAS[intento + 1])
             end
         end
         if hecho === nothing
-            (fallos += 1) >= 3 && (println("\n3 secciones seguidas sin respuesta: me paro (al relanzarlo sigue donde lo dejó)."); break)
+            (fallos += 1) >= 3 && (println("\n", ta("3 secciones seguidas sin respuesta: me paro (al relanzarlo sigue donde lo dejó).")); break)
             continue
         end
         fallos = 0
         reg = leer_registro(carpeta, pagina, unidad)
         reg["secciones"][clave_seccion(s)] = hecho
         guardar_registro(carpeta, reg)
-        println("    [$n de $(length(hacer))]"); flush(stdout)
+        println("    ", ta("[{n} de {total}]"; n = n, total = length(hacer))); flush(stdout)
     end
     todos = [c for x in values(leer_registro(carpeta, pagina, unidad)["secciones"]) for c in get(x, "conceptos", Any[])]
-    println("\nEn el registro de «$(u["titulo"])»: $(count(c -> !get(c, "revisado", false) && !get(c, "quitado", false), todos)) conceptos por revisar.")
+    println("\n", ta("En el registro de «{titulo}»: {n} conceptos por revisar."; titulo = u["titulo"],
+                     n = count(c -> !get(c, "revisado", false) && !get(c, "quitado", false), todos)))
 end
 
 main(ARGS)

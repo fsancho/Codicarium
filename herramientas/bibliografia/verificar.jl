@@ -388,7 +388,7 @@ function verificar_todas(raiz, args; io = stdout)
             objeto("fecha" => ahora(), "estado" => "error", "detalle" => first(sprint(showerror, e), 200))
         end
         ver[ref["id"]] = r
-        extra = verdadero(get(r, "completado", nothing)) ? " · completado: " * join(r["completado"], ", ") : ""
+        extra = verdadero(get(r, "completado", nothing)) ? " · " * ta("completado: {campos}"; campos = join(r["completado"], ", ")) : ""
         comp = verdadero(get(r, "comprobaciones", nothing)) ?
                " · " * join(["$k $v" for (k, v) in r["comprobaciones"] if v != "coincide"], ", ") : ""
         println(io, "  ", rpad(ref["id"], 22), " ", rpad(r["estado"], 14), " ", something(get(r, "por", nothing), ""), comp, extra)
@@ -399,7 +399,7 @@ function verificar_todas(raiz, args; io = stdout)
     escribir_json_bib(verificacion_bib(raiz), ver; io)
     estados = [get(v, "estado", nothing) for v in values(ver)]
     println(io, "\n", join(["$e: $(count(==(e), estados))" for e in sort(unique(estados))], " · "))
-    cambiado && println(io, "Registro completado desde Crossref: ejecuta actualizar_bibliografia para regenerar referencias.js")
+    cambiado && println(io, ta("Registro completado desde Crossref: ejecuta actualizar_bibliografia para regenerar referencias.js"))
 end
 
 main(args) = (verificar_todas(RAIZ_SISTEMA, args); 0)

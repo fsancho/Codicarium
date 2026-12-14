@@ -30,6 +30,11 @@ const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 # El modelo por defecto (decidido el 19-11-2026 tras la evaluación: evaluacion_pegamento/EVALUACION.md). Es un modelo
 # de LLAMUS: con otro servidor (otro perfil de llm.toml), indica el suyo con --modelo=…
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
+# (las instrucciones al modelo, en el idioma del códice: herramientas/idiomas/modelos_<código>.toml)
+@isdefined(instrucciones_modelo) || include(joinpath(@__DIR__, "..", "comun", "instrucciones_modelo.jl"))
+# (lo que se dice al AUTOR, en su idioma: ta y tna de Julia/Servidor/src/idioma.jl, que ya ha cargado instrucciones_modelo.jl)
+using .Idioma: ta, tna
+Idioma.cargar_autor!(RAIZ)
 const MODELO_POR_DEFECTO = dato(configuracion_libro(normpath(joinpath(@__DIR__, "..", ".."))), "modelos", "pegamento", "gpt-oss:120b")   # (libro.toml)
 const PEGAMENTOS = joinpath(RAIZ, "Mapa", "pegamentos.json")
 const EVALUACION = joinpath(@__DIR__, "evaluacion_pegamento")
@@ -48,7 +53,7 @@ const LONGITUD = Dict("introduccion" => (70, 150), "transicion" => (30, 90), "ci
 
 # Ronda 3 (19-11-2026): un EJEMPLO DE ESTILO, escrito por Claude para un itinerario que NO está entre los de
 # prueba (redes bayesianas + DBSCAN: una relación directa y un cambio de tramo), para no medir una copia.
-const EJEMPLO_ESTILO = """
+const EJEMPLO_ESTILO = instrucciones_modelo("pegamento.ejemplo_estilo", raw"""
 
 EJEMPLO DE ESTILO (de OTRO itinerario: imita el tono y la manera de enlazar, pero no copies sus frases).
 Itinerario de ejemplo: objetivos «Red bayesiana» y «DBSCAN»; secciones: 1. Independencia, 2. Redes bayesianas
@@ -58,13 +63,13 @@ Itinerario de ejemplo: objetivos «Red bayesiana» y «DBSCAN»; secciones: 1. I
  "transicion_2": "La independencia condicional es la pieza que faltaba: una red bayesiana es compacta precisamente porque aprovecha las independencias condicionales entre causas y efectos. Gracias a ellas, cada nodo solo necesita una tabla con la distribución de su variable para cada combinación de valores de sus padres, en lugar de toda la distribución conjunta.",
  "transicion_3": "Aquí termina la parte dedicada al razonamiento probabilístico. Lo que sigue no se apoya en ella: pasamos al agrupamiento de datos, y en concreto a DBSCAN, que conviene leer como alternativa a K-medias. A diferencia de este, agrupa por densidad, no necesita saber cuántos grupos hay y puede dejar fuera, como ruido, los puntos aislados.",
  "cierre": "Hemos recorrido dos caminos separados. En el primero, la independencia condicional nos ha llevado a las redes bayesianas: un grafo de influencias directas con una tabla de probabilidad condicional en cada nodo, que representa la distribución conjunta de forma compacta. En el segundo, DBSCAN nos ha mostrado otra manera de agrupar datos: a partir de un entorno de radio ε y una densidad mínima, construye grupos de forma arbitraria y deja fuera los puntos poco densos."}
-"""
+""")
 
 # Instrucciones. Ronda 2 (19-11-2026), tras la evaluación de la ronda 1 (evaluacion_pegamento/EVALUACION.md):
 # tramos independientes (no inventar relaciones), precisión, y estilo sin plantillas ni cursivas sueltas.
 # El libro, para presentárselo al modelo («de un libro de texto universitario («Título»)…»; libro.toml)
 const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", ""); isempty(t) ? "" : " («$t»)" end
-const INSTRUCCIONES = replace("""
+const INSTRUCCIONES = replace(instrucciones_modelo("pegamento", raw"""
 Eres el editor de un libro de texto universitario{libro}, escrito en español. A partir de un
 ITINERARIO (unos conceptos objetivo y las secciones del libro que llevan hasta ellos, en orden de estudio) se monta
 un curso con las secciones originales del libro. Tu tarea es escribir SOLO los textos de enlace:
@@ -109,7 +114,7 @@ reunido sus objetivos, y manda sobre «tramos».
 - Si «hilo» trae «proyecto», el itinerario es lo que hay que estudiar antes de ese proyecto: la introducción lo dice
   (con el título del proyecto) y el cierre recuerda qué piezas de lo visto se usarán en él, según su «planteamiento».
   No des pistas de cómo resolverlo ni detalles que no estén en el planteamiento.
-""", "{libro}" => DEL_LIBRO) * EJEMPLO_ESTILO
+"""), "{libro}" => DEL_LIBRO) * EJEMPLO_ESTILO
 
 # (n_palabras, no «palabras»: un códice puede ampliar LLM.jl con una librería que ya use ese nombre, como Prob.jl en IA)
 n_palabras(t) = length(split(strip(String(t))))
@@ -212,23 +217,26 @@ function generar(enlace; modelo = nothing, elegir = false, solo_entrada = false,
     carpeta = joinpath(EVALUACION, slug(clave))
     mkpath(carpeta)
     open(f -> JSON.print(f, Dict("clave" => clave, "entrada" => entrada), 1), joinpath(carpeta, "entrada.json"), "w")
-    println("\n== $clave: $n secciones")
+    println("\n== ", ta("{clave}: {n} secciones"; clave = clave, n = n))
     solo_entrada && return nothing
 
     secciones = entrada["secciones"]
-    campos = [Campo("introduccion", :texto; descripcion = "70-150 palabras")]
+    # (las descripciones de los campos, en el idioma del códice; sus nombres, los de siempre: son los que se leen)
+    campos = [Campo("introduccion", :texto; descripcion = instrucciones_modelo("pegamento.campo_introduccion", "70-150 palabras"))]
+    transicion = instrucciones_modelo("pegamento.campo_transicion", "30-90 palabras: de «{anterior}» a «{siguiente}»")
     for k in 2:n
         push!(campos, Campo("transicion_$k", :texto;
-            descripcion = "30-90 palabras: de «$(secciones[k-1]["titulo"])» a «$(secciones[k]["titulo"])»"))
+            descripcion = replace(transicion, "{anterior}" => secciones[k-1]["titulo"], "{siguiente}" => secciones[k]["titulo"])))
     end
-    push!(campos, Campo("cierre", :texto; descripcion = "50-130 palabras"))
-    instruccion = INSTRUCCIONES * "\nDatos del itinerario (JSON):\n" * JSON.json(entrada, 1)
+    push!(campos, Campo("cierre", :texto; descripcion = instrucciones_modelo("pegamento.campo_cierre", "50-130 palabras")))
+    instruccion = INSTRUCCIONES * "\n" * instrucciones_modelo("pegamento.etiqueta_datos", "Datos del itinerario (JSON):") * "\n" *
+                  JSON.json(entrada, 1)
 
     t0 = time()
     valor, intentos, errores = pedir_json(modelo, instruccion, campos; reintentos = 2)
     segundos = round(time() - t0; digits = 1)
     if valor === nothing
-        println("  ✗ el modelo no ha dado un JSON válido tras $intentos intentos: ", errores)
+        println("  ✗ ", ta("el modelo no ha dado un JSON válido tras {intentos} intentos: {errores}"; intentos = intentos, errores = errores))
         return nothing
     end
     # Comprobación de longitudes (avisos, no errores)
@@ -236,7 +244,7 @@ function generar(enlace; modelo = nothing, elegir = false, solo_entrada = false,
         tipo = startswith(c.nombre, "transicion") ? "transicion" : c.nombre
         lo, hi = LONGITUD[tipo]
         np = n_palabras(valor[c.nombre])
-        (lo ≤ np ≤ hi) || println("  ⚠ «$(c.nombre)»: $np palabras (se pedían $lo-$hi)")
+        (lo ≤ np ≤ hi) || println("  ⚠ ", ta("«{campo}»: {n} palabras (se pedían {minimo}-{maximo})"; campo = c.nombre, n = np, minimo = lo, maximo = hi))
     end
     nombre_modelo = modelo isa ModeloAPI ? modelo.modelo : string(typeof(modelo))
     isempty(etiqueta) || (nombre_modelo *= " " * etiqueta)
@@ -254,7 +262,7 @@ function generar(enlace; modelo = nothing, elegir = false, solo_entrada = false,
     # Si ha cambiado el texto que se publica (otra versión elegida, o la misma regenerada), hay que revisarlo de nuevo
     get(e, "elegido", "") == nombre_modelo && (e["revisado"] = false)
     guardar_pegamentos(p)
-    println("  ✓ $nombre_modelo: $(segundos) s, $intentos intento(s)")
+    println("  ✓ ", ta("{modelo}: {segundos} s, {intentos} intento(s)"; modelo = nombre_modelo, segundos = segundos, intentos = intentos))
     return version
 end
 
@@ -285,7 +293,7 @@ function main(args)
     forzar = "--forzar" in args
     enlaces = "--pruebas" in args ? PRUEBAS :
               "--catalogo" in args ? enlaces_catalogo(forzar) : filter(a -> !startswith(a, "--"), args)
-    "--catalogo" in args && isempty(enlaces) && (println("Todos los itinerarios del catálogo tienen ya su pegamento (usa --forzar para rehacerlos)."); return)
+    "--catalogo" in args && isempty(enlaces) && (println(ta("Todos los itinerarios del catálogo tienen ya su pegamento (usa --forzar para rehacerlos).")); return)
     isempty(enlaces) && (println("Uso: julia --project=. herramientas/mapa/pegamento.jl \"o=id1,id2\" … | --pruebas"); return)
     modelo = solo_entrada ? nothing : ModeloAPI(; perfil, modelo = something(nombre_modelo_pedido, MODELO_POR_DEFECTO))
     # Si el servidor no responde (cortes de red, LLAMUS ocupado), se reintenta con esperas crecientes, como en
@@ -299,7 +307,7 @@ function main(args)
             catch err
                 msg = sprint(showerror, err)
                 if intento < length(ESPERAS) && occursin(r"contactar con el servidor|timed out|Could not|resolve host"i, msg)
-                    println("  … $(first(msg, 160)) → reintento en $(ESPERAS[intento + 1]) s"); flush(stdout)
+                    println("  … ", ta("{error} → reintento en {s} s"; error = first(msg, 160), s = ESPERAS[intento + 1])); flush(stdout)
                     sleep(ESPERAS[intento + 1])
                 else
                     println("  ✗ $e: ", first(msg, 300)); flush(stdout)

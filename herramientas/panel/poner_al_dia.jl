@@ -20,18 +20,22 @@ Desde el repositorio del sistema sirve para cualquier códice (se le da su carpe
 =#
 for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
 using HTTP, JSON
-
+# (los mensajes, en el idioma del AUTOR: ta de Julia/Servidor/src/idioma.jl, que no tiene dependencias. Las líneas que
+#  enseña el Scriptorium —LINEAS_PONER, en biblioteca/biblioteca.jl, que las reconoce por cómo empiezan— siguen en español)
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "idioma.jl"))
+using .Idioma: ta
+Idioma.cargar_autor!(normpath(joinpath(@__DIR__, "..", "..")))
 const OPCIONES = filter(a -> startswith(a, "--"), ARGS)
 const POSICIONALES = filter(a -> !startswith(a, "--"), ARGS)
 for o in OPCIONES
-    o in ("--ver", "--llm", "--json") || (println("Opción desconocida: $o (valen --ver, --llm y --json)"); exit(2))
+    o in ("--ver", "--llm", "--json") || (println(ta("Opción desconocida: {opcion} (valen --ver, --llm y --json)"; opcion = o)); exit(2))
 end
 const SOLO_VER = "--ver" in OPCIONES
 const CON_LLM = "--llm" in OPCIONES
 const EN_JSON = "--json" in OPCIONES
 const RAIZ = abspath(isempty(POSICIONALES) ? joinpath(@__DIR__, "..", "..") : POSICIONALES[1])
 const PANEL_JL = joinpath(RAIZ, "herramientas", "panel", "panel.jl")
-isfile(PANEL_JL) || (println("No es un códice (no tiene herramientas/panel/panel.jl): $RAIZ"); exit(2))
+isfile(PANEL_JL) || (println(ta("No es un códice (no tiene herramientas/panel/panel.jl): {ruta}"; ruta = RAIZ)); exit(2))
 
 # El identificador del códice (el mismo que da el panel en /quien): de su propia configuracion.jl
 include(joinpath(RAIZ, "Julia", "Servidor", "src", "configuracion.jl"))
@@ -45,7 +49,7 @@ function pedir(p, ruta; clave = "", cuerpo = nothing, espera = 600)
         HTTP.get("http://127.0.0.1:$p$ruta", cab; readtimeout = espera, retry = false, status_exception = false) :
         HTTP.post("http://127.0.0.1:$p$ruta", vcat(cab, ["Content-Type" => "application/json"]), JSON.json(cuerpo);
                   readtimeout = espera, retry = false, status_exception = false)
-    r.status == 200 || error("el panel responde $(r.status) a $ruta: $(String(r.body))")
+    r.status == 200 || error(ta("el panel responde {estado} a {ruta}: {respuesta}"; estado = r.status, ruta = ruta, respuesta = String(r.body)))
     return String(r.body)
 end
 
@@ -69,8 +73,8 @@ if puerto === nothing
                                   stdout = registro, stderr = registro); wait = false)
     t0 = time()
     while puerto === nothing
-        process_running(proceso) || (println("El panel no ha arrancado. Su salida:\n", read(registro, String)); exit(1))
-        time() - t0 > 900 && (kill(proceso); println("El panel no responde tras 15 minutos."); exit(1))
+        process_running(proceso) || (println(ta("El panel no ha arrancado. Su salida:"), "\n", read(registro, String)); exit(1))
+        time() - t0 > 900 && (kill(proceso); println(ta("El panel no responde tras 15 minutos.")); exit(1))
         sleep(2)
         global puerto = panel_abierto()
     end
@@ -80,14 +84,14 @@ else
 end
 # La clave de su API: la lleva la página del panel (es lo que hace la propia página)
 const CLAVE = let m = match(r"const CLAVE = '([^']+)'", pedir(puerto, "/"))
-    m === nothing && error("no encuentro la clave del panel en su página")
+    m === nothing && error(ta("no encuentro la clave del panel en su página"))
     m.captures[1]
 end
 api(ruta; cuerpo = nothing) = JSON.parse(pedir(puerto, "/api/" * ruta; clave = CLAVE, cuerpo))
 
 "Ejecuta un paso en el panel, enseñando su salida; devuelve su código de salida."
 function ejecutar(paso)
-    api("salida")["activa"] && error("el panel ya está ejecutando una tarea: espera a que acabe")
+    api("salida")["activa"] && error(ta("el panel ya está ejecutando una tarea: espera a que acabe"))
     api("ejecutar"; cuerpo = Dict("id" => paso["tarea"], "parametros" => paso["parametros"]))
     desde = 0
     while true
@@ -123,7 +127,7 @@ for ronda in 1:6
         break
     end
     if SOLO_VER
-        println("Plan para poner al día «$TITULO»:")
+        println(ta("Plan para poner al día «{titulo}»:"; titulo = TITULO))
         foreach(p -> println("  · ", resumen(p)), pasos)
         break
     end

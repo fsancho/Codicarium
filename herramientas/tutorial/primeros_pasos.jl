@@ -77,21 +77,21 @@ function estado(raiz = RAIZ_SISTEMA)
     publicado = isfile(joinpath(raiz, "publicar", ".publicacion")) ||
                 (remoto && git(raiz, "rev-parse", "--verify", "-q", "refs/remotes/origin/gh-pages")[1] == 0)
     pasos = [
-        objeto("id" => "capitulo", "titulo" => "Escribe tu primer capítulo", "hecho" => capitulo_propio(raiz),
-               "que" => "Cambia el capítulo de ejemplo por el tuyo, o crea uno nuevo («＋ Capítulo nuevo»), en «Contenido». El ✎ de cada capítulo lo abre para escribir: el texto y, al lado, cómo se verá.",
-               "enlace" => "/contenido", "rotulo" => "Contenido →"),
-        objeto("id" => "imagen", "titulo" => "Añade una imagen", "hecho" => imagen,
-               "que" => "Al escribir un capítulo (✎ en «Contenido»), el botón «Imagen»: se guarda en el capítulo y se apunta de quién es (sus créditos).",
-               "enlace" => "/escribir", "rotulo" => "Escribir →"),
-        objeto("id" => "version", "titulo" => "Guarda una versión", "hecho" => version,
-               "que" => "Al escribir un capítulo, «Guardar versión…»: una copia de todo el códice tal como está, a la que podrás volver desde «Historial».",
-               "enlace" => "/escribir", "rotulo" => "Escribir →"),
-        objeto("id" => "github", "titulo" => "Conéctalo con GitHub", "hecho" => remoto,
-               "que" => "Una copia en internet de tu códice (y lo que permite publicarlo gratis). En «Publicar», «Conectar con GitHub».",
-               "enlace" => "/publicar#repositorio", "rotulo" => "Publicar →"),
-        objeto("id" => "publicar", "titulo" => "Publícalo", "hecho" => publicado,
-               "que" => "En «Publicar»: en GitHub Pages con un botón, o preparando la carpeta para tu propio servidor.",
-               "enlace" => "/publicar", "rotulo" => "Publicar →")]
+        objeto("id" => "capitulo", "titulo" => ta("Escribe tu primer capítulo"), "hecho" => capitulo_propio(raiz),
+               "que" => ta("Cambia el capítulo de ejemplo por el tuyo, o crea uno nuevo («＋ Capítulo nuevo»), en «Contenido». El ✎ de cada capítulo lo abre para escribir: el texto y, al lado, cómo se verá."),
+               "enlace" => "/contenido", "rotulo" => ta("Contenido →")),
+        objeto("id" => "imagen", "titulo" => ta("Añade una imagen"), "hecho" => imagen,
+               "que" => ta("Al escribir un capítulo (✎ en «Contenido»), el botón «Imagen»: se guarda en el capítulo y se apunta de quién es (sus créditos)."),
+               "enlace" => "/escribir", "rotulo" => ta("Escribir →")),
+        objeto("id" => "version", "titulo" => ta("Guarda una versión"), "hecho" => version,
+               "que" => ta("Al escribir un capítulo, «Guardar versión…»: una copia de todo el códice tal como está, a la que podrás volver desde «Historial»."),
+               "enlace" => "/escribir", "rotulo" => ta("Escribir →")),
+        objeto("id" => "github", "titulo" => ta("Conéctalo con GitHub"), "hecho" => remoto,
+               "que" => ta("Una copia en internet de tu códice (y lo que permite publicarlo gratis). En «Publicar», «Conectar con GitHub»."),
+               "enlace" => "/publicar#repositorio", "rotulo" => ta("Publicar →")),
+        objeto("id" => "publicar", "titulo" => ta("Publícalo"), "hecho" => publicado,
+               "que" => ta("En «Publicar»: en GitHub Pages con un botón, o preparando la carpeta para tu propio servidor."),
+               "enlace" => "/publicar", "rotulo" => ta("Publicar →"))]
     muestrario = isfile(joinpath(raiz, "Temas", MUESTRARIO, "index.html")) ? MUESTRARIO : ""
     return objeto("pasos" => pasos, "hechos" => count(p -> p["hecho"], pasos), "total" => length(pasos),
                   "bienvenida" => !pasos[1]["hecho"], "muestrario" => muestrario)

@@ -100,17 +100,17 @@ function comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
     sin = get(cur, "sin", nothing)
     sin === nothing && return (0, detalle)
     if !(sin isa AbstractDict)
-        push!(errores, "$f: \"sin\" tiene que ser un objeto {unidad: [anclas de sus secciones]}"); return (0, detalle)
+        push!(errores, ta("{curso}: \"sin\" tiene que ser un objeto {unidad: [anclas de sus secciones]}"; curso = f)); return (0, detalle)
     end
     pagina = Dict(u["id"] => u["pagina"] for u in mapa["unidades"])
     quitadas = Dict{String, Vector{String}}()           # unidad → anclas comparables quitadas
     n = 0
     for (u, anclas) in sin
         if !(u in vistas)
-            push!(errores, "$f: \"sin\" quita secciones de \"$u\", que no está en el itinerario del curso"); continue
+            push!(errores, ta("{curso}: \"sin\" quita secciones de \"{unidad}\", que no está en el itinerario del curso"; curso = f, unidad = u)); continue
         end
         if !(anclas isa AbstractVector)
-            push!(errores, "$f: \"sin\" de \"$u\" tiene que ser una lista de anclas"); continue
+            push!(errores, ta("{curso}: \"sin\" de \"{unidad}\" tiene que ser una lista de anclas"; curso = f, unidad = u)); continue
         end
         existentes = Dict(ancla_comparable(s["ancla"]) => s for s in get(secciones, get(pagina, u, ""), [])
                           if s["ancla"] !== nothing)
@@ -118,9 +118,9 @@ function comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
             c = ancla_comparable(a)
             s = get(existentes, c, nothing)
             if s === nothing
-                push!(errores, "$f: \"sin\" de \"$u\": no hay ninguna sección con el ancla \"$a\" (ver Mapa/secciones.json)")
+                push!(errores, ta("{curso}: \"sin\" de \"{unidad}\": no hay ninguna sección con el ancla \"{ancla}\" (ver Mapa/secciones.json)"; curso = f, unidad = u, ancla = a))
             elseif !(get(s, "nivel", 0) in (2, 3))
-                push!(errores, "$f: \"sin\" de \"$u\": \"$a\" no es una sección ni una subsección (solo se quitan las de ## y ###)")
+                push!(errores, ta("{curso}: \"sin\" de \"{unidad}\": \"{ancla}\" no es una sección ni una subsección (solo se quitan las de ## y ###)"; curso = f, unidad = u, ancla = a))
             else
                 push!(get!(quitadas, u, String[]), c); n += 1
                 push!(get!(detalle, u, Any[]), objeto("ancla" => s["ancla"], "titulo" => s["titulo"]))
@@ -139,8 +139,9 @@ function comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
             req = get(conceptos, r["id"], nothing)
             req === nothing && continue
             if fuera(get(req, "definido_en", nothing))
-                push!(avisos, "$f: «$(k["nombre"])» ($(def["unidad"]), «$(get(def, "seccion", ""))») necesita «$(req["nombre"])», " *
-                              "que solo se explica en una sección quitada ($(req["definido_en"]["unidad"]), «$(get(req["definido_en"], "seccion", ""))»)")
+                push!(avisos, ta("{curso}: «{concepto}» ({unidad}, «{seccion}») necesita «{requisito}», que solo se explica en una sección quitada ({unidad_requisito}, «{seccion_requisito}»)";
+                              curso = f, concepto = k["nombre"], unidad = def["unidad"], seccion = get(def, "seccion", ""), requisito = req["nombre"],
+                              unidad_requisito = req["definido_en"]["unidad"], seccion_requisito = get(req["definido_en"], "seccion", "")))
             end
         end
     end
@@ -208,27 +209,27 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         cur = try
             leer_json(joinpath(cursos, carpeta, "curso.json"))
         catch e
-            push!(errores, "$f: no es un JSON válido ($(sprint(showerror, e)))"); continue
+            push!(errores, ta("{curso}: no es un JSON válido ({error})"; curso = f, error = sprint(showerror, e))); continue
         end
         for campo in OBLIGATORIOS
-            haskey(cur, campo) || push!(errores, "$f: falta el campo \"$campo\"")
+            haskey(cur, campo) || push!(errores, ta("{curso}: falta el campo \"{campo}\""; curso = f, campo = campo))
         end
         get(cur, "id", nothing) == carpeta ||
-            push!(errores, "$f: el id (\"$(texto_python(get(cur, "id", nothing)))\") debe coincidir con el nombre de su carpeta (\"$carpeta\")")
+            push!(errores, ta("{curso}: el id (\"{id}\") debe coincidir con el nombre de su carpeta (\"{carpeta}\")"; curso = f, id = texto_python(get(cur, "id", nothing)), carpeta = carpeta))
         vistas = String[]
         for g in get(cur, "itinerario", []), u in get(g, "unidades", [])
-            u in ids || push!(errores, "$f: la unidad \"$u\" no existe en el códice (ver libro.json)")
+            u in ids || push!(errores, ta("{curso}: la unidad \"{unidad}\" no existe en el códice (ver libro.json)"; curso = f, unidad = u))
             push!(vistas, u)
         end
         repetidas = sort(unique([u for u in vistas if count(==(u), vistas) > 1]))
-        isempty(repetidas) || push!(errores, "$f: unidades repetidas en el itinerario: " * join(repetidas, ", "))
+        isempty(repetidas) || push!(errores, ta("{curso}: unidades repetidas en el itinerario: {unidades}"; curso = f, unidades = join(repetidas, ", ")))
         # Los itinerarios del catálogo del mapa que recomienda (opcional): ids de Mapa/itinerarios.json
         for it in get(cur, "itinerarios", [])
-            it in catalogo || push!(errores, "$f: el itinerario \"$it\" no está en el catálogo (Mapa/itinerarios.json)")
+            it in catalogo || push!(errores, ta("{curso}: el itinerario \"{itinerario}\" no está en el catálogo (Mapa/itinerarios.json)"; curso = f, itinerario = it))
         end
         # Las secciones que quita de sus capítulos (opcional) y lo que eso rompe en el mapa de conceptos
         quitadas, detalle = comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
-        isfile(joinpath(cursos, carpeta, "index.html")) || push!(errores, "Cursos/$carpeta/index.html: falta la página del curso")
+        isfile(joinpath(cursos, carpeta, "index.html")) || push!(errores, ta("Cursos/{carpeta}/index.html: falta la página del curso"; carpeta = carpeta))
         # (la copia para las páginas lleva además el detalle de lo quitado: su ancla en la página y su título)
         copia = cur
         if !isempty(detalle)
@@ -246,17 +247,17 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
     end
 
     escribir_json(raiz, "Cursos/cursos.json", objeto("libro" => titulo, "cursos" => registro), "LIBRO_CURSOS")
-    println(io, "libro.json: $(length(unidades)) unidades en $(length(mapa["bloques"])) bloques")
+    println(io, ta("libro.json: {unidades} unidades en {bloques} bloques"; unidades = length(unidades), bloques = length(mapa["bloques"])))
     for r in registro
         q = get(r, "secciones_quitadas", 0)
-        println(io, "  curso $(r["id"]): $(r["unidades"]) unidades" * (q > 0 ? ", sin $q secciones" : "") *
-                    " ($(texto_python(r["estado"])))")
+        println(io, q > 0 ? ta("  curso {id}: {unidades} unidades, sin {q} secciones ({estado})"; id = r["id"], unidades = r["unidades"], q = q, estado = texto_python(r["estado"])) :
+                            ta("  curso {id}: {unidades} unidades ({estado})"; id = r["id"], unidades = r["unidades"], estado = texto_python(r["estado"])))
     end
     if !isempty(avisos)
-        println(io, "\nAVISOS DEL MAPA DE CONCEPTOS ($(length(avisos))): lo que el curso quita y otra sección que entra necesita")
+        println(io, "\n", ta("AVISOS DEL MAPA DE CONCEPTOS ({n}): lo que el curso quita y otra sección que entra necesita"; n = length(avisos)))
         foreach(a -> println(io, "  ", a), avisos)
     end
-    println(io, "\nERRORES ($(length(errores)))")
+    println(io, "\n", ta("ERRORES ({n})"; n = length(errores)))
     foreach(e -> println(io, "  ", e), errores)
     return errores
 end

@@ -29,9 +29,9 @@ function fusionar(raiz = RAIZ_SISTEMA; io = stdout)
     end
     escribir_texto(fichero, json_texto(registro; sangria = 1) * "\n")
     sin = count(e -> !verdadero(get(e, "revisado", nothing)) && !verdadero(get(e, "propuesta", nothing)), values(registro))
-    println(io, "$n propuestas incorporadas; $sin imágenes sin revisar ni propuesta")
+    println(io, ta("{n} propuestas incorporadas; {sin} imágenes sin revisar ni propuesta"; n = n, sin = sin))
     # (como Python, que escribe la lista con repr: ['a', 'b'])
-    isempty(desconocidas) || println(io, "rutas que no están en el registro: [" * join(["'$x'" for x in first(desconocidas, 10)], ", ") * "]")
+    isempty(desconocidas) || println(io, ta("rutas que no están en el registro: [{rutas}]"; rutas = join(["'$x'" for x in first(desconocidas, 10)], ", ")))
 end
 
 main(args) = (fusionar(); 0)

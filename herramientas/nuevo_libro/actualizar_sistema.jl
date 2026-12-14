@@ -36,13 +36,13 @@ import TOML
 import Main.SistemaLibro: herramienta_del_libro
 
 const TIPOS = ["anadir", "actualizar", "igual", "local", "conflicto", "borrar", "ya_no", "al_libro"]
-const QUE = Dict("anadir" => "Nuevos en el sistema: se añaden", "actualizar" => "Cambiados en el sistema (no en el códice): se actualizan",
-                 "local" => "Cambiados en el códice (no en el sistema): se quedan como están",
-                 "conflicto" => "CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión nueva queda al lado, " *
-                                "como <fichero>.sistema-nuevo",
-                 "borrar" => "Ya no son del sistema y el códice no los tocó: se borran",
-                 "ya_no" => "Ya no son del sistema, pero el códice los cambió: se quedan",
-                 "al_libro" => "Pasan a ser del códice (al_libro de sistema.toml): se quedan como están y el sistema ya no los toca")
+# (en el idioma del autor al contarlo: ta_luego aquí, ta_dato al escribirlo)
+const QUE = Dict("anadir" => ta_luego("Nuevos en el sistema: se añaden"), "actualizar" => ta_luego("Cambiados en el sistema (no en el códice): se actualizan"),
+                 "local" => ta_luego("Cambiados en el códice (no en el sistema): se quedan como están"),
+                 "conflicto" => ta_luego("CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión nueva queda al lado, como <fichero>.sistema-nuevo"),
+                 "borrar" => ta_luego("Ya no son del sistema y el códice no los tocó: se borran"),
+                 "ya_no" => ta_luego("Ya no son del sistema, pero el códice los cambió: se quedan"),
+                 "al_libro" => ta_luego("Pasan a ser del códice (al_libro de sistema.toml): se quedan como están y el sistema ya no los toca"))
 
 """
     plan(destino; raiz = RAIZ_SISTEMA, registrar = false) -> (plan, sistema, con_registro)
@@ -89,34 +89,34 @@ Cuenta en `io` lo que cambiaría y, con `aplicar`, lo hace. Un ErrorLibro si no 
 function actualizar(carpeta; aplicar::Bool = false, registrar::Bool = false, io = stdout, raiz = RAIZ_SISTEMA)
     destino = rstrip(abspath(carpeta), ['\\', '/'])
     lowercase(normpath(destino)) == lowercase(normpath(raiz)) &&
-        throw(ErrorLibro("Ese es este mismo códice: el sistema se actualiza en OTRO libro, desde este."))
-    isfile(joinpath(destino, "libro.toml")) || throw(ErrorLibro("$destino no parece un códice del sistema (no tiene libro.toml)."))
+        throw(ErrorLibro(ta("Ese es este mismo códice: el sistema se actualiza en OTRO libro, desde este.")))
+    isfile(joinpath(destino, "libro.toml")) || throw(ErrorLibro(ta("{carpeta} no parece un códice del sistema (no tiene libro.toml)."; carpeta = destino)))
 
     p, sistema, con_registro = plan(destino; raiz, registrar)
     registrar && !isfile(joinpath(destino, REGISTRO)) &&
-        println(io, "  (sin registro de lo instalado: --registrar toma lo que el códice tiene ahora como lo recibido)")
+        println(io, "  ", ta("(sin registro de lo instalado: --registrar toma lo que el códice tiene ahora como lo recibido)"))
     c = commit_de(raiz)
-    println(io, "Sistema de $raiz (commit $(isempty(c) ? "?" : c)) → $destino")
-    con_registro || println(io, "  (ese códice no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)")
-    println(io, "  $(length(p["igual"])) ficheros iguales")
+    println(io, ta("Sistema de {raiz} (commit {commit}) → {destino}"; raiz = raiz, commit = isempty(c) ? "?" : c, destino = destino))
+    con_registro || println(io, "  ", ta("(ese códice no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)"))
+    println(io, "  ", ta("{n} ficheros iguales"; n = length(p["igual"])))
     for k in ("anadir", "actualizar", "borrar", "local", "ya_no", "al_libro", "conflicto")
         isempty(p[k]) && continue
-        println(io, "\n$(QUE[k]) ($(length(p[k]))):")
+        println(io, "\n", ta_dato(QUE[k]), " ($(length(p[k]))):")
         foreach(r -> println(io, "  · ", r), p[k])
     end
     hay_algo = any(k -> !isempty(p[k]), ("anadir", "actualizar", "borrar", "conflicto"))
     if !aplicar
-        println(io, hay_algo ? "\nEs solo la LISTA. Para hacerlo, repite la orden con --aplicar." :
-                               "\nNada que hacer: el sistema ya está al día.")
+        println(io, "\n", hay_algo ? ta("Es solo la LISTA. Para hacerlo, repite la orden con --aplicar.") :
+                                     ta("Nada que hacer: el sistema ya está al día."))
         return p
     end
 
     # --aplicar: solo con git y sin cambios sin guardar (así todo se puede deshacer)
     salida = IOBuffer()
     r = run(pipeline(Cmd(`git -C $destino status --porcelain`; ignorestatus = true); stdout = salida, stderr = devnull))
-    r.exitcode == 0 || throw(ErrorLibro("\nALTO: ese códice no tiene git; sin él no se podría deshacer. Crea el repositorio y haz un commit antes."))
+    r.exitcode == 0 || throw(ErrorLibro("\n" * ta("ALTO: ese códice no tiene git; sin él no se podría deshacer. Crea el repositorio y haz un commit antes.")))
     isempty(strip(String(take!(salida)))) ||
-        throw(ErrorLibro("\nALTO: ese códice tiene cambios sin guardar. Guárdalos (commit) antes de actualizar su sistema."))
+        throw(ErrorLibro("\n" * ta("ALTO: ese códice tiene cambios sin guardar. Guárdalos (commit) antes de actualizar su sistema.")))
     for rel in vcat(p["anadir"], p["actualizar"])
         copiar_con_fecha(joinpath(raiz, rel), joinpath(destino, rel))
     end
@@ -131,9 +131,10 @@ function actualizar(carpeta; aplicar::Bool = false, registrar::Bool = false, io 
     herramienta_del_libro(destino, "herramientas", "indice", "indice.jl")
     # el registro: la versión del sistema entregada de cada fichero (también la de los conflictos, que queda al lado)
     escribir_registro(destino, sistema, raiz)
+    # (esta línea, siempre en español: la reconoce .claude/skills/propagar-y-publicar/propagar.sh, «^Hecho:» y «conflictos»)
     println(io, "\nHecho: $(length(p["anadir"])) añadidos, $(length(p["actualizar"])) actualizados, $(length(p["borrar"])) borrados" *
                 (isempty(p["conflicto"]) ? "" : ", $(length(p["conflicto"])) conflictos (busca los *.sistema-nuevo)") * ".")
-    println(io, "En ese códice: revisa los cambios con git (git status, git diff), reinicia su panel y «Poner al día».")
+    println(io, ta("En ese códice: revisa los cambios con git (git status, git diff), reinicia su panel y «Poner al día»."))
     return p
 end
 

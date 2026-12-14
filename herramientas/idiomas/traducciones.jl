@@ -3,7 +3,7 @@ traducciones.jl — los TEXTOS DEL SISTEMA en otros idiomas: qué falta por trad
 en el repositorio del sistema; fase 1, paso 1.8).
 
     julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl [--estricto]     # comprobar todos los idiomas
-    julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl --fusionar en a.json [b.json…]
+    julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl --fusionar [autor|scriptorium] en [--sin-huerfanas] a.json [b.json…]
 
 Los scripts del sistema pasan cada texto visible por `t('…')` o `tn(n, '…', '…')` de md/idioma.js, con el texto en
 español como clave y siempre LITERAL: así se encuentran todos leyendo el código. Cada idioma tiene su catálogo,
@@ -38,6 +38,60 @@ const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js"
                     "Mapa/otros_codices.js", "Mapa/pegamentos.js", "Mapa/resumenes.js"]
 const CATALOGOS = "md/idiomas"
 
+# Los CONJUNTOS de textos, cada uno con su catálogo (fase 2 de PLAN_IDIOMAS.md): lo que ve el LECTOR (en el idioma del
+# códice: t y tn en todas sus fuentes), lo que ve el AUTOR (en el suyo: el panel —sus páginas, con t y tn de
+# md/idioma.js— y los mensajes de las herramientas y del panel, con ta y tna de Julia) y el SCRIPTORIUM (como el autor;
+# solo en el repositorio del sistema: biblioteca/ no viaja a los códices). Así, las páginas del lector no cargan los
+# textos del autor. Un conjunto sin su carpeta (el Scriptorium en un códice) no se mira.
+const CONJUNTOS = [
+    (id = "lector", nombre = "lo que ve el lector", catalogos = CATALOGOS, carpetas = CARPETAS, fuentes = FUENTES,
+     sin = SIN_TEXTOS, julia = ("t", "tn")),
+    (id = "autor", nombre = "el panel y las herramientas", catalogos = "herramientas/idiomas", carpetas = ["herramientas"],
+     fuentes = ["herramientas/panel/*.html", "herramientas/panel/*.js", "herramientas/*.jl"],
+     sin = [ESQUELETO * "/*", "herramientas/libro/*"], julia = ("ta", "tna")),
+    (id = "scriptorium", nombre = "el Scriptorium", catalogos = "biblioteca/idiomas", carpetas = ["biblioteca"],
+     fuentes = ["biblioteca/*.html", "biblioteca/*.js", "biblioteca/*.jl"], sin = String[], julia = ("ta", "tna")),
+]
+conjunto(id) = CONJUNTOS[findfirst(c -> c.id == id, CONJUNTOS)]
+
+# Las DEFINICIONES del panel (datos, no código): de tareas.json y piezas.json, los textos que ve el autor, en los campos
+# de CAMPOS_DEFINICIONES (de los parámetros de una tarea, solo «etiqueta»: su «nombre» es un identificador). El panel
+# los traduce al mandarlos a la página (traducir_definiciones, aquí abajo); son del conjunto «autor».
+const DEFINICIONES = ["herramientas/panel/tareas.json", "herramientas/panel/piezas.json"]
+const CAMPOS_DEFINICIONES = Set(["seccion", "titulo", "cuando", "duracion", "etiqueta", "nombre", "descripcion", "que",
+                                 "por_que", "ficheros",
+                                 # (los textos de las reglas de una pieza y de los argumentos de una tarea, que reglas.jl
+                                 #  y tareas.jl traducen con ta_dato al usarlos)
+                                 "detalle", "mensaje", "al_dia", "error", "rotulo"])
+
+"Recorre unas definiciones y aplica `f` a cada texto traducible (con su campo); devuelve la copia con los resultados."
+function sobre_definiciones(f, x, campo = "")
+    if x isa AbstractDict
+        return Dict{String, Any}(String(k) => (String(k) == "parametros" && v isa AbstractVector ?
+                 [p isa AbstractDict ? Dict{String, Any}(String(a) => (String(a) == "etiqueta" && b isa AbstractString ? f(b) : b)
+                                                       for (a, b) in p) : p for p in v] :
+                 String(k) in CAMPOS_DEFINICIONES && v isa AbstractString ? f(v) : sobre_definiciones(f, v, String(k)))
+               for (k, v) in x if String(k) != "_comentario")
+    elseif x isa AbstractVector
+        return Any[sobre_definiciones(f, v, campo) for v in x]
+    end
+    return x
+end
+
+"Las definiciones (o una parte: una tarea, la lista de piezas…) con sus textos en el idioma del autor."
+traducir_definiciones(x) = Comun.Idioma.idioma_autor() == IDIOMA_ORIGEN ? x : sobre_definiciones(Comun.Idioma.ta_dato, x)
+
+function textos_definiciones!(textos, raiz)
+    for rel in DEFINICIONES
+        f = joinpath(raiz, rel)
+        isfile(f) || continue
+        sobre_definiciones(JSON.parsefile(f)) do v
+            isempty(strip(v)) || push!(textos, (clave = v, plural = false, fichero = rel, linea = 0))
+            v
+        end
+    end
+end
+
 # Una cadena literal de JavaScript ('…' o "…") a partir de la posición i (la comilla): su valor y dónde acaba
 function literal(s, i)
     q = s[i]
@@ -70,12 +124,15 @@ function literal(s, i)
     return nothing, j
 end
 
-"Los scripts donde se buscan los textos (rutas desde la raíz, con «/»): los de FUENTES que no están en SIN_TEXTOS."
-function ficheros_con_textos(raiz)
+"Los scripts donde se buscan los textos de un conjunto (rutas desde la raíz, con «/»): sus fuentes, sin las de `sin`."
+function ficheros_con_textos(raiz, cj = conjunto("lector"))
     res = String[]
-    for c in CARPETAS, (carpeta, _, ficheros) in recorrer(joinpath(raiz, c)), f in ficheros
-        rel = replace(relpath(joinpath(carpeta, f), raiz), '\\' => '/')
-        casa_algun_comodin(rel, FUENTES) && !casa_algun_comodin(rel, SIN_TEXTOS) && push!(res, rel)
+    for c in cj.carpetas
+        isdir(joinpath(raiz, c)) || continue
+        for (carpeta, _, ficheros) in recorrer(joinpath(raiz, c)), f in ficheros
+            rel = replace(relpath(joinpath(carpeta, f), raiz), '\\' => '/')
+            casa_algun_comodin(rel, cj.fuentes) && !casa_algun_comodin(rel, cj.sin) && push!(res, rel)
+        end
     end
     return sort(res)
 end
@@ -86,9 +143,10 @@ end
 Los textos de `t('…')` y `tn(n, '…', '…')` de los scripts del sistema, en orden: (clave, plural, fichero, linea). En
 `tn`, la clave es el PLURAL (el tercer argumento) y `uno` el singular.
 """
-function textos_del_sistema(raiz)
+function textos_del_sistema(raiz, cj = conjunto("lector"))
     textos = NamedTuple[]
-    for rel in ficheros_con_textos(raiz)
+    cj.id == "autor" && textos_definiciones!(textos, raiz)
+    for rel in ficheros_con_textos(raiz, cj)
         s = read(joinpath(raiz, rel), String)
         if startswith(rel, ESQUELETO * "/")              # (del esqueleto, solo los {{t:…}}: lo demás es su texto)
             for m in eachmatch(r"\{\{t:(.*?)\}\}"s, s)
@@ -98,7 +156,11 @@ function textos_del_sistema(raiz)
             continue
         end
         endswith(rel, ".html") && textos_fijos!(textos, s, rel)
-        for m in eachmatch(r"(?<![\w.$])(t|tn)\(", s)
+        # (en Julia, las funciones del conjunto: t y tn para el lector, ta y tna para el autor; en las páginas, t y tn)
+        uno_, plural_ = endswith(rel, ".jl") ? cj.julia : ("t", "tn")
+        # (y ta_luego: un texto del autor escrito en unos datos, que se traduce al usarlo; Julia/Servidor/src/idioma.jl)
+        otros_ = endswith(rel, ".jl") && cj.julia[1] == "ta" ? "|ta_luego" : ""
+        for m in eachmatch(Regex("(?<![\\w.\$])($uno_|$plural_$otros_)\\("), s)
             i = m.offset + length(m.match)
             linea = count(==('\n'), SubString(s, 1, m.offset)) + 1
             # (en una línea de COMENTARIO, // o * de /* … */, es un ejemplo, no un texto: md/idioma.js explica así t())
@@ -107,7 +169,7 @@ function textos_del_sistema(raiz)
             antes = SubString(s, ini + 1, prevind(s, m.offset))
             occursin(r"^\s*(//|\*|/\*|#)", antes) && !occursin(r"^\s*#+ \$\($", antes) && continue
             # (tn: se salta el primer argumento, el número, hasta la coma de primer nivel)
-            if m.captures[1] == "tn"
+            if m.captures[1] == plural_
                 nivel = 0
                 while i <= ncodeunits(s)
                     c = s[i]
@@ -122,7 +184,7 @@ function textos_del_sistema(raiz)
             i <= ncodeunits(s) && s[i] in ('\'', '"') || continue        # (no es un literal: la comprobación no lo ve)
             uno, j = literal(s, i)
             uno === nothing && continue
-            if m.captures[1] == "tn"
+            if m.captures[1] == plural_
                 j = nextind(s, j)
                 while j <= ncodeunits(s) && (isspace(s[j]) || s[j] == ','); j = nextind(s, j); end
                 j <= ncodeunits(s) && s[j] in ('\'', '"') || continue
@@ -151,16 +213,18 @@ function textos_fijos!(textos, s, rel)
     end
 end
 
-"Los idiomas con catálogo (`en`, …)."
-idiomas(raiz) = sort([replace(f, r"\.js$" => "") for f in readdir(joinpath(raiz, CATALOGOS)) if occursin(r"^[a-z]{2,3}\.js$", f)])   # (no las instrucciones del asistente, asistente_<código>.js)
+"Los idiomas con catálogo en una carpeta (`en`, …; por omisión, la del lector)."
+idiomas(raiz, carpeta = CATALOGOS) = isdir(joinpath(raiz, carpeta)) ?
+    sort([replace(f, r"\.js$" => "") for f in readdir(joinpath(raiz, carpeta)) if occursin(r"^[a-z]{2,3}\.js$", f)]) :   # (no las instrucciones del asistente, asistente_<código>.js)
+    String[]
 
 """
-    leer_catalogo(raiz, codigo) -> (cabecera, catalogo::JSON.Object)
+    leer_catalogo(raiz, codigo, carpeta = CATALOGOS) -> (cabecera, catalogo::JSON.Object)
 
 El catálogo de un idioma: los comentarios de antes de la asignación y el objeto, en su orden.
 """
-function leer_catalogo(raiz, codigo)
-    ruta = joinpath(raiz, CATALOGOS, codigo * ".js")
+function leer_catalogo(raiz, codigo, carpeta = CATALOGOS)
+    ruta = joinpath(raiz, carpeta, codigo * ".js")
     isfile(ruta) || return ("", JSON.parse("{}"))
     s = replace(read(ruta, String), "\r\n" => "\n")
     k = findfirst(r"^\(window\.CODICE_TRADUCCIONES"m, s)
@@ -171,8 +235,9 @@ function leer_catalogo(raiz, codigo)
     return cabecera, JSON.parse(s[a:b])
 end
 
-function escribir_catalogo(raiz, codigo, cabecera, pares)
-    ruta = joinpath(raiz, CATALOGOS, codigo * ".js")
+function escribir_catalogo(raiz, codigo, cabecera, pares, carpeta = CATALOGOS)
+    ruta = joinpath(raiz, carpeta, codigo * ".js")
+    mkpath(dirname(ruta))
     io = IOBuffer()
     print(io, cabecera, "(window.CODICE_TRADUCCIONES ||= {})[\"", codigo, "\"] = {\n")
     print(io, join([json_texto(k) * ": " * json_texto(v) for (k, v) in pares], ",\n"))
@@ -200,50 +265,86 @@ function estado_instrucciones(raiz, codigo)
     return a == b ? "" : "no tienen las mismas partes que las españolas"
 end
 
-"""
-    estado(raiz) -> (textos, usos, idiomas, idioma_libro)
+# Las INSTRUCCIONES de los modelos que proponen algo para el códice (Comun.instrucciones_modelo("nombre", …), en las
+# herramientas): en cada idioma, herramientas/idiomas/modelos_<código>.toml tiene que traer todas. "" si están; si no,
+# cuáles faltan.
+function nombres_modelos(raiz)
+    res = String[]
+    d = joinpath(raiz, "herramientas")
+    isdir(d) || return res
+    for (carpeta, _, fs) in recorrer(d), f in fs
+        endswith(f, ".jl") || continue
+        occursin("idiomas", carpeta) && continue
+        for m in eachmatch(r"instrucciones_modelo\(\s*\"([\w.]+)\"", read(joinpath(carpeta, f), String))
+            push!(res, m[1])
+        end
+    end
+    return sort(unique(res))
+end
+function estado_modelos(raiz, codigo)
+    nombres = nombres_modelos(raiz)
+    isempty(nombres) && return ""
+    f = joinpath(raiz, "herramientas", "idiomas", "modelos_$codigo.toml")
+    tabla = isfile(f) ? (try Comun.TOML.parsefile(f) catch; return "herramientas/idiomas/modelos_$codigo.toml no se puede leer" end) : Dict()
+    faltan = [n for n in nombres if !(get(tabla, n, "") isa AbstractString) || isempty(strip(get(tabla, n, "")))]
+    return isempty(faltan) ? "" : "faltan las instrucciones de los modelos en herramientas/idiomas/modelos_$codigo.toml: " * join(faltan, ", ")
+end
 
-Lo que miran la comprobación y la pieza «Traducciones» del panel: cuántos textos tiene el sistema y, por idioma con
+"""
+    estado(raiz) -> (textos, usos, idiomas, idioma_libro, conjuntos)
+
+Lo que miran la comprobación y la pieza «Traducciones» del panel. Por CONJUNTO de textos (`conjuntos`: lector, autor,
+Scriptorium; los que tienen su carpeta), `(id, nombre, catalogos, textos, usos, idiomas)`, y en cada uno, por idioma con
 catálogo, `(codigo, traducciones, faltan, sobran, instrucciones)` (los que faltan, con su fichero y línea; los que
-sobran, sus claves; `instrucciones`, "" si las del asistente en ese idioma están bien, o qué les pasa). `idioma_libro` es el de libro.toml («es» si no lo dice): si no es el español y no tiene catálogo, todo lo que el
-sistema pone en sus páginas sale en español.
+sobran, sus claves; `instrucciones`, solo en el del lector: "" si las del asistente en ese idioma están bien, o qué les
+pasa). `textos`, `usos` e `idiomas`, los del LECTOR (como antes). `idioma_libro` es el de libro.toml («es» si no lo
+dice): si no es el español y no tiene catálogo, todo lo que el sistema pone en sus páginas sale en español.
 """
 function estado(raiz)
-    textos = textos_del_sistema(raiz)
-    claves = Set(x.clave for x in textos)
-    porIdioma = map(idiomas(raiz)) do codigo
-        _, cat = leer_catalogo(raiz, codigo)
-        (codigo = codigo, traducciones = length(cat),
-         faltan = unique(x -> x.clave, [x for x in textos if !haskey(cat, x.clave)]),
-         sobran = [String(k) for k in keys(cat) if !(k in claves)],
-         instrucciones = estado_instrucciones(raiz, codigo))
+    conjuntos = map(filter(c -> any(d -> isdir(joinpath(raiz, d)), c.carpetas), CONJUNTOS)) do cj
+        textos = textos_del_sistema(raiz, cj)
+        claves = Set(x.clave for x in textos)
+        porIdioma = map(idiomas(raiz, cj.catalogos)) do codigo
+            _, cat = leer_catalogo(raiz, codigo, cj.catalogos)
+            (codigo = codigo, traducciones = length(cat),
+             faltan = unique(x -> x.clave, [x for x in textos if !haskey(cat, x.clave)]),
+             sobran = [String(k) for k in keys(cat) if !(k in claves)],
+             instrucciones = cj.id == "lector" ? join(filter(!isempty, [(a = estado_instrucciones(raiz, codigo); isempty(a) ? a : "las del asistente (md/idiomas/asistente_$codigo.js): " * a), estado_modelos(raiz, codigo)]), "; ") : "")
+        end
+        (id = cj.id, nombre = cj.nombre, catalogos = cj.catalogos, textos = length(claves), usos = length(textos),
+         idiomas = porIdioma)
     end
-    return (textos = length(claves), usos = length(textos), idiomas = porIdioma,
-            idioma_libro = Comun.Idioma.idioma_del_libro(raiz))
+    l = conjuntos[1]
+    return (textos = l.textos, usos = l.usos, idiomas = l.idiomas,
+            idioma_libro = Comun.Idioma.idioma_del_libro(raiz), conjuntos = conjuntos)
 end
 
 """
     comprobar(raiz; io = stdout) -> Bool
 
-Por idioma: los textos sin traducir y las traducciones huérfanas. `true` si no falta nada.
+Por conjunto y por idioma: los textos sin traducir y las traducciones huérfanas. `true` si no falta nada.
 """
 function comprobar(raiz; io = stdout)
     e = estado(raiz)
     todo_bien = true
-    println(io, "$(e.textos) textos del sistema ($(e.usos) usos) en ", join(FUENTES, ", "))
-    for i in e.idiomas
-        println(io, "\n[$(i.codigo)] $(i.traducciones) traducciones; sin traducir: $(length(i.faltan)); huérfanas: $(length(i.sobran))")
-        for x in i.faltan
-            println(io, "  falta  $(x.fichero):$(x.linea)  ", repr(x.clave))
+    for (n, c) in enumerate(e.conjuntos)
+        n > 1 && println(io)
+        println(io, "== ", uppercasefirst(c.nombre), " ($(c.catalogos)): $(c.textos) textos ($(c.usos) usos)",
+                isempty(c.idiomas) ? "; sin catálogos" : "")
+        for i in c.idiomas
+            println(io, "[$(i.codigo)] $(i.traducciones) traducciones; sin traducir: $(length(i.faltan)); huérfanas: $(length(i.sobran))")
+            for x in i.faltan
+                println(io, "  falta  $(x.fichero):$(x.linea)  ", repr(x.clave))
+            end
+            for k in i.sobran
+                println(io, "  sobra  ", repr(k))
+            end
+            if !isempty(i.instrucciones)
+                println(io, "  las instrucciones de los modelos: ", i.instrucciones)
+                todo_bien = false
+            end
+            isempty(i.faltan) || (todo_bien = false)
         end
-        for k in i.sobran
-            println(io, "  sobra  ", repr(k))
-        end
-        if !isempty(i.instrucciones)
-            println(io, "  las instrucciones del asistente (md/idiomas/asistente_$(i.codigo).js): ", i.instrucciones)
-            todo_bien = false
-        end
-        isempty(i.faltan) || (todo_bien = false)
     end
     if e.idioma_libro != IDIOMA_ORIGEN && !(e.idioma_libro in idiomas(raiz))
         println(io, "\nEl idioma del códice, «$(e.idioma_libro)», no tiene catálogo (md/idiomas/$(e.idioma_libro).js): ",
@@ -254,13 +355,19 @@ function comprobar(raiz; io = stdout)
 end
 
 """
-    fusionar(raiz, codigo, fragmentos; io = stdout)
+    fusionar(raiz, codigo, fragmentos; io = stdout, conjunto_id = "lector")
 
-Añade al catálogo de `codigo` las traducciones de los JSON `fragmentos` (las que ya estaban se conservan; si un
-fragmento trae otra distinta para la misma clave, gana la del fragmento y se avisa) y lo reescribe en el orden del código.
+Añade al catálogo de `codigo` (del conjunto: lector, autor o scriptorium) las traducciones de los JSON `fragmentos` (las
+que ya estaban se conservan; si un fragmento trae otra distinta para la misma clave, gana la del fragmento y se avisa) y
+lo reescribe en el orden del código.
 """
-function fusionar(raiz, codigo, fragmentos; io = stdout)
-    cabecera, cat = leer_catalogo(raiz, codigo)
+function fusionar(raiz, codigo, fragmentos; io = stdout, conjunto_id = "lector", sin_huerfanas = false)
+    cj = conjunto(conjunto_id)
+    cabecera, cat = leer_catalogo(raiz, codigo, cj.catalogos)
+    if isempty(cabecera)
+        cabecera = "// $(cj.catalogos)/$codigo.js — los textos de $(cj.nombre) en el idioma «$codigo» (md/idioma.js " *
+                   "explica el formato; herramientas/idiomas/traducciones.jl dice qué falta).\n"
+    end
     nuevas = Dict{String, Any}()
     for f in fragmentos
         for (k, v) in leer_json(f)
@@ -273,23 +380,30 @@ function fusionar(raiz, codigo, fragmentos; io = stdout)
     todas = merge(Dict{String, Any}(String(k) => v for (k, v) in cat), nuevas)
     orden = String[]
     vistos = Set{String}()
-    for x in textos_del_sistema(raiz)
+    for x in textos_del_sistema(raiz, cj)
         x.clave in vistos && continue
         push!(vistos, x.clave)
         haskey(todas, x.clave) && push!(orden, x.clave)
     end
     huerfanas = [String(k) for k in vcat(collect(keys(cat)), collect(keys(nuevas))) if !(String(k) in vistos)]
+    sin_huerfanas && (println(io, "  quitadas $(length(unique(huerfanas))) huérfanas"); huerfanas = String[])
     orden = vcat(orden, unique(huerfanas))
-    escribir_catalogo(raiz, codigo, cabecera, [k => todas[k] for k in orden])
-    println(io, "md/idiomas/$codigo.js: $(length(orden)) traducciones ($(length(nuevas)) de los fragmentos; ",
+    escribir_catalogo(raiz, codigo, cabecera, [k => todas[k] for k in orden], cj.catalogos)
+    println(io, "$(cj.catalogos)/$codigo.js: $(length(orden)) traducciones ($(length(nuevas)) de los fragmentos; ",
             "$(length(unique(huerfanas))) huérfanas, al final)")
 end
 
 function main(args)
     raiz = RAIZ_SISTEMA
     if !isempty(args) && args[1] == "--fusionar"
-        length(args) >= 3 || (println(stderr, "uso: traducciones.jl --fusionar <idioma> <fragmento.json>…"); return 2)
-        fusionar(raiz, args[2], args[3:end])
+        # (--fusionar [lector|autor|scriptorium] <idioma> <fragmento.json>…; sin conjunto, el del lector)
+        cj = length(args) >= 2 && args[2] in [c.id for c in CONJUNTOS] ? args[2] : "lector"
+        resto = cj == "lector" && !(length(args) >= 2 && args[2] == "lector") ? args[2:end] : args[3:end]
+        # (--sin-huerfanas: quita del catálogo las traducciones que ya no usa el código, en vez de dejarlas al final)
+        limpiar = "--sin-huerfanas" in resto
+        resto = filter(!=("--sin-huerfanas"), resto)
+        length(resto) >= 2 || (println(stderr, "uso: traducciones.jl --fusionar [lector|autor|scriptorium] <idioma> <fragmento.json>…"); return 2)
+        fusionar(raiz, resto[1], resto[2:end]; conjunto_id = cj, sin_huerfanas = limpiar)
         return 0
     end
     bien = comprobar(raiz)

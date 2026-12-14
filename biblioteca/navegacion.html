@@ -17,13 +17,34 @@
   .titulo-pagina h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; font-size: 1.6em; color: #1d3a5f; }
   .titulo-pagina .que { font-size: .88em; color: #777; }
   .titulo-pagina .acciones-pagina { margin-left: auto; display: flex; gap: .6em; flex-wrap: wrap; }
+  .nav .idioma-autor { margin-left: auto; align-self: center; font-size: .85em; color: #777; display: flex; align-items: center; gap: .3em; }
+  .nav .idioma-autor select { font: inherit; color: #1d3a5f; border: 1px solid #d5dae2; border-radius: 4px; background: #fff; padding: .15em .3em; }
 </style>
 <header class="nav">
-  <a class="marca" href="/" title="Inicio"><b>Scriptorium</b><span>{{sistema}} · {{commit}}</span></a>
+  <a class="marca" href="/" title="Inicio" data-t-title="Inicio"><b>Scriptorium</b><span>{{sistema}} · {{commit}}</span></a>
   <nav class="pestanas">
-    <a href="/" data-pagina="inicio" title="Tus códices: abrir el panel de cada uno, crear uno nuevo o añadir uno que ya tienes">Inicio</a>
-    <a href="/todos" data-pagina="mantenimiento" title="Todos los códices a la vez: su estado, ponerlos al día, guardarlos y publicarlos, traer sus arreglos al sistema y propagarlo">Mantenimiento</a>
-    <a href="/comun" data-pagina="comun" title="El portal de los códices, los enlaces entre ellos y las referencias que comparten">Portal y referencias</a>
-    <a href="/conceptos" data-pagina="conceptos" title="Qué conceptos comparten los códices: el mapa de conceptos común">Conceptos comunes</a>
+    <a href="/" data-pagina="inicio" title="Tus códices: abrir el panel de cada uno, crear uno nuevo o añadir uno que ya tienes" data-t-title="Tus códices: abrir el panel de cada uno, crear uno nuevo o añadir uno que ya tienes" data-t>Inicio</a>
+    <a href="/todos" data-pagina="mantenimiento" title="Todos los códices a la vez: su estado, ponerlos al día, guardarlos y publicarlos, traer sus arreglos al sistema y propagarlo" data-t-title="Todos los códices a la vez: su estado, ponerlos al día, guardarlos y publicarlos, traer sus arreglos al sistema y propagarlo" data-t>Mantenimiento</a>
+    <a href="/comun" data-pagina="comun" title="El portal de los códices, los enlaces entre ellos y las referencias que comparten" data-t-title="El portal de los códices, los enlaces entre ellos y las referencias que comparten" data-t>Portal y referencias</a>
+    <a href="/conceptos" data-pagina="conceptos" title="Qué conceptos comparten los códices: el mapa de conceptos común" data-t-title="Qué conceptos comparten los códices: el mapa de conceptos común" data-t>Conceptos comunes</a>
   </nav>
+  <!-- (el IDIOMA DEL AUTOR: el del Scriptorium y los paneles, una preferencia personal; diseno/PLAN_IDIOMAS.md, fase 2) -->
+  <label class="idioma-autor" title="El idioma en que trabajas: el del Scriptorium y el de los paneles de tus códices (no el de los códices, que es el de cada uno, en su configuración)" data-t-title="El idioma en que trabajas: el del Scriptorium y el de los paneles de tus códices (no el de los códices, que es el de cada uno, en su configuración)">🌐 <select id="idioma-autor" aria-label="Idioma" data-t-aria-label="Idioma"></select></label>
 </header>
+<script>
+(function () {
+  // (cada idioma, con su nombre en ese idioma: así lo reconoce quien no entiende el actual)
+  var NOMBRES = {es: 'Español', en: 'English', pt: 'Português', ca: 'Català', fr: 'Français', de: 'Deutsch', it: 'Italiano'};
+  var sel = document.getElementById('idioma-autor'), cab = {'X-Biblioteca-Clave': '__CLAVE__'};
+  fetch('/api/preferencias', {headers: cab}).then(function (r) { return r.json(); }).then(function (p) {
+    sel.innerHTML = p.idiomas.map(function (c) {
+      return '<option value="' + c + '"' + (c === p.idioma ? ' selected' : '') + '>' + (NOMBRES[c] || c) + '</option>';
+    }).join('');
+  });
+  sel.onchange = function () {
+    fetch('/api/preferencias', {method: 'POST', headers: Object.assign({'Content-Type': 'application/json'}, cab),
+                                body: JSON.stringify({idioma: sel.value})})
+      .then(function () { location.reload(); });
+  };
+})();
+</script>

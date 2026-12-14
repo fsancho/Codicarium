@@ -1,0 +1,47 @@
+{
+ "curso": {"titulo": "{{titulo}}", "base": "../Temas/", "descripcion": "Concepts of the book and their dependencies"},
+ "bloques": [],
+ "unidades": [],
+ "conceptos": [
+  {
+   "id": "primer_capitulo.suma",
+   "nombre": "Sum of the first numbers",
+   "tipo": "definicion",
+   "unidad": "primer_capitulo",
+   "descripcion": "The sum 1 + 2 + … + n of the first n natural numbers, which equals n(n+1)/2; in the library, suma_hasta.",
+   "alias": [],
+   "codigo": ["suma_hasta"],
+   "definido_en": {"unidad": "primer_capitulo", "seccion": "A definition", "ancla": "definition"},
+   "aparece_en": [],
+   "requisitos": []
+  },
+  {
+   "id": "segundo_capitulo.media",
+   "nombre": "Arithmetic mean",
+   "tipo": "definicion",
+   "unidad": "segundo_capitulo",
+   "descripcion": "The sum of some numbers divided by how many there are; in the library, mean.",
+   "alias": ["mean", "average"],
+   "codigo": ["mean"],
+   "definido_en": {"unidad": "segundo_capitulo", "seccion": "The mean", "ancla": "mean"},
+   "aparece_en": [],
+   "requisitos": [
+    {"id": "primer_capitulo.suma", "fuerza": "necesario", "por_que": "The mean is defined as a sum divided by the number of terms."}
+   ]
+  },
+  {
+   "id": "segundo_capitulo.mediana",
+   "nombre": "Median",
+   "tipo": "definicion",
+   "unidad": "segundo_capitulo",
+   "descripcion": "The central value of some sorted data; unlike the mean, a very large value does not drag it along.",
+   "alias": [],
+   "codigo": [],
+   "definido_en": {"unidad": "segundo_capitulo", "seccion": "An exercise", "ancla": "exercise"},
+   "aparece_en": [],
+   "requisitos": [
+    {"id": "segundo_capitulo.media", "fuerza": "recomendable", "por_que": "It is better understood compared with the mean, the best-known measure of centre."}
+   ]
+  }
+ ]
+}

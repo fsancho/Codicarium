@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publicar</title>
+<title data-t>Publicar</title>
 <style>
   /* PUBLICAR (PLAN_PANEL.md, fase 6): la lista previa, el repositorio (guardar y traer) y preparar la publicación */
   :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
@@ -66,76 +66,77 @@
 </head>
 <body>
 <header>
-  <h1>Publicar</h1>
+  <h1><span data-t>Publicar</span></h1>
   <script src="/nav.js"></script>
 </header>
 <main>
-  <p class="nota">Publicar el códice son tres pasos: comprobar que todo está al día (la lista), guardar en el repositorio
+  <p class="nota" data-t>Publicar el códice son tres pasos: comprobar que todo está al día (la lista), guardar en el repositorio
   (commit + push: lo que se publica es lo que está en git) y publicarlo: en GitHub Pages con un botón, o preparando la
   carpeta <code>publicar/</code> (y su zip) para subirla a tu propio servidor.</p>
 
-  <h2><span class="paso">1</span>Antes de publicar</h2>
-  <ul class="lista" id="lista"><li class="ojo"><span class="marca">…</span><span>Mirando el estado del códice…</span></li></ul>
+  <h2><span class="paso">1</span><span data-t>Antes de publicar</span></h2>
+  <ul class="lista" id="lista"><li class="ojo"><span class="marca">…</span><span data-t>Mirando el estado del códice…</span></li></ul>
 
-  <h2 id="repositorio"><span class="paso">2</span>Guardar en el repositorio</h2>
-  <div id="repo" class="caja"><p class="nota">Leyendo git…</p></div>
+  <h2 id="repositorio"><span class="paso">2</span><span data-t>Guardar en el repositorio</span></h2>
+  <div id="repo" class="caja"><p class="nota" data-t>Leyendo git…</p></div>
 
-  <h2><span class="paso">3</span>Publicar</h2>
-  <p class="nota">Se publica lo que está en git y es para la web (sin herramientas, notas de trabajo, el entorno, ni nada
+  <h2><span class="paso">3</span><span data-t>Publicar</span></h2>
+  <p class="nota" data-t>Se publica lo que está en git y es para la web (sin herramientas, notas de trabajo, el entorno, ni nada
   privado como <code>llm.toml</code>), más el paquete de prácticas. Elige dónde:</p>
   <div class="destinos">
     <div class="destino">
-      <h3>En GitHub Pages <span class="etq">gratis</span></h3>
-      <div id="gh"><p class="nota">Mirando el repositorio…</p></div>
+      <h3 data-t>En GitHub Pages <span class="etq">gratis</span></h3>
+      <div id="gh"><p class="nota" data-t>Mirando el repositorio…</p></div>
       <div id="msg-github"></div>
     </div>
     <div class="destino">
-      <h3>En tu propio servidor</h3>
-      <p class="nota">Prepara la carpeta <code>publicar/</code> (y un zip con lo mismo) y sube su CONTENIDO a la carpeta del códice
-      en tu servidor web (<span id="web">la web del códice</span>), con el programa que uses para ello.</p>
+      <h3 data-t>En tu propio servidor</h3>
+      <p class="nota"><span data-t>Prepara la carpeta <code>publicar/</code> (y un zip con lo mismo) y sube su CONTENIDO a la carpeta del códice
+      en tu servidor web</span> (<span id="web"><span data-t>la web del códice</span></span>)<span data-t>, con el programa que uses para ello.</span></p>
       <div class="acciones">
-        <button id="preparar">Preparar la publicación</button>
-        <label class="nota"><input type="checkbox" id="con-zip" checked> con el zip</label>
+        <button id="preparar" data-t>Preparar la publicación</button>
+        <label class="nota"><input type="checkbox" id="con-zip" checked> <span data-t>con el zip</span></label>
       </div>
       <div class="acciones">
         <a class="boton sec" id="descargar" style="display:none">Descargar el zip</a>
-        <button class="sec" id="abrir-carpeta">Abrir la carpeta publicar/</button>
+        <button class="sec" id="abrir-carpeta" data-t>Abrir la carpeta publicar/</button>
         <span class="nota" id="publicacion-fecha"></span>
       </div>
       <div id="msg-publicar"></div>
     </div>
     <div class="destino">
-      <h3>En el portal de códices <span class="etq">sin cuentas</span></h3>
-      <p class="nota">Un sitio común para los códices hechos con este sistema. No se sube nada: el portal lee la ficha que tu
+      <h3 data-t>En el portal de códices <span class="etq">sin cuentas</span></h3>
+      <p class="nota" data-t>Un sitio común para los códices hechos con este sistema. No se sube nada: el portal lee la ficha que tu
       códice publica con su web (<code>libro.json</code>) y la vuelve a leer cada día.</p>
-      <div id="portal"><p class="nota">Mirando el portal…</p></div>
+      <div id="portal"><p class="nota" data-t>Mirando el portal…</p></div>
     </div>
   </div>
 
-  <h2 id="usb">Además: el códice en un USB</h2>
+  <h2 id="usb" data-t>Además: el códice en un USB</h2>
   <div class="caja">
-    <p>Para usar el códice en un ordenador ajeno (el de una sala de clase) sin instalar nada en él: el paquete de prácticas
+    <p data-t>Para usar el códice en un ordenador ajeno (el de una sala de clase) sin instalar nada en él: el paquete de prácticas
     con una copia de este Julia y todos los paquetes ya instalados y precompilados, y un <code>arrancar.bat</code> que lo
     lanza desde el USB (con cualquier letra de unidad). Con las páginas, funciona sin internet. Solo Windows; tarda
     10–20 minutos, necesita internet mientras se prepara y ocupa unos gigas: mejor una carpeta FUERA de Nextcloud, que
     después se copia al USB (<code>herramientas/usb/preparar_usb.jl</code>).</p>
     <div class="acciones">
-      <input type="text" id="usb-carpeta" placeholder="Carpeta nueva o vacía, p. ej. C:\Temp\LibroUSB o E:\Libro" style="flex: 1; min-width: 18em;
+      <input type="text" id="usb-carpeta" placeholder="Carpeta nueva o vacía, p. ej. C:\Temp\LibroUSB o E:\Libro" data-t-placeholder="Carpeta nueva o vacía, p. ej. C:\Temp\LibroUSB o E:\Libro" style="flex: 1; min-width: 18em;
              font-family: inherit; font-size: .95em; padding: .3em .5em; border: 1px solid #ccd; border-radius: 4px;">
-      <label class="nota"><input type="checkbox" id="usb-paginas" checked> con las páginas del códice (sin internet)</label>
-      <button id="preparar-usb">Preparar el USB</button>
+      <label class="nota"><input type="checkbox" id="usb-paginas" checked> <span data-t>con las páginas del códice (sin internet)</span></label>
+      <button id="preparar-usb" data-t>Preparar el USB</button>
     </div>
     <div id="msg-usb"></div>
   </div>
 </main>
 
 <div id="consola">
-  <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la salida de las tareas</span></div>
+  <div class="barra-c"><span id="consola-titulo"><span data-t>Consola: aquí aparece la salida de las tareas</span></span></div>
   <pre id="salida"></pre>
 </div>
 
 <script>
 'use strict';
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
 const CLAVE = '__CLAVE__';
 const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
   {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
@@ -150,7 +151,7 @@ function cargar(conRed) {
     .then(([pe, plan, repo, conf]) => {
       PIEZAS = pe; PLAN = plan; REPO = repo;
       WEB = (conf.libro && conf.libro.valores && conf.libro.valores.web && conf.libro.valores.web.url) || '';
-      $('web').innerHTML = WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web del códice (¡falta en la Configuración!)';
+      $('web').innerHTML = WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : t('la web del códice (¡falta en la Configuración!)');
       pintarLista(); pintarRepo();
     });
 }
@@ -162,32 +163,32 @@ function pintarLista() {
   // las piezas del códice (salvo las de la publicación)
   const mal = Object.entries(PIEZAS.estados).filter(([id, e]) => !PROPIAS.includes(id) && ['desfasada', 'error'].includes(e.estado));
   items.push(mal.length
-    ? {c: 'mal', t: `${mal.length} pieza(s) del códice desfasadas o con error`, d: mal.map(([id, e]) => `<b>${esc(nombre(id))}</b>: ${esc(e.detalle)}`),
-       b: '<a href="/estado">⟳ Poner al día →</a>'}
-    : {c: 'ok', t: 'Todas las piezas del códice, al día'});
+    ? {c: 'mal', t: t('{n} pieza(s) del códice desfasadas o con error', {n: mal.length}), d: mal.map(([id, e]) => `<b>${esc(nombre(id))}</b>: ${esc(e.detalle)}`),
+       b: '<a href="/estado">' + t('⟳ Poner al día →') + '</a>'}
+    : {c: 'ok', t: t('Todas las piezas del códice, al día')});
   // lo que espera revisión (no bloquea: lo no revisado no se publica)
   const rev = PLAN.para_el_autor || 0;
-  items.push(rev ? {c: 'ojo', t: `${rev} cosa(s) esperan tu revisión`, d: ['No impide publicar: lo que no está revisado (preguntas, resúmenes, textos de enlace) no sale en la web.'],
-                    b: '<a href="/revisiones">Revisiones →</a>'}
-                 : {c: 'ok', t: 'Nada esperando revisión'});
+  items.push(rev ? {c: 'ojo', t: t('{n} cosa(s) esperan tu revisión', {n: rev}), d: [t('No impide publicar: lo que no está revisado (preguntas, resúmenes, textos de enlace) no sale en la web.')],
+                    b: '<a href="/revisiones">' + t('Revisiones →') + '</a>'}
+                 : {c: 'ok', t: t('Nada esperando revisión')});
   // la web, en la configuración
-  items.push(WEB ? {c: 'ok', t: 'La dirección de la web: ' + esc(WEB)} :
-                   {c: 'mal', t: 'Falta la dirección de la web', d: ['El paquete de prácticas la abre al arrancar: ponla en la Configuración.'], b: '<a href="/configuracion">Configuración →</a>'});
+  items.push(WEB ? {c: 'ok', t: t('La dirección de la web: {web}', {web: esc(WEB)})} :
+                   {c: 'mal', t: t('Falta la dirección de la web'), d: [t('El paquete de prácticas la abre al arrancar: ponla en la Configuración.')], b: '<a href="/configuracion">' + t('Configuración →') + '</a>'});
   // el paquete
   const pq = PIEZAS.estados.paquete;
-  items.push(pq.estado === 'aldia' ? {c: 'ok', t: 'El paquete de prácticas, al día (' + esc(pq.detalle) + ')'} :
-             {c: 'mal', t: 'El paquete de prácticas: ' + esc(pq.detalle), b: '<button class="sec" data-tarea="paquete">Generar el paquete</button>'});
+  items.push(pq.estado === 'aldia' ? {c: 'ok', t: t('El paquete de prácticas, al día ({detalle})', {detalle: esc(pq.detalle)})} :
+             {c: 'mal', t: t('El paquete de prácticas: {detalle}', {detalle: esc(pq.detalle)}), b: '<button class="sec" data-tarea="paquete">' + t('Generar el paquete') + '</button>'});
   // el repositorio
   const r = REPO;
-  if (r.error) items.push({c: 'mal', t: 'El repositorio: ' + esc(r.error)});
+  if (r.error) items.push({c: 'mal', t: t('El repositorio: {estado}', {estado: esc(r.error)})});
   else {
     const pend = [];
-    if (r.ficheros.length) pend.push(`${r.ficheros.length} fichero(s) sin guardar`);
-    if (r.por_subir) pend.push(`${r.por_subir} commit(s) sin subir`);
-    if (r.por_bajar) pend.push(`${r.por_bajar} commit(s) del otro ordenador sin traer`);
-    items.push(pend.length ? {c: 'mal', t: 'El repositorio: ' + pend.join(' · '), d: ['Lo que se publica es lo que está en git: guarda antes de preparar la publicación.'],
-                              b: '<a href="#repositorio">Guardar ↓</a>'}
-                           : {c: 'ok', t: r.remoto ? 'El repositorio, guardado y subido' : 'El repositorio, guardado (sin repositorio remoto)'});
+    if (r.ficheros.length) pend.push(t('{n} fichero(s) sin guardar', {n: r.ficheros.length}));
+    if (r.por_subir) pend.push(t('{n} commit(s) sin subir', {n: r.por_subir}));
+    if (r.por_bajar) pend.push(t('{n} commit(s) del otro ordenador sin traer', {n: r.por_bajar}));
+    items.push(pend.length ? {c: 'mal', t: t('El repositorio: {estado}', {estado: pend.join(' · ')}), d: [t('Lo que se publica es lo que está en git: guarda antes de preparar la publicación.')],
+                              b: '<a href="#repositorio">' + t('Guardar ↓') + '</a>'}
+                           : {c: 'ok', t: r.remoto ? t('El repositorio, guardado y subido') : t('El repositorio, guardado (sin repositorio remoto)')});
   }
   $('lista').innerHTML = items.map(x => `<li class="${x.c}"><span class="marca">${x.c === 'ok' ? '✓' : x.c === 'mal' ? '✗' : '!'}</span>
     <div>${x.t}${x.d ? `<ul class="det">${x.d.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}</div><div>${x.b || ''}</div></li>`).join('');
@@ -202,37 +203,34 @@ function pintarRepo(mensaje) {
   const desfasadas = Object.entries(PIEZAS.estados).filter(([id, e]) => id !== 'git' && id !== 'web' && e.estado === 'desfasada')
     .map(([id, e]) => (PIEZAS.piezas.piezas.find(p => p.id === id) || {}).nombre || id);
   const porCarpeta = {};
-  r.ficheros.forEach(f => { const c = f.ruta.includes('/') ? f.ruta.split('/')[0] : '(raíz)'; (porCarpeta[c] ||= []).push(f); });
+  r.ficheros.forEach(f => { const c = f.ruta.includes('/') ? f.ruta.split('/')[0] : t('(raíz)'); (porCarpeta[c] ||= []).push(f); });
   const borrador = $('mensaje') ? $('mensaje').value : '';
   $('repo').innerHTML = `
-    <div class="cifras"><span>Rama <b>${esc(r.rama)}</b></span>
-      <span><b>${r.ficheros.length}</b> fichero(s) sin guardar</span>
-      ${r.remoto ? `<span><b>${r.por_subir}</b> commit(s) por subir</span><span><b>${r.por_bajar}</b> por traer</span>` : '<span>sin repositorio remoto</span>'}
-      <span class="nota">${r.consultado_github ? 'GitHub consultado ahora' : 'sin consultar GitHub'}</span></div>
-    <p class="nota">Último commit: ${esc(r.ultimo)}</p>
+    <div class="cifras"><span>${t('Rama <b>{rama}</b>', {rama: esc(r.rama)})}</span>
+      <span>${t('<b>{n}</b> fichero(s) sin guardar', {n: r.ficheros.length})}</span>
+      ${r.remoto ? `<span>${t('<b>{n}</b> commit(s) por subir', {n: r.por_subir})}</span><span>${t('<b>{n}</b> por traer', {n: r.por_bajar})}</span>` : '<span>' + t('sin repositorio remoto') + '</span>'}
+      <span class="nota">${r.consultado_github ? t('GitHub consultado ahora') : t('sin consultar GitHub')}</span></div>
+    <p class="nota">${t('Último commit: {commit}', {commit: esc(r.ultimo)})}</p>
     ${mensaje || ''}
     ${r.bloqueos.map(b => `<div class="bloqueo">✗ ${esc(b)}</div>`).join('')}
     ${r.avisos.map(a => `<div class="avisito">! ${esc(a)}</div>`).join('')}
-    ${desfasadas.length && r.ficheros.length ? `<div class="avisito">! Vas a guardar con piezas desfasadas: ${desfasadas.map(esc).join(', ')}. Puedes guardar igual, pero lo normal es <a href="/estado">ponerlas al día</a> antes.</div>` : ''}
-    ${r.ficheros.length ? `<details class="ficheros"><summary>Qué entra en el commit (${r.ficheros.length})</summary>
+    ${desfasadas.length && r.ficheros.length ? `<div class="avisito">! ${t('Vas a guardar con piezas desfasadas: {piezas}. Puedes guardar igual, pero lo normal es <a href="/estado">ponerlas al día</a> antes.', {piezas: desfasadas.map(esc).join(', ')})}</div>` : ''}
+    ${r.ficheros.length ? `<details class="ficheros"><summary>${t('Qué entra en el commit ({n})', {n: r.ficheros.length})}</summary>
       ${Object.entries(porCarpeta).map(([c, fs]) => `<p class="nota" style="margin:.5em 0 0"><b>${esc(c)}</b> (${fs.length})</p><table>${fs.map(f =>
         `<tr><td class="est">${esc(f.estado)}</td><td>${esc(f.ruta)}</td><td class="est">${f.bytes > 1e6 ? (f.bytes / 1e6).toFixed(1) + ' MB' : ''}</td></tr>`).join('')}</table>`).join('')}
       </details>
-      <p style="margin:.8em 0 .2em">Mensaje del commit (qué has cambiado y por qué):</p>
-      <textarea id="mensaje" placeholder="p. ej.: Capítulo de Grafos: sección de caminos mínimos y sus ejercicios">${esc(borrador)}</textarea>` : ''}
+      <p style="margin:.8em 0 .2em">${t('Mensaje del commit (qué has cambiado y por qué):')}</p>
+      <textarea id="mensaje" placeholder="${esc(t('p. ej.: Capítulo de Grafos: sección de caminos mínimos y sus ejercicios'))}">${esc(borrador)}</textarea>` : ''}
     <div class="acciones">
-      ${r.ficheros.length || r.por_subir ? `<button id="guardar" ${r.bloqueos.length ? 'disabled' : ''}>${r.ficheros.length ? 'Guardar en el repositorio (commit + push)' : 'Subir los commits (push)'}</button>` : ''}
-      ${r.remoto ? '<button class="sec" id="traer">Traer lo del otro ordenador</button><button class="sec" id="consultar">Consultar GitHub</button>' : ''}
-      <button class="sec" id="releer">Volver a mirar</button>
+      ${r.ficheros.length || r.por_subir ? `<button id="guardar" ${r.bloqueos.length ? 'disabled' : ''}>${r.ficheros.length ? t('Guardar en el repositorio (commit + push)') : t('Subir los commits (push)')}</button>` : ''}
+      ${r.remoto ? '<button class="sec" id="traer">' + t('Traer lo del otro ordenador') + '</button><button class="sec" id="consultar">' + t('Consultar GitHub') + '</button>' : ''}
+      <button class="sec" id="releer">${t('Volver a mirar')}</button>
     </div>
-    ${r.remoto ? '' : `<div class="caja" id="conectar-caja"><b>Conectar con GitHub</b> (para tener una copia en internet y publicar en GitHub Pages):
-      <ol class="nota" style="margin:.3em 0"><li>Crea un repositorio VACÍO en <a href="https://github.com/new" target="_blank">github.com/new</a>
-      (sin README ni licencia: el códice ya los tiene).</li><li>Pega aquí su dirección y pulsa «Conectar»: se sube el códice.</li></ol>
-      <div class="acciones"><input type="text" id="url-remoto" placeholder="https://github.com/usuario/mi-libro.git" style="flex:1; min-width:16em;
-        font-family:inherit; font-size:.95em; padding:.3em .5em; border:1px solid #ccd; border-radius:4px"><button id="conectar">Conectar</button></div></div>`}
-    <p class="nota">Guardar pregunta antes a GitHub y se para si hay algo del otro ordenador sin traer; nunca fuerza nada. «Traer»
-    es el <code>git al-dia</code> de GIT_LEEME.md: pone al día el historial sin tocar los ficheros (úsalo al llegar, cuando Nextcloud
-    haya terminado de sincronizar).</p>`;
+    ${r.remoto ? '' : `<div class="caja" id="conectar-caja">${t('<b>Conectar con GitHub</b> (para tener una copia en internet y publicar en GitHub Pages):')}
+      <ol class="nota" style="margin:.3em 0"><li>${t('Crea un repositorio VACÍO en <a href="https://github.com/new" target="_blank">github.com/new</a> (sin README ni licencia: el códice ya los tiene).')}</li><li>${t('Pega aquí su dirección y pulsa «Conectar»: se sube el códice.')}</li></ol>
+      <div class="acciones"><input type="text" id="url-remoto" placeholder="${esc(t('https://github.com/usuario/mi-libro.git'))}" style="flex:1; min-width:16em;
+        font-family:inherit; font-size:.95em; padding:.3em .5em; border:1px solid #ccd; border-radius:4px"><button id="conectar">${t('Conectar')}</button></div></div>`}
+    <p class="nota">${t('Guardar pregunta antes a GitHub y se para si hay algo del otro ordenador sin traer; nunca fuerza nada. «Traer» es el <code>git al-dia</code> de GIT_LEEME.md: pone al día el historial sin tocar los ficheros (úsalo al llegar, cuando Nextcloud haya terminado de sincronizar).')}</p>`;
   const b = (id, f) => { const x = $(id); if (x) x.onclick = f; };
   b('guardar', guardar);
   b('traer', traer);
@@ -251,9 +249,9 @@ function pintarRepo(mensaje) {
 function ocupado(si) { $('repo').querySelectorAll('button').forEach(x => x.disabled = si || (x.id === 'guardar' && REPO.bloqueos.length > 0)); }
 function guardar() {
   const mensaje = $('mensaje') ? $('mensaje').value.trim() : 'Subir los commits';
-  if (REPO.ficheros.length && !mensaje) { alert('Escribe el mensaje del commit: qué has cambiado.'); return; }
+  if (REPO.ficheros.length && !mensaje) { alert(t('Escribe el mensaje del commit: qué has cambiado.')); return; }
   if (!REPO.ficheros.length) { traerOSubir(); return; }
-  if (!confirm(`Se guardan ${REPO.ficheros.length} fichero(s) con el mensaje:\n\n${mensaje}\n\n¿Seguro?`)) return;
+  if (!confirm(t('Se guardan {n} fichero(s) con el mensaje:\n\n{mensaje}\n\n¿Seguro?', {n: REPO.ficheros.length, mensaje}))) return;
   ocupado(true);
   api('repositorio', {accion: 'guardar', mensaje, huella: REPO.huella}).then(r => {
     const texto = r.error ? `<div class="bloqueo">✗ ${esc(r.error)}</div>` :
@@ -272,7 +270,7 @@ function traerOSubir() {
   });
 }
 function traer() {
-  if (!confirm('Traer lo del otro ordenador: git fetch y git reset origin/main (SIN --hard: los ficheros no se tocan).\n\n¿Ha terminado Nextcloud de sincronizar?')) return;
+  if (!confirm(t('Traer lo del otro ordenador: git fetch y git reset origin/main (SIN --hard: los ficheros no se tocan).\n\n¿Ha terminado Nextcloud de sincronizar?'))) return;
   ocupado(true);
   api('repositorio', {accion: 'traer'}).then(r => {
     const texto = r.error ? `<div class="bloqueo">✗ ${esc(r.error)}</div>` :
@@ -291,48 +289,44 @@ function pintarGitHub() {
   const e = GH;
   if (e.error) { $('gh').innerHTML = `<div class="bloqueo">${esc(e.error)}</div>`; return; }
   if (e.es_sistema) {
-    $('gh').innerHTML = `<p class="nota">Este es el repositorio del SISTEMA, con su códice de ejemplo para probar: su GitHub Pages es el
-      portal de códices (lo publica sola la acción «Portal» del repositorio), así que el códice de ejemplo no se publica aquí.</p>`;
+    $('gh').innerHTML = `<p class="nota">${t('Este es el repositorio del SISTEMA, con su códice de ejemplo para probar: su GitHub Pages es el portal de códices (lo publica sola la acción «Portal» del repositorio), así que el códice de ejemplo no se publica aquí.')}</p>`;
     return;
   }
   if (!e.remoto) {
-    $('gh').innerHTML = `<p class="nota">GitHub Pages publica gratis la web desde un repositorio de GitHub, pero este códice aún no
-      tiene repositorio en GitHub: <a href="#conectar-caja">conéctalo arriba, en «Guardar en el repositorio»</a>.</p>`;
+    $('gh').innerHTML = `<p class="nota">${t('GitHub Pages publica gratis la web desde un repositorio de GitHub, pero este códice aún no tiene repositorio en GitHub: <a href="#conectar-caja">conéctalo arriba, en «Guardar en el repositorio»</a>.')}</p>`;
     return;
   }
-  if (!e.github) { $('gh').innerHTML = `<p class="nota">El repositorio del códice no está en GitHub (<code>${esc(e.remoto)}</code>): GitHub Pages solo publica desde GitHub.</p>`; return; }
+  if (!e.github) { $('gh').innerHTML = `<p class="nota">${t('El repositorio del códice no está en GitHub (<code>{remoto}</code>): GitHub Pages solo publica desde GitHub.', {remoto: esc(e.remoto)})}</p>`; return; }
   const misma = (e.web_libro || '').replace(/\/$/, '') === e.web.replace(/\/$/, '');
   // (dónde se publica: en el repositorio del códice o, si es privado, en otro PÚBLICO solo para la web: [web] publicar_en)
   const aparte = e.aparte
-    ? `<p class="nota">Se publica en un repositorio APARTE, público y solo para la web; las fuentes del códice siguen en el suyo
-       ${e.repo_libro ? `(<code>${esc(e.repo_libro.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''))}</code>)` : ''}.
-       Se cambia en <a href="/configuracion">Configuración</a>, «Repositorio de la web».</p>`
-    : `<details class="nota"><summary>¿El repositorio del códice es privado?</summary>
-       GitHub Pages solo publica gratis desde repositorios públicos. Crea en GitHub otro repositorio, PÚBLICO y vacío, solo para la
-       web (p. ej. <code>${esc(e.repositorio)}-web</code>), y publica allí: las fuentes del códice siguen privadas.
+    ? `<p class="nota">${t('Se publica en un repositorio APARTE, público y solo para la web; las fuentes del códice siguen en el suyo {repo}. Se cambia en <a href="/configuracion">Configuración</a>, «Repositorio de la web».',
+         {repo: e.repo_libro ? `(<code>${esc(e.repo_libro.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''))}</code>)` : ''})}</p>`
+    : `<details class="nota"><summary>${t('¿El repositorio del códice es privado?')}</summary>
+       ${t('GitHub Pages solo publica gratis desde repositorios públicos. Crea en GitHub otro repositorio, PÚBLICO y vacío, solo para la web (p. ej. <code>{repositorio}-web</code>), y publica allí: las fuentes del códice siguen privadas.', {repositorio: esc(e.repositorio)})}
        <div class="acciones"><input type="text" id="aparte-url" placeholder="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}-web"
          style="flex:1; min-width:16em; font:inherit; padding:.25em .5em; border:1px solid #ccd; border-radius:4px">
-         <button class="sec" id="usar-aparte">Publicar allí</button></div></details>`;
+         <button class="sec" id="usar-aparte">${t('Publicar allí')}</button></div></details>`;
+  const enlaceRepo = `<a href="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}" target="_blank">${esc(e.usuario)}/${esc(e.repositorio)}</a>`;
   $('gh').innerHTML = `
-    <p class="dato">${e.aparte ? 'Se publica en' : 'Repositorio'}: <a href="https://github.com/${esc(e.usuario)}/${esc(e.repositorio)}" target="_blank">${esc(e.usuario)}/${esc(e.repositorio)}</a></p>
+    <p class="dato">${e.aparte ? t('Se publica en: {repo}', {repo: enlaceRepo}) : t('Repositorio: {repo}', {repo: enlaceRepo})}</p>
     ${aparte}
-    <p class="dato">La web: <a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a>
-      ${e.publicado === true ? '<span class="etq">publicada</span>' : e.publicado === false ? '<span class="nota">(aún no publicada)</span>' : ''}</p>
-    ${misma ? '' : `<div class="avisito">! La web del códice en la Configuración es ${e.web_libro ? `«${esc(e.web_libro)}»` : '<b>(ninguna)</b>'}, no esta.
-      Si se publica aquí, conviene cambiarla (la abre el paquete de prácticas al arrancar; después, regenera el paquete).
-      <div class="acciones"><button class="sec" id="usar-web">Usar ${esc(e.web)} como la web del códice</button></div></div>`}
-    <div class="acciones"><button id="publicar-github">Publicar en GitHub Pages</button>
-      <a href="${esc(e.ajustes)}" target="_blank" class="nota" title="Settings → Pages → Deploy from a branch → gh-pages, / (root)">Activar GitHub Pages (una vez) ↗</a></div>
-    <p class="nota">Sube el contenido de <code>publicar/</code> (lo prepara antes) a la rama <code>gh-pages</code> del repositorio; solo
-    lo que ha cambiado. La primera vez hay que activar GitHub Pages en el repositorio: se dice al terminar.</p>`;
+    <p class="dato">${t('La web: {web}', {web: `<a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a>`})}
+      ${e.publicado === true ? '<span class="etq">' + t('publicada') + '</span>' : e.publicado === false ? '<span class="nota">' + t('(aún no publicada)') + '</span>' : ''}</p>
+    ${misma ? '' : `<div class="avisito">! ${t('La web del códice en la Configuración es {web}, no esta. Si se publica aquí, conviene cambiarla (la abre el paquete de prácticas al arrancar; después, regenera el paquete).',
+        {web: e.web_libro ? t('«{web}»', {web: esc(e.web_libro)}) : '<b>' + t('(ninguna)') + '</b>'})}
+      <div class="acciones"><button class="sec" id="usar-web">${t('Usar {web} como la web del códice', {web: esc(e.web)})}</button></div></div>`}
+    <div class="acciones"><button id="publicar-github">${t('Publicar en GitHub Pages')}</button>
+      <a href="${esc(e.ajustes)}" target="_blank" class="nota" title="Settings → Pages → Deploy from a branch → gh-pages, / (root)">${t('Activar GitHub Pages (una vez) ↗')}</a></div>
+    <p class="nota">${t('Sube el contenido de <code>publicar/</code> (lo prepara antes) a la rama <code>gh-pages</code> del repositorio; solo lo que ha cambiado. La primera vez hay que activar GitHub Pages en el repositorio: se dice al terminar.')}</p>`;
   const a = $('usar-aparte');
   if (a) a.onclick = () => {
     const url = $('aparte-url').value.trim().replace(/\/$/, '');
-    if (!/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(url)) { alert('Escribe la dirección del repositorio, como https://github.com/usuario/mi-libro-web'); return; }
+    if (!/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(url)) { alert(t('Escribe la dirección del repositorio, como https://github.com/usuario/mi-libro-web')); return; }
     a.disabled = true;
     api('configuracion', {objeto: 'libro', cambios: {web: {publicar_en: url}}}).then(r => {
       if (r.error) { alert(r.error); a.disabled = false; return; }
-      $('msg-github').innerHTML = '<div class="hecho">✓ La web se publicará en ese repositorio. Usa su dirección como la web del códice (abajo) y publica.</div>';
+      $('msg-github').innerHTML = '<div class="hecho">✓ ' + t('La web se publicará en ese repositorio. Usa su dirección como la web del códice (abajo) y publica.') + '</div>';
       cargarGitHub();
     });
   };
@@ -341,18 +335,18 @@ function pintarGitHub() {
     u.disabled = true;
     api('configuracion', {objeto: 'libro', cambios: {web: {url: e.web}}}).then(r => {
       if (r.error) { alert(r.error); u.disabled = false; return; }
-      $('msg-github').innerHTML = '<div class="hecho">✓ Guardada como la web del códice. Regenera el paquete de prácticas (en la lista de arriba) antes de publicar.</div>';
+      $('msg-github').innerHTML = '<div class="hecho">✓ ' + t('Guardada como la web del códice. Regenera el paquete de prácticas (en la lista de arriba) antes de publicar.') + '</div>';
       cargar(); cargarGitHub();
     });
   };
   $('publicar-github').onclick = () => {
-    if (!confirm(`Se prepara publicar/ y se sube a GitHub Pages (${e.usuario}/${e.repositorio}, rama gh-pages).\n\n¿Seguir?`)) return;
-    $('msg-github').innerHTML = '<div class="avisito">⏳ Publicando: la salida, en la consola de abajo.</div>';
+    if (!confirm(t('Se prepara publicar/ y se sube a GitHub Pages ({repo}, rama gh-pages).\n\n¿Seguir?', {repo: `${e.usuario}/${e.repositorio}`}))) return;
+    $('msg-github').innerHTML = '<div class="avisito">⏳ ' + t('Publicando: la salida, en la consola de abajo.') + '</div>';
     ejecutar('github_pages', {}, codigo => {
       $('msg-github').innerHTML = codigo === 0
-        ? `<div class="hecho">✓ Publicado: <a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a> (tarda uno o dos minutos en estar al día).` +
-          (e.publicado !== true ? `\nSi es la primera vez, <a href="${esc(e.ajustes)}" target="_blank">activa GitHub Pages</a>: Source «Deploy from a branch», rama «gh-pages», carpeta «/ (root)».` : '') + '</div>'
-        : '<div class="bloqueo">✗ No se ha publicado: mira la consola.</div>';
+        ? `<div class="hecho">✓ ${t('Publicado: {web} (tarda uno o dos minutos en estar al día).', {web: `<a href="${esc(e.web)}" target="_blank">${esc(e.web)}</a>`})}` +
+          (e.publicado !== true ? '\n' + t('Si es la primera vez, <a href="{ajustes}" target="_blank">activa GitHub Pages</a>: Source «Deploy from a branch», rama «gh-pages», carpeta «/ (root)».', {ajustes: esc(e.ajustes)}) : '') + '</div>'
+        : '<div class="bloqueo">✗ ' + t('No se ha publicado: mira la consola.') + '</div>';
       cargar(); cargarGitHub(); cargarPublicacion();
     });
   };
@@ -362,32 +356,28 @@ function pintarGitHub() {
 //    (una solicitud en GitHub, ya rellena). Lo que se ve en el portal sale de «Ficha en el portal» de Configuración. ──
 function cargarPortal() {
   return api('portal').then(r => {
-    const caja = $('portal'), enlace = (u, t) => `<a href="${esc(u)}" target="_blank">${esc(t || u)}</a>`;
-    const ficha = '<p class="nota">Lo que se ve en el portal (área, palabras clave, portada) se elige en <a href="/configuracion">Configuración</a>, «Ficha en el portal».</p>';
-    if (r.error) { caja.innerHTML = `<div class="avisito">No se ha podido mirar: ${esc(r.error)}</div>`; return; }
-    if (r.problema === 'es_sistema') { caja.innerHTML = `<p class="nota">Este es el repositorio del sistema: su web ES el ${enlace(r.portal, 'portal')}, que lista los códices de <code>portal/libros.toml</code>.</p>`; return; }
-    if (r.problema === 'sin_portal') { caja.innerHTML = '<p class="nota">Este sistema no tiene portal (falta [portal] en sistema.toml).</p>'; return; }
+    const caja = $('portal'), enlace = (u, texto) => `<a href="${esc(u)}" target="_blank">${esc(texto || u)}</a>`;
+    const ficha = '<p class="nota">' + t('Lo que se ve en el portal (área, palabras clave, portada) se elige en <a href="/configuracion">Configuración</a>, «Ficha en el portal».') + '</p>';
+    if (r.error) { caja.innerHTML = `<div class="avisito">${t('No se ha podido mirar: {error}', {error: esc(r.error)})}</div>`; return; }
+    if (r.problema === 'es_sistema') { caja.innerHTML = `<p class="nota">${t('Este es el repositorio del sistema: su web ES el {portal}, que lista los códices de <code>portal/libros.toml</code>.', {portal: enlace(r.portal, t('portal'))})}</p>`; return; }
+    if (r.problema === 'sin_portal') { caja.innerHTML = '<p class="nota">' + t('Este sistema no tiene portal (falta [portal] en sistema.toml).') + '</p>'; return; }
     if (r.problema === 'sin_web') {
-      caja.innerHTML = '<div class="avisito">Primero publica el códice (aquí al lado): el portal lee su ficha de su web. Si lo publicas en tu ' +
-                       'propio servidor, pon su dirección en <a href="/configuracion">Configuración</a> (la web del códice).</div>';
+      caja.innerHTML = '<div class="avisito">' + t('Primero publica el códice (aquí al lado): el portal lee su ficha de su web. Si lo publicas en tu propio servidor, pon su dirección en <a href="/configuracion">Configuración</a> (la web del códice).') + '</div>';
       return;
     }
     if (!r.ficha_ok) {
-      caja.innerHTML = `<div class="avisito">Tu web (${enlace(r.web)}) aún no tiene la ficha del códice. Vuelve a publicarlo: la ficha `+
-                       `va con cada publicación (<code>${esc(r.ficha)}</code>).</div>` + ficha;
+      caja.innerHTML = `<div class="avisito">${t('Tu web ({web}) aún no tiene la ficha del códice. Vuelve a publicarlo: la ficha va con cada publicación (<code>{ficha}</code>).', {web: enlace(r.web), ficha: esc(r.ficha)})}</div>` + ficha;
       return;
     }
     if (r.en_portal === true) {
-      caja.innerHTML = `<div class="hecho">✓ Tu códice está en el ${enlace(r.portal, 'portal')}. Su ficha se pone al día sola cada vez `+
-                       `que lo publicas.</div>` + ficha;
+      caja.innerHTML = `<div class="hecho">✓ ${t('Tu códice está en el {portal}. Su ficha se pone al día sola cada vez que lo publicas.', {portal: enlace(r.portal, t('portal'))})}</div>` + ficha;
       return;
     }
-    caja.innerHTML = (r.en_portal === null ? '<p class="nota">No se puede consultar el portal ahora (¿sin internet?); si ya lo pediste, no hace falta repetirlo.</p>' : '') +
-      `<p class="dato">Tu ficha está publicada: ${enlace(r.ficha, r.titulo_ficha || r.ficha)}.</p>` +
-      `<p class="nota">Para entrar en el ${enlace(r.portal, 'portal')}, pídelo una vez: se abre en GitHub una solicitud ya rellena (con la `+
-      `cuenta de GitHub con la que publicas). Cuando se acepte, aparecerá aquí como hecho.</p>` +
-      (r.pedir ? `<div class="acciones"><a class="boton" href="${esc(r.pedir)}" target="_blank">Pedir que se añada ↗</a></div>` : '') + ficha;
-  }).catch(e => { $('portal').innerHTML = `<div class="avisito">No se ha podido mirar: ${esc(e.message)}</div>`; });
+    caja.innerHTML = (r.en_portal === null ? '<p class="nota">' + t('No se puede consultar el portal ahora (¿sin internet?); si ya lo pediste, no hace falta repetirlo.') + '</p>' : '') +
+      `<p class="dato">${t('Tu ficha está publicada: {ficha}.', {ficha: enlace(r.ficha, r.titulo_ficha || r.ficha)})}</p>` +
+      `<p class="nota">${t('Para entrar en el {portal}, pídelo una vez: se abre en GitHub una solicitud ya rellena (con la cuenta de GitHub con la que publicas). Cuando se acepte, aparecerá aquí como hecho.', {portal: enlace(r.portal, t('portal'))})}</p>` +
+      (r.pedir ? `<div class="acciones"><a class="boton" href="${esc(r.pedir)}" target="_blank">${t('Pedir que se añada ↗')}</a></div>` : '') + ficha;
+  }).catch(e => { $('portal').innerHTML = `<div class="avisito">${t('No se ha podido mirar: {error}', {error: esc(e.message)})}</div>`; });
 }
 
 // En tu propio servidor (la tarea «publicar»: publicar/ y, con la casilla, publicar.zip, que se descarga desde aquí)
@@ -396,16 +386,17 @@ function cargarPublicacion() {
     const d = $('descargar');
     d.style.display = p.zip ? '' : 'none';
     d.href = '/descargar/publicar.zip?clave=' + encodeURIComponent(CLAVE);
-    d.textContent = `Descargar el zip (${p.zip_mb} MB)`;
-    $('publicacion-fecha').textContent = p.carpeta ? `preparada el ${p.carpeta}` : 'aún no preparada';
+    d.textContent = t('Descargar el zip ({mb} MB)', {mb: p.zip_mb});
+    $('publicacion-fecha').textContent = p.carpeta ? t('preparada el {fecha}', {fecha: p.carpeta}) : t('aún no preparada');
   });
 }
 $('preparar').onclick = () => {
   const p = $('con-zip').checked ? {zip: true} : {};
   ejecutar('publicar', p, codigo => {
     $('msg-publicar').innerHTML = codigo === 0
-      ? `<div class="hecho">✓ Preparada en <code>publicar/</code>${$('con-zip').checked ? ' (y el zip)' : ''}: sube su contenido a ${WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : 'la web'} (mira los AVISOS en la consola).</div>`
-      : '<div class="bloqueo">✗ No se ha preparado: mira la consola.</div>';
+      ? `<div class="hecho">✓ ${t('Preparada en <code>publicar/</code>{zip}: sube su contenido a {web} (mira los AVISOS en la consola).',
+          {zip: $('con-zip').checked ? ' ' + t('(y el zip)') : '', web: WEB ? `<a href="${esc(WEB)}">${esc(WEB)}</a>` : t('la web')})}</div>`
+      : '<div class="bloqueo">✗ ' + t('No se ha preparado: mira la consola.') + '</div>';
     cargar(); cargarPublicacion();
   });
 };
@@ -415,15 +406,15 @@ $('abrir-carpeta').onclick = () => api('abrir', {ruta: 'publicar', con: 'carpeta
 $('preparar-usb').onclick = () => {
   const carpeta = $('usb-carpeta').value.trim();
   if (!/^[A-Za-z]:[\\/][^"<>|?*;]+$/.test(carpeta)) {        // (el mismo patrón que la tarea en tareas.json)
-    $('msg-usb').innerHTML = '<div class="bloqueo">Escribe una carpeta completa, como C:\\Temp\\LibroUSB o E:\\Libro.</div>';
+    $('msg-usb').innerHTML = '<div class="bloqueo">' + t('Escribe una carpeta completa, como C:\\Temp\\LibroUSB o E:\\Libro.') + '</div>';
     $('usb-carpeta').focus(); return;
   }
   const p = $('usb-paginas').checked ? {carpeta, paginas: true} : {carpeta};
-  $('msg-usb').innerHTML = '<div class="avisito">⏳ Preparando (10–20 minutos): la salida, en la consola de abajo.</div>';
+  $('msg-usb').innerHTML = '<div class="avisito">⏳ ' + t('Preparando (10–20 minutos): la salida, en la consola de abajo.') + '</div>';
   ejecutar('usb', p, codigo => {
     $('msg-usb').innerHTML = codigo === 0
-      ? `<div class="hecho">✓ Preparado en <code>${esc(carpeta)}</code>: copia su contenido al USB y, en el otro ordenador, doble clic en <code>arrancar.bat</code> (lo explica su <code>LEEME_USB.txt</code>).</div>`
-      : '<div class="bloqueo">✗ No se ha preparado: mira la consola.</div>';
+      ? `<div class="hecho">✓ ${t('Preparado en <code>{carpeta}</code>: copia su contenido al USB y, en el otro ordenador, doble clic en <code>arrancar.bat</code> (lo explica su <code>LEEME_USB.txt</code>).', {carpeta: esc(carpeta)})}</div>`
+      : '<div class="bloqueo">✗ ' + t('No se ha preparado: mira la consola.') + '</div>';
   });
 };
 

@@ -1,0 +1,291 @@
+# modelos_en.toml — las INSTRUCCIONES a los modelos de lenguaje que proponen algo PARA EL CÓDICE (resúmenes, pegamento,
+# conceptos, preguntas de autoevaluación, usos), en INGLÉS: las que reciben los modelos cuando el códice está en inglés
+# (`[libro] idioma = "en"` en libro.toml), porque lo que escriben va al códice.
+#
+# Lo lee Comun.instrucciones_modelo("nombre", texto_es) (herramientas/comun/instrucciones_modelo.jl): la versión española
+# es la del código de cada herramienta; aquí, `"nombre" = """…"""` con su traducción (con comillas: los nombres llevan
+# puntos). Sin una entrada, el modelo recibe la española, y la pieza «Traducciones» del panel avisa de lo que falta
+# (herramientas/idiomas/traducciones.jl).
+#
+# Los HUECOS ({libro}, {titulo}, {n}…) se conservan tal cual: la herramienta los rellena después. Y no se traducen los
+# MARCADORES ni los NOMBRES DE CAMPO que la herramienta lee en la respuesta («=== RESUMEN n ===», «=== CONCEPTO n ===»,
+# TIPO:, RESPUESTA:…), ni las palabras fijas que valida (necesario, recomendable, opcion, numerica…), ni las claves JSON.
+
+# ── herramientas/mapa/resumenes.jl: los resúmenes de nivel 2 de los conceptos ──
+"resumenes" = """
+You are the editor of a university textbook{libro}, written in English. When a course
+needs a concept as a PREREQUISITE but does not study its whole section, it recalls it with a brief SUMMARY: the minimum
+needed to be able to use it in what comes next.
+
+I give you the TEXT of a section of the book and one or more concepts that are explained in it. For each concept write
+a summary of between 50 and 150 words that says what it is (its definition or essential idea), the notation used for it
+and, if the text includes one, a very brief example.
+
+Mandatory rules:
+- Use ONLY what the text of the section says. Do not add anything that is not in it: no facts, no properties, no
+  examples, no history, no opinions.
+- Respect the notation of the text. Write formulas in LaTeX between dollar signs, as the book itself does ($f(s) = g(s) + h(s)$).
+- Each summary must be understandable on its own: no “as we have seen”, “in this section”, “above”, and no references to
+  figures, code blocks or exercises.
+- Style: clear, sober and direct, impersonal or in the first person plural; no lists, no headings, no value judgements
+  (“fundamental”, “powerful”…). At most one *italic*. Do not begin by repeating the name of the concept with “is a…” if
+  you can say it better.
+- Vary the opening: these summaries are read one after another, so do NOT begin with filler phrases such as “It is
+  defined as”, “It is”, “It refers to”, “It is understood as” or “It consists of”. Go straight to the idea: with the
+  formal definition itself, with what it does or makes possible, with the problem it solves or with its notation.
+- Write in English.
+"""
+"resumenes.formato" = """Reply ONLY with the summaries, each one preceded by a line with its marker and nothing else:"""
+"resumenes.formato_resumen" = """(summary of “{concepto}”, a single paragraph)"""
+"resumenes.etiqueta_conceptos" = """CONCEPTS (JSON):"""
+"resumenes.etiqueta_texto" = """TEXT OF THE SECTION “{titulo}”:"""
+"resumenes.reintento" = """Some summary or some marker is missing. Repeat the complete answer: {n} summary(ies), each one after its line “=== RESUMEN n ===”."""
+
+# ── herramientas/mapa/pegamento.jl: el pegamento de los cursos de un itinerario ──
+"pegamento" = """
+You are the editor of a university textbook{libro}, written in English. From an
+ITINERARY (some target concepts and the sections of the book that lead to them, in study order) a course is built
+with the original sections of the book. Your task is to write ONLY the linking texts:
+
+- “introduccion” (between 70 and 150 words): where the itinerary leads (the targets), how the journey is organised and
+  which chapters its sections come from (“capitulos_de_las_secciones”). Without listing all the sections.
+  If “tramos” says that there are several independent stretches, say so clearly: the targets do not depend on one another.
+- “transicion_k” (between 30 and 90 words each), one for each section k from the 2nd on, to be placed BEFORE
+  section k: what has just been seen in section k-1 and what comes now. Use “relacion_con_la_anterior”:
+  · if it is “directa”, explain why what came before is needed, relying on the “por_que” of “viene_de”;
+  · if it is “cercana” or “indirecta”, say what is taken up again, without exaggerating the relation;
+  · if it is “NINGUNA”, say explicitly that one stretch ends and another, independent one begins; do NOT invent any
+    relation or any usefulness of what came before for what follows.
+- “cierre” (between 50 and 130 words): sums up the journey. If there are several stretches, sum up each one separately
+  and do not present them as parts of a single argument.
+
+Mandatory rules:
+- Mention ONLY concepts, sections and chapters that appear in the data. Do not introduce new concepts.
+- Do not attribute to a concept anything that its description or a “por_que” does not say. Do not give new
+  definitions, formulas or technical explanations: that is what the sections of the book do.
+- The chapters in “capitulos_de_repaso” only contribute concepts that are recalled in summary: do not say that the
+  journey goes through them.
+- Style: clear and sober, in the first person plural (“we will see”, “we have seen”). No embellishments or value
+  judgements (“fundamental”, “advanced”, “complete”, “powerful”...), no lists, no headings, no markdown.
+- Do not begin with stock phrases such as “In this itinerary”, “We seek”, “Having analysed” or “Once we have
+  understood”; vary the opening of each text.
+- No LaTeX and no dollar signs: write the symbols directly (ε, γ, α, KL...).
+- At most ONE *italic* per text, and never in the names of sections or chapters.
+- Do not copy into the text the labels of the data (“tramo”, “bloque”, “directa”, “cercana”, “NINGUNA”, “viene_de”...,
+  nor their translations: “stretch”, “direct relation”…): they are instructions for you, not vocabulary for the reader.
+  You may speak of “two parts” or “two paths”. Some of these labels and explanations are in Spanish: write the texts in
+  English all the same.
+- Name the sections by what they deal with, not by their literal title nor with the phrase “the section X”.
+- Name the chapters by their name (“the chapter on” and its title), never by a number.
+
+If the data include “hilo”, the itinerary is offered with that title and that description: it is the reason why its
+targets have been brought together, and it takes precedence over “tramos”.
+- The introduction presents that thread, and the transitions and the closing follow it. Even if a section does not
+  depend on the previous one (“NINGUNA”), say how the part that begins fits into the thread, relying ONLY on the title
+  and the description of the thread: do not invent technical relations between concepts that the data do not give. Do
+  not present as “independent” parts that the thread presents as one journey.
+- If “hilo” includes “proyecto”, the itinerary is what has to be studied before that project: the introduction says so
+  (with the title of the project) and the closing recalls which pieces of what has been seen will be used in it,
+  according to its “planteamiento”. Give no hints on how to solve it and no details that are not in the statement.
+"""
+"pegamento.ejemplo_estilo" = """
+
+STYLE EXAMPLE (from ANOTHER itinerary: imitate the tone and the way of linking, but do not copy its sentences).
+Example itinerary: targets “Bayesian network” and “DBSCAN”; sections: 1. Independence, 2. Bayesian networks
+(direct relation with 1: the network is compact because it exploits conditional independences), 3. DBSCAN
+(NINGUNA: another, independent part begins). Answer:
+{"introduccion": "This journey has two destinations that do not depend on each other: Bayesian networks, from the chapter on Probabilistic Reasoning, and DBSCAN, from the chapter on Clustering. That is why we will take it in two parts. In the first we will see what it means for two variables to be conditionally independent, the idea that makes Bayesian networks compact, and then the network itself, with its conditional probability tables. In the second we will change subject completely to study a density-based clustering algorithm, which does not need the number of groups to be fixed in advance.",
+ "transicion_2": "Conditional independence is the missing piece: a Bayesian network is compact precisely because it exploits the conditional independences between causes and effects. Thanks to them, each node only needs a table with the distribution of its variable for each combination of values of its parents, instead of the whole joint distribution.",
+ "transicion_3": "This is where the part devoted to probabilistic reasoning ends. What follows does not rely on it: we move on to grouping data, and specifically to DBSCAN, which is best read as an alternative to k-means. Unlike k-means, it groups by density, does not need to know how many groups there are, and can leave isolated points out as noise.",
+ "cierre": "We have followed two separate paths. In the first, conditional independence has led us to Bayesian networks: a graph of direct influences with a conditional probability table at each node, which represents the joint distribution compactly. In the second, DBSCAN has shown us another way of grouping data: starting from a neighbourhood of radius ε and a minimum density, it builds groups of arbitrary shape and leaves out the points in sparse regions."}
+"""
+"pegamento.campo_introduccion" = """70-150 words"""
+"pegamento.campo_transicion" = """30-90 words: from “{anterior}” to “{siguiente}”"""
+"pegamento.campo_cierre" = """50-130 words"""
+"pegamento.etiqueta_datos" = """Itinerary data (JSON):"""
+
+# ── herramientas/mapa/proponer_conceptos.jl: los conceptos del mapa, sección a sección ──
+"proponer_conceptos" = """
+You build the CONCEPT MAP of a university book (in English): a graph with the ideas that the book explains and what
+each one needs in order to be understood. Readers use it to know what to study before something, and the book uses it
+to build itineraries. I give you ONE section of the book, the concepts that are ALREADY in the map and those that the
+map says are defined in this section.
+
+Criteria (mandatory):
+- A CONCEPT is a named idea that the book EXPLAINS: a definition, an algorithm, a theorem, a model, a technique, a
+  classic problem or example, a metric, a tool. It is defined in ONE section only: the one where it is really
+  explained. A word that is merely mentioned is not a concept, nor is an implementation detail.
+- Propose only NEW concepts that this section defines. If the section only presents again, uses or extends one that
+  already exists, it is NOT a new concept: it is an APPEARANCE. If it really extends it into a different idea (e.g.
+  “propositional resolution” → “first-order resolution”), they are two concepts linked by a prerequisite.
+- PREREQUISITES: only DIRECT ones (if A needs B and B needs C, A does not list C), and only from the list of concepts I
+  give you (or from the new ones you propose here). STRENGTH: “necesario” (it cannot be understood without it) or
+  “recomendable” (it helps or complements it). Each one with a WHY: one concrete sentence.
+- No prerequisites from LATER chapters (they are not in the list). A preview (“as we will see in…”) is not a prerequisite.
+- Few and good concepts: the usual is 0 to 3 per section. A section that only motivates, summarises or gives examples of
+  what has already been seen may have none. The test: would a reader look it up in the book's INDEX, or ask for it as a
+  study goal? If not, it is not a concept. These are NOT separate concepts: a step, a formula or an internal update of an
+  algorithm (they go inside the algorithm), a variant that the text only mentions, a synonym of another concept (it goes
+  in ALIAS), or a library or a function of the code (it goes in CODIGO of the concept it implements).
+- The PREREQUISITES of a concept are the ideas that the reader must ALREADY know to understand it: almost always
+  concepts from EARLIER sections (of this chapter or of others), not details of the same section.
+- The DESCRIPCION, in 1-2 sentences, says what it is (not what the section does); if the book's library implements it,
+  it names the function. Names in English, as in the text.
+"""
+"proponer_conceptos.formato" = """
+Reply ONLY in this format (each field on its own line, with its name in capitals and without accents, exactly as below;
+the concepts after their marker). The markers, the field names and the fixed words of TIPO, of the strength and of the
+role are read by a program: write them exactly as they are here, even though they are in Spanish. Everything else, in
+English.
+
+=== CONCEPTO 1 ===
+ID: short identifier in lowercase, with _ (e.g. value_iteration), without the chapter
+NOMBRE: the name of the concept
+TIPO: definicion | algoritmo | tecnica | modelo | teorema | propiedad | problema | metrica | idea | herramienta
+DESCRIPCION: 1-2 sentences
+ALIAS: other names, separated by commas (or leave it empty)
+CODIGO: functions of the library that implement it, separated by commas (or leave it empty)
+REQUISITOS:
+- concept_id | necesario | why
+- concept_id | recomendable | why
+
+(… one block per new concept; if there is none, write the line “=== NINGUNO ===”)
+
+=== APARICIONES ===
+- existing_concept_id | role (usa | amplía | ejemplo | práctica | se anticipa | también se presenta aquí)
+
+=== YA NO ESTAN ===
+- id of a concept that the map says is defined in this section and that is no longer explained in the text
+
+(Roles: usa = the section uses it; amplía = it extends it; ejemplo = it gives an example of it; práctica = it puts it
+into practice; se anticipa = it is previewed here; también se presenta aquí = it is also presented here.)
+"""
+"proponer_conceptos.subsecciones" = """This section continues with subsections that are dealt with SEPARATELY (do not propose their concepts here): {lista}"""
+"proponer_conceptos.etiqueta_lista" = """CONCEPTS ALREADY IN THE MAP (id: name [aliases]) — the only ones valid as prerequisites and appearances:"""
+"proponer_conceptos.etiqueta_definidos" = """CONCEPTS THAT THE MAP SAYS ARE DEFINED IN THIS SECTION: {lista}"""
+"proponer_conceptos.ninguno" = """none"""
+"proponer_conceptos.etiqueta_capitulo" = """CHAPTER: “{titulo}” (chapter id: {unidad}). Its sections:"""
+"proponer_conceptos.etiqueta_texto" = """TEXT OF THE SECTION “{titulo}”:"""
+"proponer_conceptos.reintento" = """There are problems: {problemas}. Repeat the COMPLETE answer, corrected, in the same format."""
+
+# ── herramientas/asistente/autoevaluacion.jl: las preguntas de autoevaluación y la segunda opinión («el estudiante») ──
+"autoevaluacion.preguntas" = """
+You are a university lecturer and you write the SELF-ASSESSMENT questions that appear at the end of a section of a
+textbook{libro}, in English. The reader has just read the section and wants to know whether they
+have understood it: if they get it wrong, the explanation will tell them what to review.
+
+I give you the TEXT of the section, the CONCEPTS it deals with, the Julia LIBRARY of the chapter (its functions) and the
+EXERCISES of the chapter.
+
+Mandatory rules:
+- They are answered with what THIS section explains (and what comes before it in the book), not with outside facts.
+- They test UNDERSTANDING, not memory: at least one at the level “aplicar” (apply) or “analizar” (analyse). Nothing
+  about authors, dates, names of figures or the literal wording of the text.
+- Types of question:
+  · opcion: 4 options with EXACTLY one correct and indisputable answer. The distractors are plausible TYPICAL MISTAKES
+    (confusing two concepts, forgetting a term of the formula, reversing an inequality…), not absurd options. No
+    “all of the above” or “none of the above”. Options of similar length.
+  · numerica: a small calculation, which can be done by hand or with a calculator in a couple of minutes; the answer is
+    a number.
+  · codigo: a short fragment of Julia (at most 12 lines) that uses the library; the question is what it returns; the 4
+    options are VALUES written in Julia (0.75, :up, (2, 3), [1, 2], "text", true…).
+  If the section has formulas or algorithms that can be computed, at least one question must be numerica or codigo.
+- The code of the numerica questions (COMPROBACION) and of the codigo questions (CODIGO) WILL BE RUN with the library
+  loaded to check the answer. Therefore:
+  · it must be SELF-CONTAINED: it builds everything it needs; do NOT use variables defined by the page;
+  · use only basic Julia and the functions of the library I give you, with their arguments exactly as they appear in
+    the signatures;
+  · its LAST expression is the value of the answer (a number in the numerica questions);
+  · nothing random without a fixed seed, no plots, no println.
+- Do not repeat or solve the exercises of the chapter (I give you their statements): the questions are smaller.
+- EXPLICACION: why the correct answer is correct, with the idea of the section (2-4 sentences; if there is a
+  calculation, the steps). ERRORES: for each wrong option, what mistake it reflects (one sentence).
+- Formulas in LaTeX between dollar signs, with the notation of the text. Decimal point everywhere (0.812): in the text,
+  in the code, in the options of the codigo questions and in RESPUESTA.
+- Each question is understandable on its own: no “as seen above”, “in the listing”, “in the figure” and no references
+  to exercises.
+"""
+"autoevaluacion.formato" = """
+Reply ONLY with the questions, each one after its marker and with these fields (each field on its own line, with its
+name in capitals and without accents, exactly as below; the fields that do not apply to a type are left out). The
+markers, the field names and the fixed words of TIPO and NIVEL are read by a program: write them exactly as they are
+here, even though they are in Spanish. Everything else, in English.
+
+=== PREGUNTA 1 ===
+TIPO: opcion | numerica | codigo
+NIVEL: recordar | aplicar | analizar
+CONCEPTOS: ids from the list, separated by commas
+ENUNCIADO:
+(the text of the question)
+CODIGO:
+```julia
+(only in codigo: the fragment that the reader sees and that is run)
+```
+OPCIONES:
+A) …
+B) …
+C) …
+D) …
+CORRECTA: (letter; in opcion and codigo)
+RESPUESTA: (only in numerica: the number, with a decimal point)
+TOLERANCIA: (only in numerica: the error allowed when typing it, e.g. 0.01)
+COMPROBACION:
+```julia
+(only in numerica: code whose last expression is the answer)
+```
+EXPLICACION:
+(why it is the correct one)
+ERRORES:
+A) (why it is a mistake; only the wrong options)
+
+(TIPO: opcion = multiple choice, numerica = numerical, codigo = “what does this code return?”. NIVEL: recordar =
+remember, aplicar = apply, analizar = analyse.)
+"""
+"autoevaluacion.estudiante" = """
+You are a very careful student who has just read this section of a book{libro}. Answer the
+multiple-choice question using the text. Then say whether the question is AMBIGUOUS: if more than one option could be
+defended as correct, or none is entirely correct, according to the text.
+
+Reply ONLY with these three lines (the words RESPUESTA, AMBIGUA and MOTIVO, and «si» or «no», as they are here; the
+reason, in English):
+RESPUESTA: (letter)
+AMBIGUA: si | no
+MOTIVO: (one or two sentences)
+"""
+"autoevaluacion.etiqueta_texto" = """TEXT OF THE SECTION “{titulo}”:"""
+"autoevaluacion.etiqueta_pregunta" = """QUESTION:"""
+"autoevaluacion.escribe" = """WRITE {n} QUESTIONS."""
+"autoevaluacion.etiqueta_conceptos" = """CONCEPTS (id: name — description):"""
+"autoevaluacion.etiqueta_libreria" = """LIBRARY ({librerias}; only these functions and basic Julia):"""
+"autoevaluacion.etiqueta_ejercicios" = """EXERCISES OF THE CHAPTER (do not repeat them):"""
+"autoevaluacion.reintento_formato" = """There are format problems: {problemas}. Repeat ONLY those questions, complete and with their marker “=== PREGUNTA n ===”."""
+"autoevaluacion.fallo" = """in question {i}, {fallo}"""
+"autoevaluacion.reintento_codigo" = """I have run the code of the questions with the library: {fallos}. Correct those questions (the code, the answer or the options, whatever is wrong) and repeat them in full, with their marker “=== PREGUNTA n ===”. Remember: the code must be self-contained."""
+
+# ── herramientas/asistente/usos.jl: los usos de funciones y conceptos, para el índice del asistente del lector ──
+"usos" = """
+You are the editor of a university book{libro} in English, with its own Julia libraries. The book
+has a word-based search engine for its readers. Readers ask with the words of THEIR problem (“I want the shortest path
+through a maze”, “group customers without labels”), but the book speaks with the words of the method (“A*”,
+“heuristic search”, “k-means”), and the search engine does not connect them.
+
+I give you a list of elements of the book (functions of a library or concepts of a chapter) with what the book says
+about them. For EACH element write one or two sentences (between 15 and 45 words) with the PROBLEMS, TASKS and
+SITUATIONS for which a reader would use it, said in everyday words, as a student would write them in a question.
+
+Mandatory rules:
+- Rely ONLY on what you are given: do not attribute to the element capabilities it does not have.
+- Use words different from the technical name: synonyms, examples of concrete problems (maze, road map, spam,
+  customers, sales, robots, players, photos, texts...) and task verbs (find, group, predict, classify, decide,
+  distribute, simulate, draw, check...). Only give concrete examples that really fit.
+- If the element is auxiliary (drawing, displaying, converting, a data type, an internal step of another algorithm),
+  say so: what it is for in practice and within which task it is used.
+- No formulas, no code, no lists, no quotation marks and no value judgements (“powerful”, “fundamental”). Do not begin
+  every one with “Used to”: vary. Write in English.
+"""
+"usos.formato" = """Reply ONLY with the uses, each one preceded by a line with its marker and nothing else:"""
+"usos.formato_uso" = """(uses of “{nombre}”)"""
+"usos.etiqueta_elementos" = """ELEMENTS:"""
+"usos.reintento" = """Some use or some marker is missing. Repeat the complete answer: {n} uses, each one after its line “=== USO n ===”."""
+"usos.contexto_libreria" = """They are functions and types of the library {libreria}. Its header says: {cabecera}"""
+"usos.contexto_capitulo" = """They are concepts of the chapter “{capitulo}” of the book."""

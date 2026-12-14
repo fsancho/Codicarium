@@ -10,8 +10,9 @@ que esos editores, así que los registros no cambian de forma.
 Cada elemento: {tipo, clave, titulo, subtitulo, motivo, estado, contenido, editar, quitable}.
 =#
 
-const TIPOS_BANDEJA = Dict("concepto" => "Conceptos propuestos", "pregunta" => "Preguntas de autoevaluación", "resumen" => "Resúmenes de conceptos",
-                           "pegamento" => "Textos de enlace", "referencia" => "Referencias", "imagen" => "Imágenes")
+# (una función, no una constante: los nombres, en el idioma del autor, que puede cambiarlo con el panel abierto)
+tipos_bandeja() = Dict("concepto" => ta("Conceptos propuestos"), "pregunta" => ta("Preguntas de autoevaluación"), "resumen" => ta("Resúmenes de conceptos"),
+                       "pegamento" => ta("Textos de enlace"), "referencia" => ta("Referencias"), "imagen" => ta("Imágenes"))
 
 function datos_bandeja()
     elementos = Any[]
@@ -20,14 +21,14 @@ function datos_bandeja()
         it = x["item"]
         es_concepto = x["tipo"] == "concepto"
         push!(elementos, Dict("tipo" => "concepto", "clave" => join([x["carpeta"], x["ancla"], x["tipo"], it["id"]], "|"),
-            "titulo" => es_concepto ? it["nombre"] : "«$(it["nombre"])» aparece en «$(x["seccion"])»",
+            "titulo" => es_concepto ? it["nombre"] : ta("«{nombre}» aparece en «{seccion}»"; nombre = it["nombre"], seccion = x["seccion"]),
             "subtitulo" => x["capitulo"] * " › " * x["seccion"] * (es_concepto ? " · " * it["tipo"] : " · " * get(it, "rol", "usa")),
-            "motivo" => es_concepto ? "concepto nuevo, propuesto" : "aparición propuesta",
+            "motivo" => es_concepto ? ta("concepto nuevo, propuesto") : ta("aparición propuesta"),
             "estado" => isempty(get(it, "avisos", [])) ? "revisar" : "desfasada",
             "contenido" => merge(Dict{String, Any}(it), Dict("es_concepto" => es_concepto, "seccion" => x["seccion"],
                                  "enlace" => "/libro/Temas/" * x["pagina"] * "#" * x["enlace_ancla"], "ya_no_estan" => x["ya_no_estan"])),
-            "editar" => "/libro/Temas/" * x["pagina"] * "#" * x["enlace_ancla"], "editar_rotulo" => "Ver en el capítulo →",
-            "boton" => es_concepto ? "✓ Aceptar (al mapa)" : "✓ Aceptar", "quitable" => true))
+            "editar" => "/libro/Temas/" * x["pagina"] * "#" * x["enlace_ancla"], "editar_rotulo" => ta("Ver en el capítulo →"),
+            "boton" => es_concepto ? ta("✓ Aceptar (al mapa)") : ta("✓ Aceptar"), "quitable" => true))
     end
     # Preguntas de autoevaluación (las dudosas y con fallo, primero)
     preguntas = try pendientes_preguntas() catch; [] end
@@ -38,8 +39,8 @@ function datos_bandeja()
         push!(elementos, Dict("tipo" => "pregunta", "clave" => x["carpeta"] * "|" * x["ancla"] * "|" * p["id"],
             "titulo" => replace(x["carpeta"], '_' => ' ') * " › " * x["seccion"],
             "subtitulo" => p["tipo"] * (isempty(get(p, "nivel", "")) ? "" : " · " * p["nivel"]),
-            "motivo" => est == "ok" ? "sin revisar" : est == "fallo" ? "falló la comprobación automática" :
-                        est == "dudosa" ? "dudosa para el juez" : "sin comprobar",
+            "motivo" => est == "ok" ? ta("sin revisar") : est == "fallo" ? ta("falló la comprobación automática") :
+                        est == "dudosa" ? ta("dudosa para el juez") : ta("sin comprobar"),
             "estado" => est in ("fallo",) ? "error" : est == "ok" ? "revisar" : "desfasada",
             "contenido" => p, "nota" => get(p, "comprobacion_nota", ""),
             "editar" => "/autoevaluacion?capitulo=$(HTTP.escapeuri(x["carpeta"]))&filtro=pendientes#" * x["ancla"],
@@ -49,7 +50,7 @@ function datos_bandeja()
     for r in get(try datos_resumenes() catch; Dict() end, "resumenes", [])
         r["revisado"] && !r["desfasado"] && continue      # (uno revisado cuya sección ha cambiado: vuelve a la cola)
         push!(elementos, Dict("tipo" => "resumen", "clave" => r["id"], "titulo" => r["nombre"], "subtitulo" => r["capitulo"],
-            "motivo" => r["desfasado"] ? "su sección ha cambiado" : "sin revisar", "estado" => r["desfasado"] ? "desfasada" : "revisar",
+            "motivo" => r["desfasado"] ? ta("su sección ha cambiado") : ta("sin revisar"), "estado" => r["desfasado"] ? "desfasada" : "revisar",
             "contenido" => Dict("texto" => r["texto"], "descripcion" => r["descripcion"], "seccion" => r["seccion"], "enlace" => r["enlace"]),
             "editar" => "/itinerarios#res-" * r["id"], "quitable" => false))
     end
@@ -59,7 +60,7 @@ function datos_bandeja()
         (p === nothing || get(p, "revisado", false) === true) && continue
         v = get(p["versiones"], p["elegido"], Dict())
         push!(elementos, Dict("tipo" => "pegamento", "clave" => x["clave"], "titulo" => x["entrada"]["titulo"],
-            "subtitulo" => "versión «$(p["elegido"])»", "motivo" => "sin revisar", "estado" => "revisar",
+            "subtitulo" => ta("versión «{version}»"; version = p["elegido"]), "motivo" => ta("sin revisar"), "estado" => "revisar",
             "contenido" => Dict("introduccion" => get(v, "introduccion", ""), "transiciones" => get(v, "transiciones", Dict()),
                                 "cierre" => get(v, "cierre", ""), "curso" => "/libro/Mapa/curso.html#" * x["entrada"]["enlace"]),
             "editar" => "/itinerarios#it-" * x["entrada"]["id"], "quitable" => false))
@@ -70,7 +71,8 @@ function datos_bandeja()
         get(r, "revisado", false) === true && continue
         ver = get(d["verificacion"], r["id"], Dict())
         push!(elementos, Dict("tipo" => "referencia", "clave" => r["id"], "titulo" => string(get(r, "title", r["id"])),
-            "subtitulo" => r["id"], "motivo" => "sin revisar" * (get(ver, "estado", "") in ("", "coincide") ? "" : " · verificación: " * ver["estado"]),
+            "subtitulo" => r["id"], "motivo" => get(ver, "estado", "") in ("", "coincide") ? ta("sin revisar") :
+                        ta("sin revisar · verificación: {estado}"; estado = ver["estado"]),
             "estado" => get(ver, "estado", "") in ("no encontrada", "error") ? "error" : "revisar",
             "contenido" => r, "verificacion" => ver, "editar" => "/referencias#r-" * r["id"], "quitable" => false))
     end
@@ -78,18 +80,19 @@ function datos_bandeja()
     for (ruta, e) in sort(collect(leer_creditos()); by = first)
         get(e, "revisado", false) === true && continue
         push!(elementos, Dict("tipo" => "imagen", "clave" => ruta, "titulo" => basename(ruta), "subtitulo" => dirname(ruta),
-            "motivo" => "sin revisar", "estado" => "revisar", "contenido" => e,
+            "motivo" => ta("sin revisar"), "estado" => "revisar", "contenido" => e,
             "editar" => "/imagenes#" * ruta, "quitable" => false))
     end
-    cuentas = Dict(t => count(x -> x["tipo"] == t, elementos) for t in keys(TIPOS_BANDEJA))
-    return Dict("elementos" => elementos, "cuentas" => cuentas, "tipos" => TIPOS_BANDEJA)
+    tipos = tipos_bandeja()
+    cuentas = Dict(t => count(x -> x["tipo"] == t, elementos) for t in keys(tipos))
+    return Dict("elementos" => elementos, "cuentas" => cuentas, "tipos" => tipos)
 end
 
 # Marcar un elemento como revisado (o quitarlo, si se puede), con la función de su editor de siempre
 function marcar_bandeja(orden)
     tipo, clave, accion = String(orden["tipo"]), String(orden["clave"]), String(get(orden, "accion", "revisado"))
-    accion in ("revisado", "quitar") || error("acción no válida")
-    accion == "quitar" && !(tipo in ("pregunta", "concepto")) && error("eso no se puede quitar desde la bandeja")
+    accion in ("revisado", "quitar") || error(ta("acción no válida"))
+    accion == "quitar" && !(tipo in ("pregunta", "concepto")) && error(ta("eso no se puede quitar desde la bandeja"))
     if tipo == "concepto"
         carpeta, ancla, cual, id = split(clave, '|'; limit = 4)
         return editar_conceptos(Dict("accion" => accion == "quitar" ? "quitar" : "aceptar",
@@ -100,7 +103,7 @@ function marcar_bandeja(orden)
                                     "cambios" => accion == "quitar" ? Dict("quitada" => true) : Dict("revisado" => true)))
     elseif tipo == "resumen"
         r = findfirst(x -> x["id"] == clave, datos_resumenes()["resumenes"])
-        r === nothing && error("no encuentro ese resumen")
+        r === nothing && error(ta("no encuentro ese resumen"))
         texto = datos_resumenes()["resumenes"][r]["texto"]
         return editar_itinerarios(Dict("objeto" => "resumen", "accion" => "guardar", "id" => clave, "texto" => texto, "revisado" => true))
     elseif tipo == "pegamento"
@@ -110,7 +113,7 @@ function marcar_bandeja(orden)
     elseif tipo == "imagen"
         return guardar_credito(clave, Dict("revisado" => true))
     end
-    error("tipo desconocido: $tipo")
+    error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
 
 # Deshacer (para probar la bandeja sin dejar rastro, y por si se marca algo sin querer)
@@ -133,5 +136,5 @@ function desmarcar_bandeja(tipo, clave, accion = "revisado")
     elseif tipo == "imagen"
         return guardar_credito(clave, Dict("revisado" => false))
     end
-    error("tipo desconocido: $tipo")
+    error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end

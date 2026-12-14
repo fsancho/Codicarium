@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estado del códice</title>
+<title data-t>Estado del códice</title>
 <style>
   /* MAQUETA (PLAN_PANEL.md): el estado del códice como una cadena de piezas. El estilo del panel (el del códice). */
   :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --gris: #777; --borde: #e1e3e8;
@@ -162,7 +162,7 @@
 </head>
 <body>
 <header>
-  <h1>Estado del códice</h1>
+  <h1><span data-t>Estado del códice</span></h1>
   <span id="ahora" class="nota"></span>
   <script src="/nav.js"></script>
   <script src="/guia.js"></script>
@@ -172,25 +172,26 @@
   <div class="barra">
     <div class="resumen" id="resumen"></div>
     <div class="navprob" id="navprob"></div>
-    <label class="interruptor"><input type="checkbox" id="explicar"> Explicar cada pieza</label>
-    <button id="poner-al-dia" title="Rehace, en orden de dependencias, lo que está desfasado (lo que usa un LLM, solo si lo marcas)">⟳ Poner al día</button>
-    <button class="sec" id="empezar-guia">▶ Cómo funciona</button>
+    <label class="interruptor"><input type="checkbox" id="explicar"> <span data-t>Explicar cada pieza</span></label>
+    <button id="poner-al-dia" title="Rehace, en orden de dependencias, lo que está desfasado (lo que usa un LLM, solo si lo marcas)" data-t-title="Rehace, en orden de dependencias, lo que está desfasado (lo que usa un LLM, solo si lo marcas)" data-t>⟳ Poner al día</button>
+    <button class="sec" id="empezar-guia" data-t>▶ Cómo funciona</button>
   </div>
   <div id="esquema"><svg id="flechas"></svg></div>
 </main>
 
 <aside id="ficha" aria-live="polite"></aside>
 <div id="guia"></div>
-<div id="aldia" role="dialog" aria-label="Poner al día"></div>
+<div id="aldia" role="dialog" aria-label="Poner al día" data-t-aria-label="Poner al día"></div>
 
 <div id="consola">
   <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la salida de las tareas</span>
-    <button class="sec" id="detener" disabled onclick="api('detener', {})">■ Detener</button></div>
+    <button class="sec" id="detener" disabled onclick="api('detener', {})" data-t>■ Detener</button></div>
   <pre id="salida"></pre>
 </div>
 
 <script>
 'use strict';
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
 const CLAVE = '__CLAVE__';
 const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
   {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
@@ -199,16 +200,17 @@ const $ = id => document.getElementById(id);
 
 let P = null, E = null, TAREAS = {}, porId = {}, hijos = {}, estados = {}, elegida = null;
 let PROBLEMAS = [], navActual = -1;
+$('consola-titulo').textContent = t('Consola: aquí aparece la salida de las tareas');
 
 // ── Recorrer los problemas: «‹ 3 de 9 ›» (también con las teclas [ y ]) ──
 function pintarNavegador() {
   const n = PROBLEMAS.length;
-  if (!n) { $('navprob').innerHTML = '<span class="est aldia">ningún problema</span>'; return; }
+  if (!n) { $('navprob').innerHTML = `<span class="est aldia">${t('ningún problema')}</span>`; return; }
   const x = navActual >= 0 ? PROBLEMAS[navActual] : null;
-  $('navprob').innerHTML = `<button class="sec" onclick="irProblema(-1)" title="Problema anterior ( [ )">‹</button>
-    <span class="cuenta">${x ? `Problema ${navActual + 1} de ${n}` : `${n} problema${n > 1 ? 's' : ''}`}</span>
-    <button class="sec" onclick="irProblema(1)" title="Problema siguiente ( ] )">›</button>
-    ${x ? `<span class="nota actual"><b>${esc(porId[x.pieza].nombre)}</b> · ${esc(x.texto)}</span>` : '<span class="nota">pulsa › para recorrerlos</span>'}`;
+  $('navprob').innerHTML = `<button class="sec" onclick="irProblema(-1)" title="${esc(t('Problema anterior ( [ )'))}">‹</button>
+    <span class="cuenta">${x ? t('Problema {i} de {n}', {i: navActual + 1, n}) : tn(n, '{n} problema', '{n} problemas')}</span>
+    <button class="sec" onclick="irProblema(1)" title="${esc(t('Problema siguiente ( ] )'))}">›</button>
+    ${x ? `<span class="nota actual"><b>${esc(porId[x.pieza].nombre)}</b> · ${esc(x.texto)}</span>` : `<span class="nota">${t('pulsa › para recorrerlos')}</span>`}`;
 }
 function irProblema(paso) {
   if (!PROBLEMAS.length) return;
@@ -223,7 +225,7 @@ function irProblema(paso) {
 // ── El estado de cada pieza lo calcula el SERVIDOR (herramientas/panel/reglas.jl), con las reglas que declara cada
 // pieza en piezas.json (PLAN_PANEL.md, fase 3); la página solo lo dibuja. Cada problema trae lo que lo arregla:
 // {tarea, parametros, rotulo} | {enlace, rotulo} | {confirmar, rotulo} | una lista de varias.
-const NOMBRES_ESTADO = {aldia: 'al día', desfasada: 'desfasada', revisar: 'por revisar', error: 'error', fuente: 'fuente', sincomprobar: 'sin comprobar', quiza: 'quizá'};
+const NOMBRES_ESTADO = {aldia: t('al día'), desfasada: t('desfasada'), revisar: t('por revisar'), error: t('error'), fuente: t('fuente'), sincomprobar: t('sin comprobar'), quiza: t('quizá')};
 
 // ── Dibujar ──
 function pintar() {
@@ -236,7 +238,7 @@ function pintar() {
       P.piezas.filter(p => p.capa === capa.id).map(p => {
         const [est, detalle] = estados[p.id];
         return `<div class="pieza" data-id="${p.id}" tabindex="0">
-          <div class="cab"><span class="nombre">${esc(p.nombre)}${p.capa === 'llm' ? '<span class="llm" title="La propone un modelo de lenguaje: se revisa antes de publicarla">LLM</span>' : ''}</span>
+          <div class="cab"><span class="nombre">${esc(p.nombre)}${p.capa === 'llm' ? `<span class="llm" title="${esc(t('La propone un modelo de lenguaje: se revisa antes de publicarla'))}">LLM</span>` : ''}</span>
             <span class="est ${est}">${NOMBRES_ESTADO[est]}</span></div>
           <div class="detalle">${esc(detalle)}</div>
           <div class="porque">${esc(p.por_que)}</div></div>`;
@@ -312,8 +314,8 @@ function accionHTML(a) {
   if (Array.isArray(a)) return a.map(accionHTML).join(' ');          // (un problema puede tener varias: ver y arreglar)
   ACCIONES.push(a);
   const k = ACCIONES.length - 1;
-  if (a.confirmar) return `<button class="sec" onclick="lanzar(${k})" title="Has comprobado que no hace falta rehacerlo: el panel apunta la huella actual del código y deja de avisar">${esc(a.rotulo)}</button>`;
-  return a.tarea ? `<button onclick="lanzar(${k})" title="${esc((TAREAS[a.tarea] || {}).titulo || a.tarea)}">▶ ${esc(a.rotulo || 'Arreglar')}</button>`
+  if (a.confirmar) return `<button class="sec" onclick="lanzar(${k})" title="${esc(t('Has comprobado que no hace falta rehacerlo: el panel apunta la huella actual del código y deja de avisar'))}">${esc(a.rotulo)}</button>`;
+  return a.tarea ? `<button onclick="lanzar(${k})" title="${esc((TAREAS[a.tarea] || {}).titulo || a.tarea)}">▶ ${esc(a.rotulo || t('Arreglar'))}</button>`
                  : `<a href="${esc(a.enlace)}">${esc(a.rotulo)}</a>`;
 }
 function lanzar(k) {
@@ -335,29 +337,29 @@ function abrirFicha(id, marcado) {
   ACCIONES = [];
   // (una pieza puede rehacerse con una tarea o con varias: «Modelos entrenados» tiene una por modelo)
   const ts = (p.tareas || (p.tarea ? [p.tarea] : [])).map(x => TAREAS[x]).filter(Boolean);
-  const t = ts.length > 0;
-  const botonTarea = t => `<p>Tarea del panel: <b>${esc(t.titulo)}</b> <span class="nota">(${esc(t.duracion)})</span></p>` +
-    (t.parametros.length ? '<p class="nota">Necesita datos (' + t.parametros.map(x => esc(x.etiqueta)).join('; ') + '): lánzala desde <a href="/tareas">Herramientas → Tareas</a>.</p>'
-      : `<p><button onclick="ejecutar('${t.id}')">▶ Ejecutar ahora</button></p>`);
+  const hayTareas = ts.length > 0;
+  const botonTarea = tarea => `<p>${t('Tarea del panel: {titulo}', {titulo: `<b>${esc(tarea.titulo)}</b>`})} <span class="nota">(${esc(tarea.duracion)})</span></p>` +
+    (tarea.parametros.length ? '<p class="nota">' + t('Necesita datos ({datos}): lánzala desde <a href="/tareas">Herramientas → Tareas</a>.', {datos: tarea.parametros.map(x => esc(x.etiqueta)).join('; ')}) + '</p>'
+      : `<p><button onclick="ejecutar('${tarea.id}')">${t('▶ Ejecutar ahora')}</button></p>`);
   const requisitosMal = p.depende_de.filter(d => ['desfasada', 'error'].includes(estados[d][0]));
   $('ficha').innerHTML = `<button class="sec cerrar" onclick="cerrarFicha()">✕</button>
     <div class="nota">${esc(capa.nombre)}</div>
     <h3>${esc(p.nombre)}</h3>
     <span class="est ${est}">${NOMBRES_ESTADO[est]}</span> <span class="nota">${esc(detalle)}</span>
-    ${requisitosMal.length ? `<p class="nota">⚠ Depende de ${requisitosMal.map(enlacePieza).join(', ')}, que no está al día: puede quedar desfasada.</p>` : ''}
-    ${problemas.length ? `<h4>Problemas (${problemas.length})</h4>${listaProblemas(problemas, marcado)}` : ''}
-    ${posibles.length ? `<details class="posibles"><summary>${posibles.length} avisos dudosos (por fecha: quizá solo cambiaron comentarios)</summary>${listaProblemas(posibles)}</details>` : ''}
-    <h4>Qué es</h4><p>${esc(p.que)}</p>
-    <h4>Por qué existe</h4><p>${esc(p.por_que)}</p>
-    <h4>Dónde está</h4><p><code>${esc(p.ficheros)}</code> · ${p.se_publica ? 'se publica' : 'no se publica (es interno)'}</p>
-    ${p.depende_de.length ? `<h4>Necesita</h4><div class="relacion">${p.depende_de.map(enlacePieza).join('')}</div>` : ''}
-    ${(hijos[id] || []).length ? `<h4>La necesitan</h4><div class="relacion">${hijos[id].map(enlacePieza).join('')}</div>` : ''}
-    ${p.capa === 'fuente' ? '<h4>Cómo se cambia</h4><p>La escribe el autor' + (p.tarea || p.revision ? '; el panel la comprueba y ayuda a revisarla.' : '.') + '</p>' : ''}
-    ${t || p.comando ? `<h4>Cómo se rehace</h4>
+    ${requisitosMal.length ? `<p class="nota">${t('⚠ Depende de {piezas}, que no está al día: puede quedar desfasada.', {piezas: requisitosMal.map(enlacePieza).join(', ')})}</p>` : ''}
+    ${problemas.length ? `<h4>${t('Problemas ({n})', {n: problemas.length})}</h4>${listaProblemas(problemas, marcado)}` : ''}
+    ${posibles.length ? `<details class="posibles"><summary>${t('{n} avisos dudosos (por fecha: quizá solo cambiaron comentarios)', {n: posibles.length})}</summary>${listaProblemas(posibles)}</details>` : ''}
+    <h4>${t('Qué es')}</h4><p>${esc(p.que)}</p>
+    <h4>${t('Por qué existe')}</h4><p>${esc(p.por_que)}</p>
+    <h4>${t('Dónde está')}</h4><p><code>${esc(p.ficheros)}</code> · ${p.se_publica ? t('se publica') : t('no se publica (es interno)')}</p>
+    ${p.depende_de.length ? `<h4>${t('Necesita')}</h4><div class="relacion">${p.depende_de.map(enlacePieza).join('')}</div>` : ''}
+    ${(hijos[id] || []).length ? `<h4>${t('La necesitan')}</h4><div class="relacion">${hijos[id].map(enlacePieza).join('')}</div>` : ''}
+    ${p.capa === 'fuente' ? '<h4>' + t('Cómo se cambia') + '</h4><p>' + (p.tarea || p.revision ? t('La escribe el autor; el panel la comprueba y ayuda a revisarla.') : t('La escribe el autor.')) + '</p>' : ''}
+    ${hayTareas || p.comando ? `<h4>${t('Cómo se rehace')}</h4>
       ${ts.map(botonTarea).join('')}
-      ${p.comando ? `<p class="nota">Desde la consola: <code>${esc(p.comando)}</code></p>` : ''}` : ''}
-    ${p.revision ? `<h4>Revisión</h4><p><a href="/revisiones">En la bandeja de revisión →</a></p>` : ''}
-    ${p.capa === 'llm' ? '<p class="nota">La redacta un modelo de lenguaje: nada de esta pieza se publica sin la revisión del autor.</p>' : ''}`;
+      ${p.comando ? `<p class="nota">${t('Desde la consola: {orden}', {orden: `<code>${esc(p.comando)}</code>`})}</p>` : ''}` : ''}
+    ${p.revision ? `<h4>${t('Revisión')}</h4><p><a href="/revisiones">${t('En la bandeja de revisión →')}</a></p>` : ''}
+    ${p.capa === 'llm' ? '<p class="nota">' + t('La redacta un modelo de lenguaje: nada de esta pieza se publica sin la revisión del autor.') + '</p>' : ''}`;
   $('ficha').classList.add('abierta');
   const m = marcado !== undefined && $('prob-' + marcado);
   if (m) m.scrollIntoView({block: 'nearest'});
@@ -399,43 +401,39 @@ const AL_DIA = {plan: null, elegidos: {}, hechos: [], activo: false, parar: fals
 const clavePaso = x => x.tarea + ' ' + JSON.stringify(x.parametros);
 function abrirAlDia() {
   $('aldia').classList.add('abierta');
-  $('aldia').innerHTML = '<p class="nota">Preparando el plan…</p>';
+  $('aldia').innerHTML = '<p class="nota">' + t('Preparando el plan…') + '</p>';
   api('plan_al_dia').then(plan => { AL_DIA.plan = plan; pintarAlDia(); });
 }
-function pararAlDia(boton) { AL_DIA.parar = true; boton.disabled = true; boton.textContent = 'parará tras este paso'; }
+function pararAlDia(boton) { AL_DIA.parar = true; boton.disabled = true; boton.textContent = t('parará tras este paso'); }
 function pintarAlDia(mensaje) {
   const plan = AL_DIA.plan, hechos = new Set(AL_DIA.hechos.map(h => h.clave));
   const pendientes = plan.pasos.filter(x => !hechos.has(clavePaso(x)));
   pendientes.forEach(x => { const k = clavePaso(x); if (!(k in AL_DIA.elegidos)) AL_DIA.elegidos[k] = !x.llm; });
   const li = (x, clase, marca) => `<li class="${clase}"><span class="que">${marca} ${esc(x.titulo)}</span>
-      ${x.llm ? '<span class="llm" title="Usa un modelo de lenguaje: tarda y lo que genere habrá que revisarlo">LLM</span>' : ''}
+      ${x.llm ? `<span class="llm" title="${esc(t('Usa un modelo de lenguaje: tarda y lo que genere habrá que revisarlo'))}">LLM</span>` : ''}
       <span class="nota">(${esc(x.duracion)})</span><span class="por">${esc(x.nombre_pieza)}: ${esc(x.problema)}</span></li>`;
   const estadoHecho = h => h.codigo === 0 ? ['hecho', '✓'] : h.codigo === null ? ['en-marcha', '⏳'] : ['fallo', '✗'];
   $('aldia').innerHTML = `<button class="sec cerrar" style="float:right" onclick="cerrarAlDia()" ${AL_DIA.activo ? 'disabled' : ''}>✕</button>
-    <h3>${AL_DIA.bienvenida ? 'Tu códice nuevo' : 'Poner al día'}</h3>
-    ${AL_DIA.bienvenida ? `<p>Ya está creado. Ahora se prepara lo que se deriva solo de lo que has escrito (el índice de la ayuda, las
-      citas, el mapa, las salidas del código…), para que empiece al día. Tarda unos minutos la primera vez; puedes ir mirando el
-      panel mientras tanto. Después, mira la página <a href="/configuracion">Configuración</a>: ahí están los datos del códice.</p>` : ''}
-    <p class="nota">Las tareas que arreglan lo desfasado, en el orden de la cadena (primero lo que necesitan las demás). Lo que usa un
-    modelo de lenguaje va sin marcar: tarda y lo que genere habrá que revisarlo. Tras cada paso se vuelve a mirar el estado, por si
-    algo más ha quedado desfasado.</p>
+    <h3>${AL_DIA.bienvenida ? t('Tu códice nuevo') : t('Poner al día')}</h3>
+    ${AL_DIA.bienvenida ? '<p>' + t('Ya está creado. Ahora se prepara lo que se deriva solo de lo que has escrito (el índice de la ayuda, las citas, el mapa, las salidas del código…), para que empiece al día. Tarda unos minutos la primera vez; puedes ir mirando el panel mientras tanto. Después, mira la página <a href="/configuracion">Configuración</a>: ahí están los datos del códice.') + '</p>' : ''}
+    <p class="nota">${t('Las tareas que arreglan lo desfasado, en el orden de la cadena (primero lo que necesitan las demás). Lo que usa un modelo de lenguaje va sin marcar: tarda y lo que genere habrá que revisarlo. Tras cada paso se vuelve a mirar el estado, por si algo más ha quedado desfasado.')}</p>
     ${AL_DIA.hechos.length ? '<ol>' + AL_DIA.hechos.map(h => li(h.paso, ...estadoHecho(h))).join('') + '</ol>' : ''}
     ${pendientes.length ? '<ol>' + pendientes.map(x => li(x, '', `<input type="checkbox" data-k="${esc(clavePaso(x))}" ${AL_DIA.elegidos[clavePaso(x)] ? 'checked' : ''} ${AL_DIA.activo ? 'disabled' : ''}>`)).join('') + '</ol>'
-      : `<p><span class="est aldia">nada que rehacer${(plan.a_mano || []).length ? ' automáticamente' : ''}</span></p>`}
-    ${(plan.a_mano || []).length ? `<p class="nota">No se hace solo (necesita que decidas tú):</p><ul class="nota">${plan.a_mano.map(m =>
-        `<li><b>${esc(m.nombre_pieza)}</b>: ${esc(m.problema)}${m.enlace ? ` · <a href="${esc(m.enlace)}">${esc(m.rotulo || 'Ir →')}</a>` : ''}</li>`).join('')}</ul>` : ''}
-    ${plan.para_el_autor ? `<p class="nota">Además, ${plan.para_el_autor} cosas esperan tu revisión (no se pueden hacer solas): <a href="/revisiones">revísalas en la bandeja →</a></p>` : ''}
+      : `<p><span class="est aldia">${(plan.a_mano || []).length ? t('nada que rehacer automáticamente') : t('nada que rehacer')}</span></p>`}
+    ${(plan.a_mano || []).length ? `<p class="nota">${t('No se hace solo (necesita que decidas tú):')}</p><ul class="nota">${plan.a_mano.map(m =>
+        `<li><b>${esc(m.nombre_pieza)}</b>: ${esc(m.problema)}${m.enlace ? ` · <a href="${esc(m.enlace)}">${esc(m.rotulo || t('Ir →'))}</a>` : ''}</li>`).join('')}</ul>` : ''}
+    ${plan.para_el_autor ? `<p class="nota">${t('Además, {n} cosas esperan tu revisión (no se pueden hacer solas): <a href="/revisiones">revísalas en la bandeja →</a>', {n: plan.para_el_autor})}</p>` : ''}
     ${mensaje ? `<p><b>${esc(mensaje)}</b></p>` : ''}
     <div class="botones">
-      ${AL_DIA.activo ? '<button class="sec" onclick="pararAlDia(this)">■ Parar tras este paso</button>'
-        : `<button onclick="empezarAlDia()" ${pendientes.some(x => AL_DIA.elegidos[clavePaso(x)]) ? '' : 'disabled'}>▶ Empezar</button>`}
+      ${AL_DIA.activo ? `<button class="sec" onclick="pararAlDia(this)">${t('■ Parar tras este paso')}</button>`
+        : `<button onclick="empezarAlDia()" ${pendientes.some(x => AL_DIA.elegidos[clavePaso(x)]) ? '' : 'disabled'}>${t('▶ Empezar')}</button>`}
     </div>`;
   $('aldia').querySelectorAll('input[data-k]').forEach(c => c.onchange = () => { AL_DIA.elegidos[c.dataset.k] = c.checked; pintarAlDia(); });
 }
 function cerrarAlDia() { $('aldia').classList.remove('abierta'); AL_DIA.hechos = []; }
 function empezarAlDia() { AL_DIA.activo = true; AL_DIA.parar = false; siguientePaso(); }
 function siguientePaso() {
-  if (AL_DIA.parar || AL_DIA.hechos.length >= 20) { AL_DIA.activo = false; pintarAlDia(AL_DIA.parar ? 'Parado.' : 'Parado: demasiados pasos seguidos.'); return; }
+  if (AL_DIA.parar || AL_DIA.hechos.length >= 20) { AL_DIA.activo = false; pintarAlDia(AL_DIA.parar ? t('Parado.') : t('Parado: demasiados pasos seguidos.')); return; }
   api('plan_al_dia').then(plan => {                  // (el plan, de nuevo: puede haber cambiado con el paso anterior)
     AL_DIA.plan = plan;
     const hechos = new Set(AL_DIA.hechos.map(h => h.clave));
@@ -443,13 +441,14 @@ function siguientePaso() {
     if (!x) {
       AL_DIA.activo = false;
       const fallos = AL_DIA.hechos.filter(h => h.codigo !== 0).length;
-      const final = fallos ? `Hecho, salvo ${fallos} paso${fallos > 1 ? 's' : ''} que ha${fallos > 1 ? 'n' : ''} fallado (✗): su salida, ` +
-                             'en la consola de abajo; el resto del códice funciona sin ellos.' : 'Hecho: no queda nada marcado por rehacer.';
+      const final = fallos ? tn(fallos, 'Hecho, salvo {n} paso que ha fallado (✗): su salida, en la consola de abajo; el resto del códice funciona sin ellos.',
+                                'Hecho, salvo {n} pasos que han fallado (✗): su salida, en la consola de abajo; el resto del códice funciona sin ellos.')
+                           : t('Hecho: no queda nada marcado por rehacer.');
       pintarAlDia(final);
       // (un códice nuevo: lo que se ha preparado, en su primera VERSIÓN guardada, para que empiece sin nada pendiente)
       if (AL_DIA.bienvenida)
         api('version', {mensaje: 'Libro nuevo, puesto al día'})
-          .then(r => pintarAlDia(final + (r.error ? '' : ' Guardado como la primera versión del códice.')))
+          .then(r => pintarAlDia(final + (r.error ? '' : ' ' + t('Guardado como la primera versión del códice.'))))
           .then(() => cargar && cargar());
       return;
     }
@@ -460,11 +459,11 @@ function siguientePaso() {
       h.codigo = codigo;
       // (en la primera puesta al día de un códice nuevo, un paso que falla —p. ej. el mapa con anclas, sin Node ni Chrome—
       // no detiene los demás: al final se dice cuáles han fallado)
-      if (codigo !== 0 && !AL_DIA.seguir) { AL_DIA.activo = false; pintarAlDia('El paso ha fallado: mira la consola de abajo.'); return; }
+      if (codigo !== 0 && !AL_DIA.seguir) { AL_DIA.activo = false; pintarAlDia(t('El paso ha fallado: mira la consola de abajo.')); return; }
       siguientePaso();
     };
     api('ejecutar', {id: x.tarea, parametros: x.parametros}).then(r => {
-      if (r.error) { alTerminar = null; h.codigo = -1; AL_DIA.activo = false; pintarAlDia('No se ha podido lanzar: ' + r.error); return; }
+      if (r.error) { alTerminar = null; h.codigo = -1; AL_DIA.activo = false; pintarAlDia(t('No se ha podido lanzar: {error}', {error: r.error})); return; }
       desde = 0; $('salida').textContent = ''; seguir();
     });
   });
@@ -476,7 +475,7 @@ if (new URLSearchParams(location.search).has('primera')) {
   history.replaceState(null, '', location.pathname);
   AL_DIA.seguir = true; AL_DIA.bienvenida = true;
   $('aldia').classList.add('abierta');
-  $('aldia').innerHTML = '<p class="nota">Preparando tu códice nuevo…</p>';
+  $('aldia').innerHTML = '<p class="nota">' + t('Preparando tu códice nuevo…') + '</p>';
   api('plan_al_dia').then(plan => { AL_DIA.plan = plan; pintarAlDia(); empezarAlDia(); });
 }
 
@@ -488,10 +487,10 @@ function guia(n) {
   if (n < 0 || n >= GUIA.length) { $('guia').classList.remove('abierta'); realzar(elegida); return; }
   const g = GUIA[n];
   $('guia').innerHTML = `<h4>${esc(g.t)}</h4><p>${esc(g.x)}</p><div class="pasos">
-    <button onclick="guia(${n - 1})" ${n === 0 ? 'disabled' : ''}>← Anterior</button>
-    <button onclick="guia(${n + 1})">${n === GUIA.length - 1 ? 'Terminar' : 'Siguiente →'}</button>
-    <button onclick="guia(-1)" style="background:transparent;color:#fff;border-color:#fff">Cerrar</button>
-    <span class="cuenta">${n + 1} de ${GUIA.length}</span></div>`;
+    <button onclick="guia(${n - 1})" ${n === 0 ? 'disabled' : ''}>${t('← Anterior')}</button>
+    <button onclick="guia(${n + 1})">${n === GUIA.length - 1 ? t('Terminar') : t('Siguiente →')}</button>
+    <button onclick="guia(-1)" style="background:transparent;color:#fff;border-color:#fff">${t('Cerrar')}</button>
+    <span class="cuenta">${t('{i} de {n}', {i: n + 1, n: GUIA.length})}</span></div>`;
   $('guia').classList.add('abierta');
   // realzar: una capa entera o la cadena de una pieza
   if (!g.ver) realzar(null);
@@ -541,39 +540,37 @@ function primerosPasos() {
     if (r.bienvenida || pedida) {
       const ico = id => window.iconoPanel ? window.iconoPanel(id) : '';     // (los de la barra: nav.js)
       caja.innerHTML = `<div class="primeros completa">
-        <div class="primeros-cab"><b>${r.bienvenida ? 'Empieza tu códice' : 'Primeros pasos'}</b>
-          <span class="nota">${r.hechos} de ${r.total} · se marcan solos al hacerlos</span>
-          <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">El tutorial completo ↗</a>
-          ${r.bienvenida ? '' : '<button class="sec mini-x" id="ocultar-primeros" title="Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)">✕</button>'}</div>
-        ${r.bienvenida ? `<p>Tu códice tiene, de momento, solo los capítulos de ejemplo. Estos pasos lo llevan de aquí a publicado;
-          esta guía se queda aquí hasta que escribas el primer capítulo tuyo (luego se puede ocultar).</p>` : ''}
+        <div class="primeros-cab"><b>${r.bienvenida ? t('Empieza tu códice') : t('Primeros pasos')}</b>
+          <span class="nota">${t('{hechos} de {total} · se marcan solos al hacerlos', {hechos: r.hechos, total: r.total})}</span>
+          <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">${t('El tutorial completo ↗')}</a>
+          ${r.bienvenida ? '' : `<button class="sec mini-x" id="ocultar-primeros" title="${esc(t('Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)'))}">✕</button>`}</div>
+        ${r.bienvenida ? '<p>' + t('Tu códice tiene, de momento, solo los capítulos de ejemplo. Estos pasos lo llevan de aquí a publicado; esta guía se queda aquí hasta que escribas el primer capítulo tuyo (luego se puede ocultar).') + '</p>' : ''}
         <ol class="pasos-completos">${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
           <span class="marca">${p.hecho ? '✓' : i + 1}</span>
           <div><b>${esc(p.titulo)}</b> <span class="que">${esc(p.que)}</span> <a href="${esc(p.enlace)}">${esc(p.rotulo)}</a></div></li>`).join('')}</ol>
-        ${r.muestrario ? `<p class="muestra"><b>¿Qué puede llevar un capítulo?</b> Todo, con un ejemplo de cada cosa y cómo se escribe,
-          en el capítulo de muestra: <a href="/libro/Temas/${esc(r.muestrario)}/index.html" target="_blank">verlo ↗</a> ·
-          <a href="/escribir?capitulo=${encodeURIComponent(r.muestrario)}">abrirlo para ver su texto</a>.</p>` : ''}
-        <details class="zonas"><summary>Cómo está organizado el panel</summary><dl>
-          <dt>${ico('estado')}Estado</dt><dd>esta página: qué está al día y qué no, y «Poner al día».</dd>
-          <dt>${ico('contenido')}Contenido</dt><dd>las partes y los capítulos, en orden; el ✎ de cada uno lo abre para escribir.</dd>
-          <dt>${ico('revisiones')}Revisiones</dt><dd>lo que espera tu revisión (lo que propone un modelo de lenguaje no se publica sin ella).</dd>
-          <dt>${ico('cursos')}Cursos</dt><dd>las asignaturas que usan el códice, cada una un itinerario por él.</dd>
-          <dt>${ico('publicar')}Publicar</dt><dd>guardar versiones, conectar con GitHub y poner el códice en internet.</dd>
-          <dt>${ico('configuracion')}Configuración</dt><dd>título, autor, licencias, aspecto… (libro.toml).</dd>
-          <dt>${ico('herramientas')}Herramientas</dt><dd>las tareas sueltas y los registros: itinerarios, autoevaluación, referencias, imágenes.</dd>
-          <dt>${ico('ayuda')}Ayuda</dt><dd>esta guía, la presentación del sistema, el tutorial.</dd>
-          <dt>${ico('ver')}Ver ●</dt><dd>el códice como lo verá el lector, con su servidor (los bloques de código se ejecutan).</dd></dl></details></div>`;
+        ${r.muestrario ? '<p class="muestra">' + t('<b>¿Qué puede llevar un capítulo?</b> Todo, con un ejemplo de cada cosa y cómo se escribe, en el capítulo de muestra: <a href="{ver}" target="_blank">verlo ↗</a> · <a href="{abrir}">abrirlo para ver su texto</a>.',
+          {ver: `/libro/Temas/${esc(r.muestrario)}/index.html`, abrir: `/escribir?capitulo=${encodeURIComponent(r.muestrario)}`}) + '</p>' : ''}
+        <details class="zonas"><summary>${t('Cómo está organizado el panel')}</summary><dl>
+          <dt>${ico('estado')}${t('Estado')}</dt><dd>${t('esta página: qué está al día y qué no, y «Poner al día».')}</dd>
+          <dt>${ico('contenido')}${t('Contenido')}</dt><dd>${t('las partes y los capítulos, en orden; el ✎ de cada uno lo abre para escribir.')}</dd>
+          <dt>${ico('revisiones')}${t('Revisiones')}</dt><dd>${t('lo que espera tu revisión (lo que propone un modelo de lenguaje no se publica sin ella).')}</dd>
+          <dt>${ico('cursos')}${t('Cursos')}</dt><dd>${t('las asignaturas que usan el códice, cada una un itinerario por él.')}</dd>
+          <dt>${ico('publicar')}${t('Publicar')}</dt><dd>${t('guardar versiones, conectar con GitHub y poner el códice en internet.')}</dd>
+          <dt>${ico('configuracion')}${t('Configuración')}</dt><dd>${t('título, autor, licencias, aspecto… (libro.toml).')}</dd>
+          <dt>${ico('herramientas')}${t('Herramientas')}</dt><dd>${t('las tareas sueltas y los registros: itinerarios, autoevaluación, referencias, imágenes.')}</dd>
+          <dt>${ico('ayuda')}${t('Ayuda')}</dt><dd>${t('esta guía, la presentación del sistema, el tutorial.')}</dd>
+          <dt>${ico('ver')}${t('Ver ●')}</dt><dd>${t('el códice como lo verá el lector, con su servidor (los bloques de código se ejecutan).')}</dd></dl></details></div>`;
       const x = $('ocultar-primeros');
       if (x) x.onclick = () => { try { localStorage.setItem(clave, '1'); } catch (e) {} caja.style.display = 'none'; };
       return;
     }
     caja.innerHTML = `<div class="primeros">
-      <div class="primeros-cab"><b>Primeros pasos</b> <span class="nota">${r.hechos} de ${r.total} · se marcan solos al hacerlos</span>
-        <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">El tutorial completo ↗</a>
-        <button class="sec mini-x" id="ocultar-primeros" title="Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)">✕</button></div>
+      <div class="primeros-cab"><b>${t('Primeros pasos')}</b> <span class="nota">${t('{hechos} de {total} · se marcan solos al hacerlos', {hechos: r.hechos, total: r.total})}</span>
+        <a class="nota" href="/libro/herramientas/tutorial/index.html" target="_blank">${t('El tutorial completo ↗')}</a>
+        <button class="sec mini-x" id="ocultar-primeros" title="${esc(t('Ocultar (vuelve a salir con «Ayuda» → «Primeros pasos»)'))}">✕</button></div>
       <ol>${r.pasos.map((p, i) => `<li class="${p.hecho ? 'hecho' : p === siguiente ? 'siguiente' : ''}">
         <span class="marca">${p.hecho ? '✓' : i + 1}</span><a href="${esc(p.enlace)}">${esc(p.titulo)}</a></li>`).join('')}</ol>
-      <div class="ahora"><b>Ahora:</b> ${esc(siguiente.que)} <a href="${esc(siguiente.enlace)}">${esc(siguiente.rotulo)}</a></div></div>`;
+      <div class="ahora"><b>${t('Ahora:')}</b> ${esc(siguiente.que)} <a href="${esc(siguiente.enlace)}">${esc(siguiente.rotulo)}</a></div></div>`;
     $('ocultar-primeros').onclick = () => {
       try { localStorage.setItem(clave, '1'); } catch (e) {}
       caja.style.display = 'none';
@@ -588,18 +585,18 @@ function migracionOPrimeros() {
     const p = m.pasos[m.actual] || m.pasos[m.pasos.length - 1];
     const caja = $('primeros');
     caja.style.display = '';
-    caja.innerHTML = `<div class="primeros"><div class="primeros-cab"><b>Migración desde LaTeX</b>
-      <span class="nota">${m.hechos} de ${m.total} pasos hechos</span></div>
+    caja.innerHTML = `<div class="primeros"><div class="primeros-cab"><b>${t('Migración desde LaTeX')}</b>
+      <span class="nota">${t('{hechos} de {total} pasos hechos', {hechos: m.hechos, total: m.total})}</span></div>
       <ol>${m.pasos.map((x, i) => `<li class="${x.hecho ? 'hecho' : x === p ? 'siguiente' : ''}"><span class="marca">${x.hecho ? '✓' : i}</span>
         <a href="/migracion#p-${esc(x.id)}">${esc(x.titulo)}</a></li>`).join('')}</ol>
-      <div class="ahora">Ahora: <a href="/migracion#p-${esc(p.id)}"><b>${esc(p.titulo)}</b> →</a></div></div>`;
+      <div class="ahora">${t('Ahora:')} <a href="/migracion#p-${esc(p.id)}"><b>${esc(p.titulo)}</b> →</a></div></div>`;
   }).catch(primerosPasos);
 }
 migracionOPrimeros();
 
 function cargar() {
   return Promise.all([api('piezas_estado'), api('tareas')]).then(([r, tareas]) => {
-    if (r.error) { $('ahora').textContent = 'error: ' + r.error; return; }
+    if (r.error) { $('ahora').textContent = t('error: {error}', {error: r.error}); return; }
     P = r.piezas; E = r;
     TAREAS = {}; tareas.forEach(t => { TAREAS[t.id] = t; });
     porId = {}; hijos = {};
@@ -607,7 +604,7 @@ function cargar() {
     P.piezas.forEach(p => p.depende_de.forEach(d => (hijos[d] = hijos[d] || []).push(p.id)));
     estados = {};
     P.piezas.forEach(p => {
-      const x = r.estados[p.id] || {estado: 'error', detalle: 'sin estado', problemas: [], posibles: []};
+      const x = r.estados[p.id] || {estado: 'error', detalle: t('sin estado'), problemas: [], posibles: []};
       estados[p.id] = [x.estado, x.detalle, x.problemas.map(q => Object.assign({pieza: p.id}, q)), x.posibles];
     });
     // Todos los problemas del códice, en el orden del esquema (capa a capa, pieza a pieza), para recorrerlos
@@ -616,7 +613,7 @@ function cargar() {
       estados[p.id][2].forEach((x, i) => PROBLEMAS.push({pieza: p.id, indice: i, texto: x.texto, estado: x.estado}))));
     if (navActual >= PROBLEMAS.length) navActual = -1;
     pintarNavegador();
-    $('ahora').textContent = 'comprobado ' + E.ahora;
+    $('ahora').textContent = t('comprobado {fecha}', {fecha: E.ahora});
     pintar();
     if (elegida) abrirFicha(elegida);
   });

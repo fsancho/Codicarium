@@ -26,6 +26,10 @@ Sale con código 1 si hay errores.
 =#
 
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml: las carpetas del código
+# (lo que se dice al AUTOR, en su idioma: ta de Julia/Servidor/src/idioma.jl, sin dependencias, como configuracion.jl)
+@isdefined(Idioma) || include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "idioma.jl"))
+using .Idioma: ta, tna
+Idioma.cargar_autor!(normpath(joinpath(@__DIR__, "..", "..")))
 const CARPETA_LIBRERIAS = isempty(ARGS) ? carpeta_codigo(normpath(joinpath(@__DIR__, "..", ".."))) : ARGS[1]   # (otra carpeta: para probarlo)
 
 # ---------------------------------------------------------------- lectura de una librería
@@ -144,7 +148,7 @@ for f in sueltas, (n, l) in merge(D[f].tipos, D[f].constantes)
     push!(get!(tipos, n, String[]), lugar(f, l))
 end
 for (n, ls) in sort(collect(tipos))
-    length(ls) > 1 && push!(errores, "tipo o constante «$n» definido en varias librerías: " * join(ls, ", "))
+    length(ls) > 1 && push!(errores, ta("tipo o constante «{nombre}» definido en varias librerías: {lugares}"; nombre = n, lugares = join(ls, ", ")))
 end
 funciones = Dict{String, Vector{Tuple{String, String, Int}}}()
 for f in sueltas, (n, firma, l) in D[f].metodos
@@ -152,8 +156,8 @@ for f in sueltas, (n, firma, l) in D[f].metodos
 end
 for (n, ls) in sort(collect(tipos)), (g, _, l) in get(funciones, n, [])
     # (los constructores de un tipo en su propio fichero son normales; en otro fichero, solo si es el mismo tipo)
-    any(x -> startswith(x, g * ":"), ls) || push!(errores, "«$n» es un tipo o constante en " * join(ls, ", ") *
-                                                         " y una función en " * lugar(g, l))
+    any(x -> startswith(x, g * ":"), ls) || push!(errores, ta("«{nombre}» es un tipo o constante en {lugares} y una función en {lugar}";
+                                                              nombre = n, lugares = join(ls, ", "), lugar = lugar(g, l)))
 end
 
 # Métodos con la misma firma en dos librerías distintas
@@ -168,7 +172,7 @@ for (n, ms) in sort(collect(funciones))
     choque = false
     for (firma, ls) in sort(collect(por_firma))
         if length(unique(first.(split.(ls, ":")))) > 1
-            push!(errores, "método $n($firma) con la misma firma en: " * join(ls, ", "))
+            push!(errores, ta("método {nombre}({firma}) con la misma firma en: {lugares}"; nombre = n, firma = firma, lugares = join(ls, ", ")))
             choque = true
         end
     end
@@ -185,8 +189,8 @@ end
 for f in ficheros
     modulo_de[f] === nothing && continue
     for n in sort(collect(D[f].exporta))
-        haskey(nombres_sueltos, n) && push!(avisos, "el módulo $(modulo_de[f]) ($f) exporta «$n», que también define " *
-                                                    join(unique(nombres_sueltos[n]), ", "))
+        haskey(nombres_sueltos, n) && push!(avisos, ta("el módulo {modulo} ({fichero}) exporta «{nombre}», que también define {librerias}";
+                                                       modulo = modulo_de[f], fichero = f, nombre = n, librerias = join(unique(nombres_sueltos[n]), ", ")))
     end
 end
 # Dos módulos que exportan nombres iguales: no chocan mientras no se carguen los dos en la misma sesión (p. ej. las
@@ -198,19 +202,19 @@ end
 mods = sort(collect(keys(exportados)))
 for (i, a) in enumerate(mods), b in mods[i+1:end]
     comunes = sort(collect(intersect(exportados[a], exportados[b])))
-    isempty(comunes) || push!(avisos, "los módulos $a y $b exportan $(length(comunes)) nombres iguales (" *
-                                      join(first(comunes, 6), ", ") * (length(comunes) > 6 ? "…" : "") *
-                                      "): no se pueden cargar los dos en la misma sesión")
+    isempty(comunes) || push!(avisos, ta("los módulos {a} y {b} exportan {n} nombres iguales ({nombres}): no se pueden cargar los dos en la misma sesión";
+                                         a = a, b = b, n = length(comunes),
+                                         nombres = join(first(comunes, 6), ", ") * (length(comunes) > 6 ? "…" : "")))
 end
 
 # ---------------------------------------------------------------- informe
-println("Librerías: ", length(ficheros), " (", length(sueltas), " sin módulo; módulos: ",
-        join(sort(unique(filter(!isnothing, collect(values(modulo_de))))), ", "), ")\n")
-println("ERRORES (", length(errores), ")")
+println(ta("Librerías: {n} ({sueltas} sin módulo; módulos: {modulos})"; n = length(ficheros), sueltas = length(sueltas),
+           modulos = join(sort(unique(filter(!isnothing, collect(values(modulo_de))))), ", ")), "\n")
+println(ta("ERRORES ({n})"; n = length(errores)))
 foreach(e -> println("  ", e), errores)
-println("\nAVISOS (", length(avisos), ")")
+println("\n", ta("AVISOS ({n})"; n = length(avisos)))
 foreach(a -> println("  ", a), avisos)
-println("\nFunciones que comparten nombre entre librerías con métodos distintos (no es un choque: multiple dispatch) (",
-        length(compartidas), ")")
+println("\n", ta("Funciones que comparten nombre entre librerías con métodos distintos (no es un choque: multiple dispatch) ({n})";
+                 n = length(compartidas)))
 foreach(c -> println("  ", c), compartidas)
 exit(isempty(errores) ? 0 : 1)

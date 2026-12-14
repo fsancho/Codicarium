@@ -31,7 +31,7 @@ function ficheros_sistema(raiz)
     salida = IOBuffer()
     p = run(pipeline(Cmd(`git -C $raiz ls-files -z --cached --others --exclude-standard`; ignorestatus = true);
                      stdout = salida, stderr = devnull))
-    p.exitcode == 0 || throw(ErrorLibro("No se puede leer la lista de ficheros de git: el sistema se copia desde un repositorio."))
+    p.exitcode == 0 || throw(ErrorLibro(ta("No se puede leer la lista de ficheros de git: el sistema se copia desde un repositorio.")))
     en_git = [String(x) for x in split(String(take!(salida)), '\0') if !isempty(x)]
     return sort([f for f in en_git if casa_algun_comodin(f, s["incluir"]) && !casa_algun_comodin(f, get(s, "excluir", String[])) &&
                  isfile(joinpath(raiz, f))])

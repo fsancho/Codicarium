@@ -41,7 +41,7 @@ function leer(raiz = RAIZ_SISTEMA)
         try
             push!(cursos, leer_json(f))
         catch e
-            push!(cursos, objeto("id" => c, "error" => "curso.json no es un JSON válido: $(sprint(showerror, e))"))
+            push!(cursos, objeto("id" => c, "error" => ta("curso.json no es un JSON válido: {error}"; error = sprint(showerror, e))))
         end
     end
     libro = leer_o(raiz, "libro.json", Objeto())
@@ -87,8 +87,8 @@ end
 
 function texto(v, campo; obligatorio = true)
     v = String(strip(texto_python(v === nothing ? "" : v)))
-    obligatorio && isempty(v) && throw(ErrorCurso("falta «$campo»"))
-    occursin('\n', v) && campo != "descripcion" && throw(ErrorCurso("«$campo»: sin saltos de línea"))
+    obligatorio && isempty(v) && throw(ErrorCurso(ta("falta «{campo}»"; campo = campo)))
+    occursin('\n', v) && campo != "descripcion" && throw(ErrorCurso(ta("«{campo}»: sin saltos de línea"; campo = campo)))
     return v
 end
 
@@ -98,9 +98,9 @@ function validar(raiz, c)
     ids_unidades = Set(u["id"] for u in d["unidades"])
     ids_catalogo = Set(i["id"] for i in d["catalogo"])
     id = texto(get(c, "id", nothing), "id")
-    occursin(r"^[a-z0-9][a-z0-9-]*$", id) || throw(ErrorCurso("id no válido (minúsculas, cifras y guiones)"))
+    occursin(r"^[a-z0-9][a-z0-9-]*$", id) || throw(ErrorCurso(ta("id no válido (minúsculas, cifras y guiones)")))
     isfile(joinpath(raiz, "Cursos", id, "curso.json")) ||
-        throw(ErrorCurso("no existe Cursos/$id/curso.json: un curso nuevo se crea con «Crear un curso nuevo»"))
+        throw(ErrorCurso(ta("no existe Cursos/{id}/curso.json: un curso nuevo se crea con «Crear un curso nuevo»"; id = id)))
     limpio = objeto("id" => id)
     for campo in ("titulo", "corto", "titulacion", "institucion", "periodo")
         limpio[campo] = texto(get(c, campo, nothing), campo)
@@ -111,18 +111,18 @@ function validar(raiz, c)
     limpio["profesores"] = [texto(p, "profesores") for p in profesores if !isempty(strip(texto_python(p)))]
     anterior = verdadero(get(c, "anterior", nothing)) ? c["anterior"] : Objeto()
     if verdadero(get(anterior, "url", nothing)) || verdadero(get(anterior, "texto", nothing))
-        url = texto(get(anterior, "url", nothing), "anterior (dirección)")
-        occursin(r"^https?://\S+$", url) || throw(ErrorCurso("«anterior»: la dirección debe empezar por http:// o https://"))
-        limpio["anterior"] = objeto("texto" => texto(get(anterior, "texto", nothing), "anterior (texto)"), "url" => url)
+        url = texto(get(anterior, "url", nothing), ta("anterior (dirección)"))
+        occursin(r"^https?://\S+$", url) || throw(ErrorCurso(ta("«anterior»: la dirección debe empezar por http:// o https://")))
+        limpio["anterior"] = objeto("texto" => texto(get(anterior, "texto", nothing), ta("anterior (texto)")), "url" => url)
     end
     limpio["descripcion"] = texto(get(c, "descripcion", nothing), "descripcion"; obligatorio = false)
     grupos, vistas = Any[], Set{String}()
     for g in get(c, "itinerario", [])
-        tit = texto(get(g, "titulo", nothing), "título de un grupo del itinerario")
+        tit = texto(get(g, "titulo", nothing), ta("título de un grupo del itinerario"))
         unidades = String[]
         for u in get(g, "unidades", [])
-            u in ids_unidades || throw(ErrorCurso("la unidad «$u» no existe en el libro"))
-            u in vistas && throw(ErrorCurso("la unidad «$u» está dos veces en el itinerario"))
+            u in ids_unidades || throw(ErrorCurso(ta("la unidad «{unidad}» no existe en el libro"; unidad = u)))
+            u in vistas && throw(ErrorCurso(ta("la unidad «{unidad}» está dos veces en el itinerario"; unidad = u)))
             push!(vistas, u)
             push!(unidades, u)
         end
@@ -131,17 +131,17 @@ function validar(raiz, c)
         isempty(nota) || (grupo["nota"] = nota)
         push!(grupos, grupo)
     end
-    any(g -> !isempty(g["unidades"]), grupos) || throw(ErrorCurso("el itinerario no tiene ningún capítulo"))
+    any(g -> !isempty(g["unidades"]), grupos) || throw(ErrorCurso(ta("el itinerario no tiene ningún capítulo")))
     limpio["itinerario"] = grupos
     # Las secciones que quita (opcional): solo de unidades del itinerario y con anclas que existen; sin listas vacías
     sin = get(c, "sin", nothing)
     if sin !== nothing
-        sin isa AbstractDict || throw(ErrorCurso("«sin» tiene que ser un objeto {unidad: [anclas]}"))
+        sin isa AbstractDict || throw(ErrorCurso(ta("«sin» tiene que ser un objeto {unidad: [anclas]}")))
         limpio_sin = Objeto()
         for (u, anclas) in sin
-            anclas isa AbstractVector || throw(ErrorCurso("«sin» de «$u» tiene que ser una lista de anclas"))
+            anclas isa AbstractVector || throw(ErrorCurso(ta("«sin» de «{unidad}» tiene que ser una lista de anclas"; unidad = u)))
             isempty(anclas) && continue
-            u in vistas || throw(ErrorCurso("«sin» quita secciones de «$u», que no está en el itinerario"))
+            u in vistas || throw(ErrorCurso(ta("«sin» quita secciones de «{unidad}», que no está en el itinerario"; unidad = u)))
             limpio_sin[u] = unique(String[texto(a, "sin") for a in anclas])
         end
         if !isempty(limpio_sin)
@@ -152,7 +152,7 @@ function validar(raiz, c)
     end
     its = collect(get(c, "itinerarios", []))
     for i in its
-        i in ids_catalogo || throw(ErrorCurso("el itinerario «$i» no está en el catálogo del mapa"))
+        i in ids_catalogo || throw(ErrorCurso(ta("el itinerario «{itinerario}» no está en el catálogo del mapa"; itinerario = i)))
     end
     limpio["itinerarios"] = its
     return limpio

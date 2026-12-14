@@ -33,7 +33,7 @@ include(joinpath(@__DIR__, "reemplazar.jl"))
 #  un curso nuevos—, en su idioma. En la herramienta: using Main.Comun.Idioma: t, tn; e Idioma.cargar!(raiz) antes)
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "idioma.jl"))
 
-export RAIZ_SISTEMA, configuracion_libro, dato, carpeta_codigo, lenguajes_codigo, carpeta_relativa, incluidos, ficheros_julia,
+export RAIZ_SISTEMA, ta, tna, ta_luego, ta_dato, instrucciones_modelo, configuracion_libro, dato, carpeta_codigo, lenguajes_codigo, carpeta_relativa, incluidos, ficheros_julia,
        bloques_de_pagina, lenguaje_normalizado,
        ruta_libreria, leer_json, json_texto, leer_texto, escribir_texto, casa_comodin, casa_algun_comodin,
        ruta_desde, desescapar_html, objeto, texto_python, verdadero, Objeto, copiar_con_fecha, recorrer, sustituir_con, FIN_TEXTO_PYTHON, lineas_python, codificar_url,
@@ -67,6 +67,16 @@ end
 
 "La raíz del libro en el que está este sistema (herramientas/comun/ → ../..), sin separador final (como en Python)."
 const RAIZ_SISTEMA = rstrip(normpath(joinpath(@__DIR__, "..", "..")), ['\\', '/'])
+
+# (ta y tna: los mensajes al AUTOR —el panel, las herramientas—, en SU idioma, que es una preferencia personal y no del
+#  códice: Julia/Servidor/src/idioma.jl; el catálogo, herramientas/idiomas/<código>.js. Se cargan aquí, una vez)
+using .Idioma: ta, tna, ta_luego, ta_dato
+Idioma.cargar_autor!(RAIZ_SISTEMA)
+
+# ── Las INSTRUCCIONES a los modelos que proponen algo para el códice (fase 2 de diseno/PLAN_IDIOMAS.md, paso 2.6) ──
+#    instrucciones_modelo(nombre, texto; raiz): en su fichero, sin dependencias fuera de Base y TOML, porque lo incluyen
+#    también, sueltas, las herramientas con modelos que corren en el entorno del CÓDICE y no cargan Comun
+include(joinpath(@__DIR__, "instrucciones_modelo.jl"))
 
 """
     carpeta_relativa(raiz, clave = "librerias") -> String

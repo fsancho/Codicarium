@@ -1,0 +1,11 @@
+{
+ "descripcion": "Proposed paths: goals (concepts) and their link to the path course (Mapa/curso.html#o=…). They are edited in the panel (page Paths).",
+ "itinerarios": [
+  {
+   "id": "media",
+   "titulo": "The minimum to compute a mean",
+   "descripcion": "The arithmetic mean and what it needs: the sum of the first numbers.",
+   "enlace": "o=segundo_capitulo.media"
+  }
+ ]
+}

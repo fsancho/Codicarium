@@ -94,14 +94,14 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
     for r in get(registro, "referencias", [])
         i = get(r, "id", "")
         if !occursin(RE_ID, i)
-            push!(errores, "id no válido: «$i» (minúsculas, cifras, _ y -; p. ej. sutton2018)")
+            push!(errores, ta("id no válido: «{id}» (minúsculas, cifras, _ y -; p. ej. sutton2018)"; id = i))
         elseif haskey(refs, i)
-            push!(errores, "id repetido: $i")
+            push!(errores, ta("id repetido: {id}"; id = i))
         end
-        get(r, "type", nothing) in TIPOS || push!(errores, "$i: tipo desconocido «$(texto_python(get(r, "type", nothing)))»")
-        verdadero(get(r, "title", nothing)) || push!(errores, "$i: sin título (si tiene DOI: verificar.jl --completar)")
-        verdadero(anio(r)) || push!(avisos, "$i: sin año")
-        get(r, "acceso", nothing) in ("abierto", "pago", nothing) || push!(errores, "$i: acceso debe ser «abierto» o «pago»")
+        get(r, "type", nothing) in TIPOS || push!(errores, ta("{id}: tipo desconocido «{tipo}»"; id = i, tipo = texto_python(get(r, "type", nothing))))
+        verdadero(get(r, "title", nothing)) || push!(errores, ta("{id}: sin título (si tiene DOI: verificar.jl --completar)"; id = i))
+        verdadero(anio(r)) || push!(avisos, ta("{id}: sin año"; id = i))
+        get(r, "acceso", nothing) in ("abierto", "pago", nothing) || push!(errores, ta("{id}: acceso debe ser «abierto» o «pago»"; id = i))
         refs[i] = r
     end
     uso, lecturas_de = Objeto(), Objeto()
@@ -112,7 +112,7 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         isempty(lecturas) || (lecturas_de[rel] = lecturas)
         for k in vcat(citadas, lecturas)
             if !haskey(refs, k)
-                push!(errores, "$rel: cita una referencia que no existe: $k")
+                push!(errores, ta("{pagina}: cita una referencia que no existe: {id}"; pagina = rel, id = k))
             else
                 lista = get!(uso, k, String[])
                 rel in lista || push!(lista, rel)
@@ -120,7 +120,7 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         end
     end
     for i in keys(refs)
-        haskey(uso, i) || push!(avisos, "$i: no la usa ninguna página")
+        haskey(uso, i) || push!(avisos, ta("{id}: no la usa ninguna página"; id = i))
     end
     ver = leer_verificacion(raiz)
     sin_revisar = [i for (i, r) in refs if !verdadero(get(r, "revisado", nothing))]
@@ -133,10 +133,11 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         "window.LIBRO_REFERENCIAS = " * json_texto(objeto("referencias" => publico, "uso" => uso, "lecturas" => lecturas_de)) * ";\n")
     Base.invokelatest(getfield(getfield(Main, :FuentesMapa), :principal), raiz; io)   # (fuentes_mapa.jl: se carga al final de este fichero)
     verificadas = count(i -> get(get(ver, i, Objeto()), "estado", nothing) == "coincide", keys(refs))
-    println(io, "Referencias: $(length(refs)) · usadas: $(length(uso)) · sin revisar: $(length(sin_revisar)) · verificadas automáticamente: $verificadas")
-    println(io, "\nAVISOS ($(length(avisos)))")
+    println(io, ta("Referencias: {n} · usadas: {usadas} · sin revisar: {sin_revisar} · verificadas automáticamente: {verificadas}";
+                   n = length(refs), usadas = length(uso), sin_revisar = length(sin_revisar), verificadas = verificadas))
+    println(io, "\n", ta("AVISOS ({n})"; n = length(avisos)))
     foreach(a -> println(io, "  ", a), avisos)
-    println(io, "\nERRORES ($(length(errores)))")
+    println(io, "\n", ta("ERRORES ({n})"; n = length(errores)))
     foreach(e -> println(io, "  ", e), errores)
     return errores
 end

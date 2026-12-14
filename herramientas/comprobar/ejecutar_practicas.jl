@@ -17,12 +17,17 @@ cuadernos de Pluto. Úsalo después de tocar una librería.
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml: las carpetas del código
 const LIMITE = 20 * 60                                   # segundos por fichero
+# (lo que se dice al AUTOR, en su idioma: ta de Julia/Servidor/src/idioma.jl, sin dependencias: corre en el entorno del
+#  códice, donde Comun puede no cargar)
+@isdefined(Idioma) || include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "idioma.jl"))
+using .Idioma: ta, tna
+Idioma.cargar_autor!(RAIZ)
 const ARGUMENTOS = let a = copy(ARGS), i = findfirst(==("--carpeta"), a)
     carpeta = nothing
     if i !== nothing
-        i < length(a) || error("--carpeta necesita la ruta de la carpeta (desde la raíz del libro)")
+        i < length(a) || error(ta("--carpeta necesita la ruta de la carpeta (desde la raíz del libro)"))
         carpeta = normpath(joinpath(RAIZ, a[i + 1]))
-        isdir(carpeta) || error("No existe la carpeta $(a[i + 1])")
+        isdir(carpeta) || error(ta("No existe la carpeta {carpeta}"; carpeta = a[i + 1]))
         deleteat!(a, i:i+1)
     end
     (; carpeta, filtro = isempty(a) ? "" : a[1])
@@ -40,7 +45,7 @@ for (raiz, dirs, fs) in walkdir(PRACTICAS)
     end
 end
 sort!(ficheros)
-println(length(ficheros), " prácticas (límite de ", LIMITE ÷ 60, " minutos cada una)\n")
+println(ta("{n} prácticas (límite de {minutos} minutos cada una)"; n = length(ficheros), minutos = LIMITE ÷ 60), "\n")
 
 resultados = []
 for (k, f) in enumerate(ficheros)
@@ -61,7 +66,7 @@ for (k, f) in enumerate(ficheros)
     segundos = round(Int, time() - t0)
     ok = !agotado && proceso.exitcode == 0
     estado = agotado ? "TIEMPO AGOTADO" : ok ? "bien" : "ERROR"
-    println(rpad(estado, 15), lpad(segundos, 5), " s")
+    println(rpad(agotado ? ta("TIEMPO AGOTADO") : ok ? ta("bien") : "ERROR", 15), lpad(segundos, 5), " s")
     if !ok
         lineas = readlines(log)
         i = findfirst(l -> occursin("ERROR", l), lineas)
@@ -73,6 +78,6 @@ for (k, f) in enumerate(ficheros)
 end
 
 malos = filter(r -> r[2] != "bien", resultados)
-println("\n", length(resultados) - length(malos), " de ", length(resultados), " prácticas bien",
-        isempty(malos) ? "." : "; con problemas: " * join(first.(malos), ", "))
+println("\n", ta("{bien} de {total} prácticas bien"; bien = length(resultados) - length(malos), total = length(resultados)),
+        isempty(malos) ? "." : ta("; con problemas: {practicas}"; practicas = join(first.(malos), ", ")))
 exit(isempty(malos) ? 0 : 1)

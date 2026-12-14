@@ -59,8 +59,9 @@ function estado(raiz = RAIZ_SISTEMA)
         TOML.parsefile(f)
     catch e
         e isa TOML.ParserError || rethrow()
-        throw(ErrorValidacion("$(nombre(f, raiz)) no es un TOML válido" *
-                              (hasproperty(e, :line) ? " (línea $(e.line))" : "") * ": corrígelo a mano"))
+        throw(ErrorValidacion(hasproperty(e, :line) ?
+                              ta("{fichero} no es un TOML válido (línea {linea}): corrígelo a mano"; fichero = nombre(f, raiz), linea = e.line) :
+                              ta("{fichero} no es un TOML válido: corrígelo a mano"; fichero = nombre(f, raiz))))
     end
     perfiles = Objeto()
     for (k, v) in d
@@ -69,7 +70,7 @@ function estado(raiz = RAIZ_SISTEMA)
         perfiles[k] = objeto("url" => texto_python(get(v, "url", "")), "modelo" => texto_python(get(v, "modelo", "")),
                              "modelo_embeddings" => texto_python(get(v, "modelo_embeddings", "")),
                              "tiempo_limite" => get(v, "tiempo_limite", ""),
-                             "clave" => isempty(clave) ? "sin definir" : "definida ($(length(clave)) caracteres)")
+                             "clave" => isempty(clave) ? ta("sin definir") : ta("definida ({n} caracteres)"; n = length(clave)))
     end
     return objeto("existe" => true, "fichero" => nombre(f, raiz), "perfil_activo" => get(d, "perfil", nothing),
                   "perfiles" => perfiles, "candidatos" => [nombre(x, raiz) for x in candidatos(raiz)], "entorno" => entorno)
@@ -80,24 +81,24 @@ cadena(v) = "\"" * replace(texto_python(v), "\\" => "\\\\", "\"" => "\\\"") * "\
 "Cambia (o crea) un perfil de llm.toml y devuelve el estado nuevo (sin la clave)."
 function guardar(raiz, orden)
     perfil = strip(texto_python(get(orden, "perfil", "")))
-    occursin(r"^[A-Za-z0-9_-]+$", perfil) || throw(ErrorValidacion("nombre de perfil no válido (letras, cifras, _ y -)"))
+    occursin(r"^[A-Za-z0-9_-]+$", perfil) || throw(ErrorValidacion(ta("nombre de perfil no válido (letras, cifras, _ y -)")))
     cambios = Pair{String, String}[]
     for k in ("url", "modelo", "modelo_embeddings")
         haskey(orden, k) || continue
         v = strip(texto_python(orden[k]))
-        (occursin('\n', v) || occursin('"', v)) && throw(ErrorValidacion("$k: valor no válido"))
-        k == "url" && !isempty(v) && !occursin(r"^https?://\S+$", v) && throw(ErrorValidacion("url: debe empezar por http:// o https://"))
+        (occursin('\n', v) || occursin('"', v)) && throw(ErrorValidacion(ta("{dato}: valor no válido"; dato = k)))
+        k == "url" && !isempty(v) && !occursin(r"^https?://\S+$", v) && throw(ErrorValidacion(ta("url: debe empezar por http:// o https://")))
         push!(cambios, k => cadena(v))
     end
     if !isempty(strip(texto_python(get(orden, "tiempo_limite", ""))))
         t = strip(texto_python(orden["tiempo_limite"]))
-        occursin(r"^\d{1,5}$", t) || throw(ErrorValidacion("tiempo_limite: un número de segundos"))
+        occursin(r"^\d{1,5}$", t) || throw(ErrorValidacion(ta("tiempo_limite: un número de segundos")))
         push!(cambios, "tiempo_limite" => t)
     end
     clave = get(orden, "clave", nothing)
     if verdadero(clave)                                           # (vacía = se deja la que haya)
         clave = strip(texto_python(clave))
-        (occursin('\n', clave) || occursin('"', clave) || length(clave) > 500) && throw(ErrorValidacion("clave: valor no válido"))
+        (occursin('\n', clave) || occursin('"', clave) || length(clave) > 500) && throw(ErrorValidacion(ta("{dato}: valor no válido"; dato = "clave")))
         push!(cambios, "clave" => cadena(clave))
     end
 
@@ -150,7 +151,7 @@ function guardar(raiz, orden)
     try
         TOML.parse(nuevo)
     catch
-        throw(ErrorValidacion("el resultado no sería un TOML válido: no se ha escrito nada"))   # (sin el texto: lleva la clave)
+        throw(ErrorValidacion(ta("el resultado no sería un TOML válido: no se ha escrito nada")))   # (sin el texto: lleva la clave)
     end
     mkpath(dirname(f))
     write(f, nuevo)

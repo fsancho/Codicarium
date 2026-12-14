@@ -39,12 +39,12 @@ practicas(raiz) = carpeta_relativa(raiz, "practicas")
 
 function comprobar_nombre(c)
     occursin(NOMBRE, c) && length(c) <= 60 ||
-        throw(ErrorCapitulo("«$c» no vale como carpeta: solo letras sin tilde, números y «_», empezando por una letra"))
+        throw(ErrorCapitulo(ta("«{carpeta}» no vale como carpeta: solo letras sin tilde, números y «_», empezando por una letra"; carpeta = c)))
     return c
 end
 function existente(raiz, c)
     comprobar_nombre(c)
-    isfile(joinpath(temas(raiz, c), "index.html")) || throw(ErrorCapitulo("no existe el capítulo $c"))
+    isfile(joinpath(temas(raiz, c), "index.html")) || throw(ErrorCapitulo(ta("no existe el capítulo {carpeta}"; carpeta = c)))
     return c
 end
 
@@ -78,16 +78,16 @@ numerado (opcional: false, sin número en el índice, como un prólogo), letra (
 """
 function nuevo(raiz, datos)
     titulo = String(strip(texto_python(get(datos, "titulo", ""))))
-    isempty(titulo) && throw(ErrorCapitulo("falta el título del capítulo"))
+    isempty(titulo) && throw(ErrorCapitulo(ta("falta el título del capítulo")))
     c = String(strip(string(get(datos, "carpeta", ""))))
     isempty(c) && (c = carpeta_para(titulo))
     comprobar_nombre(c)
-    ispath(temas(raiz, c)) && throw(ErrorCapitulo("ya hay una carpeta Temas/$c: elige otro nombre"))
+    ispath(temas(raiz, c)) && throw(ErrorCapitulo(ta("ya hay una carpeta Temas/{carpeta}: elige otro nombre"; carpeta = c)))
     indice = Indice.leer_indice(raiz)
     partes = indice["partes"]
-    isempty(partes) && throw(ErrorCapitulo("el índice no tiene partes: crea antes una en la página «Contenido»"))
+    isempty(partes) && throw(ErrorCapitulo(ta("el índice no tiene partes: crea antes una en la página «Contenido»")))
     i = get(datos, "parte", length(partes) - 1)
-    (i isa Integer && 0 <= i < length(partes)) || throw(ErrorCapitulo("parte no válida"))
+    (i isa Integer && 0 <= i < length(partes)) || throw(ErrorCapitulo(ta("parte no válida")))
     Idioma.cargar!(raiz)                # (el texto de muestra, en el idioma del códice)
     texto = cabecera(raiz) * "\n# $titulo\n\n" *
             t("Escribe aquí la introducción del capítulo: de qué trata y qué se aprenderá en él.") * "\n\n" *
@@ -154,10 +154,10 @@ Con `aplicar`, lo hace y devuelve lo mismo.
 function renombrar(raiz, a, b; aplicar::Bool = false)
     existente(raiz, a)
     comprobar_nombre(b)
-    a == b && throw(ErrorCapitulo("es el mismo nombre"))
-    ispath(temas(raiz, b)) && throw(ErrorCapitulo("ya hay una carpeta Temas/$b"))
+    a == b && throw(ErrorCapitulo(ta("es el mismo nombre")))
+    ispath(temas(raiz, b)) && throw(ErrorCapitulo(ta("ya hay una carpeta Temas/{carpeta}"; carpeta = b)))
     pa, pb = joinpath(raiz, practicas(raiz), a), joinpath(raiz, practicas(raiz), b)
-    isdir(pa) && ispath(pb) && throw(ErrorCapitulo("ya hay una carpeta $(practicas(raiz))/$b"))
+    isdir(pa) && ispath(pb) && throw(ErrorCapitulo(ta("ya hay una carpeta {practicas}/{carpeta}"; practicas = practicas(raiz), carpeta = b)))
     ps = patrones(raiz, a, b)
     cambios = Any[]
     nuevos = Dict{String, Tuple{String, String}}()

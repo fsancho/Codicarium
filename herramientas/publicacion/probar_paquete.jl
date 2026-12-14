@@ -31,14 +31,14 @@ const POSICIONALES = String[]
 for a in ARGS
     if startswith(a, "--")
         k, v = occursin('=', a) ? split(a[3:end], '='; limit = 2) : (a[3:end], "")
-        k in ("local", "julia", "depot-limpio", "espera") || (println("Opción desconocida: $a"); exit(2))
+        k in ("local", "julia", "depot-limpio", "espera") || (println(ta("Opción desconocida: {opcion}"; opcion = a)); exit(2))
         OPCIONES[k] = v
     else
         push!(POSICIONALES, a)
     end
 end
 const RAIZ = isempty(POSICIONALES) ? RAIZ_SISTEMA : abspath(POSICIONALES[1])
-isfile(joinpath(RAIZ, "libro.toml")) || (println("No es un códice (no tiene libro.toml): $RAIZ"); exit(2))
+isfile(joinpath(RAIZ, "libro.toml")) || (println(ta("No es un códice (no tiene libro.toml): {ruta}"; ruta = RAIZ)); exit(2))
 const CONF = configuracion_libro(RAIZ)
 const TITULO = string(dato(CONF, "libro", "titulo"))
 const CLAVE = string(dato(CONF, "libro", "nombre_clave", ""))
@@ -55,26 +55,26 @@ paso(texto) = (println(texto); flush(stdout))
 fallo(texto) = (push!(fallos, texto); paso("  ✗ " * texto))
 bien(texto) = paso("  ✓ " * texto)
 
-paso("Prueba del paquete de prácticas de «$TITULO»" *
-     (haskey(OPCIONES, "julia") ? ", con Julia $(OPCIONES["julia"])" : "") * (LIMPIO ? ", sin paquetes de Julia instalados" : ""))
-isempty(CLAVE) && (println("libro.toml no tiene [libro] nombre_clave: no hay paquete"); exit(1))
+paso(ta("Prueba del paquete de prácticas de «{titulo}»"; titulo = TITULO) *
+     (haskey(OPCIONES, "julia") ? ta(", con Julia {version}"; version = OPCIONES["julia"]) : "") * (LIMPIO ? ta(", sin paquetes de Julia instalados") : ""))
+isempty(CLAVE) && (println(ta("libro.toml no tiene [libro] nombre_clave: no hay paquete")); exit(1))
 
 # ── 1. El paquete ──
 tmp = mktempdir(; cleanup = false)
 zip = joinpath(tmp, "$CLAVE-practicas.zip")
 if haskey(OPCIONES, "local")
     origen = joinpath(RAIZ, "descargas", "$CLAVE-practicas.zip")
-    isfile(origen) || (println("No hay paquete en descargas/ (genéralo: tarea «Generar el paquete de prácticas»)"); exit(1))
+    isfile(origen) || (println(ta("No hay paquete en descargas/ (genéralo: tarea «Generar el paquete de prácticas»)")); exit(1))
     cp(origen, zip)
-    paso("Paquete: descargas/$CLAVE-practicas.zip (local)")
+    paso(ta("Paquete: {fichero} (local)"; fichero = "descargas/$CLAVE-practicas.zip"))
 else
-    isempty(WEB) && (println("El códice no tiene web ([web] url): usa --local"); exit(1))
+    isempty(WEB) && (println(ta("El códice no tiene web ([web] url): usa --local")); exit(1))
     url = rstrip(WEB, '/') * "/descargas/$CLAVE-practicas.zip"
     t = time()
     r = HTTP.get(url; status_exception = false, readtimeout = 300, retry = false)
-    r.status == 200 || (println("No se puede descargar $url ($(r.status))"); exit(1))
+    r.status == 200 || (println(ta("No se puede descargar {url} ({estado})"; url = url, estado = r.status)); exit(1))
     write(zip, r.body)
-    paso("Paquete descargado de $url ($(round(length(r.body) / 2^20; digits = 1)) MB, $(seg(t)))")
+    paso(ta("Paquete descargado de {url} ({mb} MB, {tiempo})"; url = url, mb = round(length(r.body) / 2^20; digits = 1), tiempo = seg(t)))
 end
 if Sys.iswindows()
     run(`$(joinpath(ENV["SystemRoot"], "System32", "tar.exe")) -xf $zip -C $tmp`)
@@ -82,9 +82,9 @@ else
     run(`unzip -q $zip -d $tmp`)
 end
 PAQUETE = joinpath(tmp, CLAVE)
-isdir(PAQUETE) || (println("El zip no tiene la carpeta $CLAVE/"); exit(1))
+isdir(PAQUETE) || (println(ta("El zip no tiene la carpeta {carpeta}/"; carpeta = CLAVE)); exit(1))
 VERSION_ZIP = let f = joinpath(PAQUETE, "Julia", "Servidor", "VERSION"); isfile(f) ? strip(read(f, String)) : "" end
-paso("Versión del paquete: " * (isempty(VERSION_ZIP) ? "(sin fecha)" : VERSION_ZIP))
+paso(ta("Versión del paquete: {version}"; version = isempty(VERSION_ZIP) ? ta("(sin fecha)") : VERSION_ZIP))
 
 # ── 2. Arrancarlo como el alumno ──
 julia = haskey(OPCIONES, "julia") && !isempty(OPCIONES["julia"]) ? `julia +$(OPCIONES["julia"])` : `julia`
@@ -100,7 +100,7 @@ registro = joinpath(tmp, "arranque.log")
 t_arranque = time()
 proceso = run(pipeline(Cmd(Cmd(`$julia --startup-file=no Julia/Servidor/arrancar.jl`; dir = PAQUETE); env = entorno);
                        stdout = registro, stderr = registro); wait = false)
-paso("Arrancando su servidor (julia Julia/Servidor/arrancar.jl)…")
+paso(ta("Arrancando su servidor (julia Julia/Servidor/arrancar.jl)…"))
 
 "Mata el proceso y todos sus hijos (el trabajador, los acompañantes)."
 function parar(p)
@@ -141,9 +141,9 @@ end
 
 salida_arranque() = isfile(registro) ? read(registro, String) : ""
 if puerto === nothing
-    fallo(process_running(proceso) ? "el servidor no responde tras $ESPERA s" : "el arranque se ha parado ($(seg(t_arranque)))")
+    fallo(process_running(proceso) ? ta("el servidor no responde tras {s} s"; s = ESPERA) : ta("el arranque se ha parado ({tiempo})"; tiempo = seg(t_arranque)))
 else
-    bien("servidor en el puerto $puerto, con la versión del paquete ($(seg(t_arranque)))")
+    bien(ta("servidor en el puerto {puerto}, con la versión del paquete ({tiempo})"; puerto = puerto, tiempo = seg(t_arranque)))
     base = "http://127.0.0.1:$puerto"
     # Como el navegador del alumno desde la web del códice
     if !isempty(WEB)
@@ -151,9 +151,9 @@ else
         origen = m === nothing ? WEB : m.captures[1]
         r = preguntar("$base/api/salud"; cabeceras = ["Origin" => origen])
         if r !== nothing && r.status == 200 && HTTP.header(r, "Access-Control-Allow-Origin", "") == origen
-            bien("admite las peticiones de la web ($origen)")
+            bien(ta("admite las peticiones de la web ({origen})"; origen = origen))
         else
-            fallo("no admite las peticiones de la web ($origen): $(r === nothing ? "sin respuesta" : r.status)")
+            fallo(ta("no admite las peticiones de la web ({origen}): {respuesta}"; origen = origen, respuesta = r === nothing ? ta("sin respuesta") : r.status))
         end
     end
     # Un bloque de prueba
@@ -166,9 +166,9 @@ else
                                                       "carpeta" => carpeta), espera = 120)
     res = r === nothing ? nothing : try JSON.parse(String(r.body)) catch; nothing end
     if res isa AbstractDict && string(get(res, "valor", "")) == "55" && get(res, "error", nothing) in (nothing, "")
-        bien("ejecuta código: sum(1:10) = 55 ($(seg(t)))")
+        bien(ta("ejecuta código: sum(1:10) = 55 ({tiempo})"; tiempo = seg(t)))
     else
-        fallo("no ejecuta el bloque de prueba: " * (res === nothing ? "sin respuesta" : first(JSON.json(res), 300)))
+        fallo(ta("no ejecuta el bloque de prueba: {respuesta}"; respuesta = res === nothing ? ta("sin respuesta") : first(JSON.json(res), 300)))
     end
 end
 
@@ -196,9 +196,10 @@ for s in get(CONF, "servidores", Any[])
         hallado === nothing && sleep(3)
     end
     if hallado === nothing
-        fallo("$nombre no responde ($(rango === nothing ? salud : "puertos $(first(rango))–$(last(rango))"), tras $(seg(t)))")
+        fallo(ta("{nombre} no responde ({donde}, tras {tiempo})"; nombre = nombre,
+                 donde = rango === nothing ? salud : ta("puertos {primero}–{ultimo}"; primero = first(rango), ultimo = last(rango)), tiempo = seg(t)))
     else
-        bien("$nombre responde en $(hallado[1]): $(first(hallado[2], 120))")
+        bien(ta("{nombre} responde en {url}: {respuesta}"; nombre = nombre, url = hallado[1], respuesta = first(hallado[2], 120)))
     end
 end
 
@@ -207,10 +208,10 @@ parar(proceso)
 sleep(2)
 println()
 if isempty(fallos)
-    println("PAQUETE BIEN: arranca y responde ($(seg(t_inicio)) en total).")
+    println(ta("PAQUETE BIEN: arranca y responde ({tiempo} en total)."; tiempo = seg(t_inicio)))
 else
-    println("PAQUETE CON PROBLEMAS ($(length(fallos))): ", join(fallos, "; "))
-    println("\n── Salida del arranque (lo que vería el alumno en la ventana de arrancar.bat) ──")
+    println(ta("PAQUETE CON PROBLEMAS ({n}): {fallos}"; n = length(fallos), fallos = join(fallos, "; ")))
+    println("\n── ", ta("Salida del arranque (lo que vería el alumno en la ventana de arrancar.bat)"), " ──")
     println(salida_arranque())
 end
 # (la carpeta temporal: a veces Windows tarda en soltar los ficheros de los procesos recién cerrados)
@@ -222,7 +223,7 @@ for _ in 1:5
         sleep(2)
     end
 end
-isdir(tmp) && println("(no se ha podido borrar la carpeta de la prueba: $tmp)")
+isdir(tmp) && println(ta("(no se ha podido borrar la carpeta de la prueba: {carpeta})"; carpeta = tmp))
 return isempty(fallos) ? 0 : 1
 end
 

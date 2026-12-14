@@ -87,29 +87,29 @@ function lineas_esperadas(raiz)
     pie_mapa = "  <p class=\"licencia\">$(derechos)<span data-t>Textos:</span> $textos · <span data-t>Código:</span> " *
                "<a href=\"../LICENSE\">$lic_codigo</a> · Cytoscape.js (MIT) · <a href=\"../LICENCIA.md\" data-t>Detalles</a></p>"
     cambios = Any[
-        ("md/tema.js", r"^var LIBRO = \{titulo: .*\};$", linea_libro, "datos del libro para las páginas (título, autor, licencias…)"),
-        ("Mapa/index.html", r"^\s*<p class=\"licencia\">.*</p>\s*$", pie_mapa, "pie de licencia del mapa"),
-        ("Mapa/index.html", r"^<html lang=\"[^\"]*\">\s*$", "<html lang=\"$lang\">", "idioma del mapa"),
+        ("md/tema.js", r"^var LIBRO = \{titulo: .*\};$", linea_libro, ta("datos del libro para las páginas (título, autor, licencias…)")),
+        ("Mapa/index.html", r"^\s*<p class=\"licencia\">.*</p>\s*$", pie_mapa, ta("pie de licencia del mapa")),
+        ("Mapa/index.html", r"^<html lang=\"[^\"]*\">\s*$", "<html lang=\"$lang\">", ta("idioma del mapa")),
         # (en un libro anterior a esta línea no está: se pone tras la de mapa.css)
-        ("Mapa/index.html", r"^<style id=\"estilo-libro\">.*</style>\s*$", estilo_mapa, "color de acento del mapa",
+        ("Mapa/index.html", r"^<style id=\"estilo-libro\">.*</style>\s*$", estilo_mapa, ta("color de acento del mapa"),
          r"^<link rel=\"stylesheet\" href=\"mapa\.css\">"),
-        ("index.html", r"^# .*$", "# $titulo", "título de la portada")]
+        ("index.html", r"^# .*$", "# $titulo", ta("título de la portada"))]
     # (la página de un curso montado desde un itinerario: su primera línea, con el lang del códice, que markdeep usa
     #  para sus propios textos, «Tabla de Contenidos»/«Contents»…)
     curso = joinpath(raiz, "Mapa", "curso.html")
     if isfile(curso)
         l1 = rstrip(first(split(read(curso, String), '\n')))
         push!(cambios, ("Mapa/curso.html", r"^<meta charset=\"utf-8\" lang=\"", replace(l1, r"lang=\"[^\"]*\"" => "lang=\"$lang\""; count = 1),
-                        "idioma de la página de los cursos montados"))
+                        ta("idioma de la página de los cursos montados")))
     end
     if !isempty(subtitulo)
         push!(cambios, ("index.html", r"^<div class=\"portada-sub\">(?!.*afiliacion).*</div>\s*$",   # (la primera: la de la afiliación va tras el autor)
-                        "<div class=\"portada-sub\">$subtitulo</div>", "subtítulo de la portada"))
+                        "<div class=\"portada-sub\">$subtitulo</div>", ta("subtítulo de la portada")))
     end
     if !isempty(autor)
         enlace = isempty(autor_url) ? autor : "<a href=\"$autor_url\">$autor</a>"
         push!(cambios, ("index.html", r"^<div class=\"portada-autor\">.*</div>\s*$", "<div class=\"portada-autor\">$enlace</div>",
-                        "autor de la portada"))
+                        ta("autor de la portada")))
     end
     return cambios, afiliacion
 end
@@ -132,7 +132,7 @@ function revisar(raiz = RAIZ_SISTEMA; escribir::Bool = true)
     end
     for (f, cs) in por_fichero
         ruta = joinpath(raiz, f)
-        isfile(ruta) || (push!(distintos, "$f: no existe"); continue)
+        isfile(ruta) || (push!(distintos, ta("{fichero}: no existe"; fichero = f)); continue)
         texto = read(ruta, String)
         nl = occursin("\r\n", texto) ? "\r\n" : "\n"
         lineas = split(texto, nl)
@@ -142,15 +142,15 @@ function revisar(raiz = RAIZ_SISTEMA; escribir::Bool = true)
             if k === nothing && tras !== nothing
                 a = findfirst(l -> occursin(tras, l), lineas)
                 if a !== nothing
-                    push!(distintos, "$f: $que: falta la línea; se añade «$(first(linea, 80))»")
+                    push!(distintos, ta("{fichero}: {que}: falta la línea; se añade «{linea}»"; fichero = f, que = que, linea = first(linea, 80)))
                     insert!(lineas, a + 1, linea)
                     tocado = true
                     continue
                 end
             end
-            k === nothing && (push!(distintos, "$f: no encuentro la línea del $que"); continue)
+            k === nothing && (push!(distintos, ta("{fichero}: no encuentro la línea del {que}"; fichero = f, que = que)); continue)
             if rstrip(lineas[k]) != linea
-                push!(distintos, "$f: $que: «$(first(strip(lineas[k]), 80))» → «$(first(linea, 80))»")
+                push!(distintos, ta("{fichero}: {que}: «{antes}» → «{despues}»"; fichero = f, que = que, antes = first(strip(lineas[k]), 80), despues = first(linea, 80)))
                 lineas[k] = linea
                 tocado = true
             end
@@ -168,14 +168,14 @@ function revisar(raiz = RAIZ_SISTEMA; escribir::Bool = true)
         linea = "<div class=\"portada-sub\">$afiliacion</div>"
         tocado = false
         if a === nothing
-            isempty(afiliacion) || push!(distintos, "index.html: no encuentro la línea del autor de la portada (la afiliación va tras ella)")
+            isempty(afiliacion) || push!(distintos, ta("index.html: no encuentro la línea del autor de la portada (la afiliación va tras ella)"))
         elseif a < length(lineas) && occursin(r"^<div class=\"portada-sub\">.*</div>\s*$", lineas[a + 1])
             if rstrip(lineas[a + 1]) != linea
-                push!(distintos, "index.html: afiliación de la portada: «$(first(strip(lineas[a + 1]), 80))» → «$(first(linea, 80))»")
+                push!(distintos, ta("index.html: afiliación de la portada: «{antes}» → «{despues}»"; antes = first(strip(lineas[a + 1]), 80), despues = first(linea, 80)))
                 lineas[a + 1] = linea; tocado = true
             end
         elseif !isempty(afiliacion)
-            push!(distintos, "index.html: afiliación de la portada: falta la línea; se añade «$(first(linea, 80))»")
+            push!(distintos, ta("index.html: afiliación de la portada: falta la línea; se añade «{linea}»"; linea = first(linea, 80)))
             insert!(lineas, a + 1, linea); tocado = true
         end
         escribir && tocado && write(ruta, join(lineas, nl))
@@ -187,9 +187,9 @@ function main(args)
     comprobar = "--comprobar" in args
     d = revisar(RAIZ_SISTEMA; escribir = !comprobar)
     if isempty(d)
-        println("Todo coincide con libro.toml.")
+        println(ta("Todo coincide con libro.toml."))
     else
-        println(comprobar ? "No coincide con libro.toml:" : "Cambiado según libro.toml:")
+        println(comprobar ? ta("No coincide con libro.toml:") : ta("Cambiado según libro.toml:"))
         foreach(x -> println("  - ", x), d)
     end
     return comprobar && !isempty(d) ? 1 : 0

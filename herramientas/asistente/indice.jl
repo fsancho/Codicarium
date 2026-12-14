@@ -227,9 +227,9 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
     escribir_texto(salida, "// Índice del asistente del lector (md/asistente.js). GENERADO por herramientas/asistente/indice.jl: no editar a mano.\n" *
                            "window.LIBRO_ASISTENTE = " * json_texto(objeto("generado" => string(today()), "docs" => docs); compacto = true) * ";\n")
     n(t) = count(d -> d["t"] == t, docs)
-    println(io, "Índice del asistente: $(length(docs)) documentos (conceptos $(n("c")), trozos de secciones $(n("s")), " *
-                "funciones $(n("f")), ejercicios $(n("e")), proyectos $(n("p")), itinerarios $(n("i")); con usos $(count(d -> haskey(d, "us"), docs))) → md/asistente_indice.js " *
-                "($(@sprintf("%.0f", filesize(salida) / 1024)) KB)")
+    println(io, ta("Índice del asistente: {n} documentos (conceptos {c}, trozos de secciones {s}, funciones {f}, ejercicios {e}, proyectos {p}, itinerarios {i}; con usos {u}) → {fichero} ({kb} KB)";
+                   n = length(docs), c = n("c"), s = n("s"), f = n("f"), e = n("e"), p = n("p"), i = n("i"),
+                   u = count(d -> haskey(d, "us"), docs), fichero = "md/asistente_indice.js", kb = @sprintf("%.0f", filesize(salida) / 1024)))
 end
 
 main(args) = (principal(); 0)

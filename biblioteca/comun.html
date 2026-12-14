@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal y referencias · Scriptorium</title>
+<title data-t>Portal y referencias · Scriptorium</title>
 <style>
   /* LO COMÚN A LOS CÓDICES (biblioteca.jl: comun_estado, comun_accion): el portal, los enlaces a otros códices y las
      referencias que comparten (PLAN.md, §3, fase 5, punto 7). */
@@ -43,45 +43,46 @@
 <body>
 <!--NAVEGACION:comun-->
 <main>
-  <div class="titulo-pagina"><h1>Portal y referencias</h1><span class="que">El portal de los códices, los enlaces entre ellos y las referencias que comparten.</span></div>
+  <div class="titulo-pagina"><h1 data-t>Portal y referencias</h1><span class="que" data-t>El portal de los códices, los enlaces entre ellos y las referencias que comparten.</span></div>
   <div id="error"></div>
 
   <div class="caja">
-    <h2>El portal</h2>
-    <p class="nota">La web común de los códices (sus fichas, el Index rerum…). Se publica con una acción de GitHub que lo rehace
+    <h2 data-t>El portal</h2>
+    <p class="nota" data-t>La web común de los códices (sus fichas, el Index rerum…). Se publica con una acción de GitHub que lo rehace
       cada día y al cambiar <code>portal/</code>: recoge sola las fichas que cada códice publica con su web. Aquí se puede
       generar para verlo antes, y lanzar su publicación sin esperar.</p>
     <div id="portal"></div>
     <div class="barra">
-      <button id="generar">Generarlo aquí</button>
-      <a class="boton sec" id="ver" href="/portal/" target="_blank">Ver el portal generado</a>
-      <button class="sec" id="publicar-portal">Publicarlo ahora</button>
+      <button id="generar" data-t>Generarlo aquí</button>
+      <a class="boton sec" id="ver" href="/portal/" target="_blank" data-t>Ver el portal generado</a>
+      <button class="sec" id="publicar-portal" data-t>Publicarlo ahora</button>
     </div>
   </div>
 
   <div class="caja">
-    <h2>Enlaces a otros códices</h2>
-    <p class="nota">Cada códice enseña en su mapa de conceptos los mismos conceptos y los relacionados de los demás códices
+    <h2 data-t>Enlaces a otros códices</h2>
+    <p class="nota" data-t>Cada códice enseña en su mapa de conceptos los mismos conceptos y los relacionados de los demás códices
       (los que se deciden en <a href="/conceptos">Conceptos comunes</a>). Los trae del índice del portal PUBLICADO: tras
       decidir enlaces nuevos, primero se publica el portal y después se traen aquí; los códices que cambien, a guardar y
       publicar (en <a href="/todos">Mantenimiento</a>).</p>
-    <div class="barra"><button id="enlaces">Traer los enlaces en todos los códices</button></div>
+    <div class="barra"><button id="enlaces" data-t>Traer los enlaces en todos los códices</button></div>
   </div>
 
   <div class="caja">
-    <h2>Referencias compartidas</h2>
-    <p class="nota">Las referencias que están en varios códices (el mismo DOI, ISBN o título y año). Primero, las que tienen algún dato que <span class="muestra" style="background:#fbe3b8">choca</span> (dos valores distintos: uno de los dos está mal, o son ediciones distintas);
+    <h2 data-t>Referencias compartidas</h2>
+    <p class="nota" data-t>Las referencias que están en varios códices (el mismo DOI, ISBN o título y año). Primero, las que tienen algún dato que <span class="muestra" style="background:#fbe3b8">choca</span> (dos valores distintos: uno de los dos está mal, o son ediciones distintas);
       después, las que tienen algún dato que <span class="muestra" style="background:#eef3f8">falta</span> en un códice y otro ya tiene (verificado, DOI, acceso…): basta copiarlo. Se
       corrigen en el registro de referencias de cada códice (su panel, «Referencias»).</p>
-    <div id="referencias" class="nota">Cargando…</div>
+    <div id="referencias" class="nota"><span data-t>Cargando…</span></div>
   </div>
 
   <div class="caja" id="caja-registro" hidden>
-    <div class="barra"><h2 style="margin-right:auto">Lo que se está haciendo</h2><button class="sec" id="parar" hidden>Parar</button></div>
+    <div class="barra"><h2 style="margin-right:auto" data-t>Lo que se está haciendo</h2><button class="sec" id="parar" hidden data-t>Parar</button></div>
     <div id="registro"></div>
   </div>
 </main>
 <script>
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
 const CLAVE = '__CLAVE__';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -92,40 +93,41 @@ const fallo = e => $('error').innerHTML = `<div class="aviso error">${esc(e.mess
 
 function pintarPortal(p) {
   const fuera = p.codices.filter(c => !c.en_portal);
-  $('portal').innerHTML = `<p>${p.web ? `Publicado en <a href="${esc(p.web)}" target="_blank">${esc(p.web)}</a>. ` : ''}
-    ${p.generado ? `Generado aquí el ${esc(p.generado)}.` : '<span class="gris">Aún no se ha generado aquí.</span>'}</p>
+  $('portal').innerHTML = `<p>${p.web ? t('Publicado en {web}.', {web: `<a href="${esc(p.web)}" target="_blank">${esc(p.web)}</a>`}) + ' ' : ''}
+    ${p.generado ? t('Generado aquí el {fecha}.', {fecha: esc(p.generado)}) : '<span class="gris">' + t('Aún no se ha generado aquí.') + '</span>'}</p>
     <ul class="codices">${p.codices.map(c => `<li>${c.en_portal ? '<span class="ok">✓</span>' : '<span class="gris">·</span>'} ${esc(c.titulo)}
-      ${c.en_portal ? '' : c.web ? '<span class="rojo">— tiene web, pero no está en la lista del portal (portal/libros.toml)</span>'
-                                 : '<span class="gris">— sin web: no puede estar en el portal</span>'}</li>`).join('')}</ul>
-    ${p.fichas.length > p.codices.filter(c => c.en_portal).length ? `<p class="nota">Y ${p.fichas.length - p.codices.filter(c => c.en_portal).length} ficha(s) de códices que no están en tu lista.</p>` : ''}`;
+      ${c.en_portal ? '' : c.web ? '<span class="rojo">' + t('— tiene web, pero no está en la lista del portal (portal/libros.toml)') + '</span>'
+                                 : '<span class="gris">' + t('— sin web: no puede estar en el portal') + '</span>'}</li>`).join('')}</ul>
+    ${p.fichas.length > p.codices.filter(c => c.en_portal).length ? `<p class="nota">${tn(p.fichas.length - p.codices.filter(c => c.en_portal).length, 'Y {n} ficha(s) de códices que no están en tu lista.', 'Y {n} ficha(s) de códices que no están en tu lista.')}</p>` : ''}`;
+  hayGh = !!p.gh;
   $('publicar-portal').disabled = !p.gh;
-  $('publicar-portal').title = p.gh ? 'Lanza la acción «Portal» de GitHub (gh workflow run)' : 'Falta el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)';
+  $('publicar-portal').title = p.gh ? t('Lanza la acción «Portal» de GitHub (gh workflow run)') : t('Falta el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)');
 }
 
-const CAMPOS = [['DOI', 'DOI'], ['ISBN', 'ISBN'], ['URL', 'URL'], ['title', 'Título'], ['año', 'Año'], ['autores', 'Autores'],
-                ['revisado', 'Verificada'], ['acceso', 'Acceso']];
+const CAMPOS = [['DOI', 'DOI'], ['ISBN', 'ISBN'], ['URL', 'URL'], ['title', t('Título')], ['año', t('Año')], ['autores', t('Autores')],
+                ['revisado', t('Verificada')], ['acceso', t('Acceso')]];
 function pintarReferencias(rs) {
-  if (!rs.length) { $('referencias').innerHTML = 'Ningún códice comparte referencias con otro.'; return; }
+  if (!rs.length) { $('referencias').innerHTML = t('Ningún códice comparte referencias con otro.'); return; }
   const n = rs.filter(g => g.distintos.length).length, m = rs.filter(g => !g.distintos.length && g.faltan.length).length;
-  $('referencias').innerHTML = `<p>${rs.length} referencia(s) en varios códices; ${n} con algún dato que choca; ${m} más con algún dato que falta.</p>` + rs.map(g => {
+  $('referencias').innerHTML = `<p>${tn(rs.length, '{n} referencia(s) en varios códices; {choca} con algún dato que choca; {falta} más con algún dato que falta.', '{n} referencia(s) en varios códices; {choca} con algún dato que choca; {falta} más con algún dato que falta.', {choca: n, falta: m})}</p>` + rs.map(g => {
     const campos = CAMPOS.filter(([k]) => g.entradas.some(e => e[k] !== '' && e[k] !== false) || g.distintos.includes(k) || g.faltan.includes(k));
     return `<div class="ref${g.distintos.length ? ' distinta' : g.faltan.length ? ' falta' : ''}"><div class="cab">${esc(g.titulo)}${g.año ? ` (${esc(g.año)})` : ''}</div>
-      <table><tr><th>Códice</th><th>Clave</th>${campos.map(([, t]) => `<th>${t}</th>`).join('')}</tr>
+      <table><tr><th>${t('Códice')}</th><th>${t('Clave')}</th>${campos.map(([, nombre]) => `<th>${nombre}</th>`).join('')}</tr>
       ${g.entradas.map(e => `<tr><td>${esc(e.codice)}</td><td><code>${esc(e.id)}</code></td>${campos.map(([k]) =>
         `<td class="${g.distintos.includes(k) ? 'dif' : g.faltan.includes(k) ? 'falta' : ''}">${k === 'revisado' ? (e[k] ? '✓' : '—') :
-          k === 'URL' && e[k] ? `<a href="${esc(e[k])}" target="_blank">enlace</a>` : esc(e[k]) || '—'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+          k === 'URL' && e[k] ? `<a href="${esc(e[k])}" target="_blank">${t('enlace')}</a>` : esc(e[k]) || '—'}</td>`).join('')}</tr>`).join('')}</table></div>`;
   }).join('');
 }
 
-let reloj = null, estabaActivo = false;
-function trabajo(t) {
-  $('registro').textContent = t.lineas.length ? (t.que ? t.que + '\n' : '') + t.lineas.join('\n') : '';
+let reloj = null, estabaActivo = false, hayGh = true;
+function trabajo(tr) {
+  $('registro').textContent = tr.lineas.length ? (tr.que ? tr.que + '\n' : '') + tr.lineas.join('\n') : '';
   $('registro').scrollTop = $('registro').scrollHeight;
-  $('caja-registro').hidden = !t.lineas.length;
-  for (const b of ['generar', 'publicar-portal', 'enlaces']) $(b).disabled = t.activa || (b === 'publicar-portal' && $(b).title.startsWith('Falta'));
-  $('parar').hidden = !t.activa;
+  $('caja-registro').hidden = !tr.lineas.length;
+  for (const b of ['generar', 'publicar-portal', 'enlaces']) $(b).disabled = tr.activa || (b === 'publicar-portal' && !hayGh);
+  $('parar').hidden = !tr.activa;
   clearTimeout(reloj);
-  if (t.activa) { estabaActivo = true; reloj = setTimeout(() => api('/api/todos/trabajo').then(trabajo), 1500); }
+  if (tr.activa) { estabaActivo = true; reloj = setTimeout(() => api('/api/todos/trabajo').then(trabajo), 1500); }
   else if (estabaActivo) { estabaActivo = false; cargar(); }
 }
 function cargar() {
@@ -137,8 +139,8 @@ const accion = (datos, pregunta) => {
   api('/api/comun', datos).then(() => api('/api/todos/trabajo')).then(trabajo).catch(fallo);
 };
 $('generar').onclick = () => accion({accion: 'generar_portal'});
-$('publicar-portal').onclick = () => accion({accion: 'publicar_portal'}, '¿Lanzar ahora la publicación del portal en GitHub?');
-$('enlaces').onclick = () => accion({accion: 'enlaces'}, '¿Traer en todos los códices los enlaces a otros códices del portal publicado?');
+$('publicar-portal').onclick = () => accion({accion: 'publicar_portal'}, t('¿Lanzar ahora la publicación del portal en GitHub?'));
+$('enlaces').onclick = () => accion({accion: 'enlaces'}, t('¿Traer en todos los códices los enlaces a otros códices del portal publicado?'));
 $('parar').onclick = () => api('/api/comun', {accion: 'parar'});
 cargar();
 </script>

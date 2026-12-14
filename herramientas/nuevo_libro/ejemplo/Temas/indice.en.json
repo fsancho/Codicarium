@@ -1,0 +1,45 @@
+{
+ "descripcion": "The book's INDEX: parts and chapters, in order. The «Contents» section of the front page is generated from here (herramientas/indice/indice.jl; in the panel, page «Contents»).",
+ "partes": [
+  {
+   "titulo": "Part I · Numbers",
+   "capitulos": [
+    {
+     "carpeta": "Primer_Capitulo",
+     "titulo": "First chapter",
+     "descripcion": "An example chapter, with a live block",
+     "numerado": true
+    },
+    {
+     "carpeta": "Segundo_Capitulo",
+     "titulo": "Means",
+     "descripcion": "The mean, which builds on the sum",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Part II · Computing and drawing",
+   "capitulos": [
+    {
+     "carpeta": "Julia_y_JavaScript",
+     "titulo": "Julia and JavaScript together",
+     "descripcion": "Julia computes and JavaScript draws in 3D: the Lorenz attractor and a surface, with three.js",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Appendices",
+   "capitulos": [
+    {
+     "carpeta": "Muestrario",
+     "titulo": "Showcase",
+     "descripcion": "Everything a chapter can contain, with an example of each thing",
+     "numerado": true,
+     "letra": "A"
+    }
+   ]
+  }
+ ]
+}

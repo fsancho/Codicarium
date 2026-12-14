@@ -1,0 +1,45 @@
+# Language model (LLM) settings for the blocks and exercise scripts that use one.
+#
+# THE EASIEST WAY: with the book's server running, open its «Configure the language model»
+# page, http://127.0.0.1:<its port>/configurar-modelo (the book's assistant links to it):
+# choose the service, test the model and save it, without editing this file.
+#
+# HOW TO DO IT BY HAND
+#   1. Copy this file to  mis_practicas/llm.toml  (in that folder it is not lost when
+#      you install a new exercise package), or to  llm.toml  at the root of the codex.
+#   2. Choose the profile in the `perfil = ...` line and, if that service asks for one, write your key.
+#   3. Check it in Julia:
+#          include("Julia/Servidor/llm/LLM.jl"); mostrar_configuracion()
+#          pedir(ModeloAPI(), "Hello, who are you?")
+#
+# Your key is PERSONAL: do not share it or upload it to any repository.
+# The environment variables CODICE_LLM_URL, CODICE_LLM_CLAVE, CODICE_LLM_MODELO,
+# CODICE_LLM_MODELO_EMBEDDINGS and CODICE_LLM_PERFIL take precedence over this file.
+# The codex can be followed without any model: its examples use recorded answers.
+
+perfil = "ollama_local"
+
+# Ollama on your own computer (https://ollama.com): free and with no key
+[ollama_local]
+url = "http://127.0.0.1:11434/v1"
+clave = ""
+modelo = "qwen2.5:7b"                     # the one you downloaded with `ollama pull`
+modelo_embeddings = "nomic-embed-text"
+tiempo_limite = 300                       # seconds
+
+# Your university's or company's model server (e.g. one with Open WebUI or
+# Ollama that offers the OpenAI-compatible API): ask there for the address and your key
+[institucional]
+url = "https://modelos.ejemplo.edu/api"
+clave = ""
+modelo = ""
+modelo_embeddings = ""
+tiempo_limite = 180
+
+# Any other service compatible with the OpenAI API
+[otro]
+url = "https://api.openai.com/v1"
+clave = ""
+modelo = "gpt-4o-mini"
+modelo_embeddings = "text-embedding-3-small"
+tiempo_limite = 120

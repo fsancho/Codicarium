@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presentación</title>
+<title data-t>Presentación</title>
 <script src="/guia.js"></script>
 <style>
   /* LA PRESENTACIÓN DEL SISTEMA (PLAN_PANEL.md, fase 8): el recorrido «Cómo funciona» como diapositivas, montadas con
@@ -68,16 +68,17 @@
 </style>
 </head>
 <body>
-<div id="cargando">Montando la presentación con los datos del códice…</div>
+<div id="cargando"><span data-t>Montando la presentación con los datos del códice…</span></div>
 <div id="escenario"></div>
 <div id="mandos">
-  <button id="ant" title="Anterior (←)">←</button><span id="cuenta"></span><button id="sig" title="Siguiente (→)">→</button>
-  <button id="completa" title="Pantalla completa (F)">⛶</button>
-  <a href="/">volver al panel</a>
+  <button id="ant" title="Anterior (←)" data-t-title="Anterior (←)">←</button><span id="cuenta"></span><button id="sig" title="Siguiente (→)" data-t-title="Siguiente (→)">→</button>
+  <button id="completa" title="Pantalla completa (F)" data-t-title="Pantalla completa (F)">⛶</button>
+  <a href="/" data-t>volver al panel</a>
 </div>
 
 <script>
 'use strict';
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
 const CLAVE = '__CLAVE__';
 const api = ruta => fetch('/api/' + ruta, {headers: {'X-Panel-Clave': CLAVE}}).then(r => r.json());
 const $ = id => document.getElementById(id);
@@ -106,56 +107,57 @@ function esquema(ver) {
         const e = ESTADOS[p.id] || {};
         return `<div class="pieza ${realzar && realzar.has(p.id) ? 'realzada' : ''}" title="${esc(e.detalle)}">${esc(p.nombre)}<span class="punto ${esc(e.estado)}"></span></div>`;
       }).join('') + '</div></div>').join('') + '</div>' +
-    `<div class="leyenda"><span style="--x:var(--ok)">al día</span><span style="--x:var(--ambar)">desfasada</span>
-     <span style="--x:var(--llm)">espera revisión</span><span style="--x:#b8bec8">fuente (la escribe el autor)</span></div>`;
+    `<div class="leyenda"><span style="--x:var(--ok)">${t('al día')}</span><span style="--x:var(--ambar)">${t('desfasada')}</span>
+     <span style="--x:var(--llm)">${t('espera revisión')}</span><span style="--x:#b8bec8">${t('fuente (la escribe el autor)')}</span></div>`;
 }
 
 function montar() {
-  const titulo = LIBRO.titulo || 'El códice';
-  const pie = `<div class="pie"><span>${esc(titulo)} · ${esc(new Date().toLocaleDateString('es-ES'))}</span></div>`;
+  const titulo = LIBRO.titulo || t('El códice');
+  const pie = `<div class="pie"><span>${esc(titulo)} · ${esc(new Date().toLocaleDateString(CODICE_IDIOMA.origen ? 'es-ES' : CODICE_IDIOMA.codigo))}</span></div>`;
   const capitulos = INDICE.partes.reduce((n, p) => n + p.capitulos.length, 0);
   const diapos = [];
   // 1. Portada
   diapos.push(`<section class="diapo portada">
-    <div class="tema">Cómo se hace y se mantiene un códice</div>
+    <div class="tema">${t('Cómo se hace y se mantiene un códice')}</div>
     <h1>${esc(titulo)}</h1>
     ${LIBRO.subtitulo ? `<p class="sub">${esc(sinHtml(LIBRO.subtitulo))}</p>` : ''}
     <p class="autor">${esc(LIBRO.autor || '')}${LIBRO.afiliacion ? ' · ' + esc(LIBRO.afiliacion) : ''}</p>${pie}</section>`);
   // 2. El códice en cifras
   const cifra = (n, que) => `<div class="cifra"><b>${n}</b><span>${que}</span></div>`;
-  diapos.push(`<section class="diapo"><h2>El códice, en cifras</h2>
+  diapos.push(`<section class="diapo"><h2>${t('El códice, en cifras')}</h2>
     <div class="cifras">
-      ${cifra(INDICE.partes.length, 'partes')}${cifra(capitulos, 'capítulos')}
-      ${cifra(E.paginas.length, 'páginas con código que se ejecuta')}${cifra(E.cursos.length, 'cursos que lo usan')}
-      ${E.referencias && E.referencias.total ? cifra(E.referencias.total, 'referencias verificadas') : ''}
-      ${E.preguntas && E.preguntas.preguntas ? cifra(E.preguntas.preguntas, 'preguntas de autoevaluación') : ''}
-      ${E.resumenes && E.resumenes.total ? cifra(E.resumenes.total, 'resúmenes de conceptos') : ''}
-      ${E.itinerarios && E.itinerarios.total ? cifra(E.itinerarios.total, 'itinerarios propuestos') : ''}
+      ${cifra(INDICE.partes.length, t('partes'))}${cifra(capitulos, t('capítulos'))}
+      ${cifra(E.paginas.length, t('páginas con código que se ejecuta'))}${cifra(E.cursos.length, t('cursos que lo usan'))}
+      ${E.referencias && E.referencias.total ? cifra(E.referencias.total, t('referencias verificadas')) : ''}
+      ${E.preguntas && E.preguntas.preguntas ? cifra(E.preguntas.preguntas, t('preguntas de autoevaluación')) : ''}
+      ${E.resumenes && E.resumenes.total ? cifra(E.resumenes.total, t('resúmenes de conceptos')) : ''}
+      ${E.itinerarios && E.itinerarios.total ? cifra(E.itinerarios.total, t('itinerarios propuestos')) : ''}
     </div>
-    <div class="partes">${INDICE.partes.map(p => `<p><b>${esc(p.titulo)}</b> · ${p.capitulos.length} capítulo${p.capitulos.length === 1 ? '' : 's'}</p>`).join('')}</div>${pie}</section>`);
+    <div class="partes">${INDICE.partes.map(p => `<p><b>${esc(p.titulo)}</b> · ${tn(p.capitulos.length, '{n} capítulo', '{n} capítulos')}</p>`).join('')}</div>${pie}</section>`);
   // 3. Los pasos del recorrido «Cómo funciona», cada uno con el esquema real
   for (const g of window.GUIA_PANEL) {
     diapos.push(`<section class="diapo"><h2>${esc(g.t)}</h2><p class="texto">${esc(g.x)}</p>${esquema(g.ver)}${pie}</section>`);
   }
   // 4. Ahora mismo
   const n = Object.values(ESTADOS).reduce((a, e) => (a[e.estado] = (a[e.estado] || 0) + 1, a), {});
-  diapos.push(`<section class="diapo"><h2>Ahora mismo</h2>
-    <p class="texto">${n.aldia || 0} piezas al día, ${n.desfasada || 0} desfasadas${n.error ? `, ${n.error} con error` : ''} y ${n.fuente || 0} fuentes.
-    ${PLAN.pasos.length ? `«Poner al día» lo arreglaría en ${PLAN.pasos.length} paso${PLAN.pasos.length === 1 ? '' : 's'}.` : 'Nada que rehacer.'}
-    ${PLAN.para_el_autor ? `${PLAN.para_el_autor} cosas esperan revisión.` : 'Nada esperando revisión.'}
+  const cuentas = {aldia: n.aldia || 0, desfasadas: n.desfasada || 0, errores: n.error, fuentes: n.fuente || 0};
+  diapos.push(`<section class="diapo"><h2>${t('Ahora mismo')}</h2>
+    <p class="texto">${n.error ? t('{aldia} piezas al día, {desfasadas} desfasadas, {errores} con error y {fuentes} fuentes.', cuentas) : t('{aldia} piezas al día, {desfasadas} desfasadas y {fuentes} fuentes.', cuentas)}
+    ${PLAN.pasos.length ? tn(PLAN.pasos.length, '«Poner al día» lo arreglaría en {n} paso.', '«Poner al día» lo arreglaría en {n} pasos.') : t('Nada que rehacer.')}
+    ${PLAN.para_el_autor ? t('{n} cosas esperan revisión.', {n: PLAN.para_el_autor}) : t('Nada esperando revisión.')}
 </p>
     ${esquema(null)}${pie}</section>`);
   // 5. Pruébalo
-  diapos.push(`<section class="diapo"><h2>Pruébalo con un códice de ejemplo</h2>
-    <p class="texto">Un códice nuevo, con dos capítulos, una librería y un pequeño mapa de conceptos, en una carpeta vacía:</p>
+  diapos.push(`<section class="diapo"><h2>${t('Pruébalo con un códice de ejemplo')}</h2>
+    <p class="texto">${t('Un códice nuevo, con dos capítulos, una librería y un pequeño mapa de conceptos, en una carpeta vacía:')}</p>
     <pre class="orden">julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl ../MiLibro --titulo "Mi libro" --autor "Yo" --ejemplo
 cd ../MiLibro
 julia --project=. -e "using Pkg; Pkg.instantiate()"
 julia herramientas/panel/panel.jl</pre>
     <ul class="lista-final">
-      <li>El panel abre en «Estado»: «⟳ Poner al día» genera todo lo que se deriva del texto.</li>
-      <li>El tutorial, paso a paso: <code>herramientas/tutorial/index.html</code> (en el panel: Ayuda ▾ → Tutorial).</li>
-      <li>Lo propio de cada códice está en <code>libro.toml</code> y <code>Temas/indice.json</code>; el sistema, en <code>sistema.toml</code>.</li>
+      <li>${t('El panel abre en «Estado»: «⟳ Poner al día» genera todo lo que se deriva del texto.')}</li>
+      <li>${t('El tutorial, paso a paso: <code>herramientas/tutorial/index.html</code> (en el panel: Ayuda ▾ → Tutorial).')}</li>
+      <li>${t('Lo propio de cada códice está en <code>libro.toml</code> y <code>Temas/indice.json</code>; el sistema, en <code>sistema.toml</code>.')}</li>
     </ul>${pie}</section>`);
   $('escenario').innerHTML = diapos.join('');
   $('cargando').remove();
@@ -192,10 +194,10 @@ Promise.all([api('piezas_estado'), api('configuracion'), api('indice'), api('est
   PIEZAS = pe.piezas; ESTADOS = pe.estados;
   LIBRO = (conf.libro && conf.libro.valores && conf.libro.valores.libro) || {};
   INDICE = ind.indice || {partes: []}; E = est; PLAN = plan;
-  document.title = 'Presentación · ' + (LIBRO.titulo || 'el códice');
+  document.title = t('Presentación · {titulo}', {titulo: LIBRO.titulo || t('el códice')});
   montar();
   ir((parseInt(location.hash.slice(1)) || 1) - 1);
-}).catch(err => { $('cargando').textContent = 'No se ha podido montar la presentación: ' + err; });
+}).catch(err => { $('cargando').textContent = t('No se ha podido montar la presentación: {error}', {error: err}); });
 </script>
 </body>
 </html>

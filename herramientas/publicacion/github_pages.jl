@@ -94,12 +94,12 @@ end
 
 function publicar(raiz = RAIZ_SISTEMA; io = stdout)
     e = estado(raiz)
-    get(e, "es_sistema", false) && throw(Alto("ALTO: este es el repositorio del sistema: su GitHub Pages es el portal de códices, y el códice de ejemplo no se publica en él."))
-    isempty(e["remoto"]) && throw(Alto("ALTO: el códice no tiene repositorio remoto (origin) ni otro donde publicar ([web] publicar_en): para GitHub Pages hace falta un repositorio en GitHub."))
-    e["github"] || throw(Alto("ALTO: el repositorio remoto no es de GitHub ($(e["remoto"])): GitHub Pages solo publica desde GitHub."))
+    get(e, "es_sistema", false) && throw(Alto(ta("ALTO: este es el repositorio del sistema: su GitHub Pages es el portal de códices, y el códice de ejemplo no se publica en él.")))
+    isempty(e["remoto"]) && throw(Alto(ta("ALTO: el códice no tiene repositorio remoto (origin) ni otro donde publicar ([web] publicar_en): para GitHub Pages hace falta un repositorio en GitHub.")))
+    e["github"] || throw(Alto(ta("ALTO: el repositorio remoto no es de GitHub ({remoto}): GitHub Pages solo publica desde GitHub."; remoto = e["remoto"])))
     url = e["remoto"]
     # 1. publicar/, al día (lo mismo que «Preparar la publicación»)
-    println(io, "1. Preparar publicar/\n")
+    println(io, ta("1. Preparar publicar/"), "\n")
     try
         Publicar.publicar(raiz; io, subir_a_mano = false)
     catch err
@@ -108,12 +108,12 @@ function publicar(raiz = RAIZ_SISTEMA; io = stdout)
     end
     arbol = joinpath(raiz, "publicar")
     grandes = [replace(relpath(joinpath(d, f), arbol), '\\' => '/') for (d, _, fs) in walkdir(arbol) for f in fs if filesize(joinpath(d, f)) > LIMITE]
-    isempty(grandes) || throw(Alto("ALTO: GitHub no admite ficheros de más de 100 MB: " * join(grandes, ", ") *
-                                   ". Quítalos de la publicación ([web] excluir, en la Configuración)."))
+    isempty(grandes) || throw(Alto(ta("ALTO: GitHub no admite ficheros de más de 100 MB: {ficheros}. Quítalos de la publicación ([web] excluir, en la Configuración).";
+                                      ficheros = join(grandes, ", "))))
     touch(joinpath(arbol, ".nojekyll"))           # (que GitHub sirva los ficheros tal cual, sin pasarlos por Jekyll)
 
     # 2. El repositorio temporal: la última publicación (si la hay) y la nueva encima
-    println(io, "\n2. Subir a GitHub Pages ($(e["usuario"])/$(e["repositorio"]), rama $RAMA)\n")
+    println(io, "\n", ta("2. Subir a GitHub Pages ({repo}, rama {rama})"; repo = "$(e["usuario"])/$(e["repositorio"])", rama = RAMA), "\n")
     dir_git = mktempdir()
     G(args...; kw...) = git(args...; dir_git, arbol, kw...)
     try
@@ -123,11 +123,11 @@ function publicar(raiz = RAIZ_SISTEMA; io = stdout)
         c, s = G("fetch", "-q", "--depth", "1", url, "$RAMA:refs/remotes/origen/$RAMA")
         anterior = c == 0
         anterior && G("update-ref", "refs/heads/$RAMA", "refs/remotes/origen/$RAMA")
-        println(io, anterior ? "  · traída la publicación anterior: solo se sube lo que ha cambiado" :
-                               "  · primera publicación (o la anterior no se ha podido traer): va entera")
+        println(io, "  · ", anterior ? ta("traída la publicación anterior: solo se sube lo que ha cambiado") :
+                                     ta("primera publicación (o la anterior no se ha podido traer): va entera"))
         G("add", "-A")
         if anterior && G("diff", "--cached", "--quiet")[1] == 0
-            println(io, "  · nada ha cambiado desde la última publicación: no hay nada que subir")
+            println(io, "  · ", ta("nada ha cambiado desde la última publicación: no hay nada que subir"))
         else
             fecha = Dates.format(now(), "yyyy-mm-dd HH:MM")
             c, s = G(identidad(raiz)..., "commit", "-q", "-m", "Publicación del códice ($fecha)")
@@ -138,29 +138,27 @@ function publicar(raiz = RAIZ_SISTEMA; io = stdout)
                 c, s = G(args...; http1 = intento)
                 if c == 0
                     subido = true
-                    forzar && println(io, "  · la rama $RAMA se ha rehecho (la anterior no encajaba): es normal en una rama de publicación")
+                    forzar && println(io, "  · ", ta("la rama {rama} se ha rehecho (la anterior no encajaba): es normal en una rama de publicación"; rama = RAMA))
                     break
                 end
             end
-            subido || throw(Alto("ALTO: no se ha podido subir a GitHub: " * first(s, 400) *
-                                 "\n(¿tienes permiso para subir a ese repositorio? Prueba antes «Guardar en el repositorio», que usa la misma cuenta)"))
-            println(io, "  · subida la publicación del $fecha")
+            subido || throw(Alto(ta("ALTO: no se ha podido subir a GitHub: {error}\n(¿tienes permiso para subir a ese repositorio? Prueba antes «Guardar en el repositorio», que usa la misma cuenta)";
+                                    error = first(s, 400))))
+            println(io, "  · ", ta("subida la publicación del {fecha}"; fecha = fecha))
         end
     finally
         rm(dir_git; recursive = true, force = true)
     end
 
     # 3. Dónde queda y qué falta
-    println(io, "\n3. La web: $(e["web"])  (tarda uno o dos minutos en estar al día)")
+    println(io, "\n", ta("3. La web: {web}  (tarda uno o dos minutos en estar al día)"; web = e["web"]))
     if e["publicado"] !== true
-        println(io, "\nPRIMERA VEZ: activa GitHub Pages en el repositorio, una sola vez:\n  $(e["ajustes"])\n" *
-                    "  → «Build and deployment»: Source «Deploy from a branch», rama «$RAMA» y carpeta «/ (root)», y Save.\n" *
-                    "  (Si el repositorio es privado, GitHub Pages necesita un plan de pago: publica en otro repositorio, público y solo " *
-                    "para la web —«Repositorio de la web» en la Configuración— o hazlo público.)")
+        println(io, "\n", ta("PRIMERA VEZ: activa GitHub Pages en el repositorio, una sola vez:\n  {ajustes}\n  → «Build and deployment»: Source «Deploy from a branch», rama «{rama}» y carpeta «/ (root)», y Save.\n  (Si el repositorio es privado, GitHub Pages necesita un plan de pago: publica en otro repositorio, público y solo para la web —«Repositorio de la web» en la Configuración— o hazlo público.)";
+                             ajustes = e["ajustes"], rama = RAMA))
     end
     if rstrip(e["web_libro"], '/') != rstrip(e["web"], '/')
-        println(io, "\nOJO: la web del códice en la Configuración es «$(e["web_libro"])», no esta: si el códice se publica aquí, " *
-                    "cámbiala (la abre el paquete de prácticas al arrancar).")
+        println(io, "\n", ta("OJO: la web del códice en la Configuración es «{web}», no esta: si el códice se publica aquí, cámbiala (la abre el paquete de prácticas al arrancar).";
+                             web = e["web_libro"]))
     end
     return e["web"]
 end

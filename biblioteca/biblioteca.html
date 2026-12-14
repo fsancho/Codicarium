@@ -65,40 +65,42 @@
 <!--NAVEGACION:inicio-->
 <main>
   <div class="titulo-pagina">
-    <h1>Tus códices</h1>
-    <span class="que">Abrir el panel de cada uno, verlo, leerlo con el código en marcha…</span>
+    <h1 data-t>Tus códices</h1>
+    <span class="que" data-t>Abrir el panel de cada uno, verlo, leerlo con el código en marcha…</span>
     <div class="acciones-pagina">
-      <button id="b-crear">＋ Crear un códice nuevo</button>
-      <button class="sec" id="b-anadir">Añadir un códice que ya tengo</button>
+      <button id="b-crear" data-t>＋ Crear un códice nuevo</button>
+      <button class="sec" id="b-anadir" data-t>Añadir un códice que ya tengo</button>
     </div>
   </div>
   <section class="caja" id="f-crear" hidden>
-    <h2>Un códice nuevo</h2>
-    <p class="nota">Se crea en una carpeta de tu ordenador con todo lo necesario: la portada, un primer capítulo para empezar a
+    <h2 data-t>Un códice nuevo</h2>
+    <p class="nota" data-t>Se crea en una carpeta de tu ordenador con todo lo necesario: la portada, un primer capítulo para empezar a
     escribir, el registro de referencias e imágenes, el mapa de conceptos… y su propio <b>panel</b>, que se abre al terminar. Todo
     lo que pones aquí se puede cambiar después (en el panel, página «Configuración»).</p>
-    <div class="campo"><label for="c-titulo">Título</label><input type="text" id="c-titulo" placeholder="Introducción a…"></div>
-    <div class="campo"><label for="c-subtitulo">Subtítulo</label><input type="text" id="c-subtitulo" placeholder="(opcional)"></div>
-    <div class="campo"><label for="c-autor">Autor o autores</label><input type="text" id="c-autor"></div>
-    <div class="campo"><label for="c-carpeta">Carpeta</label><input type="text" id="c-carpeta">
-      <div class="ayuda">Dónde se guarda el códice en tu ordenador (una carpeta nueva o vacía).</div></div>
+    <div class="campo"><label for="c-titulo" data-t>Título</label><input type="text" id="c-titulo" placeholder="Introducción a…" data-t-placeholder="Introducción a…"></div>
+    <div class="campo"><label for="c-subtitulo" data-t>Subtítulo</label><input type="text" id="c-subtitulo" placeholder="(opcional)" data-t-placeholder="(opcional)"></div>
+    <div class="campo"><label for="c-autor" data-t>Autor o autores</label><input type="text" id="c-autor"></div>
+    <div class="campo"><label for="c-idioma" data-t>Idioma</label><select id="c-idioma"></select>
+      <div class="ayuda" data-t>El idioma del códice: en él salen los textos que el sistema pone en sus páginas (botones, «Definición», «Figura»…), su portada y su mapa. Lo que escribes, en el idioma en que lo escribas.</div></div>
+    <div class="campo"><label for="c-carpeta" data-t>Carpeta</label><input type="text" id="c-carpeta">
+      <div class="ayuda" data-t>Dónde se guarda el códice en tu ordenador (una carpeta nueva o vacía).</div></div>
     <div class="campo"><span></span><label style="padding:0"><input type="checkbox" id="c-ejemplo">
-      Con el códice de ejemplo: dos capítulos ya escritos, para ver cómo se hace cada cosa (luego se cambian o se borran).</label></div>
+      <span data-t>Con el códice de ejemplo: dos capítulos ya escritos, para ver cómo se hace cada cosa (luego se cambian o se borran).</span></label></div>
     <div class="campo"><span></span><label style="padding:0"><input type="checkbox" id="c-latex">
-      A partir de un libro en LaTeX: sus fuentes se copian al códice y su panel te guía, paso a paso, hasta publicarlo.</label></div>
-    <div class="campo" id="c-latex-campo" hidden><label for="c-latex-carpeta">Fuentes en LaTeX</label><input type="text" id="c-latex-carpeta" placeholder="C:\Users\…\MiLibroLaTeX">
-      <div class="ayuda">La carpeta con el .tex principal, sus capítulos e imágenes. Se COPIA a <code>LaTeX/</code> dentro del códice
+      <span data-t>A partir de un libro en LaTeX: sus fuentes se copian al códice y su panel te guía, paso a paso, hasta publicarlo.</span></label></div>
+    <div class="campo" id="c-latex-campo" hidden><label for="c-latex-carpeta" data-t>Fuentes en LaTeX</label><input type="text" id="c-latex-carpeta" placeholder="C:\Users\…\MiLibroLaTeX">
+      <div class="ayuda" data-t>La carpeta con el .tex principal, sus capítulos e imágenes. Se COPIA a <code>LaTeX/</code> dentro del códice
       (el original no se toca) y se guarda en git tal cual. El códice se crea sin ejemplos.</div></div>
-    <div class="barra"><button id="c-ir">Crear el códice</button><button class="sec" id="c-cancelar">Cancelar</button></div>
+    <div class="barra"><button id="c-ir" data-t>Crear el códice</button><button class="sec" id="c-cancelar" data-t>Cancelar</button></div>
     <div id="c-aviso"></div>
   </section>
 
   <section class="caja" id="f-anadir" hidden>
-    <h2>Añadir un códice que ya tengo</h2>
-    <p class="nota">Si ya tienes un códice hecho con este sistema en tu ordenador (una carpeta con <code>libro.toml</code>), escribe
+    <h2 data-t>Añadir un códice que ya tengo</h2>
+    <p class="nota" data-t>Si ya tienes un códice hecho con este sistema en tu ordenador (una carpeta con <code>libro.toml</code>), escribe
     su carpeta y aparecerá en la lista. No se mueve ni se copia nada.</p>
-    <div class="campo"><label for="a-ruta">Carpeta</label><input type="text" id="a-ruta" placeholder="C:\Users\…\MiLibro"></div>
-    <div class="barra"><button id="a-ir">Añadir</button><button class="sec" id="a-cancelar">Cancelar</button></div>
+    <div class="campo"><label for="a-ruta" data-t>Carpeta</label><input type="text" id="a-ruta" placeholder="C:\Users\…\MiLibro"></div>
+    <div class="barra"><button id="a-ir" data-t>Añadir</button><button class="sec" id="a-cancelar" data-t>Cancelar</button></div>
     <div id="a-aviso"></div>
   </section>
 
@@ -108,6 +110,7 @@
 </main>
 <script>
 'use strict';
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
 const CLAVE = '__CLAVE__';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
@@ -126,6 +129,12 @@ function cargar() {
   return api('/api/libros').then(d => {
     datos = d;
     pintar();
+    // (el idioma de un códice nuevo: por omisión, el del autor, si un códice puede estar en él)
+    const sel = $('#c-idioma'), NOMBRES = {es: 'Español', en: 'English', pt: 'Português', ca: 'Català', fr: 'Français', de: 'Deutsch', it: 'Italiano'};
+    if (!sel.options.length) {
+      sel.innerHTML = (d.idiomas_codice || ['es']).map(c => '<option value="' + c + '">' + (NOMBRES[c] || c) + '</option>').join('');
+      sel.value = (d.idiomas_codice || []).includes(d.idioma_autor) ? d.idioma_autor : 'es';
+    }
     for (const l of d.libros) {
       if (l.existe && !(l.id in sistemas)) { sistemas[l.id] = null; pedirSistema(l.id); }
     }
@@ -144,11 +153,10 @@ function pedirSistema(id) {
 function pintar() {
   const lista = $('#lista');
   if (!datos.libros.length) {
-    lista.innerHTML = `<div class="vacio"><h2>Todavía no hay ningún códice</h2>
-      <p>Un códice es un códice que se puede recorrer de muchas formas: capítulos con código que se ejecuta, un mapa de
-      conceptos, itinerarios y cursos que lo recorren, un asistente para las dudas, y un panel que vigila que todo siga al día.</p>
-      <p><button onclick="mostrar('crear')">＋ Crear un códice nuevo</button></p>
-      <p class="nota">¿Es la primera vez? Marca «Con el códice de ejemplo» al crearlo: verás un códice pequeño ya hecho.</p></div>`;
+    lista.innerHTML = `<div class="vacio"><h2>${t('Todavía no hay ningún códice')}</h2>
+      <p>${t('Un códice es un códice que se puede recorrer de muchas formas: capítulos con código que se ejecuta, un mapa de conceptos, itinerarios y cursos que lo recorren, un asistente para las dudas, y un panel que vigila que todo siga al día.')}</p>
+      <p><button onclick="mostrar('crear')">${t('＋ Crear un códice nuevo')}</button></p>
+      <p class="nota">${t('¿Es la primera vez? Marca «Con el códice de ejemplo» al crearlo: verás un códice pequeño ya hecho.')}</p></div>`;
     return;
   }
   lista.innerHTML = `<div class="libros">${datos.libros.map(tarjeta).join('')}</div>`;
@@ -156,53 +164,54 @@ function pintar() {
 
 function tarjeta(l) {
   if (!l.existe) {
-    return `<div class="libro"><h3>Códice no encontrado</h3><div class="ruta">${esc(l.ruta)}</div>
-      <div class="estado error">Esa carpeta ya no tiene un códice (¿se ha movido o borrado?).</div>
-      <div class="acciones"><button class="peligro" onclick="quitar('${l.id}')">Quitar de la lista</button></div></div>`;
+    return `<div class="libro"><h3>${t('Códice no encontrado')}</h3><div class="ruta">${esc(l.ruta)}</div>
+      <div class="estado error">${t('Esa carpeta ya no tiene un códice (¿se ha movido o borrado?).')}</div>
+      <div class="acciones"><button class="peligro" onclick="quitar('${l.id}')">${t('Quitar de la lista')}</button></div></div>`;
   }
   const p = l.panel || {estado: 'parado'};
   let estado, abrir;
   if (p.estado === 'abierto') {
-    estado = `<div class="estado ok"><span class="luz si"></span>Panel en marcha
-      <span class="nota">(cerrar su pestaña no lo para)</span></div>`;
+    estado = `<div class="estado ok"><span class="luz si"></span>${t('Panel en marcha')}
+      <span class="nota">${t('(cerrar su pestaña no lo para)')}</span></div>`;
     // (por abrir(): mira antes si sigue en marcha y, si no, lo arranca otra vez)
-    abrir = `<button onclick="abrir('${l.id}')">Ir al panel ↗</button>
-      <button class="sec" onclick="cerrar('${l.id}')" title="Para el panel (y lo que esté haciendo)">Cerrar el panel</button>`;
+    abrir = `<button onclick="abrir('${l.id}')">${t('Ir al panel ↗')}</button>
+      <button class="sec" onclick="cerrar('${l.id}')" title="${t('Para el panel (y lo que esté haciendo)')}">${t('Cerrar el panel')}</button>`;
   } else if (p.estado === 'arrancando') {
-    estado = `<div class="estado aviso"><span class="luz arrancando"></span>Abriendo el panel… (${p.segundos} s; la primera vez puede tardar
-      unos minutos)</div>` + (p.salida ? `<details><summary class="nota">Ver qué está haciendo</summary><pre class="salida">${esc(p.salida)}</pre></details>` : '');
-    abrir = `<button disabled>Abriendo…</button>`;
+    estado = `<div class="estado aviso"><span class="luz arrancando"></span>${t('Abriendo el panel… ({segundos} s; la primera vez puede tardar unos minutos)', {segundos: p.segundos})}</div>` +
+      (p.salida ? `<details><summary class="nota">${t('Ver qué está haciendo')}</summary><pre class="salida">${esc(p.salida)}</pre></details>` : '');
+    abrir = `<button disabled>${t('Abriendo…')}</button>`;
   } else if (p.estado === 'error') {
-    estado = `<div class="estado error">El panel no ha podido arrancar:</div><pre class="salida">${esc(p.salida)}</pre>`;
-    abrir = `<button onclick="abrir('${l.id}')">Volver a intentarlo</button>`;
+    estado = `<div class="estado error">${t('El panel no ha podido arrancar:')}</div><pre class="salida">${esc(p.salida)}</pre>`;
+    abrir = `<button onclick="abrir('${l.id}')">${t('Volver a intentarlo')}</button>`;
   } else {
     estado = '';
-    abrir = `<button onclick="abrir('${l.id}')">Abrir el panel</button>`;
+    abrir = `<button onclick="abrir('${l.id}')">${t('Abrir el panel')}</button>`;
   }
   const s = sistemas[l.id];
   let sis = '', poner = '';
   if (s && !l.es_sistema && !s.es_sistema) {
     if (s.error) sis = `<div class="estado error">${esc(s.error)}</div>`;
-    else if (s.sin_registro) sis = `<div class="nota">Este códice no tiene registro del sistema instalado: se pone al día desde la terminal
-      (<code>actualizar_sistema.jl … --registrar</code>).</div>`;
+    else if (s.sin_registro) sis = `<div class="nota">${t('Este códice no tiene registro del sistema instalado: se pone al día desde la terminal (<code>actualizar_sistema.jl … --registrar</code>).')}</div>`;
     else if (s.pendientes > 0) {
-      sis = `<div class="estado aviso">Hay novedades del sistema (${s.pendientes} fichero${s.pendientes > 1 ? 's' : ''})` +
-            (s.conflictos.length ? `, ${s.conflictos.length} cambiados también en el códice` : '') + `.</div>`;
-      poner = `<button class="sec" onclick="actualizar('${l.id}', false)">Poner al día el sistema</button>`;
-    } else sis = `<div class="nota">✓ Sistema al día.</div>`;
+      sis = `<div class="estado aviso">` + (s.conflictos.length
+        ? tn(s.pendientes, 'Hay novedades del sistema ({n} fichero), {cambiados} cambiados también en el códice.',
+             'Hay novedades del sistema ({n} ficheros), {cambiados} cambiados también en el códice.', {cambiados: s.conflictos.length})
+        : tn(s.pendientes, 'Hay novedades del sistema ({n} fichero).', 'Hay novedades del sistema ({n} ficheros).')) + `</div>`;
+      poner = `<button class="sec" onclick="actualizar('${l.id}', false)">${t('Poner al día el sistema')}</button>`;
+    } else sis = `<div class="nota">${t('✓ Sistema al día.')}</div>`;
   }
-  if (l.es_sistema) sis = `<div class="nota">Es el códice de ejemplo del propio sistema (su banco de pruebas).</div>`;
-  const cambios = l.cambios === null ? '<div class="nota">Sin control de versiones (git).</div>' :
-                  l.cambios > 0 ? `<div class="nota">${l.cambios} ficheros cambiados desde la última versión guardada.</div>` : '';
+  if (l.es_sistema) sis = `<div class="nota">${t('Es el códice de ejemplo del propio sistema (su banco de pruebas).')}</div>`;
+  const cambios = l.cambios === null ? `<div class="nota">${t('Sin control de versiones (git).')}</div>` :
+                  l.cambios > 0 ? `<div class="nota">${t('{n} ficheros cambiados desde la última versión guardada.', {n: l.cambios})}</div>` : '';
   // (accesos directos: su web publicada, el repositorio de sus fuentes y, si es otro, el de la web)
-  const enlaces = [[l.web, 'Su web', 'La web publicada del códice'],
-                   [l.repositorio, 'Sus fuentes', 'El repositorio de sus fuentes (git remote origin)'],
-                   [l.publicar_en && l.publicar_en.replace(/\.git$/, '') !== l.repositorio ? l.publicar_en : '', 'Repositorio de la web',
-                    'El repositorio donde se publica la web ([web] publicar_en de libro.toml)']]
+  const enlaces = [[l.web, t('Su web'), t('La web publicada del códice')],
+                   [l.repositorio, t('Sus fuentes'), t('El repositorio de sus fuentes (git remote origin)')],
+                   [l.publicar_en && l.publicar_en.replace(/\.git$/, '') !== l.repositorio ? l.publicar_en : '', t('Repositorio de la web'),
+                    t('El repositorio donde se publica la web ([web] publicar_en de libro.toml)')]]
     .filter(([u]) => /^https?:\/\//.test(u || ''))
-    .map(([u, t, d]) => `<a href="${esc(u)}" target="_blank" title="${esc(d)}: ${esc(u)}">${t} ↗</a>`).join(' · ');
+    .map(([u, rotulo, d]) => `<a href="${esc(u)}" target="_blank" title="${esc(d)}: ${esc(u)}">${rotulo} ↗</a>`).join(' · ');
   return `<div class="libro" id="l-${l.id}">
-    <h3>${esc(l.titulo || '(sin título)')}</h3>
+    <h3>${esc(l.titulo || t('(sin título)'))}</h3>
     ${l.subtitulo ? `<p class="sub">${esc(l.subtitulo)}</p>` : ''}
     ${l.autor ? `<div class="autor">${esc(l.autor)}</div>` : ''}
     <div class="ruta">${esc(l.ruta)}</div>
@@ -211,14 +220,14 @@ function tarjeta(l) {
     <div id="r-${l.id}"></div>
     <div class="acciones">
       ${abrir}
-      <a class="boton sec" href="/ver/${l.id}/index.html" target="_blank" title="La web del códice tal como la verán los lectores (sin ejecutar el código)">Ver el códice</a>
+      <a class="boton sec" href="/ver/${l.id}/index.html" target="_blank" title="${t('La web del códice tal como la verán los lectores (sin ejecutar el código)')}">${t('Ver el códice')}</a>
       ${poner}
       <details class="mas"><summary>⋯</summary><div class="menu">
-        <button class="sec" onclick="carpeta('${l.id}')">Abrir su carpeta</button>
-        <button class="sec" onclick="lanzar('vscode', '${l.id}')" title="Abre la carpeta del códice en VS Code">Abrirlo en VS Code</button>
+        <button class="sec" onclick="carpeta('${l.id}')">${t('Abrir su carpeta')}</button>
+        <button class="sec" onclick="lanzar('vscode', '${l.id}')" title="${t('Abre la carpeta del códice en VS Code')}">${t('Abrirlo en VS Code')}</button>
         <button class="sec" onclick="lanzar('arrancar', '${l.id}')"
-          title="Lo arranca como un lector: el servidor que ejecuta los bloques de código, en su propia ventana (se para al cerrarla)">Leerlo con el código en marcha</button>
-        <button class="peligro" onclick="quitar('${l.id}')" title="No borra nada: solo deja de aparecer aquí">Quitar de la lista</button>
+          title="${t('Lo arranca como un lector: el servidor que ejecuta los bloques de código, en su propia ventana (se para al cerrarla)')}">${t('Leerlo con el código en marcha')}</button>
+        <button class="peligro" onclick="quitar('${l.id}')" title="${t('No borra nada: solo deja de aparecer aquí')}">${t('Quitar de la lista')}</button>
       </div></details>
     </div></div>`;
 }
@@ -234,14 +243,14 @@ function abrir(id) {
 }
 function cerrar(id) {
   const l = datos.libros.find(x => x.id === id);
-  if (!confirm(`¿Cerrar el panel de «${l.titulo || l.ruta}»?\n\nSi está haciendo algo (poner al día, una tarea), se interrumpe.`)) return;
+  if (!confirm(t('¿Cerrar el panel de «{titulo}»?\n\nSi está haciendo algo (poner al día, una tarea), se interrumpe.', {titulo: l.titulo || l.ruta}))) return;
   api('/api/cerrar', {id}).then(cargar).catch(e => { aviso('#aviso', 'error', esc(e.message)); cargar(); });
 }
 // (al volver a esta pestaña, el estado de verdad: un panel puede haberse cerrado o abierto mientras tanto)
 document.addEventListener('visibilitychange', () => { if (!document.hidden && datos) cargar(); });
 function quitar(id) {
   const l = datos.libros.find(x => x.id === id);
-  if (!confirm(`¿Quitar «${l.titulo || l.ruta}» de la lista?\n\nNo se borra nada: el códice sigue en su carpeta y se puede volver a añadir.`)) return;
+  if (!confirm(t('¿Quitar «{titulo}» de la lista?\n\nNo se borra nada: el códice sigue en su carpeta y se puede volver a añadir.', {titulo: l.titulo || l.ruta}))) return;
   api('/api/quitar', {id}).then(cargar).catch(e => aviso('#aviso', 'error', esc(e.message)));
 }
 function carpeta(id) { api('/api/carpeta', {id}).catch(e => aviso('#aviso', 'error', esc(e.message))); }
@@ -252,19 +261,18 @@ function lanzar(que, id) {
 
 function actualizar(id, guardarAntes) {
   const zona = `#r-${id}`;
-  aviso(zona, 'info', 'Poniendo al día el sistema…');
+  aviso(zona, 'info', t('Poniendo al día el sistema…'));
   api('/api/actualizar', {id, guardar_antes: guardarAntes}).then(r => {
     if (r.a_medias) {
-      $(zona).innerHTML = `<div class="aviso info">El códice tiene ${r.a_medias} ficheros cambiados desde la última versión guardada. Para poder
-        deshacer la actualización si algo va mal, antes se guarda una versión con lo que hay ahora.
-        <div class="barra" style="margin-top:.5em"><button onclick="actualizar('${id}', true)">Guardar una versión y poner al día</button>
-        <button class="sec" onclick="aviso('${zona}')">Ahora no</button></div></div>`;
+      $(zona).innerHTML = `<div class="aviso info">${t('El códice tiene {n} ficheros cambiados desde la última versión guardada. Para poder deshacer la actualización si algo va mal, antes se guarda una versión con lo que hay ahora.', {n: r.a_medias})}
+        <div class="barra" style="margin-top:.5em"><button onclick="actualizar('${id}', true)">${t('Guardar una versión y poner al día')}</button>
+        <button class="sec" onclick="aviso('${zona}')">${t('Ahora no')}</button></div></div>`;
       return;
     }
-    let html = 'Sistema al día.';
-    if (r.conflictos.length) html = `Sistema al día, salvo ${r.conflictos.length} ficheros que también había cambiado el códice: la versión nueva
-      está a su lado, como <code>…sistema-nuevo</code> (${r.conflictos.map(esc).join(', ')}), para juntarlas a mano.`;
-    if (r.panel_abierto) html += ' El panel de este códice estaba abierto: ciérralo y vuelve a abrirlo para que use el sistema nuevo.';
+    let html = t('Sistema al día.');
+    if (r.conflictos.length) html = t('Sistema al día, salvo {n} ficheros que también había cambiado el códice: la versión nueva está a su lado, como <code>…sistema-nuevo</code> ({ficheros}), para juntarlas a mano.',
+      {n: r.conflictos.length, ficheros: r.conflictos.map(esc).join(', ')});
+    if (r.panel_abierto) html += ' ' + t('El panel de este códice estaba abierto: ciérralo y vuelve a abrirlo para que use el sistema nuevo.');
     aviso(zona, r.conflictos.length ? 'info' : 'ok', html);
     delete sistemas[id];
     cargar();
@@ -284,7 +292,7 @@ $('#c-cancelar').onclick = $('#a-cancelar').onclick = () => mostrar(null);
 
 // La carpeta se propone desde el título («Lógica Informática» → <carpeta de los códices>/LogicaInformatica) hasta que se toca a mano
 let carpetaTocada = false;
-const carpetaPara = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/)
+const carpetaPara = titulo => titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/)
   .filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join('') || 'MiLibro';
 function proponerCarpeta() {
   if (carpetaTocada || !datos) return;
@@ -302,19 +310,19 @@ $('#c-carpeta').addEventListener('input', () => carpetaTocada = true);
 
 $('#c-ir').onclick = () => {
   const d = {titulo: $('#c-titulo').value.trim(), subtitulo: $('#c-subtitulo').value.trim(), autor: $('#c-autor').value.trim(),
-             carpeta: $('#c-carpeta').value.trim(), ejemplo: $('#c-ejemplo').checked,
+             carpeta: $('#c-carpeta').value.trim(), ejemplo: $('#c-ejemplo').checked, idioma: $('#c-idioma').value || 'es',
              latex: $('#c-latex').checked ? $('#c-latex-carpeta').value.trim() : ''};
-  if (!d.titulo || !d.autor) { aviso('#c-aviso', 'error', 'Hace falta al menos el título y el autor.'); return; }
-  if ($('#c-latex').checked && !d.latex) { aviso('#c-aviso', 'error', 'Escribe la carpeta de las fuentes en LaTeX.'); return; }
+  if (!d.titulo || !d.autor) { aviso('#c-aviso', 'error', t('Hace falta al menos el título y el autor.')); return; }
+  if ($('#c-latex').checked && !d.latex) { aviso('#c-aviso', 'error', t('Escribe la carpeta de las fuentes en LaTeX.')); return; }
   if (d.latex) d.ejemplo = false;
   $('#c-ir').disabled = true;
-  aviso('#c-aviso', 'info', 'Creando el códice… (unos segundos)');
+  aviso('#c-aviso', 'info', t('Creando el códice… (unos segundos)'));
   // (la ventana del panel, ya: si no, el navegador la bloquearía)
   const w = window.open('/esperando', '_blank');      // («Creando el códice…»; cuando se sepa cuál es, su arranque)
   api('/api/crear', d).then(r => {
     if (w && !w.closed) w.location = '/esperando?id=' + encodeURIComponent(r.id) + '&nuevo=1';
     else nuevos.add(r.id);        // (si cerraron la espera: «Abrir el panel» la abrirá como la primera vez)
-    aviso('#c-aviso', 'ok', `Códice creado. Su panel se abre en otra pestaña; empieza por la página «Estado».`);
+    aviso('#c-aviso', 'ok', t('Códice creado. Su panel se abre en otra pestaña; empieza por la página «Estado».'));
     ['#c-titulo', '#c-subtitulo'].forEach(s => $(s).value = '');
     carpetaTocada = false;
     setTimeout(() => { mostrar(null); aviso('#c-aviso'); }, 4000);
@@ -334,15 +342,15 @@ function mirarAplicacion() {
   api('/api/aplicacion').then(a => {
     if (a.sin_conexion || a.sin_git || a.sin_remoto || a.al_dia) { aviso('#aplicacion'); return; }
     if (a.cambios > 0 || a.propios > 0) { aviso('#aplicacion'); return; }      // (el repositorio de desarrollo del sistema: con git)
-    aviso('#aplicacion', 'info', `Hay una versión nueva de la aplicación${a.nueva_fecha ? ' (del ' + esc(a.nueva_fecha) + ')' : ''}; ` +
-      `tienes la ${esc(a.commit)}${a.fecha ? ' (del ' + esc(a.fecha) + ')' : ''}. Tus códices no se tocan: después, cada uno se ` +
-      `pone al día con su botón. <button id="b-app" style="margin-left:.6em">Poner al día la aplicación</button>`);
+    const deFecha = f => f ? ' ' + t('(del {fecha})', {fecha: esc(f)}) : '';
+    aviso('#aplicacion', 'info', t('Hay una versión nueva de la aplicación{nueva}; tienes la {commit}{fecha}. Tus códices no se tocan: después, cada uno se pone al día con su botón.',
+      {nueva: deFecha(a.nueva_fecha), commit: esc(a.commit), fecha: deFecha(a.fecha)}) +
+      ` <button id="b-app" style="margin-left:.6em">${t('Poner al día la aplicación')}</button>`);
     $('#b-app').onclick = () => {
       $('#b-app').disabled = true;
-      api('/api/aplicacion', {}).then(r => aviso('#aplicacion', 'ok', r.ya ? 'La aplicación ya estaba al día.' :
-        `Aplicación al día (${esc(r.antes)} → ${esc(r.commit)}). Para usarla, <b>cierra la ventana negra del Scriptorium y ` +
-        `vuelve a abrirla</b> (doble clic en <code>scriptorium.bat</code>, o <code>scriptorium.sh</code>); después, pon al día ` +
-        `el sistema de cada códice con su botón.`))
+      api('/api/aplicacion', {}).then(r => aviso('#aplicacion', 'ok', r.ya ? t('La aplicación ya estaba al día.') :
+        t('Aplicación al día ({antes} → {commit}). Para usarla, <b>cierra la ventana negra del Scriptorium y vuelve a abrirla</b> (doble clic en <code>scriptorium.bat</code>, o <code>scriptorium.sh</code>); después, pon al día el sistema de cada códice con su botón.',
+          {antes: esc(r.antes), commit: esc(r.commit)})))
         .catch(e => { aviso('#aplicacion', 'error', esc(e.message)); });
     };
   }).catch(() => aviso('#aplicacion'));

@@ -76,7 +76,7 @@ function ruta_de(id)
     for r in rutas_registradas()
         id_de(r) == id && return r
     end
-    error("ese códice no está en la lista")
+    error(ta("ese códice no está en la lista"))
 end
 
 # ── Los paneles ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -133,13 +133,12 @@ function cerrar_panel(id)
     for _ in 1:2                                       # (el que siga abierto: lo arrancara la biblioteca o no)
         p = get(paneles_abiertos(), id, nothing)
         p === nothing && return Dict("ok" => true)
-        p.pid == 0 && error("Este panel no se puede cerrar desde aquí (su sistema es anterior al Scriptorium: ponlo al día). " *
-                            "Ciérralo en su ventana de la terminal.")
-        es_julia(p.pid) || error("El proceso de ese panel no es de Julia: no se cierra.")
+        p.pid == 0 && error(ta("Este panel no se puede cerrar desde aquí (su sistema es anterior al Scriptorium: ponlo al día). Ciérralo en su ventana de la terminal."))
+        es_julia(p.pid) || error(ta("El proceso de ese panel no es de Julia: no se cierra."))
         matar(p.pid)
         sleep(1)
     end
-    get(paneles_abiertos(), id, nothing) === nothing || error("El panel no se ha cerrado.")
+    get(paneles_abiertos(), id, nothing) === nothing || error(ta("El panel no se ha cerrado."))
     return Dict("ok" => true)
 end
 # (en Windows, con todo lo que cuelga de él: el servidor del códice y las tareas en marcha)
@@ -158,7 +157,7 @@ function abrir_panel(id)
         a = get(ARRANCADOS, id, nothing)
         a !== nothing && process_running(a.proceso) && return Dict("arrancando" => true)
         panel = joinpath(ruta, "herramientas", "panel", "panel.jl")
-        isfile(panel) || error("ese códice no tiene panel (herramientas/panel/panel.jl)")
+        isfile(panel) || error(ta("ese códice no tiene panel (herramientas/panel/panel.jl)"))
         salida = IOBuffer()
         entorno = merge(Dict(ENV), Dict("CODICE_NO_NAVEGADOR" => "1", "BIBLIOTECA_URL" => "http://127.0.0.1:$PUERTO/"))
         # Antes que el panel, en el mismo proceso, el ENTORNO DE JULIA DEL LIBRO (su Project.toml: lo que usan sus bloques,
@@ -201,7 +200,7 @@ function detalle_paso(lineas)
     i = findlast(l -> startswith(l, "· "), lineas)
     i === nothing && return ""
     resto = lineas[i+1:end]
-    startswith(lineas[i], "· Panel listo") && return "esperando a que responda"
+    startswith(lineas[i], "· Panel listo") && return ta("esperando a que responda")
     que, paquetes, artefactos, compilados = "", 0, 0, 0
     for l in resto
         if occursin(r"^Updating registry|^Cloning registry|^Installing known registries", l)
@@ -218,11 +217,11 @@ function detalle_paso(lineas)
             compilados += 1
         end
     end
-    que == "registro" && return "actualizando la lista de paquetes de Julia"
-    que == "paquetes" && return "descargando paquetes: $paquetes"
-    que == "artefactos" && return "descargando bibliotecas" * (artefactos > 0 ? ": $artefactos" : "") *
-                                   (paquetes > 0 ? " (paquetes ya descargados: $paquetes)" : "")
-    que == "compilar" && return "compilando paquetes: $compilados listos (los grandes, como Plots, tardan sin decir nada)"
+    que == "registro" && return ta("actualizando la lista de paquetes de Julia")
+    que == "paquetes" && return ta("descargando paquetes: {n}"; n = paquetes)
+    que == "artefactos" && return (artefactos > 0 ? ta("descargando bibliotecas: {n}"; n = artefactos) : ta("descargando bibliotecas")) *
+                                   (paquetes > 0 ? ta(" (paquetes ya descargados: {n})"; n = paquetes) : "")
+    que == "compilar" && return ta("compilando paquetes: {n} listos (los grandes, como Plots, tardan sin decir nada)"; n = compilados)
     return ""
 end
 
@@ -285,7 +284,10 @@ function libros()
     abiertos = paneles_abiertos()
     r = leer_registro()
     return Dict("libros" => [ficha(String(l["ruta"]), abiertos) for l in r["libros"]],
-                "carpeta_libros" => r["carpeta_libros"], "sistema" => nombre_sistema(RAIZ), "commit" => commit_de(RAIZ))
+                "carpeta_libros" => r["carpeta_libros"], "sistema" => nombre_sistema(RAIZ), "commit" => commit_de(RAIZ),
+                # (los idiomas en que puede estar un códice nuevo: el español y los que tienen catálogo del lector, md/idiomas/)
+                "idiomas_codice" => vcat(["es"], sort([f[1:end-3] for f in readdir(joinpath(RAIZ, "md", "idiomas")) if occursin(r"^[a-z]{2,3}\.js$", f)])),
+                "idioma_autor" => Comun.Idioma.idioma_autor())
 end
 
 "Qué cambiaría al poner al día el sistema de un códice (la lista de actualizar_sistema.jl, contada)."
@@ -315,7 +317,7 @@ end
 function actualizar(id, guardar_antes::Bool)
     ruta = ruta_de(id)
     cambios = git_cambios(ruta)
-    cambios === nothing && error("Ese códice no tiene git: sin él, la actualización no se podría deshacer.")
+    cambios === nothing && error(ta("Ese códice no tiene git: sin él, la actualización no se podría deshacer."))
     if cambios > 0
         guardar_antes || return Dict("a_medias" => cambios)
         guardar_version(ruta, "Versión guardada antes de poner al día el sistema")
@@ -340,10 +342,10 @@ end
 
 function crear(datos)
     titulo, autor = strip(string(get(datos, "titulo", ""))), strip(string(get(datos, "autor", "")))
-    (isempty(titulo) || isempty(autor)) && error("Hace falta el título y el autor.")
+    (isempty(titulo) || isempty(autor)) && error(ta("Hace falta el título y el autor."))
     carpeta = strip(string(get(datos, "carpeta", "")))
     isempty(carpeta) && (carpeta = joinpath(leer_registro()["carpeta_libros"], carpeta_para(titulo)))
-    isabspath(carpeta) || error("La carpeta tiene que ser una ruta completa (p. ej. $(joinpath(homedir(), "Libros", "MiLibro"))).")
+    isabspath(carpeta) || error(ta("La carpeta tiene que ser una ruta completa (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", "MiLibro")))
     o = Dict{String, Any}("carpeta" => carpeta, "titulo" => titulo, "autor" => autor,
                           "subtitulo" => strip(string(get(datos, "subtitulo", ""))), "autor-url" => "", "afiliacion" => "",
                           "anio" => string(year(today())), "idioma" => strip(string(get(datos, "idioma", "es"))), "clave" => "", "web" => "", "librerias" => "Julia/Librerias",
@@ -354,11 +356,11 @@ function crear(datos)
     latex = strip(string(get(datos, "latex", "")), [' ', '"', '\''])
     if !isempty(latex)
         (isabspath(latex) && isdir(latex)) ||
-            error("La carpeta de las fuentes en LaTeX tiene que existir y escribirse completa (p. ej. $(joinpath(homedir(), "Libros", "MiLibroLaTeX"))).")
+            error(ta("La carpeta de las fuentes en LaTeX tiene que existir y escribirse completa (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", "MiLibroLaTeX")))
         any(f -> endswith(lowercase(f), ".tex"), (f for (_, _, fs) in walkdir(latex) for f in fs)) ||
-            error("En la carpeta de las fuentes no hay ningún .tex.")
+            error(ta("En la carpeta de las fuentes no hay ningún .tex."))
         lowercase(normalizar(latex)) == lowercase(normalizar(carpeta)) &&
-            error("El códice va en una carpeta NUEVA: las fuentes se copian a su LaTeX/, nunca se mueven.")
+            error(ta("El códice va en una carpeta NUEVA: las fuentes se copian a su LaTeX/, nunca se mueven."))
         o["ejemplo"], o["sin-ejemplos"] = false, true
     end
     salida = IOBuffer()
@@ -368,8 +370,7 @@ function crear(datos)
         isdefined(Main, :MigracionLatex) || Base.include(Main, joinpath(RAIZ, "herramientas", "importar", "migracion.jl"))
         doc = Base.invokelatest(Main.MigracionLatex.preparar, destino, latex)
         guardar_version(destino, "Las fuentes en LaTeX, tal cual (LaTeX/)")
-        println(salida, "5. Las fuentes en LaTeX, copiadas a LaTeX/ y guardadas en git (documento principal: $doc). " *
-                        "Sigue en el panel: «Herramientas» → «Migración desde LaTeX».")
+        println(salida, ta("5. Las fuentes en LaTeX, copiadas a LaTeX/ y guardadas en git (documento principal: {doc}). Sigue en el panel: «Herramientas» → «Migración desde LaTeX»."; doc = doc))
     end
     registrar!(destino)
     # (la carpeta de los códices nuevos: la última usada)
@@ -381,9 +382,9 @@ end
 
 function anadir(datos)
     texto = strip(string(get(datos, "ruta", "")), [' ', '"', '\''])         # (con o sin comillas, como la copia el explorador)
-    (isempty(texto) || !isabspath(texto)) && error("Escribe la carpeta completa del códice (p. ej. $(joinpath(homedir(), "Libros", "MiLibro"))).")
+    (isempty(texto) || !isabspath(texto)) && error(ta("Escribe la carpeta completa del códice (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", "MiLibro")))
     ruta = normalizar(texto)
-    isfile(joinpath(ruta, "libro.toml")) || error("En esa carpeta no hay un códice (falta libro.toml).")
+    isfile(joinpath(ruta, "libro.toml")) || error(ta("En esa carpeta no hay un códice (falta libro.toml)."))
     registrar!(ruta)
     return Dict("ok" => true, "id" => id_de(ruta))
 end
@@ -419,7 +420,7 @@ end
 function abrir_vscode(id)
     ruta = ruta_de(id)
     code = Sys.which(Sys.iswindows() ? "code.cmd" : "code")
-    code === nothing && error("No encuentro VS Code (la orden «code»). Instálalo o, en VS Code, «Shell Command: Install 'code' command in PATH».")
+    code === nothing && error(ta("No encuentro VS Code (la orden «code»). Instálalo o, en VS Code, «Shell Command: Install 'code' command in PATH»."))
     run(Cmd(`$code $ruta`; detach = true); wait = false)
     return Dict("ok" => true)
 end
@@ -429,14 +430,14 @@ function arrancar_codice(id)
     ruta = ruta_de(id)
     if Sys.iswindows()
         bat = joinpath(ruta, "Julia", "Servidor", "arrancar.bat")
-        isfile(bat) || error("Este códice no tiene Julia/Servidor/arrancar.bat: pon al día su sistema.")
+        isfile(bat) || error(ta("Este códice no tiene Julia/Servidor/arrancar.bat: pon al día su sistema."))
         run(Cmd(`cmd /c start "" cmd /c $bat`; dir = ruta, detach = true); wait = false)   # (/c: la ventana se cierra al acabar)
     else
         sh = joinpath(ruta, "Julia", "Servidor", "arrancar.sh")
-        isfile(sh) || error("Este códice no tiene Julia/Servidor/arrancar.sh: pon al día su sistema.")
+        isfile(sh) || error(ta("Este códice no tiene Julia/Servidor/arrancar.sh: pon al día su sistema."))
         terminal = Sys.isapple() ? `open -a Terminal $sh` :
                    something(Sys.which("x-terminal-emulator"), Sys.which("gnome-terminal"), Sys.which("xterm"), Some(nothing))
-        terminal === nothing && error("No encuentro una terminal para abrirlo: ejecuta $sh desde una.")
+        terminal === nothing && error(ta("No encuentro una terminal para abrirlo: ejecuta {fichero} desde una."; fichero = sh))
         run(Cmd(terminal isa Cmd ? terminal : `$terminal -e bash $sh`; dir = ruta, detach = true); wait = false)
     end
     return Dict("ok" => true)
@@ -532,12 +533,12 @@ function conceptos_accion(d)
     elseif accion == "quitar_ya_no"
         return Dict("n" => CC.cambiar(CC.quitar_ya_no!))
     elseif accion == "proponer"
-        PROPUESTA["activa"] && error("ya hay una propuesta en marcha")
+        PROPUESTA["activa"] && error(ta("ya hay una propuesta en marcha"))
         modelo, nombre = CC.modelo_de(ruta_de(String(d["id"])); modelo = strip(String(get(d, "modelo", ""))))
         empty!(PROPUESTA["lineas"]); PROPUESTA["error"] = ""; PROPUESTA["parar"][] = false; PROPUESTA["activa"] = true
         @async try
             CC.proponer(modelo, nombre; parar = PROPUESTA["parar"], avisar = l -> push!(PROPUESTA["lineas"], l))
-            push!(PROPUESTA["lineas"], PROPUESTA["parar"][] ? "Parada." : "Terminada.")
+            push!(PROPUESTA["lineas"], PROPUESTA["parar"][] ? ta("Parada.") : ta("Terminada."))
         catch e
             PROPUESTA["error"] = sprint(showerror, e)
         finally
@@ -547,7 +548,7 @@ function conceptos_accion(d)
     elseif accion == "parar"
         PROPUESTA["parar"][] = true
     else
-        error("acción desconocida: $accion")
+        error(ta("acción desconocida: {accion}"; accion = accion))
     end
     return Dict("ok" => true)
 end
@@ -610,13 +611,13 @@ trabajo_estado() = Dict("activa" => TRABAJO["activa"], "que" => TRABAJO["que"], 
 
 "Lanza `f(avisar)` como el trabajo en segundo plano (uno a la vez)."
 function trabajo!(f, que)
-    TRABAJO["activa"] && error("ya hay un trabajo en marcha: $(TRABAJO["que"])")
+    TRABAJO["activa"] && error(ta("ya hay un trabajo en marcha: {que}"; que = TRABAJO["que"]))
     empty!(TRABAJO["lineas"]); TRABAJO["que"] = que; TRABAJO["parar"][] = false; TRABAJO["activa"] = true
     @async try
         f(l -> push!(TRABAJO["lineas"], l))
-        push!(TRABAJO["lineas"], TRABAJO["parar"][] ? "Parado." : "Terminado.")
+        push!(TRABAJO["lineas"], TRABAJO["parar"][] ? ta("Parado.") : ta("Terminado."))
     catch e
-        push!(TRABAJO["lineas"], "ERROR: " * sprint(showerror, e))
+        push!(TRABAJO["lineas"], ta("ERROR: {error}"; error = sprint(showerror, e)))
     finally
         TRABAJO["activa"] = false
     end
@@ -639,19 +640,20 @@ function comprobar_piezas(avisar, lista = codices_de_trabajo())
     herramienta = joinpath(RAIZ, "herramientas", "panel", "poner_al_dia.jl")
     for (id, ruta, titulo) in lista
         TRABAJO["parar"][] && break
-        avisar("$titulo: preguntando a su panel…")
+        avisar(ta("{titulo}: preguntando a su panel…"; titulo = titulo))
         t0 = time()
         _, texto = salida_de(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $herramienta $ruta --ver --json`)
         m = match(r"(?m)^JSON: (.*)$", texto)
         if m === nothing
             PIEZAS[id] = Dict("error" => strip(last(texto, 400)), "fecha" => Dates.format(now(), "HH:MM"))
-            avisar("$titulo: no se ha podido saber ($(round(Int, time() - t0)) s)")
+            avisar(ta("{titulo}: no se ha podido saber ({s} s)"; titulo = titulo, s = round(Int, time() - t0)))
         else
             plan = JSON.parse(m.captures[1])
             plan["fecha"] = Dates.format(now(), "HH:MM")
             PIEZAS[id] = plan
-            avisar("$titulo: $(length(plan["pasos"])) paso(s) para ponerlo al día, $(length(plan["a_mano"])) a mano, " *
-                   "$(plan["para_el_autor"]) para revisar ($(round(Int, time() - t0)) s)")
+            avisar(ta("{titulo}: {pasos} paso(s) para ponerlo al día, {a_mano} a mano, {revisar} para revisar ({s} s)";
+                      titulo = titulo, pasos = length(plan["pasos"]), a_mano = length(plan["a_mano"]),
+                      revisar = plan["para_el_autor"], s = round(Int, time() - t0)))
         end
     end
 end
@@ -659,37 +661,40 @@ end
 "Pone al día el sistema de todos los códices que no tengan trabajo a medias; con `subir`, sube cada uno a su remoto."
 function propagar_todos(avisar, subir::Bool)
     pendiente = sistema_sin_guardar()
-    isempty(pendiente) || error("el sistema tiene cambios sin guardar (" * join(pendiente, ", ") * "): guárdalos en su "*
-                                 "repositorio antes de propagarlos")
+    isempty(pendiente) || error(ta("el sistema tiene cambios sin guardar ({ficheros}): guárdalos en su repositorio antes de propagarlos";
+                                   ficheros = join(pendiente, ", ")))
     for (id, ruta, titulo) in codices_de_trabajo()
         TRABAJO["parar"][] && break
         cambios = git_cambios(ruta)
         if cambios === nothing
-            avisar("$titulo: sin git; no se toca (la actualización no se podría deshacer)"); continue
+            avisar(ta("{titulo}: sin git; no se toca (la actualización no se podría deshacer)"; titulo = titulo)); continue
         elseif cambios > 0
-            avisar("$titulo: tiene $cambios cambio(s) sin guardar; se deja para cuando esté limpio"); continue
+            avisar(ta("{titulo}: tiene {n} cambio(s) sin guardar; se deja para cuando esté limpio"; titulo = titulo, n = cambios)); continue
         end
         pendientes = estado_sistema(id)
         if get(pendientes, "sin_registro", false)
-            avisar("$titulo: no tiene registro de lo instalado (actualizar_sistema.jl --registrar, la primera vez)"); continue
+            avisar(ta("{titulo}: no tiene registro de lo instalado (actualizar_sistema.jl --registrar, la primera vez)"; titulo = titulo)); continue
         elseif get(pendientes, "pendientes", 0) == 0
-            avisar("$titulo: ya está al día")
+            avisar(ta("{titulo}: ya está al día"; titulo = titulo))
         else
             r = actualizar(id, false)
             if !isempty(r["conflictos"])
-                avisar("$titulo: CONFLICTOS en $(join(r["conflictos"], ", ")) (junta a mano los *.sistema-nuevo; no se ha guardado)")
+                avisar(ta("{titulo}: CONFLICTOS en {ficheros} (junta a mano los *.sistema-nuevo; no se ha guardado)";
+                          titulo = titulo, ficheros = join(r["conflictos"], ", ")))
                 continue
             end
-            avisar("$titulo: sistema al día ($(pendientes["pendientes"]) fichero(s))" *
-                   (r["panel_abierto"] ? "; su panel está abierto: reinícialo" : ""))
+            avisar(r["panel_abierto"] ?
+                   ta("{titulo}: sistema al día ({n} fichero(s)); su panel está abierto: reinícialo"; titulo = titulo, n = pendientes["pendientes"]) :
+                   ta("{titulo}: sistema al día ({n} fichero(s))"; titulo = titulo, n = pendientes["pendientes"]))
         end
         if subir
             g = git_remoto(ruta)
             if !get(g, "remoto", false)
-                avisar("$titulo: sin repositorio remoto; no se sube")
+                avisar(ta("{titulo}: sin repositorio remoto; no se sube"; titulo = titulo))
             elseif g["sin_subir"] > 0
                 ok, texto = salida_de(`git -C $ruta push -q`)
-                avisar(ok ? "$titulo: subido ($(g["sin_subir"]) commit(s))" : "$titulo: NO se ha podido subir: $(strip(texto))")
+                avisar(ok ? ta("{titulo}: subido ({n} commit(s))"; titulo = titulo, n = g["sin_subir"]) :
+                            ta("{titulo}: NO se ha podido subir: {error}"; titulo = titulo, error = strip(texto)))
             end
         end
     end
@@ -735,7 +740,7 @@ function poner_al_dia_todos(avisar, lista, llm::Bool)
         else
             delete!(PIEZAS, id)
         end
-        ok || avisar("    (no ha terminado bien: mira su panel)")
+        ok || avisar(ta("    (no ha terminado bien: mira su panel)"))
     end
 end
 
@@ -755,12 +760,13 @@ function guardar_todos(avisar, lista, mensaje)
                 r = Repositorio.subir(ruta)
                 avisar("$titulo: " * join(r["pasos"], "; "))
             else
-                avisar("$titulo: nada que guardar ni que subir")
+                avisar(ta("{titulo}: nada que guardar ni que subir"; titulo = titulo))
                 continue
             end
             delete!(PIEZAS, id)                    # (lo que quedaba a mano ha cambiado)
         catch err
-            avisar("$titulo: NO se ha guardado: " * (err isa Repositorio.ErrorRepositorio ? err.mensaje : sprint(showerror, err)))
+            avisar(ta("{titulo}: NO se ha guardado: {error}"; titulo = titulo,
+                      error = err isa Repositorio.ErrorRepositorio ? err.mensaje : sprint(showerror, err)))
         end
     end
 end
@@ -770,16 +776,16 @@ function publicar_todos(avisar, lista)
     for (id, ruta, titulo) in lista
         TRABAJO["parar"][] && break
         if isempty(strip(string(dato(configuracion_libro(ruta), "web", "url", ""))))
-            avisar("$titulo: no tiene web ([web] url en libro.toml): no se publica"); continue
+            avisar(ta("{titulo}: no tiene web ([web] url en libro.toml): no se publica"; titulo = titulo)); continue
         end
         cambios = git_cambios(ruta)
         if cambios !== nothing && cambios > 0
-            avisar("$titulo: tiene $cambios cambio(s) sin guardar: guárdalos antes de publicar"); continue
+            avisar(ta("{titulo}: tiene {n} cambio(s) sin guardar: guárdalos antes de publicar"; titulo = titulo, n = cambios)); continue
         end
         avisar("── $titulo")
         ok, _ = correr(`$JULIA --startup-file=no --project=$(joinpath(ruta, "Julia", "Servidor")) $(joinpath(ruta, "herramientas", "publicacion", "github_pages.jl"))`,
                        avisar; dir = ruta)
-        avisar(ok ? "    → publicada" : "    → NO se ha podido publicar")
+        avisar(ok ? ta("    → publicada") : ta("    → NO se ha podido publicar"))
         delete!(PIEZAS, id)
     end
 end
@@ -796,16 +802,16 @@ function probar_paquetes(avisar, lista, local_::Bool, julia::AbstractString, lim
     for (id, ruta, titulo) in lista
         TRABAJO["parar"][] && break
         if isempty(strip(string(dato(configuracion_libro(ruta), "libro", "nombre_clave", ""))))
-            avisar("$titulo: no tiene paquete de prácticas"); continue
+            avisar(ta("{titulo}: no tiene paquete de prácticas"; titulo = titulo)); continue
         end
         if !local_ && isempty(strip(string(dato(configuracion_libro(ruta), "web", "url", ""))))
-            avisar("$titulo: no tiene web, así que no hay paquete publicado (para el de descargas/, marca esa casilla)"); continue
+            avisar(ta("{titulo}: no tiene web, así que no hay paquete publicado (para el de descargas/, marca esa casilla)"; titulo = titulo)); continue
         end
         avisar("── $titulo")
         ok, lineas = correr(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $herramienta $ruta $args`, avisar)
-        push!(resumen, "$titulo: " * (ok ? "bien" : "CON PROBLEMAS"))
+        push!(resumen, ok ? ta("{titulo}: bien"; titulo = titulo) : ta("{titulo}: CON PROBLEMAS"; titulo = titulo))
     end
-    isempty(resumen) || avisar("Resumen: " * join(resumen, " · "))
+    isempty(resumen) || avisar(ta("Resumen: {lista}"; lista = join(resumen, " · ")))
 end
 
 isdefined(@__MODULE__, :DevolverAlSistema) || include(joinpath(RAIZ, "herramientas", "nuevo_libro", "devolver_al_sistema.jl"))
@@ -823,8 +829,9 @@ function devolver_todos(avisar, lista)
         TRABAJO["parar"][] && break
         p, _ = DevolverAlSistema.plan(ruta; raiz = RAIZ)
         if isempty(p["traer"]) && isempty(p["conflicto"])
-            avisar("$titulo: ningún arreglo que traer" *
-                   (isempty(p["nuevos"]) ? "" : " (tiene $(length(p["nuevos"])) fichero(s) nuevo(s) en carpetas del sistema: si son del sistema, a mano)"))
+            avisar(isempty(p["nuevos"]) ? ta("{titulo}: ningún arreglo que traer"; titulo = titulo) :
+                   ta("{titulo}: ningún arreglo que traer (tiene {n} fichero(s) nuevo(s) en carpetas del sistema: si son del sistema, a mano)";
+                      titulo = titulo, n = length(p["nuevos"])))
             continue
         end
         avisar("── $titulo")
@@ -841,53 +848,54 @@ function devolver_todos(avisar, lista)
     isempty(cambiados) && return
     ok, texto = salida_de(`git -C $RAIZ diff --stat -- $cambiados`)
     texto = join(filter(l -> !startswith(l, "warning:"), split(texto, '\n')), '\n')
-    ok && !isempty(strip(texto)) && (avisar("Cambios en el sistema (revísalos antes de guardarlos: git diff, o en VS Code):");
+    ok && !isempty(strip(texto)) && (avisar(ta("Cambios en el sistema (revísalos antes de guardarlos: git diff, o en VS Code):"));
                                      foreach(l -> avisar("    " * l), split(rstrip(texto), '\n')))
 end
 
 "Guarda (commit) y sube SOLO los ficheros del sistema que han cambiado (no lo demás del repositorio)."
 function guardar_sistema(avisar, mensaje)
     pendientes = del_libro_pendientes()
-    isempty(pendientes) || error("quedan versiones por juntar a mano (" * join(pendientes, ", ") * "): júntalas y bórralas antes")
+    isempty(pendientes) || error(ta("quedan versiones por juntar a mano ({ficheros}): júntalas y bórralas antes";
+                                    ficheros = join(pendientes, ", ")))
     ficheros = sistema_sin_guardar()
-    isempty(ficheros) && (avisar("El sistema no tiene cambios sin guardar."); return)
+    isempty(ficheros) && (avisar(ta("El sistema no tiene cambios sin guardar.")); return)
     ok, texto = salida_de(`git -C $RAIZ add -- $ficheros`)
     ok || error("git add: $texto")
     buf = IOBuffer()
     p = run(pipeline(Cmd(`git -C $RAIZ commit -q -F -`; ignorestatus = true); stdin = IOBuffer(mensaje), stdout = buf, stderr = buf))
     p.exitcode == 0 || error("git commit: " * String(take!(buf)))
-    avisar("Guardado en el sistema ($(commit_de(RAIZ))): " * join(ficheros, ", "))
+    avisar(ta("Guardado en el sistema ({commit}): {ficheros}"; commit = commit_de(RAIZ), ficheros = join(ficheros, ", ")))
     ok, texto = salida_de(`git -C $RAIZ push -q`)
-    avisar(ok ? "Subido a su repositorio. Ahora ya se puede propagar a todos." : "NO se ha podido subir: $(strip(texto))")
+    avisar(ok ? ta("Subido a su repositorio. Ahora ya se puede propagar a todos.") : ta("NO se ha podido subir: {error}"; error = strip(texto)))
 end
 
 function todos_accion(d)
     accion = String(d["accion"])
-    accion == "comprobar" && return trabajo!(a -> comprobar_piezas(a, elegidos(d)), "Comprobando las piezas de cada códice")
+    accion == "comprobar" && return trabajo!(a -> comprobar_piezas(a, elegidos(d)), ta("Comprobando las piezas de cada códice"))
     accion == "poner_al_dia" && return trabajo!(a -> poner_al_dia_todos(a, elegidos(d), get(d, "llm", false) === true),
-                                                "Poniendo al día los códices")
+                                                ta("Poniendo al día los códices"))
     if accion == "guardar"
         mensaje = strip(string(get(d, "mensaje", "")))
-        isempty(mensaje) && error("falta el mensaje de la versión")
-        return trabajo!(a -> guardar_todos(a, elegidos(d), mensaje), "Guardando y subiendo los códices")
+        isempty(mensaje) && error(ta("falta el mensaje de la versión"))
+        return trabajo!(a -> guardar_todos(a, elegidos(d), mensaje), ta("Guardando y subiendo los códices"))
     end
-    accion == "publicar" && return trabajo!(a -> publicar_todos(a, elegidos(d)), "Publicando las webs")
-    accion == "devolver" && return trabajo!(a -> devolver_todos(a, elegidos(d)), "Trayendo al sistema los arreglos de los códices")
+    accion == "publicar" && return trabajo!(a -> publicar_todos(a, elegidos(d)), ta("Publicando las webs"))
+    accion == "devolver" && return trabajo!(a -> devolver_todos(a, elegidos(d)), ta("Trayendo al sistema los arreglos de los códices"))
     if accion == "guardar_sistema"
         mensaje = strip(string(get(d, "mensaje", "")))
-        isempty(mensaje) && error("falta el mensaje de la versión")
-        return trabajo!(a -> guardar_sistema(a, mensaje), "Guardando y subiendo el sistema")
+        isempty(mensaje) && error(ta("falta el mensaje de la versión"))
+        return trabajo!(a -> guardar_sistema(a, mensaje), ta("Guardando y subiendo el sistema"))
     end
     if accion == "probar_paquete"
         julia = strip(string(get(d, "julia", "")))
-        isempty(julia) || occursin(r"^[0-9][0-9a-z.+~-]*$", julia) || error("versión de Julia no válida (p. ej. 1.10)")
+        isempty(julia) || occursin(r"^[0-9][0-9a-z.+~-]*$", julia) || error(ta("versión de Julia no válida (p. ej. 1.10)"))
         return trabajo!(a -> probar_paquetes(a, elegidos(d), get(d, "local", false) === true, julia, get(d, "limpio", false) === true),
-                        "Probando los paquetes de prácticas")
+                        ta("Probando los paquetes de prácticas"))
     end
     accion == "propagar" && return trabajo!(a -> propagar_todos(a, get(d, "subir", false) === true),
-                                            "Poniendo al día el sistema de todos los códices")
+                                            ta("Poniendo al día el sistema de todos los códices"))
     accion == "parar" && (TRABAJO["parar"][] = true; return Dict("ok" => true))
-    error("acción desconocida: $accion")
+    error(ta("acción desconocida: {accion}"; accion = accion))
 end
 
 # ── Portal y referencias (comun.html): el portal, los enlaces a otros códices y las referencias compartidas ──────
@@ -936,14 +944,15 @@ function enlaces_todos(avisar, lista)
     for (id, ruta, titulo) in lista
         TRABAJO["parar"][] && break
         herramienta = joinpath(ruta, "herramientas", "mapa", "otros_codices.jl")
-        isfile(herramienta) || (avisar("$titulo: no tiene la herramienta (pon al día su sistema)"); continue)
+        isfile(herramienta) || (avisar(ta("{titulo}: no tiene la herramienta (pon al día su sistema)"; titulo = titulo)); continue)
         antes = git_cambios(ruta)
         ok, lineas = salida_de(`$JULIA --startup-file=no --project=$(joinpath(ruta, "Julia", "Servidor")) $herramienta`)
         ultima = something(findlast(l -> !isempty(strip(l)), split(lineas, '\n')), 0)
         texto = ultima == 0 ? "" : strip(split(lineas, '\n')[ultima])
         despues = git_cambios(ruta)
         cambio = antes !== nothing && despues !== nothing && despues > antes
-        avisar("$titulo: " * (ok ? texto : "NO ha ido bien: $texto") * (cambio ? " (con cambios: guárdalos y publica su web)" : ""))
+        avisar("$titulo: " * (ok ? texto : ta("NO ha ido bien: {texto}"; texto = texto)) *
+               (cambio ? ta(" (con cambios: guárdalos y publica su web)") : ""))
     end
 end
 
@@ -1013,26 +1022,26 @@ end
 function comun_accion(d)
     accion = String(d["accion"])
     if accion == "generar_portal"
-        return trabajo!("Generando el portal aquí") do avisar
+        return trabajo!(ta("Generando el portal aquí")) do avisar
             ok, _ = correr(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $(joinpath(RAIZ, "portal", "generar.jl"))`,
                            avisar; dir = RAIZ)
-            avisar(ok ? "Generado: ábrelo con «Ver el portal generado»." : "NO se ha podido generar.")
+            avisar(ok ? ta("Generado: ábrelo con «Ver el portal generado».") : ta("NO se ha podido generar."))
         end
     elseif accion == "publicar_portal"
         g = gh()
-        g === nothing && error("no está el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)")
-        return trabajo!("Publicando el portal") do avisar
+        g === nothing && error(ta("no está el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)"))
+        return trabajo!(ta("Publicando el portal")) do avisar
             ok, texto = salida_de(`$g workflow run portal.yml -R fsancho/Codicarium`)
-            avisar(ok ? "Lanzada la acción «Portal» de GitHub: el portal publicado se rehace en unos minutos." :
-                        "NO se ha podido lanzar: $(strip(texto))")
+            avisar(ok ? ta("Lanzada la acción «Portal» de GitHub: el portal publicado se rehace en unos minutos.") :
+                        ta("NO se ha podido lanzar: {error}"; error = strip(texto)))
         end
     elseif accion == "enlaces"
-        return trabajo!(a -> enlaces_todos(a, elegidos(d)), "Trayendo los enlaces a otros códices")
+        return trabajo!(a -> enlaces_todos(a, elegidos(d)), ta("Trayendo los enlaces a otros códices"))
     elseif accion == "parar"
         TRABAJO["parar"][] = true
         return Dict("ok" => true)
     end
-    error("acción desconocida: $accion")
+    error(ta("acción desconocida: {accion}"; accion = accion))
 end
 
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -1050,24 +1059,67 @@ function navegacion(html)
     return replace(replace(html, m.match => nav), "{{sistema}}" => nombre_sistema(RAIZ), "{{commit}}" => commit_de(RAIZ))
 end
 
+# ── El IDIOMA DEL AUTOR (diseno/PLAN_IDIOMAS.md, fase 2): una preferencia personal, ~/.libros-vivos/preferencias.toml
+# (`idioma = "en"`), que se elige aquí y siguen los paneles de los códices (Julia/Servidor/src/idioma.jl). Las páginas
+# del Scriptorium usan md/idioma.js con dos catálogos: el del panel y las herramientas y el suyo, biblioteca/idiomas/.
+const CATALOGOS_AUTOR = [joinpath("herramientas", "idiomas"), joinpath("biblioteca", "idiomas")]
+Comun.Idioma.cargar_autor!(RAIZ; catalogos = CATALOGOS_AUTOR)
+
+"Los idiomas que se pueden elegir: el español y los que tienen catálogo del panel (herramientas/idiomas/<código>.js)."
+function idiomas_autor()
+    d = joinpath(RAIZ, "herramientas", "idiomas")
+    otros = isdir(d) ? sort([f[1:end-3] for f in readdir(d) if occursin(r"^[a-z]{2,3}\.js$", f)]) : String[]
+    return vcat(["es"], otros)
+end
+preferencias_estado() = Dict("idioma" => Comun.Idioma.idioma_autor(), "idiomas" => idiomas_autor())
+
+"Cambia el idioma del autor: lo escribe en sus preferencias (respetando lo demás que haya en el fichero)."
+function cambiar_idioma(codigo)
+    codigo in idiomas_autor() || error(ta("Idioma desconocido: {codigo}"; codigo = codigo))
+    f = Comun.Idioma.preferencias_autor()
+    mkpath(dirname(f))
+    lineas = isfile(f) ? readlines(f) : String[]
+    i = findfirst(l -> occursin(r"^\s*idioma\s*=", l), lineas)
+    nueva = "idioma = \"$codigo\""
+    i === nothing ? pushfirst!(lineas, nueva) : (lineas[i] = nueva)
+    tmp = f * ".tmp"
+    write(tmp, join(lineas, "\n") * "\n")
+    reemplazar_fichero(tmp, f)
+    Comun.Idioma.cargar_autor!(RAIZ; codigo = codigo, catalogos = CATALOGOS_AUTOR)
+    return preferencias_estado()
+end
+
+"md/idioma.js y los catálogos de los textos del autor (solo esos ficheros del sistema)."
+function fichero_idioma(ruta)
+    m = match(r"^/sistema/(md/idioma\.js|(?:herramientas|biblioteca)/idiomas/[a-z]{2,3}\.js)$", ruta)
+    f = m === nothing ? "" : joinpath(RAIZ, m[1])
+    isfile(f) || return HTTP.Response(404)
+    return HTTP.Response(200, ["Content-Type" => "text/javascript; charset=utf-8", "Cache-Control" => "no-store"], read(f))
+end
+
 function atender(req::HTTP.Request)
-    HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, "Host no permitido")
+    HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, ta("Host no permitido"))
     ruta = String(first(split(req.target, '?')))
     if ruta in ("/", "/index.html", "/esperando", "/conceptos", "/todos", "/comun")
         # (/esperando: la página que se ve mientras arranca el panel de un códice, en vez de una pestaña en blanco)
         pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" :
                  ruta == "/todos" ? "todos.html" : ruta == "/comun" ? "comun.html" : "biblioteca.html"
-        html = navegacion(replace(read(joinpath(@__DIR__, pagina), String), "__CLAVE__" => CLAVE))
+        # (la clave, también en la barra: su selector de idioma la usa)
+        html = replace(navegacion(read(joinpath(@__DIR__, pagina), String)), "__CLAVE__" => CLAVE)
+        Comun.Idioma.al_dia_autor!(RAIZ; catalogos = CATALOGOS_AUTOR)
+        html = Comun.Idioma.con_idioma_autor(html, "/sistema/md/idioma.js", ["/sistema/herramientas/idiomas/", "/sistema/biblioteca/idiomas/"])
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
     elseif ruta == "/quien"
         return json(Dict("biblioteca" => RAIZ))
+    elseif startswith(ruta, "/sistema/")
+        return fichero_idioma(ruta)
     elseif startswith(ruta, "/ver/")
         return ver(ruta)
     elseif ruta == "/portal" || startswith(ruta, "/portal/")
         return ver_portal(ruta)
     end
     startswith(ruta, "/api/") || return HTTP.Response(404)
-    HTTP.header(req, "X-Biblioteca-Clave", "") == CLAVE || return HTTP.Response(403, "Falta la clave de la biblioteca")
+    HTTP.header(req, "X-Biblioteca-Clave", "") == CLAVE || return HTTP.Response(403, ta("Falta la clave de la biblioteca"))
     try
         q = HTTP.URIs.queryparams(HTTP.URI(req.target))
         req.method == "GET" && ruta == "/api/libros" && return json(libros())
@@ -1079,6 +1131,7 @@ function atender(req::HTTP.Request)
         req.method == "GET" && ruta == "/api/todos" && return json(estado_todos())
         req.method == "GET" && ruta == "/api/todos/trabajo" && return json(trabajo_estado())
         req.method == "GET" && ruta == "/api/comun" && return json(comun_estado())
+        req.method == "GET" && ruta == "/api/preferencias" && return json(preferencias_estado())
         req.method == "POST" || return HTTP.Response(405)
         datos = JSON.parse(String(req.body))
         ruta == "/api/abrir" && return json(abrir_panel(String(datos["id"])))
@@ -1094,6 +1147,7 @@ function atender(req::HTTP.Request)
         ruta == "/api/conceptos" && return json(conceptos_accion(datos))
         ruta == "/api/todos" && return json(todos_accion(datos))
         ruta == "/api/comun" && return json(comun_accion(datos))
+        ruta == "/api/preferencias" && return json(cambiar_idioma(String(datos["idioma"])))
         return HTTP.Response(404)
     catch e
         return json(Dict("error" => e isa ErrorLibro ? e.mensaje : sprint(showerror, e)); estado = 400)
@@ -1112,8 +1166,8 @@ end
 # ¿Ya está abierta? Entonces solo se abre en el navegador
 const YA = findfirst(p -> !puerto_libre(p) && get(something(preguntar(p, "/quien"), Dict()), "biblioteca", "") == RAIZ, collect(PUERTOS))
 if YA !== nothing
-    println("El Scriptorium ya estaba abierto (en otra ventana, o arrancado sin ventana): lo abro en el navegador,")
-    println("http://127.0.0.1:$(PUERTOS[YA])/ . Para cerrarla, cierra la ventana donde se arrancó.")
+    println(ta("El Scriptorium ya estaba abierto (en otra ventana, o arrancado sin ventana): lo abro en el navegador,"))
+    println(ta("{url} . Para cerrarla, cierra la ventana donde se arrancó."; url = "http://127.0.0.1:$(PUERTOS[YA])/"))
     abrir_navegador("http://127.0.0.1:$(PUERTOS[YA])/")
     isinteractive() || sleep(6)          # (que se pueda leer antes de que se cierre esta ventana)
     exit(0)
@@ -1125,7 +1179,7 @@ atexit(() -> foreach(a -> process_running(a.proceso) && matar(getpid(a.proceso))
 
 stdout isa Base.TTY && (Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"), stdcall, Cint, (Cwstring,), "Scriptorium") :
                                           print(stdout, "\e]0;Scriptorium\a"))      # (el título de la ventana: cuál cerrar si hay varias)
-println("Scriptorium en http://127.0.0.1:$PUERTO/   (para cerrarlo, cierra esta ventana o pulsa Ctrl+C)")
+println(ta("Scriptorium en {url}   (para cerrarlo, cierra esta ventana o pulsa Ctrl+C)"; url = "http://127.0.0.1:$PUERTO/"))
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 abrir_navegador("http://127.0.0.1:$PUERTO/")
 if !isinteractive()

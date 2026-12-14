@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contenido</title>
+<title data-t>Contenido</title>
 <style>
   /* EL ÍNDICE DEL LIBRO: partes y capítulos, en orden (Temas/indice.json → la sección «Contenido» de la portada) */
   :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
@@ -74,77 +74,78 @@
 </head>
 <body>
 <header>
-  <h1>Contenido del códice</h1>
+  <h1 data-t>Contenido del códice</h1>
   <script src="/nav.js"></script>
 </header>
 <main>
-  <p class="nota">Las partes y los capítulos del códice, en orden. Arrastra un capítulo (por <span class="asa">⠿</span>) para
+  <p class="nota" data-t>Las partes y los capítulos del códice, en orden. Arrastra un capítulo (por <span class="asa">⠿</span>) para
   cambiarlo de sitio o de parte, o usa ↑ ↓. Los números se ponen solos, correlativos en todo el códice (desmarca «número» en un
   capítulo que no se numera, como una presentación). Al guardar se escribe <code>Temas/indice.json</code> y la sección
   «Contenido» de la portada, y después se validan el mapa y se actualizan los cursos (el rótulo «Capítulo N · Parte X» de
   cada página y libro.json). Un capítulo es una carpeta de <code>Temas/</code> con su <code>index.html</code>.</p>
   <div class="acciones">
-    <button id="guardar" disabled>Guardar el índice</button>
-    <button class="sec" id="deshacer" disabled>Deshacer los cambios</button>
-    <button class="sec" id="nueva-parte">＋ Parte nueva</button>
-    <button class="sec" id="nuevo-cap">＋ Capítulo nuevo</button>
-    <button class="sec" id="importar-latex" title="Capítulos nuevos a partir de un documento de LaTeX (.tex, o .zip con sus imágenes y su bibliografía)">＋ Importar de LaTeX…</button>
+    <button id="guardar" disabled><span data-t>Guardar el índice</span></button>
+    <button class="sec" id="deshacer" disabled><span data-t>Deshacer los cambios</span></button>
+    <button class="sec" id="nueva-parte"><span data-t>＋ Parte nueva</span></button>
+    <button class="sec" id="nuevo-cap"><span data-t>＋ Capítulo nuevo</span></button>
+    <button class="sec" id="importar-latex" title="Capítulos nuevos a partir de un documento de LaTeX (.tex, o .zip con sus imágenes y su bibliografía)" data-t-title="Capítulos nuevos a partir de un documento de LaTeX (.tex, o .zip con sus imágenes y su bibliografía)"><span data-t>＋ Importar de LaTeX…</span></button>
     <span class="nota" id="cambios"></span>
   </div>
   <div id="mensajes"></div>
   <div id="partes"></div>
-  <h3 style="color:var(--acento)">Carpetas de Temas/ fuera del índice</h3>
-  <p class="nota">No aparecen en la portada ni en el mapa. Arrástralas a una parte (o «→ a la parte…»).</p>
+  <h3 style="color:var(--acento)" data-t>Carpetas de Temas/ fuera del índice</h3>
+  <p class="nota" data-t>No aparecen en la portada ni en el mapa. Arrástralas a una parte (o «→ a la parte…»).</p>
   <div id="sueltas" class="lista"></div>
 </main>
 
 <dialog id="d-nuevo">
-  <h2>Capítulo nuevo</h2>
+  <h2 data-t>Capítulo nuevo</h2>
   <div class="rejilla">
-    <label for="n-titulo">Título</label><input type="text" id="n-titulo" placeholder="p. ej. Árboles de decisión">
-    <label for="n-carpeta">Carpeta</label><input type="text" id="n-carpeta" placeholder="se propone sola desde el título">
-    <label for="n-desc">Descripción</label><input type="text" id="n-desc" placeholder="una línea para su tarjeta de la portada (opcional)">
-    <label for="n-parte">Parte</label><select id="n-parte"></select>
+    <label for="n-titulo" data-t>Título</label><input type="text" id="n-titulo" placeholder="p. ej. Árboles de decisión" data-t-placeholder="p. ej. Árboles de decisión">
+    <label for="n-carpeta" data-t>Carpeta</label><input type="text" id="n-carpeta" placeholder="se propone sola desde el título" data-t-placeholder="se propone sola desde el título">
+    <label for="n-desc" data-t>Descripción</label><input type="text" id="n-desc" placeholder="una línea para su tarjeta de la portada (opcional)" data-t-placeholder="una línea para su tarjeta de la portada (opcional)">
+    <label for="n-parte" data-t>Parte</label><select id="n-parte"></select>
   </div>
-  <p class="nota">Se crea <code>Temas/&lt;carpeta&gt;/index.html</code> con un esqueleto (título, una sección y las referencias) y se
+  <p class="nota" data-t>Se crea <code>Temas/&lt;carpeta&gt;/index.html</code> con un esqueleto (título, una sección y las referencias) y se
   añade al final de la parte elegida. La carpeta es la dirección de la página: solo letras sin tilde, números y «_».</p>
   <div id="n-aviso"></div>
-  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="n-crear">Crear el capítulo</button></div>
+  <div class="botones"><button class="sec" data-cerrar><span data-t>Cancelar</span></button><button id="n-crear"><span data-t>Crear el capítulo</span></button></div>
 </dialog>
 
 <dialog id="d-latex">
-  <h2>Importar de LaTeX</h2>
+  <h2 data-t>Importar de LaTeX</h2>
   <div class="rejilla">
-    <label for="l-fichero">Documento</label><input type="file" id="l-fichero" accept=".tex,.zip">
-    <label for="l-parte">Parte</label><select id="l-parte"></select>
-    <label for="l-dividir">Dividir</label>
-    <span><label><input type="radio" name="l-dividir" value="capitulos" checked> por capítulos: uno por cada
-        <code>\chapter</code> (sus <code>\section</code>, secciones)</label><br>
-      <label><input type="radio" name="l-dividir" value="secciones"> por secciones: uno por cada <code>\section</code>
-        (la jerarquía sube un nivel); cada <code>\chapter</code>, una parte nueva tras la elegida</label><br>
-      <label><input type="radio" name="l-dividir" value="no"> todo en un capítulo</label></span>
-    <label for="l-titulo">Título</label><input type="text" id="l-titulo" placeholder="todo en uno: si no, el de \title">
-    <label for="l-prefijo">Carpetas</label><span><input type="text" id="l-prefijo" size="10" maxlength="20"
-      pattern="[A-Za-z][A-Za-z0-9_]*" placeholder="T1_"> prefijo de sus carpetas (opcional): <code>T1_Introduccion</code>…
-      Si una ya existe, se numera (<code>Introduccion_2</code>); después se pueden renombrar con «⋯».</span>
+    <label for="l-fichero" data-t>Documento</label><input type="file" id="l-fichero" accept=".tex,.zip">
+    <label for="l-parte" data-t>Parte</label><select id="l-parte"></select>
+    <label for="l-dividir" data-t>Dividir</label>
+    <span><label><input type="radio" name="l-dividir" value="capitulos" checked> <span data-t>por capítulos: uno por cada
+        <code>\chapter</code> (sus <code>\section</code>, secciones)</span></label><br>
+      <label><input type="radio" name="l-dividir" value="secciones"> <span data-t>por secciones: uno por cada <code>\section</code>
+        (la jerarquía sube un nivel); cada <code>\chapter</code>, una parte nueva tras la elegida</span></label><br>
+      <label><input type="radio" name="l-dividir" value="no"> <span data-t>todo en un capítulo</span></label></span>
+    <label for="l-titulo" data-t>Título</label><input type="text" id="l-titulo" placeholder="todo en uno: si no, el de \title" data-t-placeholder="todo en uno: si no, el de \title">
+    <label for="l-prefijo" data-t>Carpetas</label><span><input type="text" id="l-prefijo" size="10" maxlength="20"
+      pattern="[A-Za-z][A-Za-z0-9_]*" placeholder="T1_"> <span data-t>prefijo de sus carpetas (opcional): <code>T1_Introduccion</code>…
+      Si una ya existe, se numera (<code>Introduccion_2</code>); después se pueden renombrar con «⋯».</span></span>
   </div>
-  <p class="nota">Un <code>.tex</code>, o un <code>.zip</code> con el proyecto entero (el <code>.tex</code> principal, los que
+  <p class="nota" data-t>Un <code>.tex</code>, o un <code>.zip</code> con el proyecto entero (el <code>.tex</code> principal, los que
   incluye con <code>\input</code>, sus imágenes y su <code>.bib</code>). Se convierte lo habitual: secciones, enunciados
   (también los de <code>\newtheorem</code>) y demostraciones, fórmulas y ecuaciones numeradas, listas, figuras y tablas con
   su leyenda, notas al pie, citas y referencias cruzadas, y las macros de <code>\newcommand</code>. Los dibujos
   <code>tikzpicture</code> se hacen SVG en segundo plano (pueden ser minutos). Las referencias van al registro y las
   imágenes a sus créditos, sin revisar. No queda perfecto: después se repasa con el editor.</p>
   <div id="l-aviso"></div>
-  <div class="botones"><button class="sec" data-cerrar>Cancelar</button><button id="l-importar">Importar</button></div>
+  <div class="botones"><button class="sec" data-cerrar><span data-t>Cancelar</span></button><button id="l-importar"><span data-t>Importar</span></button></div>
 </dialog>
 
 <div id="consola">
-  <div class="barra-c"><span id="consola-titulo">Consola: aquí aparece la validación del mapa y de los cursos tras guardar</span></div>
+  <div class="barra-c"><span id="consola-titulo"><span data-t>Consola: aquí aparece la validación del mapa y de los cursos tras guardar</span></span></div>
   <pre id="salida"></pre>
 </div>
 
 <script>
 'use strict';
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
 const CLAVE = '__CLAVE__';
 const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
   {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
@@ -162,12 +163,12 @@ function cargar(mensaje) {
   return api('indice').then(d => {
     if (d.error) { aviso('error', esc(d.error)); return; }
     INDICE = d.indice; ORIGINAL = JSON.stringify(d.indice); CARPETAS = d.carpetas; SUELTAS = d.sueltas;
-    PORTADA_DISTINTA = (d.problemas || []).some(p => p.includes('portada'));
+    PORTADA_DISTINTA = !!d.portada;                  // (indice.jl lo da aparte: su texto va en el idioma del autor)
     pintar();
-    const probs = (d.problemas || []).filter(p => !p.includes('portada'));
+    const probs = (d.problemas || []).filter(p => p !== d.portada);
     if (mensaje) aviso('ok', mensaje);
     else if (probs.length) aviso('error', probs.map(esc).join('<br>'));
-    else if ((d.problemas || []).length) aviso('info', 'La portada no coincide con el índice (¿se cambió a mano?): al guardar se reescribe.');
+    else if ((d.problemas || []).length) aviso('info', t('La portada no coincide con el índice (¿se cambió a mano?): al guardar se reescribe.'));
   });
 }
 
@@ -177,40 +178,40 @@ function pintar() {
   $('partes').innerHTML = INDICE.partes.map((p, i) => `
     <div class="parte ${p.banda ? 'banda' : ''}" data-parte="${i}">
       <div class="parte-cab">
-        <input type="text" value="${esc(p.titulo)}" data-campo="titulo" data-parte="${i}" aria-label="Título de la parte">
-        ${i === 0 || (i > 0 && i === INDICE.partes.length - 1) ? `<label><input type="checkbox" data-campo="banda" ${p.banda ? 'checked' : ''}> franja a todo el ancho</label>` : ''}
+        <input type="text" value="${esc(p.titulo)}" data-campo="titulo" data-parte="${i}" aria-label="${t('Título de la parte')}">
+        ${i === 0 || (i > 0 && i === INDICE.partes.length - 1) ? `<label><input type="checkbox" data-campo="banda" ${p.banda ? 'checked' : ''}> ${t('franja a todo el ancho')}</label>` : ''}
         <span class="botones">
-          <button class="mini" data-mover-parte="-1" ${i === 0 ? 'disabled' : ''} title="Subir la parte">↑</button>
-          <button class="mini" data-mover-parte="1" ${i === INDICE.partes.length - 1 ? 'disabled' : ''} title="Bajar la parte">↓</button>
-          <button class="mini" data-quitar-parte ${p.capitulos.length ? 'disabled title="Solo se puede quitar una parte vacía"' : 'title="Quitar la parte"'}>✕</button>
+          <button class="mini" data-mover-parte="-1" ${i === 0 ? 'disabled' : ''} title="${t('Subir la parte')}">↑</button>
+          <button class="mini" data-mover-parte="1" ${i === INDICE.partes.length - 1 ? 'disabled' : ''} title="${t('Bajar la parte')}">↓</button>
+          <button class="mini" data-quitar-parte ${p.capitulos.length ? 'disabled title="' + t('Solo se puede quitar una parte vacía') + '"' : 'title="' + t('Quitar la parte') + '"'}>✕</button>
         </span>
       </div>
       <div class="lista" data-lista="${i}">
         ${p.capitulos.length ? p.capitulos.map((c, j) => {
           const num = c.letra ? c.letra : c.numerado ? ++n : '';   // (un apéndice lleva su letra y no cuenta)
           return `<div class="cap" draggable="true" data-parte="${i}" data-cap="${j}">
-            <span class="asa" title="Arrastrar">⠿</span><span class="num">${num}</span>
-            <span class="carpeta" title="Temas/${esc(c.carpeta)}/ · página: ${esc(CARPETAS[c.carpeta] || '¡no existe!')}">${esc(c.carpeta)}</span>
-            <input type="text" value="${esc(c.titulo)}" data-campo="titulo" aria-label="Título en la tarjeta">
-            <input type="text" class="desc" value="${esc(c.descripcion)}" data-campo="descripcion" aria-label="Descripción en la tarjeta" placeholder="descripción">
-            <label><input type="checkbox" data-campo="numerado" ${c.numerado ? 'checked' : ''}> número</label>
-            <input type="text" class="letra" size="2" maxlength="2" value="${esc(c.letra || '')}" data-campo="letra" placeholder="A" title="Letra de apéndice (A, B…): sustituye al número y no cuenta en la numeración" aria-label="Letra de apéndice">
+            <span class="asa" title="${t('Arrastrar')}">⠿</span><span class="num">${num}</span>
+            <span class="carpeta" title="${t('Temas/{carpeta}/ · página: {titulo}', {carpeta: esc(c.carpeta), titulo: esc(CARPETAS[c.carpeta] || t('¡no existe!'))})}">${esc(c.carpeta)}</span>
+            <input type="text" value="${esc(c.titulo)}" data-campo="titulo" aria-label="${t('Título en la tarjeta')}">
+            <input type="text" class="desc" value="${esc(c.descripcion)}" data-campo="descripcion" aria-label="${t('Descripción en la tarjeta')}" placeholder="${t('descripción')}">
+            <label><input type="checkbox" data-campo="numerado" ${c.numerado ? 'checked' : ''}> ${t('número')}</label>
+            <input type="text" class="letra" size="2" maxlength="2" value="${esc(c.letra || '')}" data-campo="letra" placeholder="A" title="${t('Letra de apéndice (A, B…): sustituye al número y no cuenta en la numeración')}" aria-label="${t('Letra de apéndice')}">
             <span class="botones">
-              <button class="mini" data-mover="-1" title="Subir">↑</button><button class="mini" data-mover="1" title="Bajar">↓</button>
-              <button class="mini" data-sacar title="Sacarlo del índice (no se borra nada)">✕</button>
-              ${CARPETAS[c.carpeta] !== undefined ? `<a class="mini-enlace" href="/escribir?capitulo=${encodeURIComponent(c.carpeta)}" title="Escribir este capítulo">✎</a>
-              <details class="mas"><summary title="Más">⋯</summary><div class="menu">
-                <button data-renombrar="${esc(c.carpeta)}">Renombrar la carpeta…</button>
-                <button class="peligro" data-retirar="${esc(c.carpeta)}">Retirar el capítulo…</button></div></details>` : ''}
+              <button class="mini" data-mover="-1" title="${t('Subir')}">↑</button><button class="mini" data-mover="1" title="${t('Bajar')}">↓</button>
+              <button class="mini" data-sacar title="${t('Sacarlo del índice (no se borra nada)')}">✕</button>
+              ${CARPETAS[c.carpeta] !== undefined ? `<a class="mini-enlace" href="/escribir?capitulo=${encodeURIComponent(c.carpeta)}" title="${t('Escribir este capítulo')}">✎</a>
+              <details class="mas"><summary title="${t('Más')}">⋯</summary><div class="menu">
+                <button data-renombrar="${esc(c.carpeta)}">${t('Renombrar la carpeta…')}</button>
+                <button class="peligro" data-retirar="${esc(c.carpeta)}">${t('Retirar el capítulo…')}</button></div></details>` : ''}
             </span></div>`;
-        }).join('') : '<div class="vacia">(vacía: arrastra aquí un capítulo)</div>'}
+        }).join('') : '<div class="vacia">' + t('(vacía: arrastra aquí un capítulo)') + '</div>'}
       </div>
     </div>`).join('');
   $('sueltas').innerHTML = SUELTAS.length ? SUELTAS.map(c => `
     <div class="cap" draggable="true" data-suelta="${esc(c)}">
       <span class="asa">⠿</span><span class="carpeta">${esc(c)}</span><span>${esc(CARPETAS[c] || '')}</span>
-      <span class="botones">${INDICE.partes.map((p, i) => `<button class="mini" data-a-parte="${i}" title="Añadirlo al final de «${esc(p.titulo)}»">→ ${esc(p.titulo.split('·')[0].trim())}</button>`).join('')}</span>
-    </div>`).join('') : '<div class="vacia">Ninguna: todas las carpetas de Temas/ están en el índice.</div>';
+      <span class="botones">${INDICE.partes.map((p, i) => `<button class="mini" data-a-parte="${i}" title="${t('Añadirlo al final de «{parte}»', {parte: esc(p.titulo)})}">→ ${esc(p.titulo.split('·')[0].trim())}</button>`).join('')}</span>
+    </div>`).join('') : '<div class="vacia">' + t('Ninguna: todas las carpetas de Temas/ están en el índice.') + '</div>';
   contar();
 }
 
@@ -218,22 +219,22 @@ function contar() {
   const cambiado = JSON.stringify(INDICE) !== ORIGINAL;
   $('guardar').disabled = !cambiado && !PORTADA_DISTINTA;
   $('deshacer').disabled = !cambiado;
-  $('cambios').textContent = cambiado ? 'Hay cambios sin guardar.' : '';
+  $('cambios').textContent = cambiado ? t('Hay cambios sin guardar.') : '';
 }
 
 // ── Editar ──
 const capituloDe = el => { const d = el.closest('.cap'); return INDICE.partes[+d.dataset.parte].capitulos[+d.dataset.cap]; };
 $('partes').addEventListener('input', e => {
-  const t = e.target, campo = t.dataset.campo;
+  const el = e.target, campo = el.dataset.campo;
   if (!campo) return;
-  if (t.closest('.parte-cab')) {
-    const p = INDICE.partes[+t.closest('.parte').dataset.parte];
-    if (campo === 'banda') { p.banda = t.checked; if (!t.checked) delete p.banda; pintar(); return; }
-    p[campo] = t.value;
+  if (el.closest('.parte-cab')) {
+    const p = INDICE.partes[+el.closest('.parte').dataset.parte];
+    if (campo === 'banda') { p.banda = el.checked; if (!el.checked) delete p.banda; pintar(); return; }
+    p[campo] = el.value;
   } else {
-    const c = capituloDe(t);
-    c[campo] = t.type === 'checkbox' ? t.checked : t.value;
-    if (campo === 'letra') { c.letra = t.value.trim().toUpperCase(); if (!c.letra) delete c.letra; pintar(); return; }
+    const c = capituloDe(el);
+    c[campo] = el.type === 'checkbox' ? el.checked : el.value;
+    if (campo === 'letra') { c.letra = el.value.trim().toUpperCase(); if (!c.letra) delete c.letra; pintar(); return; }
     if (campo === 'numerado') { pintar(); return; }
   }
   contar();
@@ -280,9 +281,9 @@ $('sueltas').addEventListener('click', e => {
   pintar();
 });
 $('nueva-parte').onclick = () => {
-  const t = prompt('Título de la parte nueva (p. ej. «Parte IV · …»):', '');
-  if (!t || !t.trim()) return;
-  INDICE.partes.push({titulo: t.trim(), capitulos: []});
+  const titulo = prompt(t('Título de la parte nueva (p. ej. «Parte IV · …»):'), '');
+  if (!titulo || !titulo.trim()) return;
+  INDICE.partes.push({titulo: titulo.trim(), capitulos: []});
   pintar();
 };
 $('deshacer').onclick = () => { aviso(); cargar(); };
@@ -337,7 +338,7 @@ $('guardar').onclick = () => {
   $('guardar').disabled = true;
   api('indice', INDICE).then(r => {
     if (r.error) { aviso('error', esc(r.error)); contar(); return; }
-    cargar('✓ Guardado: Temas/indice.json y la portada. Validando el mapa y actualizando los cursos (abajo)…');
+    cargar(t('✓ Guardado: Temas/indice.json y la portada. Validando el mapa y actualizando los cursos (abajo)…'));
     encadenar(['mapa_rapido', 'cursos']);
   });
 };
@@ -357,7 +358,7 @@ function seguir(despues) {
     $('consola-titulo').textContent = (r.activa ? '⏳ ' : r.codigo === 0 ? '✓ ' : '✗ ') + r.titulo + ' · ' + r.segundos + ' s';
     if (r.activa) sondeo = setTimeout(() => seguir(despues), 1000);
     else if (r.codigo === 0) despues();
-    else aviso('error', 'La tarea «' + esc(r.titulo) + '» ha fallado: mira la consola de abajo.');
+    else aviso('error', t('La tarea «{titulo}» ha fallado: mira la consola de abajo.', {titulo: esc(r.titulo)}));
   });
 }
 
@@ -366,11 +367,11 @@ function seguir(despues) {
 const conCambios = () => JSON.stringify(INDICE) !== ORIGINAL;
 function sinCambiosPendientes() {
   if (!conCambios()) return true;
-  aviso('error', 'Hay cambios sin guardar en el índice: guárdalos (o deshazlos) antes de crear, renombrar o retirar un capítulo.');
+  aviso('error', t('Hay cambios sin guardar en el índice: guárdalos (o deshazlos) antes de crear, renombrar o retirar un capítulo.'));
   return false;
 }
-const carpetaPara = t => {
-  const p = t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+const carpetaPara = titulo => {
+  const p = titulo.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
   if (!p.length) return '';
   const c = p.map((x, i) => i === 0 || x.length > 3 ? x[0].toUpperCase() + x.slice(1).toLowerCase() : x.toLowerCase()).join('_');
   return (/^[A-Za-z]/.test(c) ? c : 'Cap_' + c).slice(0, 60);
@@ -383,7 +384,7 @@ document.querySelectorAll('dialog [data-cerrar]').forEach(b => b.onclick = () =>
 let carpetaTocada = false;
 $('nuevo-cap').onclick = () => {
   if (!sinCambiosPendientes()) return;
-  if (!INDICE.partes.length) { aviso('error', 'El índice no tiene partes: crea antes una con «＋ Parte nueva» y guarda.'); return; }
+  if (!INDICE.partes.length) { aviso('error', t('El índice no tiene partes: crea antes una con «＋ Parte nueva» y guarda.')); return; }
   ['n-titulo', 'n-carpeta', 'n-desc'].forEach(id => $(id).value = '');
   carpetaTocada = false;
   $('n-parte').innerHTML = INDICE.partes.map((p, i) => `<option value="${i}" ${i === INDICE.partes.length - 1 ? 'selected' : ''}>${esc(p.titulo)}</option>`).join('');
@@ -394,40 +395,41 @@ $('n-titulo').oninput = () => { if (!carpetaTocada) $('n-carpeta').value = carpe
 $('n-carpeta').oninput = () => { carpetaTocada = true; };
 $('n-crear').onclick = () => {
   const d = {accion: 'nuevo', titulo: $('n-titulo').value.trim(), carpeta: $('n-carpeta').value.trim(), descripcion: $('n-desc').value.trim(), parte: +$('n-parte').value};
-  if (!d.titulo) { $('n-aviso').innerHTML = '<div class="aviso error">Pon el título del capítulo.</div>'; return; }
+  if (!d.titulo) { $('n-aviso').innerHTML = '<div class="aviso error">' + t('Pon el título del capítulo.') + '</div>'; return; }
   $('n-crear').disabled = true;
   api('capitulos', d).then(r => {
     if (r.error) { $('n-aviso').innerHTML = `<div class="aviso error">${esc(r.error)}</div>`; return; }
     $('d-nuevo').close();
-    trasCambio(`✓ Creado el capítulo <b>${esc(d.titulo)}</b> (Temas/${esc(r.carpeta)}/). <a href="/escribir?capitulo=${encodeURIComponent(r.carpeta)}">Escribirlo ✎</a>`);
+    trasCambio(t('✓ Creado el capítulo <b>{titulo}</b> (Temas/{carpeta}/). <a href="{enlace}">Escribirlo ✎</a>',
+                {titulo: esc(d.titulo), carpeta: esc(r.carpeta), enlace: '/escribir?capitulo=' + encodeURIComponent(r.carpeta)}));
   }).finally(() => { $('n-crear').disabled = false; });
 };
 // ── Importar de LaTeX (herramientas/importar/latex.jl) ─────────────────────────────────────────────────────────────────
 $('importar-latex').onclick = () => {
   if (!sinCambiosPendientes()) return;
-  if (!INDICE.partes.length) { aviso('error', 'El índice no tiene partes: crea antes una con «＋ Parte nueva» y guarda.'); return; }
+  if (!INDICE.partes.length) { aviso('error', t('El índice no tiene partes: crea antes una con «＋ Parte nueva» y guarda.')); return; }
   $('l-fichero').value = ''; $('l-titulo').value = ''; $('l-aviso').innerHTML = '';
   $('l-parte').innerHTML = INDICE.partes.map((p, i) => `<option value="${i}" ${i === INDICE.partes.length - 1 ? 'selected' : ''}>${esc(p.titulo)}</option>`).join('');
   $('d-latex').showModal();
 };
 $('l-importar').onclick = () => {
   const f = $('l-fichero').files[0];
-  const avisoL = (tipo, t) => { $('l-aviso').innerHTML = `<div class="aviso ${tipo}">${t}</div>`; };
-  if (!f) return avisoL('error', 'Elige el documento (.tex o .zip).');
+  const avisoL = (tipo, texto) => { $('l-aviso').innerHTML = `<div class="aviso ${tipo}">${texto}</div>`; };
+  if (!f) return avisoL('error', t('Elige el documento (.tex o .zip).'));
   const lector = new FileReader();
   lector.onload = () => {
     const d = {accion: 'importar', nombre: f.name, datos: String(lector.result).split(',')[1], parte: +$('l-parte').value,
                dividir: document.querySelector('input[name=l-dividir]:checked').value, titulo: $('l-titulo').value.trim(),
                prefijo: $('l-prefijo').value.trim()};
     $('l-importar').disabled = true;
-    avisoL('info', 'Convirtiendo…');
+    avisoL('info', t('Convirtiendo…'));
     api('latex', d).then(r => {
       if (r.error) return avisoL('error', esc(r.error));
       $('d-latex').close();
       const caps = r.capitulos.map(c => `<a href="/escribir?capitulo=${encodeURIComponent(c.carpeta)}">${esc(c.titulo)} ✎</a>`).join(', ');
       const informe = r.informe.length ? '<ul>' + r.informe.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
-      const partes = (r.partes || []).length ? ` Partes nuevas: ${r.partes.map(esc).join(', ')}.` : '';
-      INFORME_LATEX = `✓ Importado de LaTeX: ${caps}.${partes}${informe}`;
+      const partes = (r.partes || []).length ? ' ' + t('Partes nuevas: {partes}.', {partes: r.partes.map(esc).join(', ')}) : '';
+      INFORME_LATEX = t('✓ Importado de LaTeX: {capitulos}.', {capitulos: caps}) + partes + informe;
       trasCambio(INFORME_LATEX);
       if (r.dibujos) setTimeout(vigilarDibujos, 3000);
     }).finally(() => { $('l-importar').disabled = false; });
@@ -438,9 +440,10 @@ $('l-importar').onclick = () => {
 let INFORME_LATEX = '';
 function vigilarDibujos() {
   api('latex').then(e => {
-    const cuenta = `${e.hechos} de ${e.total} hechos` + (e.fallidos ? `, ${e.fallidos} sin convertir` : '');
-    aviso('ok', INFORME_LATEX + (e.en_marcha ? `<p>Dibujos TikZ: ${cuenta}…</p>` :
-      `<p>Dibujos TikZ terminados: ${cuenta}.${e.fallidos ? ' Los que no han salido muestran «Dibujo TikZ sin convertir» en la página; su código está al lado (img/tikz-N.tex).' : ''}</p>`));
+    const cuenta = e.fallidos ? t('{hechos} de {total} hechos, {fallidos} sin convertir', {hechos: e.hechos, total: e.total, fallidos: e.fallidos}) :
+                                t('{hechos} de {total} hechos', {hechos: e.hechos, total: e.total});
+    aviso('ok', INFORME_LATEX + (e.en_marcha ? '<p>' + t('Dibujos TikZ: {cuenta}…', {cuenta}) + '</p>' :
+      '<p>' + t('Dibujos TikZ terminados: {cuenta}.', {cuenta}) + (e.fallidos ? ' ' + t('Los que no han salido muestran «Dibujo TikZ sin convertir» en la página; su código está al lado (img/tikz-N.tex).') : '') + '</p>'));
     if (e.en_marcha) setTimeout(vigilarDibujos, 4000);
   });
 }
@@ -453,30 +456,29 @@ $('partes').addEventListener('click', e => {
   r ? renombrar(r.dataset.renombrar) : retirar(q.dataset.retirar);
 }, true);
 function renombrar(a) {
-  const b = (prompt(`Nombre nuevo de la carpeta «${a}» (es la dirección de la página; el título se cambia en su recuadro).\n` +
-                    'Solo letras sin tilde, números y «_»:', a) || '').trim();
+  const b = (prompt(t('Nombre nuevo de la carpeta «{carpeta}» (es la dirección de la página; el título se cambia en su recuadro).\nSolo letras sin tilde, números y «_»:', {carpeta: a}), a) || '').trim();
   if (!b || b === a) return;
   api('capitulos', {accion: 'renombrar', carpeta: a, nueva: b}).then(plan => {
     if (plan.error) { aviso('error', esc(plan.error)); return; }
     const total = plan.cambios.reduce((s, c) => s + c.veces, 0);
-    const lista = plan.cambios.slice(0, 25).map(c => `  · ${c.fichero} (${c.veces})`).join('\n') + (plan.cambios.length > 25 ? `\n  · … y ${plan.cambios.length - 25} más` : '');
-    if (!confirm(`Renombrar «${a}» → «${b}»:\n\n` + plan.carpetas.map(c => '  · ' + c).join('\n') +
-                 `\n\nY ${total} ruta${total === 1 ? '' : 's'} en ${plan.cambios.length} fichero${plan.cambios.length === 1 ? '' : 's'}:\n` + lista +
-                 '\n\nLos títulos y el texto no se tocan. ¿Seguir? (Conviene haber guardado una versión antes.)')) return;
+    const lista = plan.cambios.slice(0, 25).map(c => `  · ${c.fichero} (${c.veces})`).join('\n') + (plan.cambios.length > 25 ? '\n  · ' + t('… y {n} más', {n: plan.cambios.length - 25}) : '');
+    if (!confirm(t('Renombrar «{a}» → «{b}»:', {a, b}) + '\n\n' + plan.carpetas.map(c => '  · ' + c).join('\n') + '\n\n' +
+                 t('Y {rutas} en {ficheros}:', {rutas: tn(total, '{n} ruta', '{n} rutas'), ficheros: tn(plan.cambios.length, '{n} fichero', '{n} ficheros')}) + '\n' + lista +
+                 '\n\n' + t('Los títulos y el texto no se tocan. ¿Seguir? (Conviene haber guardado una versión antes.)'))) return;
     api('capitulos', {accion: 'renombrar', carpeta: a, nueva: b, aplicar: true}).then(r => {
       if (r.error) { aviso('error', esc(r.error)); return; }
-      trasCambio(`✓ La carpeta «${esc(a)}» ahora es «${esc(b)}» (${total} rutas cambiadas en ${r.cambios.length} ficheros).`);
+      trasCambio(t('✓ La carpeta «{a}» ahora es «{b}» ({total} rutas cambiadas en {n} ficheros).', {a: esc(a), b: esc(b), total, n: r.cambios.length}));
     });
   });
 }
 function retirar(c) {
-  if (!confirm(`¿Retirar el capítulo «${c}»?\n\nSale del índice y su carpeta (y la de sus prácticas, si tiene) pasa a _antiguos/: ` +
-               'no se borra nada y se puede recuperar.')) return;
+  if (!confirm(t('¿Retirar el capítulo «{capitulo}»?\n\nSale del índice y su carpeta (y la de sus prácticas, si tiene) pasa a _antiguos/: no se borra nada y se puede recuperar.', {capitulo: c}))) return;
   api('capitulos', {accion: 'retirar', carpeta: c}).then(r => {
     if (r.error) { aviso('error', esc(r.error)); return; }
-    trasCambio(`✓ Retirado: ${r.movidas.map(esc).join('; ')}.` + (r.enlazado_desde.length ?
-      ` <b>Ojo</b>: lo enlazan ${r.enlazado_desde.map(x => `<a href="/escribir?capitulo=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}: esos enlaces ya no llevan a ninguna parte.` : '') +
-      (r.conceptos ? ` Tenía ${r.conceptos} concepto${r.conceptos > 1 ? 's' : ''} en el mapa: siguen ahí, para que decidas si se quitan o pasan a otro capítulo (los señala la validación del mapa, abajo).` : ''));
+    trasCambio(t('✓ Retirado: {movidas}.', {movidas: r.movidas.map(esc).join('; ')}) + (r.enlazado_desde.length ?
+      ' ' + t('<b>Ojo</b>: lo enlazan {enlaces}: esos enlaces ya no llevan a ninguna parte.', {enlaces: r.enlazado_desde.map(x => `<a href="/escribir?capitulo=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}) : '') +
+      (r.conceptos ? ' ' + tn(r.conceptos, 'Tenía {n} concepto en el mapa: siguen ahí, para que decidas si se quitan o pasan a otro capítulo (los señala la validación del mapa, abajo).',
+                              'Tenía {n} conceptos en el mapa: siguen ahí, para que decidas si se quitan o pasan a otro capítulo (los señala la validación del mapa, abajo).') : ''));
   });
 }
 

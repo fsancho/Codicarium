@@ -133,13 +133,13 @@ escribir_mapa(raiz, datos) = escribir_texto(mapa(raiz), json_texto(datos; sangri
 
 function editar(raiz, orden)
     accion, carpeta, ancla = get(orden, "accion", nothing), get(orden, "carpeta", ""), get(orden, "ancla", "")
-    occursin(r"^[A-Za-z0-9_-]+$", carpeta) || falla("capítulo no válido")
+    occursin(r"^[A-Za-z0-9_-]+$", carpeta) || falla(ta("capítulo no válido"))
     reg = leer_registro(raiz, carpeta)
     sec = get(reg["secciones"], ancla, nothing)
-    sec === nothing && falla("esa sección no está en el registro: $ancla")
+    sec === nothing && falla(ta("esa sección no está en el registro: {ancla}"; ancla = ancla))
     if accion == "siguen"                                   # el texto cambió, pero sus conceptos siguen valiendo
         i = findfirst(s -> clave(s) == ancla, get(secciones(raiz), reg["pagina"], []))
-        i === nothing && falla("la sección ya no existe en el texto")
+        i === nothing && falla(ta("la sección ya no existe en el texto"))
         sec["huella"] = get(secciones(raiz), reg["pagina"], [])[i]["huella"]
         !any(pendiente, vcat(get(sec, "conceptos", []), get(sec, "apariciones", []))) && (sec["estado"] = "aceptada")
         guardar_registro(raiz, carpeta, reg)
@@ -148,14 +148,14 @@ function editar(raiz, orden)
     tipo, id = get(orden, "tipo", nothing), get(orden, "id", nothing)
     lista = get(sec, tipo == "concepto" ? "conceptos" : "apariciones", [])
     i = findfirst(x -> x["id"] == id, lista)
-    i === nothing && falla("no hay ese $(texto_python(tipo)) en la sección: $(texto_python(id))")
+    i === nothing && falla(ta("no hay ese {tipo} en la sección: {id}"; tipo = texto_python(tipo), id = texto_python(id)))
     x = lista[i]
     datos = leer_json(mapa(raiz))
     ids = Dict(c["id"] => c for c in datos["conceptos"])
     a_ancla = ancla == INTRO ? nothing : ancla
     if accion == "aceptar"
         if tipo == "concepto"
-            haskey(ids, id) && falla("ya hay un concepto $id en el mapa")
+            haskey(ids, id) && falla(ta("ya hay un concepto {id} en el mapa"; id = id))
             nuevo = objeto("id" => id, "nombre" => x["nombre"], "tipo" => x["tipo"], "unidad" => reg["unidad"],
                            "descripcion" => get(x, "descripcion", ""), "alias" => get(x, "alias", []), "codigo" => get(x, "codigo", []),
                            "definido_en" => objeto("unidad" => reg["unidad"], "seccion" => sec["titulo"], "ancla" => a_ancla),
@@ -163,7 +163,7 @@ function editar(raiz, orden)
             ultimo = something(findlast(c -> c["unidad"] == reg["unidad"], datos["conceptos"]), length(datos["conceptos"]))
             insert!(datos["conceptos"], ultimo + 1, nuevo)
         else
-            haskey(ids, id) || falla("el concepto $id no está en el mapa (¿aún sin aceptar?)")
+            haskey(ids, id) || falla(ta("el concepto {id} no está en el mapa (¿aún sin aceptar?)"; id = id))
             ap = objeto("unidad" => reg["unidad"], "seccion" => sec["titulo"], "ancla" => a_ancla, "rol" => get(x, "rol", "usa"))
             any(a -> a["unidad"] == ap["unidad"] && a["ancla"] == ap["ancla"], ids[id]["aparece_en"]) || push!(ids[id]["aparece_en"], ap)
         end
@@ -176,7 +176,7 @@ function editar(raiz, orden)
         if verdadero(get(x, "revisado", nothing))
             if tipo == "concepto"
                 any(r -> r["id"] == id, (r for c in datos["conceptos"] for r in c["requisitos"])) &&
-                    falla("otros conceptos ya dependen de $id: no se puede sacar del mapa sin más")
+                    falla(ta("otros conceptos ya dependen de {id}: no se puede sacar del mapa sin más"; id = id))
                 datos["conceptos"] = [c for c in datos["conceptos"] if c["id"] != id]
             elseif haskey(ids, id)
                 ids[id]["aparece_en"] = [a for a in ids[id]["aparece_en"] if !(a["unidad"] == reg["unidad"] && a["ancla"] == a_ancla)]
@@ -186,7 +186,7 @@ function editar(raiz, orden)
         haskey(x, "revisado") && delete!(x, "revisado")
         haskey(x, "quitado") && delete!(x, "quitado")
     else
-        falla("acción desconocida: $(texto_python(accion))")
+        falla(ta("acción desconocida: {accion}"; accion = texto_python(accion)))
     end
     any(pendiente, vcat(get(sec, "conceptos", []), get(sec, "apariciones", []))) || (sec["estado"] = "aceptada")
     guardar_registro(raiz, carpeta, reg)
@@ -229,7 +229,7 @@ function main(args)
         elseif orden == "pendientes"
             println(json_texto(pendientes()))
         elseif orden == "registro"
-            occursin(r"^[A-Za-z0-9_-]+$", args[2]) || falla("capítulo no válido")
+            occursin(r"^[A-Za-z0-9_-]+$", args[2]) || falla(ta("capítulo no válido"))
             println(json_texto(leer_registro(RAIZ_SISTEMA, args[2])))
         elseif orden == "editar"
             println(json_texto(editar(RAIZ_SISTEMA, JSON.parse(args[2]))))

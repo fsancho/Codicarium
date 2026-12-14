@@ -35,9 +35,9 @@ Base.showerror(io::IO, e::ErrorEditor) = print(io, e.mensaje)
 "La página de un capítulo (la carpeta, un nombre simple: nada de rutas)."
 function pagina(raiz, carpeta)
     occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$", carpeta) && !occursin("..", carpeta) ||
-        throw(ErrorEditor("nombre de capítulo no válido: $carpeta"))
+        throw(ErrorEditor(ta("nombre de capítulo no válido: {carpeta}"; carpeta = carpeta)))
     p = joinpath(raiz, "Temas", carpeta, "index.html")
-    isfile(p) || throw(ErrorEditor("no existe el capítulo $carpeta (Temas/$carpeta/index.html)"))
+    isfile(p) || throw(ErrorEditor(ta("no existe el capítulo {carpeta} ({ruta})"; carpeta = carpeta, ruta = "Temas/$carpeta/index.html")))
     return p
 end
 
@@ -46,7 +46,7 @@ huella_fichero(p) = bytes2hex(sha256(read(p)))[1:16]
 "(cabecera, texto): la cabecera, hasta la línea con <plaintext> incluida; el texto, lo que sigue (con «\\n»)."
 function partir(contenido)
     m = match(r"<plaintext>[^\n]*\n?"i, contenido)
-    m === nothing && throw(ErrorEditor("esta página no es un capítulo de markdeep (no tiene la línea con <plaintext>)"))
+    m === nothing && throw(ErrorEditor(ta("esta página no es un capítulo de markdeep (no tiene la línea con <plaintext>)")))
     corte = m.offset + ncodeunits(m.match) - 1
     return contenido[1:corte], contenido[nextind(contenido, corte):end]
 end
@@ -102,7 +102,7 @@ function lineas_y_vallas(texto)
         m = match(VALLA, linea)
         if abierta === nothing && m !== nothing
             if occursin(r"\S[ \t]+$", linea)
-                push!(avisos, aviso(n, "aviso", "La valla del bloque de código acaba en un espacio: markdeep no la reconoce. Quita el espacio del final."))
+                push!(avisos, aviso(n, "aviso", ta("La valla del bloque de código acaba en un espacio: markdeep no la reconoce. Quita el espacio del final.")))
             end
             abierta = (m[2][1], length(m[2]), n)
             push!(res, (n, linea, true))
@@ -116,7 +116,8 @@ function lineas_y_vallas(texto)
         end
     end
     abierta === nothing ||
-        push!(avisos, aviso(abierta[3], "error", "Este bloque de código no se cierra: falta su valla final ($(abierta[1]^abierta[2])). Todo lo que sigue se verá como código."))
+        push!(avisos, aviso(abierta[3], "error", ta("Este bloque de código no se cierra: falta su valla final ({valla}). Todo lo que sigue se verá como código.";
+                                                    valla = abierta[1]^abierta[2])))
     return res, avisos
 end
 
@@ -181,16 +182,16 @@ function comprobar(raiz, texto)
         codigo && continue
         s = sin_codigo(l)
         occursin(r"<h[1-6][\s>]"i, s) &&
-            push!(avisos, aviso(n, "aviso", "Un <h1>…<h6> en HTML propio: markdeep lo toma como una sección y rompe la maqueta. Usa # para las secciones."))
+            push!(avisos, aviso(n, "aviso", ta("Un <h1>…<h6> en HTML propio: markdeep lo toma como una sección y rompe la maqueta. Usa # para las secciones.")))
         for m in eachmatch(LLAMA, s)
             e = something(m[1], m[2])
-            e in definidas || push!(avisos, aviso(n, "aviso", "La etiqueta «$e» no está definida en este capítulo (se define con !!!tipo:#$e o en la leyenda de una figura)."))
+            e in definidas || push!(avisos, aviso(n, "aviso", ta("La etiqueta «{etiqueta}» no está definida en este capítulo (se define con !!!tipo:#{etiqueta} o en la leyenda de una figura)."; etiqueta = e)))
         end
         ids === nothing && continue
         for m in eachmatch(CITA, s)
             grupo = m[1] !== nothing ? m[1] : "@" * m[2]
             for c in eachmatch(ID_CITA, grupo)
-                c[1] in ids || push!(avisos, aviso(n, "aviso", "La cita «@$(c[1])» no está en las referencias del libro (página Referencias del panel)."))
+                c[1] in ids || push!(avisos, aviso(n, "aviso", ta("La cita «@{id}» no está en las referencias del libro (página Referencias del panel)."; id = c[1])))
             end
         end
     end
@@ -268,8 +269,8 @@ ayudas(raiz, texto) = objeto("etiquetas" => etiquetas(replace(texto, "\r\n" => "
 function main(args)
     length(args) == 2 && args[1] == "comprobar" || (println("uso: editor.jl comprobar <carpeta>"); return 2)
     avisos = comprobar(RAIZ_SISTEMA, leer(RAIZ_SISTEMA, args[2])["texto"])
-    isempty(avisos) && println("Sin avisos.")
-    foreach(a -> println("línea $(a["linea"]) [$(a["tipo"])]: $(a["mensaje"])"), avisos)
+    isempty(avisos) && println(ta("Sin avisos."))
+    foreach(a -> println(ta("línea {n} [{tipo}]: {mensaje}"; n = a["linea"], tipo = a["tipo"], mensaje = a["mensaje"])), avisos)
     return isempty(avisos) ? 0 : 1
 end
 

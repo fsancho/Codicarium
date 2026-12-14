@@ -32,17 +32,17 @@ sin_barra(u) = lowercase(rstrip(strip(string(u)), '/'))
 function indice_del_portal(raiz = RAIZ)
     f = joinpath(raiz, "sistema.toml")
     web = isfile(f) ? string(get(get(TOML.parsefile(f), "portal", Dict()), "web", "")) : ""
-    isempty(web) && error("sistema.toml no dice la web del portal ([portal] web)")
+    isempty(web) && error(ta("sistema.toml no dice la web del portal ([portal] web)"))
     return rstrip(web, '/') * "/conceptos.json"
 end
 
 function leer_indice(desde)
     if startswith(desde, "https://") || startswith(desde, "http://")
         r = HTTP.get(desde; readtimeout = 60, retry = false, status_exception = false)
-        r.status == 200 || error("$desde respondió $(r.status)")
+        r.status == 200 || error(ta("{direccion} respondió {estado}"; direccion = desde, estado = r.status))
         return JSON.parse(String(r.body))
     end
-    isfile(desde) || error("no existe $desde")
+    isfile(desde) || error(ta("no existe {ruta}"; ruta = desde))
     return leer_json(desde)
 end
 
@@ -85,6 +85,7 @@ function traer(raiz = RAIZ; desde = nothing, como = nothing, io = stdout)
     indice = leer_indice(origen)
     en_portal, conceptos = enlaces(indice, web, titulo)
     portal = try replace(indice_del_portal(raiz), r"conceptos\.json$" => "") catch; "" end
+    # (la nota se guarda en Mapa/otros_codices.json, un fichero del códice: en español; la consola, en el idioma del autor)
     datos = objeto("en_portal" => en_portal, "portal" => en_portal ? portal : "",
                    "nota" => en_portal ? "" : isempty(web) ? "este códice no tiene web: no puede estar en el portal" :
                                                             "este códice no está en el portal",
@@ -94,7 +95,7 @@ function traer(raiz = RAIZ; desde = nothing, como = nothing, io = stdout)
     anterior = isfile(DESTINO) ? leer_json(DESTINO) : nothing
     if anterior == JSON.parse(json_texto(datos))
         touch(DESTINO)                     # (la fecha del fichero dice cuándo se comprobó por última vez: la mira el panel)
-        println(io, "Sin cambios: $n conceptos con $enl enlaces a otros códices.")
+        println(io, ta("Sin cambios: {n} conceptos con {enlaces} enlaces a otros códices."; n = n, enlaces = enl))
     else
         for (f, texto) in ((DESTINO, json_texto(datos; sangria = 1) * "\n"),
                            (DESTINO_JS, "// Generado por herramientas/mapa/otros_codices.jl: los conceptos de otros códices enlazados con los de este\n" *
@@ -102,8 +103,9 @@ function traer(raiz = RAIZ; desde = nothing, como = nothing, io = stdout)
             write(f * ".tmp", texto)
             reemplazar_fichero(f * ".tmp", f)
         end
-        println(io, en_portal ? "$n conceptos de este códice enlazados con otros códices ($enl enlaces) → Mapa/otros_codices.json y .js" :
-                                "$(datos["nota"]): sin enlaces a otros códices → Mapa/otros_codices.json y .js")
+        println(io, en_portal ? ta("{n} conceptos de este códice enlazados con otros códices ({enlaces} enlaces) → Mapa/otros_codices.json y .js"; n = n, enlaces = enl) :
+                    isempty(web) ? ta("este códice no tiene web: no puede estar en el portal: sin enlaces a otros códices → Mapa/otros_codices.json y .js") :
+                                   ta("este códice no está en el portal: sin enlaces a otros códices → Mapa/otros_codices.json y .js"))
     end
     return datos
 end
@@ -113,7 +115,7 @@ function main(args)
     try
         traer(; desde = opcion("desde"), como = opcion("como"))
     catch e
-        println(stderr, "No se han podido traer los enlaces a otros códices: ", sprint(showerror, e))
+        println(stderr, ta("No se han podido traer los enlaces a otros códices: {error}"; error = sprint(showerror, e)))
         exit(1)
     end
 end

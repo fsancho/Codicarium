@@ -22,46 +22,47 @@ using TOML, JSON
 
 # El ESQUEMA: lo que se puede editar, con su tipo y una explicación (la página monta el formulario con él)
 const URL = raw"^https?://[^\s\"\\]+$"
+# (las etiquetas y ayudas, con ta_luego: se traducen al idioma del autor al mandarlas a la página, en leer)
 const ESQUEMA = [
-    ("libro", "Libro", [
-        ("titulo", "texto", "Título", "El de la portada y la barra superior de todas las páginas.", nothing),
-        ("subtitulo", "texto", "Subtítulo", "Bajo el título de la portada (puede llevar HTML sencillo, como <br>).", nothing),
-        ("autor", "texto", "Autor", "", nothing),
-        ("autor_url", "url", "Enlace del autor", "", URL),
-        ("anio", "texto", "Año", "El del © en el pie de todas las páginas.", raw"^[0-9]{4}(-[0-9]{2,4})?$"),
-        ("afiliacion", "texto", "Afiliación", "Bajo el autor, en la portada.", nothing),
-        ("idioma", "texto", "Idioma", "Código del idioma (es, en…).", raw"^[a-z]{2}(-[A-Z]{2})?$"),
-        ("nombre_clave", "texto", "Nombre en clave", "El del paquete de prácticas (carpeta y .zip) y el de las variables de entorno.", raw"^[A-Za-z][A-Za-z0-9_-]*$"),
-        ("licencia_textos", "texto", "Licencia de los textos", "", nothing),
-        ("licencia_codigo", "texto", "Licencia del código", "", nothing),
-        ("edicion", "texto", "Edición", "Para el manifiesto libro.json.", nothing)]),
-    ("web", "Web", [
-        ("url", "url", "Dónde se publica", "El paquete de prácticas abre esta web al arrancar el servidor.", URL),
-        ("publicar_en", "url", "Repositorio de la web (GitHub Pages)", "Si el repositorio del códice es PRIVADO (GitHub Pages pediría un plan de pago), la web se publica en ESTE otro repositorio de GitHub, público y solo para ella (p. ej. https://github.com/usuario/mi-libro-web): las fuentes siguen privadas. Vacío = en el propio repositorio del códice. Cambia la dirección de la web: ponla también en «Dónde se publica».", raw"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?(\.git)?/?$"),
-        ("origenes", "lista_url", "Orígenes permitidos", "Webs a las que el servidor del códice deja ejecutar código (además de él mismo), separadas por comas.", URL),
-        ("excluir", "lista", "Lo que no se publica", "Además de lo que nunca se publica (herramientas, notas de trabajo…): comodines desde la raíz, separados por comas.", raw"^[A-Za-z0-9_.*/ -]+$"),
-        ("scripts", "lista", "Scripts propios del códice", "Se cargan en TODAS las páginas, tras los del sistema (p. ej. los widgets de otro proyecto): rutas .js desde la raíz, separadas por comas. Después, «Aplicar la configuración del códice».", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.js$"),
-        ("estilos", "lista", "Estilos propios del códice", "Hojas de estilo que se cargan en TODAS las páginas, DESPUÉS de las del sistema: pueden cambiar sus variables (colores, anchos, letras) o cualquier regla. Rutas .css desde la raíz, en md/libro/ (la carpeta del códice que el sistema no toca), separadas por comas.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.css$")]),
-    ("estilo", "Aspecto", [
-        ("acento", "texto", "Color de acento", "El de la barra superior, los títulos, los enlaces destacados, la portada y el mapa (p. ej. #1d3a5f, el del sistema). Vacío = el del sistema. Para cambiar más cosas, «Estilos propios del códice».", Aplicar.PATRON_COLOR),
-        ("acento_suave", "texto", "Color de acento suave", "Líneas finas y bordes, del mismo tono. Vacío = el acento aclarado.", Aplicar.PATRON_COLOR)]),
-    ("codigo", "Código", [
-        ("lenguaje", "texto", "Lenguaje", "", raw"^[a-z]+$"),
-        ("librerias", "ruta", "Carpeta de las librerías", "", raw"^[A-Za-z0-9_./-]+$"),
-        ("practicas", "ruta", "Carpeta de las prácticas", "", raw"^[A-Za-z0-9_./-]+$"),
-        ("proyectos", "ruta", "Carpeta de los proyectos", "", raw"^[A-Za-z0-9_./-]+$")]),
-    ("modelos", "Modelos de cada herramienta", [
-        ("generar", "modelo", "Generar", "Resúmenes, usos y preguntas de autoevaluación. Vacío = el del llm.toml.", raw"^[A-Za-z0-9_.:/-]*$"),
-        ("juez", "modelo", "Juez", "Segunda opinión de las preguntas de opción múltiple.", raw"^[A-Za-z0-9_.:/-]*$"),
-        ("pegamento", "modelo", "Textos de enlace", "De los itinerarios.", raw"^[A-Za-z0-9_.:/-]*$"),
-        ("asistente", "modelo", "Asistente", "«Pregunta al libro» y «¿Por qué falla?» (la variable CODICE_ASISTENTE_MODELO manda).", raw"^[A-Za-z0-9_.:/-]*$")]),
-    ("portal", "Ficha en el portal", [
-        ("area", "lista", "Áreas", "Las materias del códice, para agruparlo en el portal de códices: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave.", raw"^[^,\"\\]+$"),
-        ("palabras", "lista", "Palabras clave", "Para buscarlo en el portal, separadas por comas.", raw"^[^,\"\\]+$"),
-        ("portada", "ruta", "Imagen de portada", "Una imagen del códice para su ficha (ruta desde la raíz, p. ej. img/portada.png). Vacío = sin imagen.", raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.(png|jpg|jpeg|webp|svg)$")]),
-    ("asistente", "Asistente del lector", [
-        ("descripcion", "texto", "Cómo se presenta el códice", "«Eres el asistente del libro «<título>», <esto>.»", nothing),
-        ("lectores", "texto", "Sobre sus lectores", "Se añade a las instrucciones de «¿Por qué falla?».", nothing)]),
+    ("libro", ta_luego("Libro"), [
+        ("titulo", "texto", ta_luego("Título"), ta_luego("El de la portada y la barra superior de todas las páginas."), nothing),
+        ("subtitulo", "texto", ta_luego("Subtítulo"), ta_luego("Bajo el título de la portada (puede llevar HTML sencillo, como <br>)."), nothing),
+        ("autor", "texto", ta_luego("Autor"), "", nothing),
+        ("autor_url", "url", ta_luego("Enlace del autor"), "", URL),
+        ("anio", "texto", ta_luego("Año"), ta_luego("El del © en el pie de todas las páginas."), raw"^[0-9]{4}(-[0-9]{2,4})?$"),
+        ("afiliacion", "texto", ta_luego("Afiliación"), ta_luego("Bajo el autor, en la portada."), nothing),
+        ("idioma", "texto", ta_luego("Idioma"), ta_luego("Código del idioma (es, en…)."), raw"^[a-z]{2}(-[A-Z]{2})?$"),
+        ("nombre_clave", "texto", ta_luego("Nombre en clave"), ta_luego("El del paquete de prácticas (carpeta y .zip) y el de las variables de entorno."), raw"^[A-Za-z][A-Za-z0-9_-]*$"),
+        ("licencia_textos", "texto", ta_luego("Licencia de los textos"), "", nothing),
+        ("licencia_codigo", "texto", ta_luego("Licencia del código"), "", nothing),
+        ("edicion", "texto", ta_luego("Edición"), ta_luego("Para el manifiesto libro.json."), nothing)]),
+    ("web", ta_luego("Web"), [
+        ("url", "url", ta_luego("Dónde se publica"), ta_luego("El paquete de prácticas abre esta web al arrancar el servidor."), URL),
+        ("publicar_en", "url", ta_luego("Repositorio de la web (GitHub Pages)"), ta_luego("Si el repositorio del códice es PRIVADO (GitHub Pages pediría un plan de pago), la web se publica en ESTE otro repositorio de GitHub, público y solo para ella (p. ej. https://github.com/usuario/mi-libro-web): las fuentes siguen privadas. Vacío = en el propio repositorio del códice. Cambia la dirección de la web: ponla también en «Dónde se publica»."), raw"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?(\.git)?/?$"),
+        ("origenes", "lista_url", ta_luego("Orígenes permitidos"), ta_luego("Webs a las que el servidor del códice deja ejecutar código (además de él mismo), separadas por comas."), URL),
+        ("excluir", "lista", ta_luego("Lo que no se publica"), ta_luego("Además de lo que nunca se publica (herramientas, notas de trabajo…): comodines desde la raíz, separados por comas."), raw"^[A-Za-z0-9_.*/ -]+$"),
+        ("scripts", "lista", ta_luego("Scripts propios del códice"), ta_luego("Se cargan en TODAS las páginas, tras los del sistema (p. ej. los widgets de otro proyecto): rutas .js desde la raíz, separadas por comas. Después, «Aplicar la configuración del códice»."), raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.js$"),
+        ("estilos", "lista", ta_luego("Estilos propios del códice"), ta_luego("Hojas de estilo que se cargan en TODAS las páginas, DESPUÉS de las del sistema: pueden cambiar sus variables (colores, anchos, letras) o cualquier regla. Rutas .css desde la raíz, en md/libro/ (la carpeta del códice que el sistema no toca), separadas por comas."), raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.css$")]),
+    ("estilo", ta_luego("Aspecto"), [
+        ("acento", "texto", ta_luego("Color de acento"), ta_luego("El de la barra superior, los títulos, los enlaces destacados, la portada y el mapa (p. ej. #1d3a5f, el del sistema). Vacío = el del sistema. Para cambiar más cosas, «Estilos propios del códice»."), Aplicar.PATRON_COLOR),
+        ("acento_suave", "texto", ta_luego("Color de acento suave"), ta_luego("Líneas finas y bordes, del mismo tono. Vacío = el acento aclarado."), Aplicar.PATRON_COLOR)]),
+    ("codigo", ta_luego("Código"), [
+        ("lenguaje", "texto", ta_luego("Lenguaje"), "", raw"^[a-z]+$"),
+        ("librerias", "ruta", ta_luego("Carpeta de las librerías"), "", raw"^[A-Za-z0-9_./-]+$"),
+        ("practicas", "ruta", ta_luego("Carpeta de las prácticas"), "", raw"^[A-Za-z0-9_./-]+$"),
+        ("proyectos", "ruta", ta_luego("Carpeta de los proyectos"), "", raw"^[A-Za-z0-9_./-]+$")]),
+    ("modelos", ta_luego("Modelos de cada herramienta"), [
+        ("generar", "modelo", ta_luego("Generar"), ta_luego("Resúmenes, usos y preguntas de autoevaluación. Vacío = el del llm.toml."), raw"^[A-Za-z0-9_.:/-]*$"),
+        ("juez", "modelo", ta_luego("Juez"), ta_luego("Segunda opinión de las preguntas de opción múltiple."), raw"^[A-Za-z0-9_.:/-]*$"),
+        ("pegamento", "modelo", ta_luego("Textos de enlace"), ta_luego("De los itinerarios."), raw"^[A-Za-z0-9_.:/-]*$"),
+        ("asistente", "modelo", ta_luego("Asistente"), ta_luego("«Pregunta al libro» y «¿Por qué falla?» (la variable CODICE_ASISTENTE_MODELO manda)."), raw"^[A-Za-z0-9_.:/-]*$")]),
+    ("portal", ta_luego("Ficha en el portal"), [
+        ("area", "lista", ta_luego("Áreas"), ta_luego("Las materias del códice, para agruparlo en el portal de códices: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave."), raw"^[^,\"\\]+$"),
+        ("palabras", "lista", ta_luego("Palabras clave"), ta_luego("Para buscarlo en el portal, separadas por comas."), raw"^[^,\"\\]+$"),
+        ("portada", "ruta", ta_luego("Imagen de portada"), ta_luego("Una imagen del códice para su ficha (ruta desde la raíz, p. ej. img/portada.png). Vacío = sin imagen."), raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.(png|jpg|jpeg|webp|svg)$")]),
+    ("asistente", ta_luego("Asistente del lector"), [
+        ("descripcion", "texto", ta_luego("Cómo se presenta el códice"), ta_luego("«Eres el asistente del libro «<título>», <esto>.»"), nothing),
+        ("lectores", "texto", ta_luego("Sobre sus lectores"), ta_luego("Se añade a las instrucciones de «¿Por qué falla?»."), nothing)]),
 ]
 
 "Un error para la página (sin traza)."
@@ -75,8 +76,8 @@ toml_valor(v) = v isa AbstractVector ? "[" * join(toml_valor.(v), ", ") * "]" :
 
 "Lo que se puede editar y los valores de ahora (para la página)."
 function leer(raiz = RAIZ_SISTEMA)
-    objeto("esquema" => [objeto("id" => s, "nombre" => n,
-                                "campos" => [objeto("clave" => k, "tipo" => t, "etiqueta" => e, "ayuda" => a) for (k, t, e, a, _) in cs])
+    objeto("esquema" => [objeto("id" => s, "nombre" => ta_dato(n),
+                                "campos" => [objeto("clave" => k, "tipo" => t, "etiqueta" => ta_dato(e), "ayuda" => ta_dato(a)) for (k, t, e, a, _) in cs])
                          for (s, n, cs) in ESQUEMA],
            "valores" => configuracion_libro(raiz), "existe" => isfile(joinpath(raiz, "libro.toml")))
 end
@@ -86,21 +87,21 @@ function validar(cambios)
     limpios = Objeto()
     campos = Dict(s => Dict(c[1] => c for c in cs) for (s, _, cs) in ESQUEMA)
     for (seccion, valores) in cambios
-        haskey(campos, seccion) || throw(ErrorValidacion("sección desconocida: $seccion"))
+        haskey(campos, seccion) || throw(ErrorValidacion(ta("sección desconocida: {seccion}"; seccion = seccion)))
         for (clave, v) in valores
-            haskey(campos[seccion], clave) || throw(ErrorValidacion("dato desconocido: $seccion.$clave"))
+            haskey(campos[seccion], clave) || throw(ErrorValidacion(ta("dato desconocido: {seccion}.{clave}"; seccion = seccion, clave = clave)))
             _, tipo, etiqueta, _, patron = campos[seccion][clave]
             if tipo in ("lista_url", "lista")
                 v = [strip(texto_python(x)) for x in (v isa AbstractVector ? v : split(texto_python(v), ',')) if !isempty(strip(texto_python(x)))]
                 for x in v
-                    occursin(Regex(patron), x) || throw(ErrorValidacion("$etiqueta: «$x» no es válido"))
+                    occursin(Regex(patron), x) || throw(ErrorValidacion(ta("{etiqueta}: «{valor}» no es válido"; etiqueta = ta_dato(etiqueta), valor = x)))
                 end
                 v = String.(v)
             else
                 v = String(strip(texto_python(v)))
-                (occursin('\n', v) || occursin('\r', v)) && throw(ErrorValidacion("$etiqueta: sin saltos de línea"))
+                (occursin('\n', v) || occursin('\r', v)) && throw(ErrorValidacion(ta("{etiqueta}: sin saltos de línea"; etiqueta = ta_dato(etiqueta))))
                 !isempty(v) && patron !== nothing && !occursin(Regex(patron), v) &&
-                    throw(ErrorValidacion("$etiqueta: «$v» no es válido"))
+                    throw(ErrorValidacion(ta("{etiqueta}: «{valor}» no es válido"; etiqueta = ta_dato(etiqueta), valor = v)))
             end
             get!(limpios, seccion, Objeto())[clave] = v
         end

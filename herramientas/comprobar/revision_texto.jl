@@ -127,10 +127,10 @@ function revisar(raiz = RAIZ_SISTEMA, filtro = ""; io = stdout)
             occursin(r"(?i)satisfacible", sin_codigo) && push!(informe["satisfacible"], (rel, n, "satisfacible"))
         end
     end
-    titulos = ["cifras" => "Cifras del texto que no salen en las salidas ni en el código",
-               "funciones" => "Funciones citadas que no existen (ni en las librerías, ni en Julia, ni en la página)",
-               "capitulos" => "Capítulos citados por número", "punto" => "Punto decimal (el libro usa coma)",
-               "satisfacible" => "«satisfacible» (se escribe «satisfactible»)"]
+    titulos = ["cifras" => ta("Cifras del texto que no salen en las salidas ni en el código"),
+               "funciones" => ta("Funciones citadas que no existen (ni en las librerías, ni en Julia, ni en la página)"),
+               "capitulos" => ta("Capítulos citados por número"), "punto" => ta("Punto decimal (el libro usa coma)"),
+               "satisfacible" => ta("«satisfacible» (se escribe «satisfactible»)")]
     for (k, titulo) in titulos
         lista = informe[k]
         println(io, "\n=== $titulo: $(length(lista))")
@@ -142,7 +142,8 @@ function revisar(raiz = RAIZ_SISTEMA, filtro = ""; io = stdout)
             end
             for (rel, ns) in sort(por; by = x -> -length(x.second))           # (estable, como sorted)
                 lineas = sort(unique(ns))
-                println(io, "  $rel: $(length(ns)) (líneas $(join(first(lineas, 12), ", "))$(length(lineas) > 12 ? " …" : ""))")
+                println(io, "  ", ta("{pagina}: {n} (líneas {lineas})"; pagina = rel, n = length(ns),
+                                     lineas = join(first(lineas, 12), ", ") * (length(lineas) > 12 ? " …" : "")))
             end
         else
             for (rel, n, x) in lista

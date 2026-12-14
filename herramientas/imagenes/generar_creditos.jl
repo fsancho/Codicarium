@@ -92,8 +92,8 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
                                              rstrip(texto, '\n') * "\n\n" * bloque * "\n"
     escribir_texto(licencia, texto; fin = salto)
 
-    println(io, "$(length(creditos)) imágenes con crédito visible (img/creditos.js, LICENCIA.md)")
-    isempty(incompletas) || println(io, "  sin autor o sin licencia ($(length(incompletas))): ", join(incompletas, ", "))
+    println(io, ta("{n} imágenes con crédito visible (img/creditos.js, LICENCIA.md)"; n = length(creditos)))
+    isempty(incompletas) || println(io, "  ", ta("sin autor o sin licencia ({n}): {rutas}"; n = length(incompletas), rutas = join(incompletas, ", ")))
     return length(creditos)
 end
 

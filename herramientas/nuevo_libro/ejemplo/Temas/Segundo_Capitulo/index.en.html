@@ -1,0 +1,30 @@
+<meta charset="utf-8" lang="en"><script>libroLive = {folder: '{{librerias}}'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Means
+
+The second chapter of the EXAMPLE BOOK. It uses what was defined in the [first one](../Primer_Capitulo/index.html): the
+mean of some numbers is their sum divided by how many there are. In the concept map, the mean has the sum as a
+prerequisite; a course that studies only this chapter will recall the sum in a «Before you go on» box.
+
+## The mean
+
+!!!definition:#mean Arithmetic mean
+    The **mean** of $x_1, \dots, x_n$ is $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$.
+
+The mean of the first $n$ natural numbers is, by the formula for the sum, $\frac{n+1}{2}$. We check it with the
+book's library, which now has two functions:
+
+~~~~ Julia live
+include("Ejemplo.jl")
+
+mean(1:10), mean([2.0, 4.0, 9.0])
+~~~~
+
+## An exercise
+
+!!!exercise:#ex-median The median
+    The **median** is the central value of the sorted data. Write `median(xs)` in the book's library, with its
+    docstring, and compare it with the mean on `[1, 2, 3, 100]`. Which one describes those data better?
+
+## References
+
+<div class="referencias" data-lecturas=""></div>

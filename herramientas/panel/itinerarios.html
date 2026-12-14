@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Itinerarios del códice</title>
+<title data-t>Itinerarios del códice</title>
 <style>
   /* El estilo del panel (el del códice): fondo blanco, títulos en azul tinta, versalitas; verde = al día, ámbar = pendiente */
   :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --ok: #2e7d32; --gris: #777; --borde: #e1e3e8;
@@ -56,61 +56,62 @@
 </head>
 <body>
 <header>
-  <h1>Itinerarios del códice</h1>
+  <h1 data-t>Itinerarios del códice</h1>
   <span id="resumen"></span>
-  <a href="/libro/Mapa/index.html?autor" target="_blank" class="nota">Abrir el mapa en modo autor ↗</a>
+  <a href="/libro/Mapa/index.html?autor" target="_blank" class="nota" data-t>Abrir el mapa en modo autor ↗</a>
   <script src="/nav.js"></script>
 </header>
 <main>
-  <p class="nota">El <b>catálogo</b> (<code>Mapa/itinerarios.json</code>) son los itinerarios que el mapa ofrece a los lectores en su pestaña
+  <p class="nota" data-t>El <b>catálogo</b> (<code>Mapa/itinerarios.json</code>) son los itinerarios que el mapa ofrece a los lectores en su pestaña
   «Catálogo». Cada uno puede tener <b>texto de enlace</b> (introducción, transiciones y cierre de su curso, redactados por un modelo de
   lenguaje: <code>Mapa/pegamentos.json</code>): aquí se genera, se elige la versión que se publica, se retoca y se marca como revisado.
   El curso y el mapa se abren servidos por el panel (solo lectura).</p>
 
-  <h2>Catálogo</h2>
+  <h2 data-t>Catálogo</h2>
   <div class="acciones">
     <span id="cat-cuenta" class="meta"></span>
-    <label class="meta">Mostrar <select id="cat-filtro" onchange="recordarFiltro(this); pintar()">
-      <option value="pendientes">pendientes (sin texto o sin revisar)</option><option value="revisados">con el texto revisado</option>
-      <option value="tematicos">temáticos</option><option value="proyectos">para los proyectos</option>
-      <option value="todos">todos</option><option value="ninguno">ninguno (plegado)</option></select></label>
+    <label class="meta"><span data-t>Mostrar</span> <select id="cat-filtro" onchange="recordarFiltro(this); pintar()">
+      <option value="pendientes" data-t>pendientes (sin texto o sin revisar)</option><option value="revisados" data-t>con el texto revisado</option>
+      <option value="tematicos" data-t>temáticos</option><option value="proyectos" data-t>para los proyectos</option>
+      <option value="todos" data-t>todos</option><option value="ninguno" data-t>ninguno (plegado)</option></select></label>
   </div>
   <div id="lista"></div>
   <div id="sueltos" class="nota"></div>
 
-  <h2 id="titulo-form">Añadir un itinerario</h2>
+  <h2 id="titulo-form"><span data-t>Añadir un itinerario</span></h2>
   <form class="entrada" id="form" onsubmit="guardarEntrada(event)">
-    <label>Enlace o entrada</label><textarea id="f-enlace" rows="2" placeholder="o=mdp.q_learning,reduccion.tsne — o pega el enlace del curso o del mapa, o la entrada que copia «＋ Añadir al catálogo» en el mapa"></textarea>
-    <label>id</label><input id="f-id" placeholder="minúsculas, cifras y guiones: busqueda-refuerzo">
-    <label>Título</label><input id="f-titulo">
-    <label>Descripción</label><textarea id="f-desc" rows="2" placeholder="Una o dos frases: a dónde lleva y por dónde pasa."></textarea>
-    <span></span><div class="acciones"><button type="submit" id="f-boton">Añadir al catálogo</button>
-      <button type="button" class="sec" onclick="limpiarForm()">Vaciar</button><span class="estado" id="f-estado"></span></div>
+    <label data-t>Enlace o entrada</label><textarea id="f-enlace" rows="2" data-t-placeholder="o=mdp.q_learning,reduccion.tsne — o pega el enlace del curso o del mapa, o la entrada que copia «＋ Añadir al catálogo» en el mapa" placeholder="o=mdp.q_learning,reduccion.tsne — o pega el enlace del curso o del mapa, o la entrada que copia «＋ Añadir al catálogo» en el mapa"></textarea>
+    <label>id</label><input id="f-id" data-t-placeholder="minúsculas, cifras y guiones: busqueda-refuerzo" placeholder="minúsculas, cifras y guiones: busqueda-refuerzo">
+    <label data-t>Título</label><input id="f-titulo">
+    <label data-t>Descripción</label><textarea id="f-desc" rows="2" data-t-placeholder="Una o dos frases: a dónde lleva y por dónde pasa." placeholder="Una o dos frases: a dónde lleva y por dónde pasa."></textarea>
+    <span></span><div class="acciones"><button type="submit" id="f-boton"><span data-t>Añadir al catálogo</span></button>
+      <button type="button" class="sec" onclick="limpiarForm()" data-t>Vaciar</button><span class="estado" id="f-estado"></span></div>
   </form>
 
-  <h2>Resúmenes de los conceptos</h2>
-  <p class="nota">«Lo mínimo para usar» cada concepto que un itinerario recuerda en resumen (en el curso, el «más» de los
+  <h2 data-t>Resúmenes de los conceptos</h2>
+  <p class="nota" data-t>«Lo mínimo para usar» cada concepto que un itinerario recuerda en resumen (en el curso, el «más» de los
   recuadros «Antes de seguir»): <code>Mapa/resumenes.json</code>, redactados por el modelo a partir del texto de la sección
   del concepto. Se pueden retocar aquí; <b>desfasado</b> = la sección ha cambiado desde que se generó.</p>
   <div class="acciones">
     <span id="res-cuenta" class="meta"></span>
-    <label class="meta">Mostrar <select id="res-filtro" onchange="recordarFiltro(this); pintarResumenes()">
-      <option value="pendientes">pendientes de revisar</option><option value="desfasados">desfasados</option>
-      <option value="revisados">revisados</option><option value="todos">todos</option></select></label>
-    <button id="res-generar" onclick="generarResumenes(false)" title="Genera (con DeepSeek V4.1 Flash; otro modelo, desde la tarea del panel) los que necesita el catálogo y aún no tienen; si se corta, vuelve a pulsarlo: sigue donde lo dejó">Generar los que faltan</button>
-    <button class="sec" onclick="generarResumenes(true)" title="Rehace los resúmenes cuya sección ha cambiado">Rehacer los desfasados</button>
+    <label class="meta"><span data-t>Mostrar</span> <select id="res-filtro" onchange="recordarFiltro(this); pintarResumenes()">
+      <option value="pendientes" data-t>pendientes de revisar</option><option value="desfasados" data-t>desfasados</option>
+      <option value="revisados" data-t>revisados</option><option value="todos" data-t>todos</option></select></label>
+    <button id="res-generar" onclick="generarResumenes(false)" data-t-title="Genera (con DeepSeek V4.1 Flash; otro modelo, desde la tarea del panel) los que necesita el catálogo y aún no tienen; si se corta, vuelve a pulsarlo: sigue donde lo dejó" title="Genera (con DeepSeek V4.1 Flash; otro modelo, desde la tarea del panel) los que necesita el catálogo y aún no tienen; si se corta, vuelve a pulsarlo: sigue donde lo dejó"><span data-t>Generar los que faltan</span></button>
+    <button class="sec" onclick="generarResumenes(true)" data-t-title="Rehace los resúmenes cuya sección ha cambiado" title="Rehace los resúmenes cuya sección ha cambiado" data-t>Rehacer los desfasados</button>
   </div>
   <div id="res-lista"></div>
 </main>
 
 <div id="consola">
-  <div class="barra"><span id="consola-titulo">Consola: aquí aparece la salida al generar textos</span>
-    <button class="sec" id="detener" disabled onclick="api('detener', {})">■ Detener</button></div>
+  <div class="barra"><span id="consola-titulo"><span data-t>Consola: aquí aparece la salida al generar textos</span></span>
+    <button class="sec" id="detener" disabled onclick="api('detener', {})"><span data-t>■ Detener</span></button></div>
   <pre id="salida"></pre>
 </div>
 
 <script>
 'use strict';
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
 const CLAVE = '__CLAVE__';
 const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
   {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
@@ -128,30 +129,30 @@ let D = {itinerarios: []}, editandoId = null, desde = 0, sondeo = null;
 function tarjeta(x, k) {
   const e = x.entrada, p = x.pegamento;
   const revisado = p && p.revisado === true;
-  const estadoTexto = !p ? '<span class="pill aviso">sin texto de enlace</span>'
-    : revisado ? '<span class="pill ok">texto revisado</span>' : '<span class="pill aviso">texto sin revisar</span>';
+  const estadoTexto = !p ? '<span class="pill aviso">' + t('sin texto de enlace') + '</span>'
+    : revisado ? '<span class="pill ok">' + t('texto revisado') + '</span>' : '<span class="pill aviso">' + t('texto sin revisar') + '</span>';
   const curso = '/libro/Mapa/curso.html#' + e.enlace, mapa = '/libro/Mapa/index.html?autor#it=' + encodeURIComponent(e.enlace);
   let h = `<div class="it ${revisado ? 'revisado' : ''}" id="it-${esc(e.id)}">
     <h3>${formula(e.titulo)} <span class="pill">${esc(e.id)}</span> ${estadoTexto}</h3>
     <div class="desc">${formula(e.descripcion)}</div>
-    <div class="meta">Objetivos: ${x.objetivos.map(esc).join(' · ')} · <code>${esc(e.enlace)}</code></div>
-    <div class="acciones"><a href="${esc(curso)}" target="_blank">📖 curso ↗</a><a href="${esc(mapa)}" target="_blank">🗺 mapa ↗</a>
-      <button class="sec" onclick="editarEntrada(${k})">Editar</button>
+    <div class="meta">${t('Objetivos: {lista}', {lista: x.objetivos.map(esc).join(' · ')})} · <code>${esc(e.enlace)}</code></div>
+    <div class="acciones"><a href="${esc(curso)}" target="_blank">${t('📖 curso ↗')}</a><a href="${esc(mapa)}" target="_blank">${t('🗺 mapa ↗')}</a>
+      <button class="sec" onclick="editarEntrada(${k})">${t('Editar')}</button>
       <button class="sec" onclick="mover('${esc(e.id)}', -1)" ${k === 0 ? 'disabled' : ''}>↑</button>
       <button class="sec" onclick="mover('${esc(e.id)}', 1)" ${k === D.itinerarios.length - 1 ? 'disabled' : ''}>↓</button>
-      <button class="peligro" onclick="borrar('${esc(e.id)}')">Quitar del catálogo</button></div>
-    <div class="texto"><b style="font-size:.9em">Texto de enlace</b>
-      <div class="acciones"><button onclick="generar(${k}, false)" title="Con el modelo de pegamento de libro.toml y tu llm.toml">${p ? 'Generar otra versión' : 'Generar'}</button>
-        <label class="meta"><input type="checkbox" id="elegir-${k}" ${p ? '' : 'checked'}> publicar la nueva versión</label></div>`;
+      <button class="peligro" onclick="borrar('${esc(e.id)}')">${t('Quitar del catálogo')}</button></div>
+    <div class="texto"><b style="font-size:.9em">${t('Texto de enlace')}</b>
+      <div class="acciones"><button onclick="generar(${k}, false)" title="${t('Con el modelo de pegamento de libro.toml y tu llm.toml')}">${p ? t('Generar otra versión') : t('Generar')}</button>
+        <label class="meta"><input type="checkbox" id="elegir-${k}" ${p ? '' : 'checked'}> ${t('publicar la nueva versión')}</label></div>`;
   if (p) {
     const versiones = Object.keys(p.versiones);
     h += `<div class="versiones">` + versiones.map(m => {
       const v = p.versiones[m];
       return `<label><input type="radio" name="v-${k}" ${m === p.elegido ? 'checked' : ''} onchange="elegir(${k}, '${esc(m)}')"> ${esc(m)}
-        <span class="meta">· ${esc(v.fecha || '')}${v.basado_en ? ' · retocada a partir de ' + esc(v.basado_en) : ''}${m === p.elegido ? ' · <b>publicada</b>' : ''}</span></label>`;
+        <span class="meta">· ${esc(v.fecha || '')}${v.basado_en ? ' · ' + t('retocada a partir de {version}', {version: esc(v.basado_en)}) : ''}${m === p.elegido ? ' · <b>' + t('publicada') + '</b>' : ''}</span></label>`;
     }).join('') + `</div>
-      <div class="acciones"><button class="sec" onclick="abrirEditor(${k})">Revisar y editar los textos de «${esc(p.elegido)}»</button>
-        ${revisado ? `<button class="sec" onclick="marcar(${k}, false)">Marcar como no revisado</button>` : ''}</div>
+      <div class="acciones"><button class="sec" onclick="abrirEditor(${k})">${t('Revisar y editar los textos de «{version}»', {version: esc(p.elegido)})}</button>
+        ${revisado ? `<button class="sec" onclick="marcar(${k}, false)">${t('Marcar como no revisado')}</button>` : ''}</div>
       <div class="editor" id="ed-${k}"></div>`;
   }
   return h + `<span class="estado" id="estado-${k}"></span></div></div>`;
@@ -160,20 +161,19 @@ function tarjeta(x, k) {
 function pintar() {
   const it = D.itinerarios;
   const con = it.filter(x => x.pegamento).length, rev = it.filter(x => x.pegamento && x.pegamento.revisado === true).length;
-  document.getElementById('resumen').textContent = `${it.length} en el catálogo · ${con} con texto de enlace · ${rev} revisados`;
+  document.getElementById('resumen').textContent = t('{n} en el catálogo · {con} con texto de enlace · {rev} revisados', {n: it.length, con, rev});
   // El filtro del catálogo (las tarjetas conservan su índice en el catálogo: lo usan ↑ ↓, Editar, Generar…)
   const f = document.getElementById('cat-filtro').value;
   const revisado = x => x.pegamento && x.pegamento.revisado === true;
   const visible = x => f === 'todos' || (f === 'pendientes' && !revisado(x)) || (f === 'revisados' && revisado(x)) ||
     (f === 'proyectos' && x.entrada.grupo === 'proyectos') || (f === 'tematicos' && x.entrada.grupo !== 'proyectos');
   const n = it.filter(visible).length;
-  document.getElementById('cat-cuenta').textContent = f === 'ninguno' ? `${it.length} itinerarios (plegados)` : `${n} de ${it.length}`;
-  document.getElementById('lista').innerHTML = !it.length ? '<p class="nota">El catálogo está vacío.</p>' :
-    f === 'ninguno' ? '' : (it.map((x, k) => visible(x) ? tarjeta(x, k) : '').join('') || '<p class="nota">Nada que mostrar con este filtro.</p>');
+  document.getElementById('cat-cuenta').textContent = f === 'ninguno' ? t('{n} itinerarios (plegados)', {n: it.length}) : t('{n} de {total}', {n, total: it.length});
+  document.getElementById('lista').innerHTML = !it.length ? '<p class="nota">' + t('El catálogo está vacío.') + '</p>' :
+    f === 'ninguno' ? '' : (it.map((x, k) => visible(x) ? tarjeta(x, k) : '').join('') || '<p class="nota">' + t('Nada que mostrar con este filtro.') + '</p>');
   const s = D.pegamentos_fuera_del_catalogo || [];
-  document.getElementById('sueltos').innerHTML = s.length ? `Hay texto de enlace generado para ${s.length} itinerario(s) que no están en el catálogo: ` +
-    s.map(c => `<a href="/libro/Mapa/curso.html#${esc(c)}" target="_blank"><code>${esc(c)}</code></a>`).join(', ') +
-    ' (para ofrecerlos, añádelos con su enlace en el formulario).' : '';
+  document.getElementById('sueltos').innerHTML = s.length ? t('Hay texto de enlace generado para {n} itinerario(s) que no están en el catálogo: {lista} (para ofrecerlos, añádelos con su enlace en el formulario).', {n: s.length, lista:
+    s.map(c => `<a href="/libro/Mapa/curso.html#${esc(c)}" target="_blank"><code>${esc(c)}</code></a>`).join(', ')}) : '';
 }
 // Los filtros se recuerdan en este navegador
 function recordarFiltro(sel) { try { localStorage.setItem('panel-' + sel.id, sel.value); } catch (e) {} }
@@ -190,7 +190,7 @@ const elegir = (k, modelo) => orden({objeto: 'pegamento', accion: 'elegir', clav
 const marcar = (k, valor) => orden({objeto: 'pegamento', accion: 'revisado', clave: D.itinerarios[k].clave, valor}, k);
 const mover = (id, sentido) => orden({objeto: 'catalogo', accion: 'mover', id, sentido});
 function borrar(id) {
-  if (!confirm('¿Quitar «' + id + '» del catálogo? (Su texto de enlace, si lo tiene, se conserva en pegamentos.json.)')) return;
+  if (!confirm(t('¿Quitar «{id}» del catálogo? (Su texto de enlace, si lo tiene, se conserva en pegamentos.json.)', {id}))) return;
   orden({objeto: 'catalogo', accion: 'borrar', id});
 }
 
@@ -200,16 +200,16 @@ function abrirEditor(k) {
   const p = D.itinerarios[k].pegamento, v = p.versiones[p.elegido], ed = document.getElementById('ed-' + k);
   if (ed.classList.toggle('abierto') === false) return;
   const trans = Object.keys(v.transiciones || {}).sort((a, b) => a - b);
-  ed.innerHTML = `<label>Introducción</label><textarea data-t="introduccion">${esc(v.introduccion)}</textarea>` +
-    trans.map(t => `<label>Transición antes de la sección ${esc(t)}</label><textarea data-tr="${esc(t)}">${esc(v.transiciones[t])}</textarea>`).join('') +
-    `<label>Cierre («Para terminar»)</label><textarea data-t="cierre">${esc(v.cierre)}</textarea>
-     <div class="acciones"><button onclick="guardarTextos(${k})">✓ Guardar como revisado</button>
-     <a href="/libro/Mapa/curso.html#${esc(D.itinerarios[k].entrada.enlace)}" target="_blank">ver el curso ↗</a></div>`;
+  ed.innerHTML = `<label>${t('Introducción')}</label><textarea data-campo="introduccion">${esc(v.introduccion)}</textarea>` +
+    trans.map(s => `<label>${t('Transición antes de la sección {seccion}', {seccion: esc(s)})}</label><textarea data-tr="${esc(s)}">${esc(v.transiciones[s])}</textarea>`).join('') +
+    `<label>${t('Cierre («Para terminar»)')}</label><textarea data-campo="cierre">${esc(v.cierre)}</textarea>
+     <div class="acciones"><button onclick="guardarTextos(${k})">${t('✓ Guardar como revisado')}</button>
+     <a href="/libro/Mapa/curso.html#${esc(D.itinerarios[k].entrada.enlace)}" target="_blank">${t('ver el curso ↗')}</a></div>`;
 }
 function guardarTextos(k) {
   const x = D.itinerarios[k], p = x.pegamento, v = p.versiones[p.elegido], ed = document.getElementById('ed-' + k);
   const texto = {transiciones: {}};
-  ed.querySelectorAll('[data-t]').forEach(t => { texto[t.dataset.t] = t.value; });
+  ed.querySelectorAll('[data-campo]').forEach(c => { texto[c.dataset.campo] = c.value; });
   ed.querySelectorAll('[data-tr]').forEach(t => { texto.transiciones[t.dataset.tr] = t.value; });
   const igual = texto.introduccion.trim() === (v.introduccion || '').trim() && texto.cierre.trim() === (v.cierre || '').trim() &&
     Object.keys(texto.transiciones).every(t => texto.transiciones[t].trim() === ((v.transiciones || {})[t] || '').trim());
@@ -245,7 +245,7 @@ document.getElementById('f-enlace').addEventListener('change', e => {
       const j = JSON.parse(v); v = j.enlace || '';
       if (j.id && j.id !== 'pon-un-id' && !document.getElementById('f-id').value) document.getElementById('f-id').value = j.id;
       if (j.titulo && j.titulo !== 'Título del itinerario' && !document.getElementById('f-titulo').value) document.getElementById('f-titulo').value = j.titulo;
-    } catch (err) { document.getElementById('f-estado').textContent = '✗ no es un JSON válido'; return; }
+    } catch (err) { document.getElementById('f-estado').textContent = t('✗ no es un JSON válido'); return; }
   }
   const it = /[#&]it=([^&]+)/.exec(v);
   if (it) v = decodeURIComponent(it[1]);
@@ -257,10 +257,10 @@ function guardarEntrada(ev) {
   const entrada = {id: document.getElementById('f-id').value, titulo: document.getElementById('f-titulo').value,
                    descripcion: document.getElementById('f-desc').value, enlace: document.getElementById('f-enlace').value.trim()};
   const est = document.getElementById('f-estado');
-  est.textContent = 'guardando…';
+  est.textContent = t('guardando…');
   api('itinerarios', {objeto: 'catalogo', accion: 'guardar', entrada, id_original: editandoId}).then(r => {
     if (r.error) { est.textContent = '✗ ' + r.error; return; }
-    est.textContent = '✓ guardado (el mapa ya lo ofrece; si no tiene texto de enlace, genéralo arriba)';
+    est.textContent = t('✓ guardado (el mapa ya lo ofrece; si no tiene texto de enlace, genéralo arriba)');
     limpiarForm(true); cargar();
   });
 }
@@ -269,15 +269,15 @@ function editarEntrada(k) {
   editandoId = e.id;
   document.getElementById('f-id').value = e.id; document.getElementById('f-titulo').value = e.titulo;
   document.getElementById('f-desc').value = e.descripcion || ''; document.getElementById('f-enlace').value = e.enlace;
-  document.getElementById('titulo-form').textContent = 'Editar «' + e.titulo + '»';
-  document.getElementById('f-boton').textContent = 'Guardar los cambios';
+  document.getElementById('titulo-form').textContent = t('Editar «{titulo}»', {titulo: e.titulo});
+  document.getElementById('f-boton').textContent = t('Guardar los cambios');
   document.getElementById('form').scrollIntoView({behavior: 'smooth'});
 }
 function limpiarForm(conservarEstado) {
   editandoId = null;
   ['f-id', 'f-titulo', 'f-desc', 'f-enlace'].forEach(i => { document.getElementById(i).value = ''; });
-  document.getElementById('titulo-form').textContent = 'Añadir un itinerario';
-  document.getElementById('f-boton').textContent = 'Añadir al catálogo';
+  document.getElementById('titulo-form').textContent = t('Añadir un itinerario');
+  document.getElementById('f-boton').textContent = t('Añadir al catálogo');
   if (!conservarEstado) document.getElementById('f-estado').textContent = '';
 }
 
@@ -287,29 +287,29 @@ function cargarResumenes() { return api('resumenes').then(d => { if (d.error) re
 function pintarResumenes() {
   const f = document.getElementById('res-filtro').value, L = RES.resumenes;
   const rev = L.filter(x => x.revisado).length, des = L.filter(x => x.desfasado).length;
-  document.getElementById('res-cuenta').textContent = `${L.length} resúmenes (${rev} revisados, ${des} desfasados) · ` +
-    `el catálogo necesita ${RES.necesarios}: faltan ${RES.faltan.length}`;
+  document.getElementById('res-cuenta').textContent = t('{n} resúmenes ({rev} revisados, {des} desfasados) · el catálogo necesita {necesarios}: faltan {faltan}',
+    {n: L.length, rev, des, necesarios: RES.necesarios, faltan: RES.faltan.length});
   const vis = L.filter(x => f === 'todos' || (f === 'pendientes' && !x.revisado) || (f === 'revisados' && x.revisado) || (f === 'desfasados' && x.desfasado));
   document.getElementById('res-lista').innerHTML = vis.map(x => `<div class="res ${x.revisado ? 'revisado' : ''} ${x.desfasado ? 'desfasado' : ''}" id="res-${esc(x.id)}">
     <h4>${formula(x.nombre)} <span class="pill">${esc(x.capitulo)}</span>
-      ${x.revisado ? '<span class="pill ok">revisado</span>' : '<span class="pill aviso">sin revisar</span>'}
-      ${x.desfasado ? '<span class="pill" style="background:#f8e1de;color:#c0392b">desfasado</span>' : ''}</h4>
-    <div class="meta">${x.enlace ? `<a href="/libro/${esc(x.enlace)}" target="_blank">${esc(x.seccion || 'sección')} ↗</a> · ` : ''}${esc(x.modelo)} · ${esc(x.fecha)}${x.editado ? ' · retocado ' + esc(x.editado) : ''}</div>
-    <div class="meta" style="font-style:italic">Descripción del mapa: ${esc(x.descripcion)}</div>
+      ${x.revisado ? '<span class="pill ok">' + t('revisado') + '</span>' : '<span class="pill aviso">' + t('sin revisar') + '</span>'}
+      ${x.desfasado ? '<span class="pill" style="background:#f8e1de;color:#c0392b">' + t('desfasado') + '</span>' : ''}</h4>
+    <div class="meta">${x.enlace ? `<a href="/libro/${esc(x.enlace)}" target="_blank">${esc(x.seccion || t('sección'))} ↗</a> · ` : ''}${esc(x.modelo)} · ${esc(x.fecha)}${x.editado ? ' · ' + t('retocado {fecha}', {fecha: esc(x.editado)}) : ''}</div>
+    <div class="meta" style="font-style:italic">${t('Descripción del mapa: {descripcion}', {descripcion: esc(x.descripcion)})}</div>
     <textarea>${esc(x.texto)}</textarea>
-    <div class="acciones">${x.desfasado ? `<button onclick="guardarResumen('${esc(x.id)}', true)" title="El texto de la sección ha cambiado, pero el resumen sigue siendo correcto: se guarda como revisado y deja de estar desfasado">✓ Sigue valiendo</button>` : `<button onclick="guardarResumen('${esc(x.id)}', true)">✓ Guardar como revisado</button>`}
-      <button class="sec" onclick="guardarResumen('${esc(x.id)}', false)">Guardar sin marcar</button><span class="estado"></span></div>
-  </div>`).join('') || '<p class="nota">Nada que mostrar con este filtro.</p>';
+    <div class="acciones">${x.desfasado ? `<button onclick="guardarResumen('${esc(x.id)}', true)" title="${t('El texto de la sección ha cambiado, pero el resumen sigue siendo correcto: se guarda como revisado y deja de estar desfasado')}">${t('✓ Sigue valiendo')}</button>` : `<button onclick="guardarResumen('${esc(x.id)}', true)">${t('✓ Guardar como revisado')}</button>`}
+      <button class="sec" onclick="guardarResumen('${esc(x.id)}', false)">${t('Guardar sin marcar')}</button><span class="estado"></span></div>
+  </div>`).join('') || '<p class="nota">' + t('Nada que mostrar con este filtro.') + '</p>';
 }
 function guardarResumen(id, revisado) {
   const caja = document.getElementById('res-' + id), estado = caja.querySelector('.estado');
-  estado.textContent = 'guardando…';
+  estado.textContent = t('guardando…');
   api('itinerarios', {objeto: 'resumen', accion: 'guardar', id, texto: caja.querySelector('textarea').value, revisado}).then(r => {
     if (r.error) { estado.textContent = '✗ ' + r.error; return; }
     const x = RES.resumenes.find(y => y.id === id);
     Object.assign(x, {texto: r.resumen.texto, revisado: r.resumen.revisado, editado: r.resumen.editado || x.editado,
                       desfasado: r.resumen.revisado ? false : x.desfasado});
-    estado.textContent = '✓ guardado';
+    estado.textContent = t('✓ guardado');
     setTimeout(pintarResumenes, 700);
   });
 }

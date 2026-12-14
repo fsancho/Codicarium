@@ -119,13 +119,13 @@ end
 function editar(raiz, orden)
     carpeta = orden["carpeta"]
     (!isempty(replace(carpeta, '_' => "")) && all(c -> isletter(c) || isnumeric(c), replace(carpeta, '_' => ""))) ||
-        falla("carpeta no válida")
+        falla(ta("carpeta no válida"))
     reg = leer(raiz, carpeta)
     if get(orden, "accion", nothing) == "aceptar_seccion"
         # La sección cambió, pero el autor ha comprobado que sus preguntas siguen valiendo: se apunta la huella actual
         s = get(reg["secciones"], orden["ancla"], nothing)
         actual = get(huellas_actuales(raiz, reg["pagina"]), orden["ancla"], nothing)
-        (s === nothing || actual === nothing) && falla("no encuentro esa sección")
+        (s === nothing || actual === nothing) && falla(ta("no encuentro esa sección"))
         s["huella"] = actual
         guardar(raiz, carpeta, reg)
         return objeto("ok" => true, "ancla" => orden["ancla"])
@@ -133,23 +133,23 @@ function editar(raiz, orden)
     s = get(reg["secciones"], orden["ancla"], nothing)
     ps = s === nothing ? [] : get(s, "preguntas", [])
     i = findfirst(q -> q["id"] == orden["id"], ps)
-    i === nothing && falla("no encuentro la pregunta")
+    i === nothing && falla(ta("no encuentro la pregunta"))
     p = ps[i]
     cambios = get(orden, "cambios", Objeto())
     malos = sort([k for k in keys(cambios) if !(k in EDITABLES)])
-    isempty(malos) || falla("campos no editables: " * join(malos, ", "))
+    isempty(malos) || falla(ta("campos no editables: {campos}"; campos = join(malos, ", ")))
     for (k, v) in cambios
         if k in ("revisado", "quitada")
             v = verdadero(v)
         elseif k == "correcta"
             v = entero(v)
-            1 <= v <= 4 || falla("correcta: de 1 a 4")
+            1 <= v <= 4 || falla(ta("correcta: de 1 a 4"))
         elseif k in ("respuesta", "tolerancia")
             v = numero(v)
         elseif k in ("opciones", "errores")
-            (v isa AbstractVector && length(v) == 4 && all(x -> x isa AbstractString, v)) || falla(k * ": cuatro textos")
+            (v isa AbstractVector && length(v) == 4 && all(x -> x isa AbstractString, v)) || falla(ta("{campo}: cuatro textos"; campo = k))
         elseif !(v isa AbstractString)
-            falla(k * ": texto")
+            falla(ta("{campo}: texto"; campo = k))
         end
         if get(p, k, nothing) != v && !(k in ("revisado", "quitada"))
             p["editada"] = true
@@ -194,7 +194,7 @@ function main(args)
     elseif orden == "js"
         for c in (length(args) > 1 ? args[2:end] : carpetas(RAIZ_SISTEMA))
             b, p = escribir_js(RAIZ_SISTEMA, c)
-            println("$c: $b secciones en el borrador, $p preguntas publicadas")
+            println(ta("{carpeta}: {secciones} secciones en el borrador, {preguntas} preguntas publicadas"; carpeta = c, secciones = b, preguntas = p))
         end
     elseif orden == "estado"
         println(json_texto(estado(); sangria = 1))

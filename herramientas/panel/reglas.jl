@@ -20,8 +20,8 @@ const GRAVEDAD = Dict("error" => 3, "desfasada" => 2, "revisar" => 1)
 
 accion_tarea(id, parametros = Dict{String, Any}(), rotulo = nothing) =
     Dict{String, Any}("tarea" => id, "parametros" => parametros, "rotulo" => rotulo)
-accion_revisar(pagina, rotulo = "Revisar →") = Dict{String, Any}("enlace" => "/" * pagina, "rotulo" => rotulo)
-accion_confirmar(clave) = Dict{String, Any}("confirmar" => clave, "rotulo" => "✓ Sigue valiendo")
+accion_revisar(pagina, rotulo = ta("Revisar →")) = Dict{String, Any}("enlace" => "/" * pagina, "rotulo" => rotulo)
+accion_confirmar(clave) = Dict{String, Any}("confirmar" => clave, "rotulo" => ta("✓ Sigue valiendo"))
 problema(texto, estado, accion = nothing) = Dict{String, Any}("texto" => texto, "estado" => estado, "accion" => accion)
 
 # ── Comodines en rutas: «Julia/Librerias/*.jl», «Temas/*/index.html» (un * por tramo; sin ..) ──
@@ -51,7 +51,7 @@ function regla_fuente(r, E)
     n = get(r, "cuenta", "") == "paginas_live" ? length(E["paginas"]) :
         get(r, "cuenta", "") == "itinerarios" ? E["itinerarios"]["total"] :
         get(r, "cuenta", "") == "cursos" ? length(E["cursos"]) : nothing
-    detalle = n === nothing ? r["detalle"] : replace(r["detalle"], "{n}" => string(n))
+    detalle = n === nothing ? Comun.Idioma.ta_dato(r["detalle"]) : replace(Comun.Idioma.ta_dato(r["detalle"]), "{n}" => string(n))
     n == 1 && (detalle = replace(detalle, r"(\d+) (\w+)s\b" => s"\1 \2"))     # («1 cursos» → «1 curso»)
     return Dict("base" => ["fuente", detalle])
 end
@@ -62,36 +62,41 @@ end
 function regla_fechas(r, E)
     problemas, posibles = Any[], Any[]
     for c in r["comprobaciones"]
-        accion = haskey(c, "tarea") ? accion_tarea(c["tarea"], get(c, "parametros", Dict{String, Any}()), get(c, "rotulo", nothing)) : nothing
+        accion = haskey(c, "tarea") ? accion_tarea(c["tarea"], get(c, "parametros", Dict{String, Any}()),
+                                                       haskey(c, "rotulo") ? Comun.Idioma.ta_dato(c["rotulo"]) : nothing) : nothing
         lista = get(c, "posible", false) === true ? posibles : problemas
         if get(c, "pares", false) === true                 # destino y fuente emparejados por el comodín
             for f in expandir(c["fuentes"][1])
                 destino = joinpath(dirname(f), basename(c["destino"]))
                 (!isfile(destino) || mtime(f) > mtime(destino)) &&
-                    push!(lista, problema("$(rel(f)) es posterior a $(rel(destino))", "desfasada", accion))
+                    push!(lista, problema(ta("{fuente} es posterior a {destino}"; fuente = rel(f), destino = rel(destino)), "desfasada", accion))
             end
             continue
         end
         destino = joinpath(RAIZ, split(c["destino"], '/')...)
         if !isfile(destino)
-            push!(lista, problema("no existe $(c["destino"])", "desfasada", accion)); continue
+            push!(lista, problema(ta("no existe {ruta}"; ruta = c["destino"]), "desfasada", accion)); continue
         end
         post = [rel(f) for p in c["fuentes"] for f in expandir(p) if mtime(f) > mtime(destino)]
         isempty(post) && continue
-        quien = join(first(post, 3), ", ") * (length(post) > 3 ? " y $(length(post) - 3) más" : "")
-        texto = get(c, "mensaje", "{fuentes} " * (length(post) == 1 ? "es posterior" : "son posteriores") * " a {destino}")
+        quien = length(post) > 3 ? ta("{lista} y {n} más"; lista = join(first(post, 3), ", "), n = length(post) - 3) : join(post, ", ")
+        # (los huecos {fuentes} y {destino} se rellenan aquí abajo, como los del «mensaje» de piezas.json)
+        texto = haskey(c, "mensaje") ? Comun.Idioma.ta_dato(c["mensaje"]) : (tna(length(post), "{fuentes} es posterior a {destino}", "{fuentes} son posteriores a {destino}"))
         push!(lista, problema(replace(texto, "{fuentes}" => quien, "{destino}" => c["destino"]),
                               get(c, "posible", false) === true ? "quiza" : "desfasada", accion))
     end
-    return Dict("base" => ["aldia", get(r, "al_dia", "al día con sus fuentes")], "problemas" => problemas, "posibles" => posibles)
+    return Dict("base" => ["aldia", haskey(r, "al_dia") ? Comun.Idioma.ta_dato(r["al_dia"]) : ta("al día con sus fuentes")], "problemas" => problemas, "posibles" => posibles)
 end
 
 # Un registro cuyas entradas revisa el autor (referencias, imágenes): cuántas faltan por revisar
 function regla_revision(r, E)
     x = E[r["registro"]]
     total, rev = x["total"], x[get(r, "campo", "revisadas")]
-    base = "$total revisadas" * (get(x, "discrepancias", 0) > 0 ? " · $(x["discrepancias"]) sin coincidencia automática" : "")
-    probs = rev < total ? [problema("$(total - rev) de $total $(r["nombre"]) sin revisar", "revisar", accion_revisar("revisar?tipo=" * r["tipo_bandeja"]))] : []
+    base = get(x, "discrepancias", 0) > 0 ? ta("{total} revisadas · {n} sin coincidencia automática"; total = total, n = x["discrepancias"]) :
+                                            ta("{total} revisadas"; total = total)
+    # (el nombre del registro, de piezas.json: con su traducción, como los demás textos de las piezas)
+    probs = rev < total ? [problema(ta("{n} de {total} {nombre} sin revisar"; n = total - rev, total = total, nombre = Comun.Idioma.ta_dato(r["nombre"])),
+                                    "revisar", accion_revisar("revisar?tipo=" * r["tipo_bandeja"]))] : []
     return Dict("base" => ["aldia", base], "problemas" => probs)
 end
 
@@ -101,21 +106,21 @@ function regla_salidas(r, E)
     ps = E["paginas"]
     mal = [p for p in ps if p["estado"] != "al día" && !startswith(p["estado"], "quizá")]
     quiza = [p for p in ps if startswith(p["estado"], "quizá")]
-    Dict("base" => ["aldia", "$(length(ps)) páginas"],
-         "problemas" => [problema("$(p["pagina"]): $(p["estado"])", "desfasada",
-                                  accion_tarea("salidas_pagina", Dict("pagina" => p["pagina"]), "Regenerar esta página")) for p in mal],
-         "posibles" => [problema("$(p["pagina"]): $(replace(p["estado"], r"^quizá: " => ""))", "quiza",
-                                 [accion_tarea("salidas_pagina", Dict("pagina" => p["pagina"]), "Regenerar"), accion_confirmar(p["clave"])]) for p in quiza])
+    Dict("base" => ["aldia", tna(length(ps), "{n} páginas", "{n} páginas")],
+         "problemas" => [problema("$(p["pagina"]): $(p["texto"])", "desfasada",
+                                  accion_tarea("salidas_pagina", Dict("pagina" => p["pagina"]), ta("Regenerar esta página"))) for p in mal],
+         "posibles" => [problema("$(p["pagina"]): $(p["texto"])", "quiza",
+                                 [accion_tarea("salidas_pagina", Dict("pagina" => p["pagina"]), ta("Regenerar")), accion_confirmar(p["clave"])]) for p in quiza])
 end
 
 # Los modelos entrenados (situacion_modelo: por huella del código)
 function regla_modelos(r, E)
     ms = E["modelos"]
-    Dict("base" => ["aldia", "$(length(ms)) modelos"],
-         "problemas" => [problema("$(m["modelo"]): $(m["estado"])", "desfasada", accion_tarea(m["tarea"], Dict{String, Any}(), "Entrenar"))
+    Dict("base" => ["aldia", tna(length(ms), "{n} modelos", "{n} modelos")],
+         "problemas" => [problema("$(m["modelo"]): $(m["texto"])", "desfasada", accion_tarea(m["tarea"], Dict{String, Any}(), ta("Entrenar")))
                          for m in ms if !isempty(m["aviso"]) && !startswith(m["estado"], "quizá")],
-         "posibles" => [problema("$(m["modelo"]): $(replace(m["estado"], r"^quizá: " => ""))", "quiza",
-                                 [accion_tarea(m["tarea"], Dict{String, Any}(), "Reentrenar"), accion_confirmar(m["clave"])])
+         "posibles" => [problema("$(m["modelo"]): $(m["texto"])", "quiza",
+                                 [accion_tarea(m["tarea"], Dict{String, Any}(), ta("Reentrenar")),accion_confirmar(m["clave"])])
                         for m in ms if startswith(m["estado"], "quizá")])
 end
 
@@ -123,28 +128,31 @@ function regla_paquete(r, E)
     p = E["paquete"]
     # (sin la web del códice no se puede hacer: empaquetar.jl la necesita; eso no lo arregla una tarea, sino el autor)
     accion = get(p, "sin_web", false) === true ?
-             Dict{String, Any}("enlace" => "/configuracion", "rotulo" => "Pon la web del códice en Configuración →") : accion_tarea("paquete")
-    texto = get(p, "sin_web", false) === true ? p["aviso"] * " (y falta la web del códice, [web] url, que el paquete necesita)" : p["aviso"]
-    Dict("base" => ["aldia", "generado " * p["fecha"]],
+             Dict{String, Any}("enlace" => "/configuracion", "rotulo" => ta("Pon la web del códice en Configuración →")) : accion_tarea("paquete")
+    texto = get(p, "sin_web", false) === true ? ta("{aviso} (y falta la web del códice, [web] url, que el paquete necesita)"; aviso = p["aviso"]) : p["aviso"]
+    Dict("base" => ["aldia", ta("generado {fecha}"; fecha = p["fecha"])],
          "problemas" => isempty(p["aviso"]) ? [] : [problema(texto, "desfasada", accion)])
 end
 
 function regla_resumenes(r, E)
     x = E["resumenes"]
     probs = Any[]
-    x["desfasados"] > 0 && push!(probs, problema("$(x["desfasados"]) resúmenes con la sección cambiada", "desfasada",
-                                                 accion_tarea("resumenes", Dict("desfasados" => true), "Rehacer los desfasados")))
-    x["revisados"] < x["total"] && push!(probs, problema("$(x["total"] - x["revisados"]) de $(x["total"]) resúmenes sin revisar", "revisar", accion_revisar("revisar?tipo=resumen")))
-    Dict("base" => ["aldia", "$(x["total"]) revisados"], "problemas" => probs)
+    x["desfasados"] > 0 && push!(probs, problema(tna(x["desfasados"], "{n} resúmenes con la sección cambiada", "{n} resúmenes con la sección cambiada"), "desfasada",
+                                                 accion_tarea("resumenes", Dict("desfasados" => true), ta("Rehacer los desfasados"))))
+    x["revisados"] < x["total"] && push!(probs, problema(ta("{n} de {total} resúmenes sin revisar"; n = x["total"] - x["revisados"], total = x["total"]),
+                                                         "revisar", accion_revisar("revisar?tipo=resumen")))
+    Dict("base" => ["aldia", ta("{n} revisados"; n = x["total"])], "problemas" => probs)
 end
 
 function regla_pegamento(r, E)
     x = E["itinerarios"]
     probs = Any[]
-    x["con_texto"] < x["total"] && push!(probs, problema("$(x["total"] - x["con_texto"]) itinerarios del catálogo sin texto de enlace", "desfasada",
-                                                         accion_tarea("pegamento", Dict("enlace" => ""), "Generar los que faltan")))
-    x["revisados"] < x["con_texto"] && push!(probs, problema("$(x["con_texto"] - x["revisados"]) textos de enlace sin revisar", "revisar", accion_revisar("revisar?tipo=pegamento")))
-    Dict("base" => ["aldia", "$(x["total"]) revisados"], "problemas" => probs)
+    x["con_texto"] < x["total"] && push!(probs, problema(tna(x["total"] - x["con_texto"], "{n} itinerarios del catálogo sin texto de enlace",
+                                                             "{n} itinerarios del catálogo sin texto de enlace"), "desfasada",
+                                                         accion_tarea("pegamento", Dict("enlace" => ""), ta("Generar los que faltan"))))
+    x["revisados"] < x["con_texto"] && push!(probs, problema(tna(x["con_texto"] - x["revisados"], "{n} textos de enlace sin revisar", "{n} textos de enlace sin revisar"),
+                                                             "revisar", accion_revisar("revisar?tipo=pegamento")))
+    Dict("base" => ["aldia", ta("{n} revisados"; n = x["total"])], "problemas" => probs)
 end
 
 # Las preguntas de autoevaluación: una por SECCIÓN desfasada (verla o regenerar sus preguntas) y las sin revisar
@@ -152,44 +160,46 @@ function regla_preguntas(r, E)
     x = E["preguntas"]
     probs = Any[]
     for (c, secciones) in sort(collect(get(x, "desfasadas_por_capitulo", Dict())); by = first), s in secciones
-        push!(probs, problema("$(replace(c, '_' => ' ')) › «$(s["titulo"])»: su texto cambió después de generar sus preguntas", "desfasada",
-            [accion_revisar("autoevaluacion?capitulo=$(HTTP.escapeuri(c))&filtro=desfasadas#$(s["ancla"])", "Ver →"),
-             accion_tarea("autoevaluacion", Dict("capitulo" => c, "desfasados" => true), "Regenerar sus preguntas")]))
+        push!(probs, problema(ta("{capitulo} › «{seccion}»: su texto cambió después de generar sus preguntas"; capitulo = replace(c, '_' => ' '), seccion = s["titulo"]), "desfasada",
+            [accion_revisar("autoevaluacion?capitulo=$(HTTP.escapeuri(c))&filtro=desfasadas#$(s["ancla"])", ta("Ver →")),
+             accion_tarea("autoevaluacion", Dict("capitulo" => c, "desfasados" => true), ta("Regenerar sus preguntas"))]))
     end
-    x["revisadas"] < x["preguntas"] && push!(probs, problema("$(x["preguntas"] - x["revisadas"]) preguntas sin revisar", "revisar", accion_revisar("revisar?tipo=pregunta")))
-    Dict("base" => ["aldia", "$(x["preguntas"]) revisadas en $(x["capitulos"]) capítulos"], "problemas" => probs)
+    x["revisadas"] < x["preguntas"] && push!(probs, problema(tna(x["preguntas"] - x["revisadas"], "{n} preguntas sin revisar", "{n} preguntas sin revisar"),
+                                                             "revisar", accion_revisar("revisar?tipo=pregunta")))
+    Dict("base" => ["aldia", ta("{n} revisadas en {capitulos} capítulos"; n = x["preguntas"], capitulos = x["capitulos"])], "problemas" => probs)
 end
 
-regla_grabaciones(r, E) = Dict("base" => ["aldia", "$(length(E["grabaciones"])) ficheros · $(sum(g -> g["respuestas"], E["grabaciones"]; init = 0)) respuestas"])
+regla_grabaciones(r, E) = Dict("base" => ["aldia", ta("{ficheros} ficheros · {respuestas} respuestas"; ficheros = length(E["grabaciones"]),
+                                                     respuestas = sum(g -> g["respuestas"], E["grabaciones"]; init = 0))])
 
 # La web: lo PREPARADO en publicar/ frente al último commit (si se ha subido al servidor, el panel no lo sabe)
 function regla_web(r, E)
     w = E["derivadas"]["web"]
-    Dict("base" => ["aldia", "preparada el " * w["preparada"]],
-         "problemas" => isempty(w["aviso"]) ? [] : [problema(w["aviso"], "desfasada", [accion_tarea("publicar", Dict{String, Any}(), "Preparar la publicación"),
-                                                                                         accion_revisar("publicar", "Publicar →")])])
+    Dict("base" => ["aldia", ta("preparada el {fecha}"; fecha = w["preparada"])],
+         "problemas" => isempty(w["aviso"]) ? [] : [problema(w["aviso"], "desfasada", [accion_tarea("publicar", Dict{String, Any}(), ta("Preparar la publicación")),
+                                                                                         accion_revisar("publicar", ta("Publicar →"))])])
 end
 
 function regla_git(r, E)
     g = E["git"]
     haskey(g, "error") && return Dict("base" => ["error", g["error"]])
     probs = Any[]
-    guardar = accion_revisar("publicar#repositorio", "Guardar →")       # (la página «Publicar»: commit + push con su lista)
-    g["cambios"] > 0 && push!(probs, problema("$(g["cambios"]) ficheros con cambios sin commit", "desfasada", guardar))
-    g["por_subir"] > 0 && push!(probs, problema("$(g["por_subir"]) commits sin subir (git push)", "desfasada", guardar))
-    g["por_bajar"] > 0 && push!(probs, problema("$(g["por_bajar"]) commits por bajar (del otro ordenador)", "desfasada",
-                                               accion_revisar("publicar#repositorio", "Traer →")))
-    Dict("base" => ["aldia", get(g, "remoto", true) === false ? "sin repositorio remoto (solo en este ordenador)" : "todo subido"], "problemas" => probs)
+    guardar = accion_revisar("publicar#repositorio", ta("Guardar →"))       # (la página «Publicar»: commit + push con su lista)
+    g["cambios"] > 0 && push!(probs, problema(tna(g["cambios"], "{n} ficheros con cambios sin commit", "{n} ficheros con cambios sin commit"), "desfasada", guardar))
+    g["por_subir"] > 0 && push!(probs, problema(tna(g["por_subir"], "{n} commits sin subir (git push)", "{n} commits sin subir (git push)"), "desfasada", guardar))
+    g["por_bajar"] > 0 && push!(probs, problema(tna(g["por_bajar"], "{n} commits por bajar (del otro ordenador)", "{n} commits por bajar (del otro ordenador)"),
+                                               "desfasada", accion_revisar("publicar#repositorio", ta("Traer →"))))
+    Dict("base" => ["aldia", get(g, "remoto", true) === false ? ta("sin repositorio remoto (solo en este ordenador)") : ta("todo subido")], "problemas" => probs)
 end
 
 # La configuración del códice (libro.toml): ¿coinciden con ella los ficheros estáticos (título, autor…)?
 # (herramientas/configuracion/aplicar.jl, en este proceso: una línea por diferencia; la arregla la tarea)
 function regla_configuracion(r, E)
-    lineas = try Aplicar.revisar(RAIZ; escribir = false) catch err; ["no se ha podido comprobar: " * sprint(showerror, err)] end
-    titulo = try dato(configuracion_libro(RAIZ), "libro", "titulo") catch err; "libro.toml no es válido" end
+    lineas = try Aplicar.revisar(RAIZ; escribir = false) catch err; [ta("no se ha podido comprobar: {error}"; error = sprint(showerror, err))] end
+    titulo = try dato(configuracion_libro(RAIZ), "libro", "titulo") catch err; ta("libro.toml no es válido") end
     isempty(lineas) && return Dict("base" => ["fuente", titulo])
     Dict("base" => ["fuente", titulo],
-         "problemas" => [problema(l, "desfasada", accion_tarea("aplicar_configuracion", Dict{String, Any}(), "Aplicar")) for l in lineas])
+         "problemas" => [problema(l, "desfasada", accion_tarea("aplicar_configuracion", Dict{String, Any}(), ta("Aplicar"))) for l in lineas])
 end
 
 # Copias que tienen que ser IGUALES (regla genérica): «pares» = [[original, copia], …] desde la raíz (p. ej. la copia
@@ -203,18 +213,18 @@ function regla_copias(r, E)
     for (original, copia) in r["pares"]
         a, b = joinpath(RAIZ, original), joinpath(RAIZ, copia)
         if isdir(a)
-            isdir(b) || (push!(distintas, "no existe la copia $copia"); continue)
+            isdir(b) || (push!(distintas, ta("no existe la copia {copia}"; copia = copia)); continue)
             fa, fb = Set(ficheros_de(a)), Set(ficheros_de(b))
             dif = [f for f in union(fa, fb) if !(f in fa && f in fb) || read(joinpath(a, f)) != read(joinpath(b, f))]
-            isempty(dif) || push!(distintas, "$copia no es igual que $original ($(length(dif)) ficheros: " *
-                                             join(first(sort(dif), 3), ", ") * (length(dif) > 3 ? "…" : "") * ")")
+            isempty(dif) || push!(distintas, ta("{copia} no es igual que {original} ({n} ficheros: {lista})"; copia = copia, original = original,
+                                                n = length(dif), lista = join(first(sort(dif), 3), ", ") * (length(dif) > 3 ? "…" : "")))
             continue
         end
-        isfile(a) || (push!(distintas, "no existe $original"); continue)
-        (!isfile(b) || read(a) != read(b)) && push!(distintas, "$copia no es igual que $original")
+        isfile(a) || (push!(distintas, ta("no existe {ruta}"; ruta = original)); continue)
+        (!isfile(b) || read(a) != read(b)) && push!(distintas, ta("{copia} no es igual que {original}"; copia = copia, original = original))
     end
-    accion = haskey(r, "tarea") ? accion_tarea(r["tarea"], Dict{String, Any}(), "Copiar") : nothing
-    Dict("base" => ["aldia", "$(length(r["pares"])) copias iguales"],
+    accion = haskey(r, "tarea") ? accion_tarea(r["tarea"], Dict{String, Any}(), ta("Copiar")) : nothing
+    Dict("base" => ["aldia", tna(length(r["pares"]), "{n} copias iguales", "{n} copias iguales")],
          "problemas" => [problema(d, "desfasada", accion) for d in distintas])
 end
 
@@ -222,19 +232,19 @@ end
 # índice o entradas del índice sin carpeta? (herramientas/indice/indice.py leer)
 function regla_indice(r, E)
     isfile(joinpath(RAIZ, "Temas", "indice.json")) ||
-        return Dict("base" => ["error", "falta Temas/indice.json (créalo con: julia --project=Julia/Servidor herramientas/indice/indice.jl --desde-portada)"])
+        return Dict("base" => ["error", ta("falta Temas/indice.json (créalo con: julia --project=Julia/Servidor herramientas/indice/indice.jl --desde-portada)")])
     d = indice_del_libro()
     partes = d["indice"]["partes"]
     n = sum(length(p["capitulos"]) for p in partes; init = 0)
     probs = Any[]
     for x in d["problemas"]
-        push!(probs, occursin("portada", x) ? problema(x, "desfasada", accion_tarea("escribir_indice", Dict{String, Any}(), "Escribir la portada")) :
-                                             problema(x, "error", accion_revisar("indice", "Corregir el índice →")))
+        push!(probs, x == get(d, "portada", nothing) ? problema(x, "desfasada", accion_tarea("escribir_indice", Dict{String, Any}(), ta("Escribir la portada"))) :
+                                             problema(x, "error", accion_revisar("indice", ta("Corregir el índice →"))))
     end
     for c in d["sueltas"]
-        push!(probs, problema("Temas/$c no está en el índice (ni en la portada)", "revisar", accion_revisar("indice", "Ponerlo en el índice →")))
+        push!(probs, problema(ta("Temas/{carpeta} no está en el índice (ni en la portada)"; carpeta = c), "revisar", accion_revisar("indice", ta("Ponerlo en el índice →"))))
     end
-    Dict("base" => ["fuente", "$(length(partes)) partes · $n capítulos"], "problemas" => probs)
+    Dict("base" => ["fuente", ta("{partes} partes · {n} capítulos"; partes = length(partes), n = n)], "problemas" => probs)
 end
 
 # Los conceptos que propone un LLM para el mapa (herramientas/mapa/conceptos_propuestos.py estado): secciones sin
@@ -248,43 +258,46 @@ function regla_conceptos(r, E)
     total_mapa = sum(c["conceptos"] for c in d["capitulos"]; init = 0)
     secciones_sin = sum(length(c["sin_revisar"]) for c in d["capitulos"]; init = 0)
     if sin_registro && total_mapa > 0 && secciones_sin > 0
-        push!(probs, problema("El mapa tiene $total_mapa conceptos, pero no el registro de propuestas: sus $secciones_sin secciones salen sin conceptos propuestos ni aceptados",
-                              "desfasada", accion_tarea("importar_conceptos", Dict{String, Any}(), "Importar el registro")))
+        push!(probs, problema(ta("El mapa tiene {conceptos} conceptos, pero no el registro de propuestas: sus {secciones} secciones salen sin conceptos propuestos ni aceptados";
+                                 conceptos = total_mapa, secciones = secciones_sin),
+                              "desfasada", accion_tarea("importar_conceptos", Dict{String, Any}(), ta("Importar el registro"))))
     end
     for c in d["capitulos"]
         total += c["conceptos"]
         if !isempty(c["sin_revisar"]) && !(sin_registro && total_mapa > 0)
-            push!(probs, problema("$(c["titulo"]): $(length(c["sin_revisar"])) secciones sin conceptos propuestos ni aceptados", "desfasada",
-                                  accion_tarea("proponer_conceptos", Dict("capitulo" => c["unidad"]), "Proponerlos")))
+            push!(probs, problema(ta("{capitulo}: {n} secciones sin conceptos propuestos ni aceptados"; capitulo = c["titulo"], n = length(c["sin_revisar"])), "desfasada",
+                                  accion_tarea("proponer_conceptos", Dict("capitulo" => c["unidad"]), ta("Proponerlos"))))
         end
         # (una sección reescrita: sus conceptos quizá siguen valiendo —«✓ Siguen valiendo», sin modelo— o hay que volver a
         # proponerlos; es un aviso dudoso, como el de un código que solo cambió en comentarios)
         for s in c["reescritas"]
-            push!(posibles, problema("$(c["titulo"]) › «$(s["titulo"])»: reescrita desde que se aceptaron sus conceptos", "quiza",
-                                     [accion_tarea("proponer_conceptos", Dict("capitulo" => c["unidad"], "seccion" => s["titulo"], "desfasados" => true), "Volver a proponer"),
+            push!(posibles, problema(ta("{capitulo} › «{seccion}»: reescrita desde que se aceptaron sus conceptos"; capitulo = c["titulo"], seccion = s["titulo"]), "quiza",
+                                     [accion_tarea("proponer_conceptos", Dict("capitulo" => c["unidad"], "seccion" => s["titulo"], "desfasados" => true), ta("Volver a proponer")),
                                       accion_confirmar("conceptos:" * c["carpeta"] * "|" * s["ancla"])]))
         end
     end
     pend = sum(length(c["pendientes"]) for c in d["capitulos"]; init = 0)
-    pend > 0 && push!(probs, problema("$pend conceptos o apariciones propuestos sin revisar", "revisar", accion_revisar("revisar?tipo=concepto")))
-    Dict("base" => ["aldia", "$total conceptos aceptados"], "problemas" => probs, "posibles" => posibles)
+    pend > 0 && push!(probs, problema(ta("{n} conceptos o apariciones propuestos sin revisar"; n = pend), "revisar", accion_revisar("revisar?tipo=concepto")))
+    Dict("base" => ["aldia", ta("{n} conceptos aceptados"; n = total)], "problemas" => probs, "posibles" => posibles)
 end
 
 # Los enlaces a otros códices (herramientas/mapa/otros_codices.jl): se traen del portal, así que no se sabe sin conexión
 # si han cambiado; la fecha del fichero dice cuándo se comprobó por última vez (se toca aunque no cambie). A las dos
-# semanas, un aviso dudoso para volver a traerlos.
+# semanas, un aviso dudoso para volver a traerlos. La nota de Mapa/otros_codices.json la escribe otros_codices.jl en
+# español (es un fichero del códice): se traduce al mostrarla (sus textos posibles, con ta_luego, para la comprobación).
 function regla_otros_codices(r, E)
+    ta_luego("este códice no tiene web: no puede estar en el portal"); ta_luego("este códice no está en el portal")
     f = joinpath(RAIZ, "Mapa", "otros_codices.json")
-    traer = accion_tarea("otros_codices", Dict{String, Any}(), "Traerlos")
+    traer = accion_tarea("otros_codices", Dict{String, Any}(), ta("Traerlos"))
     isfile(f) || return Dict("base" => ["aldia", ""],
-                             "problemas" => [problema("Todavía no se han traído los enlaces a otros códices del portal", "desfasada", traer)])
-    d = try JSON.parsefile(f) catch err; return Dict("base" => ["error", "Mapa/otros_codices.json no es válido"]) end
+                             "problemas" => [problema(ta("Todavía no se han traído los enlaces a otros códices del portal"), "desfasada", traer)])
+    d = try JSON.parsefile(f) catch err; return Dict("base" => ["error", ta("Mapa/otros_codices.json no es válido")]) end
     dias = floor(Int, (time() - mtime(f)) / 86400)
-    cuando = dias == 0 ? "hoy" : dias == 1 ? "ayer" : "hace $dias días"
+    cuando = dias == 0 ? ta("hoy") : dias == 1 ? ta("ayer") : ta("hace {n} días"; n = dias)
     n = length(get(d, "conceptos", Dict()))
-    detalle = get(d, "en_portal", false) ? "$n conceptos enlazados con otros códices" : string(get(d, "nota", "sin enlaces"))
-    posibles = dias > 14 ? [problema("Comprobados $cuando: quizá el portal tiene enlaces nuevos", "quiza", traer)] : Any[]
-    Dict("base" => ["aldia", detalle * " (comprobado $cuando)"], "posibles" => posibles)
+    detalle = get(d, "en_portal", false) ? ta("{n} conceptos enlazados con otros códices"; n = n) : Comun.Idioma.ta_dato(string(get(d, "nota", ta_luego("sin enlaces"))))
+    posibles = dias > 14 ? [problema(ta("Comprobados {cuando}: quizá el portal tiene enlaces nuevos"; cuando = cuando), "quiza", traer)] : Any[]
+    Dict("base" => ["aldia", ta("{detalle} (comprobado {cuando})"; detalle = detalle, cuando = cuando)], "posibles" => posibles)
 end
 
 # Las TRADUCCIONES de los textos del sistema (herramientas/idiomas/traducciones.jl; diseno/PLAN_IDIOMAS.md, §3,
@@ -293,27 +306,34 @@ end
 # idioma del códice no tiene catálogo. (Más adelante, un modelo propondrá las que faltan, para revisarlas.)
 function regla_traducciones(r, E)
     e = try Traducciones.estado(RAIZ) catch err
-        return Dict("base" => ["error", "No se han podido leer los catálogos: " * sprint(showerror, err)])
+        return Dict("base" => ["error", ta("No se han podido leer los catálogos: {error}"; error = sprint(showerror, err))])
     end
-    lista = accion_tarea("traducciones", Dict{String, Any}(), "Ver la lista")
+    lista = accion_tarea("traducciones", Dict{String, Any}(), ta("Ver la lista"))
     probs = Any[]
-    for i in e.idiomas
+    # (por conjunto de textos —lo que ve el lector, el panel y las herramientas, el Scriptorium—, cada uno con su catálogo)
+    # (el nombre de cada conjunto, en el idioma del autor)
+    nombre(c) = c.id == "lector" ? ta("lo que ve el lector") : c.id == "autor" ? ta("el panel y las herramientas") : ta("el Scriptorium")
+    for c in e.conjuntos, i in c.idiomas
+        donde = c.id == "lector" ? "[$(i.codigo)]" : "[$(i.codigo), $(nombre(c))]"
         nf, ns = length(i.faltan), length(i.sobran)
-        nf > 0 && push!(probs, problema("[$(i.codigo)] $(nf == 1 ? "1 texto" : "$nf textos") sin traducir (p. ej. «$(first(i.faltan[1].clave, 60))», " *
-                                        "en $(i.faltan[1].fichero))", "desfasada", lista))
-        ns > 0 && push!(probs, problema("[$(i.codigo)] $(ns == 1 ? "1 traducción huérfana" : "$ns traducciones huérfanas") (su texto en español " *
-                                        "ya no está en el código: ¿se retocó?)", "desfasada", lista))
-        isempty(i.instrucciones) || push!(probs, problema("[$(i.codigo)] Las instrucciones del asistente (md/idiomas/asistente_$(i.codigo).js): " *
-                                                          i.instrucciones, "desfasada", lista))
+        nf > 0 && push!(probs, problema(tna(nf, "{donde} 1 texto sin traducir (p. ej. «{clave}», en {fichero})",
+                                                "{donde} {n} textos sin traducir (p. ej. «{clave}», en {fichero})";
+                                            donde = donde, clave = first(i.faltan[1].clave, 60), fichero = i.faltan[1].fichero), "desfasada", lista))
+        ns > 0 && push!(probs, problema(tna(ns, "{donde} 1 traducción huérfana (su texto en español ya no está en el código: ¿se retocó?)",
+                                                "{donde} {n} traducciones huérfanas (su texto en español ya no está en el código: ¿se retocó?)";
+                                            donde = donde), "desfasada", lista))
+        isempty(i.instrucciones) || push!(probs, problema(ta("{donde} Instrucciones de los modelos: {problema}";
+                                                             donde = donde, problema = i.instrucciones), "desfasada", lista))
     end
     codigos = [i.codigo for i in e.idiomas]
     if e.idioma_libro != "es" && !(e.idioma_libro in codigos)
-        push!(probs, problema("El idioma del códice, «$(e.idioma_libro)», no tiene catálogo (md/idiomas/$(e.idioma_libro).js): " *
-                              "lo que el sistema pone en sus páginas sale en español", "error"))
+        push!(probs, problema(ta("El idioma del códice, «{idioma}», no tiene catálogo (md/idiomas/{idioma}.js): lo que el sistema pone en sus páginas sale en español";
+                                 idioma = e.idioma_libro), "error"))
     end
-    detalle = "$(e.textos) textos del sistema" * (isempty(codigos) ? "; sin catálogos" :
-              "; " * join(["$(i.codigo): $(isempty(i.faltan) ? "todos traducidos" : "faltan $(length(i.faltan))")" for i in e.idiomas], ", "))
-    Dict("base" => ["aldia", detalle], "problemas" => probs)
+    traducido(i) = isempty(i.faltan) ? ta("{codigo}: todos traducidos"; codigo = i.codigo) : ta("{codigo}: faltan {n}"; codigo = i.codigo, n = length(i.faltan))
+    resumen(c) = isempty(c.idiomas) ? ta("{conjunto}: {n} textos (sin catálogos)"; n = c.textos, conjunto = nombre(c)) :
+                 ta("{conjunto}: {n} textos ({idiomas})"; n = c.textos, conjunto = nombre(c), idiomas = join(traducido.(c.idiomas), ", "))
+    Dict("base" => ["aldia", join(resumen.(e.conjuntos), "; ")], "problemas" => probs)
 end
 
 const REGLAS = Dict(
@@ -348,7 +368,9 @@ function plan_al_dia()
     r = estado_piezas()
     P, estados = r["piezas"], r["estados"]
     defs = Dict(t["id"] => t for t in leer_tareas_json())
-    nombre = Dict(p["id"] => p["nombre"] for p in P["piezas"])
+    # (el nombre de la pieza, de piezas.json, con su traducción: /api/plan_al_dia traduce los campos de las definiciones,
+    #  pero «nombre_pieza» no es uno de ellos)
+    nombre = Dict(p["id"] => Comun.Idioma.ta_dato(p["nombre"]) for p in P["piezas"])
     pasos, vistos, paginas = Any[], Set{Any}(), Any[]
     a_mano = Any[]          # (lo desfasado que NO se rehace solo —guardar en el repositorio, publicar…—: se dice, con su enlace)
     for id in orden_piezas(P), x in estados[id]["problemas"]
@@ -453,15 +475,16 @@ function estado_piezas(E = estado())
         r = try
             REGLAS[p["regla"]["tipo"]](p["regla"], E)
         catch err
-            Dict("base" => ["error", "la regla ha fallado: " * first(sprint(showerror, err), 200)])
+            Dict("base" => ["error", ta("la regla ha fallado: {error}"; error = first(sprint(showerror, err), 200))])
         end
         probs, posibles = get(r, "problemas", []), get(r, "posibles", [])
         base = r["base"]
         if isempty(probs)
-            estado_p, detalle = base[1], base[2] * (isempty(posibles) ? "" : " · $(length(posibles)) con aviso dudoso (ver ficha)")
+            estado_p, detalle = base[1], isempty(posibles) ? base[2] :
+                                         ta("{detalle} · {n} con aviso dudoso (ver ficha)"; detalle = base[2], n = length(posibles))
         else
             estado_p = reduce((a, x) -> get(GRAVEDAD, x["estado"], 0) > get(GRAVEDAD, a, 0) ? x["estado"] : a, probs; init = "revisar")
-            detalle = length(probs) == 1 ? probs[1]["texto"] : "$(length(probs)) problemas · $(probs[1]["texto"])…"
+            detalle = length(probs) == 1 ? probs[1]["texto"] : ta("{n} problemas · {texto}…"; n = length(probs), texto = probs[1]["texto"])
         end
         res[p["id"]] = Dict("estado" => estado_p, "detalle" => detalle, "problemas" => probs, "posibles" => posibles)
     end

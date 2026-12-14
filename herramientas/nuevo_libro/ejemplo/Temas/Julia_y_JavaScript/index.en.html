@@ -1,0 +1,301 @@
+<meta charset="utf-8" lang="en"><script>libroLive = {folder: '{{librerias}}'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Julia and JavaScript together
+
+Each language does what it is good at: **Julia computes** (a trajectory, a surface) and **JavaScript draws**, in the
+browser, a 3D scene with WebGL and [three.js](https://threejs.org) that is rotated with the mouse. They are joined by a
+whiteboard on the page: a Julia block leaves its data with `share(name, value)` and a later JavaScript block reads
+them in `shared.name`. And the other way round: a JavaScript block can ask Julia to compute, with `julia(code,
+variables)`, every time the reader moves a slider or clicks on the drawing ([From JavaScript to Julia](#from_javascript_to_julia)).
+
+!!!note: Also without the server
+    What a Julia block shares is saved with its result. Without the codex server, the JavaScript block draws the
+    saved data: the scene looks and rotates just the same. With the server, you can change the computation, run it
+    again and draw the new result.
+
+## The Lorenz attractor
+
+In 1963, Edward Lorenz simplified a model of convection in the atmosphere to three equations:
+
+$$ x' = \sigma (y - x), \qquad y' = x (\rho - z) - y, \qquad z' = x y - \beta z $$
+
+With $\sigma = 10$, $\rho = 28$ and $\beta = 8/3$, the trajectory neither stops nor repeats itself: it loops around two
+points, jumping from one to the other in no apparent order. Julia computes it with the fourth-order Runge-Kutta method
+(`rk4`, in the codex's library, receives the field as a function) and shares it, one row $[x\ y\ z]$ per instant:
+
+~~~~ Julia live
+include("Espacio.jl")
+
+trajectory = lorenz(σ = 10, ρ = 28, β = 8/3, steps = 8000)
+share(:lorenz, trajectory)
+size(trajectory)
+~~~~
+
+JavaScript receives it as a list of points and draws it as a line that is traced little by little, from the blue of
+the beginning to the red of the end:
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const points = shared.lorenz;                     // [[x, y, z], …]: what Julia computed
+  const c = canvas(520, 400);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 520 / 400, 0.1, 1000);
+  camera.up.set(0, 0, 1);                           // z, pointing up
+  camera.position.set(0, -75, 20);
+
+  // The line: each point with its colour (from blue to red, according to the instant)
+  const positions = [], colors = [], color = new THREE.Color();
+  points.forEach(([x, y, z], i) => {
+    positions.push(x, y, z - 25);
+    color.setHSL(0.62 * (1 - i / points.length), 0.75, 0.45);
+    colors.push(color.r, color.g, color.b);
+  });
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  scene.add(new THREE.Line(geometry, new THREE.LineBasicMaterial({vertexColors: true})));
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  let traced = 0;                                   // the trajectory is drawn little by little
+  renderer.setAnimationLoop(() => {
+    traced = Math.min(points.length, traced + 25);
+    geometry.setDrawRange(0, traced);
+    controls.update();
+    renderer.render(scene, camera);
+  });
+  return points.length + ' points';
+})
+~~~~
+
+!!!exercise:# Other values of ρ
+    With the codex server, change $\rho$ in the Julia block, run it and run the JavaScript one again.
+    With $\rho = 14$ the trajectory ends at one of the two points; with $\rho = 28$, the attractor; and with
+    $\rho = 100$?
+
+## A surface
+
+Julia now computes the values of a function of two variables on a grid of $80 \times 80$ points (`grid`, in the same
+library): a wave that fades away from the centre.
+
+~~~~ Julia live
+f(x, y) = sin(x) * cos(y) * exp(-(x^2 + y^2) / 20)
+
+surface = grid(f, range(-6, 6, length = 80), range(-6, 6, length = 80))
+share(:surface, surface)
+extrema(surface.z)
+~~~~
+
+JavaScript joins every four neighbouring points with two triangles and colours each vertex according to its height:
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const {x: xs, y: ys, z} = shared.surface;         // z[i][j] = f(xs[j], ys[i])
+  const c = canvas(520, 400);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 520 / 400, 0.1, 100);
+  camera.up.set(0, 0, 1);
+  camera.position.set(0, -13, 9);
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(4, -6, 10);
+  scene.add(light, new THREE.AmbientLight(0xffffff, 0.8));
+
+  // The vertices (with the height exaggerated ×3) and their colour, from blue (lowest) to red (highest)
+  const heights = z.flat(), low = Math.min(...heights), high = Math.max(...heights);
+  const positions = [], colors = [], triangles = [], color = new THREE.Color();
+  ys.forEach((y, i) => xs.forEach((x, j) => {
+    positions.push(x, y, 3 * z[i][j]);
+    color.setHSL(0.66 * (1 - (z[i][j] - low) / (high - low)), 0.65, 0.5);
+    colors.push(color.r, color.g, color.b);
+  }));
+  // Each square of the grid, two triangles
+  const n = xs.length;
+  for (let i = 0; i + 1 < ys.length; i++) {
+    for (let j = 0; j + 1 < n; j++) {
+      const a = i * n + j;
+      triangles.push(a, a + 1, a + n + 1, a, a + n + 1, a + n);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setIndex(triangles);
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  scene.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial(
+    {vertexColors: true, side: THREE.DoubleSide, roughness: 0.6})));
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  return xs.length + ' × ' + ys.length + ' points';
+})
+~~~~
+
+## From JavaScript to Julia
+
+The way back: `julia(code, variables)`, in a JavaScript block, asks the page's Julia session to run the code, with the
+`variables` (an object, `{name: value}`) already defined, and gives a promise with its value as data. If the earlier
+Julia blocks (the ones that load the library) are missing, the page runs them first. With
+`slider(name, {min, max, value, step}, onChange)` and `button(name, onClick)`, the block puts controls on its canvas:
+that is how a small application is made in which **JavaScript attends to the reader and draws, and Julia computes**.
+
+!!!warn: It needs the codex server
+    `julia(…)` computes on the codex server: there is none on the published website. Without it, the attractor is
+    drawn with the saved data, but moving a slider shows the warning; and the fit is not computed.
+
+### The attractor, with sliders
+
+The same attractor, now with $\sigma$ and $\rho$ on two sliders: when they move, JavaScript asks Julia for the new
+trajectory and draws it again. While Julia computes, the changes that arrive are merged into one: the drawing always
+ends with the latest values.
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const c = canvas(520, 400);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 520 / 400, 0.1, 1000);
+  camera.up.set(0, 0, 1);
+  camera.position.set(0, -80, 20);
+  const geometry = new THREE.BufferGeometry();
+  scene.add(new THREE.Line(geometry, new THREE.LineBasicMaterial({vertexColors: true})));
+
+  function draw(points) {                            // [[x, y, z], …], centred at the origin
+    const positions = [], colors = [], color = new THREE.Color();
+    points.forEach(([x, y, z], i) => {
+      positions.push(x, y, z);
+      color.setHSL(0.62 * (1 - i / points.length), 0.75, 0.45);
+      colors.push(color.r, color.g, color.b);
+    });
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geometry.center();
+  }
+  draw(shared.lorenz);                               // to begin with, the one Julia computed above
+
+  // The sliders: each change, a new trajectory computed by Julia
+  let σ = 10, ρ = 28;
+  const recompute = () => julia('lorenz(σ = σ, ρ = ρ, steps = 8000)', {σ, ρ}).then(draw);
+  slider('σ', {min: 1, max: 20, value: σ, step: 0.5}, v => { σ = v; return recompute(); });
+  slider('ρ', {min: 1, max: 60, value: ρ, step: 0.5}, v => { ρ = v; return recompute(); });
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+})
+~~~~
+
+### A fit with the mouse
+
+Each click on the canvas adds a point; JavaScript sends them to Julia, which looks for the polynomial of the chosen
+degree closest to them by **least squares** (`fit_polynomial`, in the library, looks for the $a$ that makes $A\,a$ as
+close as possible to $y$: it solves the normal equations, $A^T\!A\,a = A^T y$), and draws the curve with the
+coefficients that come back. The points reach Julia as an $n \times 2$ matrix, one row per point.
+
+~~~~ JS live
+{   // (between braces: its names are its own; otherwise another block using g or c would draw here)
+  const c = canvas(520, 320), g = c.getContext('2d');
+  const points = [[-0.8, -0.5], [-0.4, 0.3], [0, 0.1], [0.4, 0.5], [0.8, -0.2]];   // [x, y], between -1 and 1
+  let degree = 3, coefficients = null, notice = '';
+
+  const onScreen = ([x, y]) => [(x + 1) / 2 * c.width, (1 - y) / 2 * c.height];
+  const polynomial = x => coefficients.reduceRight((s, a) => s * x + a, 0);       // (Horner)
+
+  function draw() {
+    g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = '#ccc'; g.beginPath();
+    g.moveTo(0, c.height / 2); g.lineTo(c.width, c.height / 2);
+    g.moveTo(c.width / 2, 0); g.lineTo(c.width / 2, c.height); g.stroke();
+    if (coefficients) {
+      g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = -1 + i / 100, [px, py] = onScreen([x, polynomial(x)]);
+        i ? g.lineTo(px, py) : g.moveTo(px, py);
+      }
+      g.stroke(); g.lineWidth = 1;
+    }
+    g.fillStyle = '#1d3a5f';
+    points.forEach(p => { const [px, py] = onScreen(p); g.beginPath(); g.arc(px, py, 4, 0, 2 * Math.PI); g.fill(); });
+    g.fillStyle = '#555'; g.font = '13px sans-serif';
+    g.fillText(notice || (points.length + ' points · degree ' + degree), 10, 20);
+  }
+
+  function fit() {
+    if (points.length < 2) { coefficients = null; draw(); return; }
+    return julia('fit_polynomial(points, degree)', {points, degree})
+      .then(a => { coefficients = a; notice = ''; draw(); })
+      .catch(e => { notice = /server/.test(e.message) ? 'Without the codex server, Julia cannot fit'
+                                                      : e.message.split('\n')[0]; draw(); });
+  }
+
+  c.addEventListener('pointerdown', e => {
+    points.push([e.offsetX / c.clientWidth * 2 - 1, 1 - e.offsetY / c.clientHeight * 2]);
+    fit();
+  });
+  slider('degree', {min: 1, max: 9, value: degree, step: 1}, v => { degree = v; return fit(); });
+  button('Clear the points', () => { points.length = 0; fit(); });
+  draw();
+  fit();
+}
+'click on the canvas to add points'
+~~~~
+
+!!!exercise:# Too high a degree
+    With seven or eight points, raise the degree up to 9: the curve goes through all the points, but it oscillates
+    wildly between them. Which degree best describes the cloud of points, if a new one is added?
+
+### From Python
+
+A Python block can also ask Julia to compute: `await julia(code, variables)` (with `await`: the answer comes from the
+server), with the variables in a dictionary. Here, Python receives the trajectory, turns it into a numpy array and
+draws it with matplotlib, seen from the side ($x$ against $z$):
+
+~~~~ Python live
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.array(await julia("lorenz(ρ = ρ, steps = 8000)", {"ρ": 28}))
+plt.figure(figsize=(6, 3.5))
+plt.plot(t[:, 0], t[:, 2], lw=0.4)
+plt.xlabel("x"); plt.ylabel("z")
+print(f"{len(t)} points; z between {t[:, 2].min():.1f} and {t[:, 2].max():.1f}")
+~~~~
+
+A Julia error reaches Python as `JuliaError`, with its message; so does, without the server, the warning that it is
+missing.
+
+## How data are shared
+
+`share(name, value)` turns the value into data that any language understands:
+
+- numbers, rounded to 6 significant digits (`share(name, value; digits = 10)` for more);
+- vectors and tuples, lists; a **matrix**, the list of its **rows** (that is why the trajectory, of size
+  $8001 \times 3$, arrives as 8001 points $[x, y, z]$);
+- a NamedTuple or a dictionary, an object with its keys (`shared.surface.z`); any other structure, an object with its
+  fields.
+
+Each name keeps the last thing shared with it. JavaScript blocks read it (`shared.name`) and so do Python blocks
+(`shared["name"]`), which can also share their own. Up to two million numbers per block: beyond that, it is better to
+reduce the data in Julia before sharing them (the saved result travels with the page).
+
+The other way round, the variables of `julia(code, variables)` (from JavaScript or from Python, where a numpy array
+travels as its lists) reach Julia with their type: a list of integers, a
+`Vector{Int}`; of numbers, a `Vector{Float64}`; a list of rows of numbers of the same length, a
+**matrix** (the points $[x, y]$, an $n \times 2$ matrix); an object, a `Dict{String, Any}`. The value of the code
+comes back with the rules of `share` (with 10 significant digits).

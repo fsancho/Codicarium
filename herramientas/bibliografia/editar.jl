@@ -38,12 +38,13 @@ posicion(pos, id) = haskey(pos, id) ? pos[id] : falla("'$(texto_python(id))'")
 repr_py(x) = x === nothing ? "None" : x isa AbstractString ? "'" * x * "'" : texto_python(x)
 
 function validar(e)
-    occursin(RE_ID, texto_python(get(e, "id", ""))) || falla("id no válido (minúsculas, cifras, _ y -; p. ej. sutton2018)")
+    occursin(RE_ID, texto_python(get(e, "id", ""))) || falla(ta("id no válido (minúsculas, cifras, _ y -; p. ej. sutton2018)"))
     get(e, "type", nothing) in TIPOS ||
-        falla("tipo desconocido: $(repr_py(get(e, "type", nothing))) (p. ej. book, article-journal, paper-conference, chapter, thesis, webpage)")
+        falla(ta("tipo desconocido: {tipo} (p. ej. book, article-journal, paper-conference, chapter, thesis, webpage)";
+                 tipo = repr_py(get(e, "type", nothing))))
     malos = [k for k in keys(e) if k != "id" && !(k in EDITABLES)]
-    isempty(malos) || falla("campos no admitidos: " * join(malos, ", "))
-    get(e, "acceso", nothing) in (nothing, "abierto", "pago") || falla("acceso debe ser «abierto» o «pago»")
+    isempty(malos) || falla(ta("campos no admitidos: {campos}"; campos = join(malos, ", ")))
+    get(e, "acceso", nothing) in (nothing, "abierto", "pago") || falla(ta("acceso debe ser «abierto» o «pago»"))
 end
 
 function editar(raiz, o)
@@ -74,7 +75,7 @@ function editar(raiz, o)
     elseif accion == "nueva"
         e = objeto([k2 => v for (k2, v) in o["entrada"]]...)
         validar(e)
-        haskey(pos, e["id"]) && falla("ya existe una referencia con id " * e["id"])
+        haskey(pos, e["id"]) && falla(ta("ya existe una referencia con id {id}"; id = e["id"]))
         push!(refs, e)
         resultado = e
     elseif accion == "bibtex"
@@ -86,7 +87,7 @@ function editar(raiz, o)
         catch err
             err isa Bibtex.ErrorBibtex ? falla(err.mensaje) : rethrow()
         end
-        length(leidas) == 1 || falla("el BibTeX debe tener exactamente una entrada (tiene $(length(leidas)))")
+        length(leidas) == 1 || falla(ta("el BibTeX debe tener exactamente una entrada (tiene {n})"; n = length(leidas)))
         b = leidas[1]
         if verdadero(get(o, "id", nothing))
             e = refs[posicion(pos, o["id"])]
@@ -96,18 +97,19 @@ function editar(raiz, o)
             end
             validar(e)
             resultado = e
-            nota = "BibTeX importado; cambiados: " * (isempty(cambiados) ? "nada" : join(cambiados, ", "))
+            nota = isempty(cambiados) ? ta("BibTeX importado; cambiados: nada") :
+                                        ta("BibTeX importado; cambiados: {campos}"; campos = join(cambiados, ", "))
         else
             verdadero(get(o, "nuevo_id", nothing)) && (b["id"] = o["nuevo_id"])
-            haskey(pos, b["id"]) && falla("ya existe una referencia con id $(b["id"]): elige otro (p. ej. $(b["id"])b)")
+            haskey(pos, b["id"]) && falla(ta("ya existe una referencia con id {id}: elige otro (p. ej. {id}b)"; id = b["id"]))
             haskey(b, "acceso") || (b["acceso"] = verdadero(get(b, "arxiv", nothing)) ? "abierto" : "pago")
             validar(b)
             push!(refs, b)
             resultado = b
-            nota = "referencia nueva desde BibTeX: " * b["id"]
+            nota = ta("referencia nueva desde BibTeX: {id}"; id = b["id"])
         end
     else
-        falla("acción desconocida: $(repr_py(accion))")
+        falla(ta("acción desconocida: {accion}"; accion = repr_py(accion)))
     end
     escribir_json_bib(registro_bib(raiz), reg)
     # referencias.js y lo que depende del registro (actualizar_bibliografia.jl)

@@ -35,9 +35,9 @@ carpeta ya existe.
 """
 function crear(raiz, id, titulo = "Título del curso", corto = uppercase(id); io = stdout)
     occursin(r"^[a-z0-9][a-z0-9-]*$", id) ||
-        throw(ErrorCurso("El id \"$id\" no vale: solo minúsculas, cifras y guiones (p. ej. asig-2026-27)."))
+        throw(ErrorCurso(ta("El id \"{id}\" no vale: solo minúsculas, cifras y guiones (p. ej. asig-2026-27)."; id = id)))
     carpeta = joinpath("Cursos", id)                        # (como os.path.join de Python: con «\» en Windows)
-    ispath(joinpath(raiz, carpeta)) && throw(ErrorCurso("$carpeta ya existe: no se toca nada."))
+    ispath(joinpath(raiz, carpeta)) && throw(ErrorCurso(ta("{carpeta} ya existe: no se toca nada."; carpeta = carpeta)))
 
     Idioma.cargar!(raiz)       # (los textos de muestra del curso, en el idioma del códice)
     # El itinerario de ejemplo: todo el códice, bloque a bloque (se quitan los capítulos que no entren)
@@ -85,11 +85,11 @@ $(t("Cómo se evalúa el curso."))
     mkpath(joinpath(raiz, carpeta))
     escribir_texto(joinpath(raiz, carpeta, "curso.json"), json_texto(curso; sangria = 1) * "\n")
     escribir_texto(joinpath(raiz, carpeta, "index.html"), pagina)
-    println(io, "Creado $carpeta/ (curso.json e index.html).")
-    println(io, "Ahora:")
-    println(io, "  1. edita $carpeta/curso.json: datos del curso, estado (\"en curso\" para que salga bajo el título de la")
-    println(io, "     portada) y el itinerario (trae TODO el códice: quita los temas que no entren; ids en libro.json);")
-    println(io, "  2. edita $carpeta/index.html: título, subtítulo y las pestañas de información;")
+    println(io, ta("Creado {carpeta}/ (curso.json e index.html)."; carpeta = carpeta))
+    println(io, ta("Ahora:"))
+    println(io, ta("  1. edita {carpeta}/curso.json: datos del curso, estado (\"en curso\" para que salga bajo el título de la"; carpeta = carpeta))
+    println(io, ta("     portada) y el itinerario (trae TODO el códice: quita los temas que no entren; ids en libro.json);"))
+    println(io, ta("  2. edita {carpeta}/index.html: título, subtítulo y las pestañas de información;"; carpeta = carpeta))
     println(io, "  3. julia --project=Julia/Servidor herramientas/cursos/actualizar_cursos.jl")
     return carpeta
 end

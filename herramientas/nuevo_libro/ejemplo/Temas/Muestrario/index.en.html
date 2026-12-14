@@ -1,0 +1,281 @@
+<meta charset="utf-8" lang="en"><script>libroLive = {folder: '{{librerias}}'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Showcase
+
+This appendix of the EXAMPLE BOOK has **an example of each thing a chapter can contain**. To see how each one is
+written, open it in the panel («Contents», the ✎ of this chapter): the text and its preview go side by side, and the
+«Insert» bar adds any of these pieces without having to remember how they are written. The complete rules are in
+`herramientas/CONVENCIONES.md`. ^[This is an INLINE margin note: it is written in the text, between `^[` and `]`,
+and is placed by itself at the height of its call.]
+
+## Text
+
+A paragraph is running text; a blank line starts another one. Inside it, **bold** (`**bold**`), *italics*
+(`*italics*`), `code` (between backticks), a link to another chapter, the
+[First chapter](../Primer_Capitulo/index.html) (chapters are referred to by their name, never by their number,
+which changes when they are reordered), and one to a website, [markdeep](https://casual-effects.com/markdeep/).
+
+Sections start with `##` and subsections with `###`; the chapter title, with `#`, is only one.
+
+### Lists and tables
+
+- A list starts each item with `-`;
+- or with a number, `1.`, if it is numbered.
+
+| Piece       | Written as                       | Numbered automatically |
+|-------------|----------------------------------|:----------------------:|
+| Definition  | `!!!definition:#label Title`     | yes                    |
+| Note        | `!!!note: Title`                 | no                     |
+| Figure      | `![Figure [label]: …](img/x.svg)` | yes                   |
+[Table [pieces]: Some pieces and how they are written.]
+
+[[#pieces]] has a caption, and that is why it can be cited by its label, `[[#pieces]]`, like everything that is
+numbered.
+
+## Formulas
+
+Inline, between dollar signs: $S(n) = \sum_{i=1}^n i$. Displayed, between double dollar signs:
+
+$$ \sum_{i=1}^n i = \frac{n(n+1)}{2}, \qquad \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}. $$
+
+## Blocks
+
+Each type of `!!!` block has its colour. With `#` they are numbered automatically, each type with its own counter, and
+with a label after the `#` they can be cited: `!!!definition:#triangular Triangular number` is cited with
+`[[#triangular]]` («[[#triangular]]») or `[[##triangular]]` (just the number, «[[##triangular]]»). Numbers are never
+written by hand. The content of a block is indented four spaces.
+
+!!!definition:#triangular Triangular number
+    The $n$-th **triangular number** is $T_n = 1 + 2 + \dots + n$: the dots of a triangle with $n$ rows.
+
+!!!theorem:#gauss Formula for the triangular numbers
+    For every $n \geq 1$, $T_n = \frac{n(n+1)}{2}$.
+
+!!!proof
+    Writing the sum twice, once forwards and once backwards, each column adds up to $n + 1$ and there are $n$ columns:
+    $2T_n = n(n+1)$.
+
+!!!algorithm:# Adding up the first numbers
+    1. $s \leftarrow 0$
+    2. For $i = 1, \dots, n$: $s \leftarrow s + i$
+    3. Return $s$
+
+!!!example:# The first four
+    $T_1 = 1$, $T_2 = 3$, $T_3 = 6$ and $T_4 = 10$, as [[#gauss]] says (and as can be seen in [[#fig-triangular]]).
+
+!!!exercise:#ex-squares Two consecutive triangular numbers
+    Check that $T_{n-1} + T_n = n^2$ and draw it with dots.
+
+!!!note: A note
+    For what is worth knowing in passing.
+
+!!!warn: A warning
+    For a frequent mistake.
+
+!!!att: Attention
+    For something that must not be overlooked.
+
+!!!code: A code block with a title
+    For the code that accompanies the text without being one of the book's listings.
+
+!!!advanced: To learn more
+    What can be skipped on a first reading. If a section NEEDS a later chapter, it starts with a block like
+    this: `!!!advanced: ⏭ Requires the chapter on …`.
+
+## Code
+
+A listing, with its caption (it is cited as «[[#lst-sum]]»):
+
+~~~~ Julia
+function suma_hasta(n)
+    total = 0
+    for i in 1:n
+        total += i
+    end
+    return total
+end
+~~~~
+[Listing [lst-sum]: The sum of the first numbers, as the book's library writes it.]
+
+A LIVE block (`~~~~ Julia live`): the reader runs it, changes it and runs it again with the book's
+server; without the server, the saved result is shown. The blocks of a page share a session, in order:
+
+~~~~ Julia live
+include("Ejemplo.jl")
+
+[suma_hasta(n) for n in 1:6]
+~~~~
+
+And one that runs like the console, expression by expression (`~~~~ Julia live repl`):
+
+~~~~ Julia live repl
+t = suma_hasta(100)
+t == 100 * 101 ÷ 2
+~~~~
+
+With `~~~~ Julia live interactive`, Plots figures can be rotated and zoomed (for 3D or dense figures).
+
+The language is the first word of the fence. Python blocks (`~~~~ Python live`, with Pyodide) and
+JavaScript blocks (`~~~~ JS live`) run in the browser itself, with no server and also on the published website; each
+language has its own session:
+
+~~~~ Python live
+triangular = [n * (n + 1) // 2 for n in range(1, 7)]
+triangular
+~~~~
+
+~~~~ JS live
+Array.from({length: 6}, (_, i) => (i + 1) * (i + 2) / 2)
+~~~~
+
+With `canvas(width, height)`, a JavaScript block draws live below itself (animations, WebGL, the mouse):
+
+~~~~ JS live
+{   // (between braces: its names are its own; otherwise another block that redefines `g` would get this drawing)
+  const c = canvas(320, 120), g = c.getContext('2d');
+  let t = 0;
+  function step() {
+    g.clearRect(0, 0, 320, 120);
+    for (let n = 1; n <= 6; n++) {          // the triangular numbers, pulsing
+      const r = 6 + 3 * n + 4 * Math.sin(t / 15 + n);
+      g.beginPath(); g.arc(n * 48 - 8, 60, r, 0, 2 * Math.PI);
+      g.fillStyle = 'hsl(' + (200 + 20 * n) + ', 50%, 40%)'; g.fill();
+    }
+    t++;
+    requestAnimationFrame(step);
+  }
+  step();
+}
+~~~~
+
+And in 3D, with WebGL and [three.js](https://threejs.org), which the block imports from its CDN: the stack turns by
+itself; drag to rotate it and use the wheel to zoom in. Each layer is a triangular number, and the whole stack, a
+tetrahedral number:
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const c = canvas(480, 360);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 480 / 360, 0.1, 100);
+  camera.position.set(5, 4, 7);
+  const light = new THREE.DirectionalLight(0xffffff, 2.5);
+  light.position.set(5, 8, 6);
+  scene.add(light, new THREE.AmbientLight(0xffffff, 0.6));
+
+  // Layer k (from the top) is a triangle of side k: 1 + 2 + … + k balls
+  const layers = 5, ball = new THREE.SphereGeometry(0.5, 32, 16), height = Math.sqrt(2 / 3);
+  let total = 0;
+  for (let k = 1; k <= layers; k++) {
+    const color = new THREE.Color().setHSL(0.55 + 0.05 * k, 0.5, 0.42);
+    const material = new THREE.MeshStandardMaterial({color: color, roughness: 0.35});
+    for (let i = 0; i < k; i++) {
+      for (let j = 0; j <= i; j++) {
+        const b = new THREE.Mesh(ball, material);
+        b.position.set(j - i / 2,                                   // row i has i + 1 balls
+                       (layers - k - (layers - 1) / 2) * height,    // the layers, one on top of another
+                       (i - 2 * (k - 1) / 3) * Math.sqrt(3) / 2);   // centred under the one above
+        scene.add(b);
+        total++;
+      }
+    }
+  }
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  return total + ' balls in ' + layers + ' layers';
+})
+~~~~
+
+## Figures and diagrams
+
+![Figure [fig-triangular]: The first four triangular numbers. It is drawn by `img/figuras.jl`, which generates it
+again; like every image, it is in the credits register.](img/triangulares.svg)
+
+A diagram is drawn with characters, in a block of three backticks with the word `diagram`:
+
+```diagram
++-------+        +-------+        +--------+
+| T(1)  +------->| T(2)  +------->|  T(3)  |
+|   1   |  +2    |   3   |  +3    |   6    |
++-------+        +-------+        +--------+
+```
+
+A separate page that the reader can use without leaving the chapter (a simulator, an application) is
+EMBEDDED: it is not loaded until its button is pressed and, if the page reports its height, it adjusts to it.
+With `data-sobre-imagen` it takes the place of the image that follows it, which acts as a poster:
+
+```none
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Try it here" data-titulo="Triangular numbers" data-nota="Example page"></div>
+```
+
+(all on ONE line: markdeep does not recognise a tag split in two)
+
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Try it here" data-titulo="Triangular numbers" data-nota="Example page"></div>
+
+## Tabs
+
+:::tabs
+   :::tab:With the formula
+      $T_{100} = \frac{100 \cdot 101}{2} = 5050$.
+   :::tab:Adding up
+      $1 + 2 + \dots + 100 = 5050$, adding one by one (which is what `suma_hasta` does).
+
+Tabs can also go INSIDE a `!!!` block, with its indentation, and contain live blocks:
+
+!!!example:# A sum, in two languages
+    The same computation in Python, to read it, and in Julia, to run it:
+
+    :::tabs synced
+       :::tab:Python
+          ~~~~ python
+          sum(range(1, 101))
+          ~~~~
+       :::tab:Julia
+          ~~~~ Julia live
+          sum(1:100)
+          ~~~~
+
+    With `:::tabs synced`, the tabs are SYNCHRONIZED: choosing one chooses the one with the same title in the
+    other synchronized blocks of the page (like this one, which comes next), and the browser remembers it on the
+    other pages. Without that word (like the first one), each block is independent.
+
+:::tabs synced
+   :::tab:Python
+      ~~~~ python
+      [n * (n + 1) // 2 for n in range(1, 7)]
+      ~~~~
+   :::tab:Julia
+      ~~~~ Julia live
+      [suma_hasta(n) for n in 1:6]
+      ~~~~
+
+## Margin notes
+
+Besides inline notes, a note can be written separately, as a block, and called by its
+label$^{#block-note}$.
+
+!!!side:#block-note
+    A note written as a block `!!!side:#label` and called with `$^{#label}$`: useful for long notes.
+
+## An advanced section {advanced}
+
+At the end of a section title, `{advanced}` marks it as ADVANCED: it can be left for a second reading, and a
+course can remove it without removing the rest of the chapter. The mark does not appear in the text nor change the
+section's anchor: instead, a tag next to the title (also in the table of contents).
+
+## Citations
+
+References live in the book's register (`Bibliografia/referencias.json`, page «References» of the panel) and are
+cited by their key: in parentheses [@graham1994], with a page or chapter [@graham1994, ch. 2], or inside the
+sentence, as {@graham1994} does. The list at the end is made automatically, with the cited works and the recommended
+readings.
+
+## References
+
+<div class="referencias" data-lecturas="knuth1997"></div>

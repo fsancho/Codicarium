@@ -64,30 +64,30 @@ end
 "El índice limpio y validado (o un ErrorIndice que dice qué falla)."
 function validar(indice)
     (indice isa AbstractDict && get(indice, "partes", nothing) isa AbstractVector && !isempty(indice["partes"])) ||
-        throw(ErrorIndice("el índice necesita al menos una parte"))
+        throw(ErrorIndice(ta("el índice necesita al menos una parte")))
     vistas, partes = Set{String}(), Any[]
     for (i, p) in enumerate(indice["partes"])
         titulo = String(strip(texto_python(get(p, "titulo", ""))))
-        (isempty(titulo) || occursin('<', titulo) || occursin('\n', titulo)) && throw(ErrorIndice("la parte $i necesita un título (sin HTML)"))
+        (isempty(titulo) || occursin('<', titulo) || occursin('\n', titulo)) && throw(ErrorIndice(ta("la parte {i} necesita un título (sin HTML)"; i = i)))
         banda = get(p, "banda", false) === true
-        banda && 1 < i < length(indice["partes"]) && throw(ErrorIndice("«$titulo»: solo la PRIMERA y la ÚLTIMA parte pueden ser una franja"))
+        banda && 1 < i < length(indice["partes"]) && throw(ErrorIndice(ta("«{parte}»: solo la PRIMERA y la ÚLTIMA parte pueden ser una franja"; parte = titulo)))
         caps = Any[]
         for c in get(p, "capitulos", [])
             carpeta = String(strip(texto_python(get(c, "carpeta", ""))))
-            occursin(r"^[A-Za-z0-9_-]+$", carpeta) || throw(ErrorIndice("«$titulo»: carpeta no válida: «$carpeta»"))
-            carpeta in vistas && throw(ErrorIndice("el capítulo $carpeta está dos veces"))
+            occursin(r"^[A-Za-z0-9_-]+$", carpeta) || throw(ErrorIndice(ta("«{parte}»: carpeta no válida: «{carpeta}»"; parte = titulo, carpeta = carpeta)))
+            carpeta in vistas && throw(ErrorIndice(ta("el capítulo {carpeta} está dos veces"; carpeta = carpeta)))
             push!(vistas, carpeta)
             tit, desc = String(strip(texto_python(get(c, "titulo", "")))), String(strip(texto_python(get(c, "descripcion", ""))))
-            isempty(tit) && throw(ErrorIndice("$carpeta: falta el título de la tarjeta"))
+            isempty(tit) && throw(ErrorIndice(ta("{carpeta}: falta el título de la tarjeta"; carpeta = carpeta)))
             for x in (tit, desc)
                 (occursin('\n', x) || occursin(r"</?(a|span|div)\b", x)) &&
-                    throw(ErrorIndice("$carpeta: el título y la descripción van sin saltos de línea ni etiquetas a/span/div"))
+                    throw(ErrorIndice(ta("{carpeta}: el título y la descripción van sin saltos de línea ni etiquetas a/span/div"; carpeta = carpeta)))
             end
             cap = objeto("carpeta" => carpeta, "titulo" => tit, "descripcion" => desc,
                          "numerado" => get(c, "numerado", true) !== false)
             letra = String(strip(texto_python(something(get(c, "letra", ""), ""))))
             if !isempty(letra)
-                occursin(r"^[A-Z]{1,2}$", letra) || throw(ErrorIndice("$carpeta: la letra de un apéndice es una o dos mayúsculas («$letra»)"))
+                occursin(r"^[A-Z]{1,2}$", letra) || throw(ErrorIndice(ta("{carpeta}: la letra de un apéndice es una o dos mayúsculas («{letra}»)"; carpeta = carpeta, letra = letra)))
                 cap["letra"] = letra
             end
             push!(caps, cap)
@@ -157,30 +157,35 @@ function portada_nueva(raiz, indice)
     end
     # (la primera vez: lo que hay entre «## Contenido» y la sección siguiente)
     m = match(r"(?s)(## (?:Contenido|Temario|Contents)[ \t]*\r?\n\r?\n)(.*?)(\r?\n\r?\n## )", texto)
-    m === nothing && throw(ErrorIndice("index.html: no encuentro la sección «## Contenido» (ni las marcas del índice)"))
+    m === nothing && throw(ErrorIndice(ta("index.html: no encuentro la sección «## Contenido» (ni las marcas del índice)")))
     ini = m.offsets[2]
     return texto, texto[1:prevind(texto, ini)] * bloque * texto[ini+ncodeunits(m[2]):end]
 end
 
-"Lo que no cuadra: (problemas, carpetas sin capítulo en el índice)."
+"""
+Lo que no cuadra: (problemas, carpetas sin capítulo en el índice, aviso de la portada). El aviso de que la portada no
+coincide con el índice va también en los problemas (el último); aparte, para reconocerlo sin mirar su texto (que va en
+el idioma del autor): `nothing` si coincide.
+"""
 function comprobar(raiz, indice)
     problemas = String[]
     carpetas = carpetas_temas(raiz)
     en_indice = [c["carpeta"] for p in indice["partes"] for c in p["capitulos"]]
     for c in en_indice
-        haskey(carpetas, c) || push!(problemas, "el índice tiene $c, pero no existe Temas/$c/index.html")
+        haskey(carpetas, c) || push!(problemas, ta("el índice tiene {carpeta}, pero no existe Temas/{carpeta}/index.html"; carpeta = c))
     end
     sueltas = [c for c in keys(carpetas) if !(c in en_indice)]
     actual, nueva = portada_nueva(raiz, indice)
-    actual == nueva || push!(problemas, "la sección «Contenido» de la portada no coincide con Temas/indice.json")
-    return problemas, sueltas
+    aviso_portada = actual == nueva ? nothing : ta("la sección «Contenido» de la portada no coincide con Temas/indice.json")
+    aviso_portada === nothing || push!(problemas, aviso_portada)
+    return problemas, sueltas, aviso_portada
 end
 
 "El índice que describe la portada actual (para crear indice.json la primera vez)."
 function desde_portada(raiz)
     texto = replace(read(portada(raiz), String), "\r\n" => "\n", "\r" => "\n")
     m = match(r"(?s)## (?:Contenido|Temario|Contents)[ \t]*\n(.*?)\n## ", texto)
-    m === nothing && throw(ErrorIndice("index.html: no encuentro la sección «## Contenido»"))
+    m === nothing && throw(ErrorIndice(ta("index.html: no encuentro la sección «## Contenido»")))
     partes = Any[]
     for trozo in split(m[1], "<div class=\"bloque-tit\">")[2:end]
         titulo = String(strip(split(trozo, "</div>"; limit = 2)[1]))
@@ -195,11 +200,15 @@ function desde_portada(raiz)
 end
 
 # ── Para el panel ──
-"El índice, las carpetas de Temas/, las que no están en el índice y los problemas (página «Contenido»)."
+"""
+El índice, las carpetas de Temas/, las que no están en el índice y los problemas (página «Contenido»); en «portada», el
+problema que dice que la portada no coincide con el índice (o `nothing`), para reconocerlo sin mirar su texto.
+"""
 function leer(raiz = RAIZ_SISTEMA)
     indice = leer_indice(raiz)
-    problemas, sueltas = comprobar(raiz, indice)
-    return objeto("indice" => indice, "carpetas" => carpetas_temas(raiz), "sueltas" => sueltas, "problemas" => problemas)
+    problemas, sueltas, aviso_portada = comprobar(raiz, indice)
+    return objeto("indice" => indice, "carpetas" => carpetas_temas(raiz), "sueltas" => sueltas, "problemas" => problemas,
+                  "portada" => aviso_portada)
 end
 
 # La portada solo se escribe si cambia (sin contar los fines de línea, que git puede haber cambiado en la copia de
@@ -217,7 +226,7 @@ function guardar(raiz, datos)
     indice = validar(datos)
     carpetas = carpetas_temas(raiz)
     faltan = [c["carpeta"] for p in indice["partes"] for c in p["capitulos"] if !haskey(carpetas, c["carpeta"])]
-    isempty(faltan) || throw(ErrorIndice("no existen en Temas/: " * join(faltan, ", ")))
+    isempty(faltan) || throw(ErrorIndice(ta("no existen en Temas/: {carpetas}"; carpetas = join(faltan, ", "))))
     _, nueva = portada_nueva(raiz, indice)
     escribir_indice(raiz, indice)
     escribir_portada_si_cambia(raiz, nueva)
@@ -227,12 +236,12 @@ end
 "Escribe (o solo comprueba) la sección «Contenido»: (problemas, avisos)."
 function escribir_portada(raiz = RAIZ_SISTEMA; comprobar_solo::Bool = false)
     indice = validar(leer_indice(raiz))
-    problemas, sueltas = comprobar(raiz, indice)
-    avisos = ["Temas/$c no está en el índice" for c in sueltas]
+    problemas, sueltas, aviso_portada = comprobar(raiz, indice)
+    avisos = [ta("Temas/{carpeta} no está en el índice"; carpeta = c) for c in sueltas]
     if !comprobar_solo
         _, nueva = portada_nueva(raiz, indice)
         escribir_portada_si_cambia(raiz, nueva)
-        problemas = [x for x in problemas if !occursin("portada", x)]
+        problemas = [x for x in problemas if x != aviso_portada]
     end
     return problemas, avisos
 end
@@ -241,9 +250,9 @@ function main(args)
     orden = isempty(args) ? "" : args[1]
     try
         if orden == "--desde-portada"
-            isfile(indice_json(RAIZ_SISTEMA)) && (println(stderr, "Temas/indice.json ya existe: no se sobrescribe."); return 1)
+            isfile(indice_json(RAIZ_SISTEMA)) && (println(stderr, ta("Temas/indice.json ya existe: no se sobrescribe.")); return 1)
             escribir_indice(RAIZ_SISTEMA, validar(desde_portada(RAIZ_SISTEMA)))
-            println("Temas/indice.json creado a partir de la portada.")
+            println(ta("Temas/indice.json creado a partir de la portada."))
         elseif orden == "leer"
             println(json_texto(leer()))
         elseif orden == "guardar"
@@ -251,10 +260,10 @@ function main(args)
             println(json_texto(objeto("ok" => true)))
         elseif orden in ("", "--comprobar")
             problemas, avisos = escribir_portada(RAIZ_SISTEMA; comprobar_solo = orden == "--comprobar")
-            orden == "" && println("Portada escrita desde Temas/indice.json.")
+            orden == "" && println(ta("Portada escrita desde Temas/indice.json."))
             foreach(x -> println("  - ", x), problemas)
             foreach(x -> println("  · ", x), avisos)
-            orden == "--comprobar" && isempty(problemas) && isempty(avisos) && println("El índice y la portada coinciden.")
+            orden == "--comprobar" && isempty(problemas) && isempty(avisos) && println(ta("El índice y la portada coinciden."))
             return isempty(problemas) ? 0 : 1
         else
             println("uso: indice.jl [--comprobar | --desde-portada | leer | guardar '<JSON>']")

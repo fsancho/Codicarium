@@ -64,21 +64,21 @@ function leer_argumentos(args)
                 o[nombre] = true
             elseif nombre in CON_VALOR
                 if valor === nothing
-                    i < length(args) || throw(ErrorArgumentos("--$nombre necesita un valor"))
+                    i < length(args) || throw(ErrorArgumentos(ta("--{opcion} necesita un valor"; opcion = nombre)))
                     i += 1; valor = args[i]
                 end
                 o[nombre] = String(valor)
             else
-                throw(ErrorArgumentos("opción desconocida: $a"))
+                throw(ErrorArgumentos(ta("opción desconocida: {opcion}"; opcion = a)))
             end
         else
             push!(posicionales, a)
         end
         i += 1
     end
-    length(posicionales) == 1 || throw(ErrorArgumentos("hace falta UNA carpeta"))
+    length(posicionales) == 1 || throw(ErrorArgumentos(ta("hace falta UNA carpeta")))
     for r in ("titulo", "autor")
-        haskey(o, r) || throw(ErrorArgumentos("falta --$r"))
+        haskey(o, r) || throw(ErrorArgumentos(ta("falta --{opcion}"; opcion = r)))
     end
     o["carpeta"] = posicionales[1]
     return o
@@ -89,12 +89,12 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     destino = abspath(o["carpeta"])
     dentro = relpath(destino, raiz)
     (dentro == "." || !(startswith(dentro, "..") || isabspath(dentro))) &&
-        throw(ErrorLibro("La carpeta del códice nuevo no puede estar dentro de este códice."))
+        throw(ErrorLibro(ta("La carpeta del códice nuevo no puede estar dentro de este códice.")))
     if ispath(destino) && !isempty(readdir(destino)) && !o["carpeta-existente"]
-        throw(ErrorLibro("$destino no está vacía: el códice nuevo se crea en una carpeta vacía (o que no exista); para añadir el " *
-                         "sistema a una carpeta con contenido (migrar un códice), --carpeta-existente."))
+        throw(ErrorLibro(ta("{carpeta} no está vacía: el códice nuevo se crea en una carpeta vacía (o que no exista); para añadir el sistema a una carpeta con contenido (migrar un códice), --carpeta-existente.";
+                            carpeta = destino)))
     end
-    o["ejemplo"] && o["sin-ejemplos"] && throw(ErrorLibro("--ejemplo y --sin-ejemplos no van juntos."))
+    o["ejemplo"] && o["sin-ejemplos"] && throw(ErrorLibro(ta("--ejemplo y --sin-ejemplos no van juntos.")))
     # (en una carpeta existente, nada se sobrescribe: lo que ya esté se respeta y se avisa)
     respetados = String[]
     function libre(d)
@@ -110,19 +110,19 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     for k in ("librerias", "practicas", "proyectos")
         v = replace(strip(o[k], '/'), '\\' => '/')
         (occursin(r"^Julia/[A-Za-z0-9_-]+$", v) && v != "Julia/Servidor") ||
-            throw(ErrorLibro("--$k: una carpeta dentro de Julia/ (p. ej. Julia/Librerias), distinta de Julia/Servidor"))
+            throw(ErrorLibro(ta("--{opcion}: una carpeta dentro de Julia/ (p. ej. Julia/Librerias), distinta de Julia/Servidor"; opcion = k)))
         o[k] = v
     end
     clave = !isempty(o["clave"]) ? o["clave"] :
             replace(join([uppercasefirst(p) for p in first(split(Unicode.normalize(o["titulo"]; stripmark = true)), 3)]),
                     r"[^A-Za-z0-9]" => "")      # (sin las tildes: «Álgebra…» → AlgebraParaCuriosos)
     isempty(clave) && (clave = "Libro")
-    occursin(r"^[A-Za-z][A-Za-z0-9_-]*$", clave) || throw(ErrorLibro("--clave: letras, cifras, _ y - (empezando por letra)"))
+    occursin(r"^[A-Za-z][A-Za-z0-9_-]*$", clave) || throw(ErrorLibro(ta("--clave: letras, cifras, _ y - (empezando por letra)")))
     idioma = String(strip(string(get(o, "idioma", "es"))))
-    occursin(r"^[a-z]{2,3}$", idioma) || throw(ErrorLibro("--idioma: el código del idioma (es, en, fr…)"))
+    occursin(r"^[a-z]{2,3}$", idioma) || throw(ErrorLibro(ta("--idioma: el código del idioma (es, en, fr…)")))
     Idioma.cargar!(raiz; codigo = idioma)          # (para los textos {{t:…}} del esqueleto)
     web = o["web"]
-    !isempty(web) && !occursin(r"^https?://\S+$", web) && throw(ErrorLibro("--web: una dirección que empiece por http:// o https://"))
+    !isempty(web) && !occursin(r"^https?://\S+$", web) && throw(ErrorLibro(ta("--web: una dirección que empiece por http:// o https://")))
     origen_web = isempty(web) ? "" : match(r"^(https?://[^/]+)", web)[1]
 
     # Los datos que se escriben en el esqueleto ({{dato}})
@@ -146,15 +146,28 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     end
     # (y el registro de lo instalado: con él, actualizar_sistema sabrá qué cambia luego el autor y qué el sistema)
     escribir_registro(destino, sistema, raiz)
-    println(io, "1. Sistema: $(length(sistema)) ficheros copiados (según sistema.toml).")
+    println(io, ta("1. Sistema: {n} ficheros copiados (según sistema.toml)."; n = length(sistema)))
 
     # 2. El esqueleto (y, con --ejemplo, el códice de ejemplo encima)
+    # (las VARIANTES por idioma: un fichero puede tener al lado su versión en otro idioma, con el código antes de la
+    #  última extensión —LEEME.en.md, Julia/empieza.en.html, llm.toml.en.ejemplo—; en un códice de ese idioma se copia
+    #  la variante con el nombre del original, y en los demás no se copia. Los códigos, los de los catálogos md/idiomas/)
+    codigos = Set(replace(f, ".js" => "") for f in readdir(joinpath(RAIZ_SISTEMA, "md", "idiomas")) if occursin(r"^[a-z]{2,3}\.js$", f))
+    variante(rel) = (m = match(r"^(.*)\.([a-z]{2,3})(\.[^./]+)$", rel); m !== nothing && m[2] in codigos ? m : nothing)
+    con_idioma(rel) = (m = match(r"^(.*)(\.[^./]+)$", rel); m === nothing ? rel * "." * idioma : m[1] * "." * idioma * m[2])
     function poner(carpeta)
         n = 0
         for (dir, _, ficheros) in recorrer(carpeta), f in ficheros
             origen = joinpath(dir, f)
             rel = replace(relpath(origen, carpeta), '\\' => '/')
             es_ejemplo(rel) && continue
+            v = variante(rel)
+            if v !== nothing                                  # (una variante: solo la del idioma del códice, y con el nombre del original)
+                v[2] == idioma || continue
+                rel = v[1] * v[3]
+            elseif idioma != "es" && isfile(joinpath(carpeta, con_idioma(rel)))
+                continue                                      # (el original, si hay variante en el idioma del códice)
+            end
             rel = replace(rel, "__librerias__" => o["librerias"], "__practicas__" => o["practicas"])
             rel == "gitignore" && (rel = ".gitignore")
             d = joinpath(destino, rel)
@@ -184,7 +197,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
                                                                                          "descripcion" => "", "numerado" => true) for c in caps])])
         escribir_texto(joinpath(temas, "indice.json"), json_texto(indice; sangria = 1) * "\n")
         isempty(caps) || herramienta_del_libro(destino, "herramientas", "indice", "indice.jl")
-        println(io, "   Sin ejemplos: el índice, con los $(length(caps)) capítulos que hay en Temas/ (ordénalos en la página «Contenido»).")
+        println(io, "   ", ta("Sin ejemplos: el índice, con los {n} capítulos que hay en Temas/ (ordénalos en la página «Contenido»)."; n = length(caps)))
     end
     if !isempty(o["ignorar"])
         open(joinpath(destino, ".gitignore"), "a") do f
@@ -192,25 +205,22 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
                      join([strip(strip(x), '/') * "/\n" for x in split(o["ignorar"], ',') if !isempty(strip(x))]))
         end
     end
-    isempty(respetados) || println(io, "   Respetados (ya existían, no se han tocado): $(length(respetados)) ficheros" *
-        ": " * join(first(respetados, 6), ", ") * (length(respetados) > 6 ? " …" : ""))
-    println(io, "2. Esqueleto: $n ficheros (libro.toml, portada, " * (o["sin-ejemplos"] ? "registros vacíos; sin los ejemplos)." :
-            "un capítulo, una librería y una práctica de ejemplo, registros vacíos)."))
+    isempty(respetados) || println(io, "   ", ta("Respetados (ya existían, no se han tocado): {n} ficheros: {lista}"; n = length(respetados),
+                                                   lista = join(first(respetados, 6), ", ") * (length(respetados) > 6 ? " …" : "")))
+    println(io, o["sin-ejemplos"] ? ta("2. Esqueleto: {n} ficheros (libro.toml, portada, registros vacíos; sin los ejemplos)."; n = n) :
+            ta("2. Esqueleto: {n} ficheros (libro.toml, portada, un capítulo, una librería y una práctica de ejemplo, registros vacíos)."; n = n))
     if o["ejemplo"]
         n = poner(EJEMPLO)
         salida = IOBuffer()
         bien = herramienta_del_libro(destino, "herramientas", "indice", "indice.jl"; io = salida)   # (la portada, con los dos)
-        println(io, "   Libro de ejemplo: $n ficheros más (un segundo capítulo que se apoya en el primero, otra función en la " *
-                    "librería, su práctica, tres conceptos en el mapa, un itinerario, «Julia y JavaScript juntos» y un " *
-                    "apéndice, «Muestrario», con todo " *
-                    "lo que puede llevar un capítulo)." *
-                    (bien ? "" : "\n   ¡Ojo! indice.jl ha fallado:\n" * String(take!(salida))))
+        println(io, "   ", ta("Libro de ejemplo: {n} ficheros más (un segundo capítulo que se apoya en el primero, otra función en la librería, su práctica, tres conceptos en el mapa, un itinerario, «Julia y JavaScript juntos» y un apéndice, «Muestrario», con todo lo que puede llevar un capítulo)."; n = n) *
+                    (bien ? "" : "\n   " * ta("¡Ojo! {herramienta} ha fallado:"; herramienta = "indice.jl") * "\n" * String(take!(salida))))
     end
 
     # 3. La configuración aplicada (con las herramientas del códice nuevo)
     salida = IOBuffer()
     bien = herramienta_del_libro(destino, "herramientas", "configuracion", "aplicar.jl"; io = salida)
-    println(io, bien ? "3. Configuración aplicada." : "3. ¡Ojo! aplicar.jl ha fallado:\n" * String(take!(salida)))
+    println(io, bien ? ta("3. Configuración aplicada.") : "3. " * ta("¡Ojo! {herramienta} ha fallado:"; herramienta = "aplicar.jl") * "\n" * String(take!(salida)))
 
     if o["git"]
         run(pipeline(`git -C $destino init -q`; stdout = devnull, stderr = devnull))
@@ -224,13 +234,13 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
                 ["-c", "user.name=$(o["autor"])", "-c", "user.email=autor@libro.local"]
         run(pipeline(`git -C $destino $quien commit -q -m $("$(o["titulo"]): libro nuevo (sistema + esqueleto)")`;
                      stdout = devnull, stderr = devnull))
-        println(io, "4. Repositorio de git creado, con un primer commit.")
+        println(io, ta("4. Repositorio de git creado, con un primer commit."))
     end
 
-    println(io, "\nLibro nuevo en $destino. Para empezar (desde esa carpeta):")
-    println(io, "   julia --project=. -e \"using Pkg; Pkg.instantiate()\"     (el entorno de Julia, una vez)")
-    println(io, "   julia herramientas/panel/panel.jl                      (el panel; luego, la página «Configuración»)")
-    println(io, "Más en su LEEME.md.")
+    println(io, "\n", ta("Libro nuevo en {carpeta}. Para empezar (desde esa carpeta):"; carpeta = destino))
+    println(io, "   julia --project=. -e \"using Pkg; Pkg.instantiate()\"     ", ta("(el entorno de Julia, una vez)"))
+    println(io, "   julia herramientas/panel/panel.jl                      ", ta("(el panel; luego, la página «Configuración»)"))
+    println(io, ta("Más en su LEEME.md."))
     return destino
 end
 

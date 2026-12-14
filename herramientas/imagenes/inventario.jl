@@ -212,7 +212,7 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
             registro[ruta]["sin_uso"] = true; sin_uso += 1
         end
     end
-    isempty(borradas) || println(io, "$(length(borradas)) imágenes borradas: fuera del registro")
+    isempty(borradas) || println(io, ta("{n} imágenes borradas: fuera del registro"; n = length(borradas)))
 
     ordenado = Objeto()
     for k in sort(collect(keys(registro)))
@@ -220,8 +220,9 @@ function inventario(raiz = RAIZ_SISTEMA; io = stdout)
     end
     escribir_texto(fichero, json_texto(ordenado; sangria = 1) * "\n")
     revisadas = count(e -> verdadero(get(e, "revisado", nothing)), values(ordenado))
-    println(io, "$(length(usos)) imágenes en uso ($nuevas nuevas en el registro), $sin_uso sin uso, $revisadas revisadas")
-    isempty(externas) || println(io, "externas (enlazadas, no en el registro): ", join(first(first.(externas), 5), ", "))
+    println(io, ta("{n} imágenes en uso ({nuevas} nuevas en el registro), {sin_uso} sin uso, {revisadas} revisadas";
+                   n = length(usos), nuevas = nuevas, sin_uso = sin_uso, revisadas = revisadas))
+    isempty(externas) || println(io, ta("externas (enlazadas, no en el registro): {lista}"; lista = join(first(first.(externas), 5), ", ")))
     return ordenado
 end
 

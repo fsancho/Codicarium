@@ -46,7 +46,7 @@ marcada(p, a) = get(p, a["param"], false) === true
 # Los argumentos de una tarea con unos parámetros (validados): (lista de argumentos, entorno extra)
 function argumentos_de(d, p)
     args, entorno = String[], Pair{String, String}[]
-    falla(a, m) = error(get(a, "error", m))
+    falla(a, m) = error(haskey(a, "error") ? Main.Comun.Idioma.ta_dato(a["error"]) : m)
     for a in d["argumentos"]
         if a isa AbstractString
             push!(args, a); continue
@@ -61,17 +61,17 @@ function argumentos_de(d, p)
         elseif forma == "dinamico"
             lista = a["valor"] == "paginas_todas" ? rel.(paginas_live()) :
                     [x["pagina"] for x in estado()["paginas"] if x["estado"] != "al día"]
-            isempty(lista) && falla(a, "no hay nada que hacer")
+            isempty(lista) && falla(a, ta("no hay nada que hacer"))
             append!(args, lista)
         else                                               # posicional u opcion, con su texto
             v = valor_texto(p, a)
             if isempty(v)
-                get(a, "obligatorio", false) === true && falla(a, "falta «$(a["param"])»")
+                get(a, "obligatorio", false) === true && falla(a, ta("falta «{parametro}»"; parametro = a["param"]))
                 append!(args, get(a, "si_vacio", String[]))
                 continue
             end
             partes = haskey(a, "lista") ? String.(split(v, Regex(a["lista"]); keepempty = false)) : [v]
-            haskey(a, "patron") && !all(x -> occursin(Regex(a["patron"]), x), partes) && falla(a, "valor no válido")
+            haskey(a, "patron") && !all(x -> occursin(Regex(a["patron"]), x), partes) && falla(a, ta("valor no válido"))
             if forma == "posicional"
                 append!(args, partes)
             else

@@ -165,7 +165,12 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
   qué textos de `t('…')` del sistema (los scripts de `md/`, el servidor, el mapa, las herramientas que escriben páginas
   y los `{{t:…}}` del esqueleto) faltan en su catálogo (`md/idiomas/<código>.js`) y cuáles sobran (`--estricto`: sale
   con 1 si falta algo), y con `--fusionar <idioma> <fragmento.json>…` añade traducciones al catálogo (en el orden del
-  código). En el panel, la pieza «Traducciones» (lo mismo, en la página «Estado») y su tarea.
+  código). En el panel, la pieza «Traducciones» (lo mismo, en la página «Estado») y su tarea. Mira tres CONJUNTOS,
+  cada uno con su catálogo: lo que ve el lector (`md/idiomas/`), el panel y las herramientas (`herramientas/idiomas/`:
+  `t()` de las páginas del panel, `ta()`/`tna()`/`ta_luego()` de Julia y los textos de `tareas.json` y `piezas.json`) y
+  el Scriptorium (`biblioteca/idiomas/`, solo en el repositorio del sistema): `--fusionar [autor|scriptorium] <idioma>
+  [--sin-huerfanas] <fragmento.json>…`. Y las instrucciones a los modelos de cada idioma
+  (`herramientas/idiomas/modelos_<código>.toml`, que lee `Comun.instrucciones_modelo`).
 - `importar/`: traer material hecho en LaTeX (`latex.jl`, y `tikz.mjs` para los dibujos TikZ).
 - `tutorial/`: el tutorial para otros autores (`index.html`: hacer un códice con este sistema, con el códice de ejemplo) y
   los «Primeros pasos» de la página «Estado» del panel (`primeros_pasos.jl`: cada paso se marca solo, por lo que ya tiene

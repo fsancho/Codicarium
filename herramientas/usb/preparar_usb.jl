@@ -32,6 +32,8 @@ ordenador de la sala deje ejecutar programas desde un USB (AppLocker, antivirus)
 include(joinpath(@__DIR__, "..", "..", "empaquetar.jl"))
 # lo que se publica (las páginas, con --paginas): la misma selección que publicar.jl
 include(joinpath(@__DIR__, "..", "publicacion", "publicar.jl"))
+# (los mensajes, en el idioma del autor: ta de Comun, que ha cargado publicar.jl)
+using Main.Comun: ta
 
 # El procesador objetivo de las versiones oficiales de Julia para x86-64 (código para varias generaciones de procesador:
 # el compilado sirve en cualquier PC y aprovecha los modernos)
@@ -43,7 +45,7 @@ function paginas()
     excluir = vcat(Main.Publicar.EXCLUIR_SIEMPRE, String[string(x) for x in dato(c, "web", "excluir", String[])])
     ficheros = [String(f) for f in split(Main.Publicar.git(RAIZ, "ls-files", "-z"), '\0') if !isempty(f)]
     lista = [f for f in ficheros if !Main.Comun.casa_algun_comodin(f, excluir) && isfile(joinpath(RAIZ, f))]
-    any(f -> basename(f) == "llm.toml", lista) && error("se iba a copiar un llm.toml (con la clave): no se sigue")
+    any(f -> basename(f) == "llm.toml", lista) && error(ta("se iba a copiar un llm.toml (con la clave): no se sigue"))
     return lista
 end
 
@@ -51,21 +53,21 @@ tamano(d) = sum((filesize(joinpath(r, f)) for (r, _, fs) in walkdir(d) for f in 
 mb(b) = string(round(b / 2^20; digits = 0)) |> x -> replace(x, ".0" => "") * " MB"
 
 function preparar_usb(destino; con_paginas = false)
-    Sys.iswindows() || error("de momento solo para Windows (el lanzador es un .bat)")
+    Sys.iswindows() || error(ta("de momento solo para Windows (el lanzador es un .bat)"))
     destino = abspath(destino)
-    (isdir(destino) && !isempty(readdir(destino))) && error("$destino no está vacía: elige una carpeta nueva")
-    ispath(destino) && !isdir(destino) && error("$destino existe y no es una carpeta")
-    occursin(r"nextcloud"i, destino) && @warn "La carpeta está dentro de Nextcloud: se subirán varios gigas"
+    (isdir(destino) && !isempty(readdir(destino))) && error(ta("{carpeta} no está vacía: elige una carpeta nueva"; carpeta = destino))
+    ispath(destino) && !isdir(destino) && error(ta("{carpeta} existe y no es una carpeta"; carpeta = destino))
+    occursin(r"nextcloud"i, destino) && @warn ta("La carpeta está dentro de Nextcloud: se subirán varios gigas")
     mkpath(destino)
     t0 = time()
 
     # 1. El paquete de prácticas (y los servidores acompañantes)
-    println("[1/5] El paquete de prácticas…")
+    println("[1/5] ", ta("El paquete de prácticas…"))
     preparar_carpeta(destino)
 
     # 2. Las páginas (opcional): sin pisar lo del paquete (que es lo mismo)
     if con_paginas
-        println("[2/5] Las páginas del códice…")
+        println("[2/5] ", ta("Las páginas del códice…"))
         n = 0
         for f in paginas()
             d = joinpath(destino, f)
@@ -74,20 +76,20 @@ function preparar_usb(destino; con_paginas = false)
             cp(joinpath(RAIZ, f), d)
             n += 1
         end
-        println("      $n ficheros")
+        println("      ", ta("{n} ficheros"; n = n))
     else
-        println("[2/5] Sin las páginas (arrancar.bat abrirá la web del códice: $(isempty(WEB_CURSO) ? "¡libro.toml no tiene [web] url!" : WEB_CURSO))")
-        isempty(WEB_CURSO) && @warn "Sin --paginas y sin [web] url en libro.toml, el USB no sabrá qué abrir: usa --paginas"
+        println("[2/5] ", ta("Sin las páginas (arrancar.bat abrirá la web del códice: {web})"; web = isempty(WEB_CURSO) ? ta("¡libro.toml no tiene [web] url!") : WEB_CURSO))
+        isempty(WEB_CURSO) && @warn ta("Sin --paginas y sin [web] url en libro.toml, el USB no sabrá qué abrir: usa --paginas")
     end
 
     # 3. Julia portable: una copia de este Julia (la misma versión de los Manifest)
     instalacion = dirname(Sys.BINDIR)
-    println("[3/5] Julia $(VERSION) portable (copia de $instalacion)…")
+    println("[3/5] ", ta("Julia {version} portable (copia de {carpeta})…"; version = VERSION, carpeta = instalacion))
     cp(instalacion, joinpath(destino, "julia-portable"))
     julia_usb = joinpath(destino, "julia-portable", "bin", "julia.exe")
 
     # 4. Los paquetes de cada entorno, en depot/ y precompilados para un procesador genérico
-    println("[4/5] Los paquetes, instalados y precompilados para cualquier procesador (unos minutos; necesita internet)…")
+    println("[4/5] ", ta("Los paquetes, instalados y precompilados para cualquier procesador (unos minutos; necesita internet)…"))
     entorno = merge(Dict{String, String}(ENV), Dict("JULIA_DEPOT_PATH" => joinpath(destino, "depot") * ";",
                                                     "JULIA_CPU_TARGET" => CPU_GENERICO))
     foreach(k -> delete!(entorno, k), ("JULIA_PROJECT", "JULIA_LOAD_PATH"))
@@ -100,13 +102,13 @@ function preparar_usb(destino; con_paginas = false)
         end
     end
     for p in proyectos
-        println("      ", relpath(p, destino) == "." ? "(el códice)" : relpath(p, destino))
+        println("      ", relpath(p, destino) == "." ? ta("(el códice)") : relpath(p, destino))
         run(Cmd(`$julia_usb --startup-file=no --project=$p -e "import Pkg; Pkg.instantiate(); Pkg.precompile()"`;
                 env = entorno))
     end
 
     # 5. Los lanzadores y el LEEME del USB
-    println("[5/5] Lanzadores…")
+    println("[5/5] ", ta("Lanzadores…"))
     variables = """
         set "JULIA_DEPOT_PATH=%~dp0depot;"
         set "JULIA_CPU_TARGET=$CPU_GENERICO"
@@ -150,9 +152,10 @@ function preparar_usb(destino; con_paginas = false)
         """)
 
     total = tamano(destino)
-    println("\n✓ Listo en $destino: $(mb(total)) (julia-portable/ $(mb(tamano(joinpath(destino, "julia-portable")))), depot/ ",
-            "$(mb(tamano(joinpath(destino, "depot"))))), en $(round(Int, (time() - t0) / 60)) min.")
-    println("  Cópialo entero a un USB (mejor USB 3) y arranca con arrancar.bat.")
+    println("\n", ta("✓ Listo en {carpeta}: {total} (julia-portable/ {julia}, depot/ {depot}), en {min} min."; carpeta = destino, total = mb(total),
+                     julia = mb(tamano(joinpath(destino, "julia-portable"))), depot = mb(tamano(joinpath(destino, "depot"))),
+                     min = round(Int, (time() - t0) / 60)))
+    println("  ", ta("Cópialo entero a un USB (mejor USB 3) y arranca con arrancar.bat."))
 end
 
 if abspath(PROGRAM_FILE) == abspath(@__FILE__)

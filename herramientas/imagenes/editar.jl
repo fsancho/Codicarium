@@ -27,9 +27,9 @@ Base.showerror(io::IO, e::ErrorImagen) = print(io, e.mensaje)
 function editar(raiz, ruta, cambios)
     fichero = joinpath(raiz, "img", "creditos.json")
     registro = leer_json(fichero)
-    haskey(registro, ruta) || throw(ErrorImagen("imagen no registrada: $ruta"))
+    haskey(registro, ruta) || throw(ErrorImagen(ta("imagen no registrada: {ruta}"; ruta = ruta)))
     for (k, v) in cambios
-        k in EDITABLES || throw(ErrorImagen("campo no editable: $k"))
+        k in EDITABLES || throw(ErrorImagen(ta("campo no editable: {campo}"; campo = k)))
         registro[ruta][k] = k == "revisado" ? v === true : texto_python(v)
     end
     escribir_texto(fichero * ".tmp", json_texto(registro; sangria = 1) * "\n")

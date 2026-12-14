@@ -1,0 +1,99 @@
+<meta charset="utf-8" lang="{{idioma}}"><script src="../md/tema.js" markdeep="2"></script><plaintext>
+# Start here
+
+In this book the algorithms are programmed in **Julia**. The chapter pages include code blocks that you can **run and modify right on the page** (the **▶ Run** button), and the exercise package contains the book's libraries and the example files to work with them on your computer. Both need the same things: **Julia** and the **exercise package**. This page explains how to set everything up; do it on the first day, because the first installation takes a while.
+
+<div class="pasos"><a class="paso" href="#step_1_install_julia"><span class="paso-num">1</span><span class="paso-tit">Install Julia</span></a><a class="paso" href="#step_2_download_the_exercise_package"><span class="paso-num">2</span><span class="paso-tit">Download the package</span></a><a class="paso" href="#step_3_start_the_codex_server"><span class="paso-num">3</span><span class="paso-tit">Start the server</span></a><a class="paso" href="#step_4_run_the_code_in_the_chapters"><span class="paso-num">4</span><span class="paso-tit">Run the chapters</span></a><a class="paso" href="#step_5_work_with_the_examples_in_vs_code"><span class="paso-num">5</span><span class="paso-tit">Work in VS Code</span></a></div>
+
+!!!note: What you are going to install
+   1. **Julia**, the language (with `juliaup`, which keeps it up to date).
+   2. The **exercise package**: a `{{clave}}` folder with the book's libraries, the examples, the data and the server that runs the blocks on the pages.
+   3. **VS Code** with the Julia extension, the editor you will use to work with the examples (recommended).
+
+## Step 1: install Julia
+
+Install Julia with **`juliaup`**, the official installer, which lets you update it and keep several versions:
+
+* **Windows**: in a terminal (for example, PowerShell), run
+  ```none
+  winget install julia -s msstore
+  ```
+  or install it from the [Microsoft Store](https://apps.microsoft.com/detail/9NJNWW8PVKMN) (search for "Julia").
+* **macOS and Linux**: in a terminal, run
+  ```none
+  curl -fsSL https://install.julialang.org | sh
+  ```
+
+Close the terminal, open a new one and check that it works with `julia --version` (the exercise scripts need at least version $1.10$).
+
+## Step 2: download the exercise package
+
+**[Download the exercise package](../descargas/{{clave}}-practicas.zip)** and unzip it wherever you want to work (for example, in your Documents). You will get a `{{clave}}` folder with:
+
+* `arrancar.bat` and `arrancar.sh`: they start the codex server (step 3);
+* `LEEME.txt`: a summary of this page;
+* `Project.toml` and `Manifest.toml`: the book's environment, the Julia packages it uses;
+* `{{librerias}}/`: the book's libraries;
+* `{{practicas}}/`: the exercise scripts for each chapter, with their data;
+* `Julia/Servidor/`: the codex server;
+* `mis_practicas/`: for your own work.
+
+!!!att: Your work goes in `mis_practicas`
+   New versions of the package will come out over time (with fixes and new examples), and updating means replacing the whole folder. Keep your files in `mis_practicas`, which is not included in the updates, and do not modify the ones in `Julia` (if you want to change an example, copy it to `mis_practicas` first).
+
+## Step 3: start the codex server
+
+* **Windows**: double-click `arrancar.bat`, inside the `{{clave}}` folder.
+* **macOS and Linux**: in a terminal, inside the `{{clave}}` folder, run `sh arrancar.sh`.
+
+A window opens in which the server reports what it is doing (checking and installing packages, starting Julia…) and, when it is done, it opens the book's website in the browser.
+
+**The first time**, it installs all the Julia packages the book uses: it needs an internet connection and may take **several minutes** (this is normal, and it only happens once). After that, starting takes less than a minute.
+
+Leave that window open while you work with the pages; to stop the server, close it or press `Ctrl+C` in it.
+
+## Step 4: run the code in the chapters
+
+Open any chapter and look for the code blocks labelled **▶ live** in their title. Below them you have the buttons:
+
+* **▶ Run**: runs the block on your computer and shows the output, the final value and the figures below it. If the block uses things defined in earlier blocks, those are run first (as in a notebook). While it works, the button turns into **■ Stop**.
+* **✎ Edit**: to change the code and run it again (`Ctrl+Enter`).
+* **↺ Restart**: starts the page's Julia session from scratch.
+
+**The first time**, the browser may ask whether you allow the page to **access devices on your local network**: accept, since that is what lets the page talk to the server on your computer. Without the server running, the pages show the saved results of each block, but you cannot modify them.
+
+More details (and what to do if something goes wrong) in [Running the code on the pages](Servidor/index.en.html).
+
+## Step 5: work with the examples in VS Code
+
+The exercise scripts for each chapter (in `{{practicas}}/`, one folder per chapter) are meant to be worked through **cell by cell** in VS Code:
+
+1. Install [VS Code](https://code.visualstudio.com/) and, inside it, the **Julia** extension (in the extensions panel, search for "Julia": it is the first one).
+2. Open the whole `{{clave}}` folder: **File → Open Folder**. That way VS Code uses the book's environment (the bottom bar shows `Julia env: {{clave}}`).
+3. Open an exercise script. Cells start with `##`: put the cursor in one and press `Shift+Enter` to run it (figures appear in a separate panel). Each file starts with a "HOW TO USE IT IN VS CODE" header.
+
+From your own files in `mis_practicas`, the book's libraries are loaded with their relative path:
+
+```julia
+include("../{{librerias}}/Name.jl")     # (the name of the library you want to use)
+```
+
+<a id="actualizar"></a>
+
+## Keep the exercise scripts up to date
+
+When there is a new package, the pages will let you know (bottom right) while you use the server. To update:
+
+1. Stop the server (close its window).
+2. Download the [new package](../descargas/{{clave}}-practicas.zip) and unzip it.
+3. Copy your `mis_practicas` folder into the new `{{clave}}` folder (or, the other way round, replace everything in your `{{clave}}` folder **except** `mis_practicas` with what the new package contains).
+4. Start the server again. If the package brings new Julia packages, it will install them (again, only that once).
+
+## Common problems
+
+* **"julia" is not recognized as a command**: Julia is not installed, or the terminal was opened before installing it. Close all terminals (and `arrancar.bat`) and try again; if it still fails, reinstall Julia (step 1).
+* **The first start takes a long time**: it is downloading and installing packages. On a slow connection it can take more than ten minutes. Do not close the window.
+* **The server says port 8100 is in use**: no problem; it uses the next free one (up to 8119) and the pages find it on their own. If you already had the codex server open (perhaps in another window), it recognizes it and uses that one.
+* **The server says all ports from 8100 to 8119 are in use**: other programs are using them, or Windows reserves them. The window explains how to check; tell your teacher.
+* **The blocks ask you to start the server, even though it is running**: reload the page. If nothing changes, check that you accepted the browser's local network permission (in Chrome, in the icon to the left of the page address).
+* **A block takes too long**: press its **■ Stop** button (or wait: it is cut off automatically after $60$ seconds). Julia restarts and the page's session starts from scratch.

@@ -66,7 +66,7 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     if numerado != temario
         portada = replace(portada, temario => numerado; count = 1)
         write(f_portada, portada)                            # (como Python: newline='' con el texto ya sin \r)
-        println(io, "Portada: capítulos renumerados (1 a $contador)")
+        println(io, ta("Portada: capítulos renumerados (1 a {n})"; n = contador))
         temario = numerado
     end
     bloques_portada, unidades_portada = String[], Any[]
@@ -91,25 +91,25 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     nuevas_unidades = Any[]
     for (orden, (pagina, num, tit, bloque)) in enumerate(unidades_portada)
         if !ispath(joinpath(temas, pagina))
-            push!(errores, "la portada enlaza una página que no existe: Temas/$pagina")
+            push!(errores, ta("la portada enlaza una página que no existe: Temas/{pagina}"; pagina = pagina))
             continue
         end
         u = get(por_pagina, pagina, nothing)
         if u === nothing
             nuevo_id = slug(split(splitext(replace(pagina, "/index.html" => ""))[1], '/')[end])
             u = objeto("id" => nuevo_id, "titulo" => tit, "pagina" => pagina)
-            push!(avisos, "unidad NUEVA «$tit» (id $nuevo_id): todavía no tiene conceptos")
+            push!(avisos, ta("unidad NUEVA «{titulo}» (id {id}): todavía no tiene conceptos"; titulo = tit, id = nuevo_id))
         elseif u["numero"] != num || u["bloque"] != id_de_bloque[bloque]
-            push!(avisos, "unidad renumerada: $(u["titulo"]) $(u["numero"]) → $num")
+            push!(avisos, ta("unidad renumerada: {titulo} {antes} → {ahora}"; titulo = u["titulo"], antes = u["numero"], ahora = num))
         end
         # (el título, el del índice: si el capítulo se ha retitulado, la unidad lo sigue)
-        u["titulo"] == tit || push!(avisos, "unidad retitulada: «$(u["titulo"])» → «$tit»")
+        u["titulo"] == tit || push!(avisos, ta("unidad retitulada: «{antes}» → «{ahora}»"; antes = u["titulo"], ahora = tit))
         push!(nuevas_unidades, objeto("id" => u["id"], "titulo" => tit, "bloque" => id_de_bloque[bloque], "numero" => num,
                                       "orden" => orden - 1, "pagina" => pagina))
     end
     paginas_nuevas = Set(u["pagina"] for u in nuevas_unidades)
     for p in setdiff(Set(keys(por_pagina)), paginas_nuevas)
-        push!(errores, "la unidad $(por_pagina[p]["id"]) ($p) ya no está en la portada: quita o mueve sus conceptos")
+        push!(errores, ta("la unidad {id} ({pagina}) ya no está en la portada: quita o mueve sus conceptos"; id = por_pagina[p]["id"], pagina = p))
     end
     datos["bloques"], datos["unidades"] = nuevos_bloques, nuevas_unidades
     unidad = Dict(u["id"] => u for u in nuevas_unidades)
@@ -121,12 +121,12 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
         # (un códice sin capítulos todavía, p. ej. recién creado con --sin-ejemplos: no hay páginas que abrir en Chrome;
         # anclas.mjs sin páginas no arranca, así que se deja el registro de anclas vacío y comprobado AHORA: su fecha es la
         # de la comprobación, y si no se renueva el panel lo vería siempre desfasado ante la portada)
-        println(io, "Sin capítulos: no hay anclas que leer.")
+        println(io, ta("Sin capítulos: no hay anclas que leer."))
         isfile(cache) ? touch(cache) : escribir_texto(cache, json_texto(Objeto(); sangria = 1) * "\n")
     elseif anclas_chrome
-        println(io, "Leyendo las anclas de los temas en Chrome...")
+        println(io, ta("Leyendo las anclas de los temas en Chrome..."))
         p = run(Cmd(`node $(joinpath(raiz, "herramientas", "mapa", "anclas.mjs")) $temas $cache $([u["pagina"] for u in nuevas_unidades])`; ignorestatus = true))
-        p.exitcode == 0 || (println(stderr, "No se han podido leer las anclas (¿falta Node o Chrome?). Prueba con --sin-anclas."); return nothing)
+        p.exitcode == 0 || (println(stderr, ta("No se han podido leer las anclas (¿falta Node o Chrome?). Prueba con --sin-anclas.")); return nothing)
     end
     anclas = isfile(cache) ? leer_json(cache) : Objeto()
     function resolver(lugar, quien)
@@ -137,7 +137,7 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
         end
         pagina = unidad[lugar["unidad"]]["pagina"]
         lista = get(anclas, pagina, nothing)
-        lista === nothing && (push!(avisos, "sin anclas de $pagina (ejecuta sin --sin-anclas)"); return)
+        lista === nothing && (push!(avisos, ta("sin anclas de {pagina} (ejecuta sin --sin-anclas)"; pagina = pagina)); return)
         for h in lista
             if h["texto"] == seccion || norm(h["texto"]) == norm(seccion)
                 lugar["ancla"] = h["ancla"]
@@ -147,25 +147,25 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
         parecido = el_mas_parecido(norm(seccion), [norm(h["texto"]) for h in lista], 0.8)
         if parecido !== nothing
             h = lista[findfirst(h -> norm(h["texto"]) == parecido, lista)]
-            push!(avisos, "sección renombrada ($quien): «$seccion» → «$(h["texto"])»")
+            push!(avisos, ta("sección renombrada ({concepto}): «{antes}» → «{ahora}»"; concepto = quien, antes = seccion, ahora = h["texto"]))
             lugar["seccion"], lugar["ancla"] = h["texto"], h["ancla"]
             return
         end
-        push!(avisos, "sección no encontrada ($quien): «$seccion» en $pagina")
+        push!(avisos, ta("sección no encontrada ({concepto}): «{seccion}» en {pagina}"; concepto = quien, seccion = seccion, pagina = pagina))
         lugar["ancla"] = nothing
     end
     conceptos = datos["conceptos"]
     por_id = Dict{String, Any}()
     for c in conceptos
-        haskey(por_id, c["id"]) && push!(errores, "id repetido: $(c["id"])")
+        haskey(por_id, c["id"]) && push!(errores, ta("id repetido: {id}"; id = c["id"]))
         por_id[c["id"]] = c
-        haskey(unidad, c["unidad"]) || push!(errores, "$(c["id"]): unidad desconocida «$(c["unidad"])»")
+        haskey(unidad, c["unidad"]) || push!(errores, ta("{id}: unidad desconocida «{unidad}»"; id = c["id"], unidad = c["unidad"]))
     end
     for c in conceptos
         c["definido_en"]["unidad"] = c["unidad"]
         resolver(c["definido_en"], c["id"])
         for l in get(c, "aparece_en", [])
-            haskey(unidad, l["unidad"]) || push!(errores, "$(c["id"]): aparece en una unidad desconocida «$(l["unidad"])»")
+            haskey(unidad, l["unidad"]) || push!(errores, ta("{id}: aparece en una unidad desconocida «{unidad}»"; id = c["id"], unidad = l["unidad"]))
             resolver(l, c["id"])
         end
         c["aparece_en"] = sort(collect(get(c, "aparece_en", [])); by = l -> get(orden_unidad, l["unidad"], 999))
@@ -176,12 +176,13 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
         vistos = Set{String}()
         for r in get(c, "requisitos", [])
             if !haskey(por_id, r["id"])
-                push!(errores, "$(c["id"]): requisito inexistente $(r["id"])")
+                push!(errores, ta("{id}: requisito inexistente {requisito}"; id = c["id"], requisito = r["id"]))
             elseif r["id"] == c["id"] || r["id"] in vistos
-                push!(errores, "$(c["id"]): requisito repetido o a sí mismo: $(r["id"])")
+                push!(errores, ta("{id}: requisito repetido o a sí mismo: {requisito}"; id = c["id"], requisito = r["id"]))
             end
             get(r, "fuerza", nothing) in ("necesario", "recomendable") ||
-                push!(errores, "$(c["id"]) ← $(r["id"]): fuerza «$(texto_python(get(r, "fuerza", nothing)))» (necesario | recomendable)")
+                push!(errores, ta("{id} ← {requisito}: fuerza «{fuerza}» (necesario | recomendable)"; id = c["id"], requisito = r["id"],
+                                   fuerza = texto_python(get(r, "fuerza", nothing))))
             push!(vistos, r["id"])
         end
     end
@@ -203,7 +204,7 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     for v in unique(first.(req))
         haskey(color, v) || dfs(v, String[])
     end
-    foreach(ciclo -> push!(errores, "ciclo: " * join(ciclo, " ← ")), ciclos)
+    foreach(ciclo -> push!(errores, ta("ciclo: {ciclo}"; ciclo = join(ciclo, " ← "))), ciclos)
     # Dependencias hacia delante: solo en una sección que avise con !!!avanzado
     fuentes = Dict{String, Vector{String}}()
     function seccion_avisa(c)
@@ -225,12 +226,12 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     for c in conceptos, r in get(c, "requisitos", [])
         if haskey(por_id, r["id"]) && haskey(unidad, c["unidad"]) && orden_unidad[por_id[r["id"]]["unidad"]] > orden_unidad[c["unidad"]]
             push!(adelante, (c["id"], r["id"]))
-            seccion_avisa(c) || push!(avisos, "hacia delante SIN !!!avanzado en su sección: $(c["id"]) ← $(r["id"]) " *
-                                              "(¿es un anticipo? entonces no es requisito: pásalo a aparece_en con rol \"se anticipa\")")
+            seccion_avisa(c) || push!(avisos, ta("hacia delante SIN !!!avanzado en su sección: {id} ← {requisito} (¿es un anticipo? entonces no es requisito: pásalo a aparece_en con rol \"se anticipa\")";
+                                                 id = c["id"], requisito = r["id"]))
         end
     end
     for u in nuevas_unidades
-        any(c -> c["unidad"] == u["id"], conceptos) || push!(avisos, "unidad sin conceptos: $(u["titulo"])")
+        any(c -> c["unidad"] == u["id"], conceptos) || push!(avisos, ta("unidad sin conceptos: {titulo}"; titulo = u["titulo"]))
     end
 
     # ── 4. Escritura (como actualizar_mapa.py: en modo texto, con CRLF en Windows; el .json sin salto final) ──
@@ -242,7 +243,9 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
                    "window.MAPA_DATOS = " * json_texto(datos) * ";\n"; fin = FIN_TEXTO_PYTHON)
     n_req = sum(length(get(c, "requisitos", [])) for c in conceptos; init = 0)
     n_apa = sum(length(get(c, "aparece_en", [])) for c in conceptos; init = 0)
-    println(io, "\n$(length(conceptos)) conceptos en $(length(nuevas_unidades)) unidades, $n_req requisitos, $n_apa apariciones, $(length(adelante)) hacia delante")
+    println(io, "\n", ta("{n} conceptos en {unidades} unidades, {requisitos} requisitos, {apariciones} apariciones, {adelante} hacia delante";
+                         n = length(conceptos), unidades = length(nuevas_unidades), requisitos = n_req, apariciones = n_apa,
+                         adelante = length(adelante)))
     for u in nuevas_unidades
         println(io, "  ", lpad(u["numero"], 4), " ", rpad(u["titulo"], 38), " ", lpad(string(count(c -> c["unidad"] == u["id"], conceptos)), 3))
     end
@@ -254,24 +257,24 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
         vistos_it = Set{Any}()
         for it in get(catalogo, "itinerarios", [])
             nombre = get(it, "id", "?")
-            nombre in vistos_it && push!(errores, "itinerario repetido en el catálogo: $nombre")
+            nombre in vistos_it && push!(errores, ta("itinerario repetido en el catálogo: {id}"; id = nombre))
             push!(vistos_it, nombre)
             if !verdadero(get(it, "titulo", nothing)) || !startswith(get(it, "enlace", ""), "o=")
-                push!(errores, "itinerario $nombre: le falta el título o el enlace (o=…)")
+                push!(errores, ta("itinerario {id}: le falta el título o el enlace (o=…)"; id = nombre))
                 continue
             end
             for parte in split(it["enlace"], '&')
                 clave_parte, valor = occursin('=', parte) ? split(parte, '='; limit = 2) : (parte, "")
                 clave_parte in ("o", "c", "s") || continue
                 for cid in filter(!isempty, split(valor, ','))
-                    cid in ids_conceptos || push!(errores, "itinerario $nombre: el concepto «$cid» no existe en el mapa")
+                    cid in ids_conceptos || push!(errores, ta("itinerario {id}: el concepto «{concepto}» no existe en el mapa"; id = nombre, concepto = cid))
                 end
             end
         end
         escribir_texto(replace(f_cat, ".json" => ".js"),
                        "// Generado a partir de itinerarios.json por herramientas/mapa/actualizar_mapa.jl: no editar a mano.\n" *
                        "window.MAPA_ITINERARIOS = " * json_texto(get(catalogo, "itinerarios", [])) * ";\n")
-        println(io, "Catálogo: $(length(get(catalogo, "itinerarios", []))) itinerarios propuestos")
+        println(io, ta("Catálogo: {n} itinerarios propuestos"; n = length(get(catalogo, "itinerarios", []))))
     end
     # El texto de los capítulos por secciones (para montar cursos a partir de itinerarios: Mapa/curso.html)
     println(io)
@@ -283,10 +286,10 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
         corregir_cursos(raiz, secciones_antes, leer_json(f_secciones), nuevas_unidades, avisos; io)
     catch err
         println(io, sprint(showerror, err))
-        push!(errores, "secciones.jl ha fallado (arriba, el motivo)")
+        push!(errores, ta("secciones.jl ha fallado (arriba, el motivo)"))
     end
-    println(io, "\nAVISOS ($(length(avisos)))"); foreach(a -> println(io, "  - ", a), avisos)
-    println(io, "\nERRORES ($(length(errores)))"); foreach(e -> println(io, "  - ", e), errores)
+    println(io, "\n", ta("AVISOS ({n})"; n = length(avisos))); foreach(a -> println(io, "  - ", a), avisos)
+    println(io, "\n", ta("ERRORES ({n})"; n = length(errores))); foreach(e -> println(io, "  - ", e), errores)
     return errores
 end
 
@@ -334,11 +337,11 @@ function corregir_cursos(raiz, antes, ahora, unidades, avisos; io = stdout)
                 end
                 if nueva !== nothing
                     anclas[i] = nueva["ancla"]; cambiado = true
-                    push!(avisos, "curso $c: quitaba «$titulo» ($u), que ahora es «$(nueva["titulo"])»: su «sin» se ha corregido " *
-                                  "(actualiza los cursos)")
+                    push!(avisos, ta("curso {curso}: quitaba «{antes}» ({unidad}), que ahora es «{ahora}»: su «sin» se ha corregido (actualiza los cursos)";
+                                     curso = c, antes = titulo, unidad = u, ahora = nueva["titulo"]))
                 else
-                    push!(avisos, "curso $c: quita «$(something(titulo, replace(ancla_comparable(a), '_' => ' ')))» ($u), que ya no existe: revisa lo que quita en la " *
-                                  "página «Cursos» del panel")
+                    push!(avisos, ta("curso {curso}: quita «{seccion}» ({unidad}), que ya no existe: revisa lo que quita en la página «Cursos» del panel";
+                                     curso = c, seccion = something(titulo, replace(ancla_comparable(a), '_' => ' ')), unidad = u))
                 end
             end
         end
@@ -347,7 +350,7 @@ function corregir_cursos(raiz, antes, ahora, unidades, avisos; io = stdout)
         tmp = f * ".tmp"
         write(tmp, replace(json_texto(curso; sangria = 1) * "\n", "\n" => nl))
         reemplazar_fichero(tmp, f)
-        println(io, "Cursos/$c/curso.json: corregidas las anclas de las secciones que quita")
+        println(io, ta("Cursos/{curso}/curso.json: corregidas las anclas de las secciones que quita"; curso = c))
     end
 end
 

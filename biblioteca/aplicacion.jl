@@ -22,6 +22,11 @@ import TOML
 
 const FICHERO_VERSION = joinpath("biblioteca", "version_descargada.txt")
 
+# (los mensajes, en el idioma del autor: el `ta` de Comun, que biblioteca.jl carga DESPUÉS de `preparar`; hasta
+#  entonces —la primera vez, al convertir el zip en un clon—, en español, con sus huecos rellenos)
+ta(texto::AbstractString; datos...) = isdefined(Main, :Comun) ? Base.invokelatest(Main.Comun.ta, texto; datos...) :
+    foldl((s, (k, v)) -> replace(s, "{$k}" => string(v)), pairs(datos); init = String(texto))
+
 function git(raiz, args...; salida = false)
     b = IOBuffer()
     p = run(pipeline(Cmd(`git -C $raiz $(collect(args))`; ignorestatus = true); stdout = b, stderr = salida ? b : devnull))
@@ -52,7 +57,7 @@ Devuelve :ya (ya lo era), :clon (convertida en clon de GitHub), :local (sin cone
 function preparar(raiz; io = stdout)
     isdir(joinpath(raiz, ".git")) && return :ya
     Sys.which("git") === nothing && return :sin_git
-    println(io, "Preparando la aplicación la primera vez (se descargó en un zip: se registra su versión con git)…")
+    println(io, ta("Preparando la aplicación la primera vez (se descargó en un zip: se registra su versión con git)…"))
     git(raiz, "init", "-q")
     git(raiz, "symbolic-ref", "HEAD", "refs/heads/main")
     url = repositorio(raiz)
@@ -76,11 +81,11 @@ function preparar(raiz; io = stdout)
         git(raiz, "add", "-A")
         git(raiz, IDENTIDAD..., "commit", "-q", "-m", "La aplicación tal como se descargó" *
             (commit === nothing ? "" : " (versión $(commit[1:7]))"))
-        println(io, "  (sin conexión con GitHub: se guarda como está; «Poner al día la aplicación» la enlazará después)")
+        println(io, ta("  (sin conexión con GitHub: se guarda como está; «Poner al día la aplicación» la enlazará después)"))
         return :local
     end
     ok, cambios = git(raiz, "status", "--porcelain", "--untracked-files=no")
-    println(io, "  Hecho" * (ok && !isempty(cambios) ? " (hay ficheros distintos de los de esa versión: se respetan)" : "") * ".")
+    println(io, ok && !isempty(cambios) ? ta("  Hecho (hay ficheros distintos de los de esa versión: se respetan).") : ta("  Hecho."))
     return :clon
 end
 
@@ -119,17 +124,17 @@ Trae la versión nueva de la aplicación, solo si no se pierde nada. Un ErrorExc
 """
 function poner_al_dia(raiz)
     e = estado(raiz)
-    get(e, "sin_conexion", false) && error("No hay conexión con GitHub: inténtalo más tarde.")
-    (get(e, "sin_git", false) || get(e, "sin_remoto", false)) && error("Esta aplicación no sabe de dónde ponerse al día.")
+    get(e, "sin_conexion", false) && error(ta("No hay conexión con GitHub: inténtalo más tarde."))
+    (get(e, "sin_git", false) || get(e, "sin_remoto", false)) && error(ta("Esta aplicación no sabe de dónde ponerse al día."))
     e["al_dia"] && return Dict("ok" => true, "ya" => true, "commit" => e["commit"])
-    e["cambios"] > 0 && error("Has cambiado $(e["cambios"]) fichero(s) de la propia aplicación: no se pone al día para no " *
-                              "perderlos. (Si es el repositorio de desarrollo del sistema, hazlo con git.)")
-    e["propios"] > 0 && error("Esta copia de la aplicación tiene $(e["propios"]) cambio(s) guardado(s) que no están en " *
-                              "GitHub: no se pone al día sola. (Si es el repositorio de desarrollo del sistema, hazlo con git.)")
+    e["cambios"] > 0 && error(ta("Has cambiado {n} fichero(s) de la propia aplicación: no se pone al día para no perderlos. (Si es el repositorio de desarrollo del sistema, hazlo con git.)";
+                                 n = e["cambios"]))
+    e["propios"] > 0 && error(ta("Esta copia de la aplicación tiene {n} cambio(s) guardado(s) que no están en GitHub: no se pone al día sola. (Si es el repositorio de desarrollo del sistema, hazlo con git.)";
+                                 n = e["propios"]))
     ok, msg = e["por_traer"] < 0 ?
         git(raiz, "reset", "-q", "--keep", "origin/main"; salida = true) :      # (la guardada sin conexión, sin cambios)
         git(raiz, "merge", "-q", "--ff-only", "origin/main"; salida = true)
-    ok || error("No se pudo poner al día: $msg")
+    ok || error(ta("No se pudo poner al día: {error}"; error = msg))
     git(raiz, "branch", "-q", "--set-upstream-to=origin/main", "main")
     return Dict("ok" => true, "commit" => git(raiz, "rev-parse", "--short", "HEAD")[2], "antes" => e["commit"])
 end

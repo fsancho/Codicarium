@@ -18,7 +18,7 @@ using Main.Comun
 struct FueraDelLibro <: Exception
     ruta::String
 end
-Base.showerror(io::IO, e::FueraDelLibro) = print(io, "fuera del libro: ", e.ruta)
+Base.showerror(io::IO, e::FueraDelLibro) = print(io, ta("fuera del libro: {ruta}"; ruta = e.ruta))
 
 function dentro(raiz, ruta)
     r = normpath(joinpath(raiz, ruta))
@@ -57,12 +57,13 @@ function copiar(raiz, pares; io = stdout)
                     end
                 end
             end
-            println(io, cambios > 0 ? "✓ $original/ → $copia/ ($cambios ficheros cambiados)" : "= $copia/ (ya era igual)")
+            println(io, cambios > 0 ? "✓ $original/ → $copia/ (" * ta("{n} ficheros cambiados"; n = cambios) * ")" :
+                                      "= $copia/ (" * ta("ya era igual") * ")")
             total += cambios
             continue
         end
         if igual(a, b)
-            println(io, "= $copia (ya era igual)")
+            println(io, "= $copia (" * ta("ya era igual") * ")")
             continue
         end
         mkpath(dirname(b))

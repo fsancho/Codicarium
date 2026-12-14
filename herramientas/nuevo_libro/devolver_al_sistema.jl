@@ -31,12 +31,12 @@ using Main.SistemaLibro
 using TOML
 
 const TIPOS = ["traer", "igual", "conflicto", "del_sistema", "ya_no", "nuevos"]
-const QUE = Dict("traer" => "Cambiados en el códice (no en el sistema): se traen",
-                 "conflicto" => "CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión del códice " *
-                                "queda al lado, como <fichero>.del-libro",
-                 "del_sistema" => "Cambiados en el sistema (no en el códice): nada que traer (los lleva actualizar_sistema.jl)",
-                 "ya_no" => "Cambiados en el códice, pero ya no son del sistema: no se traen",
-                 "nuevos" => "Nuevos en el códice dentro de las carpetas del sistema: no se traen solos (si son del sistema, a mano)")
+# (en el idioma del autor al contarlo: ta_luego aquí, ta_dato al escribirlo)
+const QUE = Dict("traer" => ta_luego("Cambiados en el códice (no en el sistema): se traen"),
+                 "conflicto" => ta_luego("CONFLICTOS (cambiados en los dos, o sin registro): NO se sobrescriben; la versión del códice queda al lado, como <fichero>.del-libro"),
+                 "del_sistema" => ta_luego("Cambiados en el sistema (no en el códice): nada que traer (los lleva actualizar_sistema.jl)"),
+                 "ya_no" => ta_luego("Cambiados en el códice, pero ya no son del sistema: no se traen"),
+                 "nuevos" => ta_luego("Nuevos en el códice dentro de las carpetas del sistema: no se traen solos (si son del sistema, a mano)"))
 
 """
     ficheros_git(raiz) -> Vector{String}
@@ -47,7 +47,7 @@ function ficheros_git(raiz)
     salida = IOBuffer()
     p = run(pipeline(Cmd(`git -C $raiz ls-files -z --cached --others --exclude-standard`; ignorestatus = true);
                      stdout = salida, stderr = devnull))
-    p.exitcode == 0 || throw(ErrorLibro("No se puede leer la lista de ficheros de git de $raiz."))
+    p.exitcode == 0 || throw(ErrorLibro(ta("No se puede leer la lista de ficheros de git de {carpeta}."; carpeta = raiz)))
     return [String(x) for x in split(String(take!(salida)), '\0') if !isempty(x)]
 end
 
@@ -122,7 +122,7 @@ function resumir(rels; max = 12)
         d = dirname(r)
         grupos[d] = get(grupos, d, 0) + 1
     end
-    return [n == 1 ? first(filter(r -> dirname(r) == d, rels)) : "$d/  ($n ficheros)" for (d, n) in sort(collect(grupos))]
+    return [n == 1 ? first(filter(r -> dirname(r) == d, rels)) : "$d/  " * ta("({n} ficheros)"; n = n) for (d, n) in sort(collect(grupos))]
 end
 
 """
@@ -133,25 +133,25 @@ Cuenta en `io` lo que traería y, con `aplicar`, lo hace. Un ErrorLibro si no se
 function devolver(carpeta; aplicar::Bool = false, io = stdout, raiz = RAIZ_SISTEMA)
     libro = rstrip(abspath(carpeta), ['\\', '/'])
     lowercase(normpath(libro)) == lowercase(normpath(raiz)) &&
-        throw(ErrorLibro("Ese es el propio repositorio del sistema: se devuelve DESDE un códice, hacia aquí."))
-    isfile(joinpath(libro, "libro.toml")) || throw(ErrorLibro("$libro no parece un códice del sistema (no tiene libro.toml)."))
+        throw(ErrorLibro(ta("Ese es el propio repositorio del sistema: se devuelve DESDE un códice, hacia aquí.")))
+    isfile(joinpath(libro, "libro.toml")) || throw(ErrorLibro(ta("{carpeta} no parece un códice del sistema (no tiene libro.toml)."; carpeta = libro)))
 
     p, con_registro = plan(libro; raiz)
-    println(io, "Arreglos del sistema en $libro → sistema de $raiz")
-    con_registro || println(io, "  (ese códice no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)")
-    println(io, "  $(length(p["igual"])) ficheros iguales")
+    println(io, ta("Arreglos del sistema en {libro} → sistema de {raiz}"; libro = libro, raiz = raiz))
+    con_registro || println(io, "  ", ta("(ese códice no tiene registro de lo instalado: todo lo que difiere cuenta como conflicto)"))
+    println(io, "  ", ta("{n} ficheros iguales"; n = length(p["igual"])))
     for k in ("traer", "conflicto", "del_sistema", "ya_no", "nuevos")
         isempty(p[k]) && continue
-        println(io, "\n$(QUE[k]) ($(length(p[k]))):")
+        println(io, "\n", ta_dato(QUE[k]), " ($(length(p[k]))):")
         foreach(r -> println(io, "  · ", r), k == "nuevos" ? resumir(p[k]) : p[k])
     end
     hay_algo = !isempty(p["traer"]) || !isempty(p["conflicto"])
     if !aplicar
-        println(io, hay_algo ? "\nEs solo la LISTA. Para hacerlo, repite la orden con --aplicar." :
-                               "\nNada que traer: el códice no ha cambiado nada del sistema.")
+        println(io, "\n", hay_algo ? ta("Es solo la LISTA. Para hacerlo, repite la orden con --aplicar.") :
+                                     ta("Nada que traer: el códice no ha cambiado nada del sistema."))
         return p
     end
-    hay_algo || (println(io, "\nNada que traer."); return p)
+    hay_algo || (println(io, "\n", ta("Nada que traer.")); return p)
 
     # --aplicar: con git, y sin cambios sin guardar en lo que se va a escribir (así todo se puede deshacer)
     propias = lineas_del_libro(raiz)
@@ -164,11 +164,10 @@ function devolver(carpeta; aplicar::Bool = false, io = stdout, raiz = RAIZ_SISTE
     destinos = vcat(p["traer"], [r * ".del-libro" for r in p["conflicto"]])
     salida = IOBuffer()
     r = run(pipeline(Cmd(`git -C $raiz status --porcelain -- $destinos`; ignorestatus = true); stdout = salida, stderr = devnull))
-    r.exitcode == 0 || throw(ErrorLibro("\nALTO: el repositorio del sistema no tiene git; sin él no se podría deshacer."))
+    r.exitcode == 0 || throw(ErrorLibro("\n" * ta("ALTO: el repositorio del sistema no tiene git; sin él no se podría deshacer.")))
     sucios = strip(String(take!(salida)))
     isempty(sucios) ||
-        throw(ErrorLibro("\nALTO: en el repositorio del sistema hay cambios sin guardar en lo que se iba a escribir:\n$sucios\n" *
-                         "Guárdalos (commit) antes."))
+        throw(ErrorLibro("\n" * ta("ALTO: en el repositorio del sistema hay cambios sin guardar en lo que se iba a escribir:\n{cambios}\nGuárdalos (commit) antes."; cambios = sucios)))
     for rel in p["traer"]
         mkpath(dirname(joinpath(raiz, rel)))
         escribir_texto(joinpath(raiz, rel), textos[rel])
@@ -185,9 +184,9 @@ function devolver(carpeta; aplicar::Bool = false, io = stdout, raiz = RAIZ_SISTE
         end
         escribir_texto(joinpath(libro, REGISTRO), json_texto(reg; sangria = 1) * "\n")
     end
-    println(io, "\nHecho: $(length(p["traer"])) traídos" *
-                (isempty(p["conflicto"]) ? "" : ", $(length(p["conflicto"])) conflictos (busca los *.del-libro)") * ".")
-    println(io, "Aquí: revisa los cambios (git diff), haz el commit y lleva el sistema a los demás libros con actualizar_sistema.jl.")
+    println(io, "\n", isempty(p["conflicto"]) ? ta("Hecho: {n} traídos."; n = length(p["traer"])) :
+                      ta("Hecho: {n} traídos, {conflictos} conflictos (busca los *.del-libro)."; n = length(p["traer"]), conflictos = length(p["conflicto"])))
+    println(io, ta("Aquí: revisa los cambios (git diff), haz el commit y lleva el sistema a los demás libros con actualizar_sistema.jl."))
     return p
 end
 

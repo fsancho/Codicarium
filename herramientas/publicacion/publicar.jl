@@ -69,14 +69,14 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     # 1. Lo que se publica: lo que está en git, menos lo excluido
     ficheros = [f for f in split(git(raiz, "ls-files", "-z"), '\0') if !isempty(f)]
     publica = [String(f) for f in ficheros if !excluido(f) && isfile(joinpath(raiz, f))]
-    any(f -> occursin(r"^llm\.toml(\.(?!ejemplo$).+)?$", basename(f)), publica) &&   # (también sus copias, llm.toml.anterior…)
-        throw(Alto("ALTO: se iba a publicar un llm.toml (con la clave del modelo de lenguaje). No se ha copiado nada."))
+    any(f -> occursin(r"^llm\.toml(\.(?!([a-z]{2,3}\.)?ejemplo$).+)?$", basename(f)), publica) &&   # (también sus copias, llm.toml.anterior…)
+        throw(Alto(ta("ALTO: se iba a publicar un llm.toml (con la clave del modelo de lenguaje). No se ha copiado nada.")))
 
     # Cambios sin commit en lo que se publica (se copia lo que hay en disco, que puede no ser lo del repositorio)
     pendientes = [l[4:end] for l in split(git(raiz, "status", "--porcelain"), '\n'; keepempty = false) if l[1:2] != "??"]
     pendientes = [f for f in pendientes if !excluido(f)]
-    isempty(pendientes) || push!(avisos, "$(length(pendientes)) ficheros con cambios sin commit (se publican como están en disco): " *
-                                         join(first(pendientes, 5), ", ") * (length(pendientes) > 5 ? " …" : ""))
+    isempty(pendientes) || push!(avisos, ta("{n} ficheros con cambios sin commit (se publican como están en disco): {lista}"; n = length(pendientes),
+                                            lista = join(first(pendientes, 5), ", ") * (length(pendientes) > 5 ? " …" : "")))
 
     # 2. El paquete de prácticas (descargas/, fuera de git). Si falta o es anterior al último commit que tocó lo que lleva
     #    (las librerías, las prácticas, el servidor, el entorno), se REHACE antes de copiar: así nunca se publica un paquete
@@ -88,13 +88,13 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     fecha_paquete() = DateTime(leer_json(version)["paquete"], dateformat"yyyy-mm-ddTHH:MM")
     # (por minutos: la fecha del paquete no lleva segundos, y un commit de ese mismo minuto no lo hace más viejo)
     desfasado() = !isempty(ultimo) && floor(DateTime(ultimo[1:19], dateformat"yyyy-mm-ddTHH:MM:SS"), Minute) > fecha_paquete()
-    motivo = !hay_paquete() ? "no hay paquete de prácticas en descargas/" :
-             desfasado() ? "el paquete de prácticas es del $(Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM")), anterior al último " *
-                           "cambio en las librerías, las prácticas o el servidor ($(replace(first(ultimo, 16), "T" => " ")))" : ""
+    motivo = !hay_paquete() ? ta("no hay paquete de prácticas en descargas/") :
+             desfasado() ? ta("el paquete de prácticas es del {fecha}, anterior al último cambio en las librerías, las prácticas o el servidor ({cambio})";
+                              fecha = Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM"), cambio = replace(first(ultimo, 16), "T" => " ")) : ""
     if !isempty(motivo)
-        rehacer_paquete || throw(Alto("ALTO: $motivo: genéralo antes con `julia empaquetar.jl`."))
-        isfile(joinpath(raiz, "empaquetar.jl")) || throw(Alto("ALTO: $motivo, y este códice no tiene empaquetar.jl (pon al día su sistema)."))
-        println(io, "Rehaciendo el paquete de prácticas ($motivo)…")
+        rehacer_paquete || throw(Alto(ta("ALTO: {motivo}: genéralo antes con `julia empaquetar.jl`."; motivo = motivo)))
+        isfile(joinpath(raiz, "empaquetar.jl")) || throw(Alto(ta("ALTO: {motivo}, y este códice no tiene empaquetar.jl (pon al día su sistema)."; motivo = motivo)))
+        println(io, ta("Rehaciendo el paquete de prácticas ({motivo})…"; motivo = motivo))
         salida = IOBuffer()
         julia = joinpath(Sys.BINDIR, Base.julia_exename())
         p = run(pipeline(Cmd(`$julia --startup-file=no empaquetar.jl`; dir = raiz, ignorestatus = true,
@@ -102,9 +102,9 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
                          stdout = salida, stderr = salida))
         texto = first(split(String(take!(salida)), "Stacktrace:"))      # (el error, sin la traza de Julia)
         (p.exitcode == 0 && hay_paquete()) ||
-            throw(Alto("ALTO: no se ha podido rehacer el paquete de prácticas (no se ha publicado nada):\n" * texto))
-        println(io, "  hecho: el paquete es del $(Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM"))\n")
-        desfasado() && push!(avisos, "el paquete rehecho sigue siendo anterior al último commit de lo que lleva (¿la hora del ordenador?)")
+            throw(Alto(ta("ALTO: no se ha podido rehacer el paquete de prácticas (no se ha publicado nada):") * "\n" * texto))
+        println(io, "  ", ta("hecho: el paquete es del {fecha}"; fecha = Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM")), "\n")
+        desfasado() && push!(avisos, ta("el paquete rehecho sigue siendo anterior al último commit de lo que lleva (¿la hora del ordenador?)"))
     end
     paquete = [replace(relpath(joinpath(d, f), raiz), '\\' => '/') for (d, _, fs) in recorrer(descargas) for f in fs]
 
@@ -112,7 +112,7 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     #    en el explorador o en la sincronización de Nextcloud)
     if ispath(destino_dir)
         !isempty(readdir(destino_dir)) && !isfile(joinpath(destino_dir, MARCA)) &&
-            throw(Alto("ALTO: $destino_dir existe y no lo ha creado este script (no tiene $MARCA): no se borra."))
+            throw(Alto(ta("ALTO: {carpeta} existe y no lo ha creado este script (no tiene {marca}): no se borra."; carpeta = destino_dir, marca = MARCA)))
         foreach(e -> rm(joinpath(destino_dir, e); force = true, recursive = true), readdir(destino_dir))
     end
     mkpath(destino_dir)
@@ -122,15 +122,15 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
         origen = joinpath(raiz, f)
         copiar_con_fecha(origen, joinpath(destino_dir, f))
         tam = filesize(origen)
-        carpeta = occursin('/', f) ? split(f, '/')[1] : "(raíz)"
+        carpeta = occursin('/', f) ? split(f, '/')[1] : ta("(raíz)")
         n, t = get(por_carpeta, carpeta, (0, 0))
         por_carpeta[carpeta] = (n + 1, t + tam)
         total += tam
     end
-    println(io, "Publicación preparada en publicar/: $(length(publica) + length(paquete)) ficheros, $(@sprintf("%.1f", total / 1e6)) MB")
+    println(io, ta("Publicación preparada en publicar/: {n} ficheros, {mb} MB"; n = length(publica) + length(paquete), mb = @sprintf("%.1f", total / 1e6)))
     for carpeta in sort(collect(keys(por_carpeta)))
         n, t = por_carpeta[carpeta]
-        println(io, "  ", rpad(carpeta, 14), " ", lpad(string(n), 5), " ficheros  ", @sprintf("%7.1f", t / 1e6), " MB")
+        println(io, "  ", rpad(carpeta, 14), " ", ta("{n} ficheros  {mb} MB"; n = lpad(string(n), 5), mb = @sprintf("%7.1f", t / 1e6)))
     end
 
     if zip
@@ -143,14 +143,14 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
         else
             cd(() -> run(pipeline(`zip -r -q $z $entradas`; stdout = devnull)), destino_dir)
         end
-        println(io, "\nY en publicar.zip ($(@sprintf("%.1f", filesize(z) / 1e6)) MB), con la misma estructura.")
+        println(io, "\n", ta("Y en publicar.zip ({mb} MB), con la misma estructura."; mb = @sprintf("%.1f", filesize(z) / 1e6)))
     end
 
-    println(io, "\nAVISOS ($(length(avisos)))")
+    println(io, "\n", ta("AVISOS ({n})"; n = length(avisos)))
     foreach(a -> println(io, "  - ", a), avisos)
-    web = dato(c, "web", "url", "(falta en libro.toml: [web] url)")
+    web = dato(c, "web", "url", ta("(falta en libro.toml: [web] url)"))
     # (sin subir_a_mano: lo sube otra herramienta, p. ej. github_pages.jl)
-    subir_a_mano && println(io, "\nSube el CONTENIDO de publicar/ a la carpeta del libro en el servidor web ($web).")
+    subir_a_mano && println(io, "\n", ta("Sube el CONTENIDO de publicar/ a la carpeta del libro en el servidor web ({web})."; web = web))
     return avisos
 end
 

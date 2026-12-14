@@ -28,13 +28,18 @@ const RESUMENES = Ref(joinpath(RAIZ, "Mapa", "resumenes.json"))   # (--salida=�
 # Elegido en la evaluación del 21-11-2026 (herramientas/mapa/evaluacion_resumenes/EVALUACION.md): tan fiel como el mejor y
 # más del doble de rápido que gemma4:31b, que queda de respaldo. Revisar la coma decimal.
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))
+# (las instrucciones al modelo, en el idioma del códice: herramientas/idiomas/modelos_<código>.toml)
+@isdefined(instrucciones_modelo) || include(joinpath(@__DIR__, "..", "comun", "instrucciones_modelo.jl"))
+# (lo que se dice al AUTOR, en su idioma: ta y tna de Julia/Servidor/src/idioma.jl, que ya ha cargado instrucciones_modelo.jl)
+using .Idioma: ta, tna
+Idioma.cargar_autor!(RAIZ)
 const MODELO_POR_DEFECTO = dato(configuracion_libro(normpath(joinpath(@__DIR__, "..", ".."))), "modelos", "generar", "mlx-community--DeepSeek-V4.1-Flash-1017-oQ4e-mtp")   # (libro.toml)
 const LONGITUD = (50, 150)                  # palabras por resumen
 const MAX_FUENTE = 9000                     # caracteres del texto de la sección que se le pasan
 
 # El libro, para presentárselo al modelo («de un libro de texto universitario («Título»)…»; libro.toml)
 const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", ""); isempty(t) ? "" : " («$t»)" end
-const INSTRUCCIONES = replace(raw"""
+const INSTRUCCIONES = replace(instrucciones_modelo("resumenes", raw"""
 Eres el editor de un libro de texto universitario{libro}, escrito en español. Cuando un curso
 necesita un concepto como REQUISITO pero no estudia su sección entera, lo recuerda con un RESUMEN breve: lo mínimo para
 poder usarlo en lo que viene después.
@@ -56,7 +61,7 @@ Reglas obligatorias:
   «Se trata de», «Se refiere a», «Se entiende por» o «Consiste en». Entra directamente en la idea: con la propia
   definición formal, con lo que hace o permite, con el problema que resuelve o con su notación.
 - Escribe «satisfactible» (no «satisfacible»).
-""", "{libro}" => DEL_LIBRO)
+"""), "{libro}" => DEL_LIBRO)
 
 n_palabras(t) = length(split(strip(String(t))))
 
@@ -141,7 +146,7 @@ function resumenes_de(ids, valor, huella, nombre_modelo)
     for (i, id) in enumerate(ids)
         t = valor[i]
         np = n_palabras(t)
-        (LONGITUD[1] ≤ np ≤ LONGITUD[2]) || println("  ⚠ $(id): $np palabras")
+        (LONGITUD[1] ≤ np ≤ LONGITUD[2]) || println("  ⚠ ", ta("{id}: {n} palabras"; id = id, n = np))
         nuevos[id] = Dict{String, Any}("texto" => t, "modelo" => nombre_modelo, "fecha" => Dates.format(now(), "yyyy-mm-dd HH:MM"),
                                        "huella" => huella, "revisado" => false)
     end
@@ -174,10 +179,12 @@ function escribir_cuaderno(fichero, orden, grupos, argumentos)
         for (i, id) in enumerate(grupos[s])
             println(io, "  $i. $(POR_ID[id]["nombre"]) ($id): $(get(POR_ID[id], "descripcion", ""))")
         end
-        println(io, "\nTEXTO DE LA SECCIÓN «$titulo»:\n<<<\n", texto, "\n>>>\n\nRESPUESTA:\n")
+        println(io, "\n", replace(instrucciones_modelo("resumenes.etiqueta_texto", "TEXTO DE LA SECCIÓN «{titulo}»:"), "{titulo}" => titulo),
+                "\n<<<\n", texto, "\n>>>\n\nRESPUESTA:\n")
     end
     write(fichero, String(take!(io)))
-    println("Cuaderno con $(length(orden)) secciones ($(sum(length(grupos[s]) for s in orden; init = 0)) conceptos): $fichero")
+    println(ta("Cuaderno con {secciones} secciones ({conceptos} conceptos): {fichero}"; secciones = length(orden),
+               conceptos = sum(length(grupos[s]) for s in orden; init = 0), fichero = fichero))
 end
 
 "Las respuestas de un cuaderno: clave de la sección → (huella, lo escrito tras su «RESPUESTA:»)."
@@ -199,19 +206,20 @@ function registrar_cuaderno(fichero, orden, grupos, nombre_modelo)
     for s in orden
         titulo = SECCIONES[s[1]][s[2]]["titulo"]
         huella_pedida, texto = get(respuestas, clave_cuaderno(s), ("", ""))
-        isempty(texto) && (println("  · «$titulo»: sin respuesta en el cuaderno"); continue)
+        isempty(texto) && (println("  · ", ta("«{titulo}»: sin respuesta en el cuaderno"; titulo = titulo)); continue)
         _, huella = texto_seccion(s...)
-        huella_pedida == huella || (println("  ✗ «$titulo»: su texto ha cambiado desde que se pidió (pídela de nuevo)"); continue)
+        huella_pedida == huella || (println("  ✗ ", ta("«{titulo}»: su texto ha cambiado desde que se pidió (pídela de nuevo)"; titulo = titulo)); continue)
         ids = grupos[s]
         valor = leer_marcadores(texto, length(ids))
-        valor === nothing && (println("  ✗ «$titulo»: faltan resúmenes o marcadores ($(length(ids)) esperados)"); continue)
+        valor === nothing && (println("  ✗ ", ta("«{titulo}»: faltan resúmenes o marcadores ({n} esperados)"; titulo = titulo, n = length(ids))); continue)
         r = leer_resumenes()
         merge!(r, resumenes_de(ids, valor, huella, nombre_modelo))
         guardar_resumenes(r)
         hechas += 1
-        println("  ✓ «$titulo» ($(length(ids)) concepto(s))")
+        println("  ✓ ", ta("«{titulo}» ({n} concepto(s))"; titulo = titulo, n = length(ids)))
     end
-    println("\nGuardadas: $hechas de $(length(orden)) secciones · resúmenes en total: $(length(leer_resumenes()))")
+    println("\n", ta("Guardadas: {hechas} de {total} secciones · resúmenes en total: {resumenes}"; hechas = hechas,
+                     total = length(orden), resumenes = length(leer_resumenes())))
 end
 
 # ---------------------------------------------------------------- generar los de una sección
@@ -223,10 +231,13 @@ function generar_seccion(modelo, nombre_modelo, (pagina, k), ids)
     # La respuesta NO se pide en JSON: dentro de una cadena JSON, el LaTeX de las fórmulas se rompe si el modelo no
     # duplica las barras (\land es un escape no válido y, peor, \neg o \forall son escapes VÁLIDOS: salto de línea +
     # «eg», salto de página + «orall»). Cada resumen va tras una línea «=== RESUMEN n ===»: texto tal cual.
-    formato = "Responde SOLO con los resúmenes, cada uno precedido de una línea con su marcador y sin nada más:\n" *
-              join(["=== RESUMEN $i ===\n(resumen de «$(POR_ID[id]["nombre"])», un solo párrafo)" for (i, id) in enumerate(ids)], "\n")
-    instruccion = INSTRUCCIONES * "\nCONCEPTOS (JSON):\n" * JSON.json(conceptos, 1) *
-                  "\n\nTEXTO DE LA SECCIÓN «$titulo»:\n<<<\n" * texto * "\n>>>"
+    # (en el idioma del códice; los marcadores «=== RESUMEN n ===», en todos igual: son los que se leen)
+    hueco = instrucciones_modelo("resumenes.formato_resumen", "(resumen de «{concepto}», un solo párrafo)")
+    formato = instrucciones_modelo("resumenes.formato", "Responde SOLO con los resúmenes, cada uno precedido de una línea con su marcador y sin nada más:") * "\n" *
+              join(["=== RESUMEN $i ===\n" * replace(hueco, "{concepto}" => POR_ID[id]["nombre"]) for (i, id) in enumerate(ids)], "\n")
+    instruccion = INSTRUCCIONES * "\n" * instrucciones_modelo("resumenes.etiqueta_conceptos", "CONCEPTOS (JSON):") * "\n" * JSON.json(conceptos, 1) *
+                  "\n\n" * replace(instrucciones_modelo("resumenes.etiqueta_texto", "TEXTO DE LA SECCIÓN «{titulo}»:"), "{titulo}" => titulo) *
+                  "\n<<<\n" * texto * "\n>>>"
     t0 = time()
     mensajes = [sistema(formato), usuario(instruccion)]
     valor, intentos = nothing, 0
@@ -236,13 +247,16 @@ function generar_seccion(modelo, nombre_modelo, (pagina, k), ids)
         valor = leer_marcadores(r.texto, length(ids))
         valor === nothing || break
         push!(mensajes, asistente(r.texto))
-        push!(mensajes, usuario("Falta algún resumen o algún marcador. Repite la respuesta completa: $(length(ids)) " *
-                                "resumen(es), cada uno tras su línea «=== RESUMEN n ===»."))
+        push!(mensajes, usuario(replace(instrucciones_modelo("resumenes.reintento", "Falta algún resumen o algún marcador. " *
+                                "Repite la respuesta completa: {n} resumen(es), cada uno tras su línea «=== RESUMEN n ===»."),
+                                "{n}" => string(length(ids)))))
     end
     segundos = round(time() - t0; digits = 1)
-    valor === nothing && (println("  ✗ «$titulo»: respuesta sin los $(length(ids)) resúmenes tras $intentos intentos"); return Dict{String, Any}())
+    valor === nothing && (println("  ✗ ", ta("«{titulo}»: respuesta sin los {n} resúmenes tras {intentos} intentos"; titulo = titulo,
+                                             n = length(ids), intentos = intentos)); return Dict{String, Any}())
     nuevos = resumenes_de(ids, valor, huella, nombre_modelo)
-    println("  ✓ «$titulo» ($(length(ids)) concepto(s)): $(segundos) s, $intentos intento(s)")
+    println("  ✓ ", ta("«{titulo}» ({n} concepto(s)): {segundos} s, {intentos} intento(s)"; titulo = titulo, n = length(ids),
+                       segundos = segundos, intentos = intentos))
     flush(stdout)
     return nuevos
 end
@@ -265,15 +279,16 @@ function main(args)
     ids = filter(a -> !startswith(a, "--"), args)
     if !isempty(capitulos)
         malos = filter(u -> !haskey(UNIDAD, u), capitulos)
-        isempty(malos) || error("capítulos desconocidos: $(join(malos, ", ")) (ids de unidad: $(join(sort(collect(keys(UNIDAD))), ", ")))")
+        isempty(malos) || error(ta("capítulos desconocidos: {malos} (ids de unidad: {ids})"; malos = join(malos, ", "),
+                                   ids = join(sort(collect(keys(UNIDAD))), ", ")))
         requisitos = Set(r["id"] for c in DATOS["conceptos"] for r in get(c, "requisitos", []))
         de_capitulos = [c["id"] for c in DATOS["conceptos"] if c["unidad"] in capitulos && c["id"] in requisitos]
-        println("Conceptos de $(join(capitulos, ", ")) que son requisito de otro: ", length(de_capitulos))
+        println(ta("Conceptos de {capitulos} que son requisito de otro: {n}"; capitulos = join(capitulos, ", "), n = length(de_capitulos)))
         append!(ids, de_capitulos)
     end
     if isempty(ids)
         ids = JSON.parse(read(`node $(joinpath(@__DIR__, "plan_curso.mjs")) --resumidos-catalogo`, String))
-        println("Conceptos que el catálogo recuerda en resumen: ", length(ids))
+        println(ta("Conceptos que el catálogo recuerda en resumen: {n}"; n = length(ids)))
     end
     hechos = leer_resumenes()
     # (con --desfasados, también los resúmenes ya guardados de conceptos que el catálogo no recuerda hoy: si su sección
@@ -291,12 +306,14 @@ function main(args)
         hacer = ya === nothing || forzar || (desfasados && get(ya, "huella", "") != huella)
         hacer && push!(get!(grupos, s, String[]), id)
     end
-    isempty(sin_seccion) || println("Sin sección en el mapa (se quedan con su descripción): ", join(sin_seccion, ", "))
+    isempty(sin_seccion) || println(ta("Sin sección en el mapa (se quedan con su descripción): {ids}"; ids = join(sin_seccion, ", ")))
     orden = sort(collect(keys(grupos)); by = s -> (get(Dict(u["pagina"] => u["orden"] for u in DATOS["unidades"]), s[1], 999), s[2]))
     pendientes = length(orden)
     orden = first(orden, min(limite, length(orden)))
-    println("Secciones por resumir: ", length(orden), " (", sum(length(grupos[s]) for s in orden; init = 0), " conceptos) con ", nombre_modelo,
-            pendientes > length(orden) ? " · pendientes en total: $pendientes secciones, $(sum(length, values(grupos))) conceptos" : "")
+    println(ta("Secciones por resumir: {secciones} ({conceptos} conceptos) con {modelo}"; secciones = length(orden),
+               conceptos = sum(length(grupos[s]) for s in orden; init = 0), modelo = nombre_modelo),
+            pendientes > length(orden) ? ta(" · pendientes en total: {secciones} secciones, {conceptos} conceptos";
+                                            secciones = pendientes, conceptos = sum(length, values(grupos))) : "")
     isempty(orden) && return
     # Sin API: el cuaderno (las mismas secciones, con los mismos argumentos salvo --pedir, --respuestas y --modelo)
     argumentos = filter(a -> !any(p -> startswith(a, p), ("--pedir=", "--respuestas=", "--modelo=")), args)
@@ -319,7 +336,8 @@ function main(args)
             catch err
                 msg = sprint(showerror, err)
                 if intento < length(ESPERAS)
-                    println("  … «$titulo»: $(first(msg, 160)) → reintento en $(ESPERAS[intento + 1]) s"); flush(stdout)
+                    println("  … ", ta("«{titulo}»: {error} → reintento en {s} s"; titulo = titulo, error = first(msg, 160),
+                                       s = ESPERAS[intento + 1])); flush(stdout)
                     sleep(ESPERAS[intento + 1])
                 else
                     println("  ✗ «$titulo»: $(first(msg, 200))"); flush(stdout)
@@ -329,8 +347,8 @@ function main(args)
         if isempty(nuevos)
             fallidas += 1; fallos_seguidos += 1
             if fallos_seguidos >= MAX_FALLOS
-                println("
-$MAX_FALLOS secciones seguidas sin respuesta: me paro. Vuelve a lanzarlo más tarde y seguirá donde lo dejó.")
+                println("\n", ta("{n} secciones seguidas sin respuesta: me paro. Vuelve a lanzarlo más tarde y seguirá donde lo dejó.";
+                                 n = MAX_FALLOS))
                 break
             end
             continue
@@ -339,10 +357,10 @@ $MAX_FALLOS secciones seguidas sin respuesta: me paro. Vuelve a lanzarlo más ta
         r = leer_resumenes()                       # (se relee: así se puede revisar en el panel mientras tanto)
         merge!(r, nuevos)
         guardar_resumenes(r)
-        println("    [$n de $(length(orden))]"); flush(stdout)
+        println("    ", ta("[{n} de {total}]"; n = n, total = length(orden))); flush(stdout)
     end
-    println("
-Hechas: $hechas secciones · fallidas: $fallidas · resúmenes guardados en total: $(length(leer_resumenes()))")
+    println("\n", ta("Hechas: {hechas} secciones · fallidas: {fallidas} · resúmenes guardados en total: {resumenes}";
+                     hechas = hechas, fallidas = fallidas, resumenes = length(leer_resumenes())))
 end
 
 main(ARGS)

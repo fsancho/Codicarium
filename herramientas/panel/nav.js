@@ -7,30 +7,31 @@
    icono, nombre y qué es. */
 (function () {
   'use strict';
+  var t = CODICE_IDIOMA.t;
   // [ruta, nombre, qué es, icono]. En la barra, cada zona es un ICONO; su nombre y qué es salen en una etiqueta
   // emergente (al pasar el ratón o al llegar con el teclado) y los lectores de pantalla leen el nombre (texto oculto).
   const ZONAS = [
-    ['/', 'Estado', 'El códice como una cadena de piezas: qué está al día y qué no, y «Poner al día»', 'estado'],
-    ['/contenido', 'Contenido', 'Partes y capítulos, en orden; desde aquí se escribe cada capítulo (✎)', 'contenido'],
-    ['/revisiones', 'Revisiones', 'Todo lo que espera tu revisión, en una cola', 'revisiones'],
-    ['/cursos', 'Cursos', 'Los cursos que usan el códice: datos e itinerario', 'cursos'],
-    ['/publicar', 'Publicar', 'Lista previa, guardar en el repositorio y publicar la web', 'publicar'],
-    ['/configuracion', 'Configuración', 'libro.toml y tu llm.toml', 'configuracion'],
+    ['/', t('Estado'), t('El códice como una cadena de piezas: qué está al día y qué no, y «Poner al día»'), 'estado'],
+    ['/contenido', t('Contenido'), t('Partes y capítulos, en orden; desde aquí se escribe cada capítulo (✎)'), 'contenido'],
+    ['/revisiones', t('Revisiones'), t('Todo lo que espera tu revisión, en una cola'), 'revisiones'],
+    ['/cursos', t('Cursos'), t('Los cursos que usan el códice: datos e itinerario'), 'cursos'],
+    ['/publicar', t('Publicar'), t('Lista previa, guardar en el repositorio y publicar la web'), 'publicar'],
+    ['/configuracion', t('Configuración'), t('libro.toml y tu llm.toml'), 'configuracion'],
   ];
   const MENUS = [
-    ['Herramientas', 'Tareas, itinerarios, autoevaluación, referencias, imágenes, migración desde LaTeX', 'herramientas', [
-      ['/tareas', 'Tareas', 'Cada tarea por separado, con sus datos; las páginas con bloques ejecutables; la documentación', 'tareas'],
-      ['/itinerarios', 'Itinerarios', 'El catálogo de itinerarios y sus textos de enlace', 'itinerarios'],
-      ['/autoevaluacion', 'Autoevaluación', 'Las preguntas de autoevaluación, capítulo a capítulo', 'autoevaluacion'],
-      ['/referencias', 'Referencias', 'El registro de referencias: verificar, pegar BibTeX', 'referencias'],
-      ['/imagenes', 'Imágenes', 'Los créditos de las imágenes', 'imagenes'],
-      ['/migracion', 'Migración desde LaTeX', 'De un libro en LaTeX a un códice publicado, paso a paso', 'migracion'],
+    [t('Herramientas'), t('Tareas, itinerarios, autoevaluación, referencias, imágenes, migración desde LaTeX'), 'herramientas', [
+      ['/tareas', t('Tareas'), t('Cada tarea por separado, con sus datos; las páginas con bloques ejecutables; la documentación'), 'tareas'],
+      ['/itinerarios', t('Itinerarios'), t('El catálogo de itinerarios y sus textos de enlace'), 'itinerarios'],
+      ['/autoevaluacion', t('Autoevaluación'), t('Las preguntas de autoevaluación, capítulo a capítulo'), 'autoevaluacion'],
+      ['/referencias', t('Referencias'), t('El registro de referencias: verificar, pegar BibTeX'), 'referencias'],
+      ['/imagenes', t('Imágenes'), t('Los créditos de las imágenes'), 'imagenes'],
+      ['/migracion', t('Migración desde LaTeX'), t('De un libro en LaTeX a un códice publicado, paso a paso'), 'migracion'],
     ]],
-    ['Ayuda', 'Primeros pasos, presentación, tutorial, acerca de', 'ayuda', [
-      ['/?primeros=1', 'Primeros pasos', 'Lo que conviene hacer el primer día, en la página Estado', 'primeros'],
-      ['/presentacion', 'Presentación', 'Cómo funciona el sistema, en diapositivas, con los datos de este códice', 'presentacion'],
-      ['/libro/herramientas/tutorial/index.html', 'Tutorial', 'Hacer un códice con este sistema, paso a paso', 'tutorial'],
-      ['/acerca', 'Acerca de', 'El sistema, su versión en este códice y sus licencias', 'acerca'],
+    [t('Ayuda'), t('Primeros pasos, presentación, tutorial, acerca de'), 'ayuda', [
+      ['/?primeros=1', t('Primeros pasos'), t('Lo que conviene hacer el primer día, en la página Estado'), 'primeros'],
+      ['/presentacion', t('Presentación'), t('Cómo funciona el sistema, en diapositivas, con los datos de este códice'), 'presentacion'],
+      ['/libro/herramientas/tutorial/index.html', t('Tutorial'), t('Hacer un códice con este sistema, paso a paso'), 'tutorial'],
+      ['/acerca', t('Acerca de'), t('El sistema, su versión en este códice y sus licencias'), 'acerca'],
     ]],
   ];
   // Los iconos: trazos propios en SVG (24×24, del color del texto), sin ninguna librería
@@ -100,7 +101,7 @@
     `${icono(ic)}<span class="sr">${esc(nombre)}</span></a>`;
   const nav = document.createElement('nav');
   nav.className = 'panel-nav';
-  nav.setAttribute('aria-label', 'Zonas del panel');
+  nav.setAttribute('aria-label', t('Zonas del panel'));
   nav.innerHTML = ZONAS.map(zona).join('') + MENUS.map(([nombre, que, ic, entradas]) =>
     `<details class="menu-zona"><summary class="zona ${entradas.some(([r]) => r === aqui) ? 'actual' : ''}" data-nombre="${esc(nombre)}" data-que="${esc(que)}">` +
     `${icono(ic)}<span class="sr">${esc(nombre)}</span><span class="flecha" aria-hidden="true">▾</span></summary>` +
@@ -116,6 +117,7 @@
   ponerTrabajando();
   ponerControlLibro(nav);
   ponerGlobo(nav);
+  traducirTitulo();
   ponerTituloLibro(cabecera);
 
   /* «TRABAJANDO…»: si una petición al panel (/api/…) tarda, una línea que se mueve arriba del todo y un aviso con QUÉ
@@ -124,15 +126,15 @@
      largas tienen además su consola, con la salida en directo. */
   function ponerTrabajando() {
     const QUE = {
-      piezas_estado: 'mirando qué está al día en el códice', estado: 'mirando el estado del códice', tareas: 'leyendo la lista de tareas',
-      primeros_pasos: 'mirando los primeros pasos', configuracion: 'leyendo la configuración del códice', indice: 'leyendo el índice del códice',
-      capitulo: 'leyendo el capítulo', capitulos: 'cambiando los capítulos', bandeja: 'reuniendo lo que espera tu revisión',
-      cursos: 'leyendo los cursos', itinerarios: 'leyendo los itinerarios', preguntas: 'leyendo las preguntas',
-      referencias: 'leyendo las referencias', verificar_referencia: 'comprobando la referencia en internet', imagenes: 'leyendo las imágenes',
-      imagenes_capitulo: 'buscando las imágenes del capítulo', imagen_subir: 'guardando la imagen', historial: 'leyendo el historial',
-      version: 'guardando una versión del códice', repositorio: 'hablando con el repositorio (git)', github_pages: 'consultando GitHub',
-      publicacion: 'mirando la publicación', plan_al_dia: 'calculando qué hay que poner al día', ejecutar: 'lanzando la tarea',
-      acerca: 'leyendo los datos del sistema', resumenes: 'leyendo los resúmenes', huella: 'calculando las huellas del código',
+      piezas_estado: t('mirando qué está al día en el códice'), estado: t('mirando el estado del códice'), tareas: t('leyendo la lista de tareas'),
+      primeros_pasos: t('mirando los primeros pasos'), configuracion: t('leyendo la configuración del códice'), indice: t('leyendo el índice del códice'),
+      capitulo: t('leyendo el capítulo'), capitulos: t('cambiando los capítulos'), bandeja: t('reuniendo lo que espera tu revisión'),
+      cursos: t('leyendo los cursos'), itinerarios: t('leyendo los itinerarios'), preguntas: t('leyendo las preguntas'),
+      referencias: t('leyendo las referencias'), verificar_referencia: t('comprobando la referencia en internet'), imagenes: t('leyendo las imágenes'),
+      imagenes_capitulo: t('buscando las imágenes del capítulo'), imagen_subir: t('guardando la imagen'), historial: t('leyendo el historial'),
+      version: t('guardando una versión del códice'), repositorio: t('hablando con el repositorio (git)'), github_pages: t('consultando GitHub'),
+      publicacion: t('mirando la publicación'), plan_al_dia: t('calculando qué hay que poner al día'), ejecutar: t('lanzando la tarea'),
+      acerca: t('leyendo los datos del sistema'), resumenes: t('leyendo los resúmenes'), huella: t('calculando las huellas del código'),
     };
     const MUDAS = new Set(['libro', 'salida']);      // (las consultas periódicas: no avisan)
     const est = document.createElement('style');
@@ -172,12 +174,12 @@
         if (libreDesde && ahora - libreDesde > 1200) { ocupadoDesde = 0; libreDesde = 0; }
       }
       linea.hidden = aviso.hidden = !ocupadoDesde;
-      const dicho = ocupadoDesde ? `Trabajando: ${ultimoQue}…` : '';
+      const dicho = ocupadoDesde ? t('Trabajando: {que}…', {que: ultimoQue}) : '';
       if (anuncio.textContent !== dicho) anuncio.textContent = dicho;
       if (!ocupadoDesde) { if (!pendientes.size) { clearInterval(reloj); reloj = null; } return; }
       const s = Math.round((ahora - ocupadoDesde) / 1000);
-      aviso.innerHTML = `Trabajando: ${ultimoQue}… ${s} s` +
-        (s >= 6 ? '<small>La primera vez que se usa cada parte del panel, Julia la compila; después va mucho más rápido.</small>' : '');
+      aviso.innerHTML = t('Trabajando: {que}…', {que: ultimoQue}) + ` ${s} s` +
+        (s >= 6 ? '<small>' + t('La primera vez que se usa cada parte del panel, Julia la compila; después va mucho más rápido.') + '</small>' : '');
     }
     const original = window.fetch.bind(window);
     window.fetch = function (recurso, opciones) {
@@ -185,8 +187,8 @@
       const m = url.match(/^(?:https?:\/\/[^/]+)?\/api\/([a-z_]+)/);
       if (!m || MUDAS.has(m[1])) return original(recurso, opciones);
       const metodo = ((opciones && opciones.method) || 'GET').toUpperCase();
-      const que = metodo === 'GET' ? (QUE[m[1]] || 'pidiendo datos al panel') :
-                  m[1] === 'capitulo' ? 'guardando el capítulo' : (QUE[m[1]] || 'haciendo lo que has pedido');
+      const que = metodo === 'GET' ? (QUE[m[1]] || t('pidiendo datos al panel')) :
+                  m[1] === 'capitulo' ? t('guardando el capítulo') : (QUE[m[1]] || t('haciendo lo que has pedido'));
       const id = ++n;
       pendientes.set(id, {que, desde: Date.now()});
       setTimeout(pintar, 750);
@@ -201,6 +203,8 @@
      se abre desde «Contenido». Es decorativo para los lectores de pantalla (el título ya dice qué es). */
   function ponerIconoTitulo(cabecera) {
     const h1 = cabecera.querySelector('h1');
+    // (si el título se traduce entero —<h1 data-t>—, antes de ponerle el icono: después, su texto ya no sería la clave)
+    if (h1 && h1.hasAttribute('data-t') && window.CODICE_IDIOMA) { window.CODICE_IDIOMA.traducirPagina(h1.parentNode); }
     const todas = ZONAS.concat(...MENUS.map(m => m[3]));
     const ic = ruta === '/escribir' ? 'escribir' : (todas.find(([r]) => r === aqui) || [])[3];
     if (!h1 || !ic || h1.querySelector('.ico-titulo')) return;
@@ -259,6 +263,16 @@
     addEventListener('scroll', () => ocultar(true), true);
   }
 
+  /* EL TÍTULO DE LA PESTAÑA, en el idioma del autor: <title data-t> en la página (su texto es la clave, y la comprobación
+     de traducciones lo encuentra ahí). Se traduce aquí, antes de ponerle delante el nombre del códice: después, md/idioma.js
+     ya no reconocería la clave. */
+  function traducirTitulo() {
+    const el = document.querySelector('title[data-t]');
+    if (!el) return;
+    el.removeAttribute('data-t');
+    document.title = t(document.title.replace(/\s+/g, ' ').trim());
+  }
+
   /* EL TÍTULO DEL LIBRO (libro.toml; lo pone aquí panel.jl al servir este fichero): delante del título de la página y en la
      pestaña del navegador (con el nombre en clave, más corto), para saber de qué libro es cada panel si hay varios. */
   function ponerTituloLibro(cabecera) {
@@ -274,14 +288,14 @@
     document.head.append(est);
     const rotulo = document.createElement('div');
     rotulo.className = 'panel-libro';
-    rotulo.title = 'El códice que mantiene este panel (libro.toml)';
+    rotulo.title = t('El códice que mantiene este panel (libro.toml)');
     // (si el panel lo ha abierto el Scriptorium, la vuelta a la lista de códices)
     if (libro.biblioteca) {
       const v = document.createElement('a');
       v.href = libro.biblioteca;
       v.className = 'volver';
       v.textContent = '← Scriptorium';
-      v.title = 'La lista de tus códices';
+      v.title = t('La lista de tus códices');
       rotulo.append(v);
       est.textContent += `.panel-libro a.volver { margin-right: .9em; color: #1d3a5f; text-decoration: none; letter-spacing: 0;
                                                   text-transform: none; font-weight: normal; }
@@ -319,33 +333,33 @@
                                       white-space: pre-wrap; }`;
     document.head.append(est);
     const d = document.createElement('details');
-    d.innerHTML = `<summary class="zona" data-nombre="Ver" data-que="Ver el códice: su servidor, con los bloques ejecutables">${icono('ver')}<span class="sr">Ver el códice</span><span class="sr estado-libro"></span><span class="libro-luz" aria-hidden="true"></span></summary>
+    d.innerHTML = `<summary class="zona" data-nombre="${esc(t('Ver'))}" data-que="${esc(t('Ver el códice: su servidor, con los bloques ejecutables'))}">${icono('ver')}<span class="sr">${esc(t('Ver el códice'))}</span><span class="sr estado-libro"></span><span class="libro-luz" aria-hidden="true"></span></summary>
                    <div class="menu libro"></div>`;
     nav.append(d);
     const luz = d.querySelector('.libro-luz'), menu = d.querySelector('.menu'), resumen = d.querySelector('summary');
     let estado = null, ocupado = false, reloj = null;
     function pintar() {
       const e = estado;
-      if (!e) { menu.innerHTML = '<p>Consultando…</p>'; return; }
+      if (!e) { menu.innerHTML = '<p>' + t('Consultando…') + '</p>'; return; }
       luz.className = 'libro-luz' + (e.en_marcha ? ' si' : e.arrancando ? ' arrancando' : '');
       // (el estado, también para quien no ve el color de la luz: en el texto oculto y en la etiqueta emergente)
-      const como = e.en_marcha ? 'servidor en marcha' : e.arrancando ? 'servidor arrancando' : 'servidor parado';
+      const como = e.en_marcha ? t('servidor en marcha') : e.arrancando ? t('servidor arrancando') : t('servidor parado');
       d.querySelector('.estado-libro').textContent = ` (${como})`;
-      resumen.dataset.que = `Ver el códice con sus bloques ejecutables: ${como}.`;
+      resumen.dataset.que = t('Ver el códice con sus bloques ejecutables: {estado}.', {estado: como});
       let texto, botones = '';
       if (e.en_marcha) {
-        texto = `En marcha en <code>${e.url}</code>${e.propio ? ', arrancado desde el panel' : ', arrancado fuera del panel (se para en su ventana)'}` +
-                `${e.asistente ? '; con el modelo del asistente' : ''}. Tras regenerar algo, basta con recargar la página del códice.`;
-        botones = `<a class="abrir" href="${e.url}/index.html" target="_blank">Abrir el códice ↗</a>` +
-                  (e.propio ? '<button data-a="reiniciar" title="Hace falta si cambia el código del propio servidor (Julia/Servidor)">⟳ Reiniciar</button><button data-a="parar">■ Parar</button>' : '');
+        texto = t('En marcha en {url}', {url: `<code>${e.url}</code>`}) + (e.propio ? t(', arrancado desde el panel') : t(', arrancado fuera del panel (se para en su ventana)')) +
+                (e.asistente ? t('; con el modelo del asistente') : '') + t('. Tras regenerar algo, basta con recargar la página del códice.');
+        botones = `<a class="abrir" href="${e.url}/index.html" target="_blank">${t('Abrir el códice ↗')}</a>` +
+                  (e.propio ? `<button data-a="reiniciar" title="${esc(t('Hace falta si cambia el código del propio servidor (Julia/Servidor)'))}">${t('⟳ Reiniciar')}</button><button data-a="parar">${t('■ Parar')}</button>` : '');
       } else if (e.arrancando) {
-        texto = `Arrancando… (${e.segundos} s; suele tardar menos de un minuto, sobre todo en cargar Plots)`;
-        botones = '<button data-a="parar">■ Cancelar</button>';
+        texto = t('Arrancando… ({s} s; suele tardar menos de un minuto, sobre todo en cargar Plots)', {s: e.segundos});
+        botones = '<button data-a="parar">' + t('■ Cancelar') + '</button>';
       } else {
-        texto = 'Parado. Arráncalo para ver el códice con sus bloques ejecutables (y el asistente, si tienes llm.toml); se para al cerrar el panel.' +
-                (e.terminado !== null && e.terminado !== undefined && e.terminado !== 0 ? ` <b>La última vez terminó con error (${e.terminado}): mira su salida.</b>` : '');
-        botones = '<button data-a="arrancar">▶ Arrancar</button>' +
-                  '<a class="abrir sec" href="/libro/index.html" target="_blank" title="La copia de solo lectura que sirve el panel: los bloques muestran sus resultados guardados">Verlo sin servidor ↗</a>';
+        texto = t('Parado. Arráncalo para ver el códice con sus bloques ejecutables (y el asistente, si tienes llm.toml); se para al cerrar el panel.') +
+                (e.terminado !== null && e.terminado !== undefined && e.terminado !== 0 ? ' <b>' + t('La última vez terminó con error ({codigo}): mira su salida.', {codigo: e.terminado}) + '</b>' : '');
+        botones = '<button data-a="arrancar">' + t('▶ Arrancar') + '</button>' +
+                  `<a class="abrir sec" href="/libro/index.html" target="_blank" title="${esc(t('La copia de solo lectura que sirve el panel: los bloques muestran sus resultados guardados'))}">${t('Verlo sin servidor ↗')}</a>`;
       }
       menu.innerHTML = `<p>${texto}</p><div>${botones}</div>` + (e.salida && (e.arrancando || e.propio || e.terminado) ? `<pre>${e.salida.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'})[c])}</pre>` : '');
       menu.querySelectorAll('button').forEach(b => b.disabled = ocupado);

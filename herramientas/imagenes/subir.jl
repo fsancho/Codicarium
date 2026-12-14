@@ -29,9 +29,9 @@ const ORIGENES = Set(["propia", "propia_notebooklm", "ajena_libre", "ajena"])
 
 function carpeta_capitulo(raiz, carpeta)
     occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$", carpeta) && !occursin("..", carpeta) ||
-        throw(ErrorImagen("nombre de capítulo no válido: $carpeta"))
+        throw(ErrorImagen(ta("nombre de capítulo no válido: {carpeta}"; carpeta = carpeta)))
     d = joinpath(raiz, "Temas", carpeta)
-    isfile(joinpath(d, "index.html")) || throw(ErrorImagen("no existe el capítulo $carpeta"))
+    isfile(joinpath(d, "index.html")) || throw(ErrorImagen(ta("no existe el capítulo {carpeta}"; carpeta = carpeta)))
     return d
 end
 
@@ -39,7 +39,7 @@ end
 function nombre_seguro(nombre)
     base, ext = splitext(basename(String(nombre)))
     ext = lowercase(ext)
-    ext in EXTENSIONES || throw(ErrorImagen("tipo de imagen no admitido ($ext): PNG, JPG, GIF, WebP o SVG"))
+    ext in EXTENSIONES || throw(ErrorImagen(ta("tipo de imagen no admitido ({extension}): PNG, JPG, GIF, WebP o SVG"; extension = ext)))
     base = Unicode.normalize(base; stripmark = true)
     base = replace(base, r"\s+" => "_", r"[^A-Za-z0-9_\-.]" => "", r"_+" => "_")
     base = strip(base, ['_', '.', '-'])
@@ -67,7 +67,7 @@ function parece_imagen(bytes, ext)
     ext == ".webp" && return length(bytes) > 12 && bytes[1:4] == Vector{UInt8}("RIFF") && bytes[9:12] == Vector{UInt8}("WEBP")
     if ext == ".svg"
         t = String(bytes[1:min(end, 2000)])
-        occursin(r"<script|on[a-z]+\s*="i, String(bytes)) && throw(ErrorImagen("el SVG lleva código (script u on…=): no se admite"))
+        occursin(r"<script|on[a-z]+\s*="i, String(bytes)) && throw(ErrorImagen(ta("el SVG lleva código (script u on…=): no se admite")))
         return occursin("<svg", t)
     end
     return false
@@ -80,20 +80,21 @@ function subir(raiz, datos)
     dir = joinpath(carpeta_capitulo(raiz, String(get(datos, "carpeta", ""))), "img")
     carpeta = String(datos["carpeta"])
     nombre = nombre_seguro(get(datos, "nombre", ""))
-    bytes = try base64decode(String(get(datos, "datos", ""))) catch; throw(ErrorImagen("el fichero no ha llegado bien")) end
-    isempty(bytes) && throw(ErrorImagen("el fichero está vacío"))
-    length(bytes) > MAXIMO && throw(ErrorImagen("la imagen pasa de 15 MB: redúcela antes de añadirla"))
-    parece_imagen(bytes, splitext(nombre)[2]) || throw(ErrorImagen("el fichero no parece una imagen $(uppercase(splitext(nombre)[2][2:end]))"))
+    bytes = try base64decode(String(get(datos, "datos", ""))) catch; throw(ErrorImagen(ta("el fichero no ha llegado bien"))) end
+    isempty(bytes) && throw(ErrorImagen(ta("el fichero está vacío")))
+    length(bytes) > MAXIMO && throw(ErrorImagen(ta("la imagen pasa de 15 MB: redúcela antes de añadirla")))
+    parece_imagen(bytes, splitext(nombre)[2]) ||
+        throw(ErrorImagen(ta("el fichero no parece una imagen {tipo}"; tipo = uppercase(splitext(nombre)[2][2:end]))))
     # lo que dice el autor
     origen = String(get(datos, "origen", ""))
-    origen in ORIGENES || throw(ErrorImagen("di de quién es la imagen (tuya o de otra persona)"))
+    origen in ORIGENES || throw(ErrorImagen(ta("di de quién es la imagen (tuya o de otra persona)")))
     tipo = String(get(datos, "tipo", "otro"))
     tipo in TIPOS || (tipo = "otro")
     campo(k) = String(strip(texto_python(get(datos, k, ""))))
     autor, fuente, licencia = campo("autor"), campo("fuente"), campo("licencia")
     if startswith(origen, "ajena")
         (isempty(autor) || isempty(fuente) || isempty(licencia)) &&
-            throw(ErrorImagen("una imagen de otra persona necesita su autor, de dónde sale (dirección o referencia) y su licencia"))
+            throw(ErrorImagen(ta("una imagen de otra persona necesita su autor, de dónde sale (dirección o referencia) y su licencia")))
     end
     # el fichero (nunca encima de otro) …
     mkpath(dir)
