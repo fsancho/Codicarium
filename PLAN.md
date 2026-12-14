@@ -676,3 +676,7 @@ PIEZA del panel que propone un modelo y se revisa (así el coste continuo baja d
 - [x] (13-12-2026) Cuándo: la fase 1 cuando se pueda (vale sin charla); la 2, parcial (Scriptorium, Estado, Escribir y
       las tareas que se enseñen), si se presenta en JuliaCon 2027 (Tallinn; convocatoria principal de febrero a
       ~abril de 2027; la propuesta puede ir antes de tener el sistema traducido).
+- [x] (13/14-12-2026) Hechas las fases 1 y 2, completas (no la 2 parcial): un códice en inglés se lee en inglés, y el
+      autor trabaja en su idioma (preferencia del Scriptorium) con cualquier códice; las traducciones que faltan las
+      propone un modelo y se revisan en la bandeja. Siguen la 3 (documentación y tutorial en inglés) y la 4 (portal).
+      Detalle, en `diseno/PLAN_IDIOMAS.md` §7 y §8.

@@ -132,6 +132,16 @@ function preparar_carpeta(dest)
     #  md/idioma.js se traduce su página «Configurar el modelo de lenguaje»)
     cp(joinpath(RAIZ, "md", "idioma.js"), joinpath(dest, "md", "idioma.js"))
     isdir(joinpath(RAIZ, "md", "idiomas")) && cp(joinpath(RAIZ, "md", "idiomas"), joinpath(dest, "md", "idiomas"))
+    # (y lo que Julia/Servidor/llm/LLM.jl le dice al modelo en el idioma del códice: las entradas «llm.…» de
+    #  herramientas/idiomas/modelos_<código>.toml; el resto de herramientas/ no va en el paquete)
+    idiomas_modelos = joinpath(RAIZ, "herramientas", "idiomas")
+    if isdir(idiomas_modelos)
+        for f in readdir(idiomas_modelos)
+            occursin(r"^modelos_[a-z]+\.toml$", f) || continue
+            mkpath(joinpath(dest, "herramientas", "idiomas"))
+            cp(joinpath(idiomas_modelos, f), joinpath(dest, "herramientas", "idiomas", f))
+        end
+    end
 
     # 2. Julia/, sin lo que no es para los alumnos
     n, bytes = 0, 0

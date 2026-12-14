@@ -246,9 +246,11 @@ del códice; y que lo que los modelos proponen para el códice se pida en el idi
         con `instrucciones_modelo` (entradas `proponer_conceptos.…`, `autoevaluacion.…`, `llm.…`);
       - el estado de las salidas y de los modelos entrenados en el panel, traducido para el autor;
       - `arrancar.bat`, con un título neutro; la errata «Un códice es un códice» del Scriptorium.
-      Queda: en el PAQUETE del alumno no viaja `modelos_<código>.toml`, así que allí `pedir_json` avisa en español;
-      los comentarios de los `.js` generados siguen en español; los estados de `verificacion.json` son
-      identificadores (la página los traduce); la guía española nombra un capítulo del códice de ejemplo.
+      Y después (14-12-2026): el PAQUETE del alumno lleva `herramientas/idiomas/modelos_<código>.toml` (`empaquetar.jl`),
+      para que `pedir_json` avise al modelo en el idioma del códice también allí; la guía del servidor ya no nombra un
+      capítulo del códice de ejemplo, sino del tutorial. Decidido: los comentarios de cabecera de los `.js` generados
+      («Generado por…: no editar a mano») siguen en español, como los comentarios del código (§6); los estados de
+      `verificacion.json` son identificadores, que la página traduce. Con esto, la fase 2 queda cerrada.
 - [x] **2.9 Prueba de conjunto** (14-12-2026): un códice en inglés con `--ejemplo` (lo mismo que hace «Crear» del
       Scriptorium, sin apuntarlo en el registro personal), con su panel y el autor en inglés: el estado, «Tools», la
       guía del servidor y las páginas del lector, en inglés (salvo el contenido del códice que no viene de una
