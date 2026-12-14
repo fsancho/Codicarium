@@ -152,7 +152,7 @@ function textos_fijos!(textos, s, rel)
 end
 
 "Los idiomas con catálogo (`en`, …)."
-idiomas(raiz) = sort([replace(f, r"\.js$" => "") for f in readdir(joinpath(raiz, CATALOGOS)) if endswith(f, ".js")])
+idiomas(raiz) = sort([replace(f, r"\.js$" => "") for f in readdir(joinpath(raiz, CATALOGOS)) if occursin(r"^[a-z]{2,3}\.js$", f)])   # (no las instrucciones del asistente, asistente_<código>.js)
 
 """
     leer_catalogo(raiz, codigo) -> (cabecera, catalogo::JSON.Object)
@@ -182,12 +182,30 @@ function escribir_catalogo(raiz, codigo, cabecera, pares)
     reemplazar_fichero(tmp, ruta)
 end
 
+# Las INSTRUCCIONES del asistente en un idioma (md/idiomas/asistente_<código>.js, la traducción de
+# md/asistente_instrucciones.js): "" si están y tienen las mismas claves que las españolas; si no, qué les pasa.
+function claves_instrucciones(ruta)
+    s = read(ruta, String)
+    k = findfirst(r"(\] = |INSTRUCCIONES = )\{", s)        # (no el «||= {}» de la cabecera)
+    k === nothing && return nothing
+    d = JSON.parse(s[findnext('{', s, first(k)):findlast('}', s)])
+    seg = get(d, "seguimientos", Dict())
+    return sort(vcat([String(x) for x in keys(d)], ["seguimientos." * String(x) for x in keys(seg)]))
+end
+function estado_instrucciones(raiz, codigo)
+    f = joinpath(raiz, CATALOGOS, "asistente_$codigo.js")
+    isfile(f) || return "faltan"
+    es = joinpath(raiz, "md", "asistente_instrucciones.js")
+    a, b = try (claves_instrucciones(f), claves_instrucciones(es)) catch; return "no se pueden leer" end
+    return a == b ? "" : "no tienen las mismas partes que las españolas"
+end
+
 """
     estado(raiz) -> (textos, usos, idiomas, idioma_libro)
 
 Lo que miran la comprobación y la pieza «Traducciones» del panel: cuántos textos tiene el sistema y, por idioma con
-catálogo, `(codigo, traducciones, faltan, sobran)` (los que faltan, con su fichero y línea; los que sobran, sus
-claves). `idioma_libro` es el de libro.toml («es» si no lo dice): si no es el español y no tiene catálogo, todo lo que el
+catálogo, `(codigo, traducciones, faltan, sobran, instrucciones)` (los que faltan, con su fichero y línea; los que
+sobran, sus claves; `instrucciones`, "" si las del asistente en ese idioma están bien, o qué les pasa). `idioma_libro` es el de libro.toml («es» si no lo dice): si no es el español y no tiene catálogo, todo lo que el
 sistema pone en sus páginas sale en español.
 """
 function estado(raiz)
@@ -197,7 +215,8 @@ function estado(raiz)
         _, cat = leer_catalogo(raiz, codigo)
         (codigo = codigo, traducciones = length(cat),
          faltan = unique(x -> x.clave, [x for x in textos if !haskey(cat, x.clave)]),
-         sobran = [String(k) for k in keys(cat) if !(k in claves)])
+         sobran = [String(k) for k in keys(cat) if !(k in claves)],
+         instrucciones = estado_instrucciones(raiz, codigo))
     end
     return (textos = length(claves), usos = length(textos), idiomas = porIdioma,
             idioma_libro = Comun.Idioma.idioma_del_libro(raiz))
@@ -219,6 +238,10 @@ function comprobar(raiz; io = stdout)
         end
         for k in i.sobran
             println(io, "  sobra  ", repr(k))
+        end
+        if !isempty(i.instrucciones)
+            println(io, "  las instrucciones del asistente (md/idiomas/asistente_$(i.codigo).js): ", i.instrucciones)
+            todo_bien = false
         end
         isempty(i.faltan) || (todo_bien = false)
     end

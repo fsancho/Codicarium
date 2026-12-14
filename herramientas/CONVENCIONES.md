@@ -258,7 +258,8 @@ cambian sus rutas en todo el códice. La primera parte
   `Julia/Servidor/src/idioma.jl`; en una página HTML de texto fijo, el atributo `data-t` (y `data-t-title`…).
   Una herramienta que ESCRIBE una página del códice (un capítulo, un curso nuevos) pone sus textos de muestra con el
   mismo `t()` (`using Main.Comun.Idioma: t` e `Idioma.cargar!(raiz)`) y el `lang` del códice; en el esqueleto de un
-  códice nuevo, `{{t:texto}}`.
+  códice nuevo, `{{t:texto}}`. Las instrucciones del asistente del lector a su modelo, por idioma:
+  `md/idiomas/asistente_<código>.js` (traducción de `md/asistente_instrucciones.js`, con las mismas claves).
   `julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl` (y, en el panel, la pieza «Traducciones») dice qué falta traducir.
 
 ## 8. Al trabajar con Claude Code en un códice

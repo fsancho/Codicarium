@@ -146,10 +146,17 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
       el `CLAUDE.md` y el `LEEME.md` del esqueleto, el códice de ejemplo de `--ejemplo` y la entrada estructurada que
       se manda al modelo para los textos de enlace de un curso (`plan_curso.js`, con el paso 1.9). El Scriptorium
       acepta `idioma` al crear un códice, pero su formulario aún no lo pregunta (fase 2).
-- [ ] **1.9 El asistente en otro idioma**: la búsqueda solo entiende español (palabras vacías, raíces, las
-      expresiones de intención de `asistente.js`: «qué necesito para…», «pregúntame…»); las etiquetas que se mandan al
-      modelo o se copian para un chat («Requisitos», «Usos típicos», el fragmento del mapa) y la marca «Fuera del
-      libro» de las respuestas, con las instrucciones a los modelos (`md/asistente_instrucciones.js` y el servidor).
+- [x] **1.9 El asistente en otro idioma** (14-12-2026): la búsqueda, por idioma (`IDIOMAS_BUSQUEDA` de
+      `md/asistente.js`: palabras vacías, raíces —en inglés, plurales, -ing y -ed— y las expresiones de intención,
+      «what do I need…», «quiz me…»; un idioma sin tabla busca palabra a palabra); en español, los mismos resultados
+      que antes (comprobado con los índices del códice de ejemplo, IA y Lógica). Las instrucciones a los modelos, una
+      versión por idioma: `md/idiomas/asistente_<código>.js` (las mismas claves que `md/asistente_instrucciones.js`;
+      sin ella, las españolas), que usan el servidor y «📋 Copiar para un chat»; la pieza «Traducciones» avisa si
+      faltan o no tienen las mismas partes. Lo que el servidor y la página escriben en el mensaje al modelo (etiquetas,
+      el fragmento «Mapa de conceptos», la presentación), con t(); la marca «Fuera del libro» se reconoce también en
+      el idioma del códice («Outside the book»). Probado con un modelo falso que guarda lo que recibe: pregunta, «¿Por
+      qué falla?» y «Explícame esto», en inglés y en español. Queda para la fase 2 lo que proponen los modelos al AUTOR
+      (conceptos, resúmenes, preguntas, usos…), con sus instrucciones.
 - [x] **Detalles que quedan** (vistos en el paso 1.4; hechos el 14-12-2026): la autoevaluación lee los números con el
       separador del idioma (en inglés, «1,000» es mil y «12,345.6», con comas de miles; una coma suelta, «3,14», sigue
       valiendo como decimal; en español, como siempre); «En la expresión: …», que se manda al modelo al explicar un

@@ -303,6 +303,8 @@ function regla_traducciones(r, E)
                                         "en $(i.faltan[1].fichero))", "desfasada", lista))
         ns > 0 && push!(probs, problema("[$(i.codigo)] $(ns == 1 ? "1 traducción huérfana" : "$ns traducciones huérfanas") (su texto en español " *
                                         "ya no está en el código: ¿se retocó?)", "desfasada", lista))
+        isempty(i.instrucciones) || push!(probs, problema("[$(i.codigo)] Las instrucciones del asistente (md/idiomas/asistente_$(i.codigo).js): " *
+                                                          i.instrucciones, "desfasada", lista))
     end
     codigos = [i.codigo for i in e.idiomas]
     if e.idioma_libro != "es" && !(e.idioma_libro in codigos)
