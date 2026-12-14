@@ -18,6 +18,8 @@ module FuentesMapa
 
 using Main.Comun
 using Main.ComunBibliografia
+using Main.Comun.Idioma: t
+import Main.Comun.Idioma
 import Main.ActualizarBibliografia: citas_de      # (el mismo criterio que para las páginas: fuera del código)
 
 "(página, índice) de la sección en que se explica el concepto: por su ancla o, si no, por su título."
@@ -49,6 +51,7 @@ enlace(r) = verdadero(get(r, "DOI", nothing)) ? "https://doi.org/" * r["DOI"] :
             verdadero(get(r, "url_abierta", nothing)) ? r["url_abierta"] : verdadero(get(r, "URL", nothing)) ? r["URL"] : ""
 
 function principal(raiz = RAIZ_SISTEMA; io = stdout)
+    Idioma.cargar!(raiz)        # (las citas cortas, «Sutton y Barto (s. f.)», las ve el lector: en el idioma del códice)
     conceptos, secciones = joinpath(raiz, "Mapa", "conceptos.json"), joinpath(raiz, "Mapa", "secciones.json")
     (isfile(conceptos) && isfile(secciones)) || return
     datos, secc = leer_json(conceptos), leer_json(secciones)
@@ -73,7 +76,7 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
     publico = Objeto()
     for i in sort(collect(usadas))
         a = anio(refs[i])
-        publico[i] = objeto("corto" => autor_corto(refs[i]) * " (" * (verdadero(a) ? string(a) : "s. f.") * ")",
+        publico[i] = objeto("corto" => autor_corto(refs[i]) * " (" * (verdadero(a) ? string(a) : t("s. f.")) * ")",
                             "titulo" => get(refs[i], "title", ""), "url" => enlace(refs[i]))
     end
     escribir_texto(joinpath(raiz, "Mapa", "fuentes.js"),

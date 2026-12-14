@@ -1,5 +1,5 @@
 {
- "curso": {"titulo": "{{titulo}}", "base": "../Temas/", "descripcion": "Conceptos del libro y sus dependencias"},
+ "curso": {"titulo": "{{titulo}}", "base": "../Temas/", "descripcion": "{{t:Conceptos del libro y sus dependencias}}"},
  "bloques": [],
  "unidades": [],
  "conceptos": []

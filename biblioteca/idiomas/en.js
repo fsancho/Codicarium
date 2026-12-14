@@ -33,7 +33,7 @@
 "Introducción a…": "Introduction to…",
 "(opcional)": "(optional)",
 "Todavía no hay ningún códice": "There are no codices yet",
-"Un códice es un códice que se puede recorrer de muchas formas: capítulos con código que se ejecuta, un mapa de conceptos, itinerarios y cursos que lo recorren, un asistente para las dudas, y un panel que vigila que todo siga al día.": "A codex is a book that can be explored in many ways: chapters with code that runs, a concept map, paths and courses through it, an assistant for questions, and a panel that keeps everything up to date.",
+"Un códice es un libro que se puede recorrer de muchas formas: capítulos con código que se ejecuta, un mapa de conceptos, itinerarios y cursos que lo recorren, un asistente para las dudas, y un panel que vigila que todo siga al día.": "A codex is a book that can be explored in many ways: chapters with code that runs, a concept map, paths and courses through it, an assistant for questions, and a panel that keeps everything up to date.",
 "¿Es la primera vez? Marca «Con el códice de ejemplo» al crearlo: verás un códice pequeño ya hecho.": "First time? Tick “With the example codex” when creating it: you will see a small codex already made.",
 "Códice no encontrado": "Codex not found",
 "Esa carpeta ya no tiene un códice (¿se ha movido o borrado?).": "That folder no longer has a codex (has it been moved or deleted?).",

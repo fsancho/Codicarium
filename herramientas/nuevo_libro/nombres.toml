@@ -1,0 +1,19 @@
+# Los NOMBRES de la plantilla de un códice nuevo (esqueleto/ y ejemplo/) en otros idiomas: las carpetas de los
+# capítulos de ejemplo (y los ids de unidades y conceptos que salen de ellas, en minúsculas), las librerías, las
+# prácticas y las funciones de ejemplo. Al crear un códice en uno de estos idiomas, nuevo_libro.jl los cambia, como
+# palabras enteras, en las rutas y en el texto de cada fichero de la plantilla (plantilla.jl). Cada forma, explícita.
+# Si se añade un nombre aquí, que no aparezca como palabra corriente en los textos de ese idioma.
+
+[en]
+Primer_Capitulo = "First_Chapter"
+primer_capitulo = "first_chapter"
+Segundo_Capitulo = "Second_Chapter"
+segundo_capitulo = "second_chapter"
+Muestrario = "Showcase"
+muestrario = "showcase"
+Julia_y_JavaScript = "Julia_and_JavaScript"
+julia_y_javascript = "julia_and_javascript"
+Ejemplo = "Example"
+Ejemplos = "Examples"
+Espacio = "Space"
+suma_hasta = "sum_up_to"

@@ -53,6 +53,7 @@
   .hechos li { margin: .2em 0; }
   .hechos button { font-size: .8em; padding: .05em .5em; }
   .vacia { text-align: center; padding: 2.5em 1em; color: var(--ok); }
+  .contenido textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .4em; }
 </style>
 </head>
 <body>
@@ -119,6 +120,12 @@ const CONTENIDO = {
     <p class="nota">${t('Al aceptarlo pasa a <code>Mapa/conceptos.json</code> (con los requisitos que ya estén en el mapa); para retocarlo después, edita ese fichero.')} <a href="${esc(c.enlace)}" target="_blank">${t('Su sección ↗')}</a></p>`
     : `<p>${t('La sección «{seccion}» {rol} el concepto <b>{nombre}</b> (<code>{id}</code>), que se define en otro sitio.', {seccion: esc(c.seccion), rol: esc(c.rol || t('usa')), nombre: esc(c.nombre), id: esc(c.id)})}</p>
     <p class="nota">${t('Al aceptarla se añade a sus apariciones en el mapa.')} <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
+  traduccion: c => `<div class="rotulo">${t('Original (español)')}</div><p><code>${esc(c.original)}</code></p>
+    ${c.plural
+      ? `<div class="rotulo">${t('Propuesta, para uno (n = 1)')}</div><textarea id="trad-one" rows="2">${esc(c.propuesta.one)}</textarea>
+         <div class="rotulo">${t('Propuesta, para varios')}</div><textarea id="trad-other" rows="2">${esc(c.propuesta.other)}</textarea>`
+      : `<div class="rotulo">${t('Propuesta ({idioma})', {idioma: esc(c.idioma)})}</div><textarea id="trad" rows="3">${esc(c.propuesta)}</textarea>`}
+    <p class="nota">${t('Puedes retocarla aquí antes de aceptarla. Tiene que llevar los mismos huecos entre llaves que el original.')}</p>`,
   imagen: (e, x) => `<p><img src="/imagen?ruta=${encodeURIComponent(x.clave)}" alt=""></p>
     <dl>${['tipo', 'origen', 'autor', 'fuente', 'licencia', 'accion', 'nota'].filter(c => e[c]).map(c => `<dt>${ROTULOS[c] || c}</dt><dd>${esc(e[c])}</dd>`).join('')}
     ${(e.paginas || []).length ? `<dt>${t('páginas')}</dt><dd>${e.paginas.map(esc).join(', ')}</dd>` : ''}</dl>`,
@@ -145,10 +152,10 @@ function pintar() {
         <div class="contenido">${CONTENIDO[x.tipo](x.contenido, x)}</div>
         <div class="acciones">
           <button onclick="marcar('revisado')" title="${t('Está bien así (A)')}">${esc(x.boton || t('✓ Revisado'))}</button>
-          <a href="${esc(x.editar)}" target="_blank"><button class="sec" title="${t('Abrir su editor en este elemento (E)')}">${esc(x.editar_rotulo || t('Editar →'))}</button></a>
+          ${x.editar ? `<a href="${esc(x.editar)}" target="_blank"><button class="sec" title="${t('Abrir su editor en este elemento (E)')}">${esc(x.editar_rotulo || t('Editar →'))}</button></a>` : ''}
           ${x.quitable ? '<button class="peligro" onclick="marcar(\'quitar\')" title="' + t('No se publica (Q)') + '">' + t('Quitar') + '</button>' : ''}
-          <span class="teclas">${x.quitable ? t('<kbd>A</kbd> revisado · <kbd>E</kbd> editar · <kbd>Q</kbd> quitar · <kbd>←</kbd> <kbd>→</kbd> moverse')
-                                        : t('<kbd>A</kbd> revisado · <kbd>E</kbd> editar · <kbd>←</kbd> <kbd>→</kbd> moverse')}</span>
+          <span class="teclas">${[t('<kbd>A</kbd> revisado'), x.editar ? t('<kbd>E</kbd> editar') : '', x.quitable ? t('<kbd>Q</kbd> quitar') : '',
+                                  t('<kbd>←</kbd> <kbd>→</kbd> moverse')].filter(Boolean).join(' · ')}</span>
         </div>
       </div>`;
   }
@@ -161,7 +168,11 @@ function mover(d) { k = Math.max(0, Math.min(lista().length - 1, k + d)); pintar
 function marcar(accion) {
   const x = lista()[k];
   if (!x) return;
-  api('bandeja', {tipo: x.tipo, clave: x.clave, accion}).then(r => {
+  const orden = {tipo: x.tipo, clave: x.clave, accion};
+  if (x.tipo === 'traduccion' && accion === 'revisado') {             // (la traducción, tal como esté en la tarjeta)
+    orden.valor = x.contenido.plural ? {one: $('trad-one').value, other: $('trad-other').value} : $('trad').value;
+  }
+  api('bandeja', orden).then(r => {
     if (r.error) { alert(r.error); return; }
     hechos.unshift({tipo: x.tipo, clave: x.clave, titulo: x.titulo, accion});
     cargar();                                         // (sale de la cola; el siguiente ocupa su sitio)
@@ -180,7 +191,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') mover(1); else if (e.key === 'ArrowLeft') mover(-1);
   else if (x && (e.key === 'a' || e.key === 'A')) marcar('revisado');
   else if (x && (e.key === 'q' || e.key === 'Q') && x.quitable) marcar('quitar');
-  else if (x && (e.key === 'e' || e.key === 'E')) window.open(x.editar, '_blank');
+  else if (x && x.editar && (e.key === 'e' || e.key === 'E')) window.open(x.editar, '_blank');
 });
 function cargar() { return api('bandeja').then(r => { if (r.error) { $('zona').textContent = r.error; return; } B = r; pintar(); }); }
 cargar();

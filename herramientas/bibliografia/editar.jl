@@ -83,6 +83,7 @@ function editar(raiz, o)
         # BibTeX no trae se conservan, y también acceso, notas y revisión); sin "id", es una referencia nueva con el id
         # propuesto (apellido + año) o el que se indique en "nuevo_id".
         leidas = try
+            Main.Comun.Idioma.cargar!(raiz)             # (el género de las tesis, en el idioma del códice)
             Bibtex.bibtex_a_csl(texto_python(get(o, "bibtex", "")))
         catch err
             err isa Bibtex.ErrorBibtex ? falla(err.mensaje) : rethrow()

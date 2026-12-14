@@ -248,6 +248,68 @@
    "poner_al_dia": false
   },
   {
+   "id": "proponer_traducciones",
+   "seccion": "Idiomas",
+   "titulo": "Proponer las traducciones que faltan (LLM)",
+   "cuando": "Cuando la pieza «Traducciones» dice que faltan textos por traducir: un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) propone su traducción, por tandas y con un glosario de las que ya hay. No van al catálogo: se revisan en «Revisar», donde se aceptan, se retocan o se quitan. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "medio minuto por cada 30 textos",
+   "parametros": [
+    {
+     "nombre": "conjunto",
+     "tipo": "texto",
+     "etiqueta": "Conjunto (lector, autor o scriptorium), vacío = todos"
+    },
+    {
+     "nombre": "idioma",
+     "tipo": "texto",
+     "etiqueta": "Idioma (en, fr…), vacío = todos los que tienen catálogo"
+    },
+    {
+     "nombre": "limite",
+     "tipo": "texto",
+     "etiqueta": "Como mucho, cuántos textos (vacío = todos)"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/idiomas/proponer_traducciones.jl",
+   "argumentos": [
+    {
+     "param": "conjunto",
+     "forma": "opcion",
+     "prefijo": "--conjunto=",
+     "patron": "^(lector|autor|scriptorium)$",
+     "error": "conjunto no válido (lector, autor o scriptorium)"
+    },
+    {
+     "param": "idioma",
+     "forma": "opcion",
+     "prefijo": "--idioma=",
+     "patron": "^[a-z]{2,3}$",
+     "error": "idioma no válido (el código: en, fr…)"
+    },
+    {
+     "param": "limite",
+     "forma": "opcion",
+     "prefijo": "--limite=",
+     "patron": "^[0-9]+$",
+     "error": "el límite es un número"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
    "id": "otros_codices",
    "seccion": "Mapa de conceptos",
    "titulo": "Traer los enlaces a otros códices",

@@ -318,13 +318,19 @@ function regla_traducciones(r, E)
         nf, ns = length(i.faltan), length(i.sobran)
         nf > 0 && push!(probs, problema(tna(nf, "{donde} 1 texto sin traducir (p. ej. «{clave}», en {fichero})",
                                                 "{donde} {n} textos sin traducir (p. ej. «{clave}», en {fichero})";
-                                            donde = donde, clave = first(i.faltan[1].clave, 60), fichero = i.faltan[1].fichero), "desfasada", lista))
+                                            donde = donde, clave = first(i.faltan[1].clave, 60), fichero = i.faltan[1].fichero), "desfasada",
+                                        [lista, accion_tarea("proponer_traducciones", Dict{String, Any}("conjunto" => c.id, "idioma" => i.codigo),
+                                                             ta("Proponerlas (LLM)"))]))
         ns > 0 && push!(probs, problema(tna(ns, "{donde} 1 traducción huérfana (su texto en español ya no está en el código: ¿se retocó?)",
                                                 "{donde} {n} traducciones huérfanas (su texto en español ya no está en el código: ¿se retocó?)";
                                             donde = donde), "desfasada", lista))
         isempty(i.instrucciones) || push!(probs, problema(ta("{donde} Instrucciones de los modelos: {problema}";
                                                              donde = donde, problema = i.instrucciones), "desfasada", lista))
     end
+    # (las que ha propuesto un modelo y esperan al autor en la bandeja)
+    propuestas = try length(ProponerTraducciones.pendientes(RAIZ)) catch; 0 end
+    propuestas > 0 && push!(probs, problema(tna(propuestas, "1 traducción propuesta espera tu revisión", "{n} traducciones propuestas esperan tu revisión"),
+                                            "revisar", accion_revisar("revisar?tipo=traduccion")))
     codigos = [i.codigo for i in e.idiomas]
     if e.idioma_libro != "es" && !(e.idioma_libro in codigos)
         push!(probs, problema(ta("El idioma del códice, «{idioma}», no tiene catálogo (md/idiomas/{idioma}.js): lo que el sistema pone en sus páginas sale en español";

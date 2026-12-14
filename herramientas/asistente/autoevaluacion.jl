@@ -231,6 +231,33 @@ function opciones_de(t)
     return Dict(k => strip(replace(v, r"^`(.*)`$" => s"\1")) for (k, v) in ops)
 end
 
+# Lo que se le dice al modelo de sus preguntas cuando no valen (vuelve a él en los reintentos) y lo que se anota de cada
+# una al comprobarla (su «comprobacion_nota», en el registro del códice, que ve también el autor): en el idioma del códice
+const PROBLEMA = (
+    falta_campo = instrucciones_modelo("autoevaluacion.falta_campo", "falta {campo}"),
+    falta_tipo = instrucciones_modelo("autoevaluacion.falta_tipo", "falta TIPO (opcion, numerica o codigo)"),
+    respuesta_no_numero = instrucciones_modelo("autoevaluacion.respuesta_no_numero", "RESPUESTA no es un número"),
+    faltan_opciones = instrucciones_modelo("autoevaluacion.faltan_opciones", "faltan OPCIONES (A, B, C y D)"),
+    correcta_no_letra = instrucciones_modelo("autoevaluacion.correcta_no_letra", "CORRECTA no es una letra"),
+    falta_pregunta = instrucciones_modelo("autoevaluacion.falta_pregunta", "falta la pregunta {i}"),
+    en_pregunta = instrucciones_modelo("autoevaluacion.en_pregunta", "pregunta {i}: {problema}"),
+    no_termino = instrucciones_modelo("autoevaluacion.no_termino", "no terminó en {s} s"),
+    fallo_proceso = instrucciones_modelo("autoevaluacion.fallo_proceso", "falló el proceso de comprobación. {detalle}"),
+    fallo_error = instrucciones_modelo("autoevaluacion.fallo_error", "al ejecutar su código da este error: {error}"),
+    fallo_numerica = instrucciones_modelo("autoevaluacion.fallo_numerica",
+                                          "su código de COMPROBACION devuelve {obtenido}, no la RESPUESTA {respuesta}"),
+    fallo_codigo = instrucciones_modelo("autoevaluacion.fallo_codigo", "el CODIGO devuelve {obtenido}; {coincide} y la CORRECTA dice {correcta}"),
+    ninguna_opcion = instrucciones_modelo("autoevaluacion.ninguna_opcion", "no coincide con ninguna opción"),
+    coincide_opcion = instrucciones_modelo("autoevaluacion.coincide_opcion", "coincide con la opción {letras}"),
+    comprobada = instrucciones_modelo("autoevaluacion.comprobada", "comprobada ejecutándola (da {obtenido})"),
+    # (las notas del juez, que se guardan en el registro del códice: no van al modelo, pero son del códice)
+    juez_bien = instrucciones_modelo("autoevaluacion.juez_bien", "el juez ({juez}) la responde bien"),
+    juez_error = instrucciones_modelo("autoevaluacion.juez_error", "no se pudo consultar al juez: {error}"),
+    juez_falta = instrucciones_modelo("autoevaluacion.juez_falta", "falta la segunda opinión (cuaderno del juez: --pedir-juez)"))
+falta(campo) = replace(PROBLEMA.falta_campo, "{campo}" => campo)
+en_pregunta(i, problema) = replace(PROBLEMA.en_pregunta, "{i}" => string(i), "{problema}" => problema)
+comprobada(r) = replace(PROBLEMA.comprobada, "{obtenido}" => string(get(r, "obtenido", "")))
+
 # Una pregunta a partir de su bloque de texto, o un mensaje de error (String) si le falta algo
 function leer_pregunta(bloque)
     campos = Dict{String, String}()
@@ -248,31 +275,31 @@ function leer_pregunta(bloque)
     tipo = lowercase(get(campos, "TIPO", ""))
     tipo = occursin("numer", tipo) ? "numerica" : occursin("codigo", tipo) || occursin("código", tipo) ? "codigo" :
            occursin("opcion", tipo) || occursin("opción", tipo) ? "opcion" : ""
-    isempty(tipo) && return "falta TIPO (opcion, numerica o codigo)"
-    isempty(get(campos, "ENUNCIADO", "")) && return "falta ENUNCIADO"
-    isempty(get(campos, "EXPLICACION", "")) && return "falta EXPLICACION"
+    isempty(tipo) && return PROBLEMA.falta_tipo
+    isempty(get(campos, "ENUNCIADO", "")) && return falta("ENUNCIADO")
+    isempty(get(campos, "EXPLICACION", "")) && return falta("EXPLICACION")
     p = Dict{String, Any}("tipo" => tipo, "enunciado" => campos["ENUNCIADO"], "explicacion" => campos["EXPLICACION"],
                           "nivel" => lowercase(strip(get(campos, "NIVEL", ""))),
                           "conceptos" => [String(strip(c)) for c in split(get(campos, "CONCEPTOS", ""), ',') if !isempty(strip(c))])
     if tipo == "numerica"
         r = tryparse(Float64, replace(strip(get(campos, "RESPUESTA", ""), ['`', ' ']), ',' => '.'))
-        r === nothing && return "RESPUESTA no es un número"
+        r === nothing && return PROBLEMA.respuesta_no_numero
         tol = tryparse(Float64, replace(strip(get(campos, "TOLERANCIA", ""), ['`', ' ']), ',' => '.'))
         p["respuesta"] = r
         p["tolerancia"] = tol === nothing ? max(abs(r) * 0.01, 1e-3) : tol
-        isempty(get(campos, "COMPROBACION", "")) && return "falta COMPROBACION"
+        isempty(get(campos, "COMPROBACION", "")) && return falta("COMPROBACION")
         p["comprobacion"] = codigo_de(campos["COMPROBACION"])
     else
         ops = opciones_de(get(campos, "OPCIONES", ""))
-        all(c -> haskey(ops, c), 'A':'D') || return "faltan OPCIONES (A, B, C y D)"
+        all(c -> haskey(ops, c), 'A':'D') || return PROBLEMA.faltan_opciones
         letra = uppercase(strip(get(campos, "CORRECTA", ""), [' ', '*', ')', '.']))
-        (length(letra) == 1 && letra[1] in 'A':'D') || return "CORRECTA no es una letra"
+        (length(letra) == 1 && letra[1] in 'A':'D') || return PROBLEMA.correcta_no_letra
         p["opciones"] = [ops[c] for c in 'A':'D']
         p["correcta"] = letra[1] - 'A' + 1
         errs = opciones_de(get(campos, "ERRORES", ""))
         p["errores"] = [get(errs, c, "") for c in 'A':'D']
         if tipo == "codigo"
-            isempty(get(campos, "CODIGO", "")) && return "falta CODIGO"
+            isempty(get(campos, "CODIGO", "")) && return falta("CODIGO")
             p["codigo"] = codigo_de(campos["CODIGO"])
         end
     end
@@ -324,21 +351,23 @@ function ejecutar_codigo(preguntas, libs)
     d = Dict{String, Any}(r["id"] => r for r in res)
     for c in casos      # las que no llegaron a terminar
         haskey(d, c["id"]) || (d[c["id"]] = Dict("id" => c["id"], "ok" => false,
-            "error" => agotado ? "no terminó en $(TIEMPO_CODIGO) s" : "falló el proceso de comprobación. " * detalle))
+            "error" => agotado ? replace(PROBLEMA.no_termino, "{s}" => string(TIEMPO_CODIGO)) :
+                                replace(PROBLEMA.fallo_proceso, "{detalle}" => detalle)))
     end
     return d
 end
 
 function describir_fallo(p, r)
     if haskey(r, "error")
-        return "al ejecutar su código da este error: " * r["error"]
+        return replace(PROBLEMA.fallo_error, "{error}" => r["error"])
     elseif p["tipo"] == "numerica"
-        return "su código de COMPROBACION devuelve $(r["obtenido"]), no la RESPUESTA $(p["respuesta"])"
+        return replace(PROBLEMA.fallo_numerica, "{obtenido}" => string(r["obtenido"]), "{respuesta}" => string(p["respuesta"]))
     else
         c = get(r, "coinciden", [])
-        return "el CODIGO devuelve $(r["obtenido"]); " *
-               (isempty(c) ? "no coincide con ninguna opción" : "coincide con la opción $(join(('A' .+ (c .- 1)), ", "))") *
-               " y la CORRECTA dice $('A' + p["correcta"] - 1)"
+        return replace(PROBLEMA.fallo_codigo, "{obtenido}" => string(r["obtenido"]),
+                       "{coincide}" => isempty(c) ? PROBLEMA.ninguna_opcion :
+                                       replace(PROBLEMA.coincide_opcion, "{letras}" => join(('A' .+ (c .- 1)), ", ")),
+                       "{correcta}" => string('A' + p["correcta"] - 1))
     end
 end
 
@@ -429,9 +458,9 @@ function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas,
         bloques = bloques_preguntas(r.texto)
         for i in 1:n
             haskey(preguntas, i) && !haskey(bloques, i) && continue
-            haskey(bloques, i) || (push!(problemas, "falta la pregunta $i"); continue)
+            haskey(bloques, i) || (push!(problemas, replace(PROBLEMA.falta_pregunta, "{i}" => string(i))); continue)
             p = leer_pregunta(bloques[i])
-            p isa String ? push!(problemas, "pregunta $i: $p") : (preguntas[i] = p)
+            p isa String ? push!(problemas, en_pregunta(i, p)) : (preguntas[i] = p)
         end
         isempty(problemas) && break
         intento == 3 && break
@@ -448,7 +477,7 @@ function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas,
     res = ejecutar_codigo(collect(values(preguntas)), libs)
     malas = sort([i for (i, p) in preguntas if haskey(res, p["id"]) && !res[p["id"]]["ok"]])
     if !isempty(malas)
-        # (en el idioma del códice; lo que dice describir_fallo, que ve también el autor, en español)
+        # (en el idioma del códice, como lo que dice describir_fallo)
         fallo = instrucciones_modelo("autoevaluacion.fallo", "en la pregunta {i}, {fallo}")
         push!(mensajes, usuario(replace(instrucciones_modelo("autoevaluacion.reintento_codigo",
             "He ejecutado el código de las preguntas con la librería: {fallos}. Corrige esas preguntas (el código, la " *
@@ -475,15 +504,15 @@ function generar_seccion(modelo, juez, nombres, unidad, pagina, k, libs, firmas,
         if haskey(res, p["id"])
             r = res[p["id"]]
             p["comprobacion_estado"] = r["ok"] ? "ok" : "fallo"
-            p["comprobacion_nota"] = r["ok"] ? "comprobada ejecutándola (da $(get(r, "obtenido", "")))" : describir_fallo(p, r)
+            p["comprobacion_nota"] = r["ok"] ? comprobada(r) : describir_fallo(p, r)
         else
             j = try
                 juzgar_pregunta(juez, texto, s["titulo"], p)
             catch err
-                (ok = false, nota = "no se pudo consultar al juez: " * first(sprint(showerror, err), 150))
+                (ok = false, nota = replace(PROBLEMA.juez_error, "{error}" => first(sprint(showerror, err), 150)))
             end
             p["comprobacion_estado"] = j.ok ? "ok" : "dudosa"
-            p["comprobacion_nota"] = j.ok ? "el juez ($(nombres.juez)) la responde bien" : j.nota
+            p["comprobacion_nota"] = j.ok ? replace(PROBLEMA.juez_bien, "{juez}" => string(nombres.juez)) : j.nota
         end
         p["revisado"] = false
         barajar!(p)
@@ -560,7 +589,7 @@ function registrar_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, nombre_
         problemas = String[]
         for i in sort(collect(keys(bloques)))
             p = leer_pregunta(bloques[i])
-            p isa String && (push!(problemas, "pregunta $i: $p"); continue)
+            p isa String && (push!(problemas, en_pregunta(i, p)); continue)
             p["id"] = id_pregunta(p)
             p["conceptos"] = filter(in(pet.ids_validos), p["conceptos"])
             push!(preguntas, p)
@@ -574,10 +603,10 @@ function registrar_cuaderno(fichero, u, hacer, libs, firmas, ejercicios, nombre_
             if haskey(res, p["id"])
                 r = res[p["id"]]
                 p["comprobacion_estado"] = r["ok"] ? "ok" : "fallo"
-                p["comprobacion_nota"] = r["ok"] ? "comprobada ejecutándola (da $(get(r, "obtenido", "")))" : describir_fallo(p, r)
+                p["comprobacion_nota"] = r["ok"] ? comprobada(r) : describir_fallo(p, r)
             else
                 p["comprobacion_estado"] = "sin_comprobar"
-                p["comprobacion_nota"] = "falta la segunda opinión (cuaderno del juez: --pedir-juez)"
+                p["comprobacion_nota"] = PROBLEMA.juez_falta
             end
             p["revisado"] = false
             barajar!(p)
@@ -649,7 +678,7 @@ function registrar_cuaderno_juez(fichero, u, nombre_juez)
             fin = j < length(marcas) ? marcas[j + 1].offset - 1 : lastindex(texto)
             juicio = leer_juicio(texto[m.offset + ncodeunits(m.match):fin], p)
             p["comprobacion_estado"] = juicio.ok ? "ok" : "dudosa"
-            p["comprobacion_nota"] = juicio.ok ? "el juez ($nombre_juez) la responde bien" : juicio.nota
+            p["comprobacion_nota"] = juicio.ok ? replace(PROBLEMA.juez_bien, "{juez}" => string(nombre_juez)) : juicio.nota
             juzgadas += 1
             juicio.ok || (dudosas += 1; println("  ⚠ «$(s["titulo"])»: $(first(p["enunciado"], 70))… — $(first(juicio.nota, 200))"))
         end
@@ -704,7 +733,7 @@ function main(args)
             for p in ps
                 r = res[p["id"]]
                 p["comprobacion_estado"] = r["ok"] ? "ok" : "fallo"
-                p["comprobacion_nota"] = r["ok"] ? "comprobada ejecutándola (da $(get(r, "obtenido", "")))" : describir_fallo(p, r)
+                p["comprobacion_nota"] = r["ok"] ? comprobada(r) : describir_fallo(p, r)
                 println("  $(r["ok"] ? "✓" : "✗") «$(s["titulo"])»: $(first(p["enunciado"], 70))…"); flush(stdout)
                 cambiadas += 1
             end

@@ -11,6 +11,7 @@ isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", 
 module ComunBibliografia
 
 using Main.Comun
+using Main.Comun.Idioma: t
 using Unicode
 
 export TIPOS, EDITABLES, registro_bib, verificacion_bib, leer_registro, leer_verificacion, bonito, escribir_json_bib,
@@ -139,12 +140,12 @@ function parecido(a, b)
     return ratio_secuencias(a, b)
 end
 
-"Como en las citas autor-año: «Sutton», «Sutton y Barto», «Russell et al.»."
+"Como en las citas autor-año: «Sutton», «Sutton y Barto», «Russell et al.» (en el idioma del códice, que carga quien la usa: Idioma.cargar!)."
 function autor_corto(ref)
     ap = apellidos(ref)
     isempty(ap) && return verdadero(get(ref, "publisher", nothing)) ? ref["publisher"] : get(ref, "title", "¿?")
     length(ap) == 1 && return ap[1]
-    length(ap) == 2 && return ap[1] * " y " * ap[2]
+    length(ap) == 2 && return t("{a} y {b}"; a = ap[1], b = ap[2])
     return ap[1] * " et al."
 end
 

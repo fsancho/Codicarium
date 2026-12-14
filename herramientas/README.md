@@ -170,7 +170,10 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
   `t()` de las páginas del panel, `ta()`/`tna()`/`ta_luego()` de Julia y los textos de `tareas.json` y `piezas.json`) y
   el Scriptorium (`biblioteca/idiomas/`, solo en el repositorio del sistema): `--fusionar [autor|scriptorium] <idioma>
   [--sin-huerfanas] <fragmento.json>…`. Y las instrucciones a los modelos de cada idioma
-  (`herramientas/idiomas/modelos_<código>.toml`, que lee `Comun.instrucciones_modelo`).
+  (`herramientas/idiomas/modelos_<código>.toml`, que lee `Comun.instrucciones_modelo`). Las que faltan las PROPONE un
+  modelo (`proponer_traducciones.jl [--conjunto=…] [--idioma=…] [--limite=N] [--modelo=…]`; en el panel, «Proponerlas
+  (LLM)» en la pieza «Traducciones»): por tandas, con un glosario de las que ya hay, a prueba de cortes; esperan en
+  `herramientas/idiomas/propuestas.json` (no es sistema) y se aceptan, retocadas si hace falta, en la bandeja de «Revisar».
 - `importar/`: traer material hecho en LaTeX (`latex.jl`, y `tikz.mjs` para los dibujos TikZ).
 - `tutorial/`: el tutorial para otros autores (`index.html`: hacer un códice con este sistema, con el códice de ejemplo) y
   los «Primeros pasos» de la página «Estado» del panel (`primeros_pasos.jl`: cada paso se marca solo, por lo que ya tiene
@@ -343,7 +346,12 @@ de libro.toml (`[codigo]`): ninguna herramienta debe escribir `Julia/IALib` a ma
 copia el sistema, pone el esqueleto (portada, un capítulo con un bloque ejecutable, una librería y una práctica de
 ejemplo, registros vacíos) y aplica la configuración. Con `--idioma` (por omisión, `es`), el códice nace en ese idioma:
 su `libro.toml`, el `lang` de sus páginas y los textos del esqueleto marcados `{{t:…}}`, traducidos con los catálogos
-de `md/idiomas/` (un texto nuevo del esqueleto que el lector vea, también con `{{t:…}}`). Para MIGRAR un códice anterior (la carpeta ya tiene sus capítulos
+de `md/idiomas/` (un texto nuevo del esqueleto que el lector vea, también con `{{t:…}}`). Un fichero del esqueleto o
+del ejemplo puede tener al lado su VARIANTE en un idioma (`LEEME.en.md`, `index.en.html`), que se copia con el nombre del
+original; y los NOMBRES de la plantilla (las carpetas de los capítulos de ejemplo, los ids que salen de ellas, las
+librerías y funciones de ejemplo) se cambian según `nuevo_libro/nombres.toml` (`Primer_Capitulo` → `First_Chapter`…).
+Las dos cosas, en `nuevo_libro/plantilla.jl`, que usa también la tarjeta «Primeros pasos» para reconocer los capítulos
+de ejemplo. Para MIGRAR un códice anterior (la carpeta ya tiene sus capítulos
 en `Temas/`): `--carpeta-existente` (no sobrescribe nada de lo que haya), `--sin-ejemplos` (sin capítulo, librería ni
 práctica de ejemplo; el índice, con los capítulos que encuentre) e `--ignorar "Carpeta1,Carpeta2"` (a `.gitignore`).
 Primer caso: «Lógica Computacional» (25-11-2026). Para ACTUALIZAR el sistema de un códice ya creado (desde el

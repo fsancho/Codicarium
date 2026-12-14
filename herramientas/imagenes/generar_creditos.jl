@@ -20,25 +20,44 @@ isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", 
 module GenerarCreditos
 
 using Main.Comun
+using Main.Comun.Idioma: t
+import Main.Comun.Idioma
 
 const INICIO, FIN = "<!-- creditos:inicio -->", "<!-- creditos:fin -->"
 
-"La página de la licencia, si es una de Creative Commons o el dominio público CC0."
+"La página de la licencia, si es una de Creative Commons o el dominio público CC0 (en el idioma del códice)."
 function url_licencia(licencia)
     l = uppercase(licencia)
-    startswith(l, "CC0") && return "https://creativecommons.org/publicdomain/zero/1.0/deed.es"
+    startswith(l, "CC0") && return "https://creativecommons.org/publicdomain/zero/1.0/deed." * Idioma.idioma()
     m = match(r"^CC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)(?: ([A-Z]{2}))?", l)
     if m !== nothing
-        return "https://creativecommons.org/licenses/$(lowercase(m[1]))/$(m[2])/" * (m[3] === nothing ? "" : lowercase(m[3]) * "/") * "deed.es"
+        return "https://creativecommons.org/licenses/$(lowercase(m[1]))/$(m[2])/" * (m[3] === nothing ? "" : lowercase(m[3]) * "/") * "deed." * Idioma.idioma()
     end
     startswith(l, "MIT") && return "https://opensource.org/license/mit"
     return ""
+end
+
+"Un párrafo en líneas de hasta `ancho` caracteres (palabra a palabra), como se escribe en LICENCIA.md."
+function partir(texto, ancho = 100)
+    lineas, linea = String[], ""
+    for p in split(texto)
+        if isempty(linea)
+            linea = p
+        elseif length(linea) + 1 + length(p) <= ancho
+            linea *= " " * p
+        else
+            push!(lineas, linea); linea = p
+        end
+    end
+    isempty(linea) || push!(lineas, linea)
+    return lineas
 end
 
 a_atribuir(e) = get(e, "accion", nothing) == "atribuir" ||
                 (get(e, "origen", nothing) in ("ajena", "ajena_libre") && (verdadero(get(e, "autor", nothing)) || verdadero(get(e, "licencia", nothing))))
 
 function principal(raiz = RAIZ_SISTEMA; io = stdout)
+    Idioma.cargar!(raiz)      # (la lista de LICENCIA.md es del códice: en su idioma)
     registro = leer_json(joinpath(raiz, "img", "creditos.json"))
     creditos, incompletas = Pair{String, Any}[], String[]
     for (ruta, e) in registro
@@ -63,21 +82,18 @@ function principal(raiz = RAIZ_SISTEMA; io = stdout)
 
     # 2. LICENCIA.md: la lista, por página
     por_pagina = Dict{String, Vector{Any}}()
-    for (ruta, c) in creditos, p in (isempty(c["paginas"]) ? ["(sin página)"] : c["paginas"])
+    for (ruta, c) in creditos, p in (isempty(c["paginas"]) ? [t("(sin página)")] : c["paginas"])
         push!(get!(por_pagina, p, Any[]), (ruta, c))
     end
-    lineas = [INICIO, "", "### Imágenes de terceros", "",
-              "Las imágenes que no son del autor, con su autoría, su fuente y su licencia (la misma información",
-              "aparece bajo cada imagen en la página). Las demás figuras son propias: muchas se generan con los",
-              "scripts `img/figuras.jl` de cada tema, con las librerías del libro. Esta lista la genera",
-              "`herramientas/imagenes/generar_creditos.jl` a partir de `img/creditos.json`.", ""]
+    lineas = [INICIO, "", "### " * t("Imágenes de terceros"), "",
+              partir(t("Las imágenes que no son del autor, con su autoría, su fuente y su licencia (la misma información aparece bajo cada imagen en la página). Las demás figuras son propias: muchas se generan con los scripts `img/figuras.jl` de cada tema, con las librerías del libro. Esta lista la genera `herramientas/imagenes/generar_creditos.jl` a partir de `img/creditos.json`."))..., ""]
     for pagina in sort(collect(keys(por_pagina)))
         append!(lineas, ["**$pagina**", ""])
         for (ruta, c) in sort(por_pagina[pagina]; by = first)
-            autor = isempty(c["autor"]) ? "autor sin identificar" : c["autor"]
+            autor = isempty(c["autor"]) ? t("autor sin identificar") : c["autor"]
             enlace = replace(c["fuente"], "(" => "%28", ")" => "%29")     # los paréntesis romperían el enlace
             autor = isempty(c["fuente"]) ? autor : "[$autor]($enlace)"
-            lic = isempty(c["licencia"]) ? "licencia sin comprobar" : c["licencia"]
+            lic = isempty(c["licencia"]) ? t("licencia sin comprobar") : c["licencia"]
             lic = isempty(c["url_licencia"]) ? lic : "[$lic]($(c["url_licencia"]))"
             push!(lineas, "- `$(basename(ruta))`: $autor · $lic")
         end

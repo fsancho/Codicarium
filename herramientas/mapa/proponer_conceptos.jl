@@ -175,28 +175,40 @@ function leer_respuesta(texto)
 end
 
 # ---------------------------------------------------------------- validar
+# Lo que se le dice al modelo de su respuesta cuando no vale (los problemas, que vuelven a él en el reintento) y los avisos
+# de cada concepto, que se guardan en el registro del códice: en el idioma del códice
+const PROBLEMA = (
+    sin_bloques = instrucciones_modelo("proponer_conceptos.sin_bloques", "no encuentro ningún bloque «=== CONCEPTO n ===» ni «=== NINGUNO ===»"),
+    sin_id = instrucciones_modelo("proponer_conceptos.sin_id", "un concepto sin ID"),
+    ya_existe = instrucciones_modelo("proponer_conceptos.ya_existe", "{id} ya existe en el mapa: si es el mismo, es una aparición"),
+    sin_nombre = instrucciones_modelo("proponer_conceptos.sin_nombre", "{id} sin NOMBRE"),
+    ciclo = instrucciones_modelo("proponer_conceptos.ciclo", "hay un ciclo entre los requisitos de los conceptos nuevos"),
+    tipo_raro = instrucciones_modelo("proponer_conceptos.tipo_raro", "tipo «{tipo}» no habitual"),
+    requisito_descartado = instrucciones_modelo("proponer_conceptos.requisito_descartado",
+                                                "requisito descartado: «{id}» no está en la lista (¿de un capítulo posterior o inventado?)"))
+
 function validar!(r, unidad, existentes, definidos_aqui)
     problemas = String[]
     conocidos = Set(x[1] for x in existentes)
     for c in r.conceptos                       # (primero, todos los ids con su capítulo delante)
-        isempty(c["id"]) && push!(problemas, "un concepto sin ID")
+        isempty(c["id"]) && push!(problemas, PROBLEMA.sin_id)
         c["id"] = startswith(c["id"], unidad * ".") ? c["id"] : unidad * "." * c["id"]
     end
     nuevos = Set(x["id"] for x in r.conceptos)
     por_clave = Dict(clave_id(x) => x for x in union(conocidos, nuevos))     # (para los ids escritos algo distinto)
     for c in r.conceptos
         avisos = String[]
-        c["id"] in conocidos && push!(problemas, "$(c["id"]) ya existe en el mapa: si es el mismo, es una aparición")
-        isempty(c["nombre"]) && push!(problemas, "$(c["id"]) sin NOMBRE")
+        c["id"] in conocidos && push!(problemas, replace(PROBLEMA.ya_existe, "{id}" => string(c["id"])))
+        isempty(c["nombre"]) && push!(problemas, replace(PROBLEMA.sin_nombre, "{id}" => string(c["id"])))
         c["tipo"] == "ejemplo" && (c["tipo"] = "problema")          # (como en el mapa: un ejemplo clásico es un «problema»)
-        c["tipo"] in TIPOS || (push!(avisos, "tipo «$(c["tipo"])» no habitual"); c["tipo"] = isempty(c["tipo"]) ? "idea" : c["tipo"])
+        c["tipo"] in TIPOS || (push!(avisos, replace(PROBLEMA.tipo_raro, "{tipo}" => string(c["tipo"]))); c["tipo"] = isempty(c["tipo"]) ? "idea" : c["tipo"])
         buenos = Any[]
         for q in c["requisitos"]
             # (un id sin capítulo puede ser de un concepto nuevo de esta misma sección)
             id = q["id"] in conocidos || q["id"] in nuevos ? q["id"] : (unidad * "." * q["id"]) in nuevos ? unidad * "." * q["id"] :
                  get(por_clave, clave_id(q["id"]), get(por_clave, clave_id(unidad * "." * q["id"]), q["id"]))
             if !(id in conocidos || id in nuevos)
-                push!(avisos, "requisito descartado: «$(q["id"])» no está en la lista (¿de un capítulo posterior o inventado?)")
+                push!(avisos, replace(PROBLEMA.requisito_descartado, "{id}" => string(q["id"])))
             elseif id == c["id"]
                 continue
             else
@@ -215,7 +227,7 @@ function validar!(r, unidad, existentes, definidos_aqui)
         id in camino && return true
         any(d -> haskey(dep, d) && ciclo(d, vcat(camino, id)), get(dep, id, String[]))
     end
-    any(c -> ciclo(c["id"], String[]), r.conceptos) && push!(problemas, "hay un ciclo entre los requisitos de los conceptos nuevos")
+    any(c -> ciclo(c["id"], String[]), r.conceptos) && push!(problemas, PROBLEMA.ciclo)
     for a in r.apariciones                     # (como los requisitos: un id sin capítulo puede ser de este capítulo)
         a["id"] in conocidos && continue
         a["id"] = (unidad * "." * a["id"]) in conocidos ? unidad * "." * a["id"] :
@@ -275,7 +287,7 @@ function proponer_seccion(modelo, nombre_modelo, unidad, pagina, s, propuestos)
         push!(mensajes, asistente(resp.texto))
         r = leer_respuesta(resp.texto)
         if isempty(r.conceptos) && !r.ninguno && isempty(r.apariciones)
-            problemas = ["no encuentro ningún bloque «=== CONCEPTO n ===» ni «=== NINGUNO ===»"]
+            problemas = [PROBLEMA.sin_bloques]
         else
             problemas = validar!(r, unidad, existentes, definidos_aqui)
         end
@@ -339,7 +351,7 @@ function registrar_cuaderno(fichero, nombre_modelo, unidad, pagina, carpeta, hac
         definidos_aqui = definidos_en(unidad, s)
         r = leer_respuesta(texto)
         problemas = isempty(r.conceptos) && !r.ninguno && isempty(r.apariciones) ?
-            ["no encuentro ningún bloque «=== CONCEPTO n ===» ni «=== NINGUNO ===»"] : validar!(r, unidad, existentes, definidos_aqui)
+            [PROBLEMA.sin_bloques] : validar!(r, unidad, existentes, definidos_aqui)
         isempty(problemas) || println("  ! «$(s["titulo"])»: $(join(problemas, "; "))")
         foreach(c -> isempty(c["avisos"]) || println("  ! $(c["id"]): $(join(c["avisos"], "; "))"), r.conceptos)
         reg["secciones"][clave_seccion(s)] = registro_seccion(s, r, existentes, definidos_aqui, nombre_modelo, time())

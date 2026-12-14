@@ -2,10 +2,10 @@
 # conceptos, preguntas de autoevaluación, usos), en INGLÉS: las que reciben los modelos cuando el códice está en inglés
 # (`[libro] idioma = "en"` en libro.toml), porque lo que escriben va al códice.
 #
-# Lo lee Comun.instrucciones_modelo("nombre", texto_es) (herramientas/comun/instrucciones_modelo.jl): la versión española
-# es la del código de cada herramienta; aquí, `"nombre" = """…"""` con su traducción (con comillas: los nombres llevan
-# puntos). Sin una entrada, el modelo recibe la española, y la pieza «Traducciones» del panel avisa de lo que falta
-# (herramientas/idiomas/traducciones.jl).
+# Lo lee Comun.instrucciones_modelo("nombre", texto_es) (herramientas/comun/instrucciones_modelo.jl; las entradas «llm.…»,
+# _instrucciones_llm de Julia/Servidor/llm/LLM.jl): la versión española es la del código de cada herramienta; aquí,
+# `"nombre" = """…"""` con su traducción (con comillas: los nombres llevan puntos). Sin una entrada, el modelo recibe la
+# española, y la pieza «Traducciones» del panel avisa de lo que falta (herramientas/idiomas/traducciones.jl).
 #
 # Los HUECOS ({libro}, {titulo}, {n}…) se conservan tal cual: la herramienta los rellena después. Y no se traducen los
 # MARCADORES ni los NOMBRES DE CAMPO que la herramienta lee en la respuesta («=== RESUMEN n ===», «=== CONCEPTO n ===»,
@@ -167,6 +167,14 @@ into practice; se anticipa = it is previewed here; también se presenta aquí = 
 "proponer_conceptos.etiqueta_capitulo" = """CHAPTER: “{titulo}” (chapter id: {unidad}). Its sections:"""
 "proponer_conceptos.etiqueta_texto" = """TEXT OF THE SECTION “{titulo}”:"""
 "proponer_conceptos.reintento" = """There are problems: {problemas}. Repeat the COMPLETE answer, corrected, in the same format."""
+# (los problemas que vuelven al modelo en el reintento, y los avisos de cada concepto, que se guardan en el registro)
+"proponer_conceptos.sin_bloques" = """I cannot find any block “=== CONCEPTO n ===” or “=== NINGUNO ===”"""
+"proponer_conceptos.sin_id" = """a concept without ID"""
+"proponer_conceptos.ya_existe" = """{id} already exists in the map: if it is the same one, it is an appearance"""
+"proponer_conceptos.sin_nombre" = """{id} without NOMBRE"""
+"proponer_conceptos.ciclo" = """there is a cycle among the prerequisites of the new concepts"""
+"proponer_conceptos.tipo_raro" = """unusual type “{tipo}”"""
+"proponer_conceptos.requisito_descartado" = """prerequisite discarded: “{id}” is not in the list (from a later chapter, or invented?)"""
 
 # ── herramientas/asistente/autoevaluacion.jl: las preguntas de autoevaluación y la segunda opinión («el estudiante») ──
 "autoevaluacion.preguntas" = """
@@ -261,6 +269,25 @@ MOTIVO: (one or two sentences)
 "autoevaluacion.reintento_formato" = """There are format problems: {problemas}. Repeat ONLY those questions, complete and with their marker “=== PREGUNTA n ===”."""
 "autoevaluacion.fallo" = """in question {i}, {fallo}"""
 "autoevaluacion.reintento_codigo" = """I have run the code of the questions with the library: {fallos}. Correct those questions (the code, the answer or the options, whatever is wrong) and repeat them in full, with their marker “=== PREGUNTA n ===”. Remember: the code must be self-contained."""
+# (los problemas que vuelven al modelo en los reintentos; lo que dice el código al comprobarlas, también en el registro)
+"autoevaluacion.falta_campo" = """{campo} is missing"""
+"autoevaluacion.falta_tipo" = """TIPO is missing (opcion, numerica or codigo)"""
+"autoevaluacion.respuesta_no_numero" = """RESPUESTA is not a number"""
+"autoevaluacion.faltan_opciones" = """OPCIONES are missing (A, B, C and D)"""
+"autoevaluacion.correcta_no_letra" = """CORRECTA is not a letter"""
+"autoevaluacion.falta_pregunta" = """question {i} is missing"""
+"autoevaluacion.en_pregunta" = """question {i}: {problema}"""
+"autoevaluacion.no_termino" = """it did not finish in {s} s"""
+"autoevaluacion.fallo_proceso" = """the checking process failed. {detalle}"""
+"autoevaluacion.fallo_error" = """running its code gives this error: {error}"""
+"autoevaluacion.fallo_numerica" = """its COMPROBACION code returns {obtenido}, not the RESPUESTA {respuesta}"""
+"autoevaluacion.fallo_codigo" = """the CODIGO returns {obtenido}; {coincide} and CORRECTA says {correcta}"""
+"autoevaluacion.ninguna_opcion" = """it does not match any option"""
+"autoevaluacion.coincide_opcion" = """it matches option {letras}"""
+"autoevaluacion.comprobada" = """checked by running it (it gives {obtenido})"""
+"autoevaluacion.juez_bien" = """the judge ({juez}) answers it correctly"""
+"autoevaluacion.juez_error" = """the judge could not be consulted: {error}"""
+"autoevaluacion.juez_falta" = """the second opinion is missing (judge's notebook: --pedir-juez)"""
 
 # ── herramientas/asistente/usos.jl: los usos de funciones y conceptos, para el índice del asistente del lector ──
 "usos" = """
@@ -289,3 +316,15 @@ Mandatory rules:
 "usos.reintento" = """Some use or some marker is missing. Repeat the complete answer: {n} uses, each one after its line “=== USO n ===”."""
 "usos.contexto_libreria" = """They are functions and types of the library {libreria}. Its header says: {cabecera}"""
 "usos.contexto_capitulo" = """They are concepts of the chapter “{capitulo}” of the book."""
+
+# ── Julia/Servidor/llm/LLM.jl: pedir_json, la salida estructurada (el formato y los errores del reintento) ──
+"llm.formato" = """Reply ONLY with a JSON object, with no other text, with these fields:"""
+"llm.uno_de" = """one of {opciones}"""
+"llm.reintento" = """Your answer is not valid: {problemas}. Repeat the corrected answer, only the JSON object."""
+"llm.sin_json" = """the answer does not contain a valid JSON object"""
+"llm.falta_campo" = """the field \"{campo}\" is missing"""
+"llm.no_es_opcion" = """\"{campo}\" must be one of: {opciones} (it is {valor})"""
+"llm.no_es_numero" = """\"{campo}\" must be a number"""
+"llm.no_es_entero" = """\"{campo}\" must be an integer"""
+"llm.no_es_booleano" = """\"{campo}\" must be true or false"""
+"llm.no_es_texto" = """\"{campo}\" must be a string"""

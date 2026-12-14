@@ -13,6 +13,7 @@ isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", 
 module Bibtex
 
 using Main.Comun
+using Main.Comun.Idioma: t
 using Unicode
 
 export bibtex_a_csl
@@ -22,7 +23,8 @@ const TIPOS = Dict("article" => "article-journal", "inproceedings" => "paper-con
                    "phdthesis" => "thesis", "mastersthesis" => "thesis", "techreport" => "report", "manual" => "report",
                    "unpublished" => "manuscript", "misc" => "article", "online" => "webpage", "electronic" => "webpage",
                    "software" => "software")
-const GENEROS = Dict("phdthesis" => "Tesis doctoral", "mastersthesis" => "Trabajo de fin de máster")
+# (el género de las tesis: va a las referencias del códice y lo ve el lector, así que en el idioma del códice)
+genero(tipo) = tipo == "phdthesis" ? t("Tesis doctoral") : tipo == "mastersthesis" ? t("Trabajo de fin de máster") : nothing
 # Los acentos de LaTeX más habituales: \'e, \"o, \~n, \`a, \^o, \c{c}, \v{c}, {\i}, \ss, \o, \aa...
 const ACENTOS = Dict("'" => "\u0301", "`" => "\u0300", "^" => "\u0302", "\"" => "\u0308", "~" => "\u0303", "=" => "\u0304",
                      "." => "\u0307", "u" => "\u0306", "v" => "\u030c", "H" => "\u030b", "c" => "\u0327", "k" => "\u0328", "r" => "\u030a")
@@ -148,7 +150,7 @@ end
 
 function a_csl(tipo, clave, c)
     csl = objeto("type" => get(TIPOS, tipo, "article"))
-    haskey(GENEROS, tipo) && (csl["genre"] = GENEROS[tipo])
+    genero(tipo) === nothing || (csl["genre"] = genero(tipo))
     haskey(c, "author") && (csl["author"] = personas(c["author"]))
     haskey(c, "editor") && (csl["editor"] = personas(c["editor"]))
     haskey(c, "title") && (csl["title"] = latex_a_texto(c["title"]))

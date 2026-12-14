@@ -51,6 +51,8 @@ excluir = [
     # (lo propio de este libro en el panel)
     "herramientas/panel/piezas_libro.json", "herramientas/panel/tareas_libro.json", "herramientas/panel/huellas.json",
     "herramientas/sistema_instalado.json",
+    # (las traducciones que propone un modelo, mientras esperan la revisión: herramientas/idiomas/proponer_traducciones.jl)
+    "herramientas/idiomas/propuestas.json",
     # (las herramientas propias de cada libro)
     "herramientas/libro/*",
     # (los ficheros propios de las páginas de cada libro: estilos, scripts, letras…)

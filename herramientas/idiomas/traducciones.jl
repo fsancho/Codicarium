@@ -31,7 +31,10 @@ const IDIOMA_ORIGEN = "es"
 const ESQUELETO = "herramientas/nuevo_libro/esqueleto"
 const CARPETAS = ["md", joinpath("Julia", "Servidor"), "Mapa", "herramientas"]
 const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.html", "Mapa/*.js", "Mapa/index.html",
-                 "herramientas/indice/capitulos.jl", "herramientas/cursos/nuevo_curso.jl", ESQUELETO * "/*"]   # («*» vale también «/»)
+                 "herramientas/indice/capitulos.jl", "herramientas/cursos/nuevo_curso.jl", "herramientas/nuevo_libro/nuevo_libro.jl",
+                 "herramientas/bibliografia/comun.jl", "herramientas/bibliografia/fuentes_mapa.jl", "herramientas/bibliografia/bibtex.jl",
+                 "herramientas/imagenes/generar_creditos.jl",
+                 ESQUELETO * "/*"]   # («*» vale también «/»)
 const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*",
                     # (los datos del mapa de cada códice, que se generan)
                     "Mapa/conceptos.js", "Mapa/secciones.js", "Mapa/itinerarios.js", "Mapa/fuentes.js",
@@ -259,24 +262,25 @@ function claves_instrucciones(ruta)
 end
 function estado_instrucciones(raiz, codigo)
     f = joinpath(raiz, CATALOGOS, "asistente_$codigo.js")
-    isfile(f) || return "faltan"
+    isfile(f) || return ta("faltan")
     es = joinpath(raiz, "md", "asistente_instrucciones.js")
-    a, b = try (claves_instrucciones(f), claves_instrucciones(es)) catch; return "no se pueden leer" end
-    return a == b ? "" : "no tienen las mismas partes que las españolas"
+    a, b = try (claves_instrucciones(f), claves_instrucciones(es)) catch; return ta("no se pueden leer") end
+    return a == b ? "" : ta("no tienen las mismas partes que las españolas")
 end
 
 # Las INSTRUCCIONES de los modelos que proponen algo para el códice (Comun.instrucciones_modelo("nombre", …), en las
-# herramientas): en cada idioma, herramientas/idiomas/modelos_<código>.toml tiene que traer todas. "" si están; si no,
-# cuáles faltan.
+# herramientas; y _instrucciones_llm("llm.…", …), lo que pedir_json de Julia/Servidor/llm/LLM.jl le dice al modelo): en
+# cada idioma, herramientas/idiomas/modelos_<código>.toml tiene que traer todas. "" si están; si no, cuáles faltan.
 function nombres_modelos(raiz)
     res = String[]
-    d = joinpath(raiz, "herramientas")
-    isdir(d) || return res
-    for (carpeta, _, fs) in recorrer(d), f in fs
-        endswith(f, ".jl") || continue
-        occursin("idiomas", carpeta) && continue
-        for m in eachmatch(r"instrucciones_modelo\(\s*\"([\w.]+)\"", read(joinpath(carpeta, f), String))
-            push!(res, m[1])
+    for d in (joinpath(raiz, "herramientas"), joinpath(raiz, "Julia", "Servidor", "llm"))
+        isdir(d) || continue
+        for (carpeta, _, fs) in recorrer(d), f in fs
+            endswith(f, ".jl") || continue
+            occursin("idiomas", carpeta) && continue
+            for m in eachmatch(r"(?:instrucciones_modelo|_instrucciones_llm)\(\s*\"([\w.]+)\"", read(joinpath(carpeta, f), String))
+                push!(res, m[1])
+            end
         end
     end
     return sort(unique(res))
@@ -285,9 +289,10 @@ function estado_modelos(raiz, codigo)
     nombres = nombres_modelos(raiz)
     isempty(nombres) && return ""
     f = joinpath(raiz, "herramientas", "idiomas", "modelos_$codigo.toml")
-    tabla = isfile(f) ? (try Comun.TOML.parsefile(f) catch; return "herramientas/idiomas/modelos_$codigo.toml no se puede leer" end) : Dict()
+    tabla = isfile(f) ? (try Comun.TOML.parsefile(f) catch; return ta("{fichero} no se puede leer"; fichero = "herramientas/idiomas/modelos_$codigo.toml") end) : Dict()
     faltan = [n for n in nombres if !(get(tabla, n, "") isa AbstractString) || isempty(strip(get(tabla, n, "")))]
-    return isempty(faltan) ? "" : "faltan las instrucciones de los modelos en herramientas/idiomas/modelos_$codigo.toml: " * join(faltan, ", ")
+    return isempty(faltan) ? "" : ta("faltan las instrucciones de los modelos en {fichero}: {nombres}";
+                                     fichero = "herramientas/idiomas/modelos_$codigo.toml", nombres = join(faltan, ", "))
 end
 
 """
@@ -309,7 +314,7 @@ function estado(raiz)
             (codigo = codigo, traducciones = length(cat),
              faltan = unique(x -> x.clave, [x for x in textos if !haskey(cat, x.clave)]),
              sobran = [String(k) for k in keys(cat) if !(k in claves)],
-             instrucciones = cj.id == "lector" ? join(filter(!isempty, [(a = estado_instrucciones(raiz, codigo); isempty(a) ? a : "las del asistente (md/idiomas/asistente_$codigo.js): " * a), estado_modelos(raiz, codigo)]), "; ") : "")
+             instrucciones = cj.id == "lector" ? join(filter(!isempty, [(a = estado_instrucciones(raiz, codigo); isempty(a) ? a : ta("las del asistente ({fichero}): {estado}"; fichero = "md/idiomas/asistente_$codigo.js", estado = a)), estado_modelos(raiz, codigo)]), "; ") : "")
         end
         (id = cj.id, nombre = cj.nombre, catalogos = cj.catalogos, textos = length(claves), usos = length(textos),
          idiomas = porIdioma)

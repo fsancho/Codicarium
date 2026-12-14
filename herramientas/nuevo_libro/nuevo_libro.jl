@@ -27,6 +27,7 @@ Después: el entorno de Julia (Pkg.instantiate) y el panel del códice nuevo; lo
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
 isdefined(Main, :SistemaLibro) || Base.include(Main, joinpath(@__DIR__, "sistema_libro.jl"))
+isdefined(Main, :Plantilla) || Base.include(Main, joinpath(@__DIR__, "plantilla.jl"))
 
 module NuevoLibro
 
@@ -35,6 +36,7 @@ using Main.Comun.Idioma: t
 import Main.Comun.Idioma
 using Main.SistemaLibro
 import Main.SistemaLibro: herramienta_del_libro
+using Main.Plantilla
 using Dates, Unicode
 
 const ESQUELETO = joinpath(@__DIR__, "esqueleto")
@@ -148,27 +150,24 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     escribir_registro(destino, sistema, raiz)
     println(io, ta("1. Sistema: {n} ficheros copiados (según sistema.toml)."; n = length(sistema)))
 
-    # 2. El esqueleto (y, con --ejemplo, el códice de ejemplo encima)
-    # (las VARIANTES por idioma: un fichero puede tener al lado su versión en otro idioma, con el código antes de la
-    #  última extensión —LEEME.en.md, Julia/empieza.en.html, llm.toml.en.ejemplo—; en un códice de ese idioma se copia
-    #  la variante con el nombre del original, y en los demás no se copia. Los códigos, los de los catálogos md/idiomas/)
-    codigos = Set(replace(f, ".js" => "") for f in readdir(joinpath(RAIZ_SISTEMA, "md", "idiomas")) if occursin(r"^[a-z]{2,3}\.js$", f))
-    variante(rel) = (m = match(r"^(.*)\.([a-z]{2,3})(\.[^./]+)$", rel); m !== nothing && m[2] in codigos ? m : nothing)
-    con_idioma(rel) = (m = match(r"^(.*)(\.[^./]+)$", rel); m === nothing ? rel * "." * idioma : m[1] * "." * idioma * m[2])
+    # 2. El esqueleto (y, con --ejemplo, el códice de ejemplo encima), en el idioma del códice: sus VARIANTES, sus textos
+    #    {{t:…}} y sus NOMBRES (plantilla.jl)
+    codigos = codigos_idioma()
+    pares = nombres(idioma)
     function poner(carpeta)
         n = 0
         for (dir, _, ficheros) in recorrer(carpeta), f in ficheros
             origen = joinpath(dir, f)
             rel = replace(relpath(origen, carpeta), '\\' => '/')
             es_ejemplo(rel) && continue
-            v = variante(rel)
+            v = variante(rel, codigos)
             if v !== nothing                                  # (una variante: solo la del idioma del códice, y con el nombre del original)
                 v[2] == idioma || continue
                 rel = v[1] * v[3]
-            elseif idioma != "es" && isfile(joinpath(carpeta, con_idioma(rel)))
+            elseif fichero_de_plantilla(carpeta, rel, idioma) != joinpath(carpeta, rel)
                 continue                                      # (el original, si hay variante en el idioma del códice)
             end
-            rel = replace(rel, "__librerias__" => o["librerias"], "__practicas__" => o["practicas"])
+            rel = renombrar(replace(rel, "__librerias__" => o["librerias"], "__practicas__" => o["practicas"]), pares)
             rel == "gitignore" && (rel = ".gitignore")
             d = joinpath(destino, rel)
             libre(d) || continue
@@ -176,7 +175,8 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
             valores = rel == "libro.toml" ? en_toml : datos
             # ({{t:Texto}}: el texto, en el idioma del códice, con los datos como huecos, {librerias}; la comprobación de
             #  traducciones los busca en el esqueleto)
-            texto = replace(texto, r"\{\{t:(.*?)\}\}"s => m -> t(chop(m; head = 4, tail = 2); (Symbol(k) => v for (k, v) in datos)...))
+            #  (y los NOMBRES de la plantilla, antes de poner los datos del autor, que no se tocan)
+            texto = renombrar(traducir_textos(texto, datos), pares)
             texto = replace(texto, r"\{\{(\w+)\}\}" => m -> get(valores, m[3:end-2], m))
             escribir_texto(d, texto)
             n += 1
@@ -191,9 +191,8 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         # el índice, con los capítulos que ya haya en Temas/ (en orden alfabético: se ordenan luego en la página «Contenido»)
         temas = joinpath(destino, "Temas")
         caps = isdir(temas) ? sort([c for c in readdir(temas) if isfile(joinpath(temas, c, "index.html"))]) : String[]
-        indice = objeto("descripcion" => "El ÍNDICE del códice: partes y capítulos, en orden. La sección «Contenido» de la portada se genera " *
-                                         "desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
-                        "partes" => [objeto("titulo" => "Capítulos", "capitulos" => [objeto("carpeta" => c, "titulo" => replace(c, '_' => ' '),
+        indice = objeto("descripcion" => t("El ÍNDICE del códice: partes y capítulos, en orden. La sección «Contenido» de la portada se genera desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»)."),
+                        "partes" => [objeto("titulo" => t("Capítulos"), "capitulos" => [objeto("carpeta" => c, "titulo" => replace(c, '_' => ' '),
                                                                                          "descripcion" => "", "numerado" => true) for c in caps])])
         escribir_texto(joinpath(temas, "indice.json"), json_texto(indice; sangria = 1) * "\n")
         isempty(caps) || herramienta_del_libro(destino, "herramientas", "indice", "indice.jl")

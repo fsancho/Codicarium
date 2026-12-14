@@ -272,7 +272,11 @@ cambian sus rutas en todo el códice. La primera parte
   `ta_luego("…")` para que la comprobación lo encuentre. El Scriptorium, con su catálogo `biblioteca/idiomas/`.
   Las instrucciones a los modelos que proponen algo PARA EL CÓDICE (resúmenes, conceptos, pegamento, preguntas, usos),
   en el idioma del códice: `instrucciones_modelo("nombre", raw"""…""")` (la versión española en el código; las
-  demás, en `herramientas/idiomas/modelos_<código>.toml`). La comprobación mira los tres conjuntos (lector, autor,
+  demás, en `herramientas/idiomas/modelos_<código>.toml`); también los avisos que se le devuelven al modelo en los
+  reintentos (los de `LLM.pedir_json`, entradas `llm.…`) y las notas que una herramienta escribe en un fichero del códice.
+  Un texto que una herramienta ESCRIBE en el códice (créditos, citas, descripciones), con `t()` e `Idioma.cargar!(raiz)`.
+  Las traducciones que faltan las puede proponer un modelo (tarea «Proponer traducciones», `idiomas/proponer_traducciones.jl`):
+  esperan en la bandeja y solo entran en el catálogo al aceptarlas. La comprobación mira los tres conjuntos (lector, autor,
   Scriptorium), cada uno con su catálogo; `--fusionar [autor|scriptorium] en [--sin-huerfanas] f.json` añade
   traducciones.
 

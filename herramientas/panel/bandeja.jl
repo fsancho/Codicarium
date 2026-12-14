@@ -12,7 +12,12 @@ Cada elemento: {tipo, clave, titulo, subtitulo, motivo, estado, contenido, edita
 
 # (una función, no una constante: los nombres, en el idioma del autor, que puede cambiarlo con el panel abierto)
 tipos_bandeja() = Dict("concepto" => ta("Conceptos propuestos"), "pregunta" => ta("Preguntas de autoevaluación"), "resumen" => ta("Resúmenes de conceptos"),
-                       "pegamento" => ta("Textos de enlace"), "referencia" => ta("Referencias"), "imagen" => ta("Imágenes"))
+                       "pegamento" => ta("Textos de enlace"), "referencia" => ta("Referencias"), "imagen" => ta("Imágenes"),
+                       "traduccion" => ta("Traducciones propuestas"))
+
+# (el nombre de un conjunto de textos y la clave de una traducción propuesta en la bandeja: conjunto|código|texto)
+nombre_conjunto(c) = c == "lector" ? ta("lo que ve el lector") : c == "autor" ? ta("el panel y las herramientas") : ta("el Scriptorium")
+clave_traduccion(clave) = split(clave, '|'; limit = 3)
 
 function datos_bandeja()
     elementos = Any[]
@@ -83,6 +88,15 @@ function datos_bandeja()
             "motivo" => ta("sin revisar"), "estado" => "revisar", "contenido" => e,
             "editar" => "/imagenes#" * ruta, "quitable" => false))
     end
+    # Traducciones que ha propuesto un modelo (herramientas/idiomas/proponer_traducciones.jl): se aceptan tal cual o
+    # retocadas en la propia tarjeta
+    for x in (try ProponerTraducciones.pendientes(RAIZ) catch; [] end)
+        push!(elementos, Dict("tipo" => "traduccion", "clave" => join([x.conjunto, x.codigo, x.clave], "|"), "titulo" => x.clave,
+            "subtitulo" => ta("{conjunto} · {fichero}"; conjunto = nombre_conjunto(x.conjunto), fichero = x.fichero),
+            "motivo" => ta("traducción al «{idioma}» propuesta por {modelo}"; idioma = x.codigo, modelo = x.modelo), "estado" => "revisar",
+            "contenido" => Dict("original" => x.clave, "propuesta" => x.propuesta, "plural" => x.plural, "idioma" => x.codigo),
+            "editar" => "", "boton" => ta("✓ Aceptar (al catálogo)"), "quitable" => true))
+    end
     tipos = tipos_bandeja()
     cuentas = Dict(t => count(x -> x["tipo"] == t, elementos) for t in keys(tipos))
     return Dict("elementos" => elementos, "cuentas" => cuentas, "tipos" => tipos)
@@ -92,7 +106,7 @@ end
 function marcar_bandeja(orden)
     tipo, clave, accion = String(orden["tipo"]), String(orden["clave"]), String(get(orden, "accion", "revisado"))
     accion in ("revisado", "quitar") || error(ta("acción no válida"))
-    accion == "quitar" && !(tipo in ("pregunta", "concepto")) && error(ta("eso no se puede quitar desde la bandeja"))
+    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion")) && error(ta("eso no se puede quitar desde la bandeja"))
     if tipo == "concepto"
         carpeta, ancla, cual, id = split(clave, '|'; limit = 4)
         return editar_conceptos(Dict("accion" => accion == "quitar" ? "quitar" : "aceptar",
@@ -112,6 +126,10 @@ function marcar_bandeja(orden)
         return editar_referencia(Dict("accion" => "revisar", "id" => clave, "revisado" => true))
     elseif tipo == "imagen"
         return guardar_credito(clave, Dict("revisado" => true))
+    elseif tipo == "traduccion"                       # (con «valor», la traducción retocada en la tarjeta)
+        conjunto, codigo, texto = clave_traduccion(clave)
+        return accion == "quitar" ? ProponerTraducciones.quitar!(RAIZ, conjunto, codigo, texto) :
+                                    ProponerTraducciones.aceptar!(RAIZ, conjunto, codigo, texto, get(orden, "valor", nothing))
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
@@ -135,6 +153,8 @@ function desmarcar_bandeja(tipo, clave, accion = "revisado")
         return editar_referencia(Dict("accion" => "revisar", "id" => clave, "revisado" => false))
     elseif tipo == "imagen"
         return guardar_credito(clave, Dict("revisado" => false))
+    elseif tipo == "traduccion"
+        return ProponerTraducciones.deshacer!(RAIZ, clave_traduccion(clave)...)
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
