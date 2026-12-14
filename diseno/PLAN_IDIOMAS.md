@@ -130,7 +130,8 @@ lector; el español es el idioma de origen (sin catálogo: es la clave de cada t
       la consola al arrancar, la página «Configurar el modelo de lenguaje» —con `data-t`, que md/idioma.js traduce en
       las páginas HTML fijas— y la de error 404; el paquete de prácticas lleva los catálogos; `CODICE_IDIOMA=en` fuerza
       el idioma del servidor para probarlo. Sin traducir aún: `Julia/Servidor/index.html`, la ayuda del servidor, que
-      es documentación —fase 3— y el aviso de puertos ocupados de puertos.jl): los mensajes que llegan al lector (errores, tiempo agotado, sin servidor).
+      es documentación —fase 3—; el aviso de puertos ocupados de puertos.jl, hecho el 14-12-2026, y, en inglés, «codex
+      server» en todos los mensajes del servidor): los mensajes que llegan al lector (errores, tiempo agotado, sin servidor).
 - [x] **1.7 Lo que se genera** (13-12-2026): el motor del mapa (`Mapa/mapa.js` y `curso.js` con t(); `Mapa/index.html`
       con `data-t`, que `mapa.js` traduce antes de conectar sus controles —`traducirPagina` quita la marca, así que
       traducir dos veces no rehace nada—; el `lang` del mapa y de `Mapa/curso.html` lo pone `aplicar.jl` desde

@@ -2,10 +2,10 @@
 // del código; el valor, su traducción (o {"one": …, "other": …} para los que cambian con el número). Un objeto JSON en
 // una sola asignación: lo lee también Julia. Lo comprueba (y propone lo que falta) la pieza «Traducciones» del panel.
 (window.CODICE_TRADUCCIONES ||= {})["en"] = {
-"Servidor del libro": "Book server",
+"Servidor del libro": "Codex server",
 "Códice: {titulo}": "Codex: {titulo}",
-"Servidor del libro · arrancando (puede tardar un minuto; la primera vez, varios)": "Book server · starting (this may take a minute; several the first time)",
-"Servidor del libro «{titulo}» · arrancando (puede tardar un minuto; la primera vez, varios)": "Book server “{titulo}” · starting (this may take a minute; several the first time)",
+"Servidor del libro · arrancando (puede tardar un minuto; la primera vez, varios)": "Codex server · starting (this may take a minute; several the first time)",
+"Servidor del libro «{titulo}» · arrancando (puede tardar un minuto; la primera vez, varios)": "Codex server “{titulo}” · starting (this may take a minute; several the first time)",
 "[1/3] Comprobando los paquetes (la primera vez se instalan: necesita internet)…": "[1/3] Checking the packages (the first time they are installed: this needs internet)…",
 "Abre {url} en el navegador.": "Open {url} in your browser.",
 "El servidor de este códice ya está en marcha en {url}: se usa ese (esta ventana se puede cerrar).": "This codex's server is already running at {url}: using that one (you can close this window).",
@@ -153,6 +153,9 @@
 "Falta el nombre del modelo.": "The model name is missing.",
 "El servicio ha respondido, pero no como la API compatible con OpenAI: ¿es la dirección base de su API? ({respuesta})": "The service answered, but not like the OpenAI-compatible API: is this the base address of its API? ({respuesta})",
 "No se puede leer {fichero} (¿está mal escrito?): arréglalo o bórralo y vuelve a guardar.": "Cannot read {fichero} (is it badly written?): fix it or delete it and save again.",
+"Están ocupados todos los puertos del {a} al {b} de este ordenador: los usan otros programas, o": "All the ports from {a} to {b} on this computer are taken: other programs are using them, or",
+"Windows los reserva. Para ver los que reserva Windows:  {orden}": "Windows reserves them. To see the ones Windows reserves:  {orden}",
+"y qué programa usa un puerto (p. ej. el {a}):  {orden}": "and which program uses a port (e.g. {a}):  {orden}",
 "y": "and",
 "Capítulo {n}": "Chapter {n}",
 "(Esta parte está más arriba, en este mismo curso.)": "(This part is further up, in this same course.)",
@@ -556,7 +559,7 @@
 "julia(): ha fallado un bloque de Julia anterior de la página": "julia(): an earlier Julia block on the page has failed",
 "En la expresión: {codigo}": "In the expression: {codigo}",
 "🛟 ¿Por qué falla?": "🛟 Why does it fail?",
-" lo explica el modelo de tu servidor del libro (tu llm.toml)": " explained by the model of your book's server (your llm.toml)",
+" lo explica el modelo de tu servidor del libro (tu llm.toml)": " explained by the model of your codex server (your llm.toml)",
 "Pensando en el error… {s} s": "Thinking about the error… {s} s",
 "Ayuda de las librerías que cita": "Help for the libraries it cites",
 "Explicación de {modelo} ({s} s). Puede equivocarse: compruébala antes de cambiar el código.": "Explanation by {modelo} ({s} s). It may be wrong: check it before changing the code.",
