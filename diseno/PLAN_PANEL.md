@@ -375,6 +375,8 @@ Propuesta:
   mucho las piezas. Revisable.
 - [x] **«Poner al día»**: lanza lo derivado; lo que usa un LLM, solo si se marca (va desmarcado y con su duración).
   Publicar y git, nunca (24-11-2026).
-- [ ] **Granularidad de las piezas**: hoy «Capítulos» es una pieza; ¿conviene ver el estado por capítulo (25 filas) o
+- [x] **Granularidad de las piezas**: hoy «Capítulos» es una pieza; ¿conviene ver el estado por capítulo (25 filas) o
   solo el agregado con el detalle en la ficha? Propuesta: agregado en el esquema, desglose en la ficha.
-- [ ] **Nombre** del sistema para presentarlo fuera (hoy «IAJulia» es el libro, no la herramienta).
+  (14-12-2026, al repasar) Hecho así: «Capítulos» es una pieza en el esquema y la ficha da el detalle capítulo a capítulo (reglas.jl, un problema por capítulo).
+- [x] **Nombre** del sistema para presentarlo fuera (hoy «IAJulia» es el libro, no la herramienta).
+  (14-12-2026, al repasar) Decidido el 30-11-2026: Codicarium (sus libros, «códices»); solo en `nombre` de sistema.toml.

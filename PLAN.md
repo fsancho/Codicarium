@@ -297,8 +297,10 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       cuando la forma es el nombre de los dos conceptos).
 - [ ] Parecidos de NOMBRE DISTINTO: la búsqueda solo empareja nombres o alias iguales; que un modelo (o incrustaciones)
       proponga también parejas que se llaman distinto («medida invariante» / «distribución estacionaria» sin alias común).
-- [ ] La página «Conceptos comunes» tarda unos 5 s en cargar (lee los mapas de todos los códices). (NetLogo, que el
+- [x] La página «Conceptos comunes» tarda unos 5 s en cargar (lee los mapas de todos los códices). (NetLogo, que el
       10-12 faltaba en «Mis códices» de este ordenador, ya está: comprobado el 11-12-2026.)
+      (14-12-2026) Medido: leer los mapas cuesta 0,3 s; la primera llamada tardaba 1,9 s por la compilación. El
+      Scriptorium la hace en segundo plano al arrancar: ahora, 0,2 s la primera vez y 0,02 s después.
 - [x] (10-12-2026) USAR el mapa común (decidido con el autor: primero 1 y 2):
       1. En cada códice, «En otros códices» en la ficha de cada concepto del mapa (y «También en: …» en la ficha
          flotante): el mismo concepto en otros códices y los relacionados, con enlace a su sección y a buscarlo en el
@@ -508,6 +510,8 @@ herramientas del autor pueden seguir en Julia (el taller).
 - [ ] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
       JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`) (~2–3 sesiones; la parte
       que más se tiende a subestimar).
+      (14-12-2026) Esperan a un códice con librerías de Python o JavaScript (hoy ninguno: Inferencia Causal declara
+      `[codigo.python]`, pero sin carpeta). El importador de LaTeX ya conserva el lenguaje de cada listado.
 - [ ] 5. Otros lenguajes, solo si un códice real lo pide: Lua, en el navegador (wasmoon o fengari), barato; Rust y
       Haskell, que se compilan, con un adaptador al protocolo de los kernels de Jupyter (evcxr, IHaskell), que sirve
       para cualquier lenguaje con kernel (~2 sesiones, más lo que cueste cada instalación: IHaskell en Windows es
@@ -539,6 +543,9 @@ herramientas del autor pueden seguir en Julia (el taller).
 - [ ] Siguientes fuentes para «Explícame esto» (propuestas el 11-12-2026): (3) los conceptos de la sección en el
       mapa (no solo los que nombra el trozo), (5) el perfil del lector (`[asistente] lectores` ya va; quizá el curso
       que sigue) y (6) una búsqueda mejor para trozos con poca palabra (una fórmula sola).
+      (14-12-2026) Hechas la (3) —con los conceptos que nombra el trozo entran los que DEFINE su sección, hasta
+      MAX_ANCLADOS— y la (6) —un trozo de menos de tres palabras se busca también con el texto que lo rodea—. Queda la
+      (5): la página no sabe qué curso sigue el lector.
 - [x] (11-12-2026) «📋 Copiar para un chat», para TODOS los lectores (con modelo, sin él y sin servidor): junto a
       «Redactar una respuesta» / «Explícamelo» (y solo, si no hay modelo), copia la misma petición que el servidor
       manda al modelo —instrucciones, contexto del trozo y fragmentos, cada uno con su enlace a la web del códice— en UN
@@ -547,12 +554,19 @@ herramientas del autor pueden seguir en Julia (el taller).
       `md/asistente_instrucciones.js` (JSON tras el «=»), que leen el servidor y las páginas (el paquete de prácticas
       lo lleva); `aplicar.jl` pasa a `window.LIBRO` la web y la presentación del asistente (`[web] url`,
       `[asistente] descripcion` y `lectores`).
-- [ ] «Llévate el libro a tu chat» (propuesto el 11-12-2026): el capítulo (o el libro) en texto, con sus enlaces, más
+- [x] «Llévate el libro a tu chat» (propuesto el 11-12-2026): el capítulo (o el libro) en texto, con sus enlaces, más
       unas instrucciones (citar, marcar lo de fuera, no resolver ejercicios), para subirlo UNA vez a un proyecto de
       ChatGPT o Claude, o a NotebookLM, y conversar con él. Una pieza del panel que se rehace con «Poner al día».
+      Hecho el 14-12-2026, SIN pieza: lo arma la página (md/asistente.js) con el texto de Mapa/secciones.js, que ya se
+      publica: en «Pregunta al libro» sin pregunta, «📥 Este capítulo» y «📥 El libro entero» descargan un Markdown con el
+      enlace de cada sección y las instrucciones «libro» de asistente_instrucciones.js. Funciona sin servidor ni modelo.
 - [ ] Un modelo en el propio navegador (propuesto el 11-12-2026): si Chrome ofrece su modelo local (Gemini Nano, API
       de prompts) a las páginas, «Explícame esto» lo usaría sin clave ni servidor. Antes: comprobar su estado para
       páginas web normales y si su calidad en español (fórmulas, código) basta.
+      (14-12-2026) Su estado: la Prompt API (`LanguageModel`) está para páginas web en Chrome 148 de escritorio
+      (Windows, macOS, Linux), con GPU de más de 4 GB o 16 GB de RAM; el modelo se descarga la primera vez
+      (`LanguageModel.availability()`); otros navegadores no la tienen. Falta medir su calidad en español con el banco
+      del asistente en un Chrome con el modelo (el de pruebas no lo trae): decide el autor si se prueba.
 
 ## 7. El códice de ejemplo es el tutorial (decidido el 11-12-2026)
 

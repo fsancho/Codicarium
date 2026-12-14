@@ -11,7 +11,8 @@ El material es un **libro online compartido** (temas, librerías de Julia, prác
 Consecuencias para el diseño:
 - [x] **Separar las dos capas** (hecho el 17-11-2026, ver `Cursos/README.md`): portada del libro + `Cursos/<id>/` por curso, registro `Cursos/cursos.json` y manifiesto `libro.json` (API estática, en git), libro vivo con etiqueta de git por curso académico. Antes: una portada del LIBRO (temario completo, recursos, mapa) y una página por CURSO (su itinerario sobre el mapa, su información práctica). Hoy la portada mezcla ambas, y la barra superior, algunos textos de los temas, el paquete de prácticas y el servidor llevan el nombre de IAIC (lista completa en `PROPUESTA_LIBRO.md`, «Razón de ser»).
 - [~] **Un curso = un fichero de datos**: hecho para itinerarios por TEMAS (`Cursos/<id>/curso.json`, que `md/cursos.js` convierte en el itinerario de la página del curso). Falta: itinerarios por CONCEPTOS (objetivos del mapa, qué se resume), que es la fase 2 de este documento.
-- [ ] El **nombre del libro** no debe ser el de ninguna asignatura (propuesta: *IA sin cajas negras*).
+- [x] El **nombre del libro** no debe ser el de ninguna asignatura (propuesta: *IA sin cajas negras*).
+  (14-12-2026, al repasar) El libro es *Inteligencia Artificial en Julia*, que no es el nombre de ninguna asignatura.
 
 ## 1. Objetivo
 
@@ -65,26 +66,35 @@ El resultado: una **página markdeep montada** con las piezas, con el mismo aspe
 
 ## 4. Problemas conocidos
 
-- [ ] **Bloques `live` encadenados.** Los bloques de una página comparten sesión: el código de una sección suelta
+- [x] **Bloques `live` encadenados.** Los bloques de una página comparten sesión: el código de una sección suelta
   puede usar variables definidas en bloques anteriores. Opciones: registrar qué bloques necesita cada bloque
   (análisis de símbolos definidos/usados), o que cada sección extraída arrastre un *bloque de preparación*.
-- [ ] **Referencias internas rotas.** `[[#etiq]]`, notas numeradas, "como vimos en la sección anterior",
+  (14-12-2026, al repasar) Decidido: en el curso de un itinerario los bloques ejecutables salen como código para leer, sin sesión (Mapa/curso.js); para ejecutarlos, el enlace a su capítulo.
+- [x] **Referencias internas rotas.** `[[#etiq]]`, notas numeradas, "como vimos en la sección anterior",
   "en el bloque anterior"... fuera de su página. Hay que resolverlas al montar (enlace a la página original) o
   reescribirlas.
-- [ ] **Granularidad.** El mapa es de conceptos; el texto, de secciones (una sección explica varios conceptos).
+  (14-12-2026, al repasar) Hecho: curso.js marca `[[#etiq]]` y `\eqref` y los resuelve al final, con enlace a la página original si el bloque no viene.
+- [x] **Granularidad.** El mapa es de conceptos; el texto, de secciones (una sección explica varios conceptos).
   ¿Se incluye la sección entera (entra algo de más) o se recorta?
-- [ ] **Calidad del LLM ligero.** Fiable para conectar y resumir lo que se le da; poco fiable si tiene que explicar
+  (14-12-2026, al repasar) Decidido: la sección entera (con sus subsecciones); los conceptos que solo hacen falta de paso, «en resumen».
+- [x] **Calidad del LLM ligero.** Fiable para conectar y resumir lo que se le da; poco fiable si tiene que explicar
   desde cero. Por eso la capa 2 se hace con un modelo fuerte y se revisa.
-- [ ] **Dependencias hacia delante** (secciones `!!!avanzado`): en un itinerario el orden puede invertirse; el
+  (14-12-2026, al repasar) Decidido: resúmenes y pegamento, con un modelo fuerte (en los libros del autor, Claude) y revisados en la bandeja.
+- [x] **Dependencias hacia delante** (secciones `!!!avanzado`): en un itinerario el orden puede invertirse; el
   montaje debe usar el orden del itinerario, no el del temario.
-- [ ] **Mantenimiento.** Si cambia una sección, sus resúmenes y puentes quedan desfasados: guardar con cada pieza
+  (14-12-2026, al repasar) Hecho: el curso usa el orden de estudio del itinerario, no el del temario.
+- [x] **Mantenimiento.** Si cambia una sección, sus resúmenes y puentes quedan desfasados: guardar con cada pieza
   una huella (hash) del texto de origen y avisar en `actualizar_mapa.py`.
+  (14-12-2026, al repasar) Hecho: cada resumen, pegamento y propuesta guarda la huella del texto de origen y el panel avisa si cambia.
 
 ## 5. Datos que faltan en el mapa (fase 0)
 
-- [ ] Texto fuente de cada sección (extraído del markdeep por anclas), para dar contexto al LLM y montar la página.
-- [ ] Dependencias entre bloques de código (ver §4).
-- [ ] Resúmenes de nivel 2 por concepto.
+- [x] Texto fuente de cada sección (extraído del markdeep por anclas), para dar contexto al LLM y montar la página.
+  (14-12-2026, al repasar) Hecho: Mapa/secciones.json (el texto de cada sección, con su huella).
+- [x] Dependencias entre bloques de código (ver §4).
+  (14-12-2026, al repasar) Ya no hace falta: en el curso, los bloques no se ejecutan (ver §4).
+- [x] Resúmenes de nivel 2 por concepto.
+  (14-12-2026, al repasar) Hecho: Mapa/resumenes.json (herramientas/mapa/resumenes.jl).
 - [ ] Ejercicios (`Compl/Ejercicios`, 187) y proyectos (`Julia/Proyectos`, 32) etiquetados con conceptos: el curso
   generado podría incluir sus ejercicios, y el mapa mostrarlos en el panel de cada concepto.
 - [ ] Opcional: tiempo de estudio estimado por concepto o sección (para itinerarios con límite de horas).
@@ -153,9 +163,10 @@ Prohibido: introducir conceptos que no estén en la entrada, dar definiciones nu
   `herramientas/mapa/pegamento.jl` (genera y guarda, una versión por modelo) y `curso.js` lo intercala marcado como
   «texto generado» (`&m=modelo` elige versión). Evaluación en tres rondas cerrada: modelo gemma4:31b (ver «Qué modelo»).
   Siguiente: generar el pegamento de los itinerarios «oficiales» que se quieran publicar y revisarlo.
-- [ ] **F3. Generalización** a otros cursos: ampliar el esquema del JSON del mapa (resúmenes, puentes, ejercicios)
+- [x] **F3. Generalización** a otros cursos: ampliar el esquema del JSON del mapa (resúmenes, puentes, ejercicios)
   y documentar cómo se construye el mapa de un curso nuevo (el proceso usado aquí está en
   `herramientas/mapa/README.md`).
+  (14-12-2026, al repasar) Hecho: el motor del mapa es del sistema y vale para cualquier códice; el proceso, en herramientas/mapa/README.md.
 
 ## 10. Notas y referencias
 

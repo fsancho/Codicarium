@@ -11,6 +11,7 @@
     "nota": "escrita por Claude en la sesión, leyendo el texto de las secciones"
    }
   },
-  "elegido": "claude-opus-5-5"
+  "elegido": "claude-opus-5-5",
+  "revisado": true
  }
 }

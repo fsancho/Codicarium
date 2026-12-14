@@ -81,8 +81,9 @@ librería del libro.
 
 ## 5. Comportamiento: qué hace y qué no
 
-- [ ] **Citas obligatorias**: cada afirmación, con la sección del libro de la que sale; si el libro no lo trata,
+- [x] **Citas obligatorias**: cada afirmación, con la sección del libro de la que sale; si el libro no lo trata,
   lo dice («esto no está en el libro») en vez de inventar.
+  (14-12-2026, al repasar) Hecho: las instrucciones piden citar la sección de cada afirmación ([n]) y marcar «Fuera del libro» lo que no sale de él (md/asistente_instrucciones.js).
 - [x] **Ejercicios y proyectos** (decidido el 22-11-2026): ayuda a **plantear** (qué conceptos, qué sección
   repasar, qué funciones de la librería sirven), pero **no escribe la solución completa**. Las pistas de solución
   de los proyectos **no se indexan**.
@@ -90,10 +91,13 @@ librería del libro.
     cambiarla** (22-11-2026). Por eso no va en `curso.json`, sino en el propio asistente.
 - [ ] **Código**: puede proponer código que use las librerías del libro, pero solo con funciones que estén en el
   índice de la ayuda (comprobarlo antes de mostrarlo: una función que no existe se marca).
-- [ ] **Itinerarios**: ante «quiero aprender X», puede proponer un itinerario del mapa (el catálogo o uno a medida
+- [x] **Itinerarios**: ante «quiero aprender X», puede proponer un itinerario del mapa (el catálogo o uno a medida
   con `Mapa/itinerario.js`) en vez de responder en abstracto.
-- [ ] **Privacidad**: avisar de a quién se envía la pregunta (ninguno en el motor 1; el proveedor que elija el
+  (14-12-2026, al repasar) Hecho: cada concepto enlaza a su itinerario y los del catálogo son resultados; si la pregunta pide un camino, sale destacado (md/asistente.js).
+- [x] **Privacidad**: avisar de a quién se envía la pregunta (ninguno en el motor 1; el proveedor que elija el
   lector en el 2; LLAMUS en el 3). No guardar conversaciones fuera del navegador.
+  (14-12-2026) Hecho: la ayuda de «Pregunta al libro» dice qué sale del navegador y adónde (el servidor del modelo
+  configurado, que da `/api/salud` en `asistente_destino`, sin la clave); el asistente no guarda conversaciones.
 
 ## 6. Comprobaciones antes de comprometerse
 

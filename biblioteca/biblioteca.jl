@@ -1182,6 +1182,8 @@ stdout isa Base.TTY && (Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"),
 println(ta("Scriptorium en {url}   (para cerrarlo, cierra esta ventana o pulsa Ctrl+C)"; url = "http://127.0.0.1:$PUERTO/"))
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 abrir_navegador("http://127.0.0.1:$PUERTO/")
+# (y, mientras el autor mira la portada, se prepara «Conceptos comunes»: su primera llamada compilaba en ella ~2 s)
+@async try conceptos_estado() catch end
 if !isinteractive()
     try
         wait(servidor)

@@ -793,6 +793,32 @@
    ]
   },
   {
+   "id": "leer_un_codice.libro_para_chat",
+   "nombre": "Llevarse el libro a un chat",
+   "tipo": "tecnica",
+   "unidad": "leer_un_codice",
+   "descripcion": "Descargar el texto de un capítulo o del libro entero, en Markdown, con el enlace de cada sección y unas instrucciones, para subirlo una vez a un chat (ChatGPT, Claude, Gemini, NotebookLM) y estudiar con él; no necesita servidor ni modelo.",
+   "alias": [
+    "Este capítulo",
+    "El libro entero",
+    "llévate el libro a tu chat"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "El asistente",
+    "ancla": "el_asistente"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "id": "leer_un_codice.asistente",
+     "fuerza": "recomendable",
+     "por_que": "Los botones de descarga están en la ayuda de «Pregunta al libro»."
+    }
+   ]
+  },
+  {
    "id": "ejecutar_el_codigo.bloque_ejecutable",
    "nombre": "Bloque ejecutable",
    "tipo": "definicion",
