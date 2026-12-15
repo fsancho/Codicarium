@@ -1,4 +1,4 @@
-# portal/libros.toml — LOS LIBROS DEL PORTAL (portal/generar.jl). Uno por bloque [[libro]], en el orden en que se quieran:
+# portal/libros.toml — LOS LIBROS DEL PORTAL (portal/motor/generar.jl). Uno por bloque [[libro]], en el orden en que se quieran:
 #   ficha   = la dirección del libro.json que el libro publica con su web (p. ej. "https://usuario.github.io/libro/libro.json")
 #   carpeta = un libro en este ordenador (solo para probar el portal: en el portal de verdad, siempre `ficha`)
 #

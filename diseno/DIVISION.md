@@ -25,7 +25,8 @@ juntar a mano, para siempre. Que un libro necesite hacerlo indica que falta un p
 | **Derivados** | lo que una herramienta genera a partir del contenido | `md/ayuda_julia.js`, `md/asistente_indice.js`, `Mapa/*.js`, `*.salidas.js`, registros de las herramientas… | no | las herramientas (panel, «Poner al día») |
 | **Personal** | la configuración de cada persona | `llm.toml`; la lista de sus libros, `~/.libros-vivos/biblioteca.json` | nunca (ni a git) | cada persona |
 | **Aplicación** | la puerta de entrada del autor: el Scriptorium (ver, crear y abrir códices, poner al día su sistema) | `biblioteca/`, `scriptorium.bat`, `scriptorium.sh` (solo en este repositorio, que es lo que se instala) | no (no es de ningún libro) | este repositorio |
-| **Portal** | la web común de los libros: su catálogo (las fichas `libro.json` que publica cada libro) y la página para autores | `portal/` (`libros.toml`, la lista; `generar.jl`; la web generada, `portal/web/`, fuera de git) | no | este repositorio |
+| **Portal** | la biblioteca de códices del sistema: su catálogo (las fichas `libro.json` que publica cada libro) y la página para autores | `portal/` (`biblioteca.toml`; `libros.toml`, la lista; `paginas/`; la web generada, `portal/web/`, fuera de git) | no | este repositorio |
+| **Motor de las bibliotecas** | lo que hace la web de cualquier biblioteca de códices (PLAN.md §9) | `portal/motor/` (`generar.jl`, la plantilla, las pestañas comunes, los conceptos comunes, `nueva_biblioteca.jl` y su esqueleto) | no (cada biblioteca lo trae con su acción) | este repositorio |
 
 La APLICACIÓN es este repositorio instalado en el ordenador del autor: de él salen los libros nuevos y las
 actualizaciones del sistema. Por eso el Scriptorium no está en `sistema.toml`: no va dentro de cada libro, sino al lado de

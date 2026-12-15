@@ -65,9 +65,10 @@ excluir = [
     "herramientas/vscode-markdeep/*.vsix",
 ]
 
-# El PORTAL de libros (portal/ en el repositorio del sistema; PLAN.md §3, fase 4): su web y el repositorio donde se pide
-# entrar en él (una solicitud con un formulario: sin cuentas). Lo leen el panel («Publicar»: herramientas/publicacion/
-# portal.jl) y el propio portal (portal/generar.jl).
+# El PORTAL de libros (portal/ en el repositorio del sistema; PLAN.md §3, fase 4), la biblioteca de códices del sistema
+# (hay más: PLAN.md §9): su web y el repositorio donde se pide entrar en él (una solicitud con un formulario: sin
+# cuentas). Es la biblioteca por defecto de un códice que no diga las suyas (`[portal] bibliotecas` de su libro.toml).
+# Lo leen el panel («Publicar»: herramientas/publicacion/portal.jl) y el motor de las bibliotecas (portal/motor/).
 [portal]
 web = "https://codicarium.eu/"
 repositorio = "https://github.com/fsancho/Codicarium"

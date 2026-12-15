@@ -57,6 +57,7 @@ const ESQUEMA = [
         ("pegamento", "modelo", ta_luego("Textos de enlace"), ta_luego("De los itinerarios."), raw"^[A-Za-z0-9_.:/-]*$"),
         ("asistente", "modelo", ta_luego("Asistente"), ta_luego("«Pregunta al libro» y «¿Por qué falla?» (la variable CODICE_ASISTENTE_MODELO manda)."), raw"^[A-Za-z0-9_.:/-]*$")]),
     ("portal", ta_luego("Ficha en el portal"), [
+        ("bibliotecas", "lista_url", ta_luego("Bibliotecas de códices"), ta_luego("Las webs de las bibliotecas de códices en las que quieres que esté (p. ej. https://codicarium.eu/), separadas por comas. Vacío = la del sistema. En «Publicar», el estado en cada una y la solicitud para entrar."), URL),
         ("area", "lista", ta_luego("Áreas"), ta_luego("Las materias del códice, para agruparlo en el portal de códices: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave."), raw"^[^,\"\\]+$"),
         ("palabras", "lista", ta_luego("Palabras clave"), ta_luego("Para buscarlo en el portal, separadas por comas."), raw"^[^,\"\\]+$"),
         ("portada", "ruta", ta_luego("Imagen de portada"), ta_luego("Una imagen del códice para su ficha (ruta desde la raíz, p. ej. img/portada.png). Vacío = sin imagen."), raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.(png|jpg|jpeg|webp|svg)$")]),

@@ -2,36 +2,136 @@
 # Una biblioteca de códices
 
 Los códices se pueden reunir en una BIBLIOTECA: una web que los presenta juntos, con la ficha de cada uno, y que
-enlaza los conceptos que comparten. Este capítulo es para quien la monta y la cuida, el bibliotecario: qué es, cómo
-entra en ella un códice y cómo se monta otra biblioteca, distinta de la del sistema.
+enlaza los conceptos que comparten. Este capítulo es para quien la monta y la cuida, el **bibliotecario**: qué es, cómo
+entra en ella un códice, cómo se deciden los conceptos comunes y cómo se monta una biblioteca nueva. La del sistema,
+[codicarium.eu](https://codicarium.eu), es una más: cualquiera puede montar la suya (la de un departamento, la de una
+asignatura, la de un grupo de autores), y un códice puede estar en varias a la vez.
 
-![Figura [fig-biblioteca]: Cómo se conectan los códices de una biblioteca: cada uno publica su ficha y sus conceptos con su web; la acción del portal los recoge y publica la biblioteca; el bibliotecario decide qué conceptos son el mismo o están relacionados, y cada códice trae esos enlaces a su mapa.](img/biblioteca.svg)
-
-!!!note: En preparación
-    Este capítulo es, por ahora, un esbozo: las secciones que tendrá y lo que irá en cada una.
+![Figura [fig-biblioteca]: Cómo se conectan los códices de una biblioteca: cada uno publica su ficha y sus conceptos con su web; la acción de la biblioteca los recoge y publica su web; el bibliotecario decide qué conceptos son el mismo o están relacionados, y cada códice trae esos enlaces a su mapa.](img/biblioteca.svg)
 
 ## Qué es una biblioteca
 
-Irá aquí: la web estática que se genera (sus pestañas: los códices, el índice de conceptos, el sistema y qué es un
-códice); las fichas que publica cada códice con su web, que la biblioteca lee sin guardar nada de nadie.
+Una biblioteca de códices es una **web estática**: unas páginas HTML que se generan y se publican, sin servidor, sin
+cuentas y sin base de datos. No guarda nada de nadie. Lo único que tiene es una LISTA, la de las direcciones de las
+**fichas** de sus códices: la ficha de un códice es su `libro.json`, que el códice publica con su web (título, autor,
+descripción, licencias, áreas, palabras clave, portada, cifras y cursos; lo cuenta [Publicar](../Publicar/index.html)).
+Cada día, la biblioteca vuelve a leer las fichas: lo que cambia en un códice aparece solo en cuanto su autor lo publica.
+
+Su web tiene unas **pestañas**. Dos las tiene toda biblioteca:
+
+- *Bibliotheca*, el catálogo: una tarjeta por códice (su portada, sus datos, «Leer», «Empieza aquí», su mapa de
+  conceptos, sus cursos), con un buscador y un filtro por áreas.
+- *Index rerum*, el índice de los conceptos de todos sus códices: se busca uno y se ve en qué códices se explica, y su
+  vecindario en el grafo de todos ellos (lo de antes y lo de después, aunque esté en otro códice).
+
+Y cada biblioteca puede añadir las suyas: la del sistema tiene *Codicarium* (para autores) y *De codicibus* (qué es un
+códice).
 
 ![Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas y las fichas de los códices, que se pueden filtrar por tema.](img/portal.png)
 
+Una biblioteca se hace en dos partes, como un códice con su sistema:
+
+- su **contenido**, una carpeta (y su repositorio de GitHub) con sus datos, su lista, sus pestañas propias y sus
+  conceptos comunes. El de la biblioteca del sistema es la carpeta `portal/` del repositorio del sistema;
+- el **motor**, que hace su web a partir de ese contenido: está en el repositorio del sistema (`portal/motor/`), y la
+  acción de GitHub de cada biblioteca se lo trae cada vez que la publica. Así, una mejora del motor llega sola a todas
+  las bibliotecas, sin propagar nada.
+
 ## Cómo entra un códice
 
-Irá aquí: la solicitud del autor (desde la página «Publicar» de su panel), la lista de la biblioteca, aceptarla y
-quitarla; la ficha se pone al día sola cada vez que el códice se publica.
+Entrar en una biblioteca es estar en su lista, y para eso basta una solicitud:
+
+1. El autor **publica** su códice, para que su ficha esté en internet.
+2. En la página «Configuración» de su panel, «Ficha en el portal», elige lo que se verá de él (áreas, palabras clave,
+   portada) y en qué **bibliotecas** quiere estar (sus webs; sin ninguna, la del sistema).
+3. La página «Publicar» le dice, de cada una, si ya está; si no, le deja preparada la **solicitud**: un formulario en el
+   repositorio de la biblioteca (un *issue* de GitHub) con la dirección de su ficha.
+
+El bibliotecario recibe la solicitud, comprueba que la ficha se lee y que el códice es apropiado, y añade su línea a la
+lista, `libros.toml`:
+
+```none
+[[libro]]
+ficha = "https://usuario.github.io/mi-libro/libro.json"
+```
+
+Se puede hacer en la propia web de GitHub (editar el fichero y guardarlo); al guardarlo, la acción de la biblioteca
+rehace su web, y el panel del códice lo verá como hecho. Para quitar un códice, se borra su bloque.
+
+### Un códice en varias bibliotecas
+
+Un códice puede estar en tantas bibliotecas como quiera su autor: en `libro.toml`,
+
+```none
+[portal]
+bibliotecas = ["https://codicarium.eu/", "https://usuario.github.io/biblioteca-de-matematicas/"]
+```
+
+Cada biblioteca publica, junto a sus páginas, quién es (`biblioteca.json`: su título, su web y su repositorio, donde se
+pide entrar) y qué códices tiene (`libros.json`). Con eso, la página «Publicar» del panel enseña una línea por
+biblioteca, cada una con su solicitud; y la tarea «Traer los enlaces a otros códices» junta los enlaces de todas ellas.
 
 ## Los conceptos comunes
 
-Irá aquí: el índice de conceptos de todos los códices (Index rerum); los enlaces entre códices («mismo» y
-«relacionado»), que decide el bibliotecario en el Scriptorium; cómo los trae cada códice a su mapa.
+Varios códices pueden explicar el mismo concepto: un grafo, una probabilidad, la recursión. El bibliotecario decide
+cuáles son **el mismo** concepto y cuáles, siendo distintos, están **relacionados**, y esos enlaces llegan a dos sitios:
+al *Index rerum* de la biblioteca y al mapa de conceptos de cada códice, que en la ficha de un concepto dice dónde más
+se explica.
 
-![Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar el portal, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.](img/scriptorium_portal.png)
+Se decide en el Scriptorium, en la página «Conceptos comunes», que trabaja con una biblioteca cada vez (se elige
+arriba):
+
+1. Se **añaden** los códices de la biblioteca al mapa común (sus mapas se leen; ninguno se cambia).
+2. El Scriptorium **busca** las parejas de conceptos de códices distintos cuyo nombre o algún alias coinciden, sin
+   tildes ni mayúsculas.
+3. De cada pareja, el bibliotecario decide: «mismo», «relacionado» o «no» (una coincidencia falsa). Un modelo de
+   lenguaje puede proponer las decisiones, pero solo las propone; las formas demasiado genéricas («modelo», «red») se
+   marcan para que no propongan nada.
+
+Lo decidido se guarda en `conceptos_comunes.json`, en la carpeta de la biblioteca, que es pública: lleva solo nombres,
+descripciones y direcciones que ya están en las webs de los códices. Al publicar la biblioteca, el motor escribe el
+índice de todos los conceptos con sus enlaces (`conceptos.json`), y cada códice se trae los suyos con la tarea
+«Traer los enlaces a otros códices» (o, para todos los códices a la vez, desde la página «Portal y referencias» del
+Scriptorium). El orden importa: primero se publica la biblioteca y después se traen los enlaces.
+
+![Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar cada biblioteca, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.](img/scriptorium_portal.png)
 
 ## Montar otra biblioteca
 
-Irá aquí: generar la web con otra lista de códices, sus páginas y su aspecto, y publicarla.
+En el Scriptorium, página «Portal y referencias», «**＋ Nueva biblioteca**»: su título, su repositorio de GitHub (si
+ya se ha creado; vacío, en GitHub), su web (si no se dice, la de GitHub Pages del repositorio) y su carpeta. El
+Scriptorium la crea con todo lo que necesita y la añade a su lista, donde se puede generar y ver antes de publicarla.
+Sin el Scriptorium, lo mismo desde la terminal:
+
+```none
+julia --project=Julia/Servidor portal/motor/nueva_biblioteca.jl <carpeta> --titulo="Mi biblioteca" --repositorio=https://github.com/usuario/repo
+```
+
+Lo que hay en su carpeta:
+
+| Fichero | Qué es |
+|---|---|
+| `biblioteca.toml` | Su título, su descripción (la entrada del catálogo), su web, su repositorio y su cabecera |
+| `libros.toml` | La lista de sus códices |
+| `paginas.toml` y `paginas/` | Sus pestañas: las del motor (*Bibliotheca*, *Index rerum*) y las propias, en HTML (de ejemplo, «Acerca de») |
+| `estilo.css` | Opcional: una hoja de estilo propia, que se carga después de la común |
+| `cabecera/` | Opcional: la imagen de la cabecera (sin ella, el título) |
+| `conceptos_comunes.json` | Sus conceptos comunes |
+| `.github/workflows/biblioteca.yml` | La acción que hace la web con el motor y la publica en GitHub Pages |
+| `.github/ISSUE_TEMPLATE/anadir-libro.yml` | El formulario con el que un autor pide entrar |
+| `LEEME.md` | Lo que sigue, paso a paso |
+
+Para publicarla, una vez: subir la carpeta a su repositorio de GitHub (público) y, en GitHub, *Settings → Pages*,
+elegir como origen «GitHub Actions». Desde entonces, la acción se ejecuta al subir un cambio, cada día (para recoger
+las fichas que los códices hayan vuelto a publicar) y a mano: en GitHub, o con «Publicarla ahora» en el Scriptorium.
+Una biblioteca que ya existe (la de otro ordenador, un clon de su repositorio) se añade a la lista del Scriptorium con
+«Añadir una que ya existe».
+
+!!!note: Las páginas de una biblioteca
+    Una pestaña propia es un trozo de HTML (sin `<html>` ni `<head>`): el marco común (la cabecera, las pestañas, el
+    pie) lo pone el motor. Puede usar unos huecos que el motor rellena: `{{biblioteca}}`, `{{sistema}}`,
+    `{{n_libros}}`, `{{repositorio_biblioteca}}`… (la lista, en la cabecera de `portal/motor/plantilla.html`). Si una
+    pestaña de las del motor no le basta, la biblioteca pone la suya con el mismo nombre en `paginas/` y manda la suya.
 
 ## Referencias
 

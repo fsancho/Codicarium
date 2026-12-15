@@ -1,5 +1,6 @@
 # portal/paginas.toml — LAS PESTAÑAS DEL PORTAL, en el orden en que salen. Cada una:
-#   fichero  = su contenido, en portal/paginas/ (HTML; se edita a mano)
+#   fichero  = su contenido, en portal/paginas/ (HTML; se edita a mano) o, si no está ahí, en portal/motor/paginas/
+#              (las del motor, comunes a todas las bibliotecas: bibliotheca.html e index-rerum.html)
 #   salida   = la página que se publica (la primera, index.html: la portada)
 #   pestana  = el nombre en la barra de pestañas
 #   titulo   = el título en la pestaña del navegador

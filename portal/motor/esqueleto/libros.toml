@@ -1,0 +1,14 @@
+# libros.toml — LOS CÓDICES DE ESTA BIBLIOTECA. Uno por bloque [[libro]], en el orden en que se quieran:
+#   ficha   = la dirección del libro.json que el códice publica con su web (p. ej. "https://usuario.github.io/libro/libro.json")
+#   carpeta = un códice en este ordenador (solo para probar la biblioteca: en la de verdad, siempre `ficha`)
+#
+# CÓMO ENTRA UN CÓDICE (sin cuentas): su autor pone esta biblioteca en `[portal] bibliotecas` de su libro.toml (página
+# «Configuración» de su panel) y la pide con una solicitud en el repositorio de la biblioteca (formulario
+# .github/ISSUE_TEMPLATE/anadir-libro.yml; la página «Publicar» de su panel la deja rellena). Para aceptarla: comprobar
+# que la ficha se lee y que el códice es apropiado, añadir aquí su bloque [[libro]] (se puede editar en la web de
+# GitHub), hacer commit y cerrar la solicitud. La acción de la biblioteca rehace la web al cambiar este fichero y,
+# además, cada día: así la ficha de cada códice se pone al día sola cada vez que su autor lo publica. Para quitarlo, se
+# borra su bloque.
+
+# [[libro]]
+# ficha = "https://usuario.github.io/mi-libro/libro.json"

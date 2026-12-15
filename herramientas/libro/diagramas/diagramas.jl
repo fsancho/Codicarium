@@ -378,9 +378,9 @@ function biblioteca()
     L = Lienzo(900, 470)
     nombres = ["Inteligencia Artificial", "Lógica Informática", "Fractales"]
     cods = [caja!(L, 10, 30 + (i - 1) * 108, 240; titulo = n * " · su web", lineas = ["`libro.json`: su ficha", "`Mapa/`: sus conceptos"], capa = :publicacion) for (i, n) in enumerate(nombres)]
-    acc = caja!(L, 330, 120, 230; titulo = "La acción del portal", lineas = ["cada día, y al cambiar", "`portal/`: recoge las", "fichas publicadas"], capa = :sistema)
+    acc = caja!(L, 330, 120, 230; titulo = "La acción de la biblioteca", lineas = ["cada día, y al cambiar su", "lista: el motor recoge las", "fichas publicadas"], capa = :sistema)
     web = caja!(L, 640, 70, 250; titulo = "codicarium.eu", lineas = ["Bibliotheca: las fichas", "Index rerum: los conceptos", "de todos, con sus enlaces", "De codicibus: el sistema"], capa = :publicacion, grueso = 1.5)
-    con = caja!(L, 330, 300, 260; titulo = "Conceptos comunes", lineas = ["en el Scriptorium, el", "bibliotecario decide: el mismo", "concepto, o relacionado", "`portal/conceptos.json"], capa = :persona)
+    con = caja!(L, 330, 300, 260; titulo = "Conceptos comunes", lineas = ["en el Scriptorium, el", "bibliotecario decide: el mismo", "concepto, o relacionado", "`conceptos_comunes.json`"], capa = :persona)
     for b in cods
         flecha!(L, der(b), izq(acc, 0.5); col = GRIS, curva = ((290, b.y + b.h / 2), (300, acc.y + acc.h / 2)))
     end

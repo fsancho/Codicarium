@@ -16,9 +16,11 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
   `diseno/`, las skills de Claude Code (`.claude/skills/`: `propagar-y-publicar`, `probar-en-navegador`; se ponen al
   día cuando cambia el procedimiento que describen), sus herramientas de prueba (`pruebas/`: Chrome sin ventana y un
   modelo de lenguaje falso), la APLICACIÓN Scriptorium (`biblioteca/` y sus lanzadores `scriptorium.bat` y `scriptorium.sh`: la puerta de entrada del
-  autor, que crea y abre libros; este repositorio es lo que se instala), el PORTAL de libros (`portal/`: la lista de
-  fichas, el generador de su web estática y el registro de los conceptos comunes a los códices, que se revisa en
-  la página «Conceptos comunes» del Scriptorium) y el LIBRO DE EJEMPLO (`libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`,
+  autor, que crea y abre libros; este repositorio es lo que se instala), el PORTAL de libros (`portal/`, la
+  biblioteca de códices del sistema: su lista de fichas, sus pestañas y el registro de los conceptos comunes a sus
+  códices, que se revisa en la página «Conceptos comunes» del Scriptorium), el MOTOR de las bibliotecas de códices
+  (`portal/motor/`: el generador de su web estática, sus pestañas comunes y el esqueleto de una biblioteca nueva; cada
+  biblioteca, en su repositorio, se lo trae con su acción de GitHub: PLAN.md §9) y el LIBRO DE EJEMPLO (`libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`,
   `Mapa/*.json`, `Cursos/`, `Bibliografia/`, `img/`), que es el banco de pruebas: todo cambio del sistema se prueba aquí
   (panel, servidor, la página en el navegador) antes de propagarlo.
 - **Nada propio de un libro concreto** entra en el sistema (ni rutas, ni títulos, ni ejemplos de IA o de Lógica): se lee

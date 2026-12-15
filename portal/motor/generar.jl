@@ -1,39 +1,71 @@
 #=
-portal/generar.jl — EL PORTAL (PLAN.md §3, fase 4), como web estática. Es de este repositorio, no del sistema: no viaja
-a los libros.
+portal/motor/generar.jl — EL MOTOR DE LAS BIBLIOTECAS DE CÓDICES (PLAN.md §9; antes, «el portal», §3, fase 4): hace la
+web estática de una biblioteca. Es de este repositorio, no del sistema: no viaja a los códices. Lo usa la biblioteca
+de este repositorio (portal/, la de codicarium.eu) y cada biblioteca que se cree con nueva_biblioteca.jl: su acción de
+GitHub se trae este repositorio y lo ejecuta sobre su carpeta, así que las mejoras del motor le llegan solas.
 
-    julia --project=Julia/Servidor portal/generar.jl                       (lee portal/libros.toml)
-    julia --project=Julia/Servidor portal/generar.jl otra_lista.toml       (otra lista, p. ej. para probar)
+    julia --project=Julia/Servidor portal/motor/generar.jl                    (la biblioteca portal/)
+    julia --project=Julia/Servidor portal/motor/generar.jl <carpeta>          (otra biblioteca)
+    julia --project=Julia/Servidor portal/motor/generar.jl [<carpeta>] --lista=otra.toml   (otra lista, para probar)
 
-Escribe portal/web/ (no va a git: se rehace entera), que es lo que se publica (la acción «Portal», en GitHub Pages):
-  · una página por PESTAÑA (portal/paginas.toml: su fichero, su nombre y su título): el MARCO común,
-    portal/plantilla.html (cabecera, pestañas, estilo, pie), con el CONTENIDO de cada una, portal/paginas/<fichero>.
-    Los dos se editan a mano; aquí solo se rellenan sus huecos ({{…}}, explicados en la cabecera de plantilla.html);
-  · libros.json (qué libros hay: el panel de cada libro lo mira para saber si ya está), la imagen de la cabecera
-    (portal/cabecera/cabecera.jpg) y las capturas de pantalla (portal/capturas/);
-  · conceptos.json, el ÍNDICE DE CONCEPTOS de todos los libros del portal: los de sus mapas (nombre, alias, capítulo,
-    dirección de su sección y el principio de su descripción) y los ENLACES entre libros que el autor ha decidido en
-    portal/conceptos_comunes.json («mismo» y «relacionado»; página «Conceptos comunes» del Scriptorium). Lo usan
-    la pestaña Index rerum (buscar un concepto en todos los códices) y cada códice, que se trae los suyos con la tarea
-    «Traer los enlaces a otros códices» (herramientas/mapa/otros_codices.jl) para enseñarlos en su mapa.
+Lee de la carpeta de la biblioteca: biblioteca.toml (título, descripción, web, repositorio, cabecera; sin título, web ni
+repositorio, los del sistema: [portal] de sistema.toml), libros.toml (los códices), paginas.toml (las pestañas; si no
+lo tiene, las del motor, portal/motor/paginas.toml), paginas/ (sus páginas; las que no estén, del motor), plantilla.html
+(si no, la del motor), estilo.css (opcional) y conceptos_comunes.json. Escribe <carpeta>/web/ (no va a git: se rehace
+entera), que es lo que se publica:
+  · una página por PESTAÑA: el MARCO común (plantilla.html: cabecera, pestañas, estilo, pie) con el CONTENIDO de cada
+    una. Los dos se editan a mano; aquí solo se rellenan sus huecos ({{…}}, explicados en la cabecera de plantilla.html);
+  · libros.json (qué libros hay: el panel de cada libro lo mira para saber si ya está), biblioteca.json (su título, su
+    web y su repositorio, donde se pide entrar: el panel de cada libro lo lee para rellenar la solicitud), la imagen
+    de la cabecera y las carpetas que diga `copiar` de biblioteca.toml (las capturas de pantalla de la nuestra);
+  · conceptos.json, el ÍNDICE DE CONCEPTOS de todos los libros de la biblioteca: los de sus mapas (nombre, alias,
+    capítulo, dirección de su sección y el principio de su descripción) y los ENLACES entre libros que el bibliotecario
+    ha decidido en conceptos_comunes.json («mismo» y «relacionado»; página «Conceptos comunes» del Scriptorium). Lo
+    usan la pestaña Index rerum (buscar un concepto en todos los códices) y cada códice, que se trae los suyos con la
+    tarea «Traer los enlaces a otros códices» (herramientas/mapa/otros_codices.jl) para enseñarlos en su mapa.
 
 De dónde salen las fichas: cada libro publica su libro.json (lo escribe actualizar_cursos.jl: título, autor,
 descripción, licencias, idioma, web, [portal] de su libro.toml, sus cifras y sus recursos) junto con su web; de ahí se
-leen también sus cursos (el registro Cursos/cursos.json). La lista portal/libros.toml dice dónde está cada ficha:
-`ficha` (su dirección en internet) o `carpeta` (un libro en este ordenador, para probar). Así el portal no recibe ni
-guarda nada de nadie: entrar en él es estar en la lista, y la ficha se pone al día sola cada vez que el libro se
-publica. Un libro que no se puede leer se salta, y se dice. El nombre del sistema se lee de sistema.toml.
+leen también sus cursos (el registro Cursos/cursos.json). La lista libros.toml dice dónde está cada ficha: `ficha` (su
+dirección en internet) o `carpeta` (un libro en este ordenador, para probar). Así la biblioteca no recibe ni guarda
+nada de nadie: entrar en ella es estar en la lista, y la ficha se pone al día sola cada vez que el libro se publica. Un
+libro que no se puede leer se salta, y se dice. El nombre del sistema se lee de sistema.toml.
 =#
 import Pkg
-const RAIZ = normpath(joinpath(@__DIR__, ".."))
+const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
 using HTTP, JSON, TOML, Dates
 
-const SALIDA = joinpath(@__DIR__, "web")
+const MOTOR = @__DIR__
+const NUESTRA = normpath(joinpath(@__DIR__, ".."))          # (portal/: la biblioteca de este repositorio)
 esc(s) = replace(string(s), "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;")
 nombre_sistema() = get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "sistema", Dict()), "nombre", "el sistema de códices")
-# (el repositorio del sistema, donde se descarga la aplicación y se pide entrar en el portal: [portal] de sistema.toml)
-repositorio() = rstrip(string(get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict()), "repositorio", "")), '/')
+portal_sistema() = get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict())
+# (el repositorio del sistema, donde se descarga la aplicación: [portal] de sistema.toml)
+repositorio() = rstrip(string(get(portal_sistema(), "repositorio", "")), '/')
+
+"""
+    datos_biblioteca(carpeta) -> Dict
+
+[biblioteca] de su biblioteca.toml, con lo que falte puesto: el título, la web y el repositorio de la biblioteca del
+sistema ([portal] de sistema.toml) si no los dice, y `del_sistema` (si es la biblioteca del sistema: su repositorio es
+el del sistema).
+"""
+function datos_biblioteca(carpeta)
+    f = joinpath(carpeta, "biblioteca.toml")
+    b = Dict{String, Any}(isfile(f) ? get(TOML.parsefile(f), "biblioteca", Dict()) : Dict())
+    p = portal_sistema()
+    get!(b, "titulo", nombre_sistema())
+    get!(b, "web", string(get(p, "web", "")))
+    get!(b, "repositorio", repositorio())
+    b["repositorio"] = rstrip(string(b["repositorio"]), '/')
+    w = string(b["web"]); b["web"] = isempty(w) || endswith(w, "/") ? w : w * "/"
+    b["del_sistema"] = !isempty(b["repositorio"]) && lowercase(b["repositorio"]) == lowercase(repositorio())
+    return b
+end
+
+"Un fichero de la biblioteca o, si no lo tiene, el del motor."
+de_la_biblioteca(carpeta, partes...) = (f = joinpath(carpeta, partes...); isfile(f) ? f : joinpath(MOTOR, partes...))
 
 "Un JSON de internet, o nothing."
 function leer_url(url)
@@ -153,13 +185,13 @@ end
 recortar(s, n) = (s = replace(string(s), r"\s+" => " "); length(s) <= n ? s : first(s, n - 1) * "…")
 
 """
-    indice_conceptos(mapas) -> Dict
+    indice_conceptos(mapas, registro) -> Dict
 
 Todos los conceptos de los libros (`l`: el libro, por su posición en `libros`; `n` nombre, `a` alias, `c` capítulo, `u`
 dirección de la sección donde se explica, `d` el principio de su descripción, `r` sus requisitos en su mapa —«~id», los
 recomendables—, `g` su grupo: los conceptos unidos por «mismo» comparten grupo) y los enlaces decididos entre libros (`tipo`, y sus dos extremos `[libro, id]`).
 """
-function indice_conceptos(mapas)
+function indice_conceptos(mapas, reg)
     libros = [Dict("titulo" => t, "web" => w) for (t, w, _) in mapas]
     posicion = Dict(t => i - 1 for (i, (t, _, _)) in enumerate(mapas))
     conceptos = Any[]
@@ -185,7 +217,6 @@ function indice_conceptos(mapas)
         end
     end
     # los enlaces decididos, entre conceptos que siguen en los mapas publicados
-    reg = joinpath(@__DIR__, "conceptos_comunes.json")
     enlaces = Any[]
     padre = collect(1:length(conceptos))                # (los grupos de «mismo»: unión y búsqueda)
     raiz_de(x) = padre[x] == x ? x : (padre[x] = raiz_de(padre[x]))
@@ -227,26 +258,65 @@ function matriz_conceptos(indice)
            "</table>"
 end
 
-# (sin los comentarios de instrucciones —los que empiezan por «portal/»—: no son para la web)
-sin_instrucciones(t) = replace(t, r"<!--\s*portal/.*?-->\s*"s => "")
+# (sin los comentarios de instrucciones —los que empiezan por «portal/», «paginas/» o «plantilla»—: no son para la web)
+sin_instrucciones(t) = replace(t, r"<!--\s*(?:portal/|paginas/|plantilla).*?-->\s*"s => "")
 rellenar(t, huecos) = replace(t, r"\{\{(\w+)\}\}" => m -> get(huecos, m[3:end-2], m))
 
-function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
-    entradas = get(TOML.parsefile(lista), "libro", Any[])
+"""
+    cabecera(b, carpeta, salida) -> String
+
+La cabecera de las páginas: la imagen de biblioteca.toml (`cabecera`, con `cabecera_alt` y `cabecera_tamano`),
+copiada a la web, o, si no tiene, el título de la biblioteca.
+"""
+function cabecera(b, carpeta, salida)
+    img = string(get(b, "cabecera", ""))
+    f = isempty(img) || occursin("..", img) ? "" : joinpath(carpeta, img)
+    if isempty(f) || !isfile(f)
+        return "  <h1 class=\"titulo-sitio\">$(esc(b["titulo"]))</h1>"
+    end
+    destino = "cabecera" * lowercase(splitext(f)[2])
+    cp(f, joinpath(salida, destino); force = true)
+    t = get(b, "cabecera_tamano", Any[])
+    tam = length(t) == 2 ? " width=\"$(Int(t[1]))\" height=\"$(Int(t[2]))\"" : ""
+    alt = string(get(b, "cabecera_alt", b["titulo"]))
+    return "  <img class=\"cabecera\" src=\"$destino\"$tam\n       alt=\"$(esc(alt))\">\n  <h1 class=\"sr\">$(esc(b["titulo"]))</h1>"
+end
+
+"El pie: la biblioteca y su repositorio, el sistema con el que está hecha, la fecha y cuántos libros tiene."
+function pie(b)
+    b["del_sistema"] && return "{{sistema}} · <a href=\"{{repositorio}}\">código abierto en GitHub</a> · portal generado el {{fecha}} · {{n_libros}}"
+    repo = isempty(b["repositorio"]) ? "" : " · <a href=\"{{repositorio_biblioteca}}\">su repositorio</a>"
+    return "{{biblioteca}}$repo · hecha con <a href=\"{{repositorio}}\">{{sistema}}</a> · generada el {{fecha}} · {{n_libros}}"
+end
+
+"""
+    generar(carpeta = portal/; lista = <carpeta>/libros.toml, io = stdout) -> Int
+
+Hace la web de la biblioteca de `carpeta` en `<carpeta>/web/`. Devuelve cuántos libros tiene.
+"""
+function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io = stdout)
+    carpeta = normpath(abspath(carpeta))
+    b = datos_biblioteca(carpeta)
+    SALIDA = joinpath(carpeta, "web")
+    entradas = isfile(lista) ? get(TOML.parsefile(lista), "libro", Any[]) : Any[]
     isdir(SALIDA) && rm(SALIDA; recursive = true)
     mkpath(joinpath(SALIDA, "portadas"))
-    # (la imagen de la cabecera y las capturas de pantalla, que usan las páginas)
-    cab = joinpath(@__DIR__, "cabecera", "cabecera.jpg")
-    isfile(cab) && cp(cab, joinpath(SALIDA, "cabecera.jpg"))
-    cp(joinpath(RAIZ, "md", "cytoscape.min.js"), joinpath(SALIDA, "cytoscape.min.js"))    # (el grafo de Index rerum)
-    capturas = joinpath(@__DIR__, "capturas")
-    isdir(capturas) && cp(capturas, joinpath(SALIDA, "capturas"))
+    # (la imagen de la cabecera, el grafo de Index rerum y las carpetas que la biblioteca quiere tal cual)
+    html_cabecera = cabecera(b, carpeta, SALIDA)
+    cp(joinpath(RAIZ, "md", "cytoscape.min.js"), joinpath(SALIDA, "cytoscape.min.js"))
+    for c in get(b, "copiar", Any[])
+        c = string(c)
+        (occursin("..", c) || !isdir(joinpath(carpeta, c))) && continue
+        cp(joinpath(carpeta, c), joinpath(SALIDA, c))
+    end
+    estilos = isfile(joinpath(carpeta, "estilo.css")) ?
+        (cp(joinpath(carpeta, "estilo.css"), joinpath(SALIDA, "estilo.css")); "\n<link rel=\"stylesheet\" href=\"estilo.css\">") : ""
     tarjetas = String[]
     cuenta = Dict{String, Int}()
     en_portal = Any[]        # (libros.json: qué libros hay, para que el panel de cada libro sepa si ya está)
     mapas = Any[]            # (título, web, mapa de conceptos) de cada libro: el índice de conceptos
     for (i, e) in enumerate(entradas)
-        f, base, carpeta = try
+        f, base, en_carpeta = try
             leer_ficha(e)
         catch err
             println(io, "  ✗ libro $i: ", sprint(showerror, err), " (se salta)")
@@ -256,28 +326,28 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
         portada = nothing
         pr = string(get(get(f, "portal", Dict()), "portada", ""))
         if !isempty(pr) && !occursin("..", pr)
-            if carpeta !== nothing && isfile(joinpath(carpeta, pr))
+            if en_carpeta !== nothing && isfile(joinpath(en_carpeta, pr))
                 destino = "portadas/libro$i" * lowercase(splitext(pr)[2])
-                cp(joinpath(carpeta, pr), joinpath(SALIDA, destino))
+                cp(joinpath(en_carpeta, pr), joinpath(SALIDA, destino))
                 portada = destino
             elseif base !== nothing
                 portada = base * pr
             end
         end
-        push!(tarjetas, tarjeta(f, portada, cursos_de(f, base, carpeta)))
+        push!(tarjetas, tarjeta(f, portada, cursos_de(f, base, en_carpeta)))
         for a in areas_de(f)
             cuenta[a] = get(cuenta, a, 0) + 1
         end
         haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
                                                     "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
-        m = mapa_de(f, base, carpeta)
+        m = mapa_de(f, base, en_carpeta)
         m === nothing || push!(mapas, (string(get(f, "titulo", "")), string(get(f, "web", "")), m))
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end
     n = length(tarjetas)
     catalogo = n == 0 ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
                "<div class=\"libros\">" * join(tarjetas, "\n") * "</div><p class=\"nota\" id=\"ninguno\" hidden>Ningún libro con eso.</p>"
-    indice = indice_conceptos(mapas)
+    indice = indice_conceptos(mapas, joinpath(carpeta, "conceptos_comunes.json"))
     texto_indice = JSON.json(indice)
     write(joinpath(SALIDA, "conceptos.json"), texto_indice)
     # (la página lo pide con su versión, conceptos.json?v=…: si el navegador guarda la copia anterior —GitHub Pages deja
@@ -285,14 +355,20 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
     comunes = Dict("matriz_conceptos" => matriz_conceptos(indice), "n_conceptos" => string(length(indice["conceptos"])),
                    "version_conceptos" => string(hash(texto_indice); base = 16),
                    "sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
+                   "biblioteca" => esc(b["titulo"]), "web_biblioteca" => esc(b["web"]),
+                   "repositorio_biblioteca" => esc(b["repositorio"]), "cabecera" => html_cabecera, "estilos" => estilos,
                    "filtros" => filtros(cuenta), "fecha" => Dates.format(today(), "dd-mm-yyyy"),
                    "n_libros" => n == 1 ? "1 libro" : "$n libros")
+    # (la descripción y el pie llevan huecos: se rellenan antes)
+    comunes["descripcion"] = rellenar(string(get(b, "descripcion", "Los códices de {{biblioteca}}: libros abiertos que se leen en el navegador, de principio a fin o saltando por su mapa de conceptos, con código que se ejecuta en la propia página.")), comunes)
+    comunes["pie"] = rellenar(pie(b), comunes)
+    comunes["cabecera"] = rellenar(html_cabecera, comunes)
     # Las PÁGINAS: el marco (plantilla.html) con el contenido de cada pestaña (paginas/), según paginas.toml
-    marco = sin_instrucciones(read(joinpath(@__DIR__, "plantilla.html"), String))
-    paginas = TOML.parsefile(joinpath(@__DIR__, "paginas.toml"))["pagina"]
+    marco = sin_instrucciones(read(de_la_biblioteca(carpeta, "plantilla.html"), String))
+    paginas = TOML.parsefile(de_la_biblioteca(carpeta, "paginas.toml"))["pagina"]
     for p in paginas
         pestanas = join(["<a href=\"$(esc(q["salida"]))\"$(q === p ? " aria-current=\"page\"" : "")>$(esc(q["pestana"]))</a>" for q in paginas], "\n   ")
-        contenido = rellenar(sin_instrucciones(read(joinpath(@__DIR__, "paginas", p["fichero"]), String)), comunes)
+        contenido = rellenar(sin_instrucciones(read(de_la_biblioteca(carpeta, "paginas", p["fichero"]), String)), comunes)
         huecos = merge(comunes, Dict("contenido" => contenido, "pestanas" => pestanas, "titulo_pagina" => esc(get(p, "titulo", p["pestana"]))))
         html = rellenar(marco, huecos)
         sobran = unique(m.match for m in eachmatch(r"\{\{\w+\}\}", html))
@@ -300,9 +376,25 @@ function generar(lista = joinpath(@__DIR__, "libros.toml"); io = stdout)
         write(joinpath(SALIDA, p["salida"]), html)
     end
     write(joinpath(SALIDA, "libros.json"), JSON.json(Dict("generado" => string(today()), "libros" => en_portal), 1))
+    # (biblioteca.json: quién es, para el panel de cada códice —dónde pedir entrar— y para quien la enlace)
+    write(joinpath(SALIDA, "biblioteca.json"), JSON.json(Dict(
+        "titulo" => string(b["titulo"]), "web" => b["web"], "repositorio" => b["repositorio"],
+        "solicitud" => isempty(b["repositorio"]) ? "" : b["repositorio"] * "/issues/new?template=anadir-libro.yml",
+        "idioma" => string(get(b, "idioma", "es")), "libros" => n, "generado" => string(today()),
+        "sistema" => Dict("nombre" => nombre_sistema(), "repositorio" => repositorio())), 1))
     touch(joinpath(SALIDA, ".nojekyll"))       # (GitHub Pages: servir tal cual, sin Jekyll)
-    println(io, "\nPortal: $n libro(s), $(length(paginas)) páginas en $(relpath(SALIDA, RAIZ))/")
+    println(io, "\n$(b["titulo"]): $n libro(s), $(length(paginas)) páginas en $SALIDA")
     return n
 end
 
-abspath(PROGRAM_FILE) == (@__FILE__) && generar(isempty(ARGS) ? joinpath(@__DIR__, "libros.toml") : ARGS[1])
+if abspath(PROGRAM_FILE) == (@__FILE__)
+    otra = filter(a -> startswith(a, "--lista="), ARGS)
+    carpetas = filter(a -> !startswith(a, "--"), ARGS)
+    # (antes se le daba solo la lista, «generar.jl otra.toml»: se sigue entendiendo)
+    if length(carpetas) == 1 && endswith(carpetas[1], ".toml")
+        generar(; lista = carpetas[1])
+    else
+        c = isempty(carpetas) ? NUESTRA : carpetas[1]
+        isempty(otra) ? generar(c) : generar(c; lista = otra[1][9:end])
+    end
+end

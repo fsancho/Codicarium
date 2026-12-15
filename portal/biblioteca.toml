@@ -1,0 +1,15 @@
+# portal/biblioteca.toml — LA BIBLIOTECA DE ESTE REPOSITORIO (https://codicarium.eu/): sus datos para el motor de las
+# bibliotecas de códices (portal/motor/generar.jl; PLAN.md §9). Una biblioteca nueva tiene el mismo fichero (lo deja
+# portal/motor/nueva_biblioteca.jl, con sus explicaciones). Lo demás de esta biblioteca, en esta carpeta: libros.toml
+# (los códices), paginas.toml y paginas/ (las pestañas propias; las demás son las del motor), cabecera/, capturas/ y
+# conceptos_comunes.json.
+
+[biblioteca]
+# titulo, web y repositorio: sin ellos, el nombre del sistema y [portal] de sistema.toml (es la biblioteca del sistema)
+descripcion = """Los códices publicados con {{sistema}}: libros abiertos que se leen en el navegador, de principio a fin o
+saltando por su mapa de conceptos, con código que se ejecuta en la propia página, itinerarios y cursos que los recorren,
+y un asistente para las dudas. <a href="de-codicibus.html">¿Qué es un códice?</a>"""
+cabecera = "cabecera/cabecera.jpg"
+cabecera_tamano = [2624, 400]
+cabecera_alt = "{{sistema}}: una arcada que pasa de un scriptorium medieval, con un monje copiando, a un códice de hoy, con código, fórmulas, un mapa de conceptos y un asistente"
+copiar = ["capturas"]

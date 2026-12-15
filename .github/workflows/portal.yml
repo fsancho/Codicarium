@@ -1,5 +1,6 @@
-# El PORTAL DE LIBROS en GitHub Pages (PLAN.md §3, fase 4): genera portal/web/ con portal/generar.jl (lee las fichas
-# libro.json de los libros de portal/libros.toml) y lo publica. Se rehace al cambiar la lista o el generador y, cada día,
+# El PORTAL DE LIBROS en GitHub Pages (PLAN.md §3, fase 4), la biblioteca de códices de este repositorio (PLAN.md §9):
+# genera portal/web/ con el motor de las bibliotecas, portal/motor/generar.jl (lee las fichas libro.json de los libros
+# de portal/libros.toml) y lo publica. Las demás bibliotecas tienen su propia acción, que ejecuta el mismo motor. Se rehace al cambiar la lista o el generador y, cada día,
 # para recoger las fichas que los libros hayan vuelto a publicar. También a mano (Actions → Portal → Run workflow).
 # Con el portal va el TUTORIAL, el códice de ejemplo de este repositorio («Cómo se hace un códice»), en
 # codicarium.eu/tutorial/ ([web] url de libro.toml): su web es la que prepara publicar.jl, como la de cualquier códice
@@ -37,7 +38,7 @@ jobs:
       - name: Entorno de Julia
         run: julia --project=Julia/Servidor -e "using Pkg; Pkg.instantiate()"
       - name: Generar el portal
-        run: julia --project=Julia/Servidor portal/generar.jl
+        run: julia --project=Julia/Servidor portal/motor/generar.jl portal
       - name: El tutorial, en codicarium.eu/tutorial/
         run: |
           julia --project=Julia/Servidor herramientas/publicacion/publicar.jl

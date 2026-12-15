@@ -1,0 +1,26 @@
+# paginas.toml — LAS PESTAÑAS DE ESTA BIBLIOTECA, en el orden en que salen. Cada una:
+#   fichero  = su contenido: paginas/<fichero> de esta carpeta (HTML; se edita a mano) o, si no está, el del motor
+#              (bibliotheca.html, el catálogo de los códices, e index-rerum.html, el índice de sus conceptos)
+#   salida   = la página que se publica (la primera, index.html: la portada)
+#   pestana  = el nombre en la barra de pestañas
+#   titulo   = el título en la pestaña del navegador
+# Una pestaña propia: su HTML en paginas/ (sin <html> ni <head>: solo el contenido, que va dentro del marco común; puede
+# usar los huecos {{biblioteca}}, {{sistema}}, {{n_libros}}…), y su bloque aquí. La de ejemplo, paginas/acerca.html.
+
+[[pagina]]
+fichero = "bibliotheca.html"
+salida = "index.html"
+pestana = "Bibliotheca"
+titulo = "Bibliotheca: los códices"
+
+[[pagina]]
+fichero = "index-rerum.html"
+salida = "index-rerum.html"
+pestana = "Index rerum"
+titulo = "Index rerum: los conceptos de los códices"
+
+[[pagina]]
+fichero = "acerca.html"
+salida = "acerca.html"
+pestana = "Acerca de"
+titulo = "Acerca de esta biblioteca"

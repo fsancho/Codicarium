@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-t>Conceptos comunes · Scriptorium</title>
 <style>
-  /* CONCEPTOS ENTRE CÓDICES (biblioteca.jl; motor: portal/conceptos_comunes.jl): el mapa de conceptos común a los códices. */
+  /* CONCEPTOS ENTRE CÓDICES (biblioteca.jl; motor: portal/motor/conceptos_comunes.jl): el mapa de conceptos común a los códices. */
   :root { --acento: #1d3a5f; --acento-claro: #eef2f7; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --ok-fondo: #eaf5eb;
           --ambar: #b7791f; --ambar-fondo: #fdf3e0; --rojo: #c0392b; --rojo-fondo: #fbe9e7; --azul: #2b6cb0; --azul-fondo: #e8f0fa; }
   * { box-sizing: border-box; }
@@ -73,11 +73,13 @@
 <!--NAVEGACION:conceptos-->
 <main>
   <div class="titulo-pagina"><h1 data-t>Conceptos comunes</h1><span class="que" data-t>Qué conceptos comparten los códices: el primer paso del mapa de conceptos común.</span></div>
+  <div class="barra" id="elegir-biblioteca" hidden><label for="biblioteca" data-t>Biblioteca:</label> <select id="biblioteca"></select></div>
   <section class="caja">
     <h2 data-t>Los códices del mapa común</h2>
     <p class="nota" data-t>Se buscan los conceptos de códices distintos cuyo nombre o algún alias coinciden (sin tildes ni mayúsculas).
-    Solo se LEEN sus mapas: no se cambia ninguno. Lo que decides se guarda en <code>portal/conceptos_comunes.json</code>, en el
-    repositorio del sistema, que es público.</p>
+    Solo se LEEN sus mapas: no se cambia ninguno. Cada biblioteca de códices tiene su mapa común: lo que decides se guarda en
+    su <code>conceptos_comunes.json</code>, en su repositorio, que es público.</p>
+    <p class="nota" id="registro"></p>
     <div class="libros" id="libros"></div>
     <div class="barra">
       <select id="candidato"></select>
@@ -145,14 +147,28 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&
 const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
     headers: {'X-Biblioteca-Clave': CLAVE, 'Content-Type': 'application/json'}, body: cuerpo ? JSON.stringify(cuerpo) : undefined})
   .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error); return d; });
-const accion = d => api('/api/conceptos', d);
+// (la biblioteca elegida: cada una tiene su registro; el navegador recuerda la última)
+let biblioteca = localStorage.getItem('scriptorium-biblioteca') || 'sistema';
+const accion = d => api('/api/conceptos', Object.assign({biblioteca}, d));
 function aviso(dónde, tipo, html) { $(dónde).innerHTML = html ? `<div class="aviso ${tipo}">${html}</div>` : ''; }
 
 let E = null;              // el estado: libros, candidatos, con_llm, genericos, coincidencias, propuesta
 let cuantas = 60;          // cuántas parejas se pintan (Mostrar más)
 
+$('#biblioteca').onchange = () => { biblioteca = $('#biblioteca').value; localStorage.setItem('scriptorium-biblioteca', biblioteca); cuantas = 60; cargar(); };
+
 function cargar() {
-  return api('/api/conceptos').then(d => { E = d; pintarTodo(); }).catch(e => aviso('#aviso', 'error', esc(e.message)));
+  return api('/api/conceptos?biblioteca=' + encodeURIComponent(biblioteca)).then(d => {
+    E = d; biblioteca = d.biblioteca;
+    $('#elegir-biblioteca').hidden = d.bibliotecas.length < 2;
+    $('#biblioteca').innerHTML = d.bibliotecas.map(b => `<option value="${esc(b.id)}"${b.id === d.biblioteca ? ' selected' : ''}>${esc(b.titulo)}</option>`).join('');
+    $('#registro').innerHTML = t('Su registro: {fichero}.', {fichero: `<code>${esc(d.registro)}</code>`});
+    pintarTodo();
+  }).catch(e => {
+    // (una biblioteca recordada que ya no está: se vuelve a la del sistema)
+    if (biblioteca !== 'sistema') { biblioteca = 'sistema'; localStorage.removeItem('scriptorium-biblioteca'); return cargar(); }
+    aviso('#aviso', 'error', esc(e.message));
+  });
 }
 
 // ── Los códices ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -179,7 +195,7 @@ $('#libros').addEventListener('click', ev => {
 $('#b-incluir').onclick = () => {
   const c = E.candidatos.find(c => c.id === $('#candidato').value);
   if (!c) return;
-  if (!c.web && !confirm(t('«{titulo}» no tiene web (no está publicado).\n\nLos nombres, las descripciones y las anclas de sus conceptos quedarán en portal/conceptos_comunes.json, en el repositorio del sistema, que es PÚBLICO en GitHub, y los enlaces a sus secciones solo funcionarán en este ordenador.\n\n¿Lo añades de todos modos?', {titulo: c.titulo}))) return;
+  if (!c.web && !confirm(t('«{titulo}» no tiene web (no está publicado).\n\nLos nombres, las descripciones y las anclas de sus conceptos quedarán en el conceptos_comunes.json de la biblioteca, en su repositorio, que es PÚBLICO en GitHub, y los enlaces a sus secciones solo funcionarán en este ordenador.\n\n¿Lo añades de todos modos?', {titulo: c.titulo}))) return;
   aviso('#aviso-libros', 'info', t('Buscando las coincidencias de «{titulo}» con los demás…', {titulo: esc(c.titulo)}));
   accion({accion: 'incluir', id: c.id}).then(r => {
     aviso('#aviso-libros', 'ok', tn(r.nuevas, '«{titulo}» añadido: {n} pareja nueva por revisar.', '«{titulo}» añadido: {n} parejas nuevas por revisar.', {titulo: esc(c.titulo)}) + errores(r));

@@ -45,6 +45,7 @@
   .bloqueo { background: var(--rojo-fondo); color: var(--rojo); border-radius: 4px; padding: .4em .7em; margin: .3em 0; font-size: .9em; white-space: pre-wrap; }
   .avisito { background: var(--ambar-fondo); color: #6b4a12; border-radius: 4px; padding: .4em .7em; margin: .3em 0; font-size: .9em; }
   .hecho { background: var(--ok-fondo); color: var(--ok); border-radius: 4px; padding: .4em .7em; margin: .3em 0; font-size: .9em; white-space: pre-wrap; }
+  .biblioteca-pedir { border: 1px solid var(--borde, #e1e3e8); border-radius: 6px; padding: .3em .8em; margin: .5em 0; }
   textarea { width: 100%; font-family: inherit; font-size: .95em; padding: .4em .5em; border: 1px solid #ccd; border-radius: 4px; min-height: 4.5em; }
   .acciones { display: flex; gap: .6em; align-items: center; flex-wrap: wrap; margin: .6em 0; }
   .destinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); gap: .8em; margin: .6em 0; }
@@ -105,10 +106,11 @@
       <div id="msg-publicar"></div>
     </div>
     <div class="destino">
-      <h3 data-t>En el portal de códices <span class="etq">sin cuentas</span></h3>
-      <p class="nota" data-t>Un sitio común para los códices hechos con este sistema. No se sube nada: el portal lee la ficha que tu
-      códice publica con su web (<code>libro.json</code>) y la vuelve a leer cada día.</p>
-      <div id="portal"><p class="nota" data-t>Mirando el portal…</p></div>
+      <h3 data-t>En bibliotecas de códices <span class="etq">sin cuentas</span></h3>
+      <p class="nota" data-t>Webs que reúnen códices hechos con este sistema, como el portal del sistema; un códice puede estar en
+      varias. No se sube nada: cada biblioteca lee la ficha que tu códice publica con su web (<code>libro.json</code>) y la
+      vuelve a leer cada día. En cuáles quieres estar, en <a href="/configuracion">Configuración</a>, «Ficha en el portal».</p>
+      <div id="portal"><p class="nota" data-t>Mirando las bibliotecas…</p></div>
     </div>
   </div>
 
@@ -352,31 +354,35 @@ function pintarGitHub() {
   };
 }
 
-// ── EL PORTAL (herramientas/publicacion/portal.jl): ¿hay ficha publicada?, ¿está ya en el portal? Si no, pedirlo una vez
-//    (una solicitud en GitHub, ya rellena). Lo que se ve en el portal sale de «Ficha en el portal» de Configuración. ──
+// ── LAS BIBLIOTECAS (herramientas/publicacion/portal.jl): ¿hay ficha publicada?, ¿está ya en cada biblioteca? Si no,
+//    pedirlo una vez (una solicitud en GitHub, ya rellena, en el repositorio de cada una). Lo que se ve en ellas y en
+//    cuáles quiere estar, en «Ficha en el portal» de Configuración. ──
 function cargarPortal() {
   return api('portal').then(r => {
     const caja = $('portal'), enlace = (u, texto) => `<a href="${esc(u)}" target="_blank">${esc(texto || u)}</a>`;
-    const ficha = '<p class="nota">' + t('Lo que se ve en el portal (área, palabras clave, portada) se elige en <a href="/configuracion">Configuración</a>, «Ficha en el portal».') + '</p>';
+    const ficha = '<p class="nota">' + t('Lo que se ve en las bibliotecas (área, palabras clave, portada) y en cuáles quieres estar se elige en <a href="/configuracion">Configuración</a>, «Ficha en el portal».') + '</p>';
     if (r.error) { caja.innerHTML = `<div class="avisito">${t('No se ha podido mirar: {error}', {error: esc(r.error)})}</div>`; return; }
     if (r.problema === 'es_sistema') { caja.innerHTML = `<p class="nota">${t('Este es el repositorio del sistema: su web ES el {portal}, que lista los códices de <code>portal/libros.toml</code>.', {portal: enlace(r.portal, t('portal'))})}</p>`; return; }
-    if (r.problema === 'sin_portal') { caja.innerHTML = '<p class="nota">' + t('Este sistema no tiene portal (falta [portal] en sistema.toml).') + '</p>'; return; }
+    if (r.problema === 'sin_portal') { caja.innerHTML = '<p class="nota">' + t('Este códice no está en ninguna biblioteca: ponlas en <a href="/configuracion">Configuración</a>, «Ficha en el portal» (el sistema no tiene portal: falta [portal] en sistema.toml).') + '</p>'; return; }
     if (r.problema === 'sin_web') {
-      caja.innerHTML = '<div class="avisito">' + t('Primero publica el códice (aquí al lado): el portal lee su ficha de su web. Si lo publicas en tu propio servidor, pon su dirección en <a href="/configuracion">Configuración</a> (la web del códice).') + '</div>';
+      caja.innerHTML = '<div class="avisito">' + t('Primero publica el códice (aquí al lado): las bibliotecas leen su ficha de su web. Si lo publicas en tu propio servidor, pon su dirección en <a href="/configuracion">Configuración</a> (la web del códice).') + '</div>';
       return;
     }
     if (!r.ficha_ok) {
       caja.innerHTML = `<div class="avisito">${t('Tu web ({web}) aún no tiene la ficha del códice. Vuelve a publicarlo: la ficha va con cada publicación (<code>{ficha}</code>).', {web: enlace(r.web), ficha: esc(r.ficha)})}</div>` + ficha;
       return;
     }
-    if (r.en_portal === true) {
-      caja.innerHTML = `<div class="hecho">✓ ${t('Tu códice está en el {portal}. Su ficha se pone al día sola cada vez que lo publicas.', {portal: enlace(r.portal, t('portal'))})}</div>` + ficha;
-      return;
-    }
-    caja.innerHTML = (r.en_portal === null ? '<p class="nota">' + t('No se puede consultar el portal ahora (¿sin internet?); si ya lo pediste, no hace falta repetirlo.') + '</p>' : '') +
-      `<p class="dato">${t('Tu ficha está publicada: {ficha}.', {ficha: enlace(r.ficha, r.titulo_ficha || r.ficha)})}</p>` +
-      `<p class="nota">${t('Para entrar en el {portal}, pídelo una vez: se abre en GitHub una solicitud ya rellena (con la cuenta de GitHub con la que publicas). Cuando se acepte, aparecerá aquí como hecho.', {portal: enlace(r.portal, t('portal'))})}</p>` +
-      (r.pedir ? `<div class="acciones"><a class="boton" href="${esc(r.pedir)}" target="_blank">${t('Pedir que se añada ↗')}</a></div>` : '') + ficha;
+    const una = b => {
+      const nombre = enlace(b.web, b.titulo || b.web);
+      if (b.en_portal === true) return `<div class="hecho">✓ ${t('Tu códice está en {biblioteca}. Su ficha se pone al día sola cada vez que lo publicas.', {biblioteca: nombre})}</div>`;
+      return `<div class="biblioteca-pedir"><p class="dato">${nombre}</p>` +
+        (b.en_portal === null ? '<p class="nota">' + t('No se puede consultar esta biblioteca ahora (¿sin internet?); si ya lo pediste, no hace falta repetirlo.') + '</p>'
+                              : '<p class="nota">' + t('Para entrar, pídelo una vez: se abre en GitHub una solicitud ya rellena (con la cuenta de GitHub con la que publicas). Cuando se acepte, aparecerá aquí como hecho.') + '</p>') +
+        (b.pedir ? `<div class="acciones"><a class="boton" href="${esc(b.pedir)}" target="_blank">${t('Pedir que se añada ↗')}</a></div>`
+                 : '<p class="nota">' + t('No se sabe dónde pedirlo: esta biblioteca no publica su repositorio (biblioteca.json).') + '</p>') + '</div>';
+    };
+    caja.innerHTML = `<p class="dato">${t('Tu ficha está publicada: {ficha}.', {ficha: enlace(r.ficha, r.titulo_ficha || r.ficha)})}</p>` +
+      (r.bibliotecas || []).map(una).join('') + ficha;
   }).catch(e => { $('portal').innerHTML = `<div class="avisito">${t('No se ha podido mirar: {error}', {error: esc(e.message)})}</div>`; });
 }
 

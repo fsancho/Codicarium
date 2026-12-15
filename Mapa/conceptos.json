@@ -7391,7 +7391,7 @@
    "nombre": "Portal de la biblioteca",
    "tipo": "herramienta",
    "unidad": "biblioteca_de_codices",
-   "descripcion": "La web estática que genera la biblioteca a partir de las fichas que publica cada códice, sin guardar nada de nadie, con sus pestañas: los códices (que se filtran por tema), el índice de conceptos, el sistema y qué es un códice; la del sistema es codicarium.eu.",
+   "descripcion": "La web estática de una biblioteca de códices, hecha a partir de las fichas que publica cada códice, sin guardar nada de nadie: el catálogo (Bibliotheca), el índice de conceptos (Index rerum) y sus pestañas propias. La del sistema es codicarium.eu; cualquiera puede montar otra.",
    "alias": [
     "codicarium.eu",
     "portal"
@@ -7416,17 +7416,24 @@
    "nombre": "Index rerum",
    "tipo": "definicion",
    "unidad": "biblioteca_de_codices",
-   "descripcion": "El índice de los conceptos de todos los códices de la biblioteca, con los enlaces «mismo» y «relacionado» que decide el bibliotecario en el Scriptorium y que cada códice trae a su mapa.",
+   "descripcion": "El índice de los conceptos de todos los códices de una biblioteca: se busca uno y se ve en qué códices se explica y su vecindario en el grafo de todos ellos, con los enlaces «mismo» y «relacionado» que decide el bibliotecario.",
    "alias": [
     "índice de conceptos"
    ],
    "codigo": [],
    "definido_en": {
     "unidad": "biblioteca_de_codices",
-    "seccion": "Los conceptos comunes",
-    "ancla": "los_conceptos_comunes"
+    "seccion": "Qué es una biblioteca",
+    "ancla": "qu%C3%A9_es_una_biblioteca"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "biblioteca_de_codices",
+     "seccion": "Los conceptos comunes",
+     "ancla": "los_conceptos_comunes",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "id": "biblioteca_de_codices.portal_de_la_biblioteca",
@@ -7450,7 +7457,7 @@
    "nombre": "Montar otra biblioteca",
    "tipo": "tecnica",
    "unidad": "biblioteca_de_codices",
-   "descripcion": "Generar la web con otra lista de códices, sus páginas y su aspecto, y publicarla (en esbozo).",
+   "descripcion": "Crear una biblioteca nueva (desde el Scriptorium, «＋ Nueva biblioteca», o con nueva_biblioteca.jl): una carpeta con sus datos, su lista, sus pestañas y su acción de GitHub, que se sube a su repositorio y se publica en GitHub Pages.",
    "alias": [],
    "codigo": [],
    "definido_en": {
@@ -7463,7 +7470,75 @@
     {
      "id": "biblioteca_de_codices.portal_de_la_biblioteca",
      "fuerza": "necesario",
-     "por_que": "Es generar otro portal."
+     "por_que": "Es montar otra web como esa."
+    },
+    {
+     "id": "biblioteca_de_codices.motor_de_las_bibliotecas",
+     "fuerza": "necesario",
+     "por_que": "Su web la hace el motor; la biblioteca solo pone su contenido."
+    }
+   ]
+  },
+  {
+   "id": "biblioteca_de_codices.motor_de_las_bibliotecas",
+   "nombre": "Motor de las bibliotecas",
+   "tipo": "herramienta",
+   "unidad": "biblioteca_de_codices",
+   "descripcion": "Lo que hace la web de una biblioteca a partir de su contenido (sus datos, su lista, sus pestañas, sus conceptos comunes): está en el repositorio del sistema, portal/motor/, y la acción de GitHub de cada biblioteca se lo trae al publicarla, así que sus mejoras llegan solas.",
+   "alias": [
+    "portal/motor",
+    "generar.jl"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "biblioteca_de_codices",
+    "seccion": "Qué es una biblioteca",
+    "ancla": "qu%C3%A9_es_una_biblioteca"
+   },
+   "aparece_en": [
+    {
+     "unidad": "biblioteca_de_codices",
+     "seccion": "Montar otra biblioteca",
+     "ancla": "montar_otra_biblioteca",
+     "rol": "usa"
+    }
+   ],
+   "requisitos": [
+    {
+     "id": "biblioteca_de_codices.portal_de_la_biblioteca",
+     "fuerza": "necesario",
+     "por_que": "Es lo que genera la web de la biblioteca."
+    }
+   ]
+  },
+  {
+   "id": "biblioteca_de_codices.codice_en_varias_bibliotecas",
+   "nombre": "Un códice en varias bibliotecas",
+   "tipo": "tecnica",
+   "unidad": "biblioteca_de_codices",
+   "descripcion": "Un códice dice en qué bibliotecas quiere estar ([portal] bibliotecas de su libro.toml; sin ninguna, la del sistema); la página Publicar de su panel enseña su estado en cada una, con su solicitud, y los enlaces a otros códices se juntan de todas.",
+   "alias": [
+    "bibliotecas del códice"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "biblioteca_de_codices",
+    "seccion": "Un códice en varias bibliotecas",
+    "ancla": "c%C3%B3mo_entra_un_c%C3%B3dice/un_c%C3%B3dice_en_varias_bibliotecas"
+   },
+   "aparece_en": [
+    {
+     "unidad": "publicar",
+     "seccion": "En una biblioteca de códices",
+     "ancla": "en_una_biblioteca_de_c%C3%B3dices",
+     "rol": "usa"
+    }
+   ],
+   "requisitos": [
+    {
+     "id": "publicar.biblioteca_de_codices",
+     "fuerza": "necesario",
+     "por_que": "Es entrar en una biblioteca, varias veces."
     }
    ]
   },

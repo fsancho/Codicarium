@@ -635,7 +635,7 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       códice. `[web] excluir` deja fuera lo que es del repositorio (.github, .claude, portal, biblioteca, pruebas,
       diseño, documentos). La pestaña «Codicarium» del portal lo enlaza. Sin `[portal]`: no está en la Bibliotheca
       (es el tutorial del sistema, no un códice más); si se quiere, se añade su ficha a portal/libros.toml.
-- [ ] Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
+- [x] (15-12-2026: hecha, §9) Biblioteca replicable: hoy el portal (`portal/`) es de este repositorio, no del sistema, y lleva lo propio de la
       nuestra (la lista, las páginas en latín, la cabecera). Para que otro monte la suya hace falta separar el motor
       (`generar.jl`, la plantilla, la acción de publicar, los conceptos comunes) de su contenido, como libro/sistema,
       y decidir cómo se reparte (¿una «biblioteca nueva» del Scriptorium?). Antes de escribir el capítulo.
@@ -643,7 +643,7 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       idioma del códice y el del autor, escribir en inglés, los modelos en el idioma del códice, traducir el sistema),
       y la página suelta `herramientas/tutorial/index.html`, retirada a `_antiguos/`: los enlaces «Tutorial» del panel
       llevan al publicado (`/tutorial` del panel redirige a `[portal] tutorial` de sistema.toml; `/tutorial/Temas/…`,
-      a un capítulo). Queda el esbozo «Una biblioteca de códices» (espera a la biblioteca replicable, arriba).
+      a un capítulo). El 15-12-2026, «Una biblioteca de códices», escrito (con la biblioteca replicable, §9).
 - [x] (12-12-2026) Publicado en codicarium.eu/tutorial/ (ver arriba).
 - [x] (12-12-2026) Tanda G: el ejemplo pequeño de `herramientas/nuevo_libro/ejemplo/` revisado. Se queda como está
       («Primer capítulo» del esqueleto, «Medias», «Julia y JavaScript juntos» y el Muestrario), pero: el ajuste con el
@@ -696,3 +696,36 @@ PIEZA del panel que propone un modelo y se revisa (así el coste continuo baja d
       autor trabaja en su idioma (preferencia del Scriptorium) con cualquier códice; las traducciones que faltan las
       propone un modelo y se revisan en la bandeja. Siguen la 3 (documentación y tutorial en inglés) y la 4 (portal).
       Detalle, en `diseno/PLAN_IDIOMAS.md` §7 y §8.
+
+## 9. Bibliotecas de códices replicables (decidido el 15-12-2026)
+
+Que cualquiera pueda montar su biblioteca de códices como codicarium.eu, y que un códice pueda estar en VARIAS.
+Opción elegida, la B: el MOTOR vive en el repositorio del sistema y cada biblioteca es un repositorio con solo su
+CONTENIDO; su acción de GitHub se trae el sistema (público) y ejecuta el motor, así que las mejoras del motor le llegan
+sin propagar nada.
+
+- **El motor**, `portal/motor/`: `generar.jl` (`generar.jl <carpeta de la biblioteca>`; sin carpeta, `portal/`, la
+  nuestra), la plantilla común, las pestañas por defecto (Bibliotheca, Index rerum), el motor de los conceptos
+  comunes y el ESQUELETO de una biblioteca nueva (`nueva_biblioteca.jl`).
+- **Una biblioteca** = una carpeta (su repositorio): `biblioteca.toml` (título, descripción, web, repositorio,
+  cabecera), `libros.toml`, `paginas.toml` y sus páginas propias en `paginas/` (las que no estén se toman del motor),
+  `cabecera/`, `conceptos_comunes.json` (los conceptos comunes son de CADA biblioteca), su acción
+  (`.github/workflows/biblioteca.yml`) y el formulario para pedir entrar (`.github/ISSUE_TEMPLATE/anadir-libro.yml`).
+  La nuestra es `portal/` de este repositorio, con sus páginas en latín.
+- **Lo que publica**: además de las páginas, `libros.json` y `biblioteca.json` (título, web, repositorio, dónde se
+  pide entrar): el panel de un códice lo lee para saber a qué repositorio mandar la solicitud.
+- **Un códice en varias**: `libro.toml`, `[portal] bibliotecas = ["https://…/", …]` (sin ella, la de
+  `[portal] web` de sistema.toml; `[]`, ninguna). El panel («Publicar» y «Configuración») dice en cuáles está y
+  rellena la solicitud de cada una; `otros_codices.jl` junta los enlaces de todas.
+- **El Scriptorium**: «Portal y referencias» enseña cada biblioteca de este ordenador (la nuestra y las registradas en
+  `~/.libros-vivos/biblioteca.json`), con «＋ Nueva biblioteca»; «Conceptos comunes» elige la biblioteca.
+- [x] (15-12-2026) Hecho: el motor separado (`portal/motor/`; nuestro portal sale igual, salvo una regla de estilo y
+      el nuevo `biblioteca.json`), el esqueleto y `nueva_biblioteca.jl`, `[portal] bibliotecas` en libro.toml
+      («Configuración»), «Publicar» con una línea por biblioteca, `otros_codices.jl` con los enlaces de todas, el
+      Scriptorium (bibliotecas, «＋ Nueva biblioteca», «Añadir una que ya existe», generar, ver y publicar cada una;
+      «Conceptos comunes» por biblioteca) y el capítulo «Una biblioteca de códices» del tutorial.
+- [ ] Probar una biblioteca de verdad en GitHub (su acción, con el motor traído del repositorio del sistema): solo se
+      ha probado en este ordenador.
+- [ ] Las pestañas y textos del motor, en el idioma de la biblioteca (hoy, en español; una biblioteca en otro idioma
+      pone sus propias páginas). Va con la fase 4 de los idiomas (§8).
+- [ ] Rehacer la captura `scriptorium_portal` del capítulo (capturas.jl clona lo guardado en git: tras el commit).

@@ -39,7 +39,8 @@ using HTTP, JSON, Random, Dates, Sockets, Unicode, TOML
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "nuevo_libro.jl"))           # (trae Comun y SistemaLibro)
 include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
 using .Comun, .SistemaLibro
-include(joinpath(RAIZ, "portal", "conceptos_comunes.jl"))                        # (el motor de «Conceptos comunes»)
+include(joinpath(RAIZ, "portal", "motor", "conceptos_comunes.jl"))                      # (el motor de «Conceptos comunes»)
+include(joinpath(RAIZ, "portal", "motor", "nueva_biblioteca.jl"))                       # (el esqueleto de una biblioteca)
 
 const PUERTOS = 8090:8099
 const PUERTOS_PANEL = 8200:8219                       # (los del panel de cada códice: panel.jl)
@@ -462,7 +463,7 @@ function ver(ruta_peticion)
     return HTTP.Response(200, ["Content-Type" => TIPOS[ext], "Cache-Control" => "no-store"], read(f))
 end
 
-# ── Conceptos comunes (conceptos.html; el motor, portal/conceptos_comunes.jl) ─────────────────────────────────
+# ── Conceptos comunes (conceptos.html; el motor, portal/motor/conceptos_comunes.jl) ─────────────────────────────────
 const CC = ConceptosComunes
 const PROPUESTA = Dict{String, Any}("activa" => false, "lineas" => String[], "error" => "", "parar" => Ref(false))
 
@@ -485,7 +486,11 @@ function codices_con_mapa()
     return r
 end
 
-function conceptos_estado()
+"Trabajar con los conceptos comunes de la biblioteca `id` (cada una tiene su registro, conceptos_comunes.json)."
+usar_biblioteca!(id) = (b = biblioteca_de(isempty(string(id)) ? "sistema" : id); CC.usar!(b["ruta"]); b)
+
+function conceptos_estado(id = "sistema")
+    b = usar_biblioteca!(id)
     locales = codices_con_mapa()
     r = lock(() -> CC.leer(), CC.CERROJO)
     incluidos = Set(l["titulo"] for l in r["libros"])
@@ -500,7 +505,9 @@ function conceptos_estado()
     con_llm = [Dict("id" => c["id"], "titulo" => c["titulo"]) for c in locales if c["llm"]]
     parejas = [merge(Dict{String, Any}(p), Dict("clave" => CC.clave(p))) for p in r["coincidencias"]]
     return Dict("libros" => libros, "candidatos" => candidatos, "con_llm" => con_llm, "genericos" => r["genericos"],
-                "coincidencias" => parejas, "propuesta" => propuesta_estado())
+                "coincidencias" => parejas, "propuesta" => propuesta_estado(),
+                "biblioteca" => b["id"], "registro" => relpath(CC.REGISTRO[], dirname(b["ruta"])),
+                "bibliotecas" => [Dict("id" => x["id"], "titulo" => x["titulo"]) for x in bibliotecas_locales()])
 end
 propuesta_estado() = Dict("activa" => PROPUESTA["activa"], "lineas" => last(PROPUESTA["lineas"], 6), "error" => PROPUESTA["error"])
 
@@ -513,6 +520,7 @@ end
 
 function conceptos_accion(d)
     accion = String(d["accion"])
+    accion == "parar" || usar_biblioteca!(string(get(d, "biblioteca", "sistema")))   # (una propuesta en marcha sigue con la suya)
     if accion == "incluir"
         ruta = ruta_de(String(d["id"]))
         titulo, web, mapa = CC.mapa_de_carpeta(ruta)
@@ -898,26 +906,55 @@ function todos_accion(d)
     error(ta("acción desconocida: {accion}"; accion = accion))
 end
 
-# ── Portal y referencias (comun.html): el portal, los enlaces a otros códices y las referencias compartidas ──────
-const PORTAL_WEB = joinpath(RAIZ, "portal", "web")
+# ── Portal y referencias (comun.html): las bibliotecas de códices, los enlaces a otros códices y las referencias ──────
+# Las BIBLIOTECAS DE CÓDICES (PLAN.md §9) de este ordenador: la del sistema, portal/ (codicarium.eu), y las que se crean
+# o se añaden aquí, registradas en ~/.libros-vivos/biblioteca.json («bibliotecas»). Cada una es una carpeta (su
+# repositorio) con su contenido; su web la hace el motor, portal/motor/generar.jl, en <carpeta>/web/.
+const PORTAL = joinpath(RAIZ, "portal")
 
-"Las fichas de portal/libros.toml y, de cada códice de la lista con web, si está en el portal."
-function portal_estado()
-    lista = TOML.parsefile(joinpath(RAIZ, "portal", "libros.toml"))
+id_biblioteca(ruta) = lowercase(normalizar(ruta)) == lowercase(normalizar(PORTAL)) ? "sistema" :
+                      string(hash(lowercase(normalizar(ruta))); base = 16)
+
+"Los datos de una biblioteca (de su biblioteca.toml; lo que falte, de [portal] de sistema.toml, como hace el motor)."
+function datos_biblioteca(ruta)
+    f = joinpath(ruta, "biblioteca.toml")
+    b = isfile(f) ? get(TOML.parsefile(f), "biblioteca", Dict()) : Dict()
+    p = get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict())
+    repo = rstrip(string(get(b, "repositorio", get(p, "repositorio", ""))), '/')
+    return Dict{String, Any}("id" => id_biblioteca(ruta), "ruta" => ruta, "del_sistema" => id_biblioteca(ruta) == "sistema",
+                             "titulo" => string(get(b, "titulo", nombre_sistema(RAIZ))),
+                             "web" => string(get(b, "web", get(p, "web", ""))), "repositorio" => repo)
+end
+
+"Las bibliotecas de este ordenador: la del sistema y las registradas que siguen existiendo."
+function bibliotecas_locales()
+    rutas = [normalizar(PORTAL); [normalizar(String(b["ruta"])) for b in get(leer_registro(), "bibliotecas", Any[])]]
+    rutas = unique(lowercase, filter(r -> isfile(joinpath(r, "libros.toml")) || isfile(joinpath(r, "biblioteca.toml")), rutas))
+    return [datos_biblioteca(r) for r in rutas]
+end
+function biblioteca_de(id)
+    i = findfirst(b -> b["id"] == string(id), bibliotecas_locales())
+    i === nothing && error(ta("no se conoce esa biblioteca"))
+    return bibliotecas_locales()[i]
+end
+
+"De una biblioteca: sus fichas (libros.toml), qué códices de este ordenador están, cuándo se generó aquí."
+function una_biblioteca_estado(b)
+    f = joinpath(b["ruta"], "libros.toml")
+    lista = isfile(f) ? TOML.parsefile(f) : Dict()
     fichas = [string(get(l, "ficha", get(l, "carpeta", ""))) for l in get(lista, "libro", Any[])]
     codices = map(codices_de_trabajo()) do (id, ruta, titulo)
         web = strip(string(dato(configuracion_libro(ruta), "web", "url", "")))
         ficha = isempty(web) ? "" : rstrip(web, '/') * "/libro.json"
         Dict("id" => id, "titulo" => titulo, "web" => web, "en_portal" => !isempty(ficha) && ficha in fichas)
     end
-    generado = isfile(joinpath(PORTAL_WEB, "index.html")) ?
-        Dates.format(unix2datetime(mtime(joinpath(PORTAL_WEB, "index.html"))) + (now() - now(UTC)), "dd-mm-yyyy HH:MM") : ""
-    return Dict("fichas" => fichas, "codices" => codices, "generado" => generado,
-                "web" => string(get(get(TOML.parsefile(joinpath(RAIZ, "sistema.toml")), "portal", Dict()), "web", "")),
-                "gh" => gh() !== nothing)
+    indice = joinpath(b["ruta"], "web", "index.html")
+    generado = isfile(indice) ? Dates.format(unix2datetime(mtime(indice)) + (now() - now(UTC)), "dd-mm-yyyy HH:MM") : ""
+    return merge(b, Dict("fichas" => fichas, "codices" => codices, "generado" => generado, "gh" => gh() !== nothing))
 end
+portal_estado() = [una_biblioteca_estado(b) for b in bibliotecas_locales()]
 
-"El programa gh de GitHub, si está (para lanzar la publicación del portal)."
+"El programa gh de GitHub, si está (para lanzar la publicación de una biblioteca)."
 function gh()
     g = Sys.which("gh")
     g !== nothing && return g
@@ -927,16 +964,58 @@ function gh()
     return nothing
 end
 
-"Un fichero de portal/web (lo que se acaba de generar aquí), para verlo antes de publicarlo."
+"Un fichero de la web generada aquí de una biblioteca (/portal/<id>/…), para verla antes de publicarla."
 function ver_portal(ruta_peticion)
-    resto = HTTP.URIs.unescapeuri(String(replace(ruta_peticion, r"^/portal/?" => "")))
+    m = match(r"^/portal/([0-9a-z]+)(?:/(.*))?$", ruta_peticion)
+    m === nothing && return HTTP.Response(404)
+    web = try joinpath(biblioteca_de(m[1])["ruta"], "web") catch; return HTTP.Response(404) end
+    resto = HTTP.URIs.unescapeuri(something(m[2], ""))
     (isempty(resto) || endswith(resto, "/")) && (resto *= "index.html")
-    f = normpath(joinpath(PORTAL_WEB, resto))
+    f = normpath(joinpath(web, resto))
     ext = lowercase(splitext(f)[2])
     tipos = merge(TIPOS, Dict(".json" => "application/json; charset=utf-8", ".webp" => "image/webp"))
-    (startswith(lowercase(f), lowercase(PORTAL_WEB) * (Sys.iswindows() ? "\\" : "/")) && isfile(f) && haskey(tipos, ext)) ||
+    (startswith(lowercase(f), lowercase(web) * (Sys.iswindows() ? "\\" : "/")) && isfile(f) && haskey(tipos, ext)) ||
         return HTTP.Response(404)
     return HTTP.Response(200, ["Content-Type" => tipos[ext], "Cache-Control" => "no-store"], read(f))
+end
+
+"Registrar una biblioteca de este ordenador (la que se crea aquí o una que ya existe)."
+function registrar_biblioteca!(ruta)
+    r = leer_registro()
+    lista = get!(r, "bibliotecas", Any[])
+    any(b -> lowercase(normalizar(b["ruta"])) == lowercase(normalizar(ruta)), lista) ||
+        push!(lista, Dict("ruta" => normalizar(ruta), "anadido" => Dates.format(now(), "yyyy-mm-dd")))
+    guardar_registro(r)
+end
+
+function nueva_biblioteca(d)
+    titulo = strip(string(get(d, "titulo", "")))
+    isempty(titulo) && error(ta("Hace falta el título de la biblioteca."))
+    carpeta = strip(string(get(d, "carpeta", "")), [' ', '"', '\''])
+    isempty(carpeta) && (carpeta = joinpath(homedir(), "Bibliotecas", carpeta_para(titulo)))
+    isabspath(carpeta) || error(ta("La carpeta tiene que ser una ruta completa (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Bibliotecas", "MiBiblioteca")))
+    ruta = NuevaBiblioteca.crear(carpeta; titulo = titulo, repositorio = strip(string(get(d, "repositorio", ""))),
+                                 web = strip(string(get(d, "web", ""))))
+    registrar_biblioteca!(ruta)
+    return Dict("ok" => true, "id" => id_biblioteca(ruta), "ruta" => ruta)
+end
+
+function anadir_biblioteca(d)
+    texto = strip(string(get(d, "ruta", "")), [' ', '"', '\''])
+    (isempty(texto) || !isabspath(texto)) && error(ta("Escribe la carpeta completa de la biblioteca (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Bibliotecas", "MiBiblioteca")))
+    ruta = normalizar(texto)
+    isfile(joinpath(ruta, "biblioteca.toml")) || error(ta("En esa carpeta no hay una biblioteca de códices (falta biblioteca.toml)."))
+    registrar_biblioteca!(ruta)
+    return Dict("ok" => true, "id" => id_biblioteca(ruta))
+end
+
+function quitar_biblioteca(id)
+    b = biblioteca_de(id)
+    b["del_sistema"] && error(ta("La biblioteca del sistema no se quita."))
+    r = leer_registro()
+    filter!(x -> lowercase(normalizar(x["ruta"])) != lowercase(b["ruta"]), get!(r, "bibliotecas", Any[]))
+    guardar_registro(r)
+    return Dict("ok" => true)
 end
 
 "7. Trae a cada códice los enlaces a otros códices del índice del portal (su otros_codices.jl)."
@@ -957,7 +1036,7 @@ function enlaces_todos(avisar, lista)
 end
 
 "Normaliza un texto para comparar títulos (sin acentos, minúsculas, solo letras y números)."
-normalizar(t) = strip(replace(lowercase(Unicode.normalize(string(t); stripmark = true)), r"[^a-z0-9]+" => " "))
+normalizar_texto(t) = strip(replace(lowercase(Unicode.normalize(string(t); stripmark = true)), r"[^a-z0-9]+" => " "))
 
 const CAMPOS_REF = ("DOI", "ISBN", "URL", "title", "año", "autores", "revisado", "acceso")
 
@@ -974,7 +1053,7 @@ function referencias_compartidas()
             claves = String[]
             isempty(string(get(r, "DOI", ""))) || push!(claves, "doi:" * lowercase(string(r["DOI"])))
             isempty(string(get(r, "ISBN", ""))) || push!(claves, "isbn:" * replace(uppercase(string(r["ISBN"])), r"[^0-9X]" => ""))
-            t = normalizar(get(r, "title", ""))
+            t = normalizar_texto(get(r, "title", ""))
             isempty(t) || push!(claves, "t:" * first(t, 60) * "|" * año)
             push!(entradas, Dict("codice" => titulo, "id" => string(get(r, "id", "")), "claves" => claves,
                                  "DOI" => string(get(r, "DOI", "")), "ISBN" => string(get(r, "ISBN", "")),
@@ -1016,25 +1095,36 @@ function referencias_compartidas()
 end
 
 function comun_estado()
-    return Dict("portal" => portal_estado(), "referencias" => referencias_compartidas(), "trabajo" => trabajo_estado())
+    return Dict("bibliotecas" => portal_estado(), "referencias" => referencias_compartidas(), "trabajo" => trabajo_estado())
 end
 
 function comun_accion(d)
     accion = String(d["accion"])
     if accion == "generar_portal"
-        return trabajo!(ta("Generando el portal aquí")) do avisar
-            ok, _ = correr(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $(joinpath(RAIZ, "portal", "generar.jl"))`,
+        b = biblioteca_de(get(d, "biblioteca", "sistema"))
+        return trabajo!(ta("Generando aquí «{titulo}»"; titulo = b["titulo"])) do avisar
+            ok, _ = correr(`$JULIA --startup-file=no --project=$(joinpath(RAIZ, "Julia", "Servidor")) $(joinpath(RAIZ, "portal", "motor", "generar.jl")) $(b["ruta"])`,
                            avisar; dir = RAIZ)
-            avisar(ok ? ta("Generado: ábrelo con «Ver el portal generado».") : ta("NO se ha podido generar."))
+            avisar(ok ? ta("Generada: ábrela con «Ver la generada».") : ta("NO se ha podido generar."))
         end
     elseif accion == "publicar_portal"
+        b = biblioteca_de(get(d, "biblioteca", "sistema"))
         g = gh()
-        g === nothing && error(ta("no está el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)"))
-        return trabajo!(ta("Publicando el portal")) do avisar
-            ok, texto = salida_de(`$g workflow run portal.yml -R fsancho/Codicarium`)
-            avisar(ok ? ta("Lanzada la acción «Portal» de GitHub: el portal publicado se rehace en unos minutos.") :
+        g === nothing && error(ta("no está el programa gh de GitHub: publícala desde GitHub (Actions → Run workflow)"))
+        m = match(r"github\.com/([^/]+/[^/]+)$", b["repositorio"])
+        m === nothing && error(ta("la biblioteca no dice su repositorio de GitHub (repositorio, en su biblioteca.toml)"))
+        flujo = b["del_sistema"] ? "portal.yml" : "biblioteca.yml"
+        return trabajo!(ta("Publicando «{titulo}»"; titulo = b["titulo"])) do avisar
+            ok, texto = salida_de(`$g workflow run $flujo -R $(m[1])`)
+            avisar(ok ? ta("Lanzada la acción de GitHub: la web publicada se rehace en unos minutos.") :
                         ta("NO se ha podido lanzar: {error}"; error = strip(texto)))
         end
+    elseif accion == "nueva_biblioteca"
+        return nueva_biblioteca(d)
+    elseif accion == "anadir_biblioteca"
+        return anadir_biblioteca(d)
+    elseif accion == "quitar_biblioteca"
+        return quitar_biblioteca(String(d["biblioteca"]))
     elseif accion == "enlaces"
         return trabajo!(a -> enlaces_todos(a, elegidos(d)), ta("Trayendo los enlaces a otros códices"))
     elseif accion == "parar"
@@ -1126,7 +1216,7 @@ function atender(req::HTTP.Request)
         req.method == "GET" && ruta == "/api/sistema" && return json(estado_sistema(get(q, "id", "")))
         req.method == "GET" && ruta == "/api/panel" && return json(progreso_panel(get(q, "id", "")))
         req.method == "GET" && ruta == "/api/aplicacion" && return json(Aplicacion.estado(RAIZ))
-        req.method == "GET" && ruta == "/api/conceptos" && return json(conceptos_estado())
+        req.method == "GET" && ruta == "/api/conceptos" && return json(conceptos_estado(get(q, "biblioteca", "sistema")))
         req.method == "GET" && ruta == "/api/conceptos/propuesta" && return json(propuesta_estado())
         req.method == "GET" && ruta == "/api/todos" && return json(estado_todos())
         req.method == "GET" && ruta == "/api/todos/trabajo" && return json(trabajo_estado())

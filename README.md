@@ -19,7 +19,8 @@ reciben todos los códices que lo usan.
 | Qué | Dónde |
 |---|---|
 | La APLICACIÓN del autor, el Scriptorium (no se propaga: es la puerta de entrada) | `biblioteca/`, `scriptorium.bat`, `scriptorium.sh` |
-| El PORTAL de códices (no se propaga): la lista de fichas (`portal/libros.toml`), las páginas (el marco, `portal/plantilla.html`; el contenido de cada pestaña, `portal/paginas/`; su lista, `portal/paginas.toml`: todo se edita a mano) y su generador | `portal/` (`julia --project=Julia/Servidor portal/generar.jl`; lo publica la acción «Portal» en https://codicarium.eu/) |
+| El PORTAL de códices (no se propaga), la biblioteca de códices del sistema: sus datos (`portal/biblioteca.toml`), la lista de fichas (`portal/libros.toml`), sus pestañas (`portal/paginas.toml`; las propias, en `portal/paginas/`: todo se edita a mano) y sus conceptos comunes | `portal/` (`julia --project=Julia/Servidor portal/motor/generar.jl`; lo publica la acción «Portal» en https://codicarium.eu/) |
+| El MOTOR de las bibliotecas de códices (no se propaga: cada biblioteca, en su repositorio, lo trae con su acción de GitHub): el generador, la plantilla, las pestañas comunes, los conceptos comunes y el esqueleto de una biblioteca nueva | `portal/motor/` (`nueva_biblioteca.jl <carpeta>`; PLAN.md §9) |
 | El SISTEMA (lo que se propaga a los códices) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
 | Las convenciones de un códice hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
 | Las herramientas y sus órdenes | [`herramientas/README.md`](herramientas/README.md) |

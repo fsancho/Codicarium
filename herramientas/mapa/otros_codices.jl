@@ -4,15 +4,16 @@ ficha de cada concepto: Mapa/mapa.js)
 
     julia --project=Julia/Servidor herramientas/mapa/otros_codices.jl [--desde=<dirección o fichero>] [--como=<web>]
 
-El portal de códices (su web, `[portal] web` de sistema.toml) publica conceptos.json: los conceptos de todos los
-códices del portal y los ENLACES entre ellos que ha decidido su autor («mismo»: el mismo concepto explicado en dos
-códices; «relacionado»: conceptos distintos que conviene enlazar). Esta herramienta lo descarga, se queda con los
-enlaces de este códice (se reconoce por su web, `[web] url` de libro.toml, o por su título) y escribe:
+Cada biblioteca de códices (PLAN.md §9; las del códice, `[portal] bibliotecas` de libro.toml, y sin ella, el portal del
+sistema, `[portal] web` de sistema.toml) publica conceptos.json: los conceptos de todos sus códices y los ENLACES entre
+ellos que ha decidido su bibliotecario («mismo»: el mismo concepto explicado en dos códices; «relacionado»: conceptos
+distintos que conviene enlazar). Esta herramienta los descarga, se queda con los enlaces de este códice (se reconoce
+por su web, `[web] url` de libro.toml, o por su título), los junta (sin repetir los que estén en varias) y escribe:
   · Mapa/otros_codices.json: por concepto de este códice, los de otros códices (tipo, códice, nombre, capítulo y
     dirección de su sección). Solo se reescribe si los enlaces cambian (así no deja cambios en git cada vez);
   · Mapa/otros_codices.js (window.MAPA_OTROS_CODICES), que lee el mapa.
-Un códice que no está en el portal (o sin web) se queda sin enlaces: el fichero dice por qué. Sin conexión, falla sin
-tocar lo que hubiera. --desde: otro índice (p. ej. portal/web/conceptos.json, generado en este ordenador, para probar);
+Un códice que no está en ninguna (o sin web) se queda sin enlaces: el fichero dice por qué. Si no se puede leer alguna
+(sin conexión), falla sin tocar lo que hubiera. --desde: otro índice (p. ej. portal/web/conceptos.json, generado en este ordenador, para probar);
 --como: hacer como si este códice tuviera esa web (para probar con el códice de ejemplo).
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
@@ -28,12 +29,22 @@ const DESTINO_JS = joinpath(RAIZ, "Mapa", "otros_codices.js")
 
 sin_barra(u) = lowercase(rstrip(strip(string(u)), '/'))
 
-"La dirección del índice de conceptos del portal (`[portal] web` de sistema.toml + conceptos.json)."
-function indice_del_portal(raiz = RAIZ)
-    f = joinpath(raiz, "sistema.toml")
-    web = isfile(f) ? string(get(get(TOML.parsefile(f), "portal", Dict()), "web", "")) : ""
-    isempty(web) && error(ta("sistema.toml no dice la web del portal ([portal] web)"))
-    return rstrip(web, '/') * "/conceptos.json"
+"""
+    indices_de_bibliotecas(raiz) -> Vector{String}
+
+Las direcciones de los índices de conceptos de las bibliotecas del códice (`[portal] bibliotecas` de libro.toml o, si
+no las dice, `[portal] web` de sistema.toml; + conceptos.json).
+"""
+function indices_de_bibliotecas(raiz = RAIZ)
+    lista = dato(configuracion_libro(raiz), "portal", "bibliotecas", Any[])
+    webs = String[strip(string(x)) for x in (lista isa AbstractVector ? lista : Any[lista]) if !isempty(strip(string(x)))]
+    if isempty(webs)
+        f = joinpath(raiz, "sistema.toml")
+        web = isfile(f) ? string(get(get(TOML.parsefile(f), "portal", Dict()), "web", "")) : ""
+        isempty(web) && error(ta("sistema.toml no dice la web del portal ([portal] web)"))
+        push!(webs, web)
+    end
+    return [rstrip(w, '/') * "/conceptos.json" for w in unique(sin_barra, webs)]
 end
 
 function leer_indice(desde)
@@ -81,10 +92,28 @@ function traer(raiz = RAIZ; desde = nothing, como = nothing, io = stdout)
     c = configuracion_libro(raiz)
     web = something(como, string(dato(c, "web", "url", "")))
     titulo = string(dato(c, "libro", "titulo", ""))
-    origen = something(desde, indice_del_portal(raiz))
-    indice = leer_indice(origen)
-    en_portal, conceptos = enlaces(indice, web, titulo)
-    portal = try replace(indice_del_portal(raiz), r"conceptos\.json$" => "") catch; "" end
+    origenes = desde === nothing ? indices_de_bibliotecas(raiz) : [desde]
+    # (todas antes de escribir nada: si una no se puede leer, se falla sin tocar lo que hubiera)
+    indices = [leer_indice(o) for o in origenes]
+    en_portal, conceptos, portal = false, Objeto(), ""
+    for (o, indice) in zip(origenes, indices)
+        esta, suyos = enlaces(indice, web, titulo)
+        esta || continue
+        en_portal || (portal = replace(desde === nothing ? o : try first(indices_de_bibliotecas(raiz)) catch; "" end,
+                                       r"conceptos\.json$" => ""))
+        en_portal = true
+        for (id, lista) in suyos
+            ya = get!(conceptos, id, Any[])
+            for x in lista
+                any(y -> y["libro"] == x["libro"] && y["nombre"] == x["nombre"] && y["url"] == x["url"], ya) || push!(ya, x)
+            end
+        end
+    end
+    orden = Objeto()
+    for id in sort(collect(keys(conceptos)))
+        orden[id] = sort(conceptos[id]; by = x -> (x["tipo"] != "mismo", x["libro"], x["nombre"]))
+    end
+    conceptos = orden
     # (la nota se guarda en Mapa/otros_codices.json, un fichero del códice: en español; la consola, en el idioma del autor)
     datos = objeto("en_portal" => en_portal, "portal" => en_portal ? portal : "",
                    "nota" => en_portal ? "" : isempty(web) ? "este códice no tiene web: no puede estar en el portal" :

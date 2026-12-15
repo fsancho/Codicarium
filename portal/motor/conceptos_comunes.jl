@@ -1,15 +1,17 @@
 #=
-portal/conceptos_comunes.jl — LOS CONCEPTOS QUE COMPARTEN LOS CÓDICES: el primer paso del mapa de conceptos entre
-libros (PLAN.md §3). Es el MOTOR de la página «Conceptos comunes» del Scriptorium (biblioteca/conceptos.html),
-que es donde se usa; también se puede usar desde la terminal:
+portal/motor/conceptos_comunes.jl — LOS CONCEPTOS QUE COMPARTEN LOS CÓDICES de una biblioteca: el primer paso del
+mapa de conceptos entre libros (PLAN.md §3 y §9). Es el MOTOR de la página «Conceptos comunes» del Scriptorium
+(biblioteca/conceptos.html), que es donde se usa; también se puede usar desde la terminal:
 
-    julia --project=Julia/Servidor portal/conceptos_comunes.jl                 (vuelve a buscar con los mapas de ahora)
-    julia --project=Julia/Servidor portal/conceptos_comunes.jl lista.toml      (añade los libros de la lista y busca)
+    julia --project=Julia/Servidor portal/motor/conceptos_comunes.jl [--biblioteca=<carpeta>]             (vuelve a buscar)
+    julia --project=Julia/Servidor portal/motor/conceptos_comunes.jl [--biblioteca=<carpeta>] lista.toml  (añade y busca)
 
-(en lista.toml, `[[libro]]` con `carpeta = "…"` o `ficha = "https://…/libro.json"`, como en portal/libros.toml).
+(en lista.toml, `[[libro]]` con `carpeta = "…"` o `ficha = "https://…/libro.json"`, como en libros.toml; sin
+--biblioteca, la de este repositorio, portal/).
 
-Cómo funciona. El registro, portal/conceptos_comunes.json (en este repositorio, PÚBLICO: solo nombres, descripciones
-y anclas de los conceptos, que ya están en la web de cada libro), guarda:
+Cómo funciona. Cada biblioteca tiene su registro, <carpeta>/conceptos_comunes.json (en su repositorio, PÚBLICO: solo
+nombres, descripciones y anclas de los conceptos, que ya están en la web de cada libro); `usar!(carpeta)` elige la
+biblioteca con la que se trabaja. El registro guarda:
   · `libros`: los códices incluidos en el mapa común (título, web, cuántos conceptos y la HUELLA de su mapa, para saber
     si ha cambiado desde la última búsqueda);
   · `coincidencias`: las parejas de conceptos de libros distintos cuyo NOMBRE o algún ALIAS coinciden, sin tildes,
@@ -28,7 +30,7 @@ Una búsqueda solo LEE los mapas de los libros (Mapa/conceptos.json de su carpet
 de su web): no cambia ningún mapa. Con la lista revisada se podrán unir los mapas e idear itinerarios que crucen libros.
 =#
 import Pkg
-const RAIZ_PORTAL = normpath(joinpath(@__DIR__, ".."))
+const RAIZ_PORTAL = normpath(joinpath(@__DIR__, "..", ".."))
 Pkg.activate(joinpath(RAIZ_PORTAL, "Julia", "Servidor"); io = devnull)
 @isdefined(Comun) || include(joinpath(RAIZ_PORTAL, "herramientas", "comun", "Comun.jl"))
 
@@ -38,35 +40,38 @@ using ..Comun
 using HTTP, JSON, TOML, Unicode, Dates, SHA
 
 # (el cliente de modelos del sistema, dentro de este módulo: sus nombres no salen de aquí)
-include(joinpath(@__DIR__, "..", "Julia", "Servidor", "llm", "LLM.jl"))
+include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "llm", "LLM.jl"))
 
-const REGISTRO = joinpath(@__DIR__, "conceptos_comunes.json")
+# (el registro de la biblioteca con la que se trabaja: el de portal/ si no se elige otra con usar!)
+const REGISTRO = Ref(normpath(joinpath(@__DIR__, "..", "conceptos_comunes.json")))
+"Trabajar con la biblioteca de `carpeta` (su conceptos_comunes.json, que se crea al guardar la primera vez)."
+usar!(carpeta) = lock(() -> (REGISTRO[] = joinpath(normpath(abspath(carpeta)), "conceptos_comunes.json")), CERROJO)
 const CERROJO = ReentrantLock()            # (la página y la propuesta del modelo escriben el registro a la vez)
 const DECISIONES = ("mismo", "relacionado", "no")
 
 normalizar(s) = String(strip(replace(lowercase(Unicode.normalize(string(s); stripmark = true)), r"[^a-z0-9]+" => " ")))
 
 # ── El registro ─────────────────────────────────────────────────────────────────────────────────────────────────────
-function leer()
-    isfile(REGISTRO) || return objeto("libros" => Any[], "genericos" => Any[], "coincidencias" => Any[])
-    r = leer_json(REGISTRO)
+function leer(registro = REGISTRO[])
+    isfile(registro) || return objeto("libros" => Any[], "genericos" => Any[], "coincidencias" => Any[])
+    r = leer_json(registro)
     # (la primera versión, del 30-11-2026, guardaba solo los títulos de los libros)
     r["libros"] = [l isa AbstractString ? objeto("titulo" => l, "web" => "") : l for l in get(r, "libros", Any[])]
     haskey(r, "genericos") || (r["genericos"] = Any[])
     return r
 end
-function guardar(r)
+function guardar(r, registro = REGISTRO[])
     orden = objeto("libros" => r["libros"], "genericos" => sort(unique(String.(r["genericos"]))),
                    "coincidencias" => r["coincidencias"])
-    write(REGISTRO * ".tmp", json_texto(orden; sangria = 1) * "\n")
-    reemplazar_fichero(REGISTRO * ".tmp", REGISTRO)
+    write(registro * ".tmp", json_texto(orden; sangria = 1) * "\n")
+    reemplazar_fichero(registro * ".tmp", registro)
 end
 "Lee el registro, le aplica `f` y lo guarda, sin que otra tarea lo escriba en medio."
-function cambiar(f)
+function cambiar(f; registro = REGISTRO[])
     lock(CERROJO) do
-        r = leer()
+        r = leer(registro)
         x = f(r)
-        guardar(r)
+        guardar(r, registro)
         return x
     end
 end
@@ -315,11 +320,12 @@ lote se guarda al terminar; al relanzarlo sigue con las que faltan. Devuelve cu�
 """
 function proponer(modelo, nombre; lote = 8, parar = Ref(false), avisar = println)
     pendiente(p) = !haskey(p, "decision") && !haskey(p, "propuesta") && !get(p, "ya_no", false)
-    total = lock(() -> count(pendiente, leer()["coincidencias"]), CERROJO)
+    reg = REGISTRO[]            # (la biblioteca de ahora: si se elige otra mientras propone, esta sigue con la suya)
+    total = lock(() -> count(pendiente, leer(reg)["coincidencias"]), CERROJO)
     hechas = 0
     avisar("$total parejas por proponer, con $nombre")
     while !parar[]
-        grupo = lock(() -> [p for p in leer()["coincidencias"] if pendiente(p)], CERROJO)
+        grupo = lock(() -> [p for p in leer(reg)["coincidencias"] if pendiente(p)], CERROJO)
         isempty(grupo) && break
         grupo = first(grupo, lote)
         texto = join((texto_pareja(i, p) for (i, p) in enumerate(grupo)), "\n\n")
@@ -327,9 +333,9 @@ function proponer(modelo, nombre; lote = 8, parar = Ref(false), avisar = println
         r = leer_respuesta(respuesta, length(grupo))
         isempty(r) && error("el modelo no ha respondido con el formato pedido:\n" * first(respuesta, 500))
         claves = Dict(clave(p) => i for (i, p) in enumerate(grupo))
-        n = cambiar() do reg
+        n = cambiar(; registro = reg) do r_
             n = 0
-            for p in reg["coincidencias"]
+            for p in r_["coincidencias"]
                 i = get(claves, clave(p), 0)
                 (i > 0 && haskey(r, i) && pendiente(p)) || continue
                 p["propuesta"], p["por_que"] = r[i]
@@ -388,6 +394,9 @@ function fuentes_de(r, carpetas)
 end
 
 function main(args)
+    b = filter(a -> startswith(a, "--biblioteca="), args)
+    isempty(b) || usar!(b[1][14:end])
+    args = filter(a -> !startswith(a, "--"), args)
     lock(CERROJO) do
         r = leer()
         fuentes, errores = fuentes_de(r, carpetas_registradas())
@@ -410,7 +419,7 @@ function main(args)
         n = length(r["coincidencias"])
         sin = count(p -> !haskey(p, "decision"), r["coincidencias"])
         println("$n coincidencias entre $(length(r["libros"])) libros ($(res.nuevas) nuevas, $sin sin decidir, ",
-                "$(res.ya_no) que ya no salen) → portal/conceptos_comunes.json")
+                "$(res.ya_no) que ya no salen) → ", REGISTRO[])
     end
 end
 

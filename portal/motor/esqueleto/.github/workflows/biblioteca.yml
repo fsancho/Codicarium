@@ -1,0 +1,59 @@
+# La acción de esta BIBLIOTECA DE CÓDICES: hace su web con el motor de las bibliotecas de {{nueva:sistema}}, que se trae
+# de su repositorio público ({{nueva:repositorio_sistema}}: así, las mejoras del motor llegan solas), y la publica en
+# GitHub Pages. Se rehace al cambiar algo de la biblioteca y, cada día, para recoger las fichas que los códices hayan
+# vuelto a publicar. También a mano (Actions → Biblioteca → Run workflow).
+# Para que publique, una vez: en GitHub, Settings → Pages → Build and deployment → Source: «GitHub Actions».
+name: Biblioteca
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: biblioteca
+  cancel-in-progress: true
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: biblioteca
+      - name: El motor (del repositorio del sistema)
+        uses: actions/checkout@v7
+        with:
+          repository: {{nueva:repositorio_sistema}}
+          path: sistema
+          sparse-checkout: |
+            portal/motor
+            Julia/Servidor
+            md
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: "1.10"
+      - uses: julia-actions/cache@v3
+      - name: Entorno de Julia
+        run: julia --project=sistema/Julia/Servidor -e "using Pkg; Pkg.instantiate()"
+      - name: Generar la biblioteca
+        run: julia --project=sistema/Julia/Servidor sistema/portal/motor/generar.jl biblioteca
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: biblioteca/web
+  publicar:
+    needs: generar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5

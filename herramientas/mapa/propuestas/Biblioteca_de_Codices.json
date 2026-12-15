@@ -4,7 +4,7 @@
  "secciones": {
   "_introduccion": {
    "titulo": "Una biblioteca de códices",
-   "huella": "528435291387",
+   "huella": "0fcb67b2e2c0",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -16,7 +16,7 @@
   },
   "qu%C3%A9_es_una_biblioteca": {
    "titulo": "Qué es una biblioteca",
-   "huella": "6fcebe9c4f64",
+   "huella": "20c54f89c94e",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -28,7 +28,7 @@
   },
   "c%C3%B3mo_entra_un_c%C3%B3dice": {
    "titulo": "Cómo entra un códice",
-   "huella": "f84ec506c44e",
+   "huella": "fec6693c605a",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -38,12 +38,36 @@
   },
   "los_conceptos_comunes": {
    "titulo": "Los conceptos comunes",
-   "huella": "e85888cb9189",
+   "huella": "7330d5fc6c17",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
    "definidos": [
     "biblioteca_de_codices.index_rerum"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "c%C3%B3mo_entra_un_c%C3%B3dice/un_c%C3%B3dice_en_varias_bibliotecas": {
+   "titulo": "Un códice en varias bibliotecas",
+   "huella": "b66e8925cfd8",
+   "estado": "aceptada",
+   "fecha": "2026-12-15 00:35",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "biblioteca_de_codices.codice_en_varias_bibliotecas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "montar_otra_biblioteca": {
+   "titulo": "Montar otra biblioteca",
+   "huella": "72c2340de5e7",
+   "estado": "aceptada",
+   "fecha": "2026-12-15 00:35",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "biblioteca_de_codices.montar_otra_biblioteca"
    ],
    "conceptos": [],
    "apariciones": []

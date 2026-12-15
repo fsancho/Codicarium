@@ -56,7 +56,7 @@ end
 direccion(u, r) = lowercase(r) == lowercase("$u.github.io") ? "https://$(lowercase(u)).github.io/" : "https://$(lowercase(u)).github.io/$r/"
 
 "¿Es el repositorio del SISTEMA (el que lleva el portal)? Su GitHub Pages es el portal: su códice de ejemplo no se publica."
-es_sistema(raiz) = isfile(joinpath(raiz, "portal", "generar.jl"))
+es_sistema(raiz) = isfile(joinpath(raiz, "portal", "motor", "generar.jl"))
 
 """
 Lo que la página «Publicar» enseña: {remoto, aparte, repo_libro, github, usuario, repositorio, web, ajustes, publicado,

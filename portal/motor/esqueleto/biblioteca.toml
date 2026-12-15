@@ -1,0 +1,22 @@
+# biblioteca.toml — LOS DATOS DE ESTA BIBLIOTECA DE CÓDICES, para el motor que hace su web (portal/motor/generar.jl, en
+# el repositorio de {{nueva:sistema}}: la acción de GitHub de esta biblioteca, .github/workflows/biblioteca.yml, se lo
+# trae y lo ejecuta). Lo demás de la biblioteca, en esta carpeta: libros.toml (los códices), paginas.toml y paginas/
+# (las pestañas), cabecera/ y conceptos_comunes.json (los conceptos comunes, que se deciden en el Scriptorium). Qué es
+# cada cosa y cómo se publica: LEEME.md.
+
+[biblioteca]
+titulo = "{{nueva:titulo_toml}}"
+# La entrada de la pestaña de los códices (puede llevar HTML; {{sistema}} es el nombre del sistema)
+descripcion = """Los códices de {{biblioteca}}: libros abiertos que se leen en el navegador, de principio a fin o
+saltando por su mapa de conceptos, con código que se ejecuta en la propia página."""
+# Dónde se publica (GitHub Pages: https://usuario.github.io/repositorio/, o un dominio propio) y su repositorio, donde
+# los autores piden entrar (el panel de cada códice rellena la solicitud con lo que publica la biblioteca)
+web = "{{nueva:web}}"
+repositorio = "{{nueva:repositorio}}"
+idioma = "es"
+# La imagen de la cabecera (sin ella, el título): una imagen ancha, p. ej. 2400 × 400, en cabecera/
+# cabecera = "cabecera/cabecera.jpg"
+# cabecera_tamano = [2400, 400]
+# cabecera_alt = "Lo que se ve en la imagen"
+# Carpetas que se publican tal cual (imágenes que usan las páginas propias, p. ej.)
+copiar = []

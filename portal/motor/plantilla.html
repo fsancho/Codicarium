@@ -1,23 +1,32 @@
 <!doctype html>
 <!--
-  portal/plantilla.html — EL MARCO COMÚN de las páginas del portal: la cabecera, las pestañas, el estilo y el pie. El
-  CONTENIDO de cada pestaña está en portal/paginas/ y la lista de pestañas (fichero, nombre, título, orden), en
-  portal/paginas.toml. Todo se edita a mano. portal/generar.jl junta cada página (y la acción «Portal» de GitHub la
-  publica en https://codicarium.eu/ al subir un cambio de esta carpeta, y cada día). Los HUECOS, entre dobles llaves:
-    {{contenido}}     el contenido de la pestaña (portal/paginas/<fichero>)
+  portal/motor/plantilla.html — EL MARCO COMÚN de las páginas de una BIBLIOTECA DE CÓDICES: la cabecera, las pestañas,
+  el estilo y el pie. Es del MOTOR (PLAN.md §9): vale para todas las bibliotecas (la de este repositorio, portal/, y las
+  que se creen con nueva_biblioteca.jl); una biblioteca puede traer la suya (plantilla.html en su carpeta) o, mejor,
+  solo una hoja de estilo (estilo.css en su carpeta, que se carga después de este estilo). El CONTENIDO de cada
+  pestaña está en paginas/ de la biblioteca (o, si no lo tiene, en las del motor, portal/motor/paginas/) y la lista
+  de pestañas, en su paginas.toml. generar.jl junta cada página. Los HUECOS, entre dobles llaves:
+    {{contenido}}     el contenido de la pestaña
     {{pestanas}}      los enlaces de las pestañas (la actual, marcada)
     {{titulo_pagina}} el título de la pestaña (paginas.toml), para la pestaña del navegador
+    {{biblioteca}}    el título de la biblioteca (biblioteca.toml; sin él, el nombre del sistema)
+    {{descripcion}}   su descripción (biblioteca.toml), la entrada de la pestaña de los códices
+    {{cabecera}}      la imagen de la cabecera (o, si no tiene, el título)
+    {{estilos}}       la hoja de estilo propia de la biblioteca, si la tiene
+    {{pie}}           el pie (la biblioteca, su repositorio, el sistema con el que está hecha, la fecha)
     {{sistema}}       el nombre del sistema (de sistema.toml: no se escribe en ningún otro sitio)
     {{repositorio}}   el repositorio del sistema en GitHub ([portal] de sistema.toml)
+    {{web_biblioteca}}, {{repositorio_biblioteca}}  la web y el repositorio de la biblioteca
     {{fecha}}, {{n_libros}}  la fecha en que se generó y «1 libro», «2 libros»…
-  En los contenidos valen además {{catalogo}} (las tarjetas de los libros) y {{filtros}} (los botones de las áreas).
-  Para verlo al cambiarlo: julia --project=Julia/Servidor portal/generar.jl  →  portal/web/index.html
+  En los contenidos valen además {{catalogo}} (las tarjetas de los libros), {{filtros}} (los botones de las áreas),
+  {{n_conceptos}}, {{matriz_conceptos}} y {{version_conceptos}} (el Index rerum).
+  Para verlo al cambiarlo: julia --project=Julia/Servidor portal/motor/generar.jl [carpeta]  →  <carpeta>/web/index.html
 -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{titulo_pagina}} · {{sistema}}</title>
+<title>{{titulo_pagina}} · {{biblioteca}}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap">
 <style>
@@ -27,6 +36,7 @@
   a { color: #1d5a8e; }
   /* la cabecera: la imagen (portal/cabecera/cabecera.jpg; su original, cabecera.png) */
   header.portada-sitio { background: var(--papel); text-align: center; }
+  header.portada-sitio h1.titulo-sitio { font-family: 'Uncial Antiqua', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 2.6em; margin: 0; padding: .7em 16px .5em; }
   header.portada-sitio img.cabecera { display: block; width: 100%; max-width: 1600px; height: auto; margin: 0 auto; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* las pestañas */
@@ -101,13 +111,11 @@
   .indice-pagina a { margin-right: 1em; white-space: nowrap; }
   footer { text-align: center; color: var(--gris); font-size: .85em; padding: 2em 1em; border-top: 1px solid var(--borde); background: var(--papel); }
   @media (max-width: 560px) { .libro { grid-template-columns: 1fr; } .portada { width: 100%; height: 14em; } nav.secciones a { padding: .5em .7em .4em; } }
-</style>
+</style>{{estilos}}
 </head>
 <body>
 <header class="portada-sitio">
-  <img class="cabecera" src="cabecera.jpg" width="2624" height="400"
-       alt="{{sistema}}: una arcada que pasa de un scriptorium medieval, con un monje copiando, a un códice de hoy, con código, fórmulas, un mapa de conceptos y un asistente">
-  <h1 class="sr">{{sistema}}</h1>
+{{cabecera}}
 </header>
 
 <nav class="secciones" aria-label="Secciones">
@@ -118,6 +126,6 @@
 {{contenido}}
 </main>
 
-<footer>{{sistema}} · <a href="{{repositorio}}">código abierto en GitHub</a> · portal generado el {{fecha}} · {{n_libros}}</footer>
+<footer>{{pie}}</footer>
 </body>
 </html>

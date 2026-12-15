@@ -25,9 +25,9 @@
 <rect x="330.0" y="120.0" width="230.0" height="83.5" rx="7" fill="#1d3a5f"/>
 <rect x="335.0" y="120.0" width="225.0" height="83.5" rx="7" fill="#fff"/>
 <rect x="330.0" y="120.0" width="230.0" height="83.5" rx="7" fill="none" stroke="#c9d3de" stroke-width="1"/>
-<text x="344.0" y="141.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La acción del portal</text>
-<text x="344.0" y="159.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">cada día, y al cambiar</text>
-<text x="344.0" y="175.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">portal/</tspan>: recoge las</text>
+<text x="344.0" y="141.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#1d3a5f" font-weight="600" font-style="normal" text-anchor="start">La acción de la biblioteca</text>
+<text x="344.0" y="159.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">cada día, y al cambiar su</text>
+<text x="344.0" y="175.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">lista: el motor recoge las</text>
 <text x="344.0" y="191.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">fichas publicadas</text>
 <rect x="640.0" y="70.0" width="250.0" height="99.5" rx="7" fill="#7cb88a"/>
 <rect x="645.0" y="70.0" width="245.0" height="99.5" rx="7" fill="#fff"/>
@@ -44,7 +44,7 @@
 <text x="344.0" y="339.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">en el Scriptorium, el</text>
 <text x="344.0" y="355.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">bibliotecario decide: el mismo</text>
 <text x="344.0" y="371.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">concepto, o relacionado</text>
-<text x="344.0" y="387.5" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start">portal/conceptos.json</text>
+<text x="344.0" y="387.5" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6b7b" font-weight="normal" font-style="normal" text-anchor="start"><tspan font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="11.5" font-style="normal">conceptos_comunes.json</tspan></text>
 <path d="M250.0,63.8 C290.0,63.8 300.0,161.8 330.0,161.8" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
 <path d="M250.0,171.8 C290.0,171.8 300.0,161.8 330.0,161.8" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>
 <path d="M250.0,279.8 C290.0,279.8 300.0,161.8 330.0,161.8" fill="none" stroke="#5b6b7b" stroke-width="1.6" marker-end="url(#pb5735a)"/>

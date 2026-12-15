@@ -25,6 +25,12 @@
   .aviso.error { padding: .5em .8em; border-radius: 4px; font-size: .9em; margin: .6em 0; background: var(--rojo-fondo); color: var(--rojo); white-space: pre-wrap; }
   ul.codices { list-style: none; padding: 0; margin: .4em 0; font-size: .92em; }
   ul.codices li { margin: .15em 0; }
+  .biblioteca { border: 1px solid var(--borde); border-radius: 5px; padding: .5em .9em; margin: .6em 0; }
+  .biblioteca h3 { margin: .1em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
+  .formulario { display: grid; gap: .4em; max-width: 40em; margin: .5em 0; font-size: .92em; }
+  .formulario[hidden] { display: none; }
+  .formulario label { display: grid; gap: .15em; }
+  .formulario input { font: inherit; padding: .3em .5em; border: 1px solid #ccd; border-radius: 4px; }
   .ok { color: var(--ok); } .gris { color: var(--gris); } .rojo { color: var(--rojo); }
   .ref { border: 1px solid var(--borde); border-radius: 5px; margin: .5em 0; padding: .45em .7em; }
   .ref.distinta { border-left: 4px solid #b7791f; }
@@ -47,23 +53,33 @@
   <div id="error"></div>
 
   <div class="caja">
-    <h2 data-t>El portal</h2>
-    <p class="nota" data-t>La web común de los códices (sus fichas, el Index rerum…). Se publica con una acción de GitHub que lo rehace
-      cada día y al cambiar <code>portal/</code>: recoge sola las fichas que cada códice publica con su web. Aquí se puede
-      generar para verlo antes, y lanzar su publicación sin esperar.</p>
-    <div id="portal"></div>
+    <h2 data-t>Las bibliotecas de códices</h2>
+    <p class="nota" data-t>Webs que reúnen códices: la del sistema (el portal) y las que montes tú, cada una en su carpeta y su
+      repositorio de GitHub. Cada una se publica con una acción de GitHub que la rehace cada día y al cambiarla: recoge sola
+      las fichas que cada códice publica con su web. Aquí se puede generar para verla antes, y lanzar su publicación sin esperar.</p>
+    <div id="bibliotecas"></div>
     <div class="barra">
-      <button id="generar" data-t>Generarlo aquí</button>
-      <a class="boton sec" id="ver" href="/portal/" target="_blank" data-t>Ver el portal generado</a>
-      <button class="sec" id="publicar-portal" data-t>Publicarlo ahora</button>
+      <button class="sec" id="mostrar-nueva" data-t>＋ Nueva biblioteca</button>
+      <button class="sec" id="mostrar-anadir" data-t>Añadir una que ya existe</button>
     </div>
+    <form id="form-nueva" class="formulario" hidden>
+      <label><span data-t>Título</span> <input id="n-titulo" required placeholder="Biblioteca de…"></label>
+      <label><span data-t>Repositorio de GitHub (opcional)</span> <input id="n-repo" placeholder="https://github.com/usuario/repo"></label>
+      <label><span data-t>Web (opcional; sin ella, la de GitHub Pages del repositorio)</span> <input id="n-web" placeholder="https://usuario.github.io/repo/"></label>
+      <label><span data-t>Carpeta (opcional; nueva o vacía)</span> <input id="n-carpeta"></label>
+      <div class="barra"><button type="submit" data-t>Crearla</button></div>
+    </form>
+    <form id="form-anadir" class="formulario" hidden>
+      <label><span data-t>Carpeta de la biblioteca (la que tiene su biblioteca.toml)</span> <input id="a-ruta" required></label>
+      <div class="barra"><button type="submit" data-t>Añadirla</button></div>
+    </form>
   </div>
 
   <div class="caja">
     <h2 data-t>Enlaces a otros códices</h2>
     <p class="nota" data-t>Cada códice enseña en su mapa de conceptos los mismos conceptos y los relacionados de los demás códices
-      (los que se deciden en <a href="/conceptos">Conceptos comunes</a>). Los trae del índice del portal PUBLICADO: tras
-      decidir enlaces nuevos, primero se publica el portal y después se traen aquí; los códices que cambien, a guardar y
+      (los que se deciden en <a href="/conceptos">Conceptos comunes</a>). Los trae del índice PUBLICADO de cada biblioteca en
+      la que está: tras decidir enlaces nuevos, primero se publica la biblioteca y después se traen aquí; los códices que cambien, a guardar y
       publicar (en <a href="/todos">Mantenimiento</a>).</p>
     <div class="barra"><button id="enlaces" data-t>Traer los enlaces en todos los códices</button></div>
   </div>
@@ -91,17 +107,33 @@ const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
   .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error); return d; });
 const fallo = e => $('error').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`;
 
-function pintarPortal(p) {
-  const fuera = p.codices.filter(c => !c.en_portal);
-  $('portal').innerHTML = `<p>${p.web ? t('Publicado en {web}.', {web: `<a href="${esc(p.web)}" target="_blank">${esc(p.web)}</a>`}) + ' ' : ''}
-    ${p.generado ? t('Generado aquí el {fecha}.', {fecha: esc(p.generado)}) : '<span class="gris">' + t('Aún no se ha generado aquí.') + '</span>'}</p>
+function pintarBibliotecas(bs) {
+  $('bibliotecas').innerHTML = bs.map(p => {
+    const dentro = p.codices.filter(c => c.en_portal).length, ajenas = p.fichas.length - dentro;
+    return `<div class="biblioteca" data-id="${esc(p.id)}"><h3>${esc(p.titulo)}${p.del_sistema ? ' <span class="nota">' + t('(la del sistema)') + '</span>' : ''}</h3>
+    <p class="nota"><code>${esc(p.ruta)}</code>${p.web ? ' · ' + t('Publicada en {web}.', {web: `<a href="${esc(p.web)}" target="_blank">${esc(p.web)}</a>`}) : ''}
+      ${p.generado ? t('Generada aquí el {fecha}.', {fecha: esc(p.generado)}) : '<span class="gris">' + t('Aún no se ha generado aquí.') + '</span>'}</p>
     <ul class="codices">${p.codices.map(c => `<li>${c.en_portal ? '<span class="ok">✓</span>' : '<span class="gris">·</span>'} ${esc(c.titulo)}
-      ${c.en_portal ? '' : c.web ? '<span class="rojo">' + t('— tiene web, pero no está en la lista del portal (portal/libros.toml)') + '</span>'
-                                 : '<span class="gris">' + t('— sin web: no puede estar en el portal') + '</span>'}</li>`).join('')}</ul>
-    ${p.fichas.length > p.codices.filter(c => c.en_portal).length ? `<p class="nota">${tn(p.fichas.length - p.codices.filter(c => c.en_portal).length, 'Y {n} ficha(s) de códices que no están en tu lista.', 'Y {n} ficha(s) de códices que no están en tu lista.')}</p>` : ''}`;
-  hayGh = !!p.gh;
-  $('publicar-portal').disabled = !p.gh;
-  $('publicar-portal').title = p.gh ? t('Lanza la acción «Portal» de GitHub (gh workflow run)') : t('Falta el programa gh de GitHub: publícalo desde GitHub (Actions → Portal → Run workflow)');
+      ${c.en_portal ? '' : c.web ? '<span class="gris">' + t('— tiene web, pero no está en su lista (libros.toml)') + '</span>'
+                                 : '<span class="gris">' + t('— sin web: no puede estar en una biblioteca') + '</span>'}</li>`).join('')}</ul>
+    ${ajenas > 0 ? `<p class="nota">${tn(ajenas, 'Y {n} ficha(s) de códices que no están en tu lista.', 'Y {n} ficha(s) de códices que no están en tu lista.')}</p>` : ''}
+    <div class="barra">
+      <button data-accion="generar_portal">${t('Generarla aquí')}</button>
+      <a class="boton sec" href="/portal/${esc(p.id)}/" target="_blank">${t('Ver la generada')}</a>
+      <button class="sec" data-accion="publicar_portal" ${p.gh && p.repositorio ? '' : 'disabled'}
+        title="${esc(!p.gh ? t('Falta el programa gh de GitHub: publícala desde GitHub (Actions → Run workflow)') : !p.repositorio ? t('Sin repositorio en su biblioteca.toml') : t('Lanza su acción de GitHub (gh workflow run)'))}">${t('Publicarla ahora')}</button>
+      ${p.del_sistema ? '' : `<button class="sec" data-accion="quitar_biblioteca" title="${esc(t('Deja de verla aquí; su carpeta no se toca'))}">${t('Quitar de la lista')}</button>`}
+    </div></div>`;
+  }).join('');
+  document.querySelectorAll('.biblioteca button[data-accion]').forEach(b => b.onclick = () => {
+    const id = b.closest('.biblioteca').dataset.id, titulo = b.closest('.biblioteca').querySelector('h3').firstChild.textContent;
+    const a = b.dataset.accion;
+    if (a === 'quitar_biblioteca') {
+      if (!confirm(t('¿Quitar «{titulo}» de la lista? Su carpeta no se toca: se puede volver a añadir.', {titulo}))) return;
+      return api('/api/comun', {accion: a, biblioteca: id}).then(cargar).catch(fallo);
+    }
+    accion({accion: a, biblioteca: id}, a === 'publicar_portal' ? t('¿Lanzar ahora la publicación de «{titulo}» en GitHub?', {titulo}) : null);
+  });
 }
 
 const CAMPOS = [['DOI', 'DOI'], ['ISBN', 'ISBN'], ['URL', 'URL'], ['title', t('Título')], ['año', t('Año')], ['autores', t('Autores')],
@@ -124,7 +156,9 @@ function trabajo(tr) {
   $('registro').textContent = tr.lineas.length ? (tr.que ? tr.que + '\n' : '') + tr.lineas.join('\n') : '';
   $('registro').scrollTop = $('registro').scrollHeight;
   $('caja-registro').hidden = !tr.lineas.length;
-  for (const b of ['generar', 'publicar-portal', 'enlaces']) $(b).disabled = tr.activa || (b === 'publicar-portal' && !hayGh);
+  $('enlaces').disabled = tr.activa;
+  document.querySelectorAll('.biblioteca button[data-accion="generar_portal"], .biblioteca button[data-accion="publicar_portal"]')
+    .forEach(b => { if (tr.activa) b.disabled = true; });
   $('parar').hidden = !tr.activa;
   clearTimeout(reloj);
   if (tr.activa) { estabaActivo = true; reloj = setTimeout(() => api('/api/todos/trabajo').then(trabajo), 1500); }
@@ -132,15 +166,28 @@ function trabajo(tr) {
 }
 function cargar() {
   $('error').innerHTML = '';
-  return api('/api/comun').then(d => { pintarPortal(d.portal); pintarReferencias(d.referencias); trabajo(d.trabajo); }).catch(fallo);
+  return api('/api/comun').then(d => { pintarBibliotecas(d.bibliotecas); pintarReferencias(d.referencias); trabajo(d.trabajo); }).catch(fallo);
 }
 const accion = (datos, pregunta) => {
   if (pregunta && !confirm(pregunta)) return;
   api('/api/comun', datos).then(() => api('/api/todos/trabajo')).then(trabajo).catch(fallo);
 };
-$('generar').onclick = () => accion({accion: 'generar_portal'});
-$('publicar-portal').onclick = () => accion({accion: 'publicar_portal'}, t('¿Lanzar ahora la publicación del portal en GitHub?'));
-$('enlaces').onclick = () => accion({accion: 'enlaces'}, t('¿Traer en todos los códices los enlaces a otros códices del portal publicado?'));
+$('mostrar-nueva').onclick = () => { $('form-nueva').hidden = !$('form-nueva').hidden; $('form-anadir').hidden = true; };
+$('mostrar-anadir').onclick = () => { $('form-anadir').hidden = !$('form-anadir').hidden; $('form-nueva').hidden = true; };
+$('form-nueva').onsubmit = ev => {
+  ev.preventDefault();
+  api('/api/comun', {accion: 'nueva_biblioteca', titulo: $('n-titulo').value, repositorio: $('n-repo').value, web: $('n-web').value,
+                     carpeta: $('n-carpeta').value}).then(r => {
+    $('form-nueva').hidden = true; $('form-nueva').reset();
+    alert(t('Biblioteca creada en {ruta}. Lo que sigue (subirla a GitHub y activar su publicación), en su LEEME.md.', {ruta: r.ruta}));
+    cargar();
+  }).catch(fallo);
+};
+$('form-anadir').onsubmit = ev => {
+  ev.preventDefault();
+  api('/api/comun', {accion: 'anadir_biblioteca', ruta: $('a-ruta').value}).then(() => { $('form-anadir').hidden = true; $('form-anadir').reset(); cargar(); }).catch(fallo);
+};
+$('enlaces').onclick = () => accion({accion: 'enlaces'}, t('¿Traer en todos los códices los enlaces a otros códices de sus bibliotecas publicadas?'));
 $('parar').onclick = () => api('/api/comun', {accion: 'parar'});
 cargar();
 </script>

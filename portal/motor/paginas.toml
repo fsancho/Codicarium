@@ -1,0 +1,18 @@
+# portal/motor/paginas.toml — LAS PESTAÑAS POR DEFECTO de una biblioteca de códices (la que no tenga su paginas.toml).
+# Cada una, en el orden en que salen:
+#   fichero  = su contenido: paginas/<fichero> de la biblioteca o, si no lo tiene, portal/motor/paginas/<fichero>
+#   salida   = la página que se publica (la primera, index.html: la portada)
+#   pestana  = el nombre en la barra de pestañas
+#   titulo   = el título en la pestaña del navegador
+
+[[pagina]]
+fichero = "bibliotheca.html"
+salida = "index.html"
+pestana = "Bibliotheca"
+titulo = "Bibliotheca: los códices"
+
+[[pagina]]
+fichero = "index-rerum.html"
+salida = "index-rerum.html"
+pestana = "Index rerum"
+titulo = "Index rerum: los conceptos de los códices"

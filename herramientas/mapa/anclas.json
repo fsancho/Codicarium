@@ -722,6 +722,11 @@
    "ancla": "c%C3%B3mo_entra_un_c%C3%B3dice"
   },
   {
+   "nivel": 3,
+   "texto": "Un códice en varias bibliotecas",
+   "ancla": "c%C3%B3mo_entra_un_c%C3%B3dice/un_c%C3%B3dice_en_varias_bibliotecas"
+  },
+  {
    "nivel": 2,
    "texto": "Los conceptos comunes",
    "ancla": "los_conceptos_comunes"
