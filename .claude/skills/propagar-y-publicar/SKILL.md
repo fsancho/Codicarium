@@ -34,7 +34,7 @@ bash .claude/skills/propagar-y-publicar/propagar.sh aplicar "Sistema al día: <l
 
 Co-Authored-By: …"
 
-# 4. publicar las webs (solo las que tienen [web] url; Inferencia Causal no tiene). El TUTORIAL (el códice de ejemplo de
+# 4. publicar las webs (las que tienen [web] url: hoy, los cinco). El TUTORIAL (el códice de ejemplo de
 #    Codicarium, en codicarium.eu/tutorial/) no se publica aquí: lo rehace la acción «Portal» al hacer push en Codicarium
 bash .claude/skills/propagar-y-publicar/propagar.sh publicar            # todas
 bash .claude/skills/propagar-y-publicar/propagar.sh publicar NetLogo    # solo una

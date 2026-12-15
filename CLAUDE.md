@@ -35,7 +35,8 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
   - *NetLogo. Una herramienta de modelado*: `C:\Users\fsancho\Proyectos\NetLogo` (en migración desde LaTeX, desde el
     02-12-2026).
   - *Introducción a la Inferencia Causal*: `C:\Users\fsancho\Proyectos\IntroInferenciaCausal` (importado de LaTeX; la
-    carpeta `C:\Users\fsancho\Proyectos\InferenciaCausal` es solo el LaTeX de origen, no un códice).
+    carpeta `C:\Users\fsancho\Proyectos\InferenciaCausal` es solo el LaTeX de origen, no un códice; fuentes en un
+    repositorio privado y la web en otro público desde el 16-12-2026).
   Al propagar, SIEMPRE a todos los de esta lista.
   Al cambiar el sistema: probarlo aquí, `actualizar_sistema.jl <libro>` (la lista) en cada libro y, con permiso del
   autor, `--aplicar` (exige git limpio en el libro: si tiene trabajo a medias, se deja para más tarde).
