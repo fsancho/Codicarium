@@ -720,11 +720,13 @@
    "nombre": "Mis notas",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "El bloc de notas del lector: al seleccionar un trozo del texto, «📝 A mis notas» lo guarda con sus fórmulas, su capítulo y su sección y un comentario propio; «📝 Mis notas» las reúne por capítulo y sección, con su enlace al texto, y las descarga o copia en Markdown, para un resumen o para llevarlas a un chat con un modelo.",
+   "descripcion": "El bloc de notas del lector: al seleccionar un trozo del texto, «📝 A mis notas» lo guarda con sus fórmulas, su capítulo y su sección y un comentario propio, y lo deja subrayado (o «🖍 Subrayar», sin comentario); los subrayados se anclan por su texto y su contexto, así que siguen en su sitio aunque el autor cambie la página, y los que ya no se encuentran se conservan en «📝 Mis notas», que las reúne por capítulo y sección y las descarga o copia en Markdown.",
    "alias": [
     "📝 A mis notas",
     "bloc de notas del lector",
-    "notas del lector"
+    "notas del lector",
+    "subrayados",
+    "🖍 Subrayar"
    ],
    "codigo": [],
    "definido_en": {

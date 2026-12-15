@@ -775,9 +775,16 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       que viajan con el cuaderno: la importación es la del cuaderno, no un Markdown. Sección «Mis notas» en el
       tutorial. FALTA: el asistente con las notas («pregúntame sobre mis notas», «¿qué me falta para entender
       esto?»), que necesita el modelo del lector; por ahora, copiarlas a un chat.
-- [ ] 10.2 **Subrayados privados** sobre el texto, con las notas de 10.1. Lo delicado: que sigan en su sitio cuando el
+- [x] 10.2 **Subrayados privados** sobre el texto, con las notas de 10.1. Lo delicado: que sigan en su sitio cuando el
       autor cambie el texto (anclar por la cita y su contexto, como el estándar Web Annotation del W3C, no por la
       posición); el subrayado que ya no se encuentra queda en «Mis notas» como huérfano, sin perderse.
+      HECHO (15-12-2026): `md/subrayados.js`. Cada nota subraya su trozo; «🖍 Subrayar» en el globo (una nota sin
+      comentario); al pulsar un subrayado, su comentario, cambiarlo o quitarlo; «Ver los subrayados en el texto» en
+      «Mis notas»; `#nota-<id>` lleva hasta uno. Anclaje: `exacto`, `prefijo`, `sufijo` (32 caracteres) y `posPlano`
+      en el TEXTO PLANO de la página (#article, espacios normalizados, fórmulas en TeX, sin la barra, la navegación,
+      la autoevaluación ni las salidas de los bloques); si el trozo no aparece tal cual, por su principio y su final
+      (24 caracteres). Las notas de 10.1 sin `exacto` se buscan por su cita. Probado: con fórmulas, a mitad de
+      párrafo, con texto añadido antes, retocado por dentro, borrado (huérfana) y al volver a abrir la página.
 - [ ] 10.3 **Anotaciones públicas y de grupo con Hypothesis** (https://web.hypothes.is/, abierto, gratuito, estándar
       del W3C): no las hacemos nosotros (necesitarían cuentas, servidor y moderación). Se activa con un script: una
       opción en libro.toml (y por curso, con su GRUPO: las anotaciones de una asignatura). Coste: casi nada. Mirar
