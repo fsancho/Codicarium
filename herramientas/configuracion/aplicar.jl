@@ -66,8 +66,11 @@ function lineas_esperadas(raiz)
     !isempty(acento) && isempty(suave) && (suave = "color-mix(in srgb, $acento 30%, white)")
     # ([web] url y [asistente]: la pregunta que el lector copia para un chat —md/asistente.js— se presenta como la que
     # manda el servidor del códice, y enlaza los fragmentos a la web publicada)
+    # ([anotaciones] hypothesis: el botón «💬 Anotaciones» de las páginas, md/anotaciones.js)
+    hypothesis = lowercase(d("anotaciones", "hypothesis")) in ("sí", "si", "true") ? "1" : ""
     opcionales = [k => v for (k, v) in ("acento" => acento, "acento_suave" => suave, "web" => d("web", "url"),
-                                        "asistente" => d("asistente", "descripcion"), "lectores" => d("asistente", "lectores"))
+                                        "asistente" => d("asistente", "descripcion"), "lectores" => d("asistente", "lectores"),
+                                        "hypothesis" => hypothesis)
                   if !isempty(v)]
     linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *

@@ -229,6 +229,7 @@ function pintar() {
       <label for="c-profesores">${t('Profesores')}</label><input type="text" id="c-profesores" data-dato="profesores" class="ancho" value="${esc(C.profesores.join(', '))}" placeholder="${esc(t('separados por comas'))}">
       <label for="c-ant-texto">${t('Curso anterior')}</label><input type="text" id="c-ant-texto" data-anterior="texto" value="${esc((C.anterior || {}).texto)}" placeholder="${esc(t('p. ej. curso 25/26'))}">
       <label for="c-ant-url">${t('su web')}</label><input type="text" id="c-ant-url" data-anterior="url" value="${esc((C.anterior || {}).url)}" placeholder="https://…">
+      <label for="c-hypothesis_grupo">${t('Grupo de Hypothesis')}</label><input type="text" id="c-hypothesis_grupo" data-dato="hypothesis_grupo" class="ancho" value="${esc(C.hypothesis_grupo)}" placeholder="${esc(t('opcional: el enlace de invitación del grupo, https://hypothes.is/groups/…'))}" title="${esc(t('Las anotaciones de la asignatura: quien llega al códice desde la página del curso las abre en este grupo (si el códice tiene activadas las anotaciones con Hypothesis, en «Configuración»)'))}">
       <label for="c-descripcion">${t('Descripción')}</label><textarea id="c-descripcion" data-dato="descripcion" class="ancho">${esc(C.descripcion)}</textarea>
     </div>
     <h2>${t('Itinerario')}</h2>

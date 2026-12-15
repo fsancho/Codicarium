@@ -785,10 +785,20 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       la autoevaluación ni las salidas de los bloques); si el trozo no aparece tal cual, por su principio y su final
       (24 caracteres). Las notas de 10.1 sin `exacto` se buscan por su cita. Probado: con fórmulas, a mitad de
       párrafo, con texto añadido antes, retocado por dentro, borrado (huérfana) y al volver a abrir la página.
-- [ ] 10.3 **Anotaciones públicas y de grupo con Hypothesis** (https://web.hypothes.is/, abierto, gratuito, estándar
+- [x] 10.3 **Anotaciones públicas y de grupo con Hypothesis** (https://web.hypothes.is/, abierto, gratuito, estándar
       del W3C): no las hacemos nosotros (necesitarían cuentas, servidor y moderación). Se activa con un script: una
       opción en libro.toml (y por curso, con su GRUPO: las anotaciones de una asignatura). Coste: casi nada. Mirar
       que conviva con el asistente y las notas al margen.
+      HECHO (15-12-2026): `md/anotaciones.js`. El códice las ofrece con `[anotaciones] hypothesis = "sí"` (página
+      «Configuración»; → LIBRO.hypothesis); el botón «💬 Anotaciones» explica qué es y NO carga nada de fuera hasta que
+      el lector acepta (lo recuerda el almacén, módulo 'hypothesis'; «Desactivarlas» recarga la página, porque
+      Hypothesis no se descarga). Grupo por curso: `hypothesis_grupo` en curso.json (el panel acepta el enlace de
+      invitación y saca el identificador); md/cursos.js lo pasa en sessionStorage y se abre con la dirección
+      `#annotations:group:<id>` (no documentada, pero es la de sus enlaces: probado que Hypothesis la lee; falta
+      probarlo con un grupo REAL). Convivencia: con Hypothesis, el globo del asistente va ENCIMA de la selección (el
+      suyo sale debajo: `window.libroGloboArriba`); su panel estrecha la página y tapa la barra de arriba: los
+      botones del lector se apartan (evento `hypothesis:layoutchange`) y el título les deja sitio. Activadas en el
+      códice de ejemplo. Tutorial: «Anotaciones con otros lectores» (Leer un códice) y una línea en Cursos.
 - [ ] 10.4 **Glosario emergente**: al pasar por un término del mapa de conceptos (su nombre o un alias), su definición
       y su enlace en un globo; la primera aparición de cada sección, no todas. Sale de Mapa/conceptos.json.
 - [ ] 10.5 **Repaso espaciado**: tarjetas con los conceptos (y sus requisitos) y las preguntas de autoevaluación ya

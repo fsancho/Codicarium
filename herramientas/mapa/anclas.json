@@ -77,6 +77,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Anotaciones con otros lectores",
+   "ancla": "anotaciones_con_otros_lectores"
+  },
+  {
+   "nivel": 2,
    "texto": "Mi cuaderno",
    "ancla": "mi_cuaderno"
   },

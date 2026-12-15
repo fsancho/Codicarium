@@ -21,7 +21,7 @@ import Main.ActualizarCursos
 using JSON
 
 const ORDEN = ["id", "titulo", "corto", "titulacion", "institucion", "periodo", "estado", "profesores", "anterior",
-               "descripcion", "itinerario", "sin", "itinerarios"]
+               "descripcion", "hypothesis_grupo", "itinerario", "sin", "itinerarios"]
 const ESTADOS = ["en preparación", "en curso", "terminado"]
 
 struct ErrorCurso <: Exception
@@ -116,6 +116,15 @@ function validar(raiz, c)
         limpio["anterior"] = objeto("texto" => texto(get(anterior, "texto", nothing), ta("anterior (texto)")), "url" => url)
     end
     limpio["descripcion"] = texto(get(c, "descripcion", nothing), "descripcion"; obligatorio = false)
+    # el grupo de Hypothesis del curso (md/anotaciones.js): su identificador, o el enlace de invitación, del que se saca
+    grupo = strip(texto(get(c, "hypothesis_grupo", nothing), "hypothesis_grupo"; obligatorio = false))
+    m = match(r"^https?://hypothes\.is/groups/([A-Za-z0-9]+)(/.*)?$", grupo)
+    m === nothing || (grupo = m.captures[1])
+    if !isempty(grupo)
+        occursin(r"^[A-Za-z0-9]{4,20}$", grupo) ||
+            throw(ErrorCurso(ta("el grupo de Hypothesis no es válido: pon su enlace de invitación (https://hypothes.is/groups/…) o su identificador")))
+        limpio["hypothesis_grupo"] = String(grupo)
+    end
     grupos, vistas = Any[], Set{String}()
     for g in get(c, "itinerario", [])
         tit = texto(get(g, "titulo", nothing), ta("título de un grupo del itinerario"))

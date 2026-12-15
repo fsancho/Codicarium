@@ -195,6 +195,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "anotaciones_con_otros_lectores": {
+   "titulo": "Anotaciones con otros lectores",
+   "huella": "dae9bd9f8f1c",
+   "estado": "aceptada",
+   "fecha": "2026-12-15 22:13",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.anotaciones_hypothesis"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

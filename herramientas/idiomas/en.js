@@ -2125,5 +2125,12 @@
 "(el códice)": "(the codex)",
 "Lanzadores…": "Launchers…",
 "✓ Listo en {carpeta}: {total} (julia-portable/ {julia}, depot/ {depot}), en {min} min.": "✓ Ready in {carpeta}: {total} (julia-portable/ {julia}, depot/ {depot}), in {min} min.",
-"Cópialo entero a un USB (mejor USB 3) y arranca con arrancar.bat.": "Copy it entirely to a USB stick (USB 3 is better) and start with arrancar.bat."
+"Cópialo entero a un USB (mejor USB 3) y arranca con arrancar.bat.": "Copy it entirely to a USB stick (USB 3 is better) and start with arrancar.bat.",
+"Anotaciones públicas": "Public annotations",
+"Anotaciones con Hypothesis": "Annotations with Hypothesis",
+"«sí» para ofrecer a los lectores anotaciones públicas y de grupo con Hypothesis (hypothes.is, un servicio externo, abierto y gratuito): un botón «💬 Anotaciones» en la barra, que no carga nada de fuera hasta que el lector lo acepta. El grupo de cada curso, en su página de «Cursos». Vacío o «no» = sin ellas. Después, «Aplicar la configuración del códice».": "“sí” to offer readers public and group annotations with Hypothesis (hypothes.is, an external, open and free service): a “💬 Annotations” button in the bar, which loads nothing from outside until the reader accepts. Each course's group, on its page in “Courses”. Empty or “no” = without them. Then, “Apply the codex configuration”.",
+"el grupo de Hypothesis no es válido: pon su enlace de invitación (https://hypothes.is/groups/…) o su identificador": "the Hypothesis group is not valid: give its invitation link (https://hypothes.is/groups/…) or its id",
+"Grupo de Hypothesis": "Hypothesis group",
+"opcional: el enlace de invitación del grupo, https://hypothes.is/groups/…": "optional: the group's invitation link, https://hypothes.is/groups/…",
+"Las anotaciones de la asignatura: quien llega al códice desde la página del curso las abre en este grupo (si el códice tiene activadas las anotaciones con Hypothesis, en «Configuración»)": "The course's annotations: whoever reaches the codex from the course page opens them in this group (if the codex has annotations with Hypothesis turned on, in “Configuration”)"
 };

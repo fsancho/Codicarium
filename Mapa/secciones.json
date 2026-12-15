@@ -107,6 +107,13 @@
    "huella": "d3be7c6d3a31"
   },
   {
+   "ancla": "anotaciones_con_otros_lectores",
+   "titulo": "Anotaciones con otros lectores",
+   "nivel": 2,
+   "cuerpo": "Si el autor lo ha activado, la barra de arriba tiene un botón **💬 Anotaciones**: anotaciones públicas, o de un grupo (por ejemplo, el de tu asignatura), que ven y responden otros lectores. No las hace el códice, sino [Hypothesis](https://web.hypothes.is/), un servicio abierto y gratuito que sigue el estándar del W3C para anotar la web: para leerlas no hace falta nada; para escribir, una cuenta suya. Como es un servicio externo, el botón primero explica qué es, y no se carga nada de fuera hasta que lo aceptas (desde entonces, en todas las páginas del códice, hasta que lo desactivas). Si llegas al códice desde la página de un curso que tiene su grupo, se abren las anotaciones de ese grupo.\n\nSon distintas de tus notas y subrayados: esos son solo tuyos y no salen de tu ordenador; las de Hypothesis se guardan en sus servidores.\n\nPara el autor: se activan en `libro.toml` (`[anotaciones] hypothesis = \"sí\"`, o en la página «Configuración» del panel), y el grupo de cada curso, en su página de «Cursos».",
+   "huella": "dae9bd9f8f1c"
+  },
+  {
    "ancla": "mi_cuaderno",
    "titulo": "Mi cuaderno",
    "nivel": 2,
@@ -677,8 +684,8 @@
    "ancla": "lo_que_ve_el_alumno",
    "titulo": "Lo que ve el alumno",
    "nivel": 2,
-   "cuerpo": "* En la **página del curso**, su itinerario: las tarjetas de sus capítulos, agrupadas como dice el curso, y lo que quita de cada uno.\n* Al pasar al códice desde ella, la barra de arriba ofrece **volver al curso** mientras se navega por el códice en esa pestaña.\n* Los enlaces **anterior y siguiente** de cada capítulo siguen el orden del itinerario (con el rótulo «Itinerario de …»), no el del códice; los extremos llevan a la página del curso.\n* Las secciones que el curso quita se ven **atenuadas**, con el aviso «No entra en …», en el texto y en el índice de la página. Siguen ahí: el alumno que quiera puede leerlas.\n\n![Figura [fig-curso]: La página del curso de ejemplo: su itinerario, con las tarjetas de sus capítulos en sus grupos («Sin: …», lo que quita), y su información en pestañas.](img/curso.png)\n\nPruébalo: entra en el [taller](../../Cursos/taller-autores/index.html), abre «Leer un códice» desde su itinerario y busca la sección avanzada de ejemplo.",
-   "huella": "a55b2acabb2d"
+   "cuerpo": "* En la **página del curso**, su itinerario: las tarjetas de sus capítulos, agrupadas como dice el curso, y lo que quita de cada uno.\n* Al pasar al códice desde ella, la barra de arriba ofrece **volver al curso** mientras se navega por el códice en esa pestaña.\n* Los enlaces **anterior y siguiente** de cada capítulo siguen el orden del itinerario (con el rótulo «Itinerario de …»), no el del códice; los extremos llevan a la página del curso.\n* Las secciones que el curso quita se ven **atenuadas**, con el aviso «No entra en …», en el texto y en el índice de la página. Siguen ahí: el alumno que quiera puede leerlas.\n* Si el códice ofrece [anotaciones con Hypothesis](../Leer_un_Codice/index.html#anotaciones_con_otros_lectores) y el curso tiene su **grupo de Hypothesis** (su enlace de invitación, en el panel), las anotaciones se abren en ese grupo: las de la asignatura, que solo ven sus miembros.\n\n![Figura [fig-curso]: La página del curso de ejemplo: su itinerario, con las tarjetas de sus capítulos en sus grupos («Sin: …», lo que quita), y su información en pestañas.](img/curso.png)\n\nPruébalo: entra en el [taller](../../Cursos/taller-autores/index.html), abre «Leer un códice» desde su itinerario y busca la sección avanzada de ejemplo.",
+   "huella": "de221438c5ec"
   },
   {
    "ancla": "quitar_secciones",

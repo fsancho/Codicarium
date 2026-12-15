@@ -141,6 +141,14 @@ El trozo queda **subrayado** en el texto, y con **🖍 Subrayar** (en el mismo g
 
 Desde ahí se descargan o se copian en **Markdown**, con las fórmulas en LaTeX: para hacerte un resumen, o para llevártelas a un chat con un modelo de lenguaje y pedirle, por ejemplo, que te pregunte sobre ellas. Se guardan en tu cuaderno, con sus copias.
 
+## Anotaciones con otros lectores
+
+Si el autor lo ha activado, la barra de arriba tiene un botón **💬 Anotaciones**: anotaciones públicas, o de un grupo (por ejemplo, el de tu asignatura), que ven y responden otros lectores. No las hace el códice, sino [Hypothesis](https://web.hypothes.is/), un servicio abierto y gratuito que sigue el estándar del W3C para anotar la web: para leerlas no hace falta nada; para escribir, una cuenta suya. Como es un servicio externo, el botón primero explica qué es, y no se carga nada de fuera hasta que lo aceptas (desde entonces, en todas las páginas del códice, hasta que lo desactivas). Si llegas al códice desde la página de un curso que tiene su grupo, se abren las anotaciones de ese grupo.
+
+Son distintas de tus notas y subrayados: esos son solo tuyos y no salen de tu ordenador; las de Hypothesis se guardan en sus servidores.
+
+Para el autor: se activan en `libro.toml` (`[anotaciones] hypothesis = "sí"`, o en la página «Configuración» del panel), y el grupo de cada curso, en su página de «Cursos».
+
 ## Mi cuaderno
 
 Lo que haces en un códice (lo que aciertas en «¿Lo has entendido?» y tus notas) se guarda en tu navegador, aparte para cada códice. El botón **📓 Mi cuaderno**, arriba a la derecha, dice qué hay guardado y qué copias tiene. Si se borran los datos del navegador (al limpiar la caché o el historial), lo guardado desaparecería; para no perderlo:

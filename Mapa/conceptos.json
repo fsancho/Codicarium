@@ -738,6 +738,33 @@
    "aparece_en": []
   },
   {
+   "id": "leer_un_codice.anotaciones_hypothesis",
+   "nombre": "Anotaciones con Hypothesis",
+   "tipo": "herramienta",
+   "unidad": "leer_un_codice",
+   "descripcion": "Anotaciones públicas o de un grupo (el de una asignatura) sobre el texto, con Hypothesis, un servicio externo, abierto y gratuito que sigue el estándar del W3C: el autor las activa en libro.toml y el grupo de cada curso en su página; el botón «💬 Anotaciones» no carga nada de fuera hasta que el lector lo acepta, y son distintas de sus notas, que no salen de su ordenador.",
+   "alias": [
+    "Hypothesis",
+    "💬 Anotaciones",
+    "anotaciones públicas",
+    "anotaciones de grupo"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "Anotaciones con otros lectores",
+    "ancla": "anotaciones_con_otros_lectores"
+   },
+   "requisitos": [
+    {
+     "id": "leer_un_codice.mis_notas",
+     "fuerza": "recomendable",
+     "por_que": "Se entienden mejor por contraste con las notas propias, que no salen del ordenador del lector."
+    }
+   ],
+   "aparece_en": []
+  },
+  {
    "id": "leer_un_codice.mi_cuaderno",
    "nombre": "Mi cuaderno",
    "tipo": "herramienta",
