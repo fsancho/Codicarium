@@ -219,6 +219,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "el_repaso": {
+   "titulo": "El repaso",
+   "huella": "c4f5b6e79fc9",
+   "estado": "aceptada",
+   "fecha": "2026-12-15 23:48",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.repaso_espaciado"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

@@ -77,6 +77,11 @@
   },
   {
    "nivel": 2,
+   "texto": "El repaso",
+   "ancla": "el_repaso"
+  },
+  {
+   "nivel": 2,
    "texto": "Mis notas",
    "ancla": "mis_notas"
   },

@@ -813,8 +813,19 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       «Dónde se explica», «En el mapa» y «Ocultar el glosario» (el almacén, módulo 'glosario'; se recupera en «Mis
       notas»). El códice lo quita con `[web] glosario = "no"`. Probado en los capítulos más largos de IA (870
       conceptos): 14–44 ms. Tutorial: «El glosario emergente» (Leer un códice).
-- [ ] 10.5 **Repaso espaciado**: tarjetas con los conceptos (y sus requisitos) y las preguntas de autoevaluación ya
+- [x] 10.5 **Repaso espaciado**: tarjetas con los conceptos (y sus requisitos) y las preguntas de autoevaluación ya
       revisadas; el navegador recuerda qué toca repasar cada día. Con un curso, solo lo suyo.
+      HECHO (15-12-2026): `md/repaso.js` (+ `repaso.css`; el diálogo usa también `notas.css`). Botón «🔁 Repaso» en
+      la barra, con las que tocan hoy. El lector elige los capítulos que ha leído; sus conceptos (de Mapa/conceptos.js,
+      que solo se carga al abrir el repaso) y sus preguntas publicadas entran intercalados, 10 nuevas al día como
+      mucho; las que contesta en «¿Lo has entendido?» entran solas (`libroRepaso.respondida`, desde
+      autoevaluacion.js, que expone `LibroAutoevaluacion.preguntas/pregunta/formulas`). Cajas de Leitner: 1, 2, 4… 128
+      días; «No lo recordaba» (o fallar) → al día siguiente y otra vez al final de la sesión; teclas Espacio y 1-2-3.
+      Con un curso (sessionStorage), solo sus capítulos, sin sus secciones quitadas. Almacén, módulo 'repaso'
+      (`{capitulos, tarjetas}`; al juntar copias, lo más reciente de cada una); las tarjetas cuyo concepto o pregunta
+      ya no existen se borran cuando tocan. Probado en IA (36 capítulos, preguntas con fórmulas y numéricas, curso
+      IAIC) y en el de ejemplo (curso «Taller»). Tutorial: «El repaso» (Leer un códice). Pendiente quizá: «＋ Al
+      repaso» en el globo del glosario y en el mapa.
 - [ ] 10.6 **Tu avance en el mapa**: secciones leídas y preguntas acertadas, y el mapa de conceptos coloreado con lo
       que ya se domina (y lo que falta para un concepto). En el navegador; exportable, como las notas.
 - [ ] 10.7 **Ejercicios que se corrigen solos**: un ejercicio de código con sus pruebas (en Julia, en el servidor; en

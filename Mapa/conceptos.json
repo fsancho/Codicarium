@@ -716,6 +716,36 @@
    "requisitos": []
   },
   {
+   "id": "leer_un_codice.repaso_espaciado",
+   "nombre": "Repaso espaciado",
+   "tipo": "herramienta",
+   "unidad": "leer_un_codice",
+   "descripcion": "«🔁 Repaso»: tarjetas con los conceptos del mapa (nombre delante; definición, requisitos y enlaces detrás) y las preguntas de autoevaluación publicadas de los capítulos que el lector elige, unas pocas nuevas cada día; cada una vuelve cada vez más tarde si se recuerda (2, 4, 8… días) y al día siguiente si no. Con un curso, solo sus capítulos; se guarda en el cuaderno del lector.",
+   "alias": [
+    "🔁 Repaso",
+    "tarjetas de repaso"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "El repaso",
+    "ancla": "el_repaso"
+   },
+   "requisitos": [
+    {
+     "id": "leer_un_codice.mapa_de_conceptos",
+     "fuerza": "necesario",
+     "por_que": "Las tarjetas de conceptos son los conceptos del mapa, con sus requisitos."
+    },
+    {
+     "id": "leer_un_codice.autoevaluacion",
+     "fuerza": "recomendable",
+     "por_que": "Las preguntas de autoevaluación son la otra clase de tarjetas, y las que se contestan entran solas."
+    }
+   ],
+   "aparece_en": []
+  },
+  {
    "id": "leer_un_codice.mis_notas",
    "nombre": "Mis notas",
    "tipo": "herramienta",
