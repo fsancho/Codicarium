@@ -107,6 +107,9 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   `describir` para juntar copias y contarlo en «📓 Mi cuaderno»), nunca directamente en `localStorage`: así va
   aparte para cada códice (los de una misma web comparten el navegador) y tiene sus copias (un fichero del lector,
   el servidor del códice) para no perderlo al limpiar el navegador.
+  Un botón más en el globo que aparece al seleccionar texto (el de «Pregunta sobre esto» y «📝 A mis notas»), con
+  `window.libroAccionesSeleccion` (`md/asistente.js`), nunca otro globo; el texto seleccionado con sus fórmulas en TeX,
+  con `window.libroTextoConFormulas(rango)` (`md/copiar_formulas.js`).
 
 ## 3. Bloques ejecutables
 

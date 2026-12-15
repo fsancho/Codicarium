@@ -716,11 +716,31 @@
    "requisitos": []
   },
   {
+   "id": "leer_un_codice.mis_notas",
+   "nombre": "Mis notas",
+   "tipo": "herramienta",
+   "unidad": "leer_un_codice",
+   "descripcion": "El bloc de notas del lector: al seleccionar un trozo del texto, «📝 A mis notas» lo guarda con sus fórmulas, su capítulo y su sección y un comentario propio; «📝 Mis notas» las reúne por capítulo y sección, con su enlace al texto, y las descarga o copia en Markdown, para un resumen o para llevarlas a un chat con un modelo.",
+   "alias": [
+    "📝 A mis notas",
+    "bloc de notas del lector",
+    "notas del lector"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "Mis notas",
+    "ancla": "mis_notas"
+   },
+   "requisitos": [],
+   "aparece_en": []
+  },
+  {
    "id": "leer_un_codice.mi_cuaderno",
    "nombre": "Mi cuaderno",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "Lo que el lector hace en un códice (lo acertado en la autoevaluación; más adelante, sus notas) guardado en su navegador, aparte para cada códice, con sus copias para no perderlo al limpiar el navegador: un fichero de su ordenador que se guarda solo (Chrome, Edge) o descargado, y la copia que deja el servidor del códice y recupera sola; nada sale de su ordenador.",
+   "descripcion": "Lo que el lector hace en un códice (lo acertado en la autoevaluación, sus notas) guardado en su navegador, aparte para cada códice, con sus copias para no perderlo al limpiar el navegador: un fichero de su ordenador que se guarda solo (Chrome, Edge) o descargado, y la copia que deja el servidor del códice y recupera sola; nada sale de su ordenador.",
    "alias": [
     "📓 Mi cuaderno",
     "copia de lo del lector"
@@ -736,6 +756,11 @@
      "id": "leer_un_codice.autoevaluacion",
      "fuerza": "recomendable",
      "por_que": "Lo primero que guarda el cuaderno son los aciertos de la autoevaluación."
+    },
+    {
+     "id": "leer_un_codice.mis_notas",
+     "fuerza": "recomendable",
+     "por_que": "El cuaderno guarda también las notas del lector, con sus copias."
     }
    ],
    "aparece_en": []

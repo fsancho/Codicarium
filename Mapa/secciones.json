@@ -100,11 +100,18 @@
    "huella": "5d82feb0d5fd"
   },
   {
+   "ancla": "mis_notas",
+   "titulo": "Mis notas",
+   "nivel": 2,
+   "cuerpo": "Al seleccionar un trozo del texto, junto a «Pregunta sobre esto» aparece **📝 A mis notas**: el trozo se guarda tal cual, con sus fórmulas, con el capítulo y la sección de donde sale, y le puedes añadir un comentario (con tus palabras, una duda, qué relacionas con él). El botón **📝 Mis notas**, arriba a la derecha, las reúne: las de este capítulo o las de todo el códice, por capítulo y sección, cada una con su enlace al texto.\n\nDesde ahí se descargan o se copian en **Markdown**, con las fórmulas en LaTeX: para hacerte un resumen, o para llevártelas a un chat con un modelo de lenguaje y pedirle, por ejemplo, que te pregunte sobre ellas. Se guardan en tu cuaderno, con sus copias.",
+   "huella": "e0e1bfa9ae75"
+  },
+  {
    "ancla": "mi_cuaderno",
    "titulo": "Mi cuaderno",
    "nivel": 2,
-   "cuerpo": "Lo que haces en un códice (por ahora, lo que aciertas en «¿Lo has entendido?»; más adelante, tus notas y subrayados) se guarda en tu navegador, aparte para cada códice. El botón **📓 Mi cuaderno**, arriba a la derecha, dice qué hay guardado y qué copias tiene. Si se borran los datos del navegador (al limpiar la caché o el historial), lo guardado desaparecería; para no perderlo:\n\n* el navegador puede comprometerse a **no borrarlo por su cuenta** cuando le falta espacio (Chrome y Edge lo hacen solos; Firefox lo pregunta desde el cuaderno);\n* en Chrome y Edge, eliges una vez un **fichero de tu ordenador** y el cuaderno se guarda en él solo; en los demás navegadores, **descargas una copia** de vez en cuando (un punto naranja en el botón avisa cuando no hay ninguna reciente);\n* si tienes en marcha el **servidor del códice** (el de [ejecutar el código](../Ejecutar_el_Codigo/index.html)), deja una copia en tu carpeta personal y, si un día el navegador empieza vacío, la recupera sola.\n\nEl fichero lleva lo de todos los códices que lees en una misma web: con **Recuperar de una copia** vuelve todo, también en otro navegador u otro ordenador, y se junta con lo que allí haya (lo acertado en cualquiera de los dos queda acertado). Nada de esto sale de tu ordenador: no hay ninguna copia en la nube.",
-   "huella": "9f2a3c18479b"
+   "cuerpo": "Lo que haces en un códice (lo que aciertas en «¿Lo has entendido?» y tus notas) se guarda en tu navegador, aparte para cada códice. El botón **📓 Mi cuaderno**, arriba a la derecha, dice qué hay guardado y qué copias tiene. Si se borran los datos del navegador (al limpiar la caché o el historial), lo guardado desaparecería; para no perderlo:\n\n* el navegador puede comprometerse a **no borrarlo por su cuenta** cuando le falta espacio (Chrome y Edge lo hacen solos; Firefox lo pregunta desde el cuaderno);\n* en Chrome y Edge, eliges una vez un **fichero de tu ordenador** y el cuaderno se guarda en él solo; en los demás navegadores, **descargas una copia** de vez en cuando (un punto naranja en el botón avisa cuando no hay ninguna reciente);\n* si tienes en marcha el **servidor del códice** (el de [ejecutar el código](../Ejecutar_el_Codigo/index.html)), deja una copia en tu carpeta personal y, si un día el navegador empieza vacío, la recupera sola.\n\nEl fichero lleva lo de todos los códices que lees en una misma web: con **Recuperar de una copia** vuelve todo, también en otro navegador u otro ordenador, y se junta con lo que allí haya (lo acertado en cualquiera de los dos queda acertado). Nada de esto sale de tu ordenador: no hay ninguna copia en la nube.",
+   "huella": "304b880f22f1"
   },
   {
    "ancla": "el_asistente",

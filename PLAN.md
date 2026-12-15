@@ -761,11 +761,20 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       servidor. SIN PROBAR: el fichero de Chrome con su selector y el permiso al volver otro día (necesita una persona
       delante), y Firefox y Safari. Sección «Mi cuaderno» en el tutorial (Leer un códice). Los módulos siguientes (10.1
       notas, 10.2 subrayados, 10.5 repaso, 10.6 progreso) guardan con libroAlmacen y se describen en el cuaderno.
-- [ ] 10.1 **Bloc de notas del lector**: «📝 A mis notas» al seleccionar un trozo (se guarda con el enlace a su
+- [x] 10.1 **Bloc de notas del lector**: «📝 A mis notas» al seleccionar un trozo (se guarda con el enlace a su
       sección y las fórmulas en TeX, como al copiar: `md/copiar_formulas.js`), con un comentario propio; una página
       «Mis notas» por capítulo y del códice entero; exportar a Markdown e importar (para llevarlas a otro ordenador).
       En el almacén del lector (10.0: libroAlmacen, módulo 'notas'), sin servidor ni cuentas. Con el asistente: «pregúntame sobre mis
       notas», «¿qué me falta para entender esto?».
+      HECHO (15-12-2026): `md/notas.js` y `md/notas.css`. «📝 A mis notas» va en el globo de la selección del
+      asistente (que ahora acepta botones de otros scripts: `window.libroAccionesSeleccion`); la cita, con las fórmulas
+      en TeX (`window.libroTextoConFormulas` de `md/copiar_formulas.js`), su capítulo, sección y ancla, el texto de
+      alrededor (para 10.2) y un comentario. «📝 Mis notas» en la barra (solo si hay alguna), con «Este capítulo» y
+      «Todo el códice» (en el orden del manifiesto, libro.js), editar, borrar (queda la marca: no revive al juntar
+      copias), descargar y copiar en Markdown (con enlaces a la web del códice). En el almacén (módulo 'notas'), así
+      que viajan con el cuaderno: la importación es la del cuaderno, no un Markdown. Sección «Mis notas» en el
+      tutorial. FALTA: el asistente con las notas («pregúntame sobre mis notas», «¿qué me falta para entender
+      esto?»), que necesita el modelo del lector; por ahora, copiarlas a un chat.
 - [ ] 10.2 **Subrayados privados** sobre el texto, con las notas de 10.1. Lo delicado: que sigan en su sitio cuando el
       autor cambie el texto (anclar por la cita y su contexto, como el estándar Web Annotation del W3C, no por la
       posición); el subrayado que ya no se encuentra queda en «Mis notas» como huérfano, sin perderse.

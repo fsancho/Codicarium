@@ -72,6 +72,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Mis notas",
+   "ancla": "mis_notas"
+  },
+  {
+   "nivel": 2,
    "texto": "Mi cuaderno",
    "ancla": "mi_cuaderno"
   },

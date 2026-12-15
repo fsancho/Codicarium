@@ -183,6 +183,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "mis_notas": {
+   "titulo": "Mis notas",
+   "huella": "e0e1bfa9ae75",
+   "estado": "aceptada",
+   "fecha": "2026-12-15 20:59",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.mis_notas"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }
