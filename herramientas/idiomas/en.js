@@ -228,7 +228,7 @@
 "Secciones y anclas": "Sections and anchors",
 "El texto de cada capítulo partido por secciones, con sus anclas comprobadas en el navegador, y la copia publicable del mapa.": "The text of each chapter split into sections, with their anchors checked in the browser, and the publishable copy of the map.",
 "Es la materia prima de los cursos de itinerario, del asistente y de todo lo que genera el LLM. Su HUELLA detecta cuándo algo queda desfasado.": "It is the raw material for path courses, the assistant and everything the LLM generates. Its FINGERPRINT detects when something becomes out of date.",
-"Mapa/secciones.json, Mapa/conceptos.js": "Mapa/secciones.json, Mapa/conceptos.js",
+"Mapa/secciones.json, Mapa/conceptos.js, Mapa/glosario.js": "Mapa/secciones.json, Mapa/conceptos.js, Mapa/glosario.js",
 "anclas comprobadas": "anchors checked",
 "{fuentes}: más recientes que las anclas comprobadas": "{fuentes}: newer than the checked anchors",
 "Citas y fuentes": "Citations and sources",
@@ -2128,9 +2128,11 @@
 "Cópialo entero a un USB (mejor USB 3) y arranca con arrancar.bat.": "Copy it entirely to a USB stick (USB 3 is better) and start with arrancar.bat.",
 "Anotaciones públicas": "Public annotations",
 "Anotaciones con Hypothesis": "Annotations with Hypothesis",
-"«sí» para ofrecer a los lectores anotaciones públicas y de grupo con Hypothesis (hypothes.is, un servicio externo, abierto y gratuito): un botón «💬 Anotaciones» en la barra, que no carga nada de fuera hasta que el lector lo acepta. El grupo de cada curso, en su página de «Cursos». Vacío o «no» = sin ellas. Después, «Aplicar la configuración del códice».": "“sí” to offer readers public and group annotations with Hypothesis (hypothes.is, an external, open and free service): a “💬 Annotations” button in the bar, which loads nothing from outside until the reader accepts. Each course's group, on its page in “Courses”. Empty or “no” = without them. Then, “Apply the codex configuration”.",
+"«sí» para ofrecer a los lectores anotaciones públicas y de grupo con Hypothesis (hypothes.is, un servicio externo, abierto y gratuito): un botón «💬 Anotaciones» en la barra, que no carga nada de fuera hasta que el lector lo acepta. El grupo de cada curso, en su página de «Cursos». Vacío o «no» = sin ellas. Después, «Aplicar la configuración del códice».": "“sí” to offer readers public and group annotations with Hypothesis (hypothes.is, an external, open and free service): a “💬 Annotations” button in the bar, which loads nothing from outside until the reader accepts. Each course's group, on its page in “Courses”. Empty or “no” = without them. Then, “Apply the codex settings”.",
 "el grupo de Hypothesis no es válido: pon su enlace de invitación (https://hypothes.is/groups/…) o su identificador": "the Hypothesis group is not valid: give its invitation link (https://hypothes.is/groups/…) or its id",
 "Grupo de Hypothesis": "Hypothesis group",
 "opcional: el enlace de invitación del grupo, https://hypothes.is/groups/…": "optional: the group's invitation link, https://hypothes.is/groups/…",
-"Las anotaciones de la asignatura: quien llega al códice desde la página del curso las abre en este grupo (si el códice tiene activadas las anotaciones con Hypothesis, en «Configuración»)": "The course's annotations: whoever reaches the codex from the course page opens them in this group (if the codex has annotations with Hypothesis turned on, in “Configuration”)"
+"Las anotaciones de la asignatura: quien llega al códice desde la página del curso las abre en este grupo (si el códice tiene activadas las anotaciones con Hypothesis, en «Configuración»)": "The course's annotations: whoever reaches the codex from the course page opens them in this group (if the codex has annotations with Hypothesis turned on, in “Configuration”)",
+    "Glosario emergente": "Pop-up glossary",
+    "Los términos del mapa de conceptos se marcan en el texto y, al pasar por ellos, su definición en un globo. «no» para quitarlo. Después, «Aplicar la configuración del códice».": "The terms of the concept map are marked in the text and, when hovering over them, their definition appears in a pop-up. “no” to remove it. Then, “Apply the codex settings”."
 };

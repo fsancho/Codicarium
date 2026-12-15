@@ -38,7 +38,8 @@ const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.htm
 const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*",
                     # (los datos del mapa de cada códice, que se generan)
                     "Mapa/conceptos.js", "Mapa/secciones.js", "Mapa/itinerarios.js", "Mapa/fuentes.js",
-                    "Mapa/otros_codices.js", "Mapa/pegamentos.js", "Mapa/resumenes.js"]
+                    "Mapa/otros_codices.js", "Mapa/pegamentos.js", "Mapa/resumenes.js", "Mapa/glosario.js",
+                    "Mapa/glosario_terminos.js"]
 const CATALOGOS = "md/idiomas"
 
 # Los CONJUNTOS de textos, cada uno con su catálogo (fase 2 de PLAN_IDIOMAS.md): lo que ve el LECTOR (en el idioma del

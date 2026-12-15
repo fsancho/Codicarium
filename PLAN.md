@@ -799,8 +799,20 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       suyo sale debajo: `window.libroGloboArriba`); su panel estrecha la página y tapa la barra de arriba: los
       botones del lector se apartan (evento `hypothesis:layoutchange`) y el título les deja sitio. Activadas en el
       códice de ejemplo. Tutorial: «Anotaciones con otros lectores» (Leer un códice) y una línea en Cursos.
-- [ ] 10.4 **Glosario emergente**: al pasar por un término del mapa de conceptos (su nombre o un alias), su definición
+- [x] 10.4 **Glosario emergente**: al pasar por un término del mapa de conceptos (su nombre o un alias), su definición
       y su enlace en un globo; la primera aparición de cada sección, no todas. Sale de Mapa/conceptos.json.
+      HECHO (15-12-2026): `md/glosario.js` (+ `glosario.css`). `actualizar_mapa.jl` escribe `Mapa/glosario_terminos.js`
+      (términos y dónde se define cada concepto: se carga en cada página; 145 KB en IA, sin comprimir) y
+      `Mapa/glosario.js` (definiciones: solo al abrir el primer globo). Términos: nombre y alias, sin paréntesis final
+      ni símbolos delante; fuera los que tienen fórmulas o comillas, los de menos de 3 letras o más de 6 palabras, los
+      alias de una sola palabra con contenido que no son siglas («parte», «al día») y los de dos conceptos. Un
+      término de UNA palabra («estado», «estructura») solo se marca en los capítulos que el mapa relaciona con su
+      concepto (el suyo, sus apariciones, los de los conceptos que lo piden). Búsqueda palabra a palabra (plural
+      -s/-es), la primera vez en cada sección y nunca en la que lo explica; fuera de código, fórmulas, títulos,
+      enlaces y la lista de referencias. Globo al pasar (300 ms), al tocar o con Tab: definición (con fórmulas),
+      «Dónde se explica», «En el mapa» y «Ocultar el glosario» (el almacén, módulo 'glosario'; se recupera en «Mis
+      notas»). El códice lo quita con `[web] glosario = "no"`. Probado en los capítulos más largos de IA (870
+      conceptos): 14–44 ms. Tutorial: «El glosario emergente» (Leer un códice).
 - [ ] 10.5 **Repaso espaciado**: tarjetas con los conceptos (y sus requisitos) y las preguntas de autoevaluación ya
       revisadas; el navegador recuerda qué toca repasar cada día. Con un curso, solo lo suyo.
 - [ ] 10.6 **Tu avance en el mapa**: secciones leídas y preguntas acertadas, y el mapa de conceptos coloreado con lo

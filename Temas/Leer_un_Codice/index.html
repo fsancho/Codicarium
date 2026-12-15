@@ -109,6 +109,14 @@ Un **concepto** es una idea con nombre que el códice explica (una definición, 
 
 ![Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma); debajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se explica, sus requisitos con su porqué y el código que la implementa.](img/mapa.png)
 
+### El glosario emergente
+
+El mapa también trabaja dentro de los capítulos. Los conceptos que una sección usa pero no explica aparecen en el texto con un **subrayado de puntos** (solo la primera vez en cada sección). Al pasar el ratón por uno, o al tocarlo, un globo muestra su definición, con dos enlaces: **Dónde se explica** (la sección que lo define) y **En el mapa** (el concepto en el mapa, con sus requisitos). Así puedes recordar un término sin perder el hilo de lo que lees.
+
+Un término de una sola palabra (como «estado» o «agente») también es una palabra corriente. Por eso solo se marca en los capítulos que el mapa relaciona con su concepto.
+
+Si los subrayados te molestan, **Ocultar el glosario** (en el mismo globo) los quita de todas las páginas; se recuperan en «📝 Mis notas». El autor puede quitar el glosario de todo su códice en la configuración (`[web] glosario = "no"` en `libro.toml`).
+
 ## Itinerarios y cursos
 
 Un **itinerario** permite mostrar una trayectoria coherente pero alternativa para presentar un conjunto de conceptos. Puedes construir tus propios itinerarios de forma personalizada. Para ello: se eligen los objetivos («Añadir al itinerario», en el mapa) y el mapa calcula todos sus requisitos, directos e indirectos, en orden de estudio (cada uno después de lo que necesita). Desde el panel del itinerario:

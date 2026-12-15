@@ -207,6 +207,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "el_mapa_de_conceptos/el_glosario_emergente": {
+   "titulo": "El glosario emergente",
+   "huella": "0ca5b0445621",
+   "estado": "aceptada",
+   "fecha": "2026-12-15 22:37",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.glosario_emergente"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

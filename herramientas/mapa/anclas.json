@@ -61,6 +61,11 @@
    "ancla": "el_mapa_de_conceptos"
   },
   {
+   "nivel": 3,
+   "texto": "El glosario emergente",
+   "ancla": "el_mapa_de_conceptos/el_glosario_emergente"
+  },
+  {
    "nivel": 2,
    "texto": "Itinerarios y cursos",
    "ancla": "itinerarios_y_cursos"

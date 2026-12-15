@@ -795,6 +795,30 @@
    "aparece_en": []
   },
   {
+   "id": "leer_un_codice.glosario_emergente",
+   "nombre": "Glosario emergente",
+   "tipo": "herramienta",
+   "unidad": "leer_un_codice",
+   "descripcion": "Los conceptos del mapa que una sección usa sin explicarlos se marcan en el texto con un subrayado de puntos (la primera vez en cada sección; los de una sola palabra, solo en los capítulos que el mapa relaciona con su concepto); al pasar por uno, un globo da su definición, dónde se explica y el concepto en el mapa. El lector lo puede ocultar, y el autor quitarlo de su códice.",
+   "alias": [
+    "glosario"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "El glosario emergente",
+    "ancla": "el_mapa_de_conceptos/el_glosario_emergente"
+   },
+   "requisitos": [
+    {
+     "id": "leer_un_codice.mapa_de_conceptos",
+     "fuerza": "necesario",
+     "por_que": "Los términos que marca y sus definiciones son los conceptos del mapa, y cada globo lleva a él."
+    }
+   ],
+   "aparece_en": []
+  },
+  {
    "id": "leer_un_codice.asistente",
    "nombre": "Asistente «Pregunta al libro»",
    "tipo": "herramienta",

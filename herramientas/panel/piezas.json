@@ -259,7 +259,7 @@
    "nombre": "Secciones y anclas",
    "que": "El texto de cada capítulo partido por secciones, con sus anclas comprobadas en el navegador, y la copia publicable del mapa.",
    "por_que": "Es la materia prima de los cursos de itinerario, del asistente y de todo lo que genera el LLM. Su HUELLA detecta cuándo algo queda desfasado.",
-   "ficheros": "Mapa/secciones.json, Mapa/conceptos.js",
+   "ficheros": "Mapa/secciones.json, Mapa/conceptos.js, Mapa/glosario.js",
    "depende_de": [
     "capitulos",
     "conceptos",
@@ -276,6 +276,13 @@
       "destino": "Mapa/conceptos.js",
       "fuentes": [
        "Mapa/conceptos.json"
+      ],
+      "tarea": "mapa_rapido"
+     },
+     {
+      "destino": "Mapa/glosario_terminos.js",
+      "fuentes": [
+       "Mapa/glosario_terminos.json"
       ],
       "tarea": "mapa_rapido"
      },

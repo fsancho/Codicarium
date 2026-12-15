@@ -86,6 +86,13 @@
    "huella": "75fd7d7988d5"
   },
   {
+   "ancla": "el_mapa_de_conceptos/el_glosario_emergente",
+   "titulo": "El glosario emergente",
+   "nivel": 3,
+   "cuerpo": "El mapa también trabaja dentro de los capítulos. Los conceptos que una sección usa pero no explica aparecen en el texto con un **subrayado de puntos** (solo la primera vez en cada sección). Al pasar el ratón por uno, o al tocarlo, un globo muestra su definición, con dos enlaces: **Dónde se explica** (la sección que lo define) y **En el mapa** (el concepto en el mapa, con sus requisitos). Así puedes recordar un término sin perder el hilo de lo que lees.\n\nUn término de una sola palabra (como «estado» o «agente») también es una palabra corriente. Por eso solo se marca en los capítulos que el mapa relaciona con su concepto.\n\nSi los subrayados te molestan, **Ocultar el glosario** (en el mismo globo) los quita de todas las páginas; se recuperan en «📝 Mis notas». El autor puede quitar el glosario de todo su códice en la configuración (`[web] glosario = \"no\"` en `libro.toml`).",
+   "huella": "0ca5b0445621"
+  },
+  {
    "ancla": "itinerarios_y_cursos",
    "titulo": "Itinerarios y cursos",
    "nivel": 2,

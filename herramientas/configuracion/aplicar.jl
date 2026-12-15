@@ -70,7 +70,9 @@ function lineas_esperadas(raiz)
     hypothesis = lowercase(d("anotaciones", "hypothesis")) in ("sí", "si", "true") ? "1" : ""
     opcionales = [k => v for (k, v) in ("acento" => acento, "acento_suave" => suave, "web" => d("web", "url"),
                                         "asistente" => d("asistente", "descripcion"), "lectores" => d("asistente", "lectores"),
-                                        "hypothesis" => hypothesis)
+                                        "hypothesis" => hypothesis,
+                                        # ([web] glosario = "no": sin el glosario emergente, md/glosario.js)
+                                        "glosario" => lowercase(d("web", "glosario")) in ("no", "false") ? "no" : "")
                   if !isempty(v)]
     linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *

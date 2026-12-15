@@ -229,6 +229,9 @@ cambian sus rutas en todo el códice. La primera parte
   UNA sección; si otra la usa, es una APARICIÓN. Requisitos solo DIRECTOS, con su fuerza (`necesario` o `recomendable`)
   y su porqué. Criterios completos en `herramientas/mapa/README.md`. Los propone un modelo sección a sección (tarea
   «Proponer los conceptos de un capítulo») y se ACEPTAN en la bandeja; al revisar, mirar sobre todo los requisitos.
+  El nombre y los alias de cada concepto son también los términos del GLOSARIO EMERGENTE de las páginas (subrayados
+  con su definición en un globo: `md/glosario.js`): un alias demasiado genérico se marcaría donde no toca, así que
+  mejor alias concretos. `[web] glosario = "no"` en `libro.toml` lo quita.
 - **Cursos**: cada asignatura que usa el códice es un curso = un itinerario sobre él (`Cursos/<id>/curso.json`), en la
   página «Cursos» del panel.
 

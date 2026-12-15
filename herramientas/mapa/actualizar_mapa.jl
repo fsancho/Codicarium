@@ -35,6 +35,81 @@ using Unicode, Printf
 norm(s) = String(strip(replace(lowercase(String(filter(isascii, Unicode.normalize(s === nothing ? "" : String(s), :NFD)))), r"[^a-z0-9]+" => " ")))
 slug(s) = replace(norm(s), ' ' => '_')
 
+# (palabras sin contenido: no cuentan al decidir si un alias es demasiado común)
+const VACIAS = Set(split("el la los las lo un una unos unas este esta estos estas ese esa esos esas aquel su sus mi mis tu tus " *
+                        "al del de en por para con sin a y o e u que se the a an of in on to for and or this that its"))
+"""
+Los términos con que un concepto aparece en el texto, para el GLOSARIO EMERGENTE de las páginas (md/glosario.js): su
+nombre y sus alias (los de una sola palabra con contenido, solo si son siglas), sin un paréntesis final («Inteligencia Artificial (definición del libro)»), sin símbolos delante
+(«📓 Mi cuaderno») y sin los que no se pueden buscar tal cual en el texto (con fórmulas, entre comillas, de menos de 3
+letras o de más de 6 palabras).
+"""
+function terminos_glosario(c)
+    ts = String[]
+    for (k, t) in enumerate(vcat([get(c, "nombre", "")], collect(get(c, "alias", []))))
+        t = replace(String(t), r"\s*\([^()]*\)\s*$" => "")
+        t = String(strip(replace(t, r"^[^\p{L}\p{N}]+" => "")))
+        # (con símbolos que no son de texto —fórmulas, comillas, «!!!», «…»—, no se encontraría tal cual)
+        occursin(r"[^\p{L}\p{N}\s'’=+./,-]", t) && continue
+        (length(t) < 3 || length(split(t)) > 6) && continue
+        # (un alias de UNA palabra con contenido suele ser demasiado común —«parte», «al día», «este capítulo»—: solo
+        #  si es una sigla, en mayúsculas)
+        llenas = [p for p in split(lowercase(t), r"[\s'’=+./,-]+") if !isempty(p) && !(p in VACIAS)]
+        k > 1 && length(llenas) <= 1 && uppercase(t) != t && continue
+        push!(ts, t)
+    end
+    return unique(ts)
+end
+
+"""
+El glosario emergente de las páginas (md/glosario.js), en dos ficheros: Mapa/glosario_terminos.js (los términos de
+cada concepto —con los capítulos en que se marca, si es de una sola palabra—, su capítulo y la sección que lo define:
+lo que se carga en cada página para marcarlos) y
+Mapa/glosario.js (el nombre y la descripción de cada uno: solo se carga al pasar por un término). Un término de dos
+conceptos no se marca (no se sabría cuál es).
+"""
+function escribir_glosario(raiz, datos)
+    paginas = Dict(u["id"] => get(u, "pagina", "") for u in get(datos, "unidades", []))
+    conceptos = [c for c in get(datos, "conceptos", []) if haskey(paginas, get(get(c, "definido_en", Dict()), "unidad", get(c, "unidad", "")))]
+    de = Dict{String, Set{Int}}()
+    for (i, c) in enumerate(conceptos), t in terminos_glosario(c)
+        push!(get!(de, lowercase(t), Set{Int}()), i - 1)
+    end
+    unidad(c) = get(get(c, "definido_en", Dict()), "unidad", get(c, "unidad", ""))
+    lugar(c) = Any["Temas/" * paginas[unidad(c)], get(get(c, "definido_en", Dict()), "ancla", "")]
+    # Un término de UNA palabra («estado», «estructura») también es una palabra corriente: solo se marca en los
+    # capítulos que el mapa relaciona con su concepto (el suyo, en los que aparece y los de los conceptos que lo piden)
+    indice = Dict(c["id"] => i for (i, c) in enumerate(conceptos))
+    relacionadas = [Set([unidad(c)]) for c in conceptos]
+    for (i, c) in enumerate(conceptos)
+        for a in get(c, "aparece_en", [])
+            haskey(paginas, get(a, "unidad", "")) && push!(relacionadas[i], a["unidad"])
+        end
+        for r in get(c, "requisitos", [])
+            j = get(indice, get(r, "id", ""), 0)
+            j > 0 && push!(relacionadas[j], unidad(c))
+        end
+    end
+    lista_paginas = sort!(collect(values(paginas)))
+    num_pagina = Dict(p => k - 1 for (k, p) in enumerate(lista_paginas))
+    terminos = Any[]
+    for (i, c) in enumerate(conceptos), t in terminos_glosario(c)
+        length(de[lowercase(t)]) == 1 || continue
+        llenas = [p for p in split(lowercase(t), r"[\s'’=+./,-]+") if !isempty(p) && !(p in VACIAS)]
+        push!(terminos, length(llenas) <= 1 && uppercase(t) != t ?
+              Any[t, i - 1, sort!([num_pagina[paginas[u]] for u in relacionadas[i]])] : Any[t, i - 1])
+    end
+    unique!(t -> lowercase(t[1]), terminos)
+    cabecera = "// Generado a partir de conceptos.json por herramientas/mapa/actualizar_mapa.jl: no editar a mano. (md/glosario.js)\n"
+    escribir_texto(joinpath(raiz, "Mapa", "glosario_terminos.js"),
+                   cabecera * "window.LIBRO_GLOSARIO_TERMINOS = " *
+                   json_texto(objeto("terminos" => terminos, "lugares" => [lugar(c) for c in conceptos],
+                                                     "paginas" => ["Temas/" * p for p in lista_paginas])) * ";\n"; fin = FIN_TEXTO_PYTHON)
+    escribir_texto(joinpath(raiz, "Mapa", "glosario.js"),
+                   cabecera * "window.LIBRO_GLOSARIO = " *
+                   json_texto([Any[c["id"], get(c, "nombre", ""), get(c, "descripcion", "")] for c in conceptos]) * ";\n"; fin = FIN_TEXTO_PYTHON)
+end
+
 "Como difflib.get_close_matches(palabra, posibles, n=1, cutoff): el más parecido (si llega), o nothing."
 function el_mas_parecido(palabra, posibles, corte)
     mejores = [(ratio_secuencias(x, palabra), x) for x in posibles]
@@ -241,6 +316,7 @@ function actualizar(raiz = RAIZ_SISTEMA; anclas_chrome::Bool = true, io = stdout
     escribir_texto(replace(mapa, ".json" => ".js"),
                    "// Generado a partir de conceptos.json por herramientas/mapa/actualizar_mapa.jl: no editar a mano.\n" *
                    "window.MAPA_DATOS = " * json_texto(datos) * ";\n"; fin = FIN_TEXTO_PYTHON)
+    escribir_glosario(raiz, datos)
     n_req = sum(length(get(c, "requisitos", [])) for c in conceptos; init = 0)
     n_apa = sum(length(get(c, "aparece_en", [])) for c in conceptos; init = 0)
     println(io, "\n", ta("{n} conceptos en {unidades} unidades, {requisitos} requisitos, {apariciones} apariciones, {adelante} hacia delante";
