@@ -688,7 +688,7 @@
    "nombre": "Autoevaluación",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "Recuadro plegable «¿Lo has entendido?» al final de algunas secciones, con preguntas de opciones, de código o numéricas, cada respuesta explicada y enlazada a la sección; los aciertos se recuerdan en el navegador y las preguntas, propuestas por un modelo, solo se publican revisadas por el autor.",
+   "descripcion": "Recuadro plegable «¿Lo has entendido?» al final de algunas secciones, con preguntas de opciones, de código o numéricas, cada respuesta explicada y enlazada a la sección; los aciertos se recuerdan en el cuaderno del lector y las preguntas, propuestas por un modelo, solo se publican revisadas por el autor.",
    "alias": [
     "¿Lo has entendido?",
     "preguntas de autoevaluación"
@@ -714,6 +714,31 @@
     }
    ],
    "requisitos": []
+  },
+  {
+   "id": "leer_un_codice.mi_cuaderno",
+   "nombre": "Mi cuaderno",
+   "tipo": "herramienta",
+   "unidad": "leer_un_codice",
+   "descripcion": "Lo que el lector hace en un códice (lo acertado en la autoevaluación; más adelante, sus notas) guardado en su navegador, aparte para cada códice, con sus copias para no perderlo al limpiar el navegador: un fichero de su ordenador que se guarda solo (Chrome, Edge) o descargado, y la copia que deja el servidor del códice y recupera sola; nada sale de su ordenador.",
+   "alias": [
+    "📓 Mi cuaderno",
+    "copia de lo del lector"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "Mi cuaderno",
+    "ancla": "mi_cuaderno"
+   },
+   "requisitos": [
+    {
+     "id": "leer_un_codice.autoevaluacion",
+     "fuerza": "recomendable",
+     "por_que": "Lo primero que guarda el cuaderno son los aciertos de la autoevaluación."
+    }
+   ],
+   "aparece_en": []
   },
   {
    "id": "leer_un_codice.asistente",

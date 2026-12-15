@@ -72,6 +72,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Mi cuaderno",
+   "ancla": "mi_cuaderno"
+  },
+  {
+   "nivel": 2,
    "texto": "El asistente",
    "ancla": "el_asistente"
   },

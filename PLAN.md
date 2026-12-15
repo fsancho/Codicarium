@@ -728,4 +728,66 @@ sin propagar nada.
       ha probado en este ordenador.
 - [ ] Las pestañas y textos del motor, en el idioma de la biblioteca (hoy, en español; una biblioteca en otro idioma
       pone sus propias páginas). Va con la fase 4 de los idiomas (§8).
-- [ ] Rehacer la captura `scriptorium_portal` del capítulo (capturas.jl clona lo guardado en git: tras el commit).
+- [x] (15-12-2026) Rehecha la captura `scriptorium_portal` del capítulo, con las bibliotecas.
+
+## 10. Herramientas nuevas para lectores y profesores (propuesta del 15-12-2026; le gustan al autor; empezadas el 15-12-2026)
+
+Ideas para ir preparando. El criterio común: que encajen con lo que es un códice (una web estática, sin cuentas; lo del
+lector, en su navegador) y que aprovechen lo que el códice ya tiene (mapa de conceptos, preguntas revisadas, bloques
+ejecutables, asistente). Orden propuesto: antes de nada, la base que guarda lo del lector (10.0); después, las baratas que sirven en todas las páginas (10.1–10.4), después las
+que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentaciones (10.8).
+
+- [x] 10.0 **Lo del lector, a salvo** (la BASE de todas las de abajo; la primera que se hace): que borrar los datos del
+      navegador no le haga perder sus notas, subrayados, avance, repaso ni lo que ha escrito en los bloques. Todo lo
+      del lector pasa por un ALMACÉN común (un script de md/, por códice y con versión de formato), que:
+        · pide al navegador que no lo borre solo (`navigator.storage.persist()`);
+        · lo guarda en un fichero, «Mi cuaderno» (un JSON con todos los códices): en Chrome y Edge, el lector elige
+          una vez dónde (File System Access API) y se guarda solo al cambiar algo (si lo pone en su carpeta de
+          Nextcloud, Dropbox u OneDrive, lo tiene también en sus otros ordenadores); en Firefox y Safari, exportar e
+          importar, con un recordatorio discreto de la última copia;
+        · si la página arranca vacía y el lector ya tenía algo, ofrece abrir su cuaderno y sigue donde estaba;
+        · con el servidor del códice en marcha (el paquete de prácticas), lo guarda solo en una carpeta del lector.
+      También resuelve que los códices de una misma cuenta comparten dirección (fsancho.github.io) y que, si un códice
+      cambia de dominio, el navegador no ve lo de antes. La sincronización con cuentas en la nube (Google Drive,
+      GitHub, WebDAV), no: el fichero en una carpeta sincronizada da lo mismo sin cuentas.
+      HECHO (15-12-2026): `md/almacen.js` (window.libroAlmacen: leer, guardar, fusion, describir, alCambiar, listo,
+      exportar, importar; una entrada por códice en localStorage, 'codice:<clave>', con la fecha de cada módulo) y
+      «📓 Mi cuaderno» (botón en la barra de arriba, con un punto naranja si no hay copia reciente; `md/cuaderno.css`).
+      La copia del servidor: `/api/cuaderno` (Julia/Servidor/src/cuaderno.jl, ~/.codice/cuaderno/<clave>.json, con la
+      anterior al lado; CODICE_CUADERNO cambia la carpeta); desde la web publicada solo si ya se ha hablado con el
+      servidor en la sesión (no se buscan puertos del lector sin motivo). La autoevaluación ya guarda en el almacén
+      (migra las claves antiguas 'autoevaluacion:<carpeta>'; al juntar copias, lo acertado en cualquiera gana).
+      Probado en Chrome sin ventana: copia y recuperación del servidor, migración, exportar e importar con fusión, sin
+      servidor. SIN PROBAR: el fichero de Chrome con su selector y el permiso al volver otro día (necesita una persona
+      delante), y Firefox y Safari. Sección «Mi cuaderno» en el tutorial (Leer un códice). Los módulos siguientes (10.1
+      notas, 10.2 subrayados, 10.5 repaso, 10.6 progreso) guardan con libroAlmacen y se describen en el cuaderno.
+- [ ] 10.1 **Bloc de notas del lector**: «📝 A mis notas» al seleccionar un trozo (se guarda con el enlace a su
+      sección y las fórmulas en TeX, como al copiar: `md/copiar_formulas.js`), con un comentario propio; una página
+      «Mis notas» por capítulo y del códice entero; exportar a Markdown e importar (para llevarlas a otro ordenador).
+      En el almacén del lector (10.0: libroAlmacen, módulo 'notas'), sin servidor ni cuentas. Con el asistente: «pregúntame sobre mis
+      notas», «¿qué me falta para entender esto?».
+- [ ] 10.2 **Subrayados privados** sobre el texto, con las notas de 10.1. Lo delicado: que sigan en su sitio cuando el
+      autor cambie el texto (anclar por la cita y su contexto, como el estándar Web Annotation del W3C, no por la
+      posición); el subrayado que ya no se encuentra queda en «Mis notas» como huérfano, sin perderse.
+- [ ] 10.3 **Anotaciones públicas y de grupo con Hypothesis** (https://web.hypothes.is/, abierto, gratuito, estándar
+      del W3C): no las hacemos nosotros (necesitarían cuentas, servidor y moderación). Se activa con un script: una
+      opción en libro.toml (y por curso, con su GRUPO: las anotaciones de una asignatura). Coste: casi nada. Mirar
+      que conviva con el asistente y las notas al margen.
+- [ ] 10.4 **Glosario emergente**: al pasar por un término del mapa de conceptos (su nombre o un alias), su definición
+      y su enlace en un globo; la primera aparición de cada sección, no todas. Sale de Mapa/conceptos.json.
+- [ ] 10.5 **Repaso espaciado**: tarjetas con los conceptos (y sus requisitos) y las preguntas de autoevaluación ya
+      revisadas; el navegador recuerda qué toca repasar cada día. Con un curso, solo lo suyo.
+- [ ] 10.6 **Tu avance en el mapa**: secciones leídas y preguntas acertadas, y el mapa de conceptos coloreado con lo
+      que ya se domina (y lo que falta para un concepto). En el navegador; exportable, como las notas.
+- [ ] 10.7 **Ejercicios que se corrigen solos**: un ejercicio de código con sus pruebas (en Julia, en el servidor; en
+      JavaScript y Python, en el navegador) que dice si está bien y, con el asistente, por qué no. Para los cursos.
+- [ ] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
+      bloques `!!!`, figuras y fórmulas (reveal.js o similar), y BLOQUES EJECUTABLES en las diapositivas (Julia en
+      clase). Un modelo propone las diapositivas de una sección y se revisan en la bandeja, como todo lo que propone
+      un modelo. El proyecto más grande de la lista: varias sesiones.
+- [ ] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
+      deslizadores, un editor de grafos, un animador de algoritmos paso a paso, geometría, tablas que se ordenan)
+      sobre lo que ya hay (bloques de JS, `lienzo`, `deslizador`, `julia()`), que se pongan desde el texto sin escribir
+      código (p. ej. `:::widget funcion f="sin(a*x)" a=1..5`). Puede crecer pieza a pieza.
+- [ ] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
+- [ ] 10.11 **PDF o EPUB** de un capítulo o del códice entero (imprimir, lector de libros electrónicos).

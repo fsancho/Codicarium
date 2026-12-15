@@ -171,6 +171,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "mi_cuaderno": {
+   "titulo": "Mi cuaderno",
+   "huella": "9f2a3c18479b",
+   "estado": "aceptada",
+   "fecha": "2026-12-15 20:29",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.mi_cuaderno"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

@@ -102,6 +102,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   escribe así).
 - markdeep 2 solo llama a UN `postRenderCallback`: los scripts de `md/` comparten el despachador
   `window.libroTrasDibujar`; nunca registres otro directamente.
+- Lo que una página GUARDA DEL LECTOR (lo acertado, sus notas, su avance) va en el almacén común,
+  `window.libroAlmacen` de `md/almacen.js` (`leer(modulo, defecto)`, `guardar(modulo, valor)`, y `fusion` y
+  `describir` para juntar copias y contarlo en «📓 Mi cuaderno»), nunca directamente en `localStorage`: así va
+  aparte para cada códice (los de una misma web comparten el navegador) y tiene sus copias (un fichero del lector,
+  el servidor del códice) para no perderlo al limpiar el navegador.
 
 ## 3. Bloques ejecutables
 
