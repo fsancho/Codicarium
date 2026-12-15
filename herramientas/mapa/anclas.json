@@ -82,6 +82,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Tu avance",
+   "ancla": "tu_avance"
+  },
+  {
+   "nivel": 2,
    "texto": "Mis notas",
    "ancla": "mis_notas"
   },

@@ -826,8 +826,20 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       ya no existen se borran cuando tocan. Probado en IA (36 capítulos, preguntas con fórmulas y numéricas, curso
       IAIC) y en el de ejemplo (curso «Taller»). Tutorial: «El repaso» (Leer un códice). Pendiente quizá: «＋ Al
       repaso» en el globo del glosario y en el mapa.
-- [ ] 10.6 **Tu avance en el mapa**: secciones leídas y preguntas acertadas, y el mapa de conceptos coloreado con lo
+- [x] 10.6 **Tu avance en el mapa**: secciones leídas y preguntas acertadas, y el mapa de conceptos coloreado con lo
       que ya se domina (y lo que falta para un concepto). En el navegador; exportable, como las notas.
+      HECHO (16-12-2026): `md/avance.js` (+ `avance.css`). Una sección cuenta como LEÍDA al llegar a su final tras
+      tenerla en pantalla una cuarta parte de su tiempo de lectura (250 palabras/min, entre 4 y 90 s; la intro del
+      capítulo, ancla ''): ✓ en el índice de la página, pie del capítulo («Has leído N de M», «Marcar todo como
+      leído», «Desmarcar») y barrita en las tarjetas de la portada. Almacén, módulo 'avance'; en «Mi cuaderno», el
+      resumen y «⬇ Mi avance (Markdown)». En el MAPA (que ahora carga md/almacen.js con la clave del códice: línea
+      `<script id="libro-datos">` de Mapa/index.html, que escribe aplicar.jl y es línea del libro en sistema.toml; así
+      sus «¿Lo entiendes?» también guardan en el cuaderno, antes iban aparte en localStorage), «Mi avance» colorea con
+      un contorno: dominado (una pregunta suya acertada, en el texto o en el repaso, o su tarjeta del repaso con caja
+      ≥ 2), leído (la sección que lo define) o sin leer; se activa solo si hay algo leído. La ficha: «Tu avance» y «Te
+      falta» (requisitos necesarios, directos e indirectos, no dominados, en el orden del libro). De paso, los enlaces
+      «En el mapa» del glosario y del repaso pasan de `#x=` (explorar, sin ficha) a `#c=` (el concepto con su ficha).
+      Tutorial: «Tu avance» (Leer un códice) y una línea en el mapa.
 - [ ] 10.7 **Ejercicios que se corrigen solos**: un ejercicio de código con sus pruebas (en Julia, en el servidor; en
       JavaScript y Python, en el navegador) que dice si está bien y, con el asistente, por qué no. Para los cursos.
 - [ ] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus

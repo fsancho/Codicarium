@@ -231,6 +231,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "tu_avance": {
+   "titulo": "Tu avance",
+   "huella": "43772a313297",
+   "estado": "aceptada",
+   "fecha": "2026-12-16 00:18",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "leer_un_codice.tu_avance"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

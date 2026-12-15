@@ -2134,5 +2134,6 @@
 "opcional: el enlace de invitación del grupo, https://hypothes.is/groups/…": "optional: the group's invitation link, https://hypothes.is/groups/…",
 "Las anotaciones de la asignatura: quien llega al códice desde la página del curso las abre en este grupo (si el códice tiene activadas las anotaciones con Hypothesis, en «Configuración»)": "The course's annotations: whoever reaches the codex from the course page opens them in this group (if the codex has annotations with Hypothesis turned on, in “Configuration”)",
     "Glosario emergente": "Pop-up glossary",
-    "Los términos del mapa de conceptos se marcan en el texto y, al pasar por ellos, su definición en un globo. «no» para quitarlo. Después, «Aplicar la configuración del códice».": "The terms of the concept map are marked in the text and, when hovering over them, their definition appears in a pop-up. “no” to remove it. Then, “Apply the codex settings”."
+    "Los términos del mapa de conceptos se marcan en el texto y, al pasar por ellos, su definición en un globo. «no» para quitarlo. Después, «Aplicar la configuración del códice».": "The terms of the concept map are marked in the text and, when hovering over them, their definition appears in a pop-up. “no” to remove it. Then, “Apply the codex settings”.",
+"datos del libro para el mapa (lo del lector)": "codex data for the map (the reader’s data)"
 };

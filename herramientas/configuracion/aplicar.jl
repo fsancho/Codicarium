@@ -84,6 +84,12 @@ function lineas_esperadas(raiz)
     # El mapa no carga md/tema.js: su color, en una línea <style> (vacía si el libro usa el del sistema)
     estilo_mapa = "<style id=\"estilo-libro\">" *
                   (isempty(acento) ? "" : "html:root { --acento: $acento; --acento-claro: $suave; --acento-suave: $suave; }") * "</style>"
+    # (y los datos del libro que necesitan los scripts del lector que carga el mapa —md/almacen.js, md/avance.js: la clave
+    #  con la que se guarda lo del lector—, en una línea <script>)
+    datos_mapa = "<script id=\"libro-datos\">window.LIBRO = window.LIBRO || {" *
+                 join(["$k: '$(js(v))'" for (k, v) in ["clave" => d("libro", "nombre_clave"), "titulo" => titulo,
+                                                        "idioma" => (isempty(idioma) ? "es" : idioma), "web" => d("web", "url")]
+                       if !isempty(v)], ", ") * "};</script>"
     derechos = (!isempty(anio) || !isempty(autor)) ? "© " * join(filter(!isempty, [anio, autor]), " ") * " · " : ""
     u = url_licencia(lic_textos, idioma)
     textos = isempty(u) ? lic_textos : "<a href=\"$u\" rel=\"license\">$lic_textos</a>"
@@ -98,6 +104,8 @@ function lineas_esperadas(raiz)
         # (en un libro anterior a esta línea no está: se pone tras la de mapa.css)
         ("Mapa/index.html", r"^<style id=\"estilo-libro\">.*</style>\s*$", estilo_mapa, ta("color de acento del mapa"),
          r"^<link rel=\"stylesheet\" href=\"mapa\.css\">"),
+        ("Mapa/index.html", r"^<script id=\"libro-datos\">.*</script>\s*$", datos_mapa, ta("datos del libro para el mapa (lo del lector)"),
+         r"^<style id=\"estilo-libro\">"),
         ("index.html", r"^# .*$", "# $titulo", ta("título de la portada"))]
     # (la página de un curso montado desde un itinerario: su primera línea, con el lang del códice, que markdeep usa
     #  para sus propios textos, «Tabla de Contenidos»/«Contents»…)

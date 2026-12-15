@@ -746,6 +746,37 @@
    "aparece_en": []
   },
   {
+   "id": "leer_un_codice.tu_avance",
+   "nombre": "Tu avance",
+   "tipo": "herramienta",
+   "unidad": "leer_un_codice",
+   "descripcion": "Las secciones leídas (al llegar a su final tras un rato en ella; ✓ en el índice, cuenta al final del capítulo y barrita en la portada) y, en el mapa, «Mi avance»: cada concepto dominado (una pregunta suya acertada o su tarjeta del repaso recordada), leído o sin leer, y en su ficha lo que falta para entenderlo (sus requisitos necesarios aún no dominados). En el cuaderno del lector, descargable en Markdown.",
+   "alias": [
+    "Mi avance",
+    "secciones leídas",
+    "lo que te falta"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "Tu avance",
+    "ancla": "tu_avance"
+   },
+   "requisitos": [
+    {
+     "id": "leer_un_codice.mapa_de_conceptos",
+     "fuerza": "necesario",
+     "por_que": "El avance colorea los conceptos del mapa y sigue sus requisitos para decir lo que falta."
+    },
+    {
+     "id": "leer_un_codice.repaso_espaciado",
+     "fuerza": "recomendable",
+     "por_que": "Lo que se domina sale de las preguntas acertadas y de las tarjetas del repaso."
+    }
+   ],
+   "aparece_en": []
+  },
+  {
    "id": "leer_un_codice.mis_notas",
    "nombre": "Mis notas",
    "tipo": "herramienta",

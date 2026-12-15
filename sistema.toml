@@ -79,4 +79,4 @@ tutorial = "https://codicarium.eu/tutorial/"
 # no cuentan como cambios al actualizar el sistema de un libro, y después se reescriben con la suya.
 [sistema.lineas_del_libro]
 "md/tema.js" = '^var LIBRO = \{'
-"Mapa/index.html" = '^\s*<p class="licencia">|^<style id="estilo-libro">'
+"Mapa/index.html" = '^\s*<p class="licencia">|^<style id="estilo-libro">|^<script id="libro-datos">'
