@@ -7246,6 +7246,36 @@
    ]
   },
   {
+   "id": "publicar.citar_el_codice",
+   "nombre": "Citar el códice",
+   "tipo": "tecnica",
+   "unidad": "publicar",
+   "descripcion": "Cada página ofrece al pie «❝ Cómo citar», con la cita del códice (y la del capítulo) en texto y en BibTeX; CITATION.cff, escrito desde libro.toml, la describe para GitHub y Zenodo, que da al códice un DOI que vale para todas sus versiones.",
+   "alias": [
+    "CITATION.cff",
+    "DOI del códice"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "publicar",
+    "seccion": "Citar el códice",
+    "ancla": "citar_el_c%C3%B3dice"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "id": "crear_un_codice.libro_toml",
+     "fuerza": "necesario",
+     "por_que": "Los datos de la cita (autor, apellidos, ORCID, DOI) se escriben en libro.toml."
+    },
+    {
+     "id": "publicar.github_pages",
+     "fuerza": "recomendable",
+     "por_que": "Zenodo archiva las versiones que se crean en el repositorio de GitHub del códice."
+    }
+   ]
+  },
+  {
    "id": "idiomas.dos_idiomas",
    "nombre": "El idioma del códice y el del autor",
    "tipo": "idea",

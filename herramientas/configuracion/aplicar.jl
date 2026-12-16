@@ -10,6 +10,9 @@ estar escritas en ficheros que el navegador carga tal cual, antes de poder leer 
                  ejecutables), el nombre del paquete, el color de acento y los scripts y estilos propios del libro
   - index.html:  el «# título», el subtítulo, el autor (con su enlace) y la afiliación de la portada
   - Mapa/index.html: la línea de licencia de su ventana de ayuda y la del color de acento (el mapa no carga md/tema.js)
+  - CITATION.cff: cómo se cita el códice (PLAN.md §10.10), entero: el título, el autor ([cita] apellidos y orcid), la
+                 edición, la web, las licencias, las palabras clave ([portal] palabras) y el DOI ([cita] doi, el de Zenodo).
+                 GitHub lo lee («Cite this repository») y Zenodo también, al archivar cada versión publicada
 
     julia --project=Julia/Servidor herramientas/configuracion/aplicar.jl              escribe lo que no coincida
     julia --project=Julia/Servidor herramientas/configuracion/aplicar.jl --comprobar  solo dice qué no coincide (código 1)
@@ -21,6 +24,8 @@ isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", 
 module Aplicar
 
 using Main.Comun
+using Main.Comun.Idioma: t
+import Main.Comun.Idioma
 
 js(s) = replace(string(s), "\\" => "\\\\", "'" => "\\'")
 
@@ -38,6 +43,84 @@ function url_licencia(nombre, idioma)
     m = match(r"^CC (BY(?:-[A-Z]{2})*) (\d\.\d)$", strip(string(nombre)))
     m === nothing && return ""
     return "https://creativecommons.org/licenses/$(lowercase(m[1]))/$(m[2])/deed.$(first(string(idioma), 2))"
+end
+
+# ── CITATION.cff ──
+"Una licencia con su nombre SPDX, el que pide CITATION.cff («CC BY-NC-SA 4.0» → CC-BY-NC-SA-4.0; «MIT», tal cual)."
+function spdx(nombre)
+    n = strip(string(nombre))
+    m = match(r"^CC (BY(?:-[A-Z]{2})*) (\d\.\d)$", n)
+    return m === nothing ? replace(n, r"\s+" => "-") : "CC-$(m[1])-$(m[2])"
+end
+
+"""
+    nombre_autor(autor, apellidos) -> (nombre, apellidos)
+
+El nombre y los apellidos del autor, para citarlo («García López, A.»): con [cita] apellidos, lo que va delante
+es el nombre; sin ellos, la primera palabra es el nombre y el resto, los apellidos.
+"""
+function nombre_autor(autor, apellidos)
+    autor, apellidos = strip(string(autor)), strip(string(apellidos))
+    isempty(autor) && return ("", "")
+    if !isempty(apellidos)
+        return endswith(autor, apellidos) ? (String(strip(autor[1:end-ncodeunits(apellidos)])), String(apellidos)) : ("", String(apellidos))
+    end
+    partes = split(autor)
+    return length(partes) == 1 ? ("", String(autor)) : (String(partes[1]), join(partes[2:end], " "))
+end
+
+yaml(s) = json_texto(string(s))            # (una cadena entre comillas dobles, con sus escapes, es YAML válido)
+sin_html(s) = strip(replace(replace(string(s), r"<br\s*/?>"i => " ", r"<[^>]+>" => ""), r"\s+" => " "))
+
+"""
+    citation_cff(raiz) -> String
+
+El CITATION.cff del códice (formato 1.2.0, https://citation-file-format.github.io), desde libro.toml; "" si no tiene
+título. El códice entero, y su cita preferida, como LIBRO.
+"""
+function citation_cff(raiz)
+    c = configuracion_libro(raiz)
+    d(s, k) = strip(texto_python(dato(c, s, k)))
+    titulo = d("libro", "titulo")
+    isempty(titulo) && return ""
+    Idioma.cargar!(raiz)
+    nombre, apellidos = nombre_autor(d("libro", "autor"), d("cita", "apellidos"))
+    orcid, afiliacion, doi = d("cita", "orcid"), sin_html(d("libro", "afiliacion")), d("cita", "doi")
+    edicion, web, idioma = d("libro", "edicion"), d("web", "url"), d("libro", "idioma")
+    anio = match(r"\d{4}", d("libro", "anio"))
+    resumen = sin_html(d("libro", "subtitulo"))
+    palabras = [strip(string(p)) for p in (verdadero(dato(c, "portal", "palabras")) ? dato(c, "portal", "palabras") : []) if verdadero(p)]
+    licencias = [spdx(l) for l in (d("libro", "licencia_textos"), d("libro", "licencia_codigo")) if !isempty(l)]
+    autores(sangria) = isempty(apellidos) ? String[] : vcat(
+        [sangria * "  - family-names: " * yaml(apellidos)],
+        isempty(nombre) ? String[] : [sangria * "    given-names: " * yaml(nombre)],
+        isempty(orcid) ? String[] : [sangria * "    orcid: " * yaml(startswith(orcid, "http") ? orcid : "https://orcid.org/" * orcid)],
+        isempty(afiliacion) ? String[] : [sangria * "    affiliation: " * yaml(afiliacion)])
+    l = String["# CITATION.cff — cómo citar este códice. Lo escribe «Aplicar la configuración del códice»",
+               "# (herramientas/configuracion/aplicar.jl) desde libro.toml: no se edita a mano.",
+               "cff-version: 1.2.0",
+               "message: " * yaml(t("Si usas este códice, cítalo así.")),
+               "type: software",
+               "title: " * yaml(titulo)]
+    a = autores("")
+    isempty(a) || (push!(l, "authors:"); append!(l, a))
+    isempty(edicion) || push!(l, "version: " * yaml(edicion))
+    isempty(doi) || push!(l, "doi: " * yaml(doi))
+    isempty(web) || push!(l, "url: " * yaml(web))
+    if !isempty(licencias)
+        push!(l, "license:"); append!(l, ["  - " * yaml(x) for x in unique(licencias)])
+    end
+    isempty(palabras) || (push!(l, "keywords:"); append!(l, ["  - " * yaml(p) for p in palabras]))
+    isempty(resumen) || push!(l, "abstract: " * yaml(resumen))
+    # (la cita PREFERIDA: el códice como un libro)
+    append!(l, ["preferred-citation:", "  type: book", "  title: " * yaml(titulo)])
+    isempty(a) || (push!(l, "  authors:"); append!(l, autores("  ")))
+    anio === nothing || push!(l, "  year: " * anio.match)
+    isempty(edicion) || push!(l, "  edition: " * yaml(edicion))
+    isempty(doi) || push!(l, "  doi: " * yaml(doi))
+    isempty(web) || push!(l, "  url: " * yaml(web))
+    isempty(idioma) || push!(l, "  languages:", "    - " * yaml(first(idioma, 2)))
+    return join(l, "\n") * "\n"
 end
 
 """
@@ -71,6 +154,10 @@ function lineas_esperadas(raiz)
     opcionales = [k => v for (k, v) in ("acento" => acento, "acento_suave" => suave, "web" => d("web", "url"),
                                         "asistente" => d("asistente", "descripcion"), "lectores" => d("asistente", "lectores"),
                                         "hypothesis" => hypothesis,
+                                        # ([cita]: «❝ Citar» del pie, md/citar.js: el autor como «Apellidos, Nombre» y el DOI)
+                                        "cita_autor" => (na = nombre_autor(autor, d("cita", "apellidos"));
+                                                         isempty(na[2]) ? "" : join(filter(!isempty, [na[2], na[1]]), ", ")),
+                                        "doi" => d("cita", "doi"), "edicion" => d("libro", "edicion"),
                                         # ([web] glosario = "no": sin el glosario emergente, md/glosario.js)
                                         "glosario" => lowercase(d("web", "glosario")) in ("no", "false") ? "no" : "")
                   if !isempty(v)]
@@ -169,6 +256,16 @@ function revisar(raiz = RAIZ_SISTEMA; escribir::Bool = true)
             end
         end
         escribir && tocado && write(ruta, join(lineas, nl))
+    end
+    # CITATION.cff, entero (no es del autor: se escribe desde libro.toml)
+    cff = citation_cff(raiz)
+    ruta_cff = joinpath(raiz, "CITATION.cff")
+    if !isempty(cff) && (!isfile(ruta_cff) || replace(read(ruta_cff, String), "\r\n" => "\n") != cff)
+        push!(distintos, isfile(ruta_cff) ? ta("CITATION.cff: no está al día con libro.toml") : ta("CITATION.cff: falta (cómo citar el códice)"))
+        if escribir
+            write(ruta_cff * ".tmp", cff)
+            reemplazar_fichero(ruta_cff * ".tmp", ruta_cff)
+        end
     end
     # La afiliación: la línea portada-sub JUSTO TRAS LA DEL AUTOR (la del subtítulo, con la misma clase, va antes); si
     # no está, se añade ahí. (Por su sitio, no por su forma: las dos líneas son iguales salvo el texto.)

@@ -72,3 +72,11 @@ lectores = ""
 area = []
 palabras = []
 portada = ""
+
+[cita]
+# cómo se cita el códice (CITATION.cff, que escribe «Aplicar la configuración del códice», y «❝ Citar» al pie de las
+# páginas): los apellidos del autor (vacío = todo su nombre menos la primera palabra), su ORCID y el DOI del códice
+# (el de Zenodo que vale para todas sus versiones)
+apellidos = ""
+orcid = ""
+doi = ""

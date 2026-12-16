@@ -908,5 +908,12 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       (sus términos y la recta del límite). Tutorial: «Piezas interactivas» (Escribir un capítulo) y una diapositiva.
       PENDIENTE, pieza a pieza: un editor de grafos, un animador de algoritmos paso a paso, geometría (puntos que se
       arrastran), tablas que se ordenan, una curva paramétrica, la recta tangente, un campo de pendientes.
-- [ ] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
+- [x] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
+      HECHO (16-12-2026): `CITATION.cff` (formato 1.2.0, con la cita preferida como libro) lo escribe aplicar.jl
+      desde libro.toml (`[cita]` apellidos, orcid y doi —sección nueva, en la página «Configuración»—; las palabras
+      clave, las de `[portal]`), así que el panel lo vigila con la pieza «Configuración»; «❝ Cómo citar» al pie de
+      las páginas (`md/citar.js`): la cita del códice y, en un capítulo, la del capítulo, en texto y en BibTeX. El DOI
+      lo da Zenodo (su integración con GitHub archiva cada versión, *release*, del repositorio público): los pasos,
+      en el tutorial («Publicar» → «Citar el códice»); se hacen a mano (una cuenta en Zenodo). PENDIENTE: que
+      «Publicar» del panel cree la versión de GitHub (con permiso del autor), y probar el ciclo con Zenodo de verdad.
 - [ ] 10.11 **PDF o EPUB** de un capítulo o del códice entero (imprimir, lector de libros electrónicos).

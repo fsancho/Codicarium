@@ -70,6 +70,23 @@ Una biblioteca de códices (como la del portal del sistema) no recibe ficheros n
 
 Después, la ficha se pone al día sola cada vez que el códice se publica. Cómo se lleva una biblioteca lo cuenta [Una biblioteca de códices](../Biblioteca_de_Codices/index.html).
 
+## Citar el códice
+
+Un códice publicado se puede citar como cualquier libro, y el sistema lo pone fácil a quien lo lee y a los servicios que lo archivan:
+
+* **Al pie de cada página**, «❝ Cómo citar» da la cita del códice y, en un capítulo, la del capítulo, en texto y en BibTeX, listas para copiar.
+* **`CITATION.cff`**, en la raíz del códice, la describe para las máquinas: título, autor, edición, web, licencias, palabras clave y DOI. GitHub la lee («Cite this repository», en la página del repositorio) y Zenodo también. Lo escribe la tarea «Aplicar la configuración del códice» desde `libro.toml`: no se edita a mano, y el panel avisa si no está al día.
+
+Los datos, en la página Configuración del panel, «Cómo se cita»: los **apellidos** del autor (si no, todo su nombre menos la primera palabra), su **ORCID** si lo tiene y el **DOI** del códice.
+
+Un DOI es un enlace que no caduca, y es lo que piden muchas revistas y repositorios para citar. Lo da gratis [Zenodo](https://zenodo.org), el archivo del CERN, que guarda una copia de cada versión publicada:
+
+1. Entrar en Zenodo con la cuenta de GitHub y, en «GitHub», activar el repositorio PÚBLICO del códice (si sus fuentes son privadas, el de su web, que también lleva `CITATION.cff`).
+2. En GitHub, crear una **versión** (*release*) del repositorio, con su etiqueta (por ejemplo, la edición). Zenodo la archiva y le da un DOI.
+3. Copiar en «DOI del códice» el que vale para TODAS sus versiones (en Zenodo, «Cite all versions»), aplicar la configuración y publicar.
+
+Desde entonces, cada versión nueva que se cree en GitHub tiene su propio DOI, y la cita del códice lleva siempre al último. Sin GitHub, se puede subir a Zenodo el `publicar.zip` que prepara «Preparar la publicación del códice» (con `--zip`), y cada versión nueva, con «New version».
+
 ## Referencias
 
 <div class="referencias" data-lecturas=""></div>

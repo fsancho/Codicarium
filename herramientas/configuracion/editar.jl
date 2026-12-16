@@ -62,6 +62,10 @@ const ESQUEMA = [
         ("area", "lista", ta_luego("Áreas"), ta_luego("Las materias del códice, para agruparlo en el portal de códices: sale en el grupo de cada una. Una o dos (p. ej. Informática, Matemáticas), separadas por comas; para los matices, las palabras clave."), raw"^[^,\"\\]+$"),
         ("palabras", "lista", ta_luego("Palabras clave"), ta_luego("Para buscarlo en el portal, separadas por comas."), raw"^[^,\"\\]+$"),
         ("portada", "ruta", ta_luego("Imagen de portada"), ta_luego("Una imagen del códice para su ficha (ruta desde la raíz, p. ej. img/portada.png). Vacío = sin imagen."), raw"^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_./-]*\.(png|jpg|jpeg|webp|svg)$")]),
+    ("cita", ta_luego("Cómo se cita"), [
+        ("apellidos", "texto", ta_luego("Apellidos del autor"), ta_luego("Para citarlo («García López, A.»): lo que va delante en «Autor» es el nombre. Vacío = todo menos la primera palabra."), nothing),
+        ("orcid", "texto", ta_luego("ORCID del autor"), ta_luego("Su identificador de investigador (0000-0000-0000-0000), si lo tiene: va en CITATION.cff."), raw"^((https://orcid\.org/)?[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])?$"),
+        ("doi", "texto", ta_luego("DOI del códice"), ta_luego("El de Zenodo que vale para TODAS las versiones (el «concept DOI», p. ej. 10.5281/zenodo.1234567): sale en la cita y en CITATION.cff. Cómo conseguirlo, en el tutorial («Publicar»). Después, «Aplicar la configuración del códice»."), raw"^(10\.[0-9]{4,9}/\S+)?$")]),
     ("asistente", ta_luego("Asistente del lector"), [
         ("descripcion", "texto", ta_luego("Cómo se presenta el códice"), ta_luego("«Eres el asistente del libro «<título>», <esto>.»"), nothing),
         ("lectores", "texto", ta_luego("Sobre sus lectores"), ta_luego("Se añade a las instrucciones de «¿Por qué falla?»."), nothing)]),

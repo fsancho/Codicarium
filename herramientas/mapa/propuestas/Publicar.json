@@ -91,6 +91,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "citar_el_c%C3%B3dice": {
+   "titulo": "Citar el códice",
+   "huella": "6e722179046c",
+   "estado": "aceptada",
+   "fecha": "2026-12-16 17:36",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publicar.citar_el_codice"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

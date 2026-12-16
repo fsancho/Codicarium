@@ -46,6 +46,9 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   recibe con `{puerto}` (en `orden`, `entorno` y `salud`), con `reconocer` (un texto de su respuesta de salud) para
   no confundirlo con otro programa; sus páginas tienen que buscarlo en ese rango, como `md/servidor.js` busca el
   servidor del códice entre el 8100 y el 8119.
+- **Citar el códice**: `CITATION.cff` (para GitHub y Zenodo) lo escribe «Aplicar la configuración del códice» desde
+  `libro.toml` (`[cita]`: apellidos, ORCID y el DOI de Zenodo que vale para todas las versiones; las palabras clave, las
+  de `[portal]`); no se edita a mano. Las páginas lo ofrecen al lector con «❝ Cómo citar», al pie (`md/citar.js`).
 - `llm.toml` (servidor y CLAVE del modelo de lenguaje) es de cada persona: nunca a git, nunca se muestra ni se copia.
 
 ## 2. Las páginas: markdeep 2 + markdeep-plus
