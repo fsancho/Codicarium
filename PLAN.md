@@ -860,7 +860,7 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       cuenta en el avance y en el mapa: domina los conceptos de su sección (`md/avance.js`, 16-12-2026). PENDIENTE:
       probar la pista («🛟 ¿Por qué no pasa?») con un modelo de verdad (con el falso, el mensaje es el correcto); comprobar en el
       panel las soluciones de Python y JavaScript (hoy, a mano en la página); un recuento por curso para el profesor.
-- [ ] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
+- [x] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
       bloques `!!!`, figuras y fórmulas (reveal.js o similar), y BLOQUES EJECUTABLES en las diapositivas (Julia en
       clase). Un modelo propone las diapositivas de una sección y se revisan en la bandeja, como todo lo que propone
       un modelo. El proyecto más grande de la lista: varias sesiones.
@@ -885,7 +885,14 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       (16-12-2026): `. . .` en una línea sola, una pausa (como en pandoc), y `## Título {pasos}`, cada punto y cada
       bloque de uno en uno; → y ← recorren los pasos antes de cambiar de diapositiva (la dirección los guarda, #/3/2,
       y la vista del ponente los sigue); lo que falta ocupa ya su sitio, tenue para el ponente, entero en la vista
-      general y en el PDF. PENDIENTE: (5) que un modelo proponga las diapositivas de una sección, a la bandeja.
+      general y en el PDF. Y un MODELO PROPONE LAS DIAPOSITIVAS (16-12-2026):
+      `herramientas/presentaciones/proponer_diapositivas.jl` (tarea «Proponer las diapositivas de un capítulo», o un
+      cuaderno sin API), por cada `##` con sus subsecciones y la introducción, en el formato de una presentación (con
+      `[[> #etiqueta]]`, `{pasos}` y `!!!notas`); se comprueban (etiquetas que existen; imágenes, citas y código de la
+      sección) con un reintento; registro sin publicar `herramientas/presentaciones/propuestas/<carpeta>.json`; en la
+      bandeja se retocan, se aceptan (a `presentacion.html`, que se crea si falta, en el orden de las secciones, tras
+      una marca `<!-- diapositivas: ancla -->`) o se quitan, y «deshacer» las saca. CON ESTO, 10.8 HECHO. Queda por
+      probar con un modelo de verdad por la API (probado con el cuaderno).
 - [ ] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
       deslizadores, un editor de grafos, un animador de algoritmos paso a paso, geometría, tablas que se ordenan)
       sobre lo que ya hay (bloques de JS, `lienzo`, `deslizador`, `julia()`), que se pongan desde el texto sin escribir

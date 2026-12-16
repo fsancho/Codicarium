@@ -328,3 +328,63 @@ Mandatory rules:
 "llm.no_es_entero" = """\"{campo}\" must be an integer"""
 "llm.no_es_booleano" = """\"{campo}\" must be true or false"""
 "llm.no_es_texto" = """\"{campo}\" must be a string"""
+
+# (proponer_diapositivas.jl: the slides of a section, for the chapter's presentation)
+"proponer_diapositivas" = """
+You prepare the SLIDES of a lecture from ONE section of a university book (a “codex”). The teacher projects them while
+explaining: they must help to tell the section, not repeat all of it.
+
+They are written in the format of the book's presentations. Write ONLY the slides, with no comments before or after
+and no ``` around them:
+- Each slide starts with “## Title” (a short title). Never a lone “#”: the title slide is already made.
+- Inside, few and short points (3 to 5, one line each), in the language of the text: ideas, not paragraphs. Formulas
+  as in the text ($…$ or $$…$$).
+- If the points of a list must appear one by one while they are explained (a reasoning that builds up), “{steps}” at
+  the end of the title: “## Title {steps}”. Not in every slide.
+- A block of the text (a definition, a theorem, an algorithm, an example…), a figure or a table with a label is NOT
+  copied: it is BROUGHT with a line of its own “[[> #label]]”, with the labels of the list I give you (and only those).
+  It is the best way to show a definition or a theorem: it comes with its number in the book.
+- You may include an image or a short code block of the section by copying it AS IT IS. Do not invent code, images or
+  bibliographic citations that are not in the section.
+- After each slide, its NOTES for the teacher: a “!!!notes” block with 2 to 4 sentences indented with four spaces:
+  what to tell, which example to give, what to ask the class.
+- From 1 to 4 slides, depending on what the section gives (a short section, one or two).
+
+The form (not the content), for example:
+
+## The idea {steps}
+
+- A first point.
+- A second point, with $x^2$.
+
+!!!notes
+    What to tell here, and what to ask.
+
+## The definition
+
+[[> #a_label]]
+
+!!!notes
+    Read it slowly and point out…
+"""
+"proponer_diapositivas.rotulos" = """
+BOOK: “{libro}”. CHAPTER: “{capitulo}”. SECTION: “{seccion}”.
+
+LABELS THAT CAN BE BROUGHT (with “[[> #label]]”):
+{etiquetas}
+
+TEXT OF THE SECTION:
+<<<
+{texto}
+>>>
+"""
+"proponer_diapositivas.ninguna" = """(none)"""
+"proponer_diapositivas.reintento" = """There are problems: {problemas}. Repeat the COMPLETE slides, corrected, in the same format."""
+# (the problems that go back to the model in the retry, and the warnings shown in the review tray)
+"proponer_diapositivas.sin_diapositivas" = """there is no slide (each one starts with “## Title”)"""
+"proponer_diapositivas.sobra_titulo" = """the title “# …” is not needed: the presentation already has its title slide"""
+"proponer_diapositivas.otro_capitulo" = """“{trozo}” brings from another chapter: bring only from this one, with “[[> #label]]”"""
+"proponer_diapositivas.etiqueta" = """the label #{etiqueta} does not exist in the chapter (use only those of the list)"""
+"proponer_diapositivas.imagen" = """the image {ruta} is not in the section: do not invent images"""
+"proponer_diapositivas.cita" = """the citation @{clave} is not in the section: do not invent citations"""
+"proponer_diapositivas.codigo" = """a code block is not in the section: do not invent code, copy it as it is"""

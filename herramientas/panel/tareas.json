@@ -562,6 +562,68 @@
    "llm": true
   },
   {
+   "id": "proponer_diapositivas",
+   "seccion": "Páginas",
+   "titulo": "Proponer las diapositivas de un capítulo (LLM)",
+   "cuando": "Un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) propone las diapositivas de cada sección del capítulo, en el formato de una presentación: puntos breves, los bloques del capítulo traídos con [[> #etiqueta]] y las notas del ponente. Se revisan en «Revisar», donde se aceptan (tal cual o retocadas) o se quitan; al aceptarlas van a la presentación del capítulo (presentacion.html, que se crea si no está), en el orden de las secciones. Por defecto, las secciones que aún no tienen propuesta. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "medio minuto por sección",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (su carpeta en Temas/, o su id en el mapa)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Solo las secciones cuyo título contiene… (vacío = todas)"
+    },
+    {
+     "nombre": "desfasadas",
+     "tipo": "casilla",
+     "etiqueta": "rehacer las de las secciones que han cambiado"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/presentaciones/proponer_diapositivas.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_\\-]+$",
+     "error": "capítulo no válido (su carpeta, p. ej. Mi_Capitulo)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[^\n\r]{1,150}$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "desfasadas",
+     "forma": "bandera",
+     "valor": "--desfasadas"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
    "id": "escribir_indice",
    "seccion": "Cursos y libro",
    "titulo": "Escribir el índice en la portada",

@@ -126,6 +126,13 @@ const CONTENIDO = {
          <div class="rotulo">${t('Propuesta, para varios')}</div><textarea id="trad-other" rows="2">${esc(c.propuesta.other)}</textarea>`
       : `<div class="rotulo">${t('Propuesta ({idioma})', {idioma: esc(c.idioma)})}</div><textarea id="trad" rows="3">${esc(c.propuesta)}</textarea>`}
     <p class="nota">${t('Puedes retocarla aquí antes de aceptarla. Tiene que llevar los mismos huecos entre llaves que el original.')}</p>`,
+  diapositivas: c => `${(c.avisos || []).length ? `<p class="comprobacion">${c.avisos.map(esc).join('<br>')}</p>` : ''}
+    <div class="rotulo">${t('Diapositivas propuestas (en el formato de una presentación)')}</div>
+    <textarea id="diapos" rows="18" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.texto)}</textarea>
+    <p class="nota">${c.existe ? t('Al aceptarlas se añaden a {enlace}, en el orden de las secciones.', {enlace: `<a href="${esc(c.presentacion)}" target="_blank">${t('la presentación del capítulo')} ↗</a>`})
+                              : t('Al aceptarlas se crea la presentación del capítulo (<code>presentacion.html</code>) con ellas.')}
+      ${t('Puedes retocarlas aquí antes. «[[> #etiqueta]]» trae un bloque del capítulo; «!!!notas», lo que ve solo el ponente.')}
+      <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
   imagen: (e, x) => `<p><img src="/imagen?ruta=${encodeURIComponent(x.clave)}" alt=""></p>
     <dl>${['tipo', 'origen', 'autor', 'fuente', 'licencia', 'accion', 'nota'].filter(c => e[c]).map(c => `<dt>${ROTULOS[c] || c}</dt><dd>${esc(e[c])}</dd>`).join('')}
     ${(e.paginas || []).length ? `<dt>${t('páginas')}</dt><dd>${e.paginas.map(esc).join(', ')}</dd>` : ''}</dl>`,
@@ -172,6 +179,7 @@ function marcar(accion) {
   if (x.tipo === 'traduccion' && accion === 'revisado') {             // (la traducción, tal como esté en la tarjeta)
     orden.valor = x.contenido.plural ? {one: $('trad-one').value, other: $('trad-other').value} : $('trad').value;
   }
+  if (x.tipo === 'diapositivas' && accion === 'revisado') orden.valor = $('diapos').value;   // (también retocadas)
   api('bandeja', orden).then(r => {
     if (r.error) { alert(r.error); return; }
     hechos.unshift({tipo: x.tipo, clave: x.clave, titulo: x.titulo, accion});

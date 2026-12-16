@@ -721,7 +721,9 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
 # (la pieza «Traducciones»: los catálogos de md/idiomas/ frente a los textos del sistema)
 "idiomas/traducciones.jl",
 # (y las traducciones que propone un modelo, que se revisan en la bandeja)
-"idiomas/proponer_traducciones.jl")
+"idiomas/proponer_traducciones.jl",
+# (y las diapositivas que propone un modelo, que se revisan en la bandeja y van a la presentación del capítulo)
+"presentaciones/proponer_diapositivas.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 # (los mensajes al AUTOR —errores y avisos que llegan a la página, lo que se escribe en la consola—, en su idioma: ta y tna

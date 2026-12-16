@@ -13,7 +13,7 @@ Cada elemento: {tipo, clave, titulo, subtitulo, motivo, estado, contenido, edita
 # (una función, no una constante: los nombres, en el idioma del autor, que puede cambiarlo con el panel abierto)
 tipos_bandeja() = Dict("concepto" => ta("Conceptos propuestos"), "pregunta" => ta("Preguntas de autoevaluación"), "resumen" => ta("Resúmenes de conceptos"),
                        "pegamento" => ta("Textos de enlace"), "referencia" => ta("Referencias"), "imagen" => ta("Imágenes"),
-                       "traduccion" => ta("Traducciones propuestas"))
+                       "traduccion" => ta("Traducciones propuestas"), "diapositivas" => ta("Diapositivas propuestas"))
 
 # (el nombre de un conjunto de textos y la clave de una traducción propuesta en la bandeja: conjunto|código|texto)
 nombre_conjunto(c) = c == "lector" ? ta("lo que ve el lector") : c == "autor" ? ta("el panel y las herramientas") : ta("el Scriptorium")
@@ -97,6 +97,19 @@ function datos_bandeja()
             "contenido" => Dict("original" => x.clave, "propuesta" => x.propuesta, "plural" => x.plural, "idioma" => x.codigo),
             "editar" => "", "boton" => ta("✓ Aceptar (al catálogo)"), "quitable" => true))
     end
+    # Diapositivas que ha propuesto un modelo (herramientas/presentaciones/proponer_diapositivas.jl): se aceptan tal cual
+    # o retocadas en la propia tarjeta, y van a la presentación del capítulo
+    for x in (try ProponerDiapositivas.pendientes(RAIZ) catch; [] end)
+        enlace = "/libro/Temas/" * x.carpeta * "/index.html" * (isempty(x.ancla) ? "" : "#" * x.ancla)
+        push!(elementos, Dict("tipo" => "diapositivas", "clave" => x.carpeta * "|" * x.clave, "titulo" => x.titulo,
+            "subtitulo" => x.capitulo, "estado" => !isempty(x.avisos) ? "error" : x.desfasada ? "desfasada" : "revisar",
+            "motivo" => x.desfasada ? ta("su sección ha cambiado desde que se propusieron") : ta("propuestas por {modelo}"; modelo = x.modelo),
+            "contenido" => Dict("texto" => x.texto, "avisos" => x.avisos, "enlace" => enlace,
+                                "presentacion" => "/libro/Temas/" * x.carpeta * "/presentacion.html",
+                                "existe" => isfile(joinpath(RAIZ, "Temas", x.carpeta, "presentacion.html"))),
+            "editar" => enlace, "editar_rotulo" => ta("Ver la sección →"),
+            "boton" => ta("✓ Aceptar (a la presentación)"), "quitable" => true))
+    end
     tipos = tipos_bandeja()
     cuentas = Dict(t => count(x -> x["tipo"] == t, elementos) for t in keys(tipos))
     return Dict("elementos" => elementos, "cuentas" => cuentas, "tipos" => tipos)
@@ -106,7 +119,7 @@ end
 function marcar_bandeja(orden)
     tipo, clave, accion = String(orden["tipo"]), String(orden["clave"]), String(get(orden, "accion", "revisado"))
     accion in ("revisado", "quitar") || error(ta("acción no válida"))
-    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion")) && error(ta("eso no se puede quitar desde la bandeja"))
+    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion", "diapositivas")) && error(ta("eso no se puede quitar desde la bandeja"))
     if tipo == "concepto"
         carpeta, ancla, cual, id = split(clave, '|'; limit = 4)
         return editar_conceptos(Dict("accion" => accion == "quitar" ? "quitar" : "aceptar",
@@ -130,6 +143,10 @@ function marcar_bandeja(orden)
         conjunto, codigo, texto = clave_traduccion(clave)
         return accion == "quitar" ? ProponerTraducciones.quitar!(RAIZ, conjunto, codigo, texto) :
                                     ProponerTraducciones.aceptar!(RAIZ, conjunto, codigo, texto, get(orden, "valor", nothing))
+    elseif tipo == "diapositivas"                     # (con «valor», las diapositivas retocadas en la tarjeta)
+        carpeta, cual = split(clave, '|'; limit = 2)
+        return accion == "quitar" ? ProponerDiapositivas.quitar!(RAIZ, carpeta, cual) :
+                                    ProponerDiapositivas.aceptar!(RAIZ, carpeta, cual, get(orden, "valor", nothing))
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
@@ -155,6 +172,8 @@ function desmarcar_bandeja(tipo, clave, accion = "revisado")
         return guardar_credito(clave, Dict("revisado" => false))
     elseif tipo == "traduccion"
         return ProponerTraducciones.deshacer!(RAIZ, clave_traduccion(clave)...)
+    elseif tipo == "diapositivas"
+        return ProponerDiapositivas.deshacer!(RAIZ, split(clave, '|'; limit = 2)...)
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
