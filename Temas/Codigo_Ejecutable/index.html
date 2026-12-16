@@ -227,6 +227,46 @@ Algunos criterios para que un bloque funcione bien en todas partes:
 - sin salida escrita a mano: si el texto enseña cómo se usa una función, que sea un bloque ejecutable;
 - con un modelo de lenguaje, `ModeloGrabado("nombre")`, que graba las respuestas y las reproduce (lo cuenta [Los modelos de lenguaje](../Modelos_de_Lenguaje/index.html)).
 
+## Ejercicios que se corrigen solos
+
+Un bloque ejecutable con la palabra `ejercicio` detrás de `live` es un EJERCICIO: el lector escribe en él su solución, pulsa «✓ Comprobar» y la página le dice si está bien. Lo comprueban sus PRUEBAS, un bloque `pruebas` que va justo detrás y que no se ve en la página; detrás puede ir también una SOLUCIÓN, un bloque `solucion`, que solo se ve cuando el lector la pide (en un códice en inglés, `exercise`, `tests` y `solution`):
+
+~~~~none
+!!!ejercicio:# Suma de cuadrados
+    Completa `suma_cuadrados(n)`, que devuelve $1^2 + 2^2 + \cdots + n^2$.
+
+    ```Julia live ejercicio
+    function suma_cuadrados(n)
+        return 0  # tu código
+    end
+    ```
+
+    ```Julia pruebas
+    suma_cuadrados(1) == 1
+    suma_cuadrados(3) == 14       # 1 + 4 + 9
+    suma_cuadrados(0) == 0        # la suma vacía
+    ```
+
+    ```Julia solucion
+    suma_cuadrados(n) = sum(i^2 for i in 1:n; init = 0)
+    ```
+~~~~
+
+Cómo se ve, y cómo lo usa el lector, lo cuenta [Ejecutar el código](../Ejecutar_el_Codigo/index.html#los_ejercicios_que_se_corrigen_solos), con un ejercicio de JavaScript que se puede resolver allí mismo. Las reglas de las pruebas:
+
+- **Cada línea es una prueba** y tiene que dar `true`. Una línea que empieza con espacios, o con `end`, `)`, `]` o `}`, sigue la anterior (para una prueba de varias líneas, como un `let … end`); una línea que es solo un comentario no cuenta.
+- El **comentario del final** de una prueba es su nombre, y el lector lo ve junto a ella.
+- Si la prueba es una **comparación** (`==`; en JavaScript, `===`; en Julia, también `≈` para los decimales), cuando falla se dice qué ha dado el código del lector y qué se esperaba. En JavaScript, dos listas u objetos son iguales si tienen el mismo contenido. Una prueba que no es una comparación (`isodd(f(3))`) solo dice qué ha dado.
+- Las pruebas se ejecutan **en la sesión de la página**, después del ejercicio: ven lo que define el lector y lo de los bloques anteriores. Cada una por separado: un error en una (incluso de sintaxis) no impide las demás.
+- En Julia vale también `@test f(1) == 1`, y en Python, `assert f(1) == 1`: es la misma prueba.
+
+Las pruebas de JavaScript y Python se ejecutan en el navegador, también en la web publicada; las de Julia, en el servidor del códice (sin él, el ejercicio se ve, con una nota que dice cómo comprobarlo). Si el código del lector no las pasa, la página le ofrece una pista de un modelo de lenguaje que no le da la solución (con su modelo o, copiándola, en un chat), y tras el primer intento, la solución, si la hay.
+
+¿Y si la solución del autor no pasa sus propias pruebas? En Julia, `guardar_resultados.jl` lo comprueba cada vez que guarda los resultados de la página (en otra sesión, con la solución en el sitio del ejercicio) y avisa si no las pasa; el panel sabe que hay que volver a hacerlo cuando cambian las pruebas o la solución. Las de JavaScript y Python, en la página: pega la solución en el ejercicio y pulsa «✓ Comprobar».
+
+!!!note
+    Las pruebas y la solución van en el fuente de la página: un lector que lo mire puede verlas. Los ejercicios son para aprender, no para un examen.
+
 ## El lienzo vivo
 
 Con `lienzo(ancho, alto)`, un bloque de JavaScript pone bajo sí mismo un **lienzo vivo**: lo que dibuja en él se ve al momento, así que puede animar (con `requestAnimationFrame` o `setInterval`), atender al ratón y al teclado, y dibujar en 3D con [WebGL](https://developer.mozilla.org/es/docs/Web/API/WebGL_API). Es un `OffscreenCanvas` enlazado a un `canvas` de la página. Cada bloque tiene uno; al volver a ejecutarlo, sus animaciones anteriores se paran.

@@ -124,6 +124,41 @@ Otros problemas frecuentes:
 * **Un bloque de Python dice que no encuentra un paquete**: o no está escrito solo en Python, o no hay conexión para descargarlo la primera vez.
 * **Un bloque da otro resultado que el guardado**: quizá ejecutaste otro antes que cambió una variable que este usa (la sesión es la de la página); pulsa **↺ Reiniciar** y ejecutarlos en orden lo aclara.
 
+## Los ejercicios que se corrigen solos
+
+Algunos bloques son EJERCICIOS: llevan el botón **✓ Comprobar** y se abren ya para escribir en ellos. Escribe tu solución y pulsa **✓ Comprobar** (o `Alt+Enter` en el bloque): la página ejecuta tu código y le pasa las **pruebas** del ejercicio, y te dice cuáles pasa y, de las que no, qué da tu código y qué se esperaba. Este es uno: pulsa «✓ Comprobar» tal como está, para ver cómo se ve una prueba que falla, y después resuélvelo.
+
+!!!ejercicio:# Al revés
+    Escribe `alReves(texto)`, que devuelve el texto al revés: `alReves("hola")` da `"aloh"`.
+
+    ~~~~ JS live ejercicio
+    function alReves(texto) {
+      return texto;  // tu código
+    }
+    ~~~~
+
+    ~~~~ JS pruebas
+    alReves("hola") === "aloh"
+    alReves("") === ""                         // el texto vacío
+    alReves("ana") === "ana"                   // un palíndromo
+    alReves(alReves("códice")) === "códice"    // dos veces, el original
+    ~~~~
+
+    ~~~~ JS solucion
+    function alReves(texto) {
+      return [...texto].reverse().join("");
+    }
+    ~~~~
+
+Si no las pasa todas:
+
+* **📋 Copiar para un chat** copia el enunciado, tu código y las pruebas que fallan, con unas instrucciones para que el modelo te dé una **pista sin darte la solución**, para pegarlo en el chat que uses. Con tu modelo de lenguaje configurado en el servidor del códice, **🛟 ¿Por qué no pasa?** te da esa pista en la misma página.
+* Tras el primer intento, si el ejercicio la trae, **💡 Ver una solución** (inténtalo antes: equivocarse también enseña).
+
+Tu versión se guarda en [tu cuaderno](../Leer_un_Codice/index.html#mi_cuaderno) mientras escribes: si vuelves otro día, la encuentras como la dejaste (**↶ Original** vuelve a la del libro). Un ejercicio resuelto lleva **✓ Resuelto** en su título, y «📓 Mi cuaderno» cuenta los que has resuelto y ofrece **⬇ Mis ejercicios (Markdown)**: todos, con su estado y tu código, por ejemplo para entregarlos en un curso.
+
+Los ejercicios de JavaScript y de Python se comprueban en el navegador, también en la web publicada; los de Julia, con el servidor del códice en marcha.
+
 ## Las prácticas
 
 Si un códice trae un paquete de prácticas, este paquete puede traer, además, los ficheros de PRÁCTICAS de cada capítulo (por ejemplo, en `Julia/Practicas/`, una carpeta por capítulo), para trabajar en tu ordenador con más calma que en la página. Están pensados para **[VS Code](https://code.visualstudio.com)** con la [extensión de Julia](https://www.julia-vscode.org):

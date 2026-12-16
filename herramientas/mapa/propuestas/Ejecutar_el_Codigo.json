@@ -116,6 +116,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "los_ejercicios_que_se_corrigen_solos": {
+   "titulo": "Los ejercicios que se corrigen solos",
+   "huella": "1ca1050380c7",
+   "estado": "aceptada",
+   "fecha": "2026-12-16 01:04",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "ejecutar_el_codigo.ejercicio_autocorregible"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

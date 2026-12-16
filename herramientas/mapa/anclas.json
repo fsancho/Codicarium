@@ -154,6 +154,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Los ejercicios que se corrigen solos",
+   "ancla": "los_ejercicios_que_se_corrigen_solos"
+  },
+  {
+   "nivel": 2,
    "texto": "Las prácticas",
    "ancla": "las_pr%C3%A1cticas"
   },
@@ -327,6 +332,11 @@
    "nivel": 2,
    "texto": "Los resultados guardados",
    "ancla": "los_resultados_guardados"
+  },
+  {
+   "nivel": 2,
+   "texto": "Ejercicios que se corrigen solos",
+   "ancla": "ejercicios_que_se_corrigen_solos"
   },
   {
    "nivel": 2,

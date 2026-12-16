@@ -163,6 +163,15 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   ejecuta en una carpeta temporal: los ficheros de datos, con `joinpath(@__DIR__, …)`). Los ejemplos de USO con su
   salida escrita a mano pasan a ser bloques ejecutables (sin la salida a mano); los listados del código interno de las
   librerías, no.
+- **Ejercicios que se corrigen solos**: `~~~~ Julia live ejercicio` (el código de partida) y, JUSTO DETRÁS, sus pruebas,
+  `~~~~ Julia pruebas`, y si se quiere una solución, `~~~~ Julia solucion` (en inglés, `exercise`, `tests`,
+  `solution`; igual en Python y JavaScript). No se ven en la página. Cada línea de las pruebas es una prueba que tiene
+  que dar `true` (las que empiezan con espacios, `end`, `)`, `]` o `}` siguen la anterior; el comentario del final es
+  su nombre); mejor COMPARACIONES (`f(3) == 14`, `≈` para decimales), que al fallar dicen qué dio y qué se esperaba.
+  Las de Julia necesitan el servidor; las de Python y JavaScript, no. `guardar_resultados.jl` comprueba que la solución
+  de un ejercicio de Julia pasa sus pruebas (y avisa si no); las de Python y JavaScript, en la página. Las pruebas y la
+  solución están en el fuente de la página: no sirven para un examen. Detalles: `Julia/Servidor/src/ejercicios.jl` y
+  `md/ejercicios.js`.
 - Los bloques con un modelo de lenguaje usan `ModeloGrabado("<nombre>")` (graba y reproduce; cualquier cambio en el
   texto de un prompt obliga a regrabar con `CODICE_LLM_GRABAR=1`).
 

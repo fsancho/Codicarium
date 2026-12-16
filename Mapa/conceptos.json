@@ -1669,6 +1669,49 @@
    ]
   },
   {
+   "id": "ejecutar_el_codigo.ejercicio_autocorregible",
+   "nombre": "Ejercicio que se corrige solo",
+   "tipo": "herramienta",
+   "unidad": "ejecutar_el_codigo",
+   "descripcion": "Bloque ejecutable en el que el lector escribe su solución y pulsa «✓ Comprobar»: la página ejecuta su código y le pasa las pruebas del ejercicio, dice cuáles pasa y, de las que no, qué da y qué se esperaba; ofrece una pista sin la solución y, tras el primer intento, la solución.",
+   "alias": [
+    "ejercicio autocorregible",
+    "ejercicios que se corrigen solos",
+    "✓ Comprobar"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "ejecutar_el_codigo",
+    "seccion": "Los ejercicios que se corrigen solos",
+    "ancla": "los_ejercicios_que_se_corrigen_solos"
+   },
+   "aparece_en": [
+    {
+     "unidad": "julia_y_javascript",
+     "seccion": "Ejercicios que se corrigen solos",
+     "ancla": "ejercicios_que_se_corrigen_solos",
+     "rol": "amplía"
+    }
+   ],
+   "requisitos": [
+    {
+     "id": "ejecutar_el_codigo.bloque_ejecutable",
+     "fuerza": "necesario",
+     "por_que": "Un ejercicio es un bloque ejecutable en el que escribe el lector, con sus botones y su sesión."
+    },
+    {
+     "id": "ejecutar_el_codigo.sesion_de_la_pagina",
+     "fuerza": "recomendable",
+     "por_que": "Las pruebas se ejecutan en la sesión de la página, tras el código del lector y los bloques anteriores."
+    },
+    {
+     "id": "leer_un_codice.mi_cuaderno",
+     "fuerza": "recomendable",
+     "por_que": "La versión del lector y los ejercicios resueltos se guardan en su cuaderno, de donde se descargan."
+    }
+   ]
+  },
+  {
    "id": "ejecutar_el_codigo.practicas",
    "nombre": "Prácticas",
    "tipo": "definicion",

@@ -840,8 +840,25 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       falta» (requisitos necesarios, directos e indirectos, no dominados, en el orden del libro). De paso, los enlaces
       «En el mapa» del glosario y del repaso pasan de `#x=` (explorar, sin ficha) a `#c=` (el concepto con su ficha).
       Tutorial: «Tu avance» (Leer un códice) y una línea en el mapa.
-- [ ] 10.7 **Ejercicios que se corrigen solos**: un ejercicio de código con sus pruebas (en Julia, en el servidor; en
+- [x] 10.7 **Ejercicios que se corrigen solos**: un ejercicio de código con sus pruebas (en Julia, en el servidor; en
       JavaScript y Python, en el navegador) que dice si está bien y, con el asistente, por qué no. Para los cursos.
+      HECHO (16-12-2026): `~~~~ Julia live ejercicio` + `~~~~ Julia pruebas` (+ `~~~~ Julia solucion`), justo detrás
+      (exercise, tests, solution); markdeep-plus.js marca los dos últimos (`ejercicio-pruebas`, `ejercicio-solucion`) y
+      newsmag2.css los oculta; `Bloques.bloques_de_pagina` los ve con su ejercicio. Una prueba por línea (las que
+      empiezan con espacios, `end`, `)`, `]` o `}` siguen la anterior; el comentario del final, su nombre; vale
+      `@test`/`assert`); cada una se evalúa por separado (un error de sintaxis solo tumba la suya) y una comparación
+      (`==`, `===`, `≈`) dice qué dio y qué se esperaba (en JS, listas y objetos por su contenido). Julia:
+      `Julia/Servidor/src/ejercicios.jl` y `/api/pruebas`; JS y Python: `md/ejercicios.js` (las mismas reglas y marcas,
+      U+2063). En la página: el ejercicio se abre editable, «✓ Comprobar» (Alt+Enter), la lista de pruebas, «🛟 ¿Por qué
+      no pasa?» (`/api/pista`, instrucciones «ejercicio»: una pista sin la solución) y «📋 Copiar para un chat»
+      (`LibroAsistente.botonCopiarParaChat`), «💡 Ver una solución» tras el primer intento, «✓ Resuelto» en el título.
+      Almacén, módulo 'ejercicios' (la versión del lector, resuelto, intentos); en «Mi cuaderno», «⬇ Mis ejercicios
+      (Markdown)» (para entregarlos) y en «Mi avance», los resueltos. Del autor: `guardar_resultados.jl` comprueba que la
+      solución de un ejercicio de Julia pasa sus pruebas (avisa si no) y guarda pruebas y solución con el bloque, así
+      el panel lo da por desfasado si cambian. Tutorial: «Los ejercicios que se corrigen solos» (Ejecutar el código,
+      con uno de JS que se resuelve allí) y «Ejercicios que se corrigen solos» (El código ejecutable). PENDIENTE: que
+      cuenten en el avance y en el mapa (un ejercicio resuelto domina los conceptos de su sección); comprobar en el
+      panel las soluciones de Python y JavaScript (hoy, a mano en la página); un recuento por curso para el profesor.
 - [ ] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
       bloques `!!!`, figuras y fórmulas (reveal.js o similar), y BLOQUES EJECUTABLES en las diapositivas (Julia en
       clase). Un modelo propone las diapositivas de una sección y se revisan en la bandeja, como todo lo que propone

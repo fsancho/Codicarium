@@ -123,12 +123,15 @@ function situacion_salidas(p, huellas_cache = Dict{String, String}())
     isfile(s) || return ("sin salidas", ta("sin salidas"))
     pagina = read(p, String)
     texto = read(s, String)
+    # (de un ejercicio cuentan también sus pruebas y su solución: guardar_resultados.jl comprueba que la solución las pasa)
+    ejercicio(pruebas, solucion) = "\n\u2063" * normalizar(pruebas) * "\u2063" * normalizar(solucion)
     guardados = try
-        [normalizar(string(b["codigo"])) for b in JSON.parse(texto[findfirst('{', texto):findlast('}', texto)])["bloques"]]
+        [normalizar(string(b["codigo"])) * (haskey(b, "ejercicio") ? ejercicio(string(b["ejercicio"]["pruebas"]), string(b["ejercicio"]["solucion"])) : "")
+         for b in JSON.parse(texto[findfirst('{', texto):findlast('}', texto)])["bloques"]]
     catch
         return ("salidas ilegibles", ta("salidas ilegibles"))
     end
-    actuales = [normalizar(b.codigo) for b in bloques_de_pagina(pagina)]
+    actuales = [normalizar(b.codigo) * (b.ejercicio ? ejercicio(b.pruebas, b.solucion) : "") for b in bloques_de_pagina(pagina)]
     distintos = length(actuales) != length(guardados) ? max(length(actuales), length(guardados)) :
                 count(k -> actuales[k] != guardados[k], eachindex(actuales))
     distintos > 0 && return ("código cambiado en $distintos de $(length(actuales)) bloques",
