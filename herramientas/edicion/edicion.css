@@ -29,6 +29,8 @@ body.edicion-impresa { margin: 0; padding: 0; max-width: none; background: #fff;
     border-bottom: 1px solid var(--acento-suave); margin-bottom: .4em; }
 .contenido-impreso li.parte ol { padding-left: 1em; }
 .md .contenido-impreso li a { color: inherit !important; text-decoration: none !important; }
+.contenido-impreso li:not(.parte) > ol > li { font-size: 85%; margin: .1em 0; }
+.contenido-impreso li:not(.parte) > ol { padding-left: 2.2em; margin-bottom: .4em; color: #444; }
 .contenido-impreso .num { display: inline-block; min-width: 2.2em; color: var(--acento); font-weight: bold; }
 
 /* cada capítulo, en una página nueva */

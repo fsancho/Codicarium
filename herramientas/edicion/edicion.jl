@@ -11,7 +11,7 @@ Cómo: Chrome sin ventana (navegador.mjs, con Node) abre cada capítulo del índ
 que IMPRIMIRÍA (su estilo de impresión: sin botones ni barras, con las pestañas desplegadas y los resultados guardados
 de los bloques), con las fórmulas en SVG y los enlaces entre capítulos como enlaces internos. Con eso:
   - el PDF: una sola página con la portada, el contenido y los capítulos, con el estilo de las páginas y el de
-    edicion.css, que Chrome imprime en A4 (con el número de página y los marcadores de los títulos);
+    edicion.css, que Chrome imprime en A4 (con el número de página; los marcadores, poner_marcadores!);
   - el EPUB 3: un fichero XHTML por capítulo, con sus imágenes dentro, el estilo de epub.css y el índice navegable
     (partes, capítulos y secciones). Sus fórmulas, en SVG: se ven en cualquier lector.
 Lo que solo vive en la página (ejecutar un bloque, el asistente, el mapa, las piezas con deslizadores) no está: el PDF
@@ -29,6 +29,7 @@ using Main.Comun.Idioma: t
 import Main.Comun.Idioma
 using Dates, Base64
 import HTTP
+import Zlib_jll          # (la zlib que trae Julia, de su biblioteca estándar: para comprimir el EPUB)
 
 const FORMATOS = ("pdf", "epub")
 
@@ -176,7 +177,7 @@ function contenido_html(partes, enlace; epub = false)
             tit = (isempty(num) ? "" : "<span class=\"num\">$(esc_html(num))</span> ") * esc_html(c.titulo)
             secciones = get(c, :secciones, [])
             sub = isempty(secciones) ? "" :
-                  "<ol>" * join(["<li><a href=\"$(enlace(c.carpeta))#$(esc_html(id))\">$(esc_html(txt))</a></li>" for (id, txt) in secciones]) * "</ol>"
+                  "<ol>" * join(["<li><a href=\"$(epub ? enlace(c.carpeta) : "")#$(esc_html(id))\">$(esc_html(txt))</a></li>" for (id, txt) in secciones]) * "</ol>"
             push!(dentro, "<li><a href=\"$(enlace(c.carpeta))\">$tit</a>$sub</li>")
         end
         if isempty(p.titulo)
@@ -204,7 +205,108 @@ function secciones_de(html)
     return res
 end
 
+"Las partes con las secciones de cada capítulo (las de su texto ya extraído)."
+con_secciones(partes, caps) = map(partes) do p
+    (titulo = p.titulo, capitulos = [merge(c, (secciones = haskey(caps[c.carpeta], "html") ? secciones_de(caps[c.carpeta]["html"]) : [],))
+                                     for c in p.capitulos])
+end
+
 # ── El PDF ──
+
+"Un texto para un PDF: en UTF-16 con su marca, en hexadecimal (vale para cualquier letra)."
+texto_pdf(x) = "<FEFF" * join(string(u, base = 16, pad = 4) for u in transcode(UInt16, String(x))) * ">"
+
+"""
+    poner_marcadores!(pdf, partes)
+
+Los MARCADORES del PDF (el índice que muestran los visores al lado): partes, capítulos y sus secciones, cada uno al
+sitio de su título. Chrome solo los hace con el PDF «etiquetado», que en un códice grande pesa decenas de megas; así
+que los escribe esto, como una actualización al final del fichero (lo que permite el formato: no se toca lo que hay),
+con los destinos que Chrome ya ha puesto (los de los enlaces del contenido). Si algo no cuadra, lanza un error y el
+PDF queda como estaba.
+"""
+function poner_marcadores!(pdf, partes)
+    d = read(pdf)
+    cola = String(d[max(1, end - 4096):end])
+    m = match(r"startxref\s+(\d+)\s+%%EOF\s*$", cola)
+    m === nothing && error("no encuentro startxref")
+    xref_anterior = m.captures[1]
+    tr = match(r"trailer\s*<<(.*?)>>\s*startxref"s, cola)
+    tr === nothing && error("no encuentro el trailer")
+    tamano = parse(Int, match(r"/Size (\d+)", tr.captures[1]).captures[1])
+    raiz = parse(Int, match(r"/Root (\d+) 0 R", tr.captures[1]).captures[1])
+    info = match(r"/Info (\d+) 0 R", tr.captures[1])
+    objeto(n) = (i = findlast(Vector{UInt8}("\n$n 0 obj"), d); i === nothing && error("no encuentro el objeto $n");
+                 f = findnext(Vector{UInt8}("endobj"), d, last(i)); String(d[last(i)+1:first(f)-1]))
+    catalogo = strip(objeto(raiz))
+    occursin("/Outlines", catalogo) && return pdf
+    md = match(r"/Dests (\d+) 0 R", catalogo)
+    md === nothing && error("el PDF no tiene destinos")
+    destinos = Dict{String, String}()
+    for x in eachmatch(r"/([^\s\[\]/<>()]+)\s*(\[[^\]]*\])", objeto(parse(Int, md.captures[1])))
+        nombre = String(UInt8[c for c in replace(x.captures[1], r"#([0-9A-Fa-f]{2})" => y -> String([parse(UInt8, y[2:3]; base = 16)])) |> codeunits])
+        destinos[nombre] = x.captures[2]
+    end
+    # el árbol: (título, destino, hijos)
+    arbol = Any[]
+    for p in partes
+        caps = Any[]
+        for c in p.capitulos
+            haskey(destinos, c.carpeta) || continue
+            num = etiqueta_capitulo(c)
+            secs = Any[(txt, destinos[id], Any[]) for (id, txt) in get(c, :secciones, []) if haskey(destinos, id)]
+            push!(caps, ((isempty(num) ? "" : num * " ") * c.titulo, destinos[c.carpeta], secs))
+        end
+        isempty(caps) && continue
+        isempty(p.titulo) ? append!(arbol, caps) : push!(arbol, (p.titulo, caps[1][2], caps))
+    end
+    isempty(arbol) && error("ningún capítulo con destino")
+    # los objetos nuevos, numerados desde /Size
+    objetos = Dict{Int, String}(); siguiente = Ref(tamano)
+    nuevo() = (siguiente[] += 1; siguiente[] - 1)
+    total(hijos) = length(hijos) + sum((total(h[3]) for h in hijos); init = 0)
+    function colgar(hijos, padre, abiertos)
+        nums = [nuevo() for _ in hijos]
+        for (k, (tit, dest, sub)) in enumerate(hijos)
+            dentro = colgar(sub, nums[k], false)
+            partes_obj = ["/Title $(texto_pdf(tit))", "/Parent $padre 0 R", "/Dest $dest"]
+            k > 1 && push!(partes_obj, "/Prev $(nums[k-1]) 0 R")
+            k < length(nums) && push!(partes_obj, "/Next $(nums[k+1]) 0 R")
+            if !isempty(dentro)
+                push!(partes_obj, "/First $(dentro[1]) 0 R", "/Last $(dentro[end]) 0 R",
+                      "/Count $((abiertos ? 1 : -1) * total(sub))")      # (las partes, abiertas; los capítulos, cerrados)
+            end
+            objetos[nums[k]] = "<<" * join(partes_obj, "\n") * ">>"
+        end
+        return nums
+    end
+    raiz_marcadores = nuevo()
+    primeros = colgar(arbol, raiz_marcadores, true)
+    objetos[raiz_marcadores] = "<</Type /Outlines /First $(primeros[1]) 0 R /Last $(primeros[end]) 0 R /Count $(length(primeros))>>"
+    objetos[raiz] = replace(catalogo, r">>$" => "\n/Outlines $raiz_marcadores 0 R\n/PageMode /UseOutlines>>")
+    # la actualización: los objetos, su tabla y el trailer que apunta a la anterior
+    io = IOBuffer(); write(io, d); write(io, "\n")
+    posiciones = Dict{Int, Int}()
+    for n in sort!(collect(keys(objetos)))
+        posiciones[n] = position(io)
+        write(io, "$n 0 obj\n", objetos[n], "\nendobj\n")
+    end
+    inicio = position(io)
+    write(io, "xref\n0 1\n0000000000 65535 f \n")
+    quedan = sort!(collect(keys(posiciones)))
+    while !isempty(quedan)                                        # (en tramos de números seguidos)
+        largo = findfirst(i -> i == length(quedan) || quedan[i+1] != quedan[i] + 1, eachindex(quedan))
+        write(io, "$(quedan[1]) $largo\n")
+        for n in quedan[1:largo]
+            write(io, lpad(posiciones[n], 10, '0'), " 00000 n \n")
+        end
+        quedan = quedan[largo+1:end]
+    end
+    write(io, "trailer\n<</Size $(siguiente[])\n/Root $raiz 0 R", info === nothing ? "" : "\n/Info $(info.captures[1]) 0 R",
+          "\n/Prev $xref_anterior>>\nstartxref\n$inicio\n%%EOF\n")
+    write(pdf, take!(io))
+    return pdf
+end
 function hacer_pdf(raiz, L, partes, datos, destino; io = stdout)
     est = datos["estilos"]
     cabeza = String["<!DOCTYPE html>", "<html lang=\"$(L.idioma)\"><head><meta charset=\"utf-8\"/>",
@@ -217,8 +319,11 @@ function hacer_pdf(raiz, L, partes, datos, destino; io = stdout)
     end
     push!(cabeza, "<style>\n$(read(joinpath(@__DIR__, "edicion.css"), String))\n</style>", "</head>")
     cuerpo = ["<body class=\"md edicion-impresa\" id=\"md\"><main id=\"main\"><div id=\"content\"><article id=\"article\">",
-              portada_html(L), contenido_html(partes, c -> "#" * c)]
+              portada_html(L)]
     caps = Dict(c["carpeta"] => c for c in datos["capitulos"])
+    # (el contenido, con las secciones de cada capítulo: sus enlaces son también los destinos de los marcadores)
+    partes = con_secciones(partes, caps)
+    push!(cuerpo, contenido_html(partes, c -> "#" * c))
     for p in partes, c in p.capitulos
         x = caps[c.carpeta]
         haskey(x, "html") || continue
@@ -230,6 +335,11 @@ function hacer_pdf(raiz, L, partes, datos, destino; io = stdout)
     pie = join(filter(!isempty, [L.titulo, L.autor]), " · ")
     tmp = destino * ".tmp"
     run(pipeline(`$(node()) $(joinpath(@__DIR__, "navegador.mjs")) pdf $html $tmp $pie`; stdout = io, stderr = io))
+    try
+        poner_marcadores!(tmp, partes)
+    catch e
+        println(io, ta("  (sin marcadores: {error})"; error = sprint(showerror, e)))
+    end
     reemplazar_fichero(tmp, destino)
     rm(html; force = true)
     return destino
@@ -270,7 +380,23 @@ function bytes_imagen(src)
     return nothing
 end
 
-"Un ZIP sin comprimir (lo que pide un EPUB: «mimetype» el primero y tal cual), escrito a mano: sin paquetes."
+"""
+Los datos comprimidos con «deflate», tal como los guarda un ZIP (sin la cabecera ni la suma de zlib), o nothing si
+no se puede.
+"""
+function desinflar(datos::Vector{UInt8})
+    n = Ref{Culong}(ccall((:compressBound, Zlib_jll.libz), Culong, (Culong,), length(datos)))
+    salida = Vector{UInt8}(undef, n[])
+    r = ccall((:compress2, Zlib_jll.libz), Cint, (Ptr{UInt8}, Ref{Culong}, Ptr{UInt8}, Culong, Cint),
+              salida, n, datos, length(datos), 9)
+    (r == 0 && n[] > 6) || return nothing
+    return salida[3:n[]-4]          # (fuera los 2 bytes de la cabecera de zlib y los 4 de su suma, adler32)
+end
+
+"""
+Un ZIP (lo que es un EPUB), escrito a mano: sin paquetes. «mimetype», el primero y tal cual (lo pide el EPUB); lo
+demás, comprimido si gana algo (las imágenes ya comprimidas, como PNG o JPEG, apenas ganan: van tal cual).
+"""
 function escribir_zip(destino, entradas)
     tabla = UInt32[(c = UInt32(i); for _ in 1:8; c = (c & 1) == 1 ? 0xEDB88320 ⊻ (c >> 1) : c >> 1; end; c) for i in 0:255]
     crc(b) = ~foldl((c, x) -> tabla[((c ⊻ x) & 0xff) + 1] ⊻ (c >> 8), b; init = 0xffffffff)
@@ -281,11 +407,16 @@ function escribir_zip(destino, entradas)
     w(o, x) = write(o, htol(x))
     for (nombre, datos) in entradas
         n = Vector{UInt8}(nombre); c = crc(datos); pos = position(io)
-        w(io, 0x04034b50); w(io, UInt16(20)); w(io, UInt16(0x0800)); w(io, UInt16(0)); w(io, hora); w(io, dia)
-        w(io, c); w(io, UInt32(length(datos))); w(io, UInt32(length(datos))); w(io, UInt16(length(n))); w(io, UInt16(0))
-        write(io, n); write(io, datos)
-        w(central, 0x02014b50); w(central, UInt16(20)); w(central, UInt16(20)); w(central, UInt16(0x0800)); w(central, UInt16(0))
-        w(central, hora); w(central, dia); w(central, c); w(central, UInt32(length(datos))); w(central, UInt32(length(datos)))
+        comprimido = nombre == "mimetype" ? nothing : desinflar(datos)
+        metodo = UInt16(0); guardado = datos
+        if comprimido !== nothing && length(comprimido) < 0.95 * length(datos)
+            metodo = UInt16(8); guardado = comprimido
+        end
+        w(io, 0x04034b50); w(io, UInt16(20)); w(io, UInt16(0x0800)); w(io, metodo); w(io, hora); w(io, dia)
+        w(io, c); w(io, UInt32(length(guardado))); w(io, UInt32(length(datos))); w(io, UInt16(length(n))); w(io, UInt16(0))
+        write(io, n); write(io, guardado)
+        w(central, 0x02014b50); w(central, UInt16(20)); w(central, UInt16(20)); w(central, UInt16(0x0800)); w(central, metodo)
+        w(central, hora); w(central, dia); w(central, c); w(central, UInt32(length(guardado))); w(central, UInt32(length(datos)))
         w(central, UInt16(length(n))); w(central, UInt16(0)); w(central, UInt16(0)); w(central, UInt16(0)); w(central, UInt16(0))
         w(central, UInt32(0)); w(central, UInt32(pos)); write(central, n)
     end
@@ -329,11 +460,8 @@ function hacer_epub(raiz, L, partes, datos, destino; io = stdout)
         return imagenes[src] = nombre
     end
     # los capítulos
-    con_secciones = map(partes) do p
-        (titulo = p.titulo, capitulos = [merge(c, (secciones = haskey(caps[c.carpeta], "html") ? secciones_de(caps[c.carpeta]["html"]) : [],))
-                                         for c in p.capitulos])
-    end
-    for p in con_secciones, c in p.capitulos
+    partes = con_secciones(partes, caps)
+    for p in partes, c in p.capitulos
         x = caps[c.carpeta]
         haskey(x, "html") || continue
         html = x["html"]
@@ -360,7 +488,7 @@ function hacer_epub(raiz, L, partes, datos, destino; io = stdout)
     faltan > 0 && println(io, ta("Aviso: {n} imágenes no se han podido meter en el EPUB (se quitan)"; n = faltan))
     # portada, contenido, estilo y paquete
     push!(ficheros, "EPUB/portada.xhtml" => Vector{UInt8}(xhtml(L, L.titulo, portada_html(L); clase = "md portada")))
-    push!(ficheros, "EPUB/contenido.xhtml" => Vector{UInt8}(xhtml(L, t("Contenido"), contenido_html(con_secciones, c -> c * ".xhtml"; epub = true))))
+    push!(ficheros, "EPUB/contenido.xhtml" => Vector{UInt8}(xhtml(L, t("Contenido"), contenido_html(partes, c -> c * ".xhtml"; epub = true))))
     css = replace(read(joinpath(@__DIR__, "epub.css"), String), "#1d3a5f" => L.acento)
     push!(ficheros, "EPUB/estilo.css" => Vector{UInt8}(css))
     id = !isempty(L.doi) ? "https://doi.org/" * L.doi : !isempty(L.web) ? L.web : "urn:codice:" * L.clave

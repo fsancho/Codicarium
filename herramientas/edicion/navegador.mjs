@@ -10,7 +10,7 @@
 //       como enlaces internos («#Carpeta--ancla»); los demás, a la web del códice. Además, las hojas de estilo de todas
 //       las páginas. Salida: {estilos: {enlaces, textos}, capitulos: [{carpeta, titulo, html, error}]}.
 //   node navegador.mjs pdf <libro.html> <salida.pdf> <texto del pie>
-//       Imprime el libro entero a PDF (A4, con el número de página al pie y los marcadores de sus títulos).
+//       Imprime el libro entero a PDF (A4, con el número de página al pie; los marcadores los añade edicion.jl).
 //
 // Chrome: el de siempre, o el de la variable CHROME. Necesita conexión (markdeep y MathJax vienen de su CDN).
 import { spawn } from 'node:child_process';
@@ -93,6 +93,19 @@ const CONGELAR = async o => {
     nodo.replaceWith(m);
   }
 
+  // 2b. Las figuras de plotly (las de «live interactivo»), a una imagen: su SVG puede ocupar megas (miles de puntos) y
+  //     las de 3D son WebGL, que no se imprime
+  if (window.Plotly && Plotly.toImage) for (const gd of [...art.querySelectorAll('.js-plotly-plot')]) {
+    try {
+      const r = gd.getBoundingClientRect();
+      const ancho = Math.round(r.width || gd._fullLayout?.width || 700), alto = Math.round(r.height || gd._fullLayout?.height || 450);
+      const url = await Plotly.toImage(gd, { format: 'png', width: ancho, height: alto, scale: 2 });
+      const img = document.createElement('img'); img.src = url; img.className = 'figura-impresa';
+      img.style.width = ancho + 'px'; img.style.maxWidth = '100%';
+      gd.replaceWith(img);
+    } catch { }
+  }
+
   // 3. Lo que no se puede imprimir tal cual: los lienzos (a imagen, si tienen algo dibujado), los créditos de las
   //    imágenes (de globo a pie), el glosario y las pestañas (sus títulos, como un rótulo)
   for (const c of art.querySelectorAll('canvas')) {
@@ -129,6 +142,49 @@ const CONGELAR = async o => {
   art.querySelectorAll('button, input, select, textarea, iframe, script, noscript, style, template, .cap-nav, .avance-pie, .cap-presentaciones')
     .forEach(e => e.remove());
 
+  // 4b. Las imágenes, más ligeras (el libro entero las lleva todas): las de más de 1400 píxeles de ancho (lo que pide
+  //     una página A4 bien impresa), a ese ancho; y las que pesan, recomprimidas: en JPEG las fotos (y las que ya lo
+  //     eran), en PNG los dibujos y las que tienen transparencia. Las animaciones (GIF) se quedan en su primer
+  //     fotograma, el que saldría en el papel. Solo se cambia la que gana; las SVG, tal cual.
+  const ANCHO = 1400, PESO = 150 * 1024;
+  const leer = src => new Promise(res => {
+    const x = new XMLHttpRequest(); x.open('GET', src); x.responseType = 'blob';
+    x.onload = () => res(x.status === 0 || x.status === 200 ? x.response : null); x.onerror = () => res(null);
+    try { x.send(); } catch { res(null); }
+  });
+  const aDatos = b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = () => res(null); f.readAsDataURL(b); });
+  const imagenes = { cambiadas: 0, antes: 0, despues: 0 }, hechas = new Map();
+  for (const img of art.querySelectorAll('img[src]')) {
+    const src = img.src;
+    if (/\.svg([?#]|$)/i.test(src) || /^data:image\/svg/i.test(src)) continue;
+    if (hechas.has(src)) { const u = hechas.get(src); if (u) img.src = u; continue; }
+    hechas.set(src, null);
+    try {
+      const b = await leer(src);
+      if (!b || /svg/.test(b.type)) continue;
+      const bm = await createImageBitmap(b);
+      const k = Math.min(1, ANCHO / bm.width);
+      if (k === 1 && b.size < PESO) continue;
+      const w = Math.max(1, Math.round(bm.width * k)), h = Math.max(1, Math.round(bm.height * k));
+      const c = new OffscreenCanvas(w, h), g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high'; g.drawImage(bm, 0, 0, w, h);
+      const px = g.getImageData(0, 0, w, h).data;
+      let transparente = false;
+      for (let i = 3; i < px.length; i += 4) if (px[i] < 255) { transparente = true; break; }
+      let mejor = await c.convertToBlob({ type: 'image/png' });
+      if (!transparente) {
+        const jpg = await c.convertToBlob({ type: 'image/jpeg', quality: 0.85 });
+        if (/jpe?g/.test(b.type) || jpg.size < 0.6 * mejor.size) mejor = jpg;
+      }
+      if (mejor.size < 0.85 * b.size) {
+        const u = await aDatos(mejor);
+        if (!u) continue;
+        hechas.set(src, u); img.src = u;
+        imagenes.cambiadas++; imagenes.antes += b.size; imagenes.despues += mejor.size;
+      }
+    } catch { }
+  }
+
   // 5. Identificadores con el capítulo delante, y los enlaces: entre capítulos del libro, internos; lo demás del
   //    códice, a su web; lo que apunta al servidor del lector, sin enlace
   const pre = o.carpeta + '--';
@@ -160,7 +216,7 @@ const CONGELAR = async o => {
   art.querySelectorAll('.nota-colocada').forEach(e => e.style.removeProperty('top'));
 
   const s = new XMLSerializer();
-  const res = { titulo: document.title, html: [...art.childNodes].map(x => s.serializeToString(x)).join(''), formulas };
+  const res = { titulo: document.title, html: [...art.childNodes].map(x => s.serializeToString(x)).join(''), formulas, imagenes };
   {
     res.estilos = {
       enlaces: [...document.querySelectorAll('link[rel~=stylesheet]')].map(l => l.href),
@@ -213,7 +269,11 @@ if (modo === 'extraer') {
       delete r.estilos;
     }
     resultado.capitulos.push({ carpeta, ...r });
-    console.log(`  ${carpeta}: ${r.error ? 'ERROR ' + r.error : (r.formulas.length + ' fórmulas')}`);
+    const mb = x => (x / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    const im = r.imagenes;
+    console.log(`  ${carpeta}: ${r.error ? 'ERROR ' + r.error : (r.formulas.length + ' fórmulas' +
+      (im && im.cambiadas ? `; ${im.cambiadas} imágenes aligeradas, de ${mb(im.antes)} a ${mb(im.despues)}` : ''))}`);
+    delete r.imagenes;
   }
   // las fórmulas de todos, en SVG
   const pagina = join(perfil, 'mathjax.html');
@@ -246,7 +306,10 @@ if (modo === 'extraer') {
   await evaluar('document.fonts.ready.then(() => true)');
   const escapar = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const r = await cmd('Page.printToPDF', {
-    printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, generateDocumentOutline: true, generateTaggedPDF: true,
+    printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
+    // (sin etiquetar: en un códice grande, la estructura etiquetada son decenas de megas; los marcadores, que Chrome
+    // solo saca de ella, los pone edicion.jl)
+    generateTaggedPDF: false,
     headerTemplate: '<span></span>',
     footerTemplate: `<div style="width:100%; font: 8px Georgia, serif; color: #888; padding: 0 14mm; display: flex; justify-content: space-between">
       <span>${escapar(pie || '')}</span><span class="pageNumber"></span></div>`,

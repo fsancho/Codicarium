@@ -568,6 +568,7 @@
 "{formato}: {fuentes} son posteriores": {"one": "{formato}: {fuentes} is newer", "other": "{formato}: {fuentes} are newer"},
 "Hace falta Node (https://nodejs.org) para preparar el PDF y el EPUB: abre las páginas en Chrome.": "Node (https://nodejs.org) is needed to prepare the PDF and the EPUB: it opens the pages in Chrome.",
 "Abriendo {n} capítulos en Chrome…": "Opening {n} chapters in Chrome…",
+"  (sin marcadores: {error})": "  (no bookmarks: {error})",
 "Aviso: {n} imágenes no se han podido meter en el EPUB (se quitan)": "Warning: {n} images could not be put in the EPUB (they are left out)",
 "No hay capítulos en el índice (Temas/indice.json).": "There are no chapters in the index (Temas/indice.json).",
 "Aviso: no se han podido leer {lista}": "Warning: could not read {lista}",

@@ -924,5 +924,12 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       de página y marcadores) y un EPUB 3 (un XHTML por capítulo, imágenes dentro, índice de partes, capítulos y
       secciones; zip escrito en Julia, sin paquetes), en descargas/. Se piden con [web] edicion de libro.toml; la portada
       los ofrece en «Recursos» (md/descargas.js), la pieza «PDF y EPUB» avisa si están desfasados y publicar.jl los
-      rehace. Un capítulo suelto: «🖨 Imprimir», al pie. PENDIENTE: pasar el EPUB por epubcheck (aquí no hay Java) y
+      rehace. Un capítulo suelto: «🖨 Imprimir», al pie. ALIGERADOS (16-12-2026; los de IA pesaban 56 y 59 MB): las imágenes de
+      más de 1400 px de ancho, a ese ancho, y las que pesan, recomprimidas en el propio Chrome (JPEG las fotos, PNG lo
+      demás; solo si ganan); las figuras de plotly, a PNG (Plotly.toImage); los GIF, su primer fotograma; y el EPUB, con
+      sus ficheros comprimidos (deflate con la zlib de Julia, Zlib_jll). Y el PDF SIN ETIQUETAR (la estructura etiquetada
+      de Chrome eran 115 000 objetos sin comprimir, un tercio del de IA): los marcadores, que Chrome solo saca de ella, los
+      escribe edicion.jl (poner_marcadores!, una actualización incremental del PDF con los destinos que Chrome ya pone a
+      los enlaces); por eso el contenido impreso lleva también las secciones. Perdida: la accesibilidad del PDF
+      etiquetado (para eso, el EPUB). PENDIENTE: pasar el EPUB por epubcheck (aquí no hay Java) y
       probarlo en lectores de verdad (Apple Books, Kobo, Thorium; en los que no admitan SVG dentro del texto, las fórmulas no se verían).
