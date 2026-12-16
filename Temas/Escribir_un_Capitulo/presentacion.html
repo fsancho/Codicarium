@@ -9,7 +9,7 @@ Pulsa → para avanzar
     Esta es la vista del ponente: la diapositiva, la siguiente, estas notas y el reloj. Se abre con P (o con 🗒, abajo
     a la derecha) en otra ventana, que se lleva al portátil mientras la presentación va al proyector.
 
-## Una página más del códice
+## Una página más del códice {pasos}
 
 - Se escribe como un capítulo: markdeep y todo lo que añade el sistema.
 - Vive junto a su capítulo: `Temas/<Capítulo>/presentacion.html`.
@@ -68,6 +68,26 @@ Array.from({length: 10}, (_, i) => (i + 1) * (i + 2) / 2)
 !!!notas
     Una pieza interactiva, puesta con una línea: `:::pieza funcion f="a*sin(b*x)" a=0..2 b=1..4`. Cada rango es un
     deslizador. No hace falta el servidor: funciona también en la web publicada y en el PDF (con los valores iniciales).
+
+## Paso a paso
+
+Una línea con tres puntos separados es una pausa:
+
+~~~~none
+Lo que se ve al llegar.
+
+. . .
+
+Lo que aparece al pulsar →.
+~~~~
+
+. . .
+
+Y con `{pasos}` al final del título, cada punto de la lista aparece de uno en uno (como en la segunda diapositiva).
+
+!!!notas
+    Lo que falta por aparecer ya ocupa su sitio: la diapositiva no salta. Aquí se ve tenue; en la vista general y
+    en el PDF, todo. El punto junto al número de la barra avisa de que quedan pasos.
 
 ## Si no cabe, se encoge
 

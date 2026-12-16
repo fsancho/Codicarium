@@ -84,7 +84,9 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   tarjeta en la portada y en los cursos), escrita como él,
   con `presentacion = true` en la primera línea (antes de `tema.js`). La portada es el `#` y lo que le sigue; cada `##`,
   una diapositiva; `---` (con una línea en blanco antes), otra sin título; `!!!notas`, para la vista del ponente. Valen
-  los bloques, las citas, las fórmulas y los bloques ejecutables (sus salidas se guardan como las de un capítulo). Lo
+  los bloques, las citas, las fórmulas y los bloques ejecutables (sus salidas se guardan como las de un capítulo).
+  PASO A PASO: una línea sola `. . .` es una pausa (lo que sigue aparece al avanzar); `## Título {pasos}`, cada
+  punto de sus listas y cada bloque, de uno en uno. Lo
   que no cabe se encoge solo: no se mide nada; si ya no cabe ni así, se parte con una raya. El visor: `md/presentacion.js`.
 - **Traer, no copiar**: una línea sola `[[> #etiqueta]]` (o `[[> Otro_Capitulo#etiqueta]]`) pone el bloque `!!!`, la
   figura, la tabla o el listado con esa etiqueta del capítulo de la página (o de otro), con su número de allí; se lee

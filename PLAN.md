@@ -881,8 +881,11 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       listado con esa etiqueta, con su número del capítulo; markdeep-plus lee el fuente del capítulo al abrir la página
       (petición síncrona, antes de que markdeep la lea) y cuenta sus etiquetas como la pasada 1; las citas de lo traído
       (y las de la página a etiquetas del capítulo) enlazan a él; lo ejecutable llega sin `live`. Y la librería de PIEZAS
-      INTERACTIVAS (10.9, 16-12-2026: primeras piezas), igual en un capítulo que en una diapositiva. PENDIENTE, por
-      orden: (4) apariciones paso a paso (una lista punto a punto); (5) que un modelo proponga las diapositivas de una sección, a la bandeja.
+      INTERACTIVAS (10.9, 16-12-2026: primeras piezas), igual en un capítulo que en una diapositiva. Y las APARICIONES PASO A PASO
+      (16-12-2026): `. . .` en una línea sola, una pausa (como en pandoc), y `## Título {pasos}`, cada punto y cada
+      bloque de uno en uno; → y ← recorren los pasos antes de cambiar de diapositiva (la dirección los guarda, #/3/2,
+      y la vista del ponente los sigue); lo que falta ocupa ya su sitio, tenue para el ponente, entero en la vista
+      general y en el PDF. PENDIENTE: (5) que un modelo proponga las diapositivas de una sección, a la bandeja.
 - [ ] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
       deslizadores, un editor de grafos, un animador de algoritmos paso a paso, geometría, tablas que se ordenan)
       sobre lo que ya hay (bloques de JS, `lienzo`, `deslizador`, `julia()`), que se pongan desde el texto sin escribir
