@@ -914,8 +914,11 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       por un punto que se pulsa o se arrastra, y con `h`, Euler con ese paso. Y `geometria` (17-12-2026): puntos libres
       que se arrastran (`A=(0,0)`, con `paso` a una rejilla), puntos construidos (medio, baricentro, circuncentro,
       incentro, ortocentro, proyeccion, corte, simetrico), polígonos, segmentos, rectas y circunferencias, y medidas
-      (longitudes, ángulos con su arco, áreas, perímetros) que siguen al arrastrar; ejes a la misma escala.
-      PENDIENTE, pieza a pieza: un editor de grafos, un animador de algoritmos paso a paso, tablas que se ordenan.
+      (longitudes, ángulos con su arco, áreas, perímetros) que siguen al arrastrar; ejes a la misma escala. Y `tabla`
+      (17-12-2026): sobre la tabla de markdeep que la sigue (así se imprime igual) o con `datos="x.csv"`: se ordena por
+      cada columna (números como números, con coma o punto, unidades detrás; texto con el orden del idioma) y, si es
+      larga, se busca en ella (sin tildes), con la cuenta de filas.
+      PENDIENTE, pieza a pieza: un editor de grafos, un animador de algoritmos paso a paso.
 - [x] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
       HECHO (16-12-2026): `CITATION.cff` (formato 1.2.0, con la cita preferida como libro) lo escribe aplicar.jl
       desde libro.toml (`[cita]` apellidos, orcid y doi —sección nueva, en la página «Configuración»—; las palabras
