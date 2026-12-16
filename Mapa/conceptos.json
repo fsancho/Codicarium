@@ -2738,6 +2738,34 @@
    ]
   },
   {
+   "id": "escribir_un_capitulo.pieza_interactiva",
+   "nombre": "Pieza interactiva",
+   "tipo": "herramienta",
+   "unidad": "escribir_un_capitulo",
+   "descripcion": "Una figura con la que el lector juega, de la librería del sistema, que se pone sin programar con una línea sola (:::pieza funcion f=\"a*sin(b*x)\" a=0..2): las fórmulas van entre comillas, como en matemáticas; cada rango mín..máx es un deslizador, y un número, una constante. Hoy, funcion y sucesion; vale en un capítulo y en una diapositiva, sin servidor.",
+   "alias": [
+    "piezas interactivas"
+   ],
+   "codigo": [
+    ":::pieza funcion",
+    ":::pieza sucesion",
+    ":::widget"
+   ],
+   "definido_en": {
+    "unidad": "escribir_un_capitulo",
+    "seccion": "Piezas interactivas",
+    "ancla": "piezas_interactivas"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "id": "escribir_un_capitulo.pagina_de_capitulo",
+     "fuerza": "necesario",
+     "por_que": "Una pieza se pone con una línea del texto de una página, como cualquier otro elemento del capítulo."
+    }
+   ]
+  },
+  {
    "id": "escribir_un_capitulo.cita_bibliografica",
    "nombre": "Cita bibliográfica y lista de referencias",
    "tipo": "tecnica",

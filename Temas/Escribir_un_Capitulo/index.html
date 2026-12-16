@@ -110,6 +110,35 @@ Un simulador o una aplicación que el lector usa sin salir del capítulo va incr
 
 No se carga hasta que se pulsa el botón. Con `data-sobre-imagen`, ocupa el sitio de la imagen que lo sigue, que hace de cartel (y es lo que queda al imprimir o sin JavaScript). Si la página incrustada avisa de su alto (`parent.postMessage({alto: px}, '*')`), el marco se ajusta a ella. Hay un ejemplo en el [Muestrario](../Muestrario/index.html#figuras_y_diagramas).
 
+## Piezas interactivas
+
+Una figura con la que el lector juega (mueve un deslizador y la figura cambia) no necesita programar: es una PIEZA de la librería del sistema, que se pone con una línea sola. Esta:
+
+~~~~none
+:::pieza funcion f="a*sin(b*x)" g="a*cos(b*x)" a=0..2@1 b=1..4@1 x=-2pi..2pi y=-2.2..2.2
+~~~~
+
+dibuja esto (pasa el ratón por encima para leer sus valores):
+
+:::pieza funcion f="a*sin(b*x)" g="a*cos(b*x)" a=0..2@1 b=1..4@1 x=-2pi..2pi y=-2.2..2.2
+
+Tras el nombre de la pieza van sus datos, `nombre=valor`, separados por espacios:
+
+- **Una fórmula**, entre comillas, como se escribe en matemáticas: `+ - * / ^`, paréntesis, `2x` (el producto se puede omitir), `pi`, `e` y las funciones de siempre (`sin`, `cos`, `tan`, `exp`, `ln`, `log`, `sqrt`, `abs`…).
+- **Un rango**, `mín..máx`, es un deslizador, que empieza en el medio (o donde diga `@`: `a=0..2@1`). Los extremos pueden ser cuentas, `-2pi..2pi`. El de la variable de la pieza (`x`) es el tramo que se dibuja, y el de `y`, el alto (si no se da, el que necesitan las fórmulas).
+- **Un número** es una constante con nombre, `c=2`, que las fórmulas pueden usar.
+
+Las piezas de la librería, por ahora:
+
+| Pieza | Qué dibuja | Ejemplo |
+|---|---|---|
+| `funcion` | una o varias funciones de $x$ | `:::pieza funcion f="x^2" g="2x - 1" x=-3..3` |
+| `sucesion` | los términos de una o varias sucesiones de $n$, y su límite | `:::pieza sucesion a="(1 + 1/n)^n" n=1..40 limite=e` |
+
+:::pieza sucesion a="r^n" r=-1.1..1.1@0.8 n=0..30 y=-2..2
+
+Funcionan igual en un capítulo, dentro de un bloque `!!!` o de una pestaña (con su sangría), y en una diapositiva; no necesitan el servidor (también en la web publicada), y al imprimir queda la figura con los valores del momento. Si una fórmula tiene un error, la pieza lo dice en su sitio. La librería irá creciendo, pieza a pieza; un códice puede añadir las suyas con un script propio (`md/libro/`, en `[web] scripts` de `libro.toml`), como explica `md/piezas.js`.
+
 ## Citas y referencias
 
 Las referencias viven en el registro del códice, `Bibliografia/referencias.json` (página «Referencias» del panel), y se citan por su clave:

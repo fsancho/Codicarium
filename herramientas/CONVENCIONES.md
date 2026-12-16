@@ -95,6 +95,13 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   hasta que se pulsa el botón; con `data-sobre-imagen` ocupan el sitio de la imagen que las sigue, que hace de cartel
   (y queda sin JavaScript o al imprimir). Si la página avisa de su alto (`parent.postMessage({alto: px}, '*')`), el
   iframe se ajusta a él. Opciones y detalles: `md/incrustados.js`.
+- **Piezas interactivas** (una figura con deslizadores, sin programar): una línea sola,
+  `:::pieza funcion f="a*sin(b*x)" a=0..2 x=-2pi..2pi` (en inglés, `:::widget`). Cada fórmula, entre comillas y como
+  en matemáticas (`2x`, `x^2`, `pi`, `sin`…); cada rango `mín..máx` (o `mín..máx@inicio`), un deslizador, salvo el de
+  la variable de la pieza (el tramo) y el de `y` (el alto); un número, una constante. Hoy, `funcion` y `sucesion`
+  (`a="(1 + 1/n)^n" n=1..40 limite=e`). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
+  diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.registrar(nombre, función)` en un script
+  suyo (`md/libro/`). La librería y cómo se escribe una pieza: `md/piezas.js` y `md/piezas/`.
 - **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,
   `## Referencias` y `<div class="referencias" data-lecturas="id1,id2"></div>` (lecturas recomendadas no citadas).
 - **Escollos conocidos de markdeep 2.01**: una valla `~~~~Julia ` con un espacio al final NO se reconoce; un bloque

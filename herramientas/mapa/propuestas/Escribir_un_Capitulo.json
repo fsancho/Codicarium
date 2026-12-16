@@ -157,6 +157,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "piezas_interactivas": {
+   "titulo": "Piezas interactivas",
+   "huella": "d9ce77a21214",
+   "estado": "aceptada",
+   "fecha": "2026-12-16 15:43",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.pieza_interactiva"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

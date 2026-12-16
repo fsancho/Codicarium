@@ -880,12 +880,23 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       `[[> #etiqueta]]` o `[[> Otro_Capitulo#etiqueta]]`, una línea sola, pone el bloque `!!!`, la figura, la tabla o el
       listado con esa etiqueta, con su número del capítulo; markdeep-plus lee el fuente del capítulo al abrir la página
       (petición síncrona, antes de que markdeep la lea) y cuenta sus etiquetas como la pasada 1; las citas de lo traído
-      (y las de la página a etiquetas del capítulo) enlazan a él; lo ejecutable llega sin `live`. PENDIENTE, por orden: (3) la
-      librería de PIEZAS INTERACTIVAS (10.9), que valen igual en un capítulo que en una diapositiva; (4) apariciones
-      paso a paso (una lista punto a punto); (5) que un modelo proponga las diapositivas de una sección, a la bandeja.
+      (y las de la página a etiquetas del capítulo) enlazan a él; lo ejecutable llega sin `live`. Y la librería de PIEZAS
+      INTERACTIVAS (10.9, 16-12-2026: primeras piezas), igual en un capítulo que en una diapositiva. PENDIENTE, por
+      orden: (4) apariciones paso a paso (una lista punto a punto); (5) que un modelo proponga las diapositivas de una sección, a la bandeja.
 - [ ] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
       deslizadores, un editor de grafos, un animador de algoritmos paso a paso, geometría, tablas que se ordenan)
       sobre lo que ya hay (bloques de JS, `lienzo`, `deslizador`, `julia()`), que se pongan desde el texto sin escribir
       código (p. ej. `:::widget funcion f="sin(a*x)" a=1..5`). Puede crecer pieza a pieza.
+      HECHO (16-12-2026), la LIBRERÍA y sus dos primeras piezas: una línea sola, `:::pieza nombre k=v …` (en inglés,
+      `:::widget`), que markdeep-plus cambia por un `<div class="pieza">` con los datos en base64 (markdeep no toca sus
+      fórmulas) y `md/piezas.js` monta tras dibujar: lee los datos (fórmulas entre comillas; rangos `mín..máx[@inicio]`,
+      deslizadores; números, constantes), traduce las fórmulas con un lector propio (solo números, variables y una lista
+      de funciones: nada de texto libre evaluado; `2x`, `x^2`, `pi`), y da a cada pieza unos ejes con su lienzo (la
+      lectura bajo el ratón, también escalado en una diapositiva), los deslizadores y una leyenda. Cada pieza se descarga
+      solo si la página la usa (`md/piezas/<nombre>.js`); un códice registra las suyas (`libroPiezas.registrar`). Las
+      dos primeras: `funcion` (una o varias funciones de x; cortes en las asíntotas; el alto, solo o fijo) y `sucesion`
+      (sus términos y la recta del límite). Tutorial: «Piezas interactivas» (Escribir un capítulo) y una diapositiva.
+      PENDIENTE, pieza a pieza: un editor de grafos, un animador de algoritmos paso a paso, geometría (puntos que se
+      arrastran), tablas que se ordenan, una curva paramétrica, la recta tangente, un campo de pendientes.
 - [ ] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
 - [ ] 10.11 **PDF o EPUB** de un capítulo o del códice entero (imprimir, lector de libros electrónicos).
