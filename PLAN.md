@@ -910,8 +910,10 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       gráfica), con la pendiente en la leyenda (la derivada con números; donde los dos lados no coinciden, «no es
       derivable»), y con `h`, la secante por a y a + h. Y `parametrica` (16-12-2026; también `:::pieza polar`): una
       curva (x(t), y(t)) o r(t), con los ejes a la misma escala, que se recorre con el deslizador de t o «▶ Recorrer».
+      Y `pendientes` (16-12-2026): el campo de pendientes de y′ = f(x, y), la solución (Runge-Kutta 4, a los dos lados)
+      por un punto que se pulsa o se arrastra, y con `h`, Euler con ese paso.
       PENDIENTE, pieza a pieza: un editor de grafos, un animador de algoritmos paso a paso, geometría (puntos que se
-      arrastran), tablas que se ordenan, un campo de pendientes.
+      arrastran), tablas que se ordenan.
 - [x] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
       HECHO (16-12-2026): `CITATION.cff` (formato 1.2.0, con la cita preferida como libro) lo escribe aplicar.jl
       desde libro.toml (`[cita]` apellidos, orcid y doi —sección nueva, en la página «Configuración»—; las palabras
