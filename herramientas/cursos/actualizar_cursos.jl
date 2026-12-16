@@ -149,6 +149,29 @@ function comprobar_sin(cur, f, vistas, mapa, secciones, errores, avisos)
 end
 
 """
+    presentaciones(raiz, pagina) -> Vector
+
+Las PRESENTACIONES de un capítulo (PLAN.md §10.8): las páginas de su carpeta que se llaman `presentacion.html` o
+`presentacion-<algo>.html` y se declaran presentación en su primera línea (`presentacion = …`), cada una con su página
+y su título (su `#`): primero `presentacion.html` y luego las demás, por su nombre. Van en el manifiesto con su capítulo, que las enlaza (md/cursos.js).
+"""
+function presentaciones(raiz, pagina)
+    carpeta = joinpath(raiz, "Temas", dirname(pagina))
+    isdir(carpeta) || return Any[]
+    lista = Any[]
+    for f in sort(readdir(carpeta); by = f -> f == "presentacion.html" ? "" : f)
+        occursin(r"^presentacion(-[^/\\]+)?\.html$", f) || continue
+        texto = replace(read(joinpath(carpeta, f), String), "\r\n" => "\n")
+        primera = first(split(texto, '\n'; limit = 2))
+        occursin(r"\bpresentacion\s*=", primera) || continue
+        m = match(r"(?m)^#[ \t]+(.+?)[ \t]*$", texto)
+        push!(lista, objeto("pagina" => "Temas/" * dirname(pagina) * "/" * f,
+                            "titulo" => m === nothing ? f : String(m[1])))
+    end
+    return lista
+end
+
+"""
     actualizar(raiz = RAIZ_SISTEMA; io = stdout) -> Vector{String}
 
 Escribe libro.json, la copia .js de cada curso y el registro de cursos; cuenta lo hecho en `io` y devuelve los errores.
@@ -166,8 +189,11 @@ function actualizar(raiz = RAIZ_SISTEMA; io = stdout)
         descripciones[m[1]] = desescapar_html(m[2])
     end
     desc(pagina) = get(descripciones, pagina, get(descripciones, replace(pagina, "/index.html" => "/"), ""))
-    unidades = [objeto("id" => u["id"], "titulo" => u["titulo"], "bloque" => u["bloque"], "numero" => u["numero"],
-                       "pagina" => "Temas/" * u["pagina"], "descripcion" => desc(u["pagina"])) for u in mapa["unidades"]]
+    unidad(u) = (p = presentaciones(raiz, u["pagina"]);
+                 objeto("id" => u["id"], "titulo" => u["titulo"], "bloque" => u["bloque"], "numero" => u["numero"],
+                        "pagina" => "Temas/" * u["pagina"], "descripcion" => desc(u["pagina"]),
+                        (isempty(p) ? () : ("presentaciones" => p,))...))
+    unidades = [unidad(u) for u in mapa["unidades"]]
     subtitulo = texto_python(d("libro", "subtitulo"))
     libro = objeto(
         "titulo" => titulo,

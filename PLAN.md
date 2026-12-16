@@ -872,8 +872,11 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       ventana, sincronizada con BroadcastChannel, con notas y reloj), la diapositiva en la dirección (#/3) y la
       impresión a PDF (una por hoja). `tema.js` no carga en ella las herramientas del lector. Tutorial: «Presentaciones»
       (Escribir un capítulo) y su presentación. De paso, markdeep-plus añade una línea en blanco al final de cada
-      página (markdeep hacía flotar la imagen que acaba una página). PENDIENTE, por orden: (1) que el capítulo enlace
-      su presentación (y la portada o el índice, las que hay); (2) traer trozos del libro sin copiarlos (una
+      página (markdeep hacía flotar la imagen que acaba una página). HECHO también (16-12-2026): el capítulo enlaza
+      sus presentaciones bajo su título (`presentacion.html` o `presentacion-<algo>.html` en su carpeta, con
+      `presentacion =` en la primera línea: actualizar_cursos.jl las apunta en libro.json con su título; el panel lo
+      rehace cuando cambian) y la presentación vuelve a él (↩). PENDIENTE, por orden: (1) que la portada o el índice
+      muestren las que hay (y la página de un curso, las de sus capítulos); (2) traer trozos del libro sin copiarlos (una
       definición, una figura, un bloque por su etiqueta: si cambia el capítulo, cambia la diapositiva); (3) la
       librería de PIEZAS INTERACTIVAS (10.9), que valen igual en un capítulo que en una diapositiva; (4) apariciones
       paso a paso (una lista punto a punto); (5) que un modelo proponga las diapositivas de una sección, a la bandeja.

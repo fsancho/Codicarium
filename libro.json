@@ -72,7 +72,13 @@
    "bloque": "parte_ii_par",
    "numero": "4",
    "pagina": "Temas/Escribir_un_Capitulo/index.html",
-   "descripcion": "Markdeep y lo que añade el sistema: bloques numerados, notas, pestañas, páginas incrustadas, citas, figuras y escollos"
+   "descripcion": "Markdeep y lo que añade el sistema: bloques numerados, notas, pestañas, páginas incrustadas, citas, figuras y escollos",
+   "presentaciones": [
+    {
+     "pagina": "Temas/Escribir_un_Capitulo/presentacion.html",
+     "titulo": "Las presentaciones de un códice"
+    }
+   ]
   },
   {
    "id": "julia_y_javascript",

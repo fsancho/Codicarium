@@ -425,7 +425,8 @@
       "destino": "libro.json",
       "fuentes": [
        "Mapa/conceptos.json",
-       "index.html"
+       "index.html",
+       "Temas/*/presentacion*.html"
       ],
       "tarea": "cursos"
      }
