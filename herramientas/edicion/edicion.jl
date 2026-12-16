@@ -76,8 +76,8 @@ function situacion(raiz)
             fecha = Dates.format(unix2datetime(mtime(x)), "dd-mm-yyyy")
             post = [relpath(s, raiz) for s in fuentes if mtime(s) > mtime(x)]
             isempty(post) && continue
-            fuentes = replace(join(first(post, 2), ", "), '\\' => '/') * (length(post) > 2 ? " (+$(length(post) - 2))" : "")
-            texto = tna(length(post), "{formato}: {fuentes} es posterior", "{formato}: {fuentes} son posteriores"; formato = uppercase(f), fuentes)
+            cuales = replace(join(first(post, 2), ", "), '\\' => '/') * (length(post) > 2 ? " (+$(length(post) - 2))" : "")
+            texto = tna(length(post), "{formato}: {fuentes} es posterior", "{formato}: {fuentes} son posteriores"; formato = uppercase(f), fuentes = cuales)
             push!(avisos, texto)
         end
     end

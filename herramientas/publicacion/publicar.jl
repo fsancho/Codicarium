@@ -24,6 +24,9 @@ rehacerlo o si, por lo que sea, se fuera a publicar un llm.toml. El zip lo hace 
 como empaquetar.jl. Desde el panel: `Publicar.publicar(raiz; zip)`.
 =#
 isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", "Comun.jl"))
+# (el PDF y el EPUB del códice: se cargan AQUÍ, antes que este módulo, no al publicar —Julia no deja llamar a lo que se
+#  carga dentro de una función en marcha—)
+isdefined(Main, :Edicion) || Base.include(Main, joinpath(@__DIR__, "..", "edicion", "edicion.jl"))
 
 module Publicar
 
@@ -110,7 +113,6 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     # 2b. El PDF y el EPUB del códice entero (descargas/, herramientas/edicion/edicion.jl), si libro.toml los pide: si
     #     faltan o alguna página es más reciente, se rehacen. Necesitan Node y Chrome: si no se puede, se avisa y se
     #     publica sin ellos (la web no depende de ellos). Los que ya no se piden no se publican.
-    isdefined(Main, :Edicion) || Base.include(Main, joinpath(@__DIR__, "..", "edicion", "edicion.jl"))
     ed = Main.Edicion.situacion(raiz)
     if !isempty(ed["avisos"])
         println(io, ta("Rehaciendo el PDF y el EPUB del códice ({motivo})…"; motivo = join(ed["avisos"], "; ")))
