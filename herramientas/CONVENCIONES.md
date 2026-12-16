@@ -110,8 +110,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - **Piezas interactivas** (una figura con deslizadores, sin programar): una línea sola,
   `:::pieza funcion f="a*sin(b*x)" a=0..2 x=-2pi..2pi` (en inglés, `:::widget`). Cada fórmula, entre comillas y como
   en matemáticas (`2x`, `x^2`, `pi`, `sin`…); cada rango `mín..máx` (o `mín..máx@inicio`), un deslizador, salvo el de
-  la variable de la pieza (el tramo) y el de `y` (el alto); un número, una constante. Hoy, `funcion` y `sucesion`
-  (`a="(1 + 1/n)^n" n=1..40 limite=e`). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
+  la variable de la pieza (el tramo) y el de `y` (el alto); un número, una constante. Hoy, `funcion`, `sucesion`
+  (`a="(1 + 1/n)^n" n=1..40 limite=e`) y `tangente` (`f="x^3 - 3x" a=-2..2 h=0.01..2`: la tangente en `a` y la secante). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
   diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.registrar(nombre, función)` en un script
   suyo (`md/libro/`). La librería y cómo se escribe una pieza: `md/piezas.js` y `md/piezas/`.
 - **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,

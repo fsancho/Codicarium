@@ -134,8 +134,13 @@ Las piezas de la librería, por ahora:
 |---|---|---|
 | `funcion` | una o varias funciones de $x$ | `:::pieza funcion f="x^2" g="2x - 1" x=-3..3` |
 | `sucesion` | los términos de una o varias sucesiones de $n$, y su límite | `:::pieza sucesion a="(1 + 1/n)^n" n=1..40 limite=e` |
+| `tangente` | una función y su recta tangente en un punto `a`, que se mueve (también arrastrándolo); con `h`, la secante por $a$ y $a + h$ | `:::pieza tangente f="x^3 - 3x" x=-3..3 a=-2..2@1 h=0.01..2` |
 
 :::pieza sucesion a="r^n" r=-1.1..1.1@0.8 n=0..30 y=-2..2
+
+La de la tangente, con su secante: al acercar $h$ a 0, la secante se vuelve la tangente, y su pendiente, la derivada (arrastra el punto sobre la curva para cambiar $a$):
+
+:::pieza tangente f="x^3 - 3x" x=-3..3 y=-4..4 a=-2.5..2.5@1.5 h=0.01..2@1.2
 
 Funcionan igual en un capítulo, dentro de un bloque `!!!` o de una pestaña (con su sangría), y en una diapositiva; no necesitan el servidor (también en la web publicada), y al imprimir queda la figura con los valores del momento. Si una fórmula tiene un error, la pieza lo dice en su sitio. La librería irá creciendo, pieza a pieza; un códice puede añadir las suyas con un script propio (`md/libro/`, en `[web] scripts` de `libro.toml`), como explica `md/piezas.js`.
 

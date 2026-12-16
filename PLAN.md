@@ -906,8 +906,11 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       solo si la página la usa (`md/piezas/<nombre>.js`); un códice registra las suyas (`libroPiezas.registrar`). Las
       dos primeras: `funcion` (una o varias funciones de x; cortes en las asíntotas; el alto, solo o fijo) y `sucesion`
       (sus términos y la recta del límite). Tutorial: «Piezas interactivas» (Escribir un capítulo) y una diapositiva.
+      Y `tangente` (16-12-2026): una función y su recta tangente en `a` (deslizador o arrastrando el punto sobre la
+      gráfica), con la pendiente en la leyenda (la derivada con números; donde los dos lados no coinciden, «no es
+      derivable»), y con `h`, la secante por a y a + h.
       PENDIENTE, pieza a pieza: un editor de grafos, un animador de algoritmos paso a paso, geometría (puntos que se
-      arrastran), tablas que se ordenan, una curva paramétrica, la recta tangente, un campo de pendientes.
+      arrastran), tablas que se ordenan, una curva paramétrica, un campo de pendientes.
 - [x] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
       HECHO (16-12-2026): `CITATION.cff` (formato 1.2.0, con la cita preferida como libro) lo escribe aplicar.jl
       desde libro.toml (`[cita]` apellidos, orcid y doi —sección nueva, en la página «Configuración»—; las palabras
