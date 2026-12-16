@@ -86,6 +86,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   una diapositiva; `---` (con una línea en blanco antes), otra sin título; `!!!notas`, para la vista del ponente. Valen
   los bloques, las citas, las fórmulas y los bloques ejecutables (sus salidas se guardan como las de un capítulo). Lo
   que no cabe se encoge solo: no se mide nada; si ya no cabe ni así, se parte con una raya. El visor: `md/presentacion.js`.
+- **Traer, no copiar**: una línea sola `[[> #etiqueta]]` (o `[[> Otro_Capitulo#etiqueta]]`) pone el bloque `!!!`, la
+  figura, la tabla o el listado con esa etiqueta del capítulo de la página (o de otro), con su número de allí; se lee
+  al abrir la página (markdeep-plus, pasada T), así que sigue al capítulo. Sobre todo en las presentaciones, pero vale
+  en cualquier página. Lo traído llega sin `live` (sus resultados guardados irían descolocados).
 - **Páginas incrustadas** (un simulador, una aplicación que el lector usa sin salir del capítulo):
   `<div class="incrustado" data-src="ruta.html" data-boton="…" data-sobre-imagen></div>`, en UNA línea. No se cargan
   hasta que se pulsa el botón; con `data-sobre-imagen` ocupan el sitio de la imagen que las sigue, que hace de cartel

@@ -876,8 +876,11 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       sus presentaciones bajo su título (`presentacion.html` o `presentacion-<algo>.html` en su carpeta, con
       `presentacion =` en la primera línea: actualizar_cursos.jl las apunta en libro.json con su título; el panel lo
       rehace cuando cambian) y la presentación vuelve a él (↩). Y en la portada y en la página de un curso, la
-      tarjeta del capítulo lleva «▶ Presentación» (md/cursos.js, con el mismo manifiesto). PENDIENTE, por orden: (2) traer trozos del libro sin copiarlos (una
-      definición, una figura, un bloque por su etiqueta: si cambia el capítulo, cambia la diapositiva); (3) la
+      tarjeta del capítulo lleva «▶ Presentación» (md/cursos.js, con el mismo manifiesto). Y TRAER trozos del libro sin copiarlos (16-12-2026):
+      `[[> #etiqueta]]` o `[[> Otro_Capitulo#etiqueta]]`, una línea sola, pone el bloque `!!!`, la figura, la tabla o el
+      listado con esa etiqueta, con su número del capítulo; markdeep-plus lee el fuente del capítulo al abrir la página
+      (petición síncrona, antes de que markdeep la lea) y cuenta sus etiquetas como la pasada 1; las citas de lo traído
+      (y las de la página a etiquetas del capítulo) enlazan a él; lo ejecutable llega sin `live`. PENDIENTE, por orden: (3) la
       librería de PIEZAS INTERACTIVAS (10.9), que valen igual en un capítulo que en una diapositiva; (4) apariciones
       paso a paso (una lista punto a punto); (5) que un modelo proponga las diapositivas de una sección, a la bandeja.
 - [ ] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
