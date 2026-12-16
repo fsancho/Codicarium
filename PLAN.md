@@ -864,6 +864,19 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       bloques `!!!`, figuras y fórmulas (reveal.js o similar), y BLOQUES EJECUTABLES en las diapositivas (Julia en
       clase). Un modelo propone las diapositivas de una sección y se revisan en la bandeja, como todo lo que propone
       un modelo. El proyecto más grande de la lista: varias sesiones.
+      HECHO (16-12-2026), el FORMATO Y EL VISOR, sin reveal.js (la idea de markdeep-slides, sobre markdeep 2): una
+      presentación es una página del códice escrita como un capítulo (`presentacion = true` en la primera línea;
+      `Temas/<Capítulo>/presentacion.html`); `md/presentacion.js` la parte en diapositivas (portada = `#`; una por
+      `##`; `---`, otra sin título; `!!!notas`, del ponente) en un lienzo de 800 × 450 escalado a la ventana (el estilo
+      del códice, en proporción), encoge lo que no cabe, y tiene teclado, vista general, vista del ponente (otra
+      ventana, sincronizada con BroadcastChannel, con notas y reloj), la diapositiva en la dirección (#/3) y la
+      impresión a PDF (una por hoja). `tema.js` no carga en ella las herramientas del lector. Tutorial: «Presentaciones»
+      (Escribir un capítulo) y su presentación. De paso, markdeep-plus añade una línea en blanco al final de cada
+      página (markdeep hacía flotar la imagen que acaba una página). PENDIENTE, por orden: (1) que el capítulo enlace
+      su presentación (y la portada o el índice, las que hay); (2) traer trozos del libro sin copiarlos (una
+      definición, una figura, un bloque por su etiqueta: si cambia el capítulo, cambia la diapositiva); (3) la
+      librería de PIEZAS INTERACTIVAS (10.9), que valen igual en un capítulo que en una diapositiva; (4) apariciones
+      paso a paso (una lista punto a punto); (5) que un modelo proponga las diapositivas de una sección, a la bandeja.
 - [ ] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
       deslizadores, un editor de grafos, un animador de algoritmos paso a paso, geometría, tablas que se ordenan)
       sobre lo que ya hay (bloques de JS, `lienzo`, `deslizador`, `julia()`), que se pongan desde el texto sin escribir

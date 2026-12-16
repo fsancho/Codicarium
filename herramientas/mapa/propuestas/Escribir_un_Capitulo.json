@@ -145,6 +145,18 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "presentaciones": {
+   "titulo": "Presentaciones",
+   "huella": "086d8654adbd",
+   "estado": "aceptada",
+   "fecha": "2026-12-16 09:21",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "escribir_un_capitulo.presentacion"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

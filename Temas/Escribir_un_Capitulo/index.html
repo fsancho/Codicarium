@@ -141,6 +141,37 @@ Un diagrama sencillo se dibuja con caracteres, en un bloque con la palabra `diag
 +----------+     +--------------+     +----------+
 ```
 
+## Presentaciones
+
+Una presentación para clase (o para una charla) se escribe como un capítulo, no con otro programa: es una página más del códice, junto a su capítulo (`Temas/<Capítulo>/presentacion.html`), con sus imágenes, sus librerías y su estilo. Todo lo que vale en un capítulo vale en ella: los bloques `!!!` y sus citas, las fórmulas, las figuras, las tablas y los bloques ejecutables, que se ejecutan en clase.
+
+Su primera línea es la de un capítulo con una cosa más, `presentacion = true`:
+
+~~~~none
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'}; presentacion = true;</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Título de la presentación
+
+Subtítulo, autor, fecha
+
+## La primera diapositiva
+
+- Un punto
+- Otro punto
+
+!!!notas
+    Lo que solo ve el ponente.
+
+---
+
+Una diapositiva sin título, tras una raya.
+~~~~
+
+El título (`#`) y lo que le sigue son la portada; cada sección (`##`), una diapositiva con su título; una raya (`---`, con una línea en blanco antes) empieza otra sin título, y las subsecciones (`###`) se quedan dentro de la suya. El bloque `!!!notas` no se ve en la diapositiva: es para la vista del ponente. No hay que medir nada: si lo que lleva una diapositiva no cabe, se encoge lo justo (y, más allá de un límite, se desplaza por dentro: entonces conviene partirla en dos). Con `presentacion = {proporcion: '4:3'}`, para un proyector antiguo; si no, 16:9.
+
+Para presentarla: → o espacio, la siguiente; ←, la anterior; F, pantalla completa; O, todas en miniatura; y P abre la **vista del ponente** en otra ventana (la diapositiva, la siguiente, las notas y un reloj), que se mueve junto con la presentación. Para un PDF, se imprime («Guardar como PDF»): una diapositiva por hoja, sin las notas. Los bloques de Julia guardan su resultado, como los de un capítulo, para verla sin el servidor.
+
+Este capítulo tiene la suya, que lo cuenta con diapositivas: [Las presentaciones de un códice](presentacion.html).
+
 ## Normas del texto
 
 * **Los capítulos, por su nombre**, con su enlace; nunca por su número, que cambia al reordenar el índice.

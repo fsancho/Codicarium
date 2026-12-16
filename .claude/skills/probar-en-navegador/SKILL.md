@@ -86,6 +86,16 @@ Lo que conviene saber del DOM:
 - `navigator.clipboard` falla sin ventana: se prueba el camino alternativo (el texto a la vista para Ctrl+C).
 - Para ver el prompt que recibe el modelo: los `eco_N.txt` del modelo falso.
 
+Para ver cómo se IMPRIME una página (a PDF; p. ej. una presentación, una diapositiva por hoja), Chrome sin ventana
+directamente, con tiempo para que markdeep y MathJax terminen; el PDF se mira con Read:
+
+```bash
+"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --user-data-dir=<scratch>/perfilpdf \
+  --virtual-time-budget=10000 --no-pdf-header-footer --print-to-pdf=<scratch>/x.pdf "http://127.0.0.1:8118/…"
+```
+
+(Las fórmulas pueden salir con otra letra en ese PDF: es de la impresión sin ventana, no de la página.)
+
 ## 3. Parar y limpiar
 
 Parar los servidores arrancados (por su PID, `kill` o `Stop-Process -Id`) y comprobar que los puertos 8117 y 18778

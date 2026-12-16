@@ -2896,6 +2896,40 @@
    ]
   },
   {
+   "id": "escribir_un_capitulo.presentacion",
+   "nombre": "Presentación de un códice",
+   "tipo": "herramienta",
+   "unidad": "escribir_un_capitulo",
+   "descripcion": "Una página del códice escrita como un capítulo (presentacion = true en su primera línea, junto a su capítulo) que se ve como diapositivas: la portada es el título, cada sección (##) una diapositiva, una raya empieza otra; !!!notas es para la vista del ponente; lo que no cabe se encoge solo, y se imprime una diapositiva por hoja.",
+   "alias": [
+    "diapositivas",
+    "vista del ponente"
+   ],
+   "codigo": [
+    "presentacion = true",
+    "Temas/<Capítulo>/presentacion.html",
+    "!!!notas"
+   ],
+   "definido_en": {
+    "unidad": "escribir_un_capitulo",
+    "seccion": "Presentaciones",
+    "ancla": "presentaciones"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "id": "escribir_un_capitulo.pagina_de_capitulo",
+     "fuerza": "necesario",
+     "por_que": "Una presentación es una página como la de un capítulo, con la misma primera línea y una opción más."
+    },
+    {
+     "id": "escribir_un_capitulo.valla_live",
+     "fuerza": "recomendable",
+     "por_que": "Sus bloques ejecutables son los de un capítulo, y se ejecutan en clase."
+    }
+   ]
+  },
+  {
    "id": "escribir_un_capitulo.dependencias_hacia_delante",
    "nombre": "Dependencias hacia delante",
    "tipo": "idea",

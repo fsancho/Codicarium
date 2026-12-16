@@ -372,6 +372,13 @@
    "huella": "ae6a0cf6164e"
   },
   {
+   "ancla": "presentaciones",
+   "titulo": "Presentaciones",
+   "nivel": 2,
+   "cuerpo": "Una presentación para clase (o para una charla) se escribe como un capítulo, no con otro programa: es una página más del códice, junto a su capítulo (`Temas/<Capítulo>/presentacion.html`), con sus imágenes, sus librerías y su estilo. Todo lo que vale en un capítulo vale en ella: los bloques `!!!` y sus citas, las fórmulas, las figuras, las tablas y los bloques ejecutables, que se ejecutan en clase.\n\nSu primera línea es la de un capítulo con una cosa más, `presentacion = true`:\n\n~~~~none\n<meta charset=\"utf-8\" lang=\"es\"><script>libroLive = {folder: 'Julia/Librerias'}; presentacion = true;</script><script src=\"../../md/tema.js\" markdeep=\"2\"></script><plaintext>\n# Título de la presentación\n\nSubtítulo, autor, fecha\n\n## La primera diapositiva\n\n- Un punto\n- Otro punto\n\n!!!notas\n    Lo que solo ve el ponente.\n\n---\n\nUna diapositiva sin título, tras una raya.\n~~~~\n\nEl título (`#`) y lo que le sigue son la portada; cada sección (`##`), una diapositiva con su título; una raya (`---`, con una línea en blanco antes) empieza otra sin título, y las subsecciones (`###`) se quedan dentro de la suya. El bloque `!!!notas` no se ve en la diapositiva: es para la vista del ponente. No hay que medir nada: si lo que lleva una diapositiva no cabe, se encoge lo justo (y, más allá de un límite, se desplaza por dentro: entonces conviene partirla en dos). Con `presentacion = {proporcion: '4:3'}`, para un proyector antiguo; si no, 16:9.\n\nPara presentarla: → o espacio, la siguiente; ←, la anterior; F, pantalla completa; O, todas en miniatura; y P abre la **vista del ponente** en otra ventana (la diapositiva, la siguiente, las notas y un reloj), que se mueve junto con la presentación. Para un PDF, se imprime («Guardar como PDF»): una diapositiva por hoja, sin las notas. Los bloques de Julia guardan su resultado, como los de un capítulo, para verla sin el servidor.\n\nEste capítulo tiene la suya, que lo cuenta con diapositivas: [Las presentaciones de un códice](presentacion.html).",
+   "huella": "086d8654adbd"
+  },
+  {
    "ancla": "normas_del_texto",
    "titulo": "Normas del texto",
    "nivel": 2,

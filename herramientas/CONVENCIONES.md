@@ -79,6 +79,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   elegir una pestaña elige la del mismo título en los demás bloques sincronizados de la página, y el navegador lo
   recuerda en las demás páginas (p. ej. `:::tab:Python` y `:::tab:Julia` para mostrar un mismo fragmento en dos
   lenguajes: el lector elige el suyo una vez). No se sincronizan pestañas de títulos genéricos («Ejemplo 1»…).
+- **Presentaciones**: una página más, junto a su capítulo (`Temas/<Capítulo>/presentacion.html`), escrita como él,
+  con `presentacion = true` en la primera línea (antes de `tema.js`). La portada es el `#` y lo que le sigue; cada `##`,
+  una diapositiva; `---` (con una línea en blanco antes), otra sin título; `!!!notas`, para la vista del ponente. Valen
+  los bloques, las citas, las fórmulas y los bloques ejecutables (sus salidas se guardan como las de un capítulo). Lo
+  que no cabe se encoge solo: no se mide nada; si ya no cabe ni así, se parte con una raya. El visor: `md/presentacion.js`.
 - **Páginas incrustadas** (un simulador, una aplicación que el lector usa sin salir del capítulo):
   `<div class="incrustado" data-src="ruta.html" data-boton="…" data-sobre-imagen></div>`, en UNA línea. No se cargan
   hasta que se pulsa el botón; con `data-sobre-imagen` ocupan el sitio de la imagen que las sigue, que hace de cartel
