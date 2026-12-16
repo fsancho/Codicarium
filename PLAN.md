@@ -856,8 +856,9 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       (Markdown)» (para entregarlos) y en «Mi avance», los resueltos. Del autor: `guardar_resultados.jl` comprueba que la
       solución de un ejercicio de Julia pasa sus pruebas (avisa si no) y guarda pruebas y solución con el bloque, así
       el panel lo da por desfasado si cambian. Tutorial: «Los ejercicios que se corrigen solos» (Ejecutar el código,
-      con uno de JS que se resuelve allí) y «Ejercicios que se corrigen solos» (El código ejecutable). PENDIENTE: que
-      cuenten en el avance y en el mapa (un ejercicio resuelto domina los conceptos de su sección); comprobar en el
+      con uno de JS que se resuelve allí) y «Ejercicios que se corrigen solos» (El código ejecutable). Un ejercicio resuelto
+      cuenta en el avance y en el mapa: domina los conceptos de su sección (`md/avance.js`, 16-12-2026). PENDIENTE:
+      probar la pista («🛟 ¿Por qué no pasa?») con un modelo de verdad (con el falso, el mensaje es el correcto); comprobar en el
       panel las soluciones de Python y JavaScript (hoy, a mano en la página); un recuento por curso para el profesor.
 - [ ] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
       bloques `!!!`, figuras y fórmulas (reveal.js o similar), y BLOQUES EJECUTABLES en las diapositivas (Julia en
