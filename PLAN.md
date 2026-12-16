@@ -875,8 +875,8 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       página (markdeep hacía flotar la imagen que acaba una página). HECHO también (16-12-2026): el capítulo enlaza
       sus presentaciones bajo su título (`presentacion.html` o `presentacion-<algo>.html` en su carpeta, con
       `presentacion =` en la primera línea: actualizar_cursos.jl las apunta en libro.json con su título; el panel lo
-      rehace cuando cambian) y la presentación vuelve a él (↩). PENDIENTE, por orden: (1) que la portada o el índice
-      muestren las que hay (y la página de un curso, las de sus capítulos); (2) traer trozos del libro sin copiarlos (una
+      rehace cuando cambian) y la presentación vuelve a él (↩). Y en la portada y en la página de un curso, la
+      tarjeta del capítulo lleva «▶ Presentación» (md/cursos.js, con el mismo manifiesto). PENDIENTE, por orden: (2) traer trozos del libro sin copiarlos (una
       definición, una figura, un bloque por su etiqueta: si cambia el capítulo, cambia la diapositiva); (3) la
       librería de PIEZAS INTERACTIVAS (10.9), que valen igual en un capítulo que en una diapositiva; (4) apariciones
       paso a paso (una lista punto a punto); (5) que un modelo proponga las diapositivas de una sección, a la bandeja.

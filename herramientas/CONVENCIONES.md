@@ -80,7 +80,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   recuerda en las demás páginas (p. ej. `:::tab:Python` y `:::tab:Julia` para mostrar un mismo fragmento en dos
   lenguajes: el lector elige el suyo una vez). No se sincronizan pestañas de títulos genéricos («Ejemplo 1»…).
 - **Presentaciones**: una página más, junto a su capítulo (`Temas/<Capítulo>/presentacion.html`, o
-  `presentacion-<algo>.html` si tiene varias: con ese nombre, el manifiesto la apunta y el capítulo la enlaza), escrita como él,
+  `presentacion-<algo>.html` si tiene varias: con ese nombre, el manifiesto la apunta y la enlazan el capítulo y su
+  tarjeta en la portada y en los cursos), escrita como él,
   con `presentacion = true` en la primera línea (antes de `tema.js`). La portada es el `#` y lo que le sigue; cada `##`,
   una diapositiva; `---` (con una línea en blanco antes), otra sin título; `!!!notas`, para la vista del ponente. Valen
   los bloques, las citas, las fórmulas y los bloques ejecutables (sus salidas se guardan como las de un capítulo). Lo
