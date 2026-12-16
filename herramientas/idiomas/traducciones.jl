@@ -33,7 +33,7 @@ const CARPETAS = ["md", joinpath("Julia", "Servidor"), "Mapa", "herramientas"]
 const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.html", "Mapa/*.js", "Mapa/index.html",
                  "herramientas/indice/capitulos.jl", "herramientas/cursos/nuevo_curso.jl", "herramientas/nuevo_libro/nuevo_libro.jl",
                  "herramientas/bibliografia/comun.jl", "herramientas/bibliografia/fuentes_mapa.jl", "herramientas/bibliografia/bibtex.jl",
-                 "herramientas/imagenes/generar_creditos.jl",
+                 "herramientas/imagenes/generar_creditos.jl", "herramientas/edicion/edicion.jl",
                  ESQUELETO * "/*"]   # («*» vale también «/»)
 const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*",
                     # (los datos del mapa de cada códice, que se generan)

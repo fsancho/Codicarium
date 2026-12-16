@@ -60,6 +60,19 @@ Para un entorno donde no se puede instalar nada (por ejemplo, un aula de una ins
 
 Con la opción `--paginas` lleva también la web completa, así no necesita ni internet.
 
+## El códice en PDF y en EPUB
+
+Hay lectores que quieren el códice entero en un fichero: para imprimirlo, para leerlo sin conexión o en un lector de libros electrónicos. El sistema lo prepara en dos formatos, en `descargas/`, junto al paquete:
+
+* un **PDF**, `descargas/<clave>.pdf`, en A4: con una portada, el contenido de partes y capítulos, cada capítulo en una página nueva, el número de página al pie y los marcadores de los títulos;
+* un **EPUB**, `descargas/<clave>.epub`, para cualquier lector de libros electrónicos: un capítulo detrás de otro, con su índice navegable de partes, capítulos y secciones.
+
+Salen **como se ven en la web**: la tarea «Preparar el PDF y el EPUB del códice» abre cada capítulo en Chrome y se queda con lo que imprimiría: con los bloques numerados, las citas, las figuras, las pestañas desplegadas y los resultados guardados de los bloques ejecutables, sin los botones. Las fórmulas van en SVG (se ven en cualquier lector) y los enlaces entre capítulos llevan al sitio dentro del mismo fichero. Lo que solo vive en la página —ejecutar el código, el asistente, el mapa, las piezas con deslizadores— no está; la portada de la copia lo dice y lleva a la web.
+
+Se piden en la página Configuración del panel, «PDF y EPUB del códice» (`edicion` en `[web]` de `libro.toml`: `["pdf", "epub"]`, uno de los dos o ninguno). Con eso, la portada del códice los ofrece en «Recursos», y la pieza «PDF y EPUB» del panel avisa cuando un capítulo es más reciente que ellos. No hace falta rehacerlos a mano: preparar la publicación los rehace cuando están desfasados. Necesitan Node y Chrome, como las anclas del mapa, y conexión: si faltan, se publica sin ellos y se avisa.
+
+Para **un capítulo suelto** no hace falta nada: al pie de cada capítulo, «🖨 Imprimir» lo imprime, o lo guarda en PDF, con el estilo de impresión de las páginas.
+
 ## En una biblioteca de códices
 
 Una biblioteca de códices (como la del portal del sistema) no recibe ficheros ni tiene cuentas: es una LISTA de fichas. La FICHA de un códice es su `libro.json`, que se publica con su web: el título, el autor, la descripción, las licencias, sus cifras (capítulos, conceptos, bloques ejecutables, prácticas) y sus recursos; y sus cursos salen del registro de cursos, que se publica a su lado. Para entrar:

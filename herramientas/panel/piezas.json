@@ -644,6 +644,26 @@
    }
   },
   {
+   "id": "edicion",
+   "capa": "publicacion",
+   "nombre": "PDF y EPUB",
+   "que": "El códice entero en un PDF para imprimirlo y en un EPUB para los lectores de libros electrónicos, tal como se ve en la web.",
+   "por_que": "Para leerlo sin conexión, imprimirlo o llevarlo en un lector; el códice vivo (el código que se ejecuta, el asistente, el mapa) sigue en la web.",
+   "ficheros": "descargas/<nombre en clave>.pdf y .epub",
+   "depende_de": [
+    "salidas",
+    "bibliografia",
+    "creditos",
+    "indice"
+   ],
+   "se_publica": true,
+   "tarea": "edicion",
+   "comando": "julia --project=Julia/Servidor herramientas/edicion/edicion.jl",
+   "regla": {
+    "tipo": "edicion"
+   }
+  },
+  {
    "id": "git",
    "capa": "publicacion",
    "nombre": "Repositorio",

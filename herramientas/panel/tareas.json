@@ -743,6 +743,18 @@
    "poner_al_dia": false
   },
   {
+   "id": "edicion",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Preparar el PDF y el EPUB del códice",
+   "cuando": "El códice entero en PDF (para imprimirlo) y en EPUB (para un lector de libros electrónicos), en descargas/, como lo ve el lector en la web: abre cada capítulo en Chrome. Los que pida la Configuración ([web] edicion); la portada los ofrece. Al publicar se rehacen si están desfasados. Necesita Node, Chrome y conexión.",
+   "duracion": "unos segundos por capítulo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/edicion/edicion.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
    "id": "github_pages",
    "seccion": "Paquete de prácticas",
    "titulo": "Publicar el códice en GitHub Pages",

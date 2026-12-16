@@ -134,6 +134,16 @@ function regla_paquete(r, E)
          "problemas" => isempty(p["aviso"]) ? [] : [problema(texto, "desfasada", accion)])
 end
 
+# El PDF y el EPUB del códice entero (herramientas/edicion/edicion.jl): solo si libro.toml los pide ([web] edicion)
+function regla_edicion(r, E)
+    x = E["edicion"]
+    isempty(x["pedidos"]) && return Dict("base" => ["aldia", ta("no se hacen (se piden en Configuración, «PDF y EPUB del códice»)")])
+    base = isempty(x["fecha"]) ? join(uppercase.(x["pedidos"]), " · ") :
+           ta("{formatos}, del {fecha}"; formatos = join(uppercase.(x["pedidos"]), " · "), fecha = x["fecha"])
+    Dict("base" => ["aldia", base],
+         "problemas" => [problema(a, "desfasada", accion_tarea("edicion")) for a in x["avisos"]])
+end
+
 function regla_resumenes(r, E)
     x = E["resumenes"]
     probs = Any[]
@@ -345,7 +355,7 @@ end
 const REGLAS = Dict(
     "configuracion" => regla_configuracion, "conceptos" => regla_conceptos, "copias" => regla_copias, "indice" => regla_indice,
     "fuente" => regla_fuente, "fechas" => regla_fechas, "revision" => regla_revision,
-    "salidas" => regla_salidas, "modelos" => regla_modelos, "paquete" => regla_paquete,
+    "salidas" => regla_salidas, "modelos" => regla_modelos, "paquete" => regla_paquete, "edicion" => regla_edicion,
     "resumenes" => regla_resumenes, "pegamento" => regla_pegamento, "preguntas" => regla_preguntas,
     "grabaciones" => regla_grabaciones, "web" => regla_web, "git" => regla_git,
     "otros_codices" => regla_otros_codices, "traducciones" => regla_traducciones)

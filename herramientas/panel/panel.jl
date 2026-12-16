@@ -283,6 +283,7 @@ function estado()
                                                                   ta("hay ficheros de Julia/ más recientes que el paquete"))) :
                                            Dict("fecha" => "—", "aviso" => ta("no hay paquete"), "sin_web" => sin_web)
                      end,
+        "edicion" => (try; Main.Edicion.situacion(RAIZ); catch; Dict("pedidos" => String[], "avisos" => String[], "fecha" => ""); end),
         # (por huella del código: un cambio solo en comentarios o docstrings no los desfasa; huellas.jl)
         "modelos" => [((sit, texto) = situacion_modelo(m);
                        Dict("modelo" => x.nombre, "clave" => "modelo:" * m, "tarea" => x.tarea, "estado" => sit,
@@ -712,7 +713,7 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
           # (F4: la verificación de una referencia, desde la página Referencias)
           "bibliografia/actualizar_bibliografia.jl", "bibliografia/verificar.jl",
           # (fase 3 de PLAN.md: la página «Publicar», GitHub Pages; publicar es una tarea, aquí solo su estado)
-          "publicacion/github_pages.jl", "publicacion/portal.jl",
+          "publicacion/github_pages.jl", "publicacion/portal.jl", "edicion/edicion.jl",
           # (y la tarjeta «Primeros pasos» de la página «Estado»: el tutorial del primer día)
           "tutorial/primeros_pasos.jl",
 # (el importador de LaTeX: «LaTeX…» en «Escribir» y «＋ Importar de LaTeX…» en «Contenido»; y la migración de un libro

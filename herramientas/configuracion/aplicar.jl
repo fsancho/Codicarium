@@ -144,6 +144,9 @@ function lineas_esperadas(raiz)
     lenguajes = lenguajes_codigo(raiz)
     lista(k) = [string(s) for s in (verdadero(dato(c, "web", k)) ? dato(c, "web", k) : []) if verdadero(s)]
     scripts, estilos = lista("scripts"), lista("estilos")
+    # ([web] edicion: el PDF y el EPUB del códice entero, en descargas/ —herramientas/edicion/edicion.jl—, que la portada
+    # ofrece: md/descargas.js)
+    descargas = [lowercase(f) for f in lista("edicion") if lowercase(f) in ("pdf", "epub")]
     # ([estilo]: el color de acento; solo colores CSS sencillos, que van tal cual a una hoja de estilo)
     acento, suave = color_css(d("estilo", "acento")), color_css(d("estilo", "acento_suave"))
     !isempty(acento) && isempty(suave) && (suave = "color-mix(in srgb, $acento 30%, white)")
@@ -164,6 +167,7 @@ function lineas_esperadas(raiz)
     linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *
                   (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") *
+                  (isempty(descargas) ? "" : ", descargas: [" * join(["'$f'" for f in descargas], ", ") * "]") *
                   # (los LENGUAJES del código, solo si hay más de uno: el de cada bloque ejecutable y la carpeta de sus
                   #  librerías —md/ejecutable.js—; el primero es el principal)
                   (length(lenguajes) < 2 ? "" : ", lenguajes: {" *

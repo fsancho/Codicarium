@@ -916,4 +916,13 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       lo da Zenodo (su integración con GitHub archiva cada versión, *release*, del repositorio público): los pasos,
       en el tutorial («Publicar» → «Citar el códice»); se hacen a mano (una cuenta en Zenodo). PENDIENTE: que
       «Publicar» del panel cree la versión de GitHub (con permiso del autor), y probar el ciclo con Zenodo de verdad.
-- [ ] 10.11 **PDF o EPUB** de un capítulo o del códice entero (imprimir, lector de libros electrónicos).
+- [x] 10.11 **PDF o EPUB** de un capítulo o del códice entero (imprimir, lector de libros electrónicos).
+      HECHO (16-12-2026): herramientas/edicion/edicion.jl (tarea «Preparar el PDF y el EPUB del códice»): Chrome sin
+      ventana (edicion/navegador.mjs) abre cada capítulo del índice y se queda con lo que IMPRIMIRÍA (su estilo de
+      impresión), con las fórmulas en SVG (MathJax), los lienzos como imágenes, los créditos al pie de cada imagen y los
+      enlaces entre capítulos como internos; con eso, un PDF A4 (portada, contenido, cada capítulo en su página, número
+      de página y marcadores) y un EPUB 3 (un XHTML por capítulo, imágenes dentro, índice de partes, capítulos y
+      secciones; zip escrito en Julia, sin paquetes), en descargas/. Se piden con [web] edicion de libro.toml; la portada
+      los ofrece en «Recursos» (md/descargas.js), la pieza «PDF y EPUB» avisa si están desfasados y publicar.jl los
+      rehace. Un capítulo suelto: «🖨 Imprimir», al pie. PENDIENTE: pasar el EPUB por epubcheck (aquí no hay Java) y
+      probarlo en lectores de verdad (Apple Books, Kobo, Thorium; en los que no admitan SVG dentro del texto, las fórmulas no se verían).

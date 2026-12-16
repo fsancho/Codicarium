@@ -34,6 +34,9 @@ origenes = []
 # (en el repositorio del sistema: lo que es del repositorio y no del códice de ejemplo —el portal, el Scriptorium,
 # las pruebas, el diseño y sus documentos—; las herramientas que leen las páginas del códice también lo saltan)
 excluir = [".github/*", ".claude/*", ".gitattributes", "portal/*", "biblioteca/*", "pruebas/*", "diseno/*", "README.md", "CLAUDE.md", "PLAN.md", "scriptorium.bat", "scriptorium.sh"]
+# el códice entero en PDF y en EPUB, en descargas/, que la portada ofrece: "pdf", "epub" o los dos
+# (herramientas/edicion/edicion.jl; se rehacen al publicar)
+edicion = ["pdf", "epub"]
 
 [codigo]
 lenguaje = "julia"

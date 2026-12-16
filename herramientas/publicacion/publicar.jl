@@ -7,7 +7,8 @@ PLAN_SISTEMA_JULIA.md, F2: hace lo mismo que publicar.py)
 
 Copia a publicar/ (en la raíz; está en .gitignore y en .sync-exclude.lst, para que Nextcloud no la sincronice, y se
 rehace entera cada vez) SOLO lo que está en git, menos lo que no es para la web, y añade descargas/ (el paquete de
-prácticas, que no está en git). Así no se puede subir por error nada que no esté en el repositorio: ni llm.toml (con la
+prácticas y, si libro.toml los pide, el PDF y el EPUB del códice, que no están en git; si están desfasados, los rehace:
+herramientas/edicion/edicion.jl). Así no se puede subir por error nada que no esté en el repositorio: ni llm.toml (con la
 clave del modelo de lenguaje), ni copias de conflicto, ni GIF y figuras que dejan los ejemplos.
 
 Se queda FUERA (lista EXCLUIR, abajo): herramientas/, archivar/, examenes/, las carpetas _antiguos/, los documentos de
@@ -106,7 +107,23 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
         println(io, "  ", ta("hecho: el paquete es del {fecha}"; fecha = Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM")), "\n")
         desfasado() && push!(avisos, ta("el paquete rehecho sigue siendo anterior al último commit de lo que lleva (¿la hora del ordenador?)"))
     end
-    paquete = [replace(relpath(joinpath(d, f), raiz), '\\' => '/') for (d, _, fs) in recorrer(descargas) for f in fs]
+    # 2b. El PDF y el EPUB del códice entero (descargas/, herramientas/edicion/edicion.jl), si libro.toml los pide: si
+    #     faltan o alguna página es más reciente, se rehacen. Necesitan Node y Chrome: si no se puede, se avisa y se
+    #     publica sin ellos (la web no depende de ellos). Los que ya no se piden no se publican.
+    isdefined(Main, :Edicion) || Base.include(Main, joinpath(@__DIR__, "..", "edicion", "edicion.jl"))
+    ed = Main.Edicion.situacion(raiz)
+    if !isempty(ed["avisos"])
+        println(io, ta("Rehaciendo el PDF y el EPUB del códice ({motivo})…"; motivo = join(ed["avisos"], "; ")))
+        try
+            Main.Edicion.preparar(raiz; formatos = ed["pedidos"], io)
+            println(io)
+        catch err
+            push!(avisos, ta("no se han podido rehacer el PDF y el EPUB del códice: {error}"; error = sprint(showerror, err)))
+        end
+    end
+    no_pedidos = [relpath(Main.Edicion.fichero_edicion(raiz, f), raiz) for f in Main.Edicion.FORMATOS if !(f in ed["pedidos"])]
+    paquete = [replace(relpath(joinpath(d, f), raiz), '\\' => '/') for (d, _, fs) in recorrer(descargas) for f in fs
+               if !(relpath(joinpath(d, f), raiz) in no_pedidos)]
 
     # 3. Copiar a publicar/ (rehecha entera: se VACÍA, no se borra, porque en Windows la carpeta puede estar abierta
     #    en el explorador o en la sincronización de Nextcloud)

@@ -49,6 +49,11 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
 - **Citar el códice**: `CITATION.cff` (para GitHub y Zenodo) lo escribe «Aplicar la configuración del códice» desde
   `libro.toml` (`[cita]`: apellidos, ORCID y el DOI de Zenodo que vale para todas las versiones; las palabras clave, las
   de `[portal]`); no se edita a mano. Las páginas lo ofrecen al lector con «❝ Cómo citar», al pie (`md/citar.js`).
+- **El códice en PDF y EPUB**: `[web] edicion = ["pdf", "epub"]` en `libro.toml` (o uno, o ninguno) y la tarea
+  «Preparar el PDF y el EPUB del códice» (`herramientas/edicion/edicion.jl`, con Node y Chrome) los deja en `descargas/`
+  (fuera de git), sacados de los capítulos tal como los dibuja el navegador con su estilo de IMPRESIÓN: lo que una página
+  no quiera en papel, que lo esconda con `@media print`. La portada los ofrece en «Recursos» (`md/descargas.js`) y
+  publicar los rehace si están desfasados. Un capítulo suelto, con «🖨 Imprimir», al pie.
 - `llm.toml` (servidor y CLAVE del modelo de lenguaje) es de cada persona: nunca a git, nunca se muestra ni se copia.
 
 ## 2. Las páginas: markdeep 2 + markdeep-plus

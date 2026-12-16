@@ -7126,6 +7126,37 @@
    ]
   },
   {
+   "id": "publicar.codice_en_pdf_y_epub",
+   "nombre": "El códice en PDF y en EPUB",
+   "tipo": "herramienta",
+   "unidad": "publicar",
+   "descripcion": "El códice entero en un PDF para imprimirlo y en un EPUB para un lector de libros electrónicos, sacados de los capítulos tal como se ven en la web; se piden en libro.toml, la portada los ofrece y publicar los rehace si están desfasados.",
+   "alias": [
+    "PDF del códice",
+    "EPUB del códice",
+    "Imprimir un capítulo"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "publicar",
+    "seccion": "El códice en PDF y en EPUB",
+    "ancla": "el_c%C3%B3dice_en_pdf_y_en_epub"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "id": "publicar.web_estatica",
+     "fuerza": "recomendable",
+     "por_que": "El PDF y el EPUB son una copia de la web, sin lo que solo funciona en ella."
+    },
+    {
+     "id": "crear_un_codice.libro_toml",
+     "fuerza": "necesario",
+     "por_que": "Se piden en libro.toml ([web] edicion)."
+    }
+   ]
+  },
+  {
    "id": "publicar.biblioteca_de_codices",
    "nombre": "Biblioteca de códices",
    "tipo": "definicion",

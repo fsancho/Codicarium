@@ -1,0 +1,80 @@
+/* epub.css — el estilo del EPUB del códice (edicion.jl). Sencillo a propósito: cada lector de libros electrónicos pone
+   su letra, su tamaño y sus márgenes; esto solo distingue las piezas del códice. #1d3a5f es el color de acento: edicion.jl
+   lo cambia por el del códice ([estilo] acento de libro.toml). */
+
+body { font-family: serif; line-height: 1.45; margin: 0 4%; }
+h1, h2, h3, h4 { color: #1d3a5f; line-height: 1.25; page-break-after: avoid; break-after: avoid; }
+h1 { font-size: 1.7em; margin: .6em 0 .8em; text-align: center; }
+h2 { font-size: 1.3em; margin: 1.6em 0 .5em; font-variant: small-caps; border-bottom: 1px solid #c9d3de; padding-bottom: .15em; }
+h3 { font-size: 1.12em; margin: 1.3em 0 .4em; font-variant: small-caps; }
+h4 { font-size: 1em; margin: 1.1em 0 .3em; }
+p { margin: .5em 0; text-align: justify; }
+a { color: #1d3a5f; }
+img, svg { max-width: 100%; }
+.capitulo-num { display: block; text-align: center; font-variant: small-caps; letter-spacing: .08em; color: #1d3a5f; }
+.decoration, .afterTitles, .nota-hueco, .mdplus-ancla { display: none; }
+
+/* código y resultados */
+pre, code { font-family: monospace; font-size: .86em; }
+pre { white-space: pre-wrap; word-wrap: break-word; background: #f4f5f7; border: 1px solid #e1e4e8; padding: .5em .7em;
+    margin: .6em 0; }
+code { background: #f4f5f7; padding: 0 .15em; }
+pre code { background: none; padding: 0; }
+.ej-salida { border: 1px solid #e1e4e8; border-top: 0; padding: .3em .7em; margin: -.6em 0 .8em; }
+.ej-salida pre { background: none; border: 0; padding: 0; margin: .2em 0; }
+.ej-salida img { display: block; margin: .3em auto; }
+.listingcaption, .imagecaption, .tablecaption { font-size: .9em; text-align: center; margin: .3em 0 1em; }
+.hljs-keyword, .hljs-built_in { color: #7a3e9d; }
+.hljs-string { color: #2a7d2e; }
+.hljs-comment { color: #888; font-style: italic; }
+.hljs-number, .hljs-literal { color: #b05a00; }
+
+/* fórmulas */
+.formula-impresa.bloque { display: block; text-align: center; margin: .7em 0; }
+
+/* bloques !!! */
+.admonition { border-left: 4px solid #c9d3de; background: #f8f9fb; padding: .4em .8em; margin: .9em 0;
+    page-break-inside: avoid; break-inside: avoid; }
+.admonition-title { font-weight: bold; margin-bottom: .2em; }
+.admonition.def { border-left-color: #b03a2e; }
+.admonition.teorema, .admonition.lema, .admonition.proposicion, .admonition.corolario, .admonition.principio { border-left-color: #2e4a8b; }
+.admonition.teorema p, .admonition.lema p, .admonition.proposicion p, .admonition.corolario p { font-style: italic; }
+.admonition.ejemplo { border-left-color: #2a7d2e; }
+.admonition.ejercicio { border-left-color: #6b6b6b; }
+.admonition.alg { border-left-color: #777; }
+.admonition.demo { border-left-color: #999; background: none; }
+.admonition.note { border-left-color: #4a78b5; background: #f1f5fb; }
+.admonition.warn { border-left-color: #c0392b; background: #fdf2f0; }
+.admonition.att { border-left-color: #d68910; background: #fdf6ec; }
+.admonition.avanzado { border-left-color: #16a085; background: #eef8f6; }
+.admonition.code { border-left-color: #8e44ad; }
+.admonition.side { font-size: .88em; border-left-color: #bbb; background: #fafafa; }
+.nota-llamada, .nota-id { font-size: .75em; vertical-align: super; color: #1d3a5f; }
+
+/* pestañas: todas, una tras otra, con su título */
+.pestana-titulo { font-weight: bold; margin: .9em 0 .3em; }
+
+/* tablas y figuras */
+table { border-collapse: collapse; margin: .8em auto; font-size: .92em; }
+th, td { border-bottom: 1px solid #ccc; padding: .25em .6em; text-align: left; }
+th { border-bottom: 2px solid #555; }
+.image { display: block; text-align: center; margin: .8em 0; }
+.credito-impreso { display: block; font-size: .72em; color: #888; text-align: center; }
+.diagram { display: block; margin: .6em auto; }
+
+/* referencias */
+.referencias ol, .referencias ul, .ref-lista { padding-left: 1.2em; }
+.referencias li { margin: .3em 0; text-indent: -1em; padding-left: 1em; list-style: none; }
+
+/* portada y contenido */
+body.portada { text-align: center; }
+.portada-titulo { font-size: 2em; margin-top: 2em; }
+.portada-subtitulo { font-size: 1.15em; color: #555; text-align: center; }
+.portada-autor { font-size: 1.2em; margin-top: 2em; text-align: center; }
+.portada-afiliacion, .portada-edicion { color: #666; text-align: center; }
+.portada-pie { margin-top: 3em; font-size: .8em; color: #777; text-align: left; border-top: 1px solid #ddd; padding-top: .6em; }
+nav#toc ol { list-style: none; padding-left: 1em; }
+nav#toc > ol { padding-left: 0; }
+nav#toc li { margin: .2em 0; }
+nav#toc li.parte > span { display: block; font-variant: small-caps; color: #1d3a5f; margin-top: .8em; }
+nav#toc .num { color: #1d3a5f; font-weight: bold; }

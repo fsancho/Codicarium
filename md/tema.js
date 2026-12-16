@@ -87,6 +87,9 @@ if (!PAGINA_DEL_SISTEMA && !PRESENTACION) {
     // citar.js: «❝ Cómo citar» en el pie (la cita del códice y la del capítulo, en texto y en BibTeX). PLAN.md §10.10
     document.write('<script src="' +
         document.currentScript.src.replace(/[^/]*$/, 'citar.js') + '"><\/script>');
+    // descargas.js: el PDF y el EPUB del códice en la portada ([web] edicion) y «🖨 Imprimir» al pie de un capítulo. §10.11
+    document.write('<script src="' +
+        document.currentScript.src.replace(/[^/]*$/, 'descargas.js') + '"><\/script>');
     // asistente.js: «Pregunta al libro» (botón abajo a la derecha, o Ctrl+K): busca en el índice del libro
     // (md/asistente_indice.js, de herramientas/asistente/indice.jl; se descarga al abrirlo). PLAN_ASISTENTE.md, fase 1
     document.write('<script src="' +
@@ -123,7 +126,7 @@ if (!PAGINA_DEL_SISTEMA && !PRESENTACION) {
 
 // EL LIBRO: título, carpeta de las librerías, nombre del paquete, autor y licencias. NO se cambia aquí: lo escribe, desde libro.toml, la tarea
 // «Aplicar la configuración del libro» (herramientas/configuracion/aplicar.jl).
-var LIBRO = {titulo: 'Cómo se hace un códice', librerias: 'Julia/Librerias', clave: 'CodiceDeEjemplo', idioma: 'es', autor: 'Fernando Sancho Caparrini', anio: '2026', licencia_textos: 'CC BY-NC-SA 4.0', licencia_textos_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es', licencia_codigo: 'MIT', web: 'https://codicarium.eu/tutorial/', asistente: 'un libro con librerías propias en Julia', hypothesis: '1', cita_autor: 'Sancho Caparrini, Fernando', edicion: '2026'};
+var LIBRO = {titulo: 'Cómo se hace un códice', librerias: 'Julia/Librerias', clave: 'CodiceDeEjemplo', idioma: 'es', autor: 'Fernando Sancho Caparrini', anio: '2026', licencia_textos: 'CC BY-NC-SA 4.0', licencia_textos_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es', licencia_codigo: 'MIT', web: 'https://codicarium.eu/tutorial/', asistente: 'un libro con librerías propias en Julia', hypothesis: '1', cita_autor: 'Sancho Caparrini, Fernando', edicion: '2026', descargas: ['pdf', 'epub']};
 window.LIBRO = LIBRO;
 // LENGUAJES DE CÓDIGO propios de un libro (los bloques «~~~~ milenguaje» con color): un script propio (abajo) añade
 //     (window.lenguajesCodigo ||= []).push({nombre: 'milenguaje', definicion: function (hljs) { return {…}; }});
