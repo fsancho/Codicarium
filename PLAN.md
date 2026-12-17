@@ -80,9 +80,13 @@ Documento de trabajo. Al cerrar un punto, marcarlo (`[x]`) con la fecha y lo que
 - [x] (10-12-2026, hecho en la sesión de ese libro: 34586a5) Lógica: `md/julius/` pasó a `md/libro/julius/` (la carpeta,
       `[web] scripts` de su `libro.toml`, `herramientas/libro/widgets_julius.jl`, `piezas_libro.json` y el comentario de
       `md/libro/julius-libro.js`); ya no queda ninguna referencia a la ruta antigua.
-- [ ] Inferencia Causal sin web: `[web] url` y `publicar_en` vacíos en su `libro.toml` (el repositorio del libro,
+- [x] Inferencia Causal sin web: `[web] url` y `publicar_en` vacíos en su `libro.toml` (el repositorio del libro,
       `fsancho/IntroInferenciaCausal`), así que ni `empaquetar.jl` ni la publicación pueden seguir (10-12-2026). Lo decide
       el autor (¿web en el propio repositorio o en otro público, como FYPI?); luego, su ficha en el portal.
+      HECHO (16-12-2026): como FYPI, fuentes en el repositorio privado y la web en otro público
+      (https://fsancho.github.io/Introduccion-a-la-Inferencia-Causal/, `publicar_en`). Comprobado el 17-12-2026: su ficha
+      (libro.json) está en portal/libros.toml y codicarium.eu la muestra con su portada, sus materias y sus cifras; «Leer»,
+      «Empieza aquí» y el mapa de conceptos responden.
 - [x] (10-12-2026) IA: las líneas temporales (`.crono`, con épocas de la IA), que solo usa Historia de la IA, salen de
       `md/newsmag2.css` a `md/libro/crono.css` de ese libro (`[web] estilos`); si otro códice las necesita, se hará un
       componente general (`diseno/DIVISION.md` §4). Comprobado en el navegador (la cronología, igual).
