@@ -139,7 +139,8 @@ Las piezas de la librería, por ahora (esta tabla se ordena pulsando en sus enca
 | `parametrica` | una curva $(x(t), y(t))$, o en polares, $r(t)$ (también `:::pieza polar`), que se recorre con `t` o con «▶ Recorrer»; los ejes, a la misma escala | `:::pieza parametrica x="cos(3t)" y="sin(2t)" t=0..2pi` |
 | `pendientes` | el campo de pendientes de $y' = f(x, y)$ y la solución por un punto que se pulsa o se arrastra; con `h`, también el método de Euler | `:::pieza pendientes f="x - y" x=-3..3 y=-3..3 h=0.1..1` |
 | `geometria` | una figura con puntos que se arrastran (`A=(0,0)`), lo que se construye con ellos (`medio`, `circuncentro`, `proyeccion`, `corte`…), polígonos, segmentos, rectas y circunferencias, y sus medidas | `:::pieza geometria A=(0,0) B=(4,0) C=(1,3) poligonos="ABC" medidas="angulo(ABC)"` |
-| `grafo` | un grafo que se cambia con el ratón (nodos que se arrastran, se añaden y se borran; aristas que se unen y se separan), con lo que es: conexo, con ciclos, árbol, grados | `:::pieza grafo nodos="A B C D" aristas="A-B B-C C-D D-A"` |
+| `grafo` | un grafo que se cambia con el ratón (nodos que se arrastran, se añaden y se borran; aristas que se unen y se separan), con lo que es: conexo, con ciclos, árbol, grados; con `algoritmo=`, un recorrido, Dijkstra, Prim o Kruskal paso a paso | `:::pieza grafo nodos="A B C D" aristas="A-B B-C C-D D-A"` |
+| `ordenar` | un algoritmo de ordenación paso a paso (burbuja, inserción, selección, mezcla, rápida), con sus barras y la cuenta de comparaciones e intercambios | `:::pieza ordenar datos="5 2 8 1 9" algoritmo=insercion` |
 | `tabla` | hace que la tabla que la sigue se ordene al pulsar en un encabezado (los números, como números) y, si es larga, que se busque en ella; con `datos="fichero.csv"`, la tabla sale de ese fichero | `:::pieza tabla`, en la línea de antes de la tabla |
 
 :::pieza sucesion a="r^n" r=-1.1..1.1@0.8 n=0..30 y=-2..2
@@ -167,6 +168,14 @@ Y un grafo, para jugar con él: arrastra sus nodos, haz doble clic en un hueco p
 :::pieza grafo nodos="A B C D E F" aristas="A-B B-C C-A C-D D-E E-F"
 
 Las aristas se escriben `A-B` (sin dirección), `A>B` (de $A$ a $B$) y, con peso, `A-B:3`. Para un grafo que solo se mira, `editable=no`. Y sirve para DIBUJAR el grafo de un capítulo: colócalo a tu gusto y «Copiar la línea» te da la línea de la pieza con ese grafo, sus posiciones incluidas (`A@20,30`: en % del ancho y del alto), para pegarla en el texto.
+
+Con `algoritmo=`, la misma pieza cuenta un algoritmo PASO A PASO: debajo, un reproductor (⏮ ◀ ▶ y «▶ Animar») y, en cada paso, lo que hace en una frase, su estructura (la cola, la pila, los pendientes) y los colores de su estado. Este es el camino más corto de $S$ a $T$, con Dijkstra (`algoritmo=dijkstra desde=S hasta=T`):
+
+:::pieza grafo nodos="S A B C T" aristas="S-A:4 S-B:2 B-A:1 A-C:5 B-C:8 C-T:3 A-T:10" algoritmo=dijkstra desde=S hasta=T
+
+Los que hay: `anchura` y `profundidad` (los recorridos), `dijkstra` (caminos más cortos), y `prim` y `kruskal` (el árbol de peso mínimo). Si el lector cambia el grafo, el algoritmo vuelve a empezar sobre el nuevo. Y los de ordenación, con su propia pieza, `ordenar` (sin `datos`, `n=12` números desordenados y un botón para otros):
+
+:::pieza ordenar n=12 algoritmo=rapida
 
 Funcionan igual en un capítulo, dentro de un bloque `!!!` o de una pestaña (con su sangría), y en una diapositiva; no necesitan el servidor (también en la web publicada), y al imprimir queda la figura con los valores del momento. Si una fórmula tiene un error, la pieza lo dice en su sitio. La librería irá creciendo, pieza a pieza; un códice puede añadir las suyas con un script propio (`md/libro/`, en `[web] scripts` de `libro.toml`), como explica `md/piezas.js`.
 

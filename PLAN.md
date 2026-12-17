@@ -893,7 +893,7 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       bandeja se retocan, se aceptan (a `presentacion.html`, que se crea si falta, en el orden de las secciones, tras
       una marca `<!-- diapositivas: ancla -->`) o se quitan, y «deshacer» las saca. CON ESTO, 10.8 HECHO. Queda por
       probar con un modelo de verdad por la API (probado con el cuaderno).
-- [ ] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
+- [x] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
       deslizadores, un editor de grafos, un animador de algoritmos paso a paso, geometría, tablas que se ordenan)
       sobre lo que ya hay (bloques de JS, `lienzo`, `deslizador`, `julia()`), que se pongan desde el texto sin escribir
       código (p. ej. `:::widget funcion f="sin(a*x)" a=1..5`). Puede crecer pieza a pieza.
@@ -922,7 +922,14 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       unirlos o separarlos, Supr para borrar, doble clic en una arista para su peso; dice al momento nodos, aristas,
       componentes, ciclos (dirigidos, si lo es) y si es un árbol, y el grado y los vecinos del nodo marcado; «Copiar la
       línea» da la pieza con el grafo de ahora (para que el autor dibuje el suyo); editable=no, solo se arrastra.
-      PENDIENTE, pieza a pieza: un animador de algoritmos paso a paso (sobre esta pieza: recorridos, Dijkstra…).
+      Y el ANIMADOR DE ALGORITMOS (17-12-2026): un reproductor común de pasos (L.pasos: ⏮ ◀ ▶ «▶ Animar», «Paso k de
+      n», flechas), y con él `grafo … algoritmo=anchura|profundidad|dijkstra|prim|kruskal desde=S hasta=T` (cada paso,
+      una frase, su estructura —cola, pila, pendientes, candidatas— y los colores del estado; el orden de visita o la
+      distancia junto a cada nodo; al llegar a T, el camino; si el lector cambia el grafo, vuelve a empezar) y la pieza
+      `ordenar` (`datos="…"` o `n=12` con «🔀 Otros datos»; burbuja, inserción, selección, mezcla y rápida, con barras,
+      lo que se compara y se mueve, lo que ya está en su sitio y la cuenta de comparaciones e intercambios).
+      HECHAS las piezas que pedía el 10.9. Quedan como ideas: A* (con una heurística por nodo), el orden topológico,
+      otras piezas de un códice concreto (las suyas, con libroPiezas.registrar).
 - [x] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
       HECHO (16-12-2026): `CITATION.cff` (formato 1.2.0, con la cita preferida como libro) lo escribe aplicar.jl
       desde libro.toml (`[cita]` apellidos, orcid y doi —sección nueva, en la página «Configuración»—; las palabras
