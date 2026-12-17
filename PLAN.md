@@ -917,8 +917,12 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       (longitudes, ángulos con su arco, áreas, perímetros) que siguen al arrastrar; ejes a la misma escala. Y `tabla`
       (17-12-2026): sobre la tabla de markdeep que la sigue (así se imprime igual) o con `datos="x.csv"`: se ordena por
       cada columna (números como números, con coma o punto, unidades detrás; texto con el orden del idioma) y, si es
-      larga, se busca en ella (sin tildes), con la cuenta de filas.
-      PENDIENTE, pieza a pieza: un editor de grafos, un animador de algoritmos paso a paso.
+      larga, se busca en ella (sin tildes), con la cuenta de filas. Y `grafo` (17-12-2026): un editor de grafos (A-B,
+      A>B, A-B:peso; nodos en círculo o con @x,y): arrastrar nodos, doble clic para uno nuevo, pulsar dos nodos para
+      unirlos o separarlos, Supr para borrar, doble clic en una arista para su peso; dice al momento nodos, aristas,
+      componentes, ciclos (dirigidos, si lo es) y si es un árbol, y el grado y los vecinos del nodo marcado; «Copiar la
+      línea» da la pieza con el grafo de ahora (para que el autor dibuje el suyo); editable=no, solo se arrastra.
+      PENDIENTE, pieza a pieza: un animador de algoritmos paso a paso (sobre esta pieza: recorridos, Dijkstra…).
 - [x] 10.10 **Citar el códice**: `CITATION.cff` generado desde libro.toml y un DOI de Zenodo por versión publicada.
       HECHO (16-12-2026): `CITATION.cff` (formato 1.2.0, con la cita preferida como libro) lo escribe aplicar.jl
       desde libro.toml (`[cita]` apellidos, orcid y doi —sección nueva, en la página «Configuración»—; las palabras

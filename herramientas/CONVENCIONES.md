@@ -114,8 +114,9 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   (`a="(1 + 1/n)^n" n=1..40 limite=e`) `tangente` (`f="x^3 - 3x" a=-2..2 h=0.01..2`: la tangente en `a` y la secante) `parametrica`
   (`x="cos(3t)" y="sin(2t)" t=0..2pi`, o `:::pieza polar r="1 + cos(t)"`) `pendientes` (`f="x - y" h=0.1..1`: el campo de
   pendientes de y′ = f(x, y), la solución por un punto y Euler) y `geometria` (`A=(0,0) B=(4,0) C=(1,3)
-  O="circuncentro(A,B,C)" poligonos="ABC" medidas="angulo(ABC)"`: puntos que se arrastran) y `tabla` (`:::pieza tabla`, en la
-  línea de antes de una tabla: se ordena y se busca en ella; o `datos="x.csv"`). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
+  O="circuncentro(A,B,C)" poligonos="ABC" medidas="angulo(ABC)"`: puntos que se arrastran) `tabla` (`:::pieza tabla`, en la
+  línea de antes de una tabla: se ordena y se busca en ella; o `datos="x.csv"`) y `grafo` (`nodos="A B C"
+  aristas="A-B B>C:3"`: un editor de grafos; «Copiar la línea» da la pieza del grafo dibujado con el ratón). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
   diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.registrar(nombre, función)` en un script
   suyo (`md/libro/`). La librería y cómo se escribe una pieza: `md/piezas.js` y `md/piezas/`.
 - **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,
