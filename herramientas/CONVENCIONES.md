@@ -117,8 +117,10 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   O="circuncentro(A,B,C)" poligonos="ABC" medidas="angulo(ABC)"`: puntos que se arrastran) `tabla` (`:::pieza tabla`, en la
   línea de antes de una tabla: se ordena y se busca en ella; o `datos="x.csv"`) `grafo` (`nodos="A B C"
   aristas="A-B B>C:3"`: un editor de grafos; «Copiar la línea» da la pieza del grafo dibujado con el ratón; con
-  `algoritmo=anchura|profundidad|dijkstra|prim|kruskal desde=S [hasta=T]`, el algoritmo PASO A PASO) y `ordenar`
-  (`datos="5 2 8 1" algoritmo=burbuja|insercion|seleccion|mezcla|rapida`, paso a paso). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
+  `algoritmo=anchura|profundidad|dijkstra|prim|kruskal desde=S [hasta=T]`, el algoritmo PASO A PASO) `ordenar`
+  (`datos="5 2 8 1" algoritmo=burbuja|insercion|seleccion|mezcla|rapida`, paso a paso) y `escena`
+  (`t=0..2pi animar=t O="punto(0, 0)" P="punto(cos(t), sin(t), rastro)" r="segmento(O, P)"`: puntos, segmentos,
+  circunferencias, curvas y textos cuyas coordenadas son fórmulas; con `animar=t`, ▶ mueve `t` solo, en cualquier pieza). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
   diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.crear(nombre, {parametros, formulas,
   dibujar, leyenda, tabla})` (la tabla, opcional, al lado de la gráfica; en la leyenda y la tabla, fórmulas TeX entre
   `$…$`; o, con la API completa, `libroPiezas.registrar`) en un script suyo (`md/libro/piezas/`, en

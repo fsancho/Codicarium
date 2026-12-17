@@ -179,6 +179,8 @@ function veredicto(r)
         end
     end
     get(r, "tabla", nothing) == 0 && push!(avisos, ta("La tabla no tiene ninguna fila."))
+    an = get(r, "animacion", nothing)
+    an !== nothing && !an["cambia"] && push!(avisos, ta("Al animarla (▶), el dibujo no cambia."))
     r["fallos"] = errores
     r["avisos"] = avisos
     r["ok"] = isempty(errores)

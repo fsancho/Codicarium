@@ -402,6 +402,10 @@ answer ONLY with its line, nothing else:
 
 :::pieza funcion f="a*sin(b*x)" a=0..2 b=1..5 x=-6..6
 
+If what the reader has to see is a set of objects (points, segments, vectors, circles, polygons, curves, texts) that
+depend on some sliders or move by themselves, use the scene widget (escena; guide, section 1): it is one line, no
+code. A motion (a rolling wheel, a point running along a curve) is made with animar=t.
+
 If none fits, write a widget of your own with libroPiezas.crear, like the examples in the guide: first its line and
 then its code, complete, in a ```javascript block. No explanations before or after. The widget's name in lowercase
 and without accents (like “trapecios”); its texts for the reader (the legend), in the language of the text. Few

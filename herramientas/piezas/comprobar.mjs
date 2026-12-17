@@ -95,7 +95,7 @@ const tema = pathToFileURL(join(raiz, 'md', 'tema.js')).href;
 const salida = [];
 for (const [k, p] of pruebas.entries()) {
   errores = []; fase = 'carga';
-  const r = { id: p.id, montada: false, aviso: null, errores, lienzos: 0, color: 0, deslizadores: [], pasos: null, tabla: null, formulas: null, captura: null };
+  const r = { id: p.id, montada: false, aviso: null, errores, lienzos: 0, color: 0, deslizadores: [], pasos: null, animacion: null, tabla: null, formulas: null, captura: null };
   try {
     const base = pathToFileURL(join(p.carpeta || raiz, '/')).href;
     // (la pieza propia que se prueba, si la hay: en cuanto existe la librería de piezas, antes de que monte la página)
@@ -157,6 +157,17 @@ for (const [k, p] of pruebas.entries()) {
         if (inicio) huellas.add((await evaluar(MIRAR)).huella);
         s.cambia = huellas.size > 1;
         r.deslizadores.push(s);
+      }
+      // si se anima (▶): que la animación cambie el dibujo, y pararla (la captura, como estaba)
+      if (inicio && await evaluar(`!!document.querySelector('.pieza .pieza-animar')`)) {
+        fase = 'animación';
+        const antesAnim = (await evaluar(MIRAR)).huella;
+        await evaluar(`document.querySelector('.pieza .pieza-animar').click()`);
+        await espera(800);
+        const durante = (await evaluar(MIRAR)).huella;
+        await evaluar(`(() => { const b = document.querySelector('.pieza .pieza-animar'); if (b.textContent === '⏸') b.click();
+          const e = b.parentElement.querySelector('input'); e.value = e.dataset.antes || e.value; e.dispatchEvent(new Event('input')); })()`);
+        r.animacion = { cambia: durante !== antesAnim };
       }
       // si cuenta un algoritmo paso a paso: hasta el final, y vuelta al principio (la captura, del primero)
       if (await evaluar(`!!document.querySelector('.pieza .pieza-pasos')`)) {

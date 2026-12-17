@@ -61,6 +61,10 @@ SOLO con su línea, sin nada más:
 
 :::pieza funcion f="a*sin(b*x)" a=0..2 b=1..5 x=-6..6
 
+Si lo que tiene que ver el lector son unos objetos (puntos, segmentos, vectores, circunferencias, polígonos, curvas,
+textos) que dependen de unos deslizadores o que se mueven solos, usa la pieza escena (guía, apartado 1): es una línea,
+sin código. Un movimiento (una rueda que gira, un punto que recorre una curva) se hace con animar=t.
+
 Si ninguna sirve, escribe una pieza propia con libroPiezas.crear, como los ejemplos de la guía: primero su línea y
 después su código, entero, en un bloque ```javascript. Sin explicaciones antes ni después. El nombre de la pieza, en
 minúsculas y sin tildes (como «trapecios»); sus textos para el lector (la leyenda), en el idioma del texto. Pocos

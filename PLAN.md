@@ -955,7 +955,7 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       los enlaces); por eso el contenido impreso lleva también las secciones. Perdida: la accesibilidad del PDF
       etiquetado (para eso, el EPUB). PENDIENTE: pasar el EPUB por epubcheck (aquí no hay Java) y
       probarlo en lectores de verdad (Apple Books, Kobo, Thorium; en los que no admitan SVG dentro del texto, las fórmulas no se verían).
-- [ ] 10.12 **Piezas propias de un códice, propuestas por un modelo pequeño** (a, b y c hechos; d, más adelante) (decidido el 17-12-2026): que el autor
+- [x] 10.12 **Piezas propias de un códice, propuestas por un modelo pequeño** (a, b, c, d y e hechos) (decidido el 17-12-2026): que el autor
       diga qué quiere mostrar y a partir de qué (una fórmula, unos datos, un algoritmo del texto; y dónde: capítulo y
       sección) y un modelo de lenguaje modesto (el de su llm.toml) le proponga la pieza, comprobada sola y revisada en la
       bandeja. La clave es que el modelo escriba lo MENOS posible, en tres escalones: (1) configurar una pieza que ya
@@ -1007,6 +1007,17 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          suma de Riemann por la izquierda de x² en [0, 2]» → una pieza propia, `riemann`, correcta a la primera (75 s:
          solo los lápices de la guía; la integral, con Simpson). Falta probarlo con un modelo más pequeño.
       d) La pieza `escena`, si lo que piden los autores es sobre todo «un dibujo que se mueve».
+         HECHO (17-12-2026): md/piezas/escena.js (en inglés, scene). Cada objeto, un parámetro con su construcción entre
+         comillas, dibujados en el orden de la línea: punto(x, y) (sus coordenadas, P.x y P.y, valen en las fórmulas que
+         siguen), segmento, flecha, recta, circulo(C, r), poligono, grafica(fórmula de x), curva(fx, fy, s, desde, hasta)
+         y texto(A, '… {fórmula} …'); un punto, por su nombre o un par (P.x, 0); opciones color, ancho, discontinua,
+         relleno, radio, nombre y rastro (el camino del punto al moverse). Los errores, en su sitio y con qué falta. En
+         cualquier pieza de crear (y en la escena): animar=t (▶/⏸ junto al deslizador, duracion=5, bucle=no; se para al
+         tocar el deslizador o al salir de la vista; empieza parada: lo impreso es el valor inicial), ejes=no y
+         escala=igual|libre (la escala igual, ahora exacta: con la proporción del área de dibujo, no la del lienzo). Al
+         animar, la leyenda cambia en cada fotograma: `escribir` cambia solo el texto de alrededor de las fórmulas, que
+         quedan dibujadas. comprobar.mjs pulsa ▶ y avisa si el dibujo no cambia. La guía (catálogo y un párrafo, la escena
+         antes que una pieza propia), las instrucciones de proponer_pieza.jl, CONVENCIONES y la skill.
       e) (pedido por el autor el 17-12-2026) MÁS QUE UNA GRÁFICA, sin que el modelo programe más: en `crear`, una TABLA
          opcional al lado de la gráfica (`tabla(d)` devuelve {columnas, filas, marcada}; al lado en pantalla ancha, debajo
          en el móvil y al imprimir; se rehace al mover un deslizador) y FÓRMULAS TeX (`$…$`) en la leyenda y en la tabla,

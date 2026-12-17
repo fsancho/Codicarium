@@ -2085,6 +2085,7 @@
 "Una fórmula TeX tiene un error: {error}": "A TeX formula has an error: {error}",
 "Una fórmula se ha quedado sin dibujar (¿sin conexión para MathJax, o TeX mal escrito?): {texto}": "A formula was left undrawn (no connection for MathJax, or badly written TeX?): {texto}",
 "La tabla no tiene ninguna fila.": "The table has no rows.",
+"Al animarla (▶), el dibujo no cambia.": "When animated (▶), the drawing does not change.",
 "{n} deslizadores": {"one": "{n} slider", "other": "{n} sliders"},
 "{n} pasos": {"one": "{n} step", "other": "{n} steps"},
 "captura: {ruta}": "screenshot: {ruta}",
