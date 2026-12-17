@@ -1018,6 +1018,11 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          animar, la leyenda cambia en cada fotograma: `escribir` cambia solo el texto de alrededor de las fórmulas, que
          quedan dibujadas. comprobar.mjs pulsa ▶ y avisa si el dibujo no cambia. La guía (catálogo y un párrafo, la escena
          antes que una pieza propia), las instrucciones de proponer_pieza.jl, CONVENCIONES y la skill.
+         Probada con LLAMUS (17-12-2026), sin nombrarle la escena: «un punto que gira y su proyección dibuja el seno» →
+         una escena animada, con un punto con rastro que dibuja la onda al lado, a la primera (4 min); «la proyección de
+         v sobre u» → una escena con flechas, perpendicular, textos y el producto escalar, a la primera (2 min). De ahí:
+         las letras griegas escritas con su nombre (theta, omega0) se ven como letras (θ, ω₀) en los deslizadores y en
+         bonita(), que pone también los subíndices; el subíndice, con cifras de las de siempre (el 0 parecía una o).
       e) (pedido por el autor el 17-12-2026) MÁS QUE UNA GRÁFICA, sin que el modelo programe más: en `crear`, una TABLA
          opcional al lado de la gráfica (`tabla(d)` devuelve {columnas, filas, marcada}; al lado en pantalla ancha, debajo
          en el móvil y al imprimir; se rehace al mover un deslizador) y FÓRMULAS TeX (`$…$`) en la leyenda y en la tabla,
