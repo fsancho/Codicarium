@@ -35,6 +35,9 @@ incluir = [
     "Cursos/README.md",
     "empaquetar.jl",
     "sistema.toml",
+    # (las skills de Claude Code que sirven en cualquier códice: las de este repositorio que empiezan por «codice-»; las
+    # demás de .claude/skills son solo del repositorio del sistema)
+    ".claude/skills/codice-*",
 ]
 # Los que FUERON del sistema y pasan a ser de cada códice: actualizar_sistema.jl no los borra (aunque el códice no los
 # haya tocado), los deja como estén y los quita del registro. Un códice nuevo los recibe del esqueleto

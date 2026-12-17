@@ -339,6 +339,10 @@ cambian sus rutas en todo el códice. La primera parte
 
 ## 8. Al trabajar con Claude Code en un códice
 
+- **Skills del sistema** (en `.claude/skills/codice-*`, que viajan con el sistema y se ponen al día con él):
+  `codice-presentaciones` (preparar o revisar la presentación de un capítulo) y `codice-figuras-y-piezas` (elegir y
+  escribir una pieza interactiva, un lienzo de JavaScript, una figura de Julia o una página incrustada). Se usan solas
+  cuando la tarea es de lo suyo. Una skill PROPIA de un códice, con otro nombre (sin `codice-`).
 - Commit y push solo cuando el autor lo pida.
 - Antes de borrar o sobrescribir algo, mirarlo; lo retirado va a una carpeta `_antiguos/`.
 - Los procesos largos contra un modelo de lenguaje (resúmenes, preguntas, conceptos…) son a prueba de cortes: si se
