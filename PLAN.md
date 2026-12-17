@@ -955,3 +955,55 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       los enlaces); por eso el contenido impreso lleva también las secciones. Perdida: la accesibilidad del PDF
       etiquetado (para eso, el EPUB). PENDIENTE: pasar el EPUB por epubcheck (aquí no hay Java) y
       probarlo en lectores de verdad (Apple Books, Kobo, Thorium; en los que no admitan SVG dentro del texto, las fórmulas no se verían).
+- [ ] 10.12 **Piezas propias de un códice, propuestas por un modelo pequeño** (a, b y c hechos; d, más adelante) (decidido el 17-12-2026): que el autor
+      diga qué quiere mostrar y a partir de qué (una fórmula, unos datos, un algoritmo del texto; y dónde: capítulo y
+      sección) y un modelo de lenguaje modesto (el de su llm.toml) le proponga la pieza, comprobada sola y revisada en la
+      bandeja. La clave es que el modelo escriba lo MENOS posible, en tres escalones: (1) configurar una pieza que ya
+      existe (una línea `:::pieza …`, validada con el lector de fórmulas de piezas.js); (2) si ninguna sirve, rellenar el
+      hueco de una PLANTILLA (solo `dibujar` y la lista de sus parámetros, con la API L: deslizadores, ejes, leyenda,
+      pasos); (3) más adelante, una pieza `escena` declarativa (puntos, curvas, segmentos, textos cuyas coordenadas son
+      fórmulas de los deslizadores), sin JavaScript que revisar. Pasos:
+      a) LA GUÍA Y LA PLANTILLA: `md/piezas/GUIA.md` (compacta, para un modelo con poco contexto: el catálogo con un
+         ejemplo de cada pieza, la API L, la plantilla y dos piezas cortas comentadas) y `md/piezas/plantilla.js`; la
+         misma guía la usa la skill codice-figuras-y-piezas («crear una pieza propia»).
+         HECHO (17-12-2026): `libroPiezas.crear(nombre, {parametros, formulas, igualEscala, alto, dibujar, leyenda})`
+         en md/piezas.js: los parámetros por omisión, con la sintaxis de la línea (manda la línea); la librería pone
+         ejes, deslizadores, alto (el y=, o el de las fórmulas de x, que solo crece) y leyenda (que se rehace), y la
+         pieza dibuja con LÁPICES en coordenadas de la gráfica (d.curva, d.segmento, d.flecha, d.punto, d.poligono,
+         d.texto; d.v, d.f.f(x), d.formula.f, d.formato, d.bonita). La plantilla: la regla del trapecio; la guía, con
+         ella y la suma de vectores (ejes a la misma escala), las reglas y los errores frecuentes.
+      b) LA COMPROBACIÓN: estática (fórmulas; el código, solo la API: nada de fetch, eval, localStorage ni el DOM fuera
+         de su div) y en Chrome sin ventana (sin errores, lienzo no vacío, cada deslizador en sus extremos, captura);
+         los errores vuelven al modelo (uno o dos reintentos).
+         HECHO (17-12-2026): herramientas/piezas/comprobar_piezas.jl (+ comprobar.mjs; tarea «Comprobar las piezas
+         interactivas»). Sin opciones, cada :::pieza de los capítulos y las presentaciones (fuera de las vallas; la de
+         una tabla, con su tabla); con --linea y --codigo, una propuesta. El código, antes, sin navegador
+         (revisar_codigo: una sola llamada a libroPiezas.crear/registrar, nombre libre y en minúsculas, nada de la lista
+         prohibida, sin contar los comentarios); en Chrome, cada pieza sola en una página de prueba con todo lo del
+         códice (tema.js, sus scripts; <base> en la carpeta del capítulo, para sus datos): montada, aviso rojo, errores
+         de JavaScript (excepciones, console.error, ficheros del códice que no se leen) con la FASE en que salen
+         («a = máx»), píxeles de color además de los ejes, la huella del dibujo con cada deslizador en sus extremos
+         (en el mínimo, en el máximo y de vuelta, tras redibujar hasta que el dibujo está quieto: lo que llega a la
+         página después de montarse —letras, estilos— cambiaba el siguiente dibujo y hacía creer que el deslizador
+         cambiaba algo) y su tiempo, los pasos hasta el final, captura. ERRORES (código 1) y
+         AVISOS (deslizador que no cambia nada o tarda más de 100 ms, nada de color); --json para proponer_pieza.jl.
+         tabla.js lee sus datos desde document.baseURI (en un capítulo, lo mismo que antes).
+      c) LA HERRAMIENTA `proponer_pieza.jl` (tarea y formulario «Proponer una pieza» en el panel; escalones 1 y 2), su
+         sitio en la bandeja con la pieza viva y la captura; al aceptar, la línea para la sección o el fichero en
+         md/libro/piezas/ registrado en [web] scripts. Probarla con LLAMUS (un autor con un modelo modesto).
+         HECHO (17-12-2026), salvo la prueba con LLAMUS: herramientas/piezas/proponer_pieza.jl (--capitulo, --seccion,
+         --que, --a_partir; tarea «Proponer una pieza interactiva (LLM)»; cuaderno --pedir/--respuestas). El modelo
+         recibe la guía (sin §6 y §8) y el texto de la sección (Mapa/secciones.json) y responde con la línea y, si es
+         propia, el código en un bloque ```javascript. Se comprueba con comprobar_piezas.jl y lo que falle (errores y
+         avisos, en el idioma del CÓDICE) vuelve al modelo hasta dos veces; sin línea, no se guarda nada. Espera en
+         herramientas/piezas/propuestas/<id>.json (+ .js y .png; excluido de sistema.toml). En la bandeja, tipo «pieza»:
+         la pieza viva en un iframe AISLADO (sandbox sin allow-same-origin, con un localStorage en memoria; sus errores
+         de JavaScript, debajo), la línea y el código editables y «⟳ Probar con los cambios». Al aceptar: la línea al
+         final de su sección y, si es propia, md/libro/piezas/<nombre>.js y [web] scripts (EditarConfiguracion.guardar,
+         que aplica la configuración); deshacer lo quita todo (también scripts = [] si no estaba). Probado con el cuaderno
+         (una propia y una del sistema), el modelo falso de pruebas/ y un modelo simulado que se corrige (código con
+         fetch; un deslizador que no hace nada), y aceptar/deshacer desde la página. Y con LLAMUS (DeepSeek V4.1 Flash
+         1214, 17-12-2026), en el Muestrario: «S(n)/n² tiende a 1/2» → `sucesion` con `limite=1/2` a la primera (16 s); «la
+         suma de Riemann por la izquierda de x² en [0, 2]» → una pieza propia, `riemann`, correcta a la primera (75 s:
+         solo los lápices de la guía; la integral, con Simpson). Falta probarlo con un modelo más pequeño.
+      d) La pieza `escena`, si lo que piden los autores es sobre todo «un dibujo que se mueve».

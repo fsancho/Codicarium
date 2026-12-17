@@ -58,6 +58,8 @@ excluir = [
     "herramientas/idiomas/propuestas.json",
     # (las diapositivas que propone un modelo, mientras esperan la revisión: herramientas/presentaciones/proponer_diapositivas.jl)
     "herramientas/presentaciones/propuestas/*",
+    # (y las piezas interactivas: herramientas/piezas/proponer_pieza.jl)
+    "herramientas/piezas/propuestas/*",
     # (las herramientas propias de cada libro)
     "herramientas/libro/*",
     # (los ficheros propios de las páginas de cada libro: estilos, scripts, letras…)

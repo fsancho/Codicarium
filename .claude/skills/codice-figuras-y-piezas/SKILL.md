@@ -64,10 +64,15 @@ Las piezas del sistema (todos los parámetros, en la cabecera de `md/piezas/<pie
 - `ordenar`: `datos="5 2 8 1 9" algoritmo=burbuja|insercion|seleccion|mezcla|rapida` (o `n=12`: números
   desordenados, con «🔀 Otros datos»); hasta 60.
 
-Una pieza que el sistema no tiene: si es propia del tema del códice, se registra en un script suyo (`md/libro/x.js`,
-en `[web] scripts` de `libro.toml`) con `libroPiezas.registrar('nombre', function (div, p, L) { … })` (la API `L`
-—fórmulas, deslizadores, ejes, leyenda, reproductor de pasos `L.pasos`— en la cabecera de `md/piezas.js`). Si serviría
-a cualquier códice, propónsela al autor para el sistema: se hace en su repositorio, no aquí.
+Una pieza que el sistema no tiene, PROPIA del códice: sigue `md/piezas/GUIA.md` (corta; la misma que usa un modelo
+de lenguaje para proponerlas con la tarea «Proponer una pieza interactiva», `herramientas/piezas/proponer_pieza.jl`,
+cuyas propuestas el autor revisa, vivas, en la bandeja; si la pieza la escribes tú, no hace falta pasar por ella). Lo normal es `libroPiezas.crear('nombre', {parametros, formulas, dibujar, leyenda})`
+en `md/libro/piezas/<nombre>.js` (añadido a `[web] scripts` de `libro.toml`): la librería pone ejes, deslizadores,
+alto y leyenda, y la pieza solo dibuja con sus lápices (`d.curva`, `d.punto`, `d.segmento`, `d.flecha`,
+`d.poligono`, `d.texto`). Para empezar, copia `md/piezas/plantilla.js` (la regla del trapecio, comentada). Si
+necesita más (arrastrar, pasos, un lienzo sin ejes), `libroPiezas.registrar` con la API completa (cabecera de
+`md/piezas.js`). Si serviría a cualquier códice, propónsela al autor para el sistema: se hace en su repositorio, no
+aquí.
 
 ## 3. Bloques de JavaScript con lienzo (animaciones e interacción)
 
@@ -105,6 +110,10 @@ queda como cartel y al imprimir). Opciones: `md/incrustados.js`.
 
 ## 6. Comprobar
 
+0. `julia --project=Julia/Servidor herramientas/piezas/comprobar_piezas.jl` (todas las piezas del códice; o
+   `--linea=':::pieza …'`, y `--codigo=md/libro/piezas/x.js` para una propia, que revisa además su código;
+   `--capturas=carpeta` deja una imagen de cada una para mirarla): monta cada pieza en Chrome sin ventana y dice si
+   no se monta, si da errores (con qué deslizador), si no dibuja nada, si un deslizador no hace nada o tarda.
 1. Abrir la página (el capítulo, o la diapositiva) y mirar que la pieza se dibuja sin aviso rojo, que sus deslizadores
    hacen lo esperado y que los valores iniciales cuentan ya algo (es lo que se imprime y lo que ve quien no toca).
    Si tienes forma de abrirla tú en un navegador, hazlo; si no, dile al autor exactamente qué mirar.

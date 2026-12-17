@@ -133,11 +133,51 @@ const CONTENIDO = {
                               : t('Al aceptarlas se crea la presentación del capítulo (<code>presentacion.html</code>) con ellas.')}
       ${t('Puedes retocarlas aquí antes. «[[> #etiqueta]]» trae un bloque del capítulo; «!!!notas», lo que ve solo el ponente.')}
       <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
+  pieza: c => `${(c.errores || []).length ? `<p class="comprobacion">${c.errores.map(e => '✗ ' + esc(e)).join('<br>')}</p>` : ''}
+    ${(c.avisos || []).length ? `<p class="comprobacion">${c.avisos.map(e => '⚠ ' + esc(e)).join('<br>')}</p>` : ''}
+    ${c.a_partir ? `<p class="nota">${t('A partir de: {texto}', {texto: esc(c.a_partir)})}</p>` : ''}
+    <div class="rotulo">${t('Así la ve el lector (pruébala)')}</div>
+    <iframe id="pieza-vista" sandbox="allow-scripts" srcdoc="${esc(paginaPieza(c, c.linea, c.codigo))}"
+      style="width: 100%; height: 560px; border: 1px solid #ddd; border-radius: 4px; background: #fff"></iframe>
+    <p id="pieza-errores" class="comprobacion" hidden style="white-space: pre-line"></p>
+    <div class="rotulo">${t('Su línea (va al final de su sección del capítulo)')}</div>
+    <textarea id="pieza-linea" rows="2" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.linea)}</textarea>
+    ${c.codigo != null ? `<div class="rotulo">${t('El código de la pieza propia (va a md/libro/piezas/ y a [web] scripts de libro.toml)')}</div>
+    <textarea id="pieza-codigo" rows="18" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.codigo)}</textarea>` : ''}
+    <p class="nota"><button class="sec" onclick="probarPieza()">${t('⟳ Probar con los cambios')}</button>
+      ${t('Puedes retocar la línea (y el código) y probarla aquí antes de aceptarla.')}</p>`,
   imagen: (e, x) => `<p><img src="/imagen?ruta=${encodeURIComponent(x.clave)}" alt=""></p>
     <dl>${['tipo', 'origen', 'autor', 'fuente', 'licencia', 'accion', 'nota'].filter(c => e[c]).map(c => `<dt>${ROTULOS[c] || c}</dt><dd>${esc(e[c])}</dd>`).join('')}
     ${(e.paginas || []).length ? `<dt>${t('páginas')}</dt><dd>${e.paginas.map(esc).join(', ')}</dd>` : ''}</dl>`,
 };
 
+// (la página de prueba de una pieza propuesta: como un capítulo con solo su línea; su código, si es propia, en cuanto
+//  existe la librería de piezas. En un iframe aislado —sandbox, sin allow-same-origin—: no llega al panel)
+//  (aislada, no tiene localStorage: uno en memoria, para que la página no se pare; sus errores, a la tarjeta)
+const AISLADA = `<script>window.onerror = function (m, f, l) { parent.postMessage({piezaError: m + (l ? ' (' + l + ')' : '')}, '*'); };
+(function () { try { window.localStorage.length; } catch (e) {
+  var M = function () { var d = {}; return {getItem: function (k) { return k in d ? d[k] : null; }, setItem: function (k, v) { d[k] = String(v); },
+    removeItem: function (k) { delete d[k]; }, clear: function () { d = {}; }, key: function (i) { return Object.keys(d)[i] || null; },
+    get length() { return Object.keys(d).length; }}; };
+  Object.defineProperty(window, 'localStorage', {value: M(), configurable: true});
+  Object.defineProperty(window, 'sessionStorage', {value: M(), configurable: true}); } })();<\/script>`;
+window.addEventListener('message', e => {
+  const z = $('pieza-errores');
+  if (z && e.source === ($('pieza-vista') || {}).contentWindow && e.data && e.data.piezaError) {
+    z.hidden = false; z.textContent += '✗ ' + e.data.piezaError + '\n';
+  }
+});
+function paginaPieza(c, linea, codigo) {
+  const propia = codigo ? `<script>(function w() { if (window.libroPiezas) { var s = document.createElement('script');
+    s.textContent = ${JSON.stringify(codigo).replace(/</g, '\\u003c')}; document.head.append(s); } else { setTimeout(w, 5); } })();<\/script>` : '';
+  return `<meta charset="utf-8" lang="${esc(c.idioma)}">${AISLADA}<base href="${esc(c.base)}">${propia}` +
+         `<script src="${esc(c.tema)}" markdeep="2"><\/script><plaintext>\n\n${linea}\n`;
+}
+function probarPieza() {
+  const x = lista()[k];
+  $('pieza-errores').hidden = true; $('pieza-errores').textContent = '';
+  $('pieza-vista').srcdoc = paginaPieza(x.contenido, $('pieza-linea').value.replace(/\s*\n\s*/g, ' '), $('pieza-codigo') ? $('pieza-codigo').value : null);
+}
 function pintar() {
   const tot = B.elementos.length;
   $('resumen').textContent = tot ? tn(tot, '{n} pendiente de revisión', '{n} pendientes de revisión') : t('nada pendiente');
@@ -180,6 +220,9 @@ function marcar(accion) {
     orden.valor = x.contenido.plural ? {one: $('trad-one').value, other: $('trad-other').value} : $('trad').value;
   }
   if (x.tipo === 'diapositivas' && accion === 'revisado') orden.valor = $('diapos').value;   // (también retocadas)
+  if (x.tipo === 'pieza' && accion === 'revisado') {                  // (la línea y el código, tal como estén en la tarjeta)
+    orden.valor = {linea: $('pieza-linea').value, codigo: $('pieza-codigo') ? $('pieza-codigo').value : null};
+  }
   api('bandeja', orden).then(r => {
     if (r.error) { alert(r.error); return; }
     hechos.unshift({tipo: x.tipo, clave: x.clave, titulo: x.titulo, accion});

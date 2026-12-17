@@ -142,6 +142,95 @@
    "poner_al_dia": false
   },
   {
+   "id": "comprobar_piezas",
+   "seccion": "Páginas",
+   "titulo": "Comprobar las piezas interactivas",
+   "cuando": "Tras poner o cambiar una pieza (:::pieza) o una pieza propia del códice: monta cada una en Chrome sin ventana y avisa si no se monta, si dice algo en rojo, si da errores de JavaScript, si no dibuja nada, si un deslizador no cambia nada o tarda, y recorre los pasos de las que cuentan un algoritmo. Necesita Node 22+ y Chrome.",
+   "duracion": "un par de segundos por pieza",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/piezas/comprobar_piezas.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "proponer_pieza",
+   "seccion": "Páginas",
+   "titulo": "Proponer una pieza interactiva (LLM)",
+   "cuando": "Dices qué quieres que vea el lector en una sección (y a partir de qué: una fórmula, unos datos, un algoritmo) y un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) propone una pieza interactiva, con la guía de las piezas (md/piezas/GUIA.md): una del sistema con sus parámetros o, si ninguna sirve, una propia del códice, con su código. Se comprueba sola en Chrome (y lo que falle se le devuelve al modelo para que lo corrija); en «Revisar» se ve funcionando, se retoca y se acepta: la línea va al final de su sección y, si es propia, su código a md/libro/piezas/, en [web] scripts de libro.toml.",
+   "duracion": "uno o dos minutos",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (su carpeta en Temas/, o su id en el mapa)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Sección: parte de su título (vacío = al final del capítulo)"
+    },
+    {
+     "nombre": "que",
+     "tipo": "texto",
+     "etiqueta": "Qué tiene que ver el lector"
+    },
+    {
+     "nombre": "a_partir",
+     "tipo": "texto",
+     "etiqueta": "A partir de qué (una fórmula, unos datos, un algoritmo…)"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/piezas/proponer_pieza.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_\\-]+$",
+     "error": "capítulo no válido (su carpeta, p. ej. Mi_Capitulo)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[^\n\r]{1,150}$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "que",
+     "forma": "opcion",
+     "prefijo": "--que=",
+     "obligatorio": true,
+     "patron": "^[^\n\r]{3,500}$",
+     "error": "di en una línea qué tiene que ver el lector"
+    },
+    {
+     "param": "a_partir",
+     "forma": "opcion",
+     "prefijo": "--a_partir=",
+     "patron": "^[^\n\r]{1,500}$",
+     "error": "«a partir de qué», en una línea"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
    "id": "asistente",
    "seccion": "Ayuda de las librerías",
    "titulo": "Regenerar el índice del asistente del lector",

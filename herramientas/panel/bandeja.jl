@@ -13,7 +13,8 @@ Cada elemento: {tipo, clave, titulo, subtitulo, motivo, estado, contenido, edita
 # (una función, no una constante: los nombres, en el idioma del autor, que puede cambiarlo con el panel abierto)
 tipos_bandeja() = Dict("concepto" => ta("Conceptos propuestos"), "pregunta" => ta("Preguntas de autoevaluación"), "resumen" => ta("Resúmenes de conceptos"),
                        "pegamento" => ta("Textos de enlace"), "referencia" => ta("Referencias"), "imagen" => ta("Imágenes"),
-                       "traduccion" => ta("Traducciones propuestas"), "diapositivas" => ta("Diapositivas propuestas"))
+                       "traduccion" => ta("Traducciones propuestas"), "diapositivas" => ta("Diapositivas propuestas"),
+                       "pieza" => ta("Piezas propuestas"))
 
 # (el nombre de un conjunto de textos y la clave de una traducción propuesta en la bandeja: conjunto|código|texto)
 nombre_conjunto(c) = c == "lector" ? ta("lo que ve el lector") : c == "autor" ? ta("el panel y las herramientas") : ta("el Scriptorium")
@@ -110,6 +111,23 @@ function datos_bandeja()
             "editar" => enlace, "editar_rotulo" => ta("Ver la sección →"),
             "boton" => ta("✓ Aceptar (a la presentación)"), "quitable" => true))
     end
+    # Piezas interactivas que ha propuesto un modelo (herramientas/piezas/proponer_pieza.jl): se ven funcionando en la
+    # tarjeta, se aceptan tal cual o retocadas y van a su sección (y, si son propias, a md/libro/piezas/)
+    for x in (try ProponerPieza.pendientes(RAIZ) catch; [] end)
+        enlace = "/libro/Temas/" * x["capitulo"] * "/index.html"
+        errores = get(x, "errores", [])
+        push!(elementos, Dict("tipo" => "pieza", "clave" => x["id"], "titulo" => x["que"],
+            "subtitulo" => x["capitulo"] * (isempty(x["seccion"]) ? "" : " · " * x["seccion"]),
+            "estado" => isempty(errores) ? "revisar" : "error",
+            "motivo" => x["codigo"] === nothing ? ta("una pieza del sistema, propuesta por {modelo}"; modelo = x["modelo"]) :
+                                                  ta("una pieza propia, «{nombre}», propuesta por {modelo}"; nombre = something(x["nombre"], "?"), modelo = x["modelo"]),
+            "contenido" => Dict("linea" => x["linea"], "codigo" => x["codigo"], "a_partir" => x["a_partir"],
+                                "errores" => errores, "avisos" => get(x, "avisos", []),
+                                "base" => "/libro/Temas/" * x["capitulo"] * "/", "tema" => "/libro/md/tema.js",
+                                "idioma" => string(something(dato(configuracion_libro(RAIZ), "libro", "idioma", "es"), "es"))),
+            "editar" => enlace, "editar_rotulo" => ta("Ver el capítulo →"),
+            "boton" => ta("✓ Aceptar (al capítulo)"), "quitable" => true))
+    end
     tipos = tipos_bandeja()
     cuentas = Dict(t => count(x -> x["tipo"] == t, elementos) for t in keys(tipos))
     return Dict("elementos" => elementos, "cuentas" => cuentas, "tipos" => tipos)
@@ -119,7 +137,7 @@ end
 function marcar_bandeja(orden)
     tipo, clave, accion = String(orden["tipo"]), String(orden["clave"]), String(get(orden, "accion", "revisado"))
     accion in ("revisado", "quitar") || error(ta("acción no válida"))
-    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion", "diapositivas")) && error(ta("eso no se puede quitar desde la bandeja"))
+    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion", "diapositivas", "pieza")) && error(ta("eso no se puede quitar desde la bandeja"))
     if tipo == "concepto"
         carpeta, ancla, cual, id = split(clave, '|'; limit = 4)
         return editar_conceptos(Dict("accion" => accion == "quitar" ? "quitar" : "aceptar",
@@ -147,6 +165,8 @@ function marcar_bandeja(orden)
         carpeta, cual = split(clave, '|'; limit = 2)
         return accion == "quitar" ? ProponerDiapositivas.quitar!(RAIZ, carpeta, cual) :
                                     ProponerDiapositivas.aceptar!(RAIZ, carpeta, cual, get(orden, "valor", nothing))
+    elseif tipo == "pieza"                            # (con «valor», la línea y el código retocados en la tarjeta)
+        return accion == "quitar" ? ProponerPieza.quitar!(RAIZ, clave) : ProponerPieza.aceptar!(RAIZ, clave, get(orden, "valor", nothing))
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
@@ -174,6 +194,8 @@ function desmarcar_bandeja(tipo, clave, accion = "revisado")
         return ProponerTraducciones.deshacer!(RAIZ, clave_traduccion(clave)...)
     elseif tipo == "diapositivas"
         return ProponerDiapositivas.deshacer!(RAIZ, split(clave, '|'; limit = 2)...)
+    elseif tipo == "pieza"
+        return ProponerPieza.deshacer!(RAIZ, clave)
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end

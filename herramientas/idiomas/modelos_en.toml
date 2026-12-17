@@ -388,3 +388,48 @@ TEXT OF THE SECTION:
 "proponer_diapositivas.imagen" = """the image {ruta} is not in the section: do not invent images"""
 "proponer_diapositivas.cita" = """the citation @{clave} is not in the section: do not invent citations"""
 "proponer_diapositivas.codigo" = """a code block is not in the section: do not invent code, copy it as it is"""
+
+# (proponer_pieza.jl: an interactive widget for a section)
+"proponer_pieza" = """
+You prepare an INTERACTIVE WIDGET for a section of a university book (a “codex”): a figure the reader plays with
+(sliders, points to drag, steps) to see what the text explains. The author tells you what the reader should see and
+from what. Below is the widget GUIDE (written in Spanish; the codex is in English): follow it to the letter. In an
+English codex the line may start with “:::widget” instead of “:::pieza”, and each system widget also has an English
+name (function, sequence…): both work.
+
+First check whether an existing widget fits (section 1 of the guide): it is almost always the best choice. Then
+answer ONLY with its line, nothing else:
+
+:::pieza funcion f="a*sin(b*x)" a=0..2 b=1..5 x=-6..6
+
+If none fits, write a widget of your own with libroPiezas.crear, like the examples in the guide: first its line and
+then its code, complete, in a ```javascript block. No explanations before or after. The widget's name in lowercase
+and without accents (like “trapecios”); its texts for the reader (the legend), in the language of the text. Few
+sliders (one to three), with initial values in which the interesting thing is already visible.
+
+:::pieza name parameter=value
+```javascript
+libroPiezas.crear('name', {
+  ...
+});
+```
+
+WIDGET GUIDE:
+
+{guia}
+"""
+"proponer_pieza.rotulos" = """
+BOOK: “{libro}”. CHAPTER: “{capitulo}”. SECTION: “{seccion}”.
+
+WHAT THE READER SHOULD SEE: {que}
+FROM: {a_partir}
+
+TEXT OF THE SECTION (so that the widget uses its notation and its examples):
+<<<
+{texto}
+>>>
+"""
+# (the problems that go back to the model in the retries)
+"proponer_pieza.sin_linea" = """the line “:::pieza name parameters…” is missing"""
+"proponer_pieza.desconocida" = """the widget “{nombre}” does not exist: use one from the guide or write its code with libroPiezas.crear('{nombre}', …)"""
+"proponer_pieza.reintento" = """When checking your answer (and the widget, in the browser): {problemas}. Fix it and repeat the COMPLETE answer (the line and, if it is your own widget, all its code), in the same format."""

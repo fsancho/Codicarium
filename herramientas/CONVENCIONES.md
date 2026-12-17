@@ -119,8 +119,12 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   aristas="A-B B>C:3"`: un editor de grafos; «Copiar la línea» da la pieza del grafo dibujado con el ratón; con
   `algoritmo=anchura|profundidad|dijkstra|prim|kruskal desde=S [hasta=T]`, el algoritmo PASO A PASO) y `ordenar`
   (`datos="5 2 8 1" algoritmo=burbuja|insercion|seleccion|mezcla|rapida`, paso a paso). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
-  diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.registrar(nombre, función)` en un script
-  suyo (`md/libro/`). La librería y cómo se escribe una pieza: `md/piezas.js` y `md/piezas/`.
+  diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.crear(nombre, {parametros, formulas,
+  dibujar, leyenda})` (o, con la API completa, `libroPiezas.registrar`) en un script suyo (`md/libro/piezas/`, en
+  `[web] scripts`); cómo, en `md/piezas/GUIA.md` (y `md/piezas/plantilla.js`, para copiarla). La librería: `md/piezas.js`.
+  Una pieza la puede PROPONER un modelo (tarea «Proponer una pieza interactiva», `piezas/proponer_pieza.jl`: se dice qué
+  tiene que ver el lector y a partir de qué); se comprueba sola en Chrome y se revisa, viva, en la bandeja. Tras poner o
+  cambiar piezas, tarea «Comprobar las piezas interactivas».
 - **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,
   `## Referencias` y `<div class="referencias" data-lecturas="id1,id2"></div>` (lecturas recomendadas no citadas).
 - **Escollos conocidos de markdeep 2.01**: una valla `~~~~Julia ` con un espacio al final NO se reconoce; un bloque
