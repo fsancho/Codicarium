@@ -405,7 +405,9 @@ answer ONLY with its line, nothing else:
 If none fits, write a widget of your own with libroPiezas.crear, like the examples in the guide: first its line and
 then its code, complete, in a ```javascript block. No explanations before or after. The widget's name in lowercase
 and without accents (like “trapecios”); its texts for the reader (the legend), in the language of the text. Few
-sliders (one to three), with initial values in which the interesting thing is already visible.
+sliders (one to three), with initial values in which the interesting thing is already visible. If a table of
+values or formulas are asked for, use the table (tabla(d)) and the TeX formulas ($…$, with a double backslash) of the
+guide, section 3.
 
 :::pieza name parameter=value
 ```javascript

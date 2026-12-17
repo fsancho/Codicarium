@@ -120,7 +120,8 @@ este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL 
   `algoritmo=anchura|profundidad|dijkstra|prim|kruskal desde=S [hasta=T]`, el algoritmo PASO A PASO) y `ordenar`
   (`datos="5 2 8 1" algoritmo=burbuja|insercion|seleccion|mezcla|rapida`, paso a paso). Valen en un capítulo, dentro de un bloque o una pestaña, y en una
   diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.crear(nombre, {parametros, formulas,
-  dibujar, leyenda})` (o, con la API completa, `libroPiezas.registrar`) en un script suyo (`md/libro/piezas/`, en
+  dibujar, leyenda, tabla})` (la tabla, opcional, al lado de la gráfica; en la leyenda y la tabla, fórmulas TeX entre
+  `$…$`; o, con la API completa, `libroPiezas.registrar`) en un script suyo (`md/libro/piezas/`, en
   `[web] scripts`); cómo, en `md/piezas/GUIA.md` (y `md/piezas/plantilla.js`, para copiarla). La librería: `md/piezas.js`.
   Una pieza la puede PROPONER un modelo (tarea «Proponer una pieza interactiva», `piezas/proponer_pieza.jl`: se dice qué
   tiene que ver el lector y a partir de qué); se comprueba sola en Chrome y se revisa, viva, en la bandeja. Tras poner o

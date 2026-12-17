@@ -64,7 +64,8 @@ SOLO con su línea, sin nada más:
 Si ninguna sirve, escribe una pieza propia con libroPiezas.crear, como los ejemplos de la guía: primero su línea y
 después su código, entero, en un bloque ```javascript. Sin explicaciones antes ni después. El nombre de la pieza, en
 minúsculas y sin tildes (como «trapecios»); sus textos para el lector (la leyenda), en el idioma del texto. Pocos
-deslizadores (de uno a tres), con valores iniciales en los que ya se vea lo interesante.
+deslizadores (de uno a tres), con valores iniciales en los que ya se vea lo interesante. Si se pide una tabla de
+valores o fórmulas, la tabla (tabla(d)) y las fórmulas TeX ($…$, con la barra doble) de la guía, apartado 3.
 
 :::pieza nombre parametro=valor
 ```javascript

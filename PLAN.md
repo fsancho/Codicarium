@@ -1007,3 +1007,16 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          suma de Riemann por la izquierda de x² en [0, 2]» → una pieza propia, `riemann`, correcta a la primera (75 s:
          solo los lápices de la guía; la integral, con Simpson). Falta probarlo con un modelo más pequeño.
       d) La pieza `escena`, si lo que piden los autores es sobre todo «un dibujo que se mueve».
+      e) (pedido por el autor el 17-12-2026) MÁS QUE UNA GRÁFICA, sin que el modelo programe más: en `crear`, una TABLA
+         opcional al lado de la gráfica (`tabla(d)` devuelve {columnas, filas, marcada}; al lado en pantalla ancha, debajo
+         en el móvil y al imprimir; se rehace al mover un deslizador) y FÓRMULAS TeX (`$…$`) en la leyenda y en la tabla,
+         que MathJax dibuja solo cuando cambian (al arrastrar, al soltar). La guía, con un ejemplo; la comprobación en
+         Chrome mira también la tabla y las fórmulas (TeX con errores, sin dibujar).
+         HECHO (17-12-2026): en md/piezas.js, `tabla(d)` (tablaDatos: la tabla se rehace celda a celda, con la fila
+         marcada a la vista dentro de su caja, que mide lo que la gráfica cuando están lado a lado: flex, la tabla con su
+         ancho natural) y `escribir` (cada texto de la leyenda y de la tabla se reescribe solo si cambia; `$…$` → \(…\) y
+         MathJax, con libroDibujarFormulas, 250 ms después del último cambio y una sola vez por elemento). También las
+         leyendas de las piezas del sistema admiten fórmulas. La guía, con un tercer ejemplo (Riemann con tabla) y sus
+         errores frecuentes; comprobar.mjs, el número de filas, las fórmulas con error o sin dibujar y la tabla en la huella
+         de cada deslizador. Probado en pantalla ancha, en el móvil, arrastrando deprisa y con LLAMUS: «la suma de los n
+         primeros impares es n²» → una pieza propia con el cuadrado en capas, la tabla y la fórmula, a la primera.

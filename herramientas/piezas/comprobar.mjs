@@ -82,6 +82,11 @@ const MIRAR = `(() => {
       if (px[i + 3] > 40 && Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2]) > 24) color++;
     }
   });
+  // (y lo que dice su tabla de datos, si la tiene: un deslizador puede cambiar solo la tabla; sin las fórmulas, que
+  //  MathJax dibuja un momento después)
+  d.querySelectorAll('table.pieza-datos td:not([data-tex])').forEach(c => {
+    for (const ch of c.textContent) huella = (huella * 31 + ch.charCodeAt(0)) % 1000000007;
+  });
   return {huella, color};
 })()`;
 
@@ -90,7 +95,7 @@ const tema = pathToFileURL(join(raiz, 'md', 'tema.js')).href;
 const salida = [];
 for (const [k, p] of pruebas.entries()) {
   errores = []; fase = 'carga';
-  const r = { id: p.id, montada: false, aviso: null, errores, lienzos: 0, color: 0, deslizadores: [], pasos: null, captura: null };
+  const r = { id: p.id, montada: false, aviso: null, errores, lienzos: 0, color: 0, deslizadores: [], pasos: null, tabla: null, formulas: null, captura: null };
   try {
     const base = pathToFileURL(join(p.carpeta || raiz, '/')).href;
     // (la pieza propia que se prueba, si la hay: en cuanto existe la librería de piezas, antes de que monte la página)
@@ -158,6 +163,19 @@ for (const [k, p] of pruebas.entries()) {
         fase = 'pasos';
         r.pasos = await evaluar(`(() => { const b = document.querySelectorAll('.pieza .pieza-pasos .pieza-boton'); let k = 1;
           while (!b[2].disabled && k < 5000) { b[2].click(); k++; } b[0].click(); return k; })()`);
+      }
+      // la tabla de datos (cuántas filas) y las fórmulas TeX: con errores de MathJax, o sin dibujar (tras esperarlo)
+      r.tabla = await evaluar(`(() => { const t = document.querySelector('.pieza table.pieza-datos'); return t ? t.tBodies[0].rows.length : null; })()`);
+      if (await evaluar(`!!document.querySelector('.pieza [data-tex]')`)) {
+        fase = 'fórmulas';
+        for (let i = 0; i < 40; i++) {
+          await espera(250);
+          r.formulas = await evaluar(`(() => { const d = document.querySelector('.pieza');
+            const malas = [...d.querySelectorAll('mjx-merror')].map(e => e.getAttribute('data-mjx-error') || e.textContent).slice(0, 3);
+            const crudas = [...d.querySelectorAll('[data-tex]')].filter(e => /\\\\\\(|\\\\\\[/.test(e.textContent)).map(e => e.textContent.slice(0, 60)).slice(0, 3);
+            return {malas, crudas}; })()`);
+          if (!r.formulas.crudas.length) break;
+        }
       }
       if (p.captura) {
         fase = 'captura';

@@ -169,6 +169,16 @@ function veredicto(r)
         s["cambia"] || r["lienzos"] == 0 || push!(avisos, ta("Mover el deslizador «{nombre}» no cambia el dibujo."; nombre = s["nombre"]))
         s["ms"] > LENTO_MS && push!(avisos, ta("El deslizador «{nombre}» tarda {ms} ms en redibujar: irá a saltos."; nombre = s["nombre"], ms = s["ms"]))
     end
+    fo = get(r, "formulas", nothing)
+    if fo !== nothing
+        for m in fo["malas"]
+            push!(errores, ta("Una fórmula TeX tiene un error: {error}"; error = m))
+        end
+        for c in fo["crudas"]
+            push!(avisos, ta("Una fórmula se ha quedado sin dibujar (¿sin conexión para MathJax, o TeX mal escrito?): {texto}"; texto = c))
+        end
+    end
+    get(r, "tabla", nothing) == 0 && push!(avisos, ta("La tabla no tiene ninguna fila."))
     r["fallos"] = errores
     r["avisos"] = avisos
     r["ok"] = isempty(errores)
