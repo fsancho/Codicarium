@@ -544,12 +544,19 @@ herramientas del autor pueden seguir en Julia (el taller).
       libro, en un párrafo «Fuera del libro:» que se ve aparte. Después, «Más sencillo», «Con un ejemplo» y «¿Qué
       necesito saber antes?» (este, con los requisitos del mapa). Una duda escrita sobre el trozo también va por aquí.
       Probado con un modelo falso que guarda lo que recibe.
-- [ ] Siguientes fuentes para «Explícame esto» (propuestas el 11-12-2026): (3) los conceptos de la sección en el
+- [x] Siguientes fuentes para «Explícame esto» (propuestas el 11-12-2026): (3) los conceptos de la sección en el
       mapa (no solo los que nombra el trozo), (5) el perfil del lector (`[asistente] lectores` ya va; quizá el curso
       que sigue) y (6) una búsqueda mejor para trozos con poca palabra (una fórmula sola).
       (14-12-2026) Hechas la (3) —con los conceptos que nombra el trozo entran los que DEFINE su sección, hasta
       MAX_ANCLADOS— y la (6) —un trozo de menos de tres palabras se busca también con el texto que lo rodea—. Queda la
       (5): la página no sabe qué curso sigue el lector.
+      (18-12-2026) Hecha la (5): sí lo sabe, porque la página de un curso lo apunta en sessionStorage (md/cursos.js; ya lo
+      usaban la barra de arriba, el repaso y las anotaciones). Con un curso, el ORDEN DE LECTURA es el de su itinerario
+      (curso.js + libro.js), y el modelo recibe el curso (título, titulación, institución), si el capítulo está en él,
+      los capítulos que el curso no lleva y, en los fragmentos de esos, «(de un capítulo que no está en su curso)». Las
+      instrucciones (es y en, regla 4): no darlos por sabidos, recomendarlos como lectura aparte y explicar al nivel de
+      su titulación. Igual en el servidor (Asistente.explicar_seleccion) y en «📋 Copiar para un chat». Probado con el
+      modelo falso: un capítulo del curso, uno que no lleva, sin curso (como antes) y la copia para un chat.
 - [x] (11-12-2026) «📋 Copiar para un chat», para TODOS los lectores (con modelo, sin él y sin servidor): junto a
       «Redactar una respuesta» / «Explícamelo» (y solo, si no hay modelo), copia la misma petición que el servidor
       manda al modelo —instrucciones, contexto del trozo y fragmentos, cada uno con su enlace a la web del códice— en UN
