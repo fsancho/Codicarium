@@ -1,6 +1,6 @@
 ---
 name: propagar-y-publicar
-description: Llevar un cambio del sistema Codicarium a los cinco códices (actualizar_sistema.jl --aplicar, commit y push en cada uno) y volver a publicar sus webs en GitHub Pages, comprobando que la web publicada ya sirve el cambio. Úsala cuando el autor pida «súbelo», «propágalo», «publica las webs» o el ciclo habitual tras un cambio del sistema; también para publicar solo la web de un códice tras cambiar su contenido o su libro.toml.
+description: Llevar un cambio del sistema Codicarium a los seis códices (actualizar_sistema.jl --aplicar, commit y push en cada uno) y volver a publicar sus webs en GitHub Pages, comprobando que la web publicada ya sirve el cambio. Úsala cuando el autor pida «súbelo», «propágalo», «publica las webs» o el ciclo habitual tras un cambio del sistema; también para publicar solo la web de un códice tras cambiar su contenido o su libro.toml.
 ---
 
 # Propagar el sistema y publicar las webs
@@ -12,8 +12,9 @@ que el autor lo haya pedido en esta conversación («súbelo», «propágalo», 
 
 1. **Probado en el códice de ejemplo** (este repositorio): la página en el navegador (skill `probar-en-navegador`), el
    servidor o el panel, según lo que se haya cambiado. No se propaga nada sin probar.
-2. **Los códices**: los de la lista de `CLAUDE.md` (hoy IA, Lógica, FYPI, NetLogo e Inferencia Causal, carpetas
-   hermanas de esta). Mira si en `C:\Users\fsancho\Proyectos` ha aparecido otro códice (tiene `libro.toml` y
+2. **Los códices**: los de la lista de `CLAUDE.md` (hoy IA, Lógica, FYPI, NetLogo, Inferencia Causal y el
+   tutorial en inglés, HowACodexIsMade; carpetas hermanas de esta). Un códice sin remoto (HowACodexIsMade, por ahora)
+   recibe el commit sin push, y uno sin `[web] url` no se publica. Mira si en `C:\Users\fsancho\Proyectos` ha aparecido otro códice (tiene `libro.toml` y
    `sistema.toml`): si es así, pregunta al autor si se añade a la lista (de `CLAUDE.md` y de `propagar.sh`).
 3. **`git status` en Codicarium**: hay sesiones en paralelo. Añade solo los ficheros de ESTE cambio (nunca
    `git add -A` aquí): nada de `portal/cabecera/*`, `_antiguos/portal_cabecera/`, `llm.toml` ni ficheros ajenos.
@@ -34,7 +35,7 @@ bash .claude/skills/propagar-y-publicar/propagar.sh aplicar "Sistema al día: <l
 
 Co-Authored-By: …"
 
-# 4. publicar las webs (las que tienen [web] url: hoy, los cinco). El TUTORIAL (el códice de ejemplo de
+# 4. publicar las webs (las que tienen [web] url: hoy, los cinco primeros). El TUTORIAL (el códice de ejemplo de
 #    Codicarium, en codicarium.eu/tutorial/) no se publica aquí: lo rehace la acción «Portal» al hacer push en Codicarium
 bash .claude/skills/propagar-y-publicar/propagar.sh publicar            # todas
 bash .claude/skills/propagar-y-publicar/propagar.sh publicar NetLogo    # solo una

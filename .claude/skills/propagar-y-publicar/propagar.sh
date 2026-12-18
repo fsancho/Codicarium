@@ -12,7 +12,7 @@
 set -u
 RAIZ="$(cd "$(dirname "$0")/../../.." && pwd)"
 PADRE="$(dirname "$RAIZ")"
-CODICES="InteligenciaArtificial LogicaInformatica FYPI NetLogo IntroInferenciaCausal"
+CODICES="InteligenciaArtificial LogicaInformatica FYPI NetLogo IntroInferenciaCausal HowACodexIsMade"
 cd "$RAIZ" || exit 1
 
 web_de() {  # la [web] url del libro.toml del códice (vacía si no tiene web)
@@ -38,7 +38,9 @@ aplicar)
         if ! echo "$out" | grep -q "^Hecho:"; then echo "  SIN COMMIT: no dice «Hecho»"; continue; fi
         if echo "$out" | grep -q "conflictos"; then echo "  SIN COMMIT: hay conflictos (*.sistema-nuevo): resolverlos a mano"; continue; fi
         if [ -z "$(git -C "$PADRE/$l" status --porcelain)" ]; then echo "  (nada que guardar)"; continue; fi
-        git -C "$PADRE/$l" add -A && git -C "$PADRE/$l" commit -q -m "$msg" && git -C "$PADRE/$l" push -q 2>&1 | tail -2
+        git -C "$PADRE/$l" add -A && git -C "$PADRE/$l" commit -q -m "$msg"
+        # (push solo si tiene remoto: un códice puede vivir aún solo en el ordenador)
+        [ -n "$(git -C "$PADRE/$l" remote)" ] && git -C "$PADRE/$l" push -q 2>&1 | tail -2
         echo "  commit $(git -C "$PADRE/$l" log --oneline -1)"
     done ;;
 publicar)
