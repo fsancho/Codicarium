@@ -181,7 +181,9 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
   NÚCLEO DE PYTHON (`Julia/Servidor/src/python.jl`) con el Python de verdad y los paquetes que el códice declara en
   `[codigo.python] paquetes` (los instala uv la primera vez), y entonces los bloques de Python van a él y valen TODOS
   los paquetes (dowhy, PyTorch…). `guardar_resultados.jl` guarda también sus salidas, así que la web publicada las
-  enseña (y en ella, «Ejecutar» los recalcula con Pyodide, si sus paquetes funcionan allí). Un bloque
+  enseña (y en ella, «Ejecutar» los recalcula con Pyodide, si sus paquetes funcionan allí; los módulos que no, en
+  `[codigo.python] solo_servidor`, con el nombre con que se importan: en una página que importa alguno, «Ejecutar»
+  pide el servidor en vez de intentarlo). Un bloque
   de un lenguaje sin ejecutor se ve con su código, su resultado guardado si lo hay y un aviso. Un códice
   con más de un lenguaje lo declara en `libro.toml` (`[codigo]` es el principal; `[codigo.python]`, con sus carpetas,
   sus `paquetes` y su versión, `python`: página «Configuración»).

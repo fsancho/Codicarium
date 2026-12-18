@@ -81,6 +81,29 @@
     // y la carpeta de las librerías de cada uno, donde se buscan los include/import de sus bloques
     var OTROS = (window.LIBRO && window.LIBRO.lenguajes) || null;
     var PRINCIPAL = OTROS ? Object.keys(OTROS)[0] : 'julia';
+    // Los MÓDULOS que solo funcionan con el servidor del códice ([codigo.<lenguaje>] solo_servidor de libro.toml, que
+    // aplicar.jl escribe en md/tema.js: p. ej. dowhy, que Pyodide no instala). Si un bloque de la página importa uno,
+    // ninguno de su lenguaje se ejecuta en el navegador (comparten la sesión): se ven sus resultados guardados y
+    // «Ejecutar» pide el servidor, en vez de cargar el ejecutor del navegador para fallar
+    var SOLO_SERVIDOR = (window.LIBRO && window.LIBRO.solo_servidor) || {};
+    var soloServidorAqui = {};                 // lenguaje → los de esos módulos que importa la página
+    function buscarSoloServidor() {
+        Object.keys(SOLO_SERVIDOR).forEach(function (l) {
+            var vistos = [];
+            SOLO_SERVIDOR[l].forEach(function (m) {
+                var e = m.replace(/[.]/g, '\\.');
+                var re = new RegExp('^[ \\t]*(?:from[ \\t]+' + e + '\\b|import[ \\t]+(?:[\\w.]+[ \\t]*,[ \\t]*)*' + e + '\\b)', 'm');
+                if (bloques.some(function (b) { return b.lenguaje === l && re.test(b.original); })) { vistos.push(m); }
+            });
+            if (vistos.length) { soloServidorAqui[l] = vistos; }
+        });
+    }
+    function soloConServidor(b) { return EJECUTORES[b.lenguaje] === 'navegador' && !!soloServidorAqui[b.lenguaje]; }
+    function notaSoloServidor(b, guardado) {
+        return notaSinServidor((guardado ? t('Resultado guardado. ') : '') +
+            t('Para ejecutarlo hace falta el servidor del códice, con Python (la página usa {modulos}, que no funciona en el navegador): ',
+              {modulos: soloServidorAqui[b.lenguaje].join(', ')}));
+    }
     function carpetaDe(l) {
         if (l === PRINCIPAL) { return opciones.folder || LIBRERIAS(); }
         // (sin declarar en libro.toml: <Lenguaje>/Librerias, como lenguajes_codigo de Julia/Servidor/src/configuracion.jl)
@@ -629,6 +652,16 @@
     function ejecutar(k) {
         var objetivo = bloques[k];                       // el bloque que ha pedido el alumno: el que está mirando
         if (objetivo.ocupado) { return cola; }           // ya está en marcha (o esperando turno)
+        if (soloConServidor(objetivo)) {                 // (sin el servidor, no hay con qué: se dice y ya)
+            ponerEstado(objetivo, t('✗ hace falta el servidor del códice'), 'ej-mal');
+            if (!objetivo.salida.querySelector('.ej-solo-servidor')) {
+                var nota = notaSoloServidor(objetivo, false);
+                nota.classList.add('ej-solo-servidor');
+                objetivo.salida.hidden = false;
+                objetivo.salida.prepend(nota);
+            }
+            return cola;
+        }
         objetivo.ocupado = true;
         objetivo.detener = false;
         botonComoDetener(objetivo, true);
@@ -879,6 +912,7 @@
             // (Python: en el servidor si lo ejecuta —con todos sus paquetes—; si no, en el navegador, con Pyodide)
             if (lenguajesDelServidor.indexOf('python') >= 0) { EJECUTORES.python = 'servidor'; }
             divs.forEach(function (d, i) { montar(d, i, activo, partes.get(d)); });
+            buscarSoloServidor();
             montarEjercicios();
             // Lo compartido en los resultados guardados (de los bloques cuyo código no ha cambiado), en orden: lo
             // que ya se haya compartido al ejecutar, manda
@@ -903,7 +937,10 @@
                     if (b.ejecutable && EJECUTORES[b.lenguaje] === 'navegador' && g0 && g0.resultado &&
                         normalizar(g0.codigo) === b.original && !ejecutados.has(b.indice) && b.salida.hidden) {
                         mostrar(b, g0.resultado, false);
-                        b.salida.prepend(el('div', {class: 'ej-guardado', texto: t('Resultado guardado: ▶ Ejecutar lo calcula de nuevo en tu navegador.')}));
+                        var nota = soloConServidor(b) ? notaSoloServidor(b, true)
+                            : el('div', {class: 'ej-guardado', texto: t('Resultado guardado: ▶ Ejecutar lo calcula de nuevo en tu navegador.')});
+                        if (soloConServidor(b)) { nota.classList.add('ej-solo-servidor'); }
+                        b.salida.prepend(nota);
                     }
                     if (b.ejecutable) { return; }
                     var g = guardados && guardados.bloques && guardados.bloques[i];

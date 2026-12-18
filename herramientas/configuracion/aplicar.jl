@@ -142,6 +142,10 @@ function lineas_esperadas(raiz)
     # ([web] scripts y estilos: los scripts y las hojas de estilo propios del libro —en md/libro/—, que tema.js carga en
     # todas las páginas, tras los del sistema; sin ellos, la línea no los lleva)
     lenguajes = lenguajes_codigo(raiz)
+    # ([codigo.<lenguaje>] solo_servidor: los módulos que el navegador no puede ejecutar —md/ejecutable.js—)
+    modulos(l) = (tabla = get(get(c, "codigo", Dict()), l, nothing); v = tabla isa AbstractDict ? get(tabla, "solo_servidor", []) : [];
+                  v isa AbstractVector ? [string(m) for m in v if occursin(r"^[A-Za-z_][A-Za-z0-9_.]*$", string(m))] : String[])
+    solo_servidor = filter(p -> !isempty(p[2]), [l => modulos(l) for (l, _) in lenguajes])
     lista(k) = [string(s) for s in (verdadero(dato(c, "web", k)) ? dato(c, "web", k) : []) if verdadero(s)]
     scripts, estilos = lista("scripts"), lista("estilos")
     # ([web] edicion: el PDF y el EPUB del códice entero, en descargas/ —herramientas/edicion/edicion.jl—, que la portada
@@ -171,7 +175,9 @@ function lineas_esperadas(raiz)
                   # (los LENGUAJES del código, solo si hay más de uno: el de cada bloque ejecutable y la carpeta de sus
                   #  librerías —md/ejecutable.js—; el primero es el principal)
                   (length(lenguajes) < 2 ? "" : ", lenguajes: {" *
-                      join(["$(replace(l, r"[^a-z0-9]" => "")): '$(js(d["librerias"]))'" for (l, d) in lenguajes], ", ") * "}") * "};"
+                      join(["$(replace(l, r"[^a-z0-9]" => "")): '$(js(d["librerias"]))'" for (l, d) in lenguajes], ", ") * "}") *
+                  (isempty(solo_servidor) ? "" : ", solo_servidor: {" *
+                      join(["$(replace(l, r"[^a-z0-9]" => "")): [" * join(["'$(js(m))'" for m in ms], ", ") * "]" for (l, ms) in solo_servidor], ", ") * "}") * "};"
     # El mapa no carga md/tema.js: su color, en una línea <style> (vacía si el libro usa el del sistema)
     estilo_mapa = "<style id=\"estilo-libro\">" *
                   (isempty(acento) ? "" : "html:root { --acento: $acento; --acento-claro: $suave; --acento-suave: $suave; }") * "</style>"

@@ -497,6 +497,8 @@
 "Los que usan los bloques de Python, separados por comas (p. ej. numpy, pandas, dowhy). Con el servidor del códice y uv, se instalan solos la primera vez y valen todos; sin él, los bloques se ejecutan en el navegador (Pyodide), solo con los paquetes que funcionan allí.": "The ones the Python blocks use, separated by commas (e.g. numpy, pandas, dowhy). With the codex server and uv, they install themselves the first time and any package works; without it, the blocks run in the browser (Pyodide), only with the packages that work there.",
 "Versión de Python": "Python version",
 "La que usa el servidor del códice (con uv). Vacío = 3.12.": "The one the codex server uses (with uv). Empty = 3.12.",
+"Módulos que solo funcionan con el servidor": "Modules that only work with the server",
+"Los que el navegador (Pyodide) no puede instalar, con el nombre con que se importan (p. ej. dowhy, causallearn, torch), separados por comas. En una página cuyos bloques de Python importan alguno, sin el servidor del códice se ven sus resultados guardados y «Ejecutar» pide el servidor, en vez de intentarlo en el navegador. Después, «Aplicar la configuración del códice».": "Those the browser (Pyodide) cannot install, by the name they are imported with (e.g. dowhy, causallearn, torch), separated by commas. On a page whose Python blocks import any of them, without the codex server their saved results are shown and “Run” asks for the server, instead of trying in the browser. Then, “Apply the codex configuration”.",
 "Modelos de cada herramienta": "Model for each tool",
 "Generar": "Generate",
 "Resúmenes, usos y preguntas de autoevaluación. Vacío = el del llm.toml.": "Summaries, uses and self-assessment questions. Empty = the one in llm.toml.",

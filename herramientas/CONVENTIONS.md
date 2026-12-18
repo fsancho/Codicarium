@@ -190,7 +190,9 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   (https://docs.astral.sh/uv/), the server launches a PYTHON KERNEL (`Julia/Servidor/src/python.jl`) with real Python
   and the packages the codex declares in `[codigo.python] paquetes` (uv installs them the first time), and then the
   Python blocks go to it and ANY package works (dowhy, PyTorch…). `guardar_resultados.jl` saves their outputs too, so
-  the published website shows them (and there, «Run» recomputes them with Pyodide, if their packages work there). A
+  the published website shows them (and there, «Run» recomputes them with Pyodide, if their packages work there; the
+  modules that do not, in `[codigo.python] solo_servidor`, by the name they are imported with: on a page that imports
+  any of them, «Run» asks for the server instead of trying). A
   block in a language without a runner is shown with its code, its saved result if any and a warning. A codex with
   more than one language declares it in `libro.toml` (`[codigo]` is the main one; `[codigo.python]`, with its
   folders, its `paquetes` and its version, `python`: «Settings» page). The blocks of a page are ALWAYS recognised by `Julia/Servidor/src/bloques.jl`

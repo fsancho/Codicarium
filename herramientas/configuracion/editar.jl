@@ -57,7 +57,8 @@ const ESQUEMA = [
     ("codigo.python", ta_luego("Código de Python"), [
         ("librerias", "ruta", ta_luego("Carpeta de las librerías de Python"), ta_luego("Donde se buscan los import de sus bloques. Vacío = Python/Librerias."), raw"^[A-Za-z0-9_./-]+$"),
         ("paquetes", "lista", ta_luego("Paquetes de Python"), ta_luego("Los que usan los bloques de Python, separados por comas (p. ej. numpy, pandas, dowhy). Con el servidor del códice y uv, se instalan solos la primera vez y valen todos; sin él, los bloques se ejecutan en el navegador (Pyodide), solo con los paquetes que funcionan allí."), raw"^[A-Za-z0-9_.\[\]<>=!~-]+$"),
-        ("python", "texto", ta_luego("Versión de Python"), ta_luego("La que usa el servidor del códice (con uv). Vacío = 3.12."), raw"^[0-9]+\.[0-9]+(\.[0-9]+)?$")]),
+        ("python", "texto", ta_luego("Versión de Python"), ta_luego("La que usa el servidor del códice (con uv). Vacío = 3.12."), raw"^[0-9]+\.[0-9]+(\.[0-9]+)?$"),
+        ("solo_servidor", "lista", ta_luego("Módulos que solo funcionan con el servidor"), ta_luego("Los que el navegador (Pyodide) no puede instalar, con el nombre con que se importan (p. ej. dowhy, causallearn, torch), separados por comas. En una página cuyos bloques de Python importan alguno, sin el servidor del códice se ven sus resultados guardados y «Ejecutar» pide el servidor, en vez de intentarlo en el navegador. Después, «Aplicar la configuración del códice»."), raw"^[A-Za-z_][A-Za-z0-9_.]*$")]),
     ("modelos", ta_luego("Modelos de cada herramienta"), [
         ("generar", "modelo", ta_luego("Generar"), ta_luego("Resúmenes, usos y preguntas de autoevaluación. Vacío = el del llm.toml."), raw"^[A-Za-z0-9_.:/-]*$"),
         ("juez", "modelo", ta_luego("Juez"), ta_luego("Segunda opinión de las preguntas de opción múltiple."), raw"^[A-Za-z0-9_.:/-]*$"),
