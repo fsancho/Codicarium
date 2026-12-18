@@ -40,7 +40,8 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
     carpeta `C:\Users\fsancho\Proyectos\InferenciaCausal` es solo el LaTeX de origen, no un códice; fuentes en un
     repositorio privado y la web en otro público desde el 16-12-2026).
   - *How a codex is made*: `C:\Users\fsancho\Proyectos\HowACodexIsMade` (el tutorial en INGLÉS, traducción del códice de
-    ejemplo: fase 3 de `diseno/PLAN_IDIOMAS.md`; en la lista desde el 18-12-2026; aún sin remoto ni web).
+    ejemplo: fase 3 de `diseno/PLAN_IDIOMAS.md`; en la lista desde el 18-12-2026; repositorio público `https://github.com/fsancho/HowACodexIsMade` y web en
+    `https://codicarium.eu/en/tutorial/`, que hace la acción del portal de este repositorio).
   Al propagar, SIEMPRE a todos los de esta lista.
   Al cambiar el sistema: probarlo aquí, `actualizar_sistema.jl <libro>` (la lista) en cada libro y, con permiso del
   autor, `--aplicar` (exige git limpio en el libro: si tiene trabajo a medias, se deja para más tarde).

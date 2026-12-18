@@ -281,8 +281,11 @@ hoy la del tutorial español). La documentación, en los dos idiomas: `README.md
       TRADUCIDO del español (sus 214 conceptos y 343 requisitos, en las secciones inglesas emparejadas por orden; el
       registro de propuestas, importado; el pegamento del itinerario, traducido). Resúmenes no hay en ninguno de los dos.
       Desde el 18-12-2026 está en la lista de códices a los que se propaga el sistema.
-- [ ] **3.4 Publicarlo**: su repositorio en GitHub, su web en codicarium.eu/en/tutorial/ (la acción del portal) y su
-      ficha en el portal.
+- [x] **3.4 Publicarlo** (18-12-2026): su repositorio en GitHub, su web en codicarium.eu/en/tutorial/ (la acción del portal) y su
+      ficha en el portal. Hecho: `https://github.com/fsancho/HowACodexIsMade` (público); la acción «Portal» lo clona y
+      prepara su web con su `publicar.jl` (cada día, o a mano: un push en él no la lanza; `propagar.sh publicar` la
+      lanza). En el portal, como el español, no tiene ficha en la Bibliotheca: lo enlaza la pestaña «Codicarium», junto
+      con las convenciones y las herramientas en inglés.
 - [x] **3.5 Lo demás que lee un autor** (18-12-2026): `herramientas/README.md` (las órdenes de cada herramienta, ~7.300 palabras),
       la guía de las piezas (`md/piezas/GUIA.md`, que también lee un modelo: en un códice inglés, la inglesa) y las
       skills `codice-*`. Hecho, como VERSIONES INGLESAS al lado de las españolas (la española manda): `herramientas/README.en.md`;
