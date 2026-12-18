@@ -520,9 +520,10 @@ herramientas del autor pueden seguir en Julia (el taller).
       su pestaña de Julia. Escollos de DoWhy 0.14 con el numpy actual: `datasets.linear_dataset` falla (de ahí el
       generador propio) y `add_unobserved_common_cause` necesita sus fuerzas explícitas. Al guardar sus salidas salían
       las rutas del ordenador en los avisos: el núcleo las quita y no repite avisos.
-- [ ] Python en el navegador: la nota «▶ Ejecutar lo calcula de nuevo en tu navegador» de un resultado guardado
-      promete demasiado cuando el bloque usa un paquete que Pyodide no instala (DoWhy): ¿declarar en `libro.toml` los
-      paquetes que solo valen con el servidor y cambiar la nota en esos bloques?
+- [x] (18-12-2026) Python en el navegador: la nota «▶ Ejecutar lo calcula de nuevo en tu navegador» prometía demasiado
+      con DoWhy. Ahora `[codigo.python] solo_servidor` (los módulos, como se importan): en una página que importa
+      alguno, la nota pide el servidor y «Ejecutar» lo dice al momento, sin cargar Pyodide. Inferencia Causal, con
+      `["dowhy"]`.
 - [ ] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
       JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`) (~2–3 sesiones; la parte
       que más se tiende a subestimar).
