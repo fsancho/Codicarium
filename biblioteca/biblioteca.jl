@@ -338,7 +338,7 @@ end
 function carpeta_para(titulo)
     s = Unicode.normalize(titulo; stripmark = true)
     s = join(uppercasefirst.(split(replace(s, r"[^A-Za-z0-9 ]" => " "))))
-    return isempty(s) ? "MiLibro" : s
+    return isempty(s) ? ta("MiLibro") : s
 end
 
 function crear(datos)
@@ -346,7 +346,7 @@ function crear(datos)
     (isempty(titulo) || isempty(autor)) && error(ta("Hace falta el título y el autor."))
     carpeta = strip(string(get(datos, "carpeta", "")))
     isempty(carpeta) && (carpeta = joinpath(leer_registro()["carpeta_libros"], carpeta_para(titulo)))
-    isabspath(carpeta) || error(ta("La carpeta tiene que ser una ruta completa (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", "MiLibro")))
+    isabspath(carpeta) || error(ta("La carpeta tiene que ser una ruta completa (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", ta("MiLibro"))))
     o = Dict{String, Any}("carpeta" => carpeta, "titulo" => titulo, "autor" => autor,
                           "subtitulo" => strip(string(get(datos, "subtitulo", ""))), "autor-url" => "", "afiliacion" => "",
                           "anio" => string(year(today())), "idioma" => strip(string(get(datos, "idioma", "es"))), "clave" => "", "web" => "", "librerias" => "Julia/Librerias",
@@ -357,7 +357,7 @@ function crear(datos)
     latex = strip(string(get(datos, "latex", "")), [' ', '"', '\''])
     if !isempty(latex)
         (isabspath(latex) && isdir(latex)) ||
-            error(ta("La carpeta de las fuentes en LaTeX tiene que existir y escribirse completa (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", "MiLibroLaTeX")))
+            error(ta("La carpeta de las fuentes en LaTeX tiene que existir y escribirse completa (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", ta("MiLibro") * "LaTeX")))
         any(f -> endswith(lowercase(f), ".tex"), (f for (_, _, fs) in walkdir(latex) for f in fs)) ||
             error(ta("En la carpeta de las fuentes no hay ningún .tex."))
         lowercase(normalizar(latex)) == lowercase(normalizar(carpeta)) &&
@@ -383,7 +383,7 @@ end
 
 function anadir(datos)
     texto = strip(string(get(datos, "ruta", "")), [' ', '"', '\''])         # (con o sin comillas, como la copia el explorador)
-    (isempty(texto) || !isabspath(texto)) && error(ta("Escribe la carpeta completa del códice (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", "MiLibro")))
+    (isempty(texto) || !isabspath(texto)) && error(ta("Escribe la carpeta completa del códice (p. ej. {ejemplo})."; ejemplo = joinpath(homedir(), "Libros", ta("MiLibro"))))
     ruta = normalizar(texto)
     isfile(joinpath(ruta, "libro.toml")) || error(ta("En esa carpeta no hay un códice (falta libro.toml)."))
     registrar!(ruta)

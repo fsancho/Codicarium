@@ -88,7 +88,9 @@ function arrancar()
         libre(p) || error("El puerto $p está ocupado: cierra lo que lo use (o cambia SERVIDOR y PANEL en capturas.jl)")
     end
     entorno = ["CODICE_LLM_CONFIG" => joinpath(RAIZ, "pruebas", "sin_modelo.toml"), "CODICE_NO_NAVEGADOR" => "1",
-               "CODICE_SIN_ACOMPANANTES" => "1"]
+               "CODICE_SIN_ACOMPANANTES" => "1",
+               # (un cuaderno del lector vacío: las capturas enseñan a un lector nuevo, sin el avance de quien las saca)
+               "CODICE_CUADERNO" => mktempdir()]
     jl = Base.julia_cmd()
     servidor = run(pipeline(addenv(Cmd(`$jl --startup-file=no Julia/Servidor/arrancar.jl $SERVIDOR`; dir = RAIZ), entorno...);
                             stdout = devnull, stderr = devnull); wait = false)

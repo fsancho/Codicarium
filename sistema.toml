@@ -86,4 +86,8 @@ tutorial = "https://codicarium.eu/tutorial/"
 # no cuentan como cambios al actualizar el sistema de un libro, y después se reescriben con la suya.
 [sistema.lineas_del_libro]
 "md/tema.js" = '^var LIBRO = \{'
-"Mapa/index.html" = '^\s*<p class="licencia">|^<style id="estilo-libro">|^<script id="libro-datos">'
+"Mapa/index.html" = '^\s*<p class="licencia">|^<style id="estilo-libro">|^<script id="libro-datos">|^<html lang="'
+# (y TROZOS de una línea que, en lo demás, es del sistema: solo cuenta como del libro lo que casa con la expresión;
+#  la primera línea de la página de los cursos montados lleva el idioma del códice y la lista de scripts del sistema)
+[sistema.trozos_del_libro]
+"Mapa/curso.html" = '(?m)^<meta charset="utf-8" lang="[^"]*"'

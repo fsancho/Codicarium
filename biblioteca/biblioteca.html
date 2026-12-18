@@ -88,7 +88,7 @@
       <span data-t>Con el códice de ejemplo: dos capítulos ya escritos, para ver cómo se hace cada cosa (luego se cambian o se borran).</span></label></div>
     <div class="campo"><span></span><label style="padding:0"><input type="checkbox" id="c-latex">
       <span data-t>A partir de un libro en LaTeX: sus fuentes se copian al códice y su panel te guía, paso a paso, hasta publicarlo.</span></label></div>
-    <div class="campo" id="c-latex-campo" hidden><label for="c-latex-carpeta" data-t>Fuentes en LaTeX</label><input type="text" id="c-latex-carpeta" placeholder="C:\Users\…\MiLibroLaTeX">
+    <div class="campo" id="c-latex-campo" hidden><label for="c-latex-carpeta" data-t>Fuentes en LaTeX</label><input type="text" id="c-latex-carpeta" placeholder="C:\Users\…\MiLibroLaTeX" data-t-placeholder="C:\Users\…\MiLibroLaTeX">
       <div class="ayuda" data-t>La carpeta con el .tex principal, sus capítulos e imágenes. Se COPIA a <code>LaTeX/</code> dentro del códice
       (el original no se toca) y se guarda en git tal cual. El códice se crea sin ejemplos.</div></div>
     <div class="barra"><button id="c-ir" data-t>Crear el códice</button><button class="sec" id="c-cancelar" data-t>Cancelar</button></div>
@@ -99,7 +99,7 @@
     <h2 data-t>Añadir un códice que ya tengo</h2>
     <p class="nota" data-t>Si ya tienes un códice hecho con este sistema en tu ordenador (una carpeta con <code>libro.toml</code>), escribe
     su carpeta y aparecerá en la lista. No se mueve ni se copia nada.</p>
-    <div class="campo"><label for="a-ruta" data-t>Carpeta</label><input type="text" id="a-ruta" placeholder="C:\Users\…\MiLibro"></div>
+    <div class="campo"><label for="a-ruta" data-t>Carpeta</label><input type="text" id="a-ruta" placeholder="C:\Users\…\MiLibro" data-t-placeholder="C:\Users\…\MiLibro"></div>
     <div class="barra"><button id="a-ir" data-t>Añadir</button><button class="sec" id="a-cancelar" data-t>Cancelar</button></div>
     <div id="a-aviso"></div>
   </section>
@@ -293,7 +293,7 @@ $('#c-cancelar').onclick = $('#a-cancelar').onclick = () => mostrar(null);
 // La carpeta se propone desde el título («Lógica Informática» → <carpeta de los códices>/LogicaInformatica) hasta que se toca a mano
 let carpetaTocada = false;
 const carpetaPara = titulo => titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/)
-  .filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join('') || 'MiLibro';
+  .filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join('') || t('MiLibro');
 function proponerCarpeta() {
   if (carpetaTocada || !datos) return;
   const sep = datos.carpeta_libros.includes('\\') ? '\\' : '/';

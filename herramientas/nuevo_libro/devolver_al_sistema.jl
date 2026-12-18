@@ -55,22 +55,30 @@ end
     texto_para_el_sistema(rel, libro, sistema, propias) -> Union{String, Nothing}
 
 El texto del fichero del códice tal como tiene que quedar en el sistema: con el fin de línea del sistema y, en los
-ficheros con líneas propias de cada códice (sistema.toml, [sistema.lineas_del_libro]), esas líneas cambiadas por las del
-sistema, en el mismo orden. `nothing` si no se puede (no hay las mismas líneas propias en los dos).
+ficheros con líneas propias de cada códice (sistema.toml, [sistema.lineas_del_libro] y los trozos de [sistema.trozos_del_libro]), esas líneas
+(y trozos) cambiadas por las del sistema, en el mismo orden. `nothing` si no se puede (no hay las mismas en los dos).
 """
 function texto_para_el_sistema(rel, libro, sistema, propias)
     t = replace(read(libro, String), "\r\n" => "\n")
     s = isfile(sistema) ? read(sistema, String) : ""
     crlf = isfile(sistema) ? occursin("\r\n", s) : occursin("\r\n", read(libro, String))
-    if haskey(propias, rel)
-        de_sistema = [l for l in split(replace(s, "\r\n" => "\n"), '\n') if occursin(propias[rel], l)]
+    p = get(propias, rel, nothing)
+    if p !== nothing && p.lineas !== nothing
+        de_sistema = [l for l in split(replace(s, "\r\n" => "\n"), '\n') if occursin(p.lineas, l)]
         lineas = split(t, '\n')
-        posiciones = findall(l -> occursin(propias[rel], l), lineas)
+        posiciones = findall(l -> occursin(p.lineas, l), lineas)
         length(posiciones) == length(de_sistema) || return nothing
         for (k, i) in enumerate(posiciones)
             lineas[i] = de_sistema[k]
         end
         t = join(lineas, "\n")
+    end
+    # (los trozos, igual: cada uno, por el del sistema, en el mismo orden)
+    if p !== nothing && p.trozos !== nothing
+        de_sistema = [m.match for m in eachmatch(p.trozos, replace(s, "\r\n" => "\n"))]
+        length(collect(eachmatch(p.trozos, t))) == length(de_sistema) || return nothing
+        k = Ref(0)
+        t = replace(t, p.trozos => _ -> de_sistema[k[] += 1])
     end
     return crlf ? replace(t, "\n" => "\r\n") : t
 end

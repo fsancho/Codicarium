@@ -72,15 +72,26 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const TIPOS = ['', 'infografia', 'retrato', 'foto', 'grafica', 'diagrama', 'animacion', 'figura_libro', 'captura', 'logo', 'ilustracion', 'otro'];
 const ORIGENES = ['desconocido', 'propia', 'propia_notebooklm', 'ajena_libre', 'ajena'];
 const ACCIONES = ['', 'mantener', 'atribuir', 'buscar_commons', 'regenerar_julia', 'redibujar', 'sustituir'];
+// (lo que se ve de cada valor, en el idioma del autor; el registro guarda el valor tal cual)
+const NOMBRES = {
+  infografia: t('infografía'), retrato: t('retrato'), foto: t('foto'), grafica: t('gráfica'), diagrama: t('diagrama'),
+  animacion: t('animación'), figura_libro: t('figura de un libro'), captura: t('captura'), logo: t('logotipo'),
+  ilustracion: t('ilustración'), otro: t('otro'),
+  desconocido: t('desconocido'), propia: t('propia'), propia_notebooklm: t('propia (NotebookLM)'), ajena_libre: t('ajena, libre'),
+  ajena: t('ajena'),
+  mantener: t('mantener'), atribuir: t('atribuir'), buscar_commons: t('buscar en Commons'), regenerar_julia: t('regenerar con Julia'),
+  redibujar: t('redibujar'), sustituir: t('sustituir'),
+  alta: t('alta'), media: t('media'), baja: t('baja')};
+const nombre = x => NOMBRES[x] || x;
 let R = {};
 
-const opciones = (lista, valor) => lista.map(x => `<option ${x === valor ? 'selected' : ''}>${x}</option>`).join('');
+const opciones = (lista, valor) => lista.map(x => `<option value="${x}" ${x === valor ? 'selected' : ''}>${esc(nombre(x))}</option>`).join('');
 const accionDe = e => e.revisado ? e.accion : (e.propuesta && e.propuesta.accion) || e.accion || '';
 
 function tarjeta(ruta, e) {
   const p = e.propuesta || {};
-  const prop = p.accion ? `<div class="prop">${t('<b>Propuesta</b> ({confianza}):', {confianza: `<span class="conf-${esc(p.confianza)}">${esc(p.confianza)}</span>`})}
-     ${esc(p.tipo)} · ${esc(p.origen)}${p.fuente_probable ? ' · ' + esc(p.fuente_probable) : ''} → <b>${esc(p.accion)}</b>
+  const prop = p.accion ? `<div class="prop">${t('<b>Propuesta</b> ({confianza}):', {confianza: `<span class="conf-${esc(p.confianza)}">${esc(nombre(p.confianza))}</span>`})}
+     ${esc(nombre(p.tipo))} · ${esc(nombre(p.origen))}${p.fuente_probable ? ' · ' + esc(p.fuente_probable) : ''} → <b>${esc(nombre(p.accion))}</b>
      ${p.como ? '<br>' + esc(p.como) : ''}${p.observacion ? '<br><i>' + esc(p.observacion) + '</i>' : ''}</div>` : '';
   return `<div class="img ${e.revisado ? 'revisada' : ''}" id="${esc(ruta)}">
     <img class="mini" loading="lazy" src="/imagen?ruta=${encodeURIComponent(ruta)}" onclick="window.open(this.src)">
@@ -129,7 +140,7 @@ function resumen() {
   const por = {};
   v.forEach(e => { const a = accionDe(e) || '¿?'; por[a] = (por[a] || 0) + 1; });
   document.getElementById('resumen').textContent = t('{rev} de {total} revisadas', {rev: rev, total: v.length}) + ' · ' +
-    Object.entries(por).map(([a, n]) => `${a}: ${n}`).join(' · ');
+    Object.entries(por).map(([a, n]) => `${nombre(a)}: ${n}`).join(' · ');
 }
 
 function guardar(ruta, revisada) {
@@ -155,7 +166,7 @@ api('imagenes').then(r => {
   R = r;
   const paginas = [...new Set(Object.values(R).flatMap(e => e.paginas || []))].sort();
   document.getElementById('f-pagina').innerHTML += paginas.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-  document.getElementById('f-accion').innerHTML += ACCIONES.filter(Boolean).map(a => `<option>${a}</option>`).join('');
+  document.getElementById('f-accion').innerHTML += ACCIONES.filter(Boolean).map(a => `<option value="${a}">${esc(nombre(a))}</option>`).join('');
   ['f-estado', 'f-pagina', 'f-accion'].forEach(id => document.getElementById(id).onchange = filtrar);
   document.getElementById('f-texto').oninput = filtrar;
   // si ya no queda ninguna por revisar, mejor verlas todas que una página vacía

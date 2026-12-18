@@ -41,19 +41,38 @@ end
 nombre_sistema(raiz) = get(get(TOML.parsefile(joinpath(raiz, "sistema.toml")), "sistema", Dict()), "nombre",
                            "el sistema de códices")
 
-"{fichero: expresión}: las líneas que escribe la configuración de cada libro (no son parte del sistema)."
-function lineas_del_libro(raiz)
-    s = get(TOML.parsefile(joinpath(raiz, "sistema.toml")), "sistema", Dict())
-    return Dict(k => Regex(v) for (k, v) in get(s, "lineas_del_libro", Dict()))
+"Lo que escribe la configuración de un libro en un fichero del sistema: líneas enteras o trozos de una línea."
+struct Propias
+    lineas::Union{Regex, Nothing}
+    trozos::Union{Regex, Nothing}
 end
 
-"La huella de un fichero del sistema: sin los fines de línea (\\r) ni las líneas propias de cada libro."
+"""
+    lineas_del_libro(raiz) -> Dict{String, Propias}
+
+{fichero: lo que escribe en él la configuración de cada libro (no es parte del sistema)}: las líneas enteras que casan con
+`[sistema.lineas_del_libro]` de sistema.toml y los trozos que casan con `[sistema.trozos_del_libro]`.
+"""
+function lineas_del_libro(raiz)
+    s = get(TOML.parsefile(joinpath(raiz, "sistema.toml")), "sistema", Dict())
+    l = get(s, "lineas_del_libro", Dict())
+    t = get(s, "trozos_del_libro", Dict())
+    return Dict(k => Propias(haskey(l, k) ? Regex(l[k]) : nothing, haskey(t, k) ? Regex(t[k]) : nothing)
+                for k in union(keys(l), keys(t)))
+end
+
+"El texto sin lo propio del libro (sin sus líneas y sin sus trozos)."
+function sin_propias(datos, p::Propias)
+    p.lineas === nothing || (datos = join([l for l in split(datos, '\n') if !occursin(p.lineas, l)], "\n"))
+    p.trozos === nothing || (datos = replace(datos, p.trozos => ""))
+    return datos
+end
+
+"La huella de un fichero del sistema: sin los fines de línea (\\r) ni lo propio de cada libro."
 function huella_sistema(ruta, rel, propias)
     isfile(ruta) || return nothing
     datos = replace(read(ruta, String), "\r\n" => "\n")
-    if haskey(propias, rel)
-        datos = join([l for l in split(datos, '\n') if !occursin(propias[rel], l)], "\n")
-    end
+    haskey(propias, rel) && (datos = sin_propias(datos, propias[rel]))
     return bytes2hex(sha256(datos))[1:20]
 end
 
