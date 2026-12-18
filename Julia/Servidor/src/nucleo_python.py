@@ -14,6 +14,10 @@ y compartido["nombre"] con los bloques de otros lenguajes; y `await julia(códig
 calcula en la sesión de Julia de la página. Las librerías del códice ([codigo.python] librerias) se importan sin más;
 si una cambia, se vuelve a leer al importarla de nuevo.
 
+Los avisos (warnings) y los errores NO llevan rutas del ordenador: un fichero de una librería se nombra desde su
+paquete (`dowhy/causal_model.py`), porque las salidas se guardan y se publican con el códice. Cada aviso distinto
+sale una vez por bloque (algunas librerías repiten el mismo cientos de veces).
+
 Peticiones (una línea JSON cada una):
   {"op": "ejecutar", "id": n, "pagina": p, "codigo": c, "consola": bool, "carpeta": ruta, "compartido": {...}}
       → {"id": n, "resultado": {salida, valor, figuras, error, segundos, sesion, compartido?, consola?}}
@@ -57,6 +61,27 @@ warnings.filterwarnings("ignore", message=".*non-interactive.*")      # plt.show
 warnings.filterwarnings("ignore", category=SyntaxWarning)              # (los de las librerías instaladas, al compilarlas)
 BLOQUE = "<bloque>"
 MAX_TEXTO = 30_000
+
+def sin_ruta(fichero):
+    """El nombre de un fichero sin la ruta del ordenador: desde su paquete si es de una librería instalada."""
+    if fichero == BLOQUE:
+        return fichero
+    partes = fichero.replace("\\", "/").split("/")
+    for marca in ("site-packages", "dist-packages", "Lib", "lib"):
+        if marca in partes[:-1]:
+            i = len(partes) - 1 - partes[::-1].index(marca)
+            return "/".join(partes[i + 1:])
+    return partes[-1]
+
+AVISADOS = set()     # los avisos que ya ha escrito el bloque en curso
+def mostrar_aviso(mensaje, categoria, fichero, linea, file=None, line=None):
+    clave = (categoria, str(mensaje))
+    if clave in AVISADOS:
+        return
+    AVISADOS.add(clave)
+    donde = f" ({sin_ruta(fichero)}:{linea})" if fichero != BLOQUE else f" ({texto('linea', 'línea {n}', n=linea)})"
+    sys.stderr.write(f"{categoria.__name__}: {mensaje}{donde}\n")
+warnings.showwarning = mostrar_aviso
 PROCESO = format(os.getpid(), "x")
 
 # ── Las sesiones: una por página ──
@@ -158,7 +183,10 @@ def texto_del_error(e):
     te = traceback.TracebackException.from_exception(e)
     pila = list(te.stack)
     i = next((k for k, f in enumerate(pila) if f.filename == BLOQUE), None)
-    te.stack = traceback.StackSummary.from_list(pila[i:] if i is not None else [])   # (sin las de este núcleo)
+    pila = pila[i:] if i is not None else []                                   # (sin las de este núcleo)
+    for f in pila:
+        f.filename = sin_ruta(f.filename)
+    te.stack = traceback.StackSummary.from_list(pila)
     return "".join(te.format()).rstrip()
 
 def recortar(s):
@@ -181,6 +209,7 @@ def uno(s, codigo):
     """Ejecuta un trozo de código en la sesión: (escrito, valor, error, figuras)."""
     linecache.cache[BLOQUE] = (len(codigo), None, codigo.splitlines(True), BLOQUE)
     valor, error, escrito = None, None, io.StringIO()
+    AVISADOS.clear()
     anterior = os.getcwd()
     with contextlib.redirect_stdout(escrito), contextlib.redirect_stderr(escrito):
         try:

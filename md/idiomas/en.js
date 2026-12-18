@@ -71,6 +71,7 @@
 "Esta página tiene que abrirse desde el servidor del códice en marcha\n  (con «arrancar»): {error}": "This page has to be opened from the running codex server\n  (with «arrancar»): {error}",
 "julia(código, variables): las variables van en un diccionario, {nombre: valor}": "julia(code, variables): the variables go in a dictionary, {name: value}",
 "(salida recortada: {n} caracteres)": "(output truncated: {n} characters)",
+"línea {n}": "line {n}",
 "Este servidor no ejecuta Python.": "This server does not run Python.",
 "No se ha podido arrancar Python para este códice (con uv).": "Python could not be started for this codex (with uv).",
 "Python se está preparando (la primera vez, uv descarga Python y los paquetes del códice: puede tardar unos minutos). Vuelve a ejecutar el bloque en un momento.": "Python is getting ready (the first time, uv downloads Python and the codex's packages: it may take a few minutes). Run the block again in a moment.",

@@ -170,7 +170,8 @@ const EN_CURSO_PY = Ref(false)
 
 "Los mensajes del núcleo de Python para el lector, ya en el idioma del códice."
 textos_python() = Dict("variablesDiccionario" => t("julia(código, variables): las variables van en un diccionario, {nombre: valor}"),
-                       "recortada" => t("(salida recortada: {n} caracteres)"))
+                       "recortada" => t("(salida recortada: {n} caracteres)"),
+                       "linea" => t("línea {n}"))
 
 "Lanza el núcleo de Python (si el códice lo tiene y hay uv), sin esperarlo. Devuelve si lo hay y, si no, por qué."
 function preparar_python()
