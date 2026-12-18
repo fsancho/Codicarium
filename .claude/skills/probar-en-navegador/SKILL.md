@@ -85,6 +85,11 @@ Lo que conviene saber del DOM:
 - Lo que se ve en consola sale como `ERRORES:`: cualquier error nuevo es un fallo de la prueba.
 - `navigator.clipboard` falla sin ventana: se prueba el camino alternativo (el texto a la vista para Ctrl+C).
 - Para ver el prompt que recibe el modelo: los `eco_N.txt` del modelo falso.
+- `navegador.mjs` abre cada vez un Chrome nuevo, sin caché: un fallo que solo sale AL RECARGAR (los scripts ya en
+  caché cambian los tiempos) no se ve con él. Para eso, navegar varias veces a la misma página en una misma pestaña
+  (como hace `herramientas/piezas/comprobar.mjs`, que lo destapó el 18-12-2026: markdeep dibujaba antes que
+  markdeep-plus en un códice en inglés; desde entonces markdeep se carga cuando markdeep-plus ha acabado,
+  `window.libroCargarMarkdeep` de `md/tema.js`). Y probar en un códice en inglés también: su catálogo cambia los tiempos.
 
 Para ver cómo se IMPRIME una página (a PDF; p. ej. una presentación, una diapositiva por hoja), Chrome sin ventana
 directamente, con tiempo para que markdeep y MathJax terminen; el PDF se mira con Read:
