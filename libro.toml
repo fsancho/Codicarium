@@ -44,6 +44,10 @@ librerias = "Julia/Librerias"
 practicas = "Julia/Practicas"
 proyectos = "Julia/Proyectos"
 
+[codigo.python]
+# los paquetes de Python de sus bloques, para el servidor del códice (con uv); sin servidor, el navegador (Pyodide)
+paquetes = ["numpy", "matplotlib"]
+
 [modelos]
 # el modelo de lenguaje de cada herramienta; vacío = el de tu llm.toml
 generar = ""

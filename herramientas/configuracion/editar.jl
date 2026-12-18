@@ -53,6 +53,11 @@ const ESQUEMA = [
         ("librerias", "ruta", ta_luego("Carpeta de las librerías"), "", raw"^[A-Za-z0-9_./-]+$"),
         ("practicas", "ruta", ta_luego("Carpeta de las prácticas"), "", raw"^[A-Za-z0-9_./-]+$"),
         ("proyectos", "ruta", ta_luego("Carpeta de los proyectos"), "", raw"^[A-Za-z0-9_./-]+$")]),
+    # (una subtabla de [codigo]: en libro.toml, [codigo.python]; la página la ve como una sección más)
+    ("codigo.python", ta_luego("Código de Python"), [
+        ("librerias", "ruta", ta_luego("Carpeta de las librerías de Python"), ta_luego("Donde se buscan los import de sus bloques. Vacío = Python/Librerias."), raw"^[A-Za-z0-9_./-]+$"),
+        ("paquetes", "lista", ta_luego("Paquetes de Python"), ta_luego("Los que usan los bloques de Python, separados por comas (p. ej. numpy, pandas, dowhy). Con el servidor del códice y uv, se instalan solos la primera vez y valen todos; sin él, los bloques se ejecutan en el navegador (Pyodide), solo con los paquetes que funcionan allí."), raw"^[A-Za-z0-9_.\[\]<>=!~-]+$"),
+        ("python", "texto", ta_luego("Versión de Python"), ta_luego("La que usa el servidor del códice (con uv). Vacío = 3.12."), raw"^[0-9]+\.[0-9]+(\.[0-9]+)?$")]),
     ("modelos", ta_luego("Modelos de cada herramienta"), [
         ("generar", "modelo", ta_luego("Generar"), ta_luego("Resúmenes, usos y preguntas de autoevaluación. Vacío = el del llm.toml."), raw"^[A-Za-z0-9_.:/-]*$"),
         ("juez", "modelo", ta_luego("Juez"), ta_luego("Segunda opinión de las preguntas de opción múltiple."), raw"^[A-Za-z0-9_.:/-]*$"),
@@ -85,10 +90,20 @@ toml_valor(v) = v isa AbstractVector ? "[" * join(toml_valor.(v), ", ") * "]" :
 
 "Lo que se puede editar y los valores de ahora (para la página)."
 function leer(raiz = RAIZ_SISTEMA)
+    valores = configuracion_libro(raiz)
+    # (las subtablas, como «codigo.python», también con su nombre de sección: así las lee la página)
+    for (s, _, _) in ESQUEMA
+        occursin('.', s) || continue
+        v = valores
+        for parte in split(s, '.')
+            v = v isa AbstractDict ? get(v, String(parte), nothing) : nothing
+        end
+        v isa AbstractDict && (valores = merge(valores, Dict(s => v)))
+    end
     objeto("esquema" => [objeto("id" => s, "nombre" => ta_dato(n),
                                 "campos" => [objeto("clave" => k, "tipo" => t, "etiqueta" => ta_dato(e), "ayuda" => ta_dato(a)) for (k, t, e, a, _) in cs])
                          for (s, n, cs) in ESQUEMA],
-           "valores" => configuracion_libro(raiz), "existe" => isfile(joinpath(raiz, "libro.toml")))
+           "valores" => valores, "existe" => isfile(joinpath(raiz, "libro.toml")))
 end
 
 "Los cambios, limpios y validados (o un ErrorValidacion que dice cuál falla)."

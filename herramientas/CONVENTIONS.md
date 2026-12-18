@@ -186,9 +186,14 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   packages load by themselves when imported, those of Pyodide —numpy, pandas, scipy, scikit-learn, statsmodels,
   networkx, matplotlib…— and the pure-Python ones of PyPI; the codex's libraries, with `import x`; it needs a
   connection the first time and does NOT support packages with native code without a WebAssembly version: PyTorch,
-  TensorFlow, numba, cvxpy…). A block in a language without a runner is shown with its code, its saved result if any
-  and a warning. A codex with more than one language declares it in `libro.toml` (`[codigo]` is the main one;
-  `[codigo.python]`, with its folders). The blocks of a page are ALWAYS recognised by `Julia/Servidor/src/bloques.jl`
+  TensorFlow, numba, cvxpy…), unless the codex server runs Python: if the computer has uv
+  (https://docs.astral.sh/uv/), the server launches a PYTHON KERNEL (`Julia/Servidor/src/python.jl`) with real Python
+  and the packages the codex declares in `[codigo.python] paquetes` (uv installs them the first time), and then the
+  Python blocks go to it and ANY package works (dowhy, PyTorch…). `guardar_resultados.jl` saves their outputs too, so
+  the published website shows them (and there, «Run» recomputes them with Pyodide, if their packages work there). A
+  block in a language without a runner is shown with its code, its saved result if any and a warning. A codex with
+  more than one language declares it in `libro.toml` (`[codigo]` is the main one; `[codigo.python]`, with its
+  folders, its `paquetes` and its version, `python`: «Settings» page). The blocks of a page are ALWAYS recognised by `Julia/Servidor/src/bloques.jl`
   (`bloques_de_pagina`), and in the page by `md/markdeep-plus.js` (class `lenguaje-…`): never another regular
   expression of your own.
 - **Data between languages**: a block leaves a piece of data for those of another language with

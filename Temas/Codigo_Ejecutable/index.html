@@ -95,14 +95,14 @@ El lenguaje es la **primera palabra de la valla**. Cada uno tiene su sesión (lo
 | Lenguaje | Valla | Dónde se ejecuta | Sin servidor (en la web publicada) |
 |---|---|---|---|
 | Julia | `~~~~ Julia live` | en el **servidor del códice**, que arranca el lector en su ordenador | se ve el resultado guardado |
-| Python | `~~~~ Python live` | en el **navegador**, con [Pyodide](https://pyodide.org) | se ejecuta igual |
+| Python | `~~~~ Python live` | en el **navegador**, con [Pyodide](https://pyodide.org); o, si el lector tiene [uv](https://docs.astral.sh/uv/), en el **servidor del códice**, con todos los paquetes | se ve el resultado guardado, y se ejecuta igual (con Pyodide) |
 | JavaScript | `~~~~ JS live` | en el **navegador**, en un hilo aparte (un *web worker*) | se ejecuta igual |
 
 Un bloque de un lenguaje que el códice no sabe ejecutar se ve con su código, su resultado guardado si lo tiene y un aviso.
 
 ### Julia
 
-Julia es el lenguaje principal de los códices del autor de este sistema, y el único que necesita el **servidor del códice**: el lector lo arranca en su ordenador (`julia Julia/Servidor/arrancar.jl`, o desde el paquete de prácticas) y las páginas lo encuentran solas. Los `include` de un bloque se buscan en la carpeta de las librerías del códice (la de `[codigo] librerias` en `libro.toml`, que la página declara en su primera línea), y las funciones de las librerías llevan su **ayuda emergente**: pasa el ratón por `lorenz` en el bloque de Julia de «La pizarra», más abajo.
+Julia es el lenguaje principal de los códices del autor de este sistema, y el único que necesita siempre el **servidor del códice**: el lector lo arranca en su ordenador (`julia Julia/Servidor/arrancar.jl`, o desde el paquete de prácticas) y las páginas lo encuentran solas. Los `include` de un bloque se buscan en la carpeta de las librerías del códice (la de `[codigo] librerias` en `libro.toml`, que la página declara en su primera línea), y las funciones de las librerías llevan su **ayuda emergente**: pasa el ratón por `lorenz` en el bloque de Julia de «La pizarra», más abajo.
 
 Lo que escribe un bloque (`println`, `@show`), su valor y sus figuras (las de Plots, como valor o con `display`) se ven bajo él:
 
@@ -123,7 +123,7 @@ tiradas = rand(1:6, 1000)
 
 ### Python
 
-Python se ejecuta en el navegador del lector con Pyodide, Python compilado a [WebAssembly](https://webassembly.org): no hace falta instalar nada, y funciona también en la web publicada. Es como un cuaderno de Jupyter: el valor de la última expresión (su `repr`; un `;` lo calla), lo que escribe `print`, las figuras de [matplotlib](https://matplotlib.org) que quedan abiertas (sin `plt.show()`) y `await` en el primer nivel. La primera vez tarda unos segundos (descarga Python y los paquetes); después, nada.
+Sin más, Python se ejecuta en el navegador del lector con Pyodide, Python compilado a [WebAssembly](https://webassembly.org): no hace falta instalar nada, y funciona también en la web publicada. Es como un cuaderno de Jupyter: el valor de la última expresión (su `repr`; un `;` lo calla), lo que escribe `print`, las figuras de [matplotlib](https://matplotlib.org) que quedan abiertas (sin `plt.show()`) y `await` en el primer nivel. La primera vez tarda unos segundos (descarga Python y los paquetes); después, nada.
 
 ~~~~ Python live
 import numpy as np
@@ -137,7 +137,16 @@ plt.legend()
 f"{len(x)} puntos"
 ~~~~
 
-Los **paquetes** se cargan solos al importarlos: los que trae Pyodide ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [statsmodels](https://www.statsmodels.org), [networkx](https://networkx.org), matplotlib…) y los de [PyPI](https://pypi.org) escritos solo en Python. Las librerías del códice (`[codigo.python] librerias`) se importan sin más, `import x`. No funcionan los paquetes con código nativo sin versión para WebAssembly: [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), [numba](https://numba.pydata.org), [cvxpy](https://www.cvxpy.org), … (es posible que en el futuro se construya una solución adicional que trabaja con servidor propio, como con Julia).
+Los **paquetes** se cargan solos al importarlos: los que trae Pyodide ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [statsmodels](https://www.statsmodels.org), [networkx](https://networkx.org), matplotlib…) y los de [PyPI](https://pypi.org) escritos solo en Python. Las librerías del códice (`[codigo.python] librerias`) se importan sin más, `import x`. No funcionan los paquetes con código nativo sin versión para WebAssembly: [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), [numba](https://numba.pydata.org), [cvxpy](https://www.cvxpy.org), [dowhy](https://www.pywhy.org/dowhy/)…
+
+Para esos, el **servidor del códice**. Si el códice declara sus paquetes en `libro.toml` (página «Configuración», sección «Código de Python») y el ordenador tiene [uv](https://docs.astral.sh/uv/) (un programa que instala Python y sus paquetes), el servidor lanza a su lado un **núcleo de Python**, con el Python de verdad, y los bloques de Python van a él: valen TODOS los paquetes, y la primera vez uv los descarga (unos minutos; después, segundos). Lo demás es igual, con la misma sesión por página:
+
+~~~~ none
+[codigo.python]
+paquetes = ["numpy", "matplotlib"]      # los de sus bloques (y python = "3.12", la versión)
+~~~~
+
+Y no solo para el lector: `guardar_resultados.jl` ejecuta también los bloques de Python con ese núcleo, así que sus **resultados guardados** llegan a la web publicada (los de este capítulo, por ejemplo). Allí se ven bajo cada bloque y «▶ Ejecutar» los recalcula con Pyodide, si sus paquetes funcionan en el navegador.
 
 ### JavaScript
 
@@ -696,7 +705,7 @@ Al revés, las variables de `julia(código, variables)` (desde JavaScript o desd
 
 Python y JavaScript en el navegador cubren mucho, pero no todo:
 
-- los paquetes de Python con código nativo sin versión para WebAssembly (PyTorch, TensorFlow, numba, cvxpy…) no se pueden instalar en Pyodide; un códice que los necesite tendrá que ejecutar Python en su servidor (está previsto, aún no hecho);
+- los paquetes de Python con código nativo sin versión para WebAssembly (PyTorch, TensorFlow, numba, cvxpy…) no se pueden instalar en Pyodide: con ellos, Python se ejecuta en el servidor del códice (con uv, como se ha visto en [Python](#los_lenguajes/python)), y en la web publicada se ven sus resultados guardados;
 - JavaScript no tiene `npm` ni acceso a los ficheros del lector: solo lo que se carga de la web;
 - `julia(…)` necesita el servidor del códice, que solo existe en el ordenador del lector.
 

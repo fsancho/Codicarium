@@ -176,9 +176,15 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
   también el navegador, con Pyodide (`md/ejecutor_python.js`: como un cuaderno de Jupyter; los paquetes se cargan
   solos al importarlos, los de Pyodide —numpy, pandas, scipy, scikit-learn, statsmodels, networkx, matplotlib…— y
   los de PyPI escritos solo en Python; las librerías del códice, con `import x`; necesita conexión la primera vez y
-  NO admite paquetes con código nativo sin versión para WebAssembly: PyTorch, TensorFlow, numba, cvxpy…). Un bloque
+  NO admite paquetes con código nativo sin versión para WebAssembly: PyTorch, TensorFlow, numba, cvxpy…), salvo que
+  el servidor del códice ejecute Python: si el ordenador tiene uv (https://docs.astral.sh/uv/), el servidor lanza un
+  NÚCLEO DE PYTHON (`Julia/Servidor/src/python.jl`) con el Python de verdad y los paquetes que el códice declara en
+  `[codigo.python] paquetes` (los instala uv la primera vez), y entonces los bloques de Python van a él y valen TODOS
+  los paquetes (dowhy, PyTorch…). `guardar_resultados.jl` guarda también sus salidas, así que la web publicada las
+  enseña (y en ella, «Ejecutar» los recalcula con Pyodide, si sus paquetes funcionan allí). Un bloque
   de un lenguaje sin ejecutor se ve con su código, su resultado guardado si lo hay y un aviso. Un códice
-  con más de un lenguaje lo declara en `libro.toml` (`[codigo]` es el principal; `[codigo.python]`, con sus carpetas).
+  con más de un lenguaje lo declara en `libro.toml` (`[codigo]` es el principal; `[codigo.python]`, con sus carpetas,
+  sus `paquetes` y su versión, `python`: página «Configuración»).
   Los bloques de una página los reconoce SIEMPRE `Julia/Servidor/src/bloques.jl` (`bloques_de_pagina`), y en la
   página, `md/markdeep-plus.js` (clase `lenguaje-…`): nunca otra expresión regular propia.
 - **Datos entre lenguajes**: un bloque deja un dato para los de otro lenguaje con `compartir(nombre, valor)` (Julia y

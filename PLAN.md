@@ -500,10 +500,16 @@ herramientas del autor pueden seguir en Julia (el taller).
       y matplotlib, ~18 s causal-learn (después, en la caché del navegador: 2, 5 y 7 s). Probado sin servidor:
       causal-learn (PC) funciona; dowhy 0.14 NO (exige cvxpy y numba, con código nativo sin versión para
       WebAssembly), y tampoco PyTorch, TensorFlow ni JAX.
-- [ ] 3b. Servidor de Python local, SOLO si un códice lo necesita (dowhy en Inferencia Causal; PyTorch): biblioteca
-      estándar (`http.server`, `exec` sobre un diccionario por página, `ast`), figuras en PNG, arranque y paquete con
-      `uv` (~2 sesiones). Y, aparte: Pyodide necesita conexión la primera vez; el paquete de prácticas (sin red en
-      algún aula) podría llevar su copia.
+- [x] (18-12-2026) 3b. Python en el ordenador del lector, para los paquetes que no corren en el navegador (dowhy,
+      PyTorch…). Decidido con el autor: NO un servidor aparte, sino un NÚCLEO DE PYTHON que lanza el servidor del códice
+      (un proceso hijo sin puerto, con un protocolo de líneas JSON: `Julia/Servidor/src/python.jl` y `nucleo_python.py`),
+      con uv (instala Python y los paquetes de `[codigo.python] paquetes` la primera vez, en su caché); y la página manda
+      los bloques de Python al servidor si este lo ejecuta (`/api/salud` → `lenguajes`), y si no, a Pyodide.
+      `guardar_resultados.jl` guarda también sus salidas (la web publicada las enseña; «Ejecutar» las recalcula con
+      Pyodide); el panel avisa de los bloques de Python sin resultado; «Configuración», sección «Código de Python».
+      Probado en el códice de ejemplo (numpy y matplotlib; `julia(…)` desde Python; «Detener»; sin servidor). Sin uv,
+      todo sigue como antes. Pendiente, si hace falta: llevar uv en el paquete de prácticas (hoy el lector lo instala:
+      `winget install astral-sh.uv`), y las librerías de Python del códice en el paquete (hoy va `Julia/`).
 - [x] (11-12-2026) Inferencia Causal: `[codigo.python]` declarado y 6 de sus 22 bloques `~~~~ python`, ya `Python live`
       (los que generan las muestras con numpy y pandas en «Modelos causales basados en grafos» y «Variables no
       observadas», y PC y FCI con causal-learn, que ahora escriben el grafo en vez de dibujarlo con Graphviz, que no

@@ -103,6 +103,9 @@ fecha(t) = t == 0 ? "—" : Dates.format(unix2datetime(t) + (now() - now(UTC)), 
 # bloques_de_pagina(texto) → (codigo, lenguaje, consola, interactivo, linea) de cada uno, sin los que solo se MUESTRAN
 include(joinpath(RAIZ, "Julia", "Servidor", "src", "bloques.jl"))
 using .Bloques
+# ¿Guarda guardar_resultados.jl también las salidas de los bloques de Python? (si el códice tiene Python y hay uv)
+include(joinpath(RAIZ, "Julia", "Servidor", "src", "python.jl"))
+con_python() = first(NucleoPython.disponible(configuracion_libro(RAIZ)))
 
 "Las páginas con bloques ejecutables (`~~~~ Julia live`, `~~~~ Python live`…)."
 paginas_live() = ficheros(RAIZ, p -> endswith(p, ".html") && !occursin("Cursos", p) &&
@@ -125,17 +128,22 @@ function situacion_salidas(p, huellas_cache = Dict{String, String}())
     texto = read(s, String)
     # (de un ejercicio cuentan también sus pruebas y su solución: guardar_resultados.jl comprueba que la solución las pasa)
     ejercicio(pruebas, solucion) = "\n\u2063" * normalizar(pruebas) * "\u2063" * normalizar(solucion)
-    guardados = try
-        [normalizar(string(b["codigo"])) * (haskey(b, "ejercicio") ? ejercicio(string(b["ejercicio"]["pruebas"]), string(b["ejercicio"]["solucion"])) : "")
-         for b in JSON.parse(texto[findfirst('{', texto):findlast('}', texto)])["bloques"]]
+    leidos = try
+        JSON.parse(texto[findfirst('{', texto):findlast('}', texto)])["bloques"]
     catch
         return ("salidas ilegibles", ta("salidas ilegibles"))
     end
+    guardados = [normalizar(string(b["codigo"])) * (haskey(b, "ejercicio") ? ejercicio(string(b["ejercicio"]["pruebas"]), string(b["ejercicio"]["solucion"])) : "")
+                 for b in leidos]
     actuales = [normalizar(b.codigo) * (b.ejercicio ? ejercicio(b.pruebas, b.solucion) : "") for b in bloques_de_pagina(pagina)]
     distintos = length(actuales) != length(guardados) ? max(length(actuales), length(guardados)) :
                 count(k -> actuales[k] != guardados[k], eachindex(actuales))
     distintos > 0 && return ("código cambiado en $distintos de $(length(actuales)) bloques",
                              ta("código cambiado en {n} de {total} bloques"; n = distintos, total = length(actuales)))
+    # (bloques de Python guardados sin resultado, cuando ya se pueden guardar: con uv)
+    sin_py = count(b -> lowercase(string(get(b, "lenguaje", ""))) == "python" && get(b, "resultado", nothing) === nothing, leidos)
+    sin_py > 0 && con_python() && return ("sin resultado en $sin_py bloques de Python",
+                                          ta("sin resultado en {n} bloques de Python"; n = sin_py))
     # Solo cuentan las librerías que carga ESTA página (y las que estas cargan), no todas; y si alguna es posterior, se
     # compara la HUELLA de su código (sin comentarios ni docstrings) de entonces y de hoy (huellas.jl)
     libs = librerias_de(pagina)
