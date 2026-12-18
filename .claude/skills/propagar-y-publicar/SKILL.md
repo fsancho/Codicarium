@@ -14,7 +14,7 @@ que el autor lo haya pedido en esta conversación («súbelo», «propágalo», 
    servidor o el panel, según lo que se haya cambiado. No se propaga nada sin probar.
 2. **Los códices**: los de la lista de `CLAUDE.md` (hoy IA, Lógica, FYPI, NetLogo, Inferencia Causal y el
    tutorial en inglés, HowACodexIsMade; carpetas hermanas de esta). Un códice sin remoto (HowACodexIsMade, por ahora)
-   recibe el commit sin push, y uno sin `[web] url` no se publica. Mira si en `C:\Users\fsancho\Proyectos` ha aparecido otro códice (tiene `libro.toml` y
+   recibe el commit sin push y no se publica (tampoco uno sin `[web] url`). Mira si en `C:\Users\fsancho\Proyectos` ha aparecido otro códice (tiene `libro.toml` y
    `sistema.toml`): si es así, pregunta al autor si se añade a la lista (de `CLAUDE.md` y de `propagar.sh`).
 3. **`git status` en Codicarium**: hay sesiones en paralelo. Añade solo los ficheros de ESTE cambio (nunca
    `git add -A` aquí): nada de `portal/cabecera/*`, `_antiguos/portal_cabecera/`, `llm.toml` ni ficheros ajenos.

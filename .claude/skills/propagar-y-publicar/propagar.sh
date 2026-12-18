@@ -47,13 +47,14 @@ publicar)
     for l in ${@:-$CODICES}; do
         w="$(web_de "$l")"
         if [ -z "$w" ]; then echo "===== $l: sin web, no se publica"; continue; fi
+        if [ -z "$(git -C "$PADRE/$l" remote)" ]; then echo "===== $l: sin repositorio remoto, no se publica"; continue; fi
         echo "===== $l ($w)"
         (cd "$PADRE/$l" && julia --startup-file=no --project=Julia/Servidor herramientas/publicacion/github_pages.jl 2>&1 | tail -4)
     done ;;
 comprobar)
     texto="${1:?falta el texto}"; ruta="${2:?falta la ruta, p. ej. md/tema.js}"; shift 2
     for l in ${@:-$CODICES}; do
-        w="$(web_de "$l")"; [ -z "$w" ] && continue
+        w="$(web_de "$l")"; [ -z "$w" ] && continue; [ -z "$(git -C "$PADRE/$l" remote)" ] && continue
         for i in $(seq 1 20); do curl -s "$w$ruta" | grep -qF "$texto" && break; sleep 15; done
         if curl -s "$w$ruta" | grep -qF "$texto"; then echo "$l: publicada"; else echo "$l: AÚN NO sirve el cambio ($w$ruta)"; fi
     done ;;
