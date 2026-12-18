@@ -514,9 +514,15 @@ herramientas del autor pueden seguir en Julia (el taller).
       (los que generan las muestras con numpy y pandas en «Modelos causales basados en grafos» y «Variables no
       observadas», y PC y FCI con causal-learn, que ahora escriben el grafo en vez de dibujarlo con Graphviz, que no
       hay en el navegador). Con el ejecutor, `TQDM_DISABLE=1`: sin barras de progreso en la salida.
-- [ ] Inferencia Causal, los otros 16: los de dowhy (14) esperan a 3b; y varios del apéndice «Inferencia Causal en
-      Python» (también los 2 de causal-learn) son trozos sin sus datos (`df_data`, `causal_graph`, `nx_graph`, `data`
-      no se definen en Python): para ejecutarlos, cada página necesitaría su bloque que genere la muestra.
+- [x] (18-12-2026) Inferencia Causal, los otros 16, ya `Python live` (con 3b: los ejecuta el servidor con uv y
+      `[codigo.python] paquetes`; en el navegador DoWhy no se instala, depende de numba, y se ven los resultados
+      guardados). El apéndice «Inferencia causal en Python» genera sus datos en Python puro con los mismos modelos que
+      su pestaña de Julia. Escollos de DoWhy 0.14 con el numpy actual: `datasets.linear_dataset` falla (de ahí el
+      generador propio) y `add_unobserved_common_cause` necesita sus fuerzas explícitas. Al guardar sus salidas salían
+      las rutas del ordenador en los avisos: el núcleo las quita y no repite avisos.
+- [ ] Python en el navegador: la nota «▶ Ejecutar lo calcula de nuevo en tu navegador» de un resultado guardado
+      promete demasiado cuando el bloque usa un paquete que Pyodide no instala (DoWhy): ¿declarar en `libro.toml` los
+      paquetes que solo valen con el servidor y cambiar la nota en esos bloques?
 - [ ] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
       JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`) (~2–3 sesiones; la parte
       que más se tiende a subestimar).
