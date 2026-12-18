@@ -22,6 +22,8 @@ ENV["GKSwstype"] = "nul"
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml: las carpetas del código
 const CARPETA_LIBRERIAS = carpeta_codigo(RAIZ, "librerias")
+const CARPETAS = carpetas_codigo(RAIZ, "librerias")        # (las de cada lenguaje: Python y JavaScript, además de Julia)
+# (el nombre del fichero es de cuando solo había Julia: lleva también las librerías de Python y de JavaScript)
 const SALIDA = joinpath(RAIZ, "md", "ayuda_julia.js")
 # (lo que se dice al AUTOR, en su idioma: ta de Julia/Servidor/src/idioma.jl, sin dependencias: corre en el entorno del
 #  códice, donde Comun puede no cargar)
@@ -39,20 +41,29 @@ todos() = [ruta_libreria(f, CARPETA_LIBRERIAS) for f in ficheros_julia(CARPETA_L
 # citado en el texto de una página se enlaza a su fichero (md/ayuda.js)
 function practicas()
     fs = Dict{String, String}()
-    for carpeta in (carpeta_codigo(RAIZ, "practicas"), carpeta_codigo(RAIZ, "proyectos"))
+    # (las de Julia, y las de Python y JavaScript si el códice las tiene: ficheros .py y .js)
+    carpetas = unique(vcat([carpeta_codigo(RAIZ, "practicas"), carpeta_codigo(RAIZ, "proyectos")],
+                           [c[l] for c in (carpetas_codigo(RAIZ, "practicas"), carpetas_codigo(RAIZ, "proyectos"))
+                            for l in ("python", "javascript")]))
+    for carpeta in carpetas
         isdir(carpeta) || continue
         for (dir, _, ficheros) in walkdir(carpeta)
-            occursin("_antiguos", dir) && continue
+            (occursin("_antiguos", dir) || occursin("__pycache__", dir)) && continue
             for f in ficheros
-                endswith(f, ".jl") && !haskey(fs, f) && (fs[f] = replace(relpath(joinpath(dir, f), RAIZ), '\\' => '/'))
+                any(e -> endswith(f, e), (".jl", ".py", ".js")) && !haskey(fs, f) &&
+                    (fs[f] = replace(relpath(joinpath(dir, f), RAIZ), '\\' => '/'))
             end
         end
     end
     return fs
 end
 
+# Los ficheros de las librerías de Python y JavaScript (rutas completas)
+otros_ficheros() = vcat(ficheros_codigo(CARPETAS["python"], ".py"), ficheros_codigo(CARPETAS["javascript"], ".js"))
+
 "¿Hay que regenerar el índice? (alguna librería es más reciente, o no existe)"
 hace_falta() = !isfile(SALIDA) || any(mtime(joinpath(CARPETA_LIBRERIAS, f)) > mtime(SALIDA) for f in todos()) ||
+               any(mtime(f) > mtime(SALIDA) for f in otros_ficheros()) ||
                any(mtime(joinpath(RAIZ, r)) > mtime(SALIDA) for r in values(practicas())) ||
                mtime(@__FILE__) > mtime(SALIDA)
 
@@ -203,20 +214,176 @@ for lib in librerias()
     end
 end
 
+# ── Las librerías de Python y de JavaScript: se LEEN, sin ejecutarlas (no hace falta tener Python ni Node) ───────
+# De cada fichero: su cabecera (el docstring del módulo o el primer comentario), lo que carga (sus import o sus cargar)
+# y sus funciones y clases del primer nivel con su firma (la de su definición o, si la primera línea del docstring es
+# una firma, esa), su documentación (el docstring; en JavaScript, el comentario JSDoc /** … */ de justo antes) y su
+# línea. Lo que empieza por _ es interno y no sale.
+
+# Un docstring sin su sangría común (como inspect.cleandoc de Python)
+function sin_sangria(texto)
+    lineas = split(replace(texto, "\r" => ""), '\n')
+    resto = [l for l in lineas[2:end] if !isempty(strip(l))]
+    s = isempty(resto) ? 0 : minimum(length(l) - length(lstrip(l)) for l in resto)
+    lineas = vcat([strip(lineas[1])], [length(l) >= s ? l[nextind(l, 0, s + 1):end] : lstrip(l) for l in lineas[2:end]])
+    return strip(join(rstrip.(lineas), "\n"), '\n')
+end
+
+# Si el docstring empieza por una firma («media(datos) -> float», sangrada o no), se separa: (firmas, resto)
+function firma_inicial(nombre, doc)
+    lineas = split(doc, '\n')
+    firmas = String[]
+    patron = Regex("^\\s*" * replace(nombre, "\$" => "\\\$") * "\\s*\\(")
+    while !isempty(lineas) && occursin(patron, lineas[1])
+        push!(firmas, strip(popfirst!(lineas)))
+    end
+    return firmas, strip(join(lineas, '\n'))
+end
+
+# La cadena de Python que empieza en `texto[i]` (con o sin triples comillas): (contenido, índice tras ella) o nothing
+function cadena_python(texto, i)
+    m = match(r"^[rRuU]?(\"\"\"|'''|\"|')", SubString(texto, i))
+    m === nothing && return nothing
+    d = m.captures[1]
+    ini = i + ncodeunits(m.match)
+    j = findnext(d, texto, ini)
+    j === nothing && return nothing
+    return texto[ini:prevind(texto, first(j))], last(j) + 1
+end
+
+function leer_python(fichero)
+    texto = replace(read(fichero, String), "\r\n" => "\n")
+    defs = Dict{String, Any}[]
+    # la cabecera: el docstring del módulo (tras los comentarios iniciales) o, si no lo tiene, esos comentarios
+    m = match(r"^(?:\s*#[^\n]*\n)*\s*", texto)
+    c = cadena_python(texto, ncodeunits(m.match) + 1)
+    cab = c === nothing ? join([replace(l, r"^\s*#\s?" => "") for l in split(m.match, '\n') if startswith(lstrip(l), "#")][1:min(end, 45)], "\n") :
+                          sin_sangria(c[1])
+    for d in eachmatch(r"(?m)^(def|async def|class)[ \t]+([A-Za-z]\w*)[ \t]*(\((?:[^()]|\([^()]*\))*\))?[ \t]*(->[ \t]*[^:\n]+)?[ \t]*:", texto)
+        nombre = d.captures[2]
+        linea = count(==('\n'), texto[1:d.offset]) + 1
+        es_clase = d.captures[1] == "class"
+        args = something(d.captures[3], "")
+        firma = es_clase ? "" : nombre * replace(args, r"\s*\n\s*" => " ") * (d.captures[4] === nothing ? "" : " " * strip(d.captures[4]))
+        # su docstring: la primera sentencia del cuerpo, si es una cadena
+        despues = d.offset + ncodeunits(d.match)
+        k = match(r"^[ \t]*(?:#[^\n]*)?\n(?:[ \t]*(?:#[^\n]*)?\n)*[ \t]+", SubString(texto, despues))
+        doc = ""
+        if k !== nothing
+            cad = cadena_python(texto, despues + ncodeunits(k.match))
+            cad === nothing || (doc = sin_sangria(cad[1]))
+        end
+        firmas, doc = firma_inicial(nombre, doc)
+        isempty(firmas) && !isempty(firma) && push!(firmas, firma)
+        push!(defs, Dict("nombre" => nombre, "tipo" => es_clase ? "tipo" : "función", "firmas" => firmas, "doc" => doc, "linea" => linea))
+    end
+    return cab, defs
+end
+
+# Un comentario JSDoc (/** … */) como Markdown: sin los asteriscos; @param y @returns, en una lista
+function jsdoc(texto)
+    lineas = [replace(l, r"^\s*\*\s?" => "") for l in split(replace(texto, "\r" => ""), '\n')]
+    cuerpo, params = String[], String[]
+    for l in lineas
+        p = match(r"^@param\s+(?:\{([^}]*)\}\s*)?(\[?[\w.$]+\]?)\s*-?\s*(.*)$", l)
+        r = match(r"^@returns?\s+(?:\{([^}]*)\}\s*)?(.*)$", l)
+        if p !== nothing
+            push!(params, "- `" * p.captures[2] * "`" * (p.captures[1] === nothing ? "" : " (" * p.captures[1] * ")") *
+                          (isempty(p.captures[3]) ? "" : ": " * p.captures[3]))
+        elseif r !== nothing
+            push!(params, "- → " * (r.captures[1] === nothing ? "" : "`" * r.captures[1] * "` ") * r.captures[2])
+        elseif startswith(l, "@")
+            continue
+        elseif !isempty(params) && !isempty(strip(l))
+            params[end] *= " " * strip(l)
+        else
+            push!(cuerpo, l)
+        end
+    end
+    return strip(strip(join(rstrip.(cuerpo), "\n")) * (isempty(params) ? "" : "\n\n" * join(params, "\n")))
+end
+
+function leer_javascript(fichero)
+    texto = replace(read(fichero, String), "\r\n" => "\n")
+    defs = Dict{String, Any}[]
+    m = match(r"^\s*/\*\*?(.*?)\*/"s, texto)
+    cab = m !== nothing ? sin_sangria(replace(m.captures[1], r"(?m)^[ \t]*\* ?" => "")) :
+          join([replace(l, r"^\s*//\s?" => "") for l in split(texto, '\n')[1:min(end, 45)] if startswith(lstrip(l), "//")], "\n")
+    patron = r"(?m)(?:/\*\*((?:[^*]|\*(?!/))*)\*/\s*)?^(?:export\s+)?(?:(?:async\s+)?function\s*\*?\s+([A-Za-z_$][\w$]*)\s*(\([^)]*\))|class\s+([A-Za-z_$][\w$]*)|(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:function\s*\*?\s*(\([^)]*\))|(\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>))"
+    for d in eachmatch(patron, texto)
+        nombre = something(d.captures[2], d.captures[4], d.captures[5])
+        es_clase = d.captures[4] !== nothing
+        args = something(d.captures[3], d.captures[6], d.captures[7], "")
+        args = startswith(args, "(") ? args : "(" * args * ")"
+        if d.captures[5] !== nothing && d.captures[6] === nothing && d.captures[7] === nothing
+            continue                                   # (una constante que no es una función)
+        end
+        k = d.captures[2] !== nothing ? 2 : d.captures[4] !== nothing ? 4 : 5
+        linea = count(==('\n'), texto[1:d.offsets[k]]) + 1          # (la del nombre, no la de su comentario)
+        doc = d.captures[1] === nothing ? "" : jsdoc(d.captures[1])
+        firmas, doc = firma_inicial(nombre, doc)
+        isempty(firmas) && !es_clase && push!(firmas, nombre * replace(args, r"\s*\n\s*" => " "))
+        push!(defs, Dict("nombre" => nombre, "tipo" => es_clase ? "tipo" : "función", "firmas" => firmas, "doc" => doc, "linea" => linea))
+    end
+    return cab, defs
+end
+
+"""
+Añade a `libs` las librerías de Python y de JavaScript (clave: su ruta desde la carpeta de su lenguaje; con «lenguaje» y
+«ruta» desde la raíz, para enlazarlas) y sus definiciones a ENTRADAS. Devuelve los módulos de Python: nombre con que se
+importa => clave («estadistica» => «estadistica.py», «paquete» => «paquete/__init__.py»).
+"""
+function otras_librerias!(libs)
+    modulos = Dict{String, String}()
+    for (l, ext, leer) in (("python", ".py", leer_python), ("javascript", ".js", leer_javascript))
+        carpeta = CARPETAS[l]
+        for f in ficheros_codigo(carpeta, ext)
+            clave = ruta_libreria(f, carpeta)
+            cab, defs = try
+                leer(f)
+            catch e
+                println("  ", ta("{libreria}: no se ha podido leer ({error})"; libreria = clave, error = first(sprint(showerror, e), 120)))
+                continue
+            end
+            libs[clave] = Dict("cabecera" => cab, "lenguaje" => l, "ruta" => replace(relpath(f, RAIZ), '\\' => '/'),
+                               "incluye" => [ruta_libreria(x, carpeta) for x in cargados(f, CARPETAS)
+                                             if !startswith(relpath(x, carpeta), "..")])
+            for d in defs
+                startswith(d["nombre"], "_") && continue
+                apuntar!(d["nombre"], clave, d["tipo"], d["firmas"], d["doc"], d["linea"])
+            end
+            if l == "python"
+                partes = split(replace(clave, r"\.py$" => ""), '/')
+                partes[end] == "__init__" && pop!(partes)
+                isempty(partes) || (modulos[join(partes, '.')] = clave)
+            end
+        end
+    end
+    return modulos
+end
+
+"La cabecera de una práctica, según su lenguaje: el #= … =# de Julia, el docstring o los comentarios de Python y JavaScript."
+cabecera_de(f) = endswith(f, ".py") ? leer_python(f)[1] : endswith(f, ".js") ? leer_javascript(f)[1] : cabecera(read(f, String))
+
 # ── Informe de lo que falta, o el índice ─────────────────────────────────────────
 if "--faltan" in ARGS
-    for lib in todos()
+    otras_librerias!(Dict{String, Any}())
+    for lib in vcat(todos(), [ruta_libreria(f, CARPETAS[l]) for (l, ext) in (("python", ".py"), ("javascript", ".js"))
+                              for f in ficheros_codigo(CARPETAS[l], ext)])
         sin = sort([n for (n, es) in ENTRADAS for e in es if e["lib"] == lib && isempty(e["doc"])])
         isempty(sin) || println(rpad(lib, 18), length(sin), ": ", join(sin, ", "))
     end
     exit(0)
 end
 
-libs = Dict(lib => Dict("cabecera" => cabecera(read(joinpath(CARPETA_LIBRERIAS, lib), String)),
-                        "incluye" => incluidas(lib)) for lib in todos())
-pracs = Dict(f => Dict("ruta" => r, "cabecera" => cabecera(read(joinpath(RAIZ, r), String))) for (f, r) in practicas())
+libs = Dict{String, Any}(lib => Dict("cabecera" => cabecera(read(joinpath(CARPETA_LIBRERIAS, lib), String)),
+                                      "incluye" => incluidas(lib)) for lib in todos())
+# Las de Python y JavaScript (leídas sin ejecutarlas: otras_librerias!), con su lenguaje y su ruta desde la raíz
+modulos = otras_librerias!(libs)
+pracs = Dict(f => Dict("ruta" => r, "cabecera" => cabecera_de(joinpath(RAIZ, r))) for (f, r) in practicas())
 datos = Dict("generado" => string(round(Int, time())), "librerias" => libs, "practicas" => pracs,
              "nombres" => Dict(n => sort(es; by = e -> e["lib"]) for (n, es) in ENTRADAS))
+isempty(modulos) || (datos["modulos"] = modulos)
 texto = sprint() do io
     println(io, "// Índice de la ayuda de las librerías del libro (lo usa md/ayuda.js).")
     println(io, "// GENERADO por herramientas/ayuda/generar_ayuda.jl: no editar a mano.")
@@ -231,6 +398,9 @@ sin_fecha(t) = replace(replace(t, "\r\n" => "\n"), r"\"generado\":\"\d+\"" => ""
 include(joinpath(RAIZ, "herramientas", "comun", "reemplazar.jl"))
 anterior = isfile(SALIDA) ? read(SALIDA, String) : ""
 if !isempty(anterior) && sin_fecha(anterior) == sin_fecha(texto)
+    # (pero si alguna librería es posterior —cambió su código, no su documentación—, se le pone la fecha de hoy: si no,
+    #  el panel lo seguiría dando por desfasado, y rehacerlo no lo arreglaría nunca)
+    hace_falta() && touch(SALIDA)
     println(ta("Ayuda de las librerías: sin cambios ({fichero})"; fichero = relpath(SALIDA, RAIZ)))
     exit(0)
 end

@@ -115,6 +115,86 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "librer%C3%ADas_de_python_y_de_javascript": {
+   "apariciones": [
+    {
+     "id": "librerias_y_practicas.docstring",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "librerias_y_practicas.indice_de_la_ayuda_emergente",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "librerias_y_practicas.huella_del_codigo",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "librerias_y_practicas.fichero_de_practicas",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "librerias_y_practicas.ejecutar_todas_las_practicas",
+     "revisado": true,
+     "rol": "usa"
+    },
+    {
+     "id": "julia_y_javascript.lenguaje_y_ejecutor",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [
+    {
+     "alias": [
+      "librería de Python",
+      "librería de JavaScript",
+      "ejemplo.py",
+      "ejemplo.js",
+      "JSDoc"
+     ],
+     "avisos": [],
+     "codigo": [
+      "suma_hasta",
+      "media",
+      "sumaHasta"
+     ],
+     "descripcion": "Una librería del códice escrita en Python o en JavaScript, en las carpetas de [codigo.python] o [codigo.javascript] de libro.toml, que los bloques de su lenguaje cargan con import o con cargar. Tiene, como las de Julia, ayuda emergente (de sus docstrings o su JSDoc), huellas y prácticas.",
+     "id": "librerias_y_practicas.libreria_en_otro_lenguaje",
+     "nombre": "Librería de Python o de JavaScript",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "librerias_y_practicas.libreria",
+       "por_que": "es una librería del códice como las de Julia, en otro lenguaje"
+      },
+      {
+       "fuerza": "necesario",
+       "id": "julia_y_javascript.codice_multilenguaje",
+       "por_que": "solo tiene sentido en un códice con bloques de más de un lenguaje"
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "librerias_y_practicas.indice_de_la_ayuda_emergente",
+       "por_que": "su ayuda emergente sale igual, de sus docstrings o su JSDoc"
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    }
+   ],
+   "definidos": [],
+   "estado": "aceptada",
+   "fecha": "2026-12-19 00:11",
+   "huella": "628307078b4c",
+   "modelo": "claude-opus-5-5",
+   "titulo": "Librerías de Python y de JavaScript",
+   "ya_no_estan": []
   }
  }
 }

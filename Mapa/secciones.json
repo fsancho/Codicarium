@@ -596,8 +596,8 @@
    "ancla": null,
    "titulo": "Librerías y prácticas",
    "nivel": 1,
-   "cuerpo": "El código de un códice no vive solo en sus páginas. Lo que se usa en varios sitios va en sus **librerías**: ficheros de código que cargan los bloques de las páginas y los ficheros de **prácticas** con los que el lector trabaja en su ordenador. \n\nEste capítulo cuenta cómo se organizan, con la librería de ejemplo de este códice, `Ejemplo.jl`, y lo que el sistema hace con ellas: la ayuda emergente, las prácticas, los choques de nombres y qué se rehace cuando cambian. Hay que tener en cuenta que solo explica cómo se organiza [Julia](https://julialang.org).",
-   "huella": "4c7cd5083638"
+   "cuerpo": "El código de un códice no vive solo en sus páginas. Lo que se usa en varios sitios va en sus **librerías**: ficheros de código que cargan los bloques de las páginas y los ficheros de **prácticas** con los que el lector trabaja en su ordenador. \n\nEste capítulo cuenta cómo se organizan, con la librería de ejemplo de este códice, `Ejemplo.jl`, y lo que el sistema hace con ellas: la ayuda emergente, las prácticas, los choques de nombres y qué se rehace cuando cambian. Lo cuenta con [Julia](https://julialang.org), el lenguaje principal de este códice; al final, en [Librerías de Python y de JavaScript](#librer%C3%ADas_de_python_y_de_javascript), cómo es en esos dos lenguajes.",
+   "huella": "88c17645bbfd"
   },
   {
    "ancla": "una_librer%C3%ADa",
@@ -640,6 +640,13 @@
    "nivel": 2,
    "cuerpo": "Las prácticas son ficheros para trabajar en [VS Code](https://code.visualstudio.com), celda a celda. Van en la carpeta de prácticas de `libro.toml`, en una subcarpeta con el MISMO nombre que la del capítulo: las de este, en `Julia/Practicas/Librerias_y_Practicas/`. Cargan las librerías con su ruta relativa:\n\n~~~~none\n#=\nEjemplos.jl — prácticas del capítulo «Librerías y prácticas»\n\nCÓMO USARLO EN VS CODE\n  Cada bloque que empieza con «##» es una CELDA: ponte en ella y pulsa Mayús+Intro para ejecutarla.\n=#\n\n## Cargar la librería (ruta relativa desde esta carpeta)\ninclude(\"../../Librerias/Ejemplo.jl\")\n\n## Comprobar la suma con la fórmula\nn = 100\nsuma_hasta(n) == n * (n + 1) ÷ 2\n~~~~\n\n* Una línea que empieza por `##` es una **celda nueva**: cuidado con los dibujos hechos con caracteres (un tablero, un laberinto) que empiecen así.\n* Las explicaciones, entre `#=` y `=#`. Una cadena sola justo antes de otra línea es un docstring de lo que sigue, no un comentario.\n* `@which` y compañía necesitan `using InteractiveUtils` fuera de la consola.\n\nTras tocar una librería, la tarea «**Ejecutar todas las prácticas**» comprueba que siguen funcionando. Las prácticas llegan al lector en el **paquete de prácticas**, con las librerías y el servidor (lo veremos en [Publicar](../Publicar/index.html)).",
    "huella": "e3e478ad7bed"
+  },
+  {
+   "ancla": "librer%C3%ADas_de_python_y_de_javascript",
+   "titulo": "Librerías de Python y de JavaScript",
+   "nivel": 2,
+   "cuerpo": "Un códice con bloques de otros lenguajes (los de [Código ejecutable](../Codigo_Ejecutable/index.html)) puede tener también sus librerías y sus prácticas en ellos, en las carpetas de `[codigo.python]` y `[codigo.javascript]` de `libro.toml` (si no se dicen, `Python/Librerias`, `Python/Practicas`, `Javascript/Librerias`…). Este códice tiene `ejemplo.py` y `ejemplo.js`, con las mismas dos funciones que `Ejemplo.jl`.\n\nUn bloque de Python carga la suya con `import`, como cualquier módulo:\n\n~~~~ Python live\nimport ejemplo\nfrom ejemplo import media\n\nejemplo.suma_hasta(10), media([2.0, 4.0, 9.0])\n~~~~\n\ny uno de JavaScript, con `cargar` y el nombre del fichero:\n\n~~~~ JS live\ncargar(\"ejemplo.js\");\n\n[sumaHasta(10), media([2, 4, 9])]\n~~~~\n\nTodo lo de las de Julia vale también para ellas:\n\n* **La ayuda emergente** sale de sus docstrings (en Python, el de cada función; si su primera línea es la firma, `suma_hasta(n) -> int`, se muestra como tal) y, en JavaScript, del comentario JSDoc (`/** … */`, con sus `@param` y `@returns`) que va justo antes de cada función. No hace falta ejecutarlas: la tarea de la ayuda las lee. En cada bloque, solo se marcan los nombres de las librerías de su lenguaje.\n* **Las huellas**: el panel sigue sus `import` (también los de un paquete, `from .parte import x`) y sus `cargar`, y la huella no cuenta los comentarios ni los docstrings.\n* **Las prácticas**: en Python, ficheros con celdas `# %%` (VS Code las ejecuta una a una, como las de Julia), que añaden la carpeta de las librerías a `sys.path`; en JavaScript, scripts de Node que las cargan con `require` (por eso `ejemplo.js` termina exportando sus funciones si hay `module`). La tarea «Ejecutar todas las prácticas» las ejecuta también, las de Python con [uv](https://docs.astral.sh/uv/) y los paquetes de `[codigo.python]`, y el paquete de prácticas las lleva.",
+   "huella": "628307078b4c"
   },
   {
    "ancla": "choques_de_nombres",

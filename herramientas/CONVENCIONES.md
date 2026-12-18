@@ -259,6 +259,17 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
   una librería.
 - Al tocar una librería: comprobar sus prácticas y los bloques del capítulo (el panel marca qué páginas dependen de
   su código, por la HUELLA del código sin comentarios: cambiar un comentario no obliga a rehacer nada).
+- **Librerías y prácticas de Python y JavaScript** (las carpetas de `[codigo.python]` y `[codigo.javascript]`; sin
+  declarar, `Python/Librerias`, `Javascript/Practicas`…): valen las mismas herramientas. Los bloques las cargan con
+  `import ejemplo` (también paquetes, con sus `import` relativos) y `cargar("ejemplo.js")`, y el panel los sigue para
+  sus huellas (sin comentarios ni docstrings). La ayuda emergente las LEE sin ejecutarlas: en Python, el docstring de
+  cada función y clase del primer nivel (si su primera línea es la firma, `media(xs) -> float`, se muestra como tal;
+  si no, la de su `def`); en JavaScript, el comentario JSDoc (`/** … */`, con `@param` y `@returns`) justo antes de
+  cada `function`, `class` o `const f = (…) =>`. Lo que empieza por `_` no sale. Las prácticas de Python, con celdas
+  `# %%` y la carpeta de las librerías en `sys.path` (relativa: VS Code las ejecuta desde su carpeta); las de
+  JavaScript, scripts de Node (una librería que quiera servirles termina con
+  `if (typeof module !== "undefined") module.exports = {…}`). «Ejecutar todas las prácticas» las ejecuta (Python con
+  uv y los paquetes de `[codigo.python]`; JavaScript con Node) y el paquete de prácticas las lleva.
 
 ## 5. Normas del texto
 

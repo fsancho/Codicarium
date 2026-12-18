@@ -18,6 +18,7 @@ using SHA
 @isdefined(reemplazar_fichero) || include(joinpath(@__DIR__, "..", "comun", "reemplazar.jl"))
 
 const CARPETA_LIBRERIAS = carpeta_codigo(RAIZ, "librerias")   # (libro.toml)
+const CARPETAS_LIBRERIAS = carpetas_codigo(RAIZ, "librerias")  # (las de cada lenguaje: Julia, Python, JavaScript)
 const REGISTRO_HUELLAS = joinpath(@__DIR__, "huellas.json")
 
 # El código sin lo que no cuenta: los docstrings («"doc" f(x) = …» es un @doc), y los números de línea (todos iguales)
@@ -55,17 +56,125 @@ function huella_codigo(ficheros)
     end
 end
 
-# La huella de unos textos de código (nombre, contenido)
+# La huella de unos textos de código (nombre, contenido): el de Julia, leído con su analizador; el de Python y el de
+# JavaScript (por la extensión del nombre), sin comentarios, docstrings ni líneas en blanco (codigo_sin_comentarios)
 function huella_textos(pares)
     partes = String[]
     for (nombre, texto) in sort(pares; by = first)
         push!(partes, nombre * "\n" * try
+            endswith(nombre, ".py") ? codigo_sin_comentarios(texto, :python) :
+            endswith(nombre, ".js") ? codigo_sin_comentarios(texto, :javascript) :
             string(_limpiar(Meta.parseall(texto)))
         catch
             texto
         end)
     end
     return bytes2hex(sha1(join(partes, "\n")))[1:12]
+end
+
+"""
+    codigo_sin_comentarios(texto, lenguaje) -> String
+
+El código de Python (`:python`) o de JavaScript (`:javascript`) sin lo que no cambia lo que calcula: los comentarios
+(`#`; `//` y `/* … */`, también los JSDoc), los docstrings de Python (una cadena que es ella sola una sentencia) y los
+espacios del final y las líneas en blanco. Sin ejecutar nada: un pequeño lector que sabe dónde empiezan y acaban las
+cadenas (y, en JavaScript, las expresiones regulares), para no tomar un `#` o un `//` de dentro de una por un comentario.
+"""
+function codigo_sin_comentarios(texto, lenguaje)
+    s = replace(texto, "\r\n" => "\n")
+    n = lastindex(s)
+    out = IOBuffer()
+    linea = IOBuffer()            # la sentencia (de Python) en curso: si es solo una cadena, es un docstring
+    solo_cadena = Ref(true)       # ¿lo que va de sentencia es solo cadenas (y espacios)?
+    hay_cadena = Ref(false)
+    profundidad = 0               # paréntesis abiertos: dentro de ellos, un salto de línea no acaba la sentencia
+    ultimo = ' '                  # el último carácter significativo (para distinguir una expresión regular de una división)
+    function cerrar_sentencia()
+        t = String(take!(linea))
+        if !(lenguaje == :python && hay_cadena[] && solo_cadena[])
+            for l in split(t, '\n')
+                l = rstrip(l)
+                isempty(strip(l)) || println(out, l)
+            end
+        end
+        solo_cadena[] = true; hay_cadena[] = false
+    end
+    i = firstindex(s)
+    while i <= n
+        c = s[i]
+        if c == '\n'
+            if profundidad > 0 || lenguaje == :javascript
+                write(linea, '\n')
+                lenguaje == :javascript && cerrar_sentencia()
+            else
+                cerrar_sentencia()
+            end
+            i = nextind(s, i); continue
+        end
+        # comentarios
+        if lenguaje == :python && c == '#'
+            while i <= n && s[i] != '\n'; i = nextind(s, i); end
+            continue
+        end
+        if lenguaje == :javascript && c == '/' && i < n
+            d = s[nextind(s, i)]
+            if d == '/'
+                while i <= n && s[i] != '\n'; i = nextind(s, i); end
+                continue
+            elseif d == '*'
+                j = findnext("*/", s, nextind(s, i, 2))
+                fin = j === nothing ? n : last(j)
+                saltos = count(==('\n'), s[i:fin])
+                write(linea, ' ' * "\n"^saltos)
+                i = nextind(s, fin); continue
+            elseif !(ultimo in ")]}\"'`" || isletter(ultimo) || isdigit(ultimo) || ultimo == '_' || ultimo == '$')
+                # una expresión regular literal: hasta la «/» que la cierra (fuera de […])
+                j, clase = nextind(s, i), false
+                while j <= n && s[j] != '\n'
+                    x = s[j]
+                    if x == '\\'; j = nextind(s, j); elseif x == '['; clase = true; elseif x == ']'; clase = false
+                    elseif x == '/' && !clase; break; end
+                    j = nextind(s, j)
+                end
+                j = min(j, n)
+                write(linea, s[i:j]); solo_cadena[] = false; ultimo = '/'
+                i = nextind(s, j); continue
+            end
+        end
+        # cadenas
+        comillas = lenguaje == :javascript ? ('"', '\'', '`') : ('"', '\'')
+        if c in comillas
+            triple = lenguaje == :python && i + 2 <= n && s[nextind(s, i)] == c && s[nextind(s, i, 2)] == c
+            delim = triple ? string(c, c, c) : string(c)
+            j = nextind(s, i, length(delim))
+            while j <= n
+                if s[j] == '\\'
+                    j = nextind(s, j, 2); continue
+                end
+                if startswith(SubString(s, j), delim)
+                    j = nextind(s, j, length(delim) - 1); break
+                end
+                (!triple && c != '`' && s[j] == '\n') && break       # (una cadena sin cerrar acaba en la línea)
+                j = nextind(s, j)
+            end
+            j = min(j, n)
+            # (un prefijo de Python, r"…", f"…", b"…": la sentencia ya no es «solo una cadena» si hay algo más)
+            write(linea, s[i:j]); hay_cadena[] = true; ultimo = c
+            i = nextind(s, j); continue
+        end
+        c in "([{" && (profundidad += 1)
+        c in ")]}" && (profundidad = max(0, profundidad - 1))
+        if !isspace(c)
+            # (las letras de un prefijo de cadena de Python, justo antes de las comillas, no rompen el docstring: no
+            #  importa, un docstring nunca lleva prefijo)
+            solo_cadena[] = false
+            ultimo = c
+        end
+        write(linea, c)
+        i = nextind(s, i)
+    end
+    cerrar_sentencia()
+    return String(take!(out))
 end
 
 """
@@ -118,18 +227,25 @@ nivel), y los que estos cargan a su vez, en cualquier subcarpeta (`incluidos`, d
 """
 function librerias_de(texto)
     pendientes = [joinpath(CARPETA_LIBRERIAS, m.captures[1]) for m in eachmatch(r"include\(\s*\"(?:[^\"]*/)?([A-Za-z0-9_]+\.jl)\"\s*\)", texto)]
-    vistas = Set{String}()
-    while !isempty(pendientes)
-        f = normpath(pop!(pendientes))
-        (f in vistas || !isfile(f)) && continue
-        push!(vistas, f)
-        append!(pendientes, incluidos(f))
+    # (y las de Python y JavaScript que importan o cargan sus bloques ejecutables, con lo que estas cargan a su vez)
+    for b in bloques_de_pagina(texto)
+        codigo = b.codigo * "\n" * b.pruebas * "\n" * b.solucion
+        b.lenguaje == "python" && append!(pendientes, importados_python(codigo, CARPETAS_LIBRERIAS["python"]))
+        b.lenguaje == "javascript" && append!(pendientes, cargados_javascript(codigo, CARPETAS_LIBRERIAS["javascript"]))
     end
-    return sort(collect(vistas))
+    return cierre_cargados(pendientes, CARPETAS_LIBRERIAS)
 end
 
-"El nombre de un fichero de código en la huella: su ruta desde la carpeta de las librerías (en un solo nivel, su nombre)."
-nombre_huella(f) = (r = relpath(f, CARPETA_LIBRERIAS); startswith(r, "..") ? basename(f) : replace(r, '\\' => '/'))
+"""
+El nombre de un fichero de código en la huella: su ruta desde la carpeta de las librerías de su lenguaje (en un solo
+nivel, su nombre).
+"""
+function nombre_huella(f)
+    carpeta = endswith(f, ".py") ? CARPETAS_LIBRERIAS["python"] : endswith(f, ".js") ? CARPETAS_LIBRERIAS["javascript"] :
+              CARPETA_LIBRERIAS
+    r = relpath(f, carpeta)
+    return startswith(r, "..") ? basename(f) : replace(r, '\\' => '/')
+end
 
 leer_huellas() = isfile(REGISTRO_HUELLAS) ? JSON.parsefile(REGISTRO_HUELLAS) : Dict{String, Any}()
 function apuntar_huella(clave, huella)

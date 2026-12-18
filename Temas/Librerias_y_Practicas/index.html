@@ -3,7 +3,7 @@
 
 El código de un códice no vive solo en sus páginas. Lo que se usa en varios sitios va en sus **librerías**: ficheros de código que cargan los bloques de las páginas y los ficheros de **prácticas** con los que el lector trabaja en su ordenador. 
 
-Este capítulo cuenta cómo se organizan, con la librería de ejemplo de este códice, `Ejemplo.jl`, y lo que el sistema hace con ellas: la ayuda emergente, las prácticas, los choques de nombres y qué se rehace cuando cambian. Hay que tener en cuenta que solo explica cómo se organiza [Julia](https://julialang.org).
+Este capítulo cuenta cómo se organizan, con la librería de ejemplo de este códice, `Ejemplo.jl`, y lo que el sistema hace con ellas: la ayuda emergente, las prácticas, los choques de nombres y qué se rehace cuando cambian. Lo cuenta con [Julia](https://julialang.org), el lenguaje principal de este códice; al final, en [Librerías de Python y de JavaScript](#librer%C3%ADas_de_python_y_de_javascript), cómo es en esos dos lenguajes.
 
 ## Una librería
 
@@ -130,6 +130,33 @@ suma_hasta(n) == n * (n + 1) ÷ 2
 * `@which` y compañía necesitan `using InteractiveUtils` fuera de la consola.
 
 Tras tocar una librería, la tarea «**Ejecutar todas las prácticas**» comprueba que siguen funcionando. Las prácticas llegan al lector en el **paquete de prácticas**, con las librerías y el servidor (lo veremos en [Publicar](../Publicar/index.html)).
+
+## Librerías de Python y de JavaScript
+
+Un códice con bloques de otros lenguajes (los de [Código ejecutable](../Codigo_Ejecutable/index.html)) puede tener también sus librerías y sus prácticas en ellos, en las carpetas de `[codigo.python]` y `[codigo.javascript]` de `libro.toml` (si no se dicen, `Python/Librerias`, `Python/Practicas`, `Javascript/Librerias`…). Este códice tiene `ejemplo.py` y `ejemplo.js`, con las mismas dos funciones que `Ejemplo.jl`.
+
+Un bloque de Python carga la suya con `import`, como cualquier módulo:
+
+~~~~ Python live
+import ejemplo
+from ejemplo import media
+
+ejemplo.suma_hasta(10), media([2.0, 4.0, 9.0])
+~~~~
+
+y uno de JavaScript, con `cargar` y el nombre del fichero:
+
+~~~~ JS live
+cargar("ejemplo.js");
+
+[sumaHasta(10), media([2, 4, 9])]
+~~~~
+
+Todo lo de las de Julia vale también para ellas:
+
+* **La ayuda emergente** sale de sus docstrings (en Python, el de cada función; si su primera línea es la firma, `suma_hasta(n) -> int`, se muestra como tal) y, en JavaScript, del comentario JSDoc (`/** … */`, con sus `@param` y `@returns`) que va justo antes de cada función. No hace falta ejecutarlas: la tarea de la ayuda las lee. En cada bloque, solo se marcan los nombres de las librerías de su lenguaje.
+* **Las huellas**: el panel sigue sus `import` (también los de un paquete, `from .parte import x`) y sus `cargar`, y la huella no cuenta los comentarios ni los docstrings.
+* **Las prácticas**: en Python, ficheros con celdas `# %%` (VS Code las ejecuta una a una, como las de Julia), que añaden la carpeta de las librerías a `sys.path`; en JavaScript, scripts de Node que las cargan con `require` (por eso `ejemplo.js` termina exportando sus funciones si hay `module`). La tarea «Ejecutar todas las prácticas» las ejecuta también, las de Python con [uv](https://docs.astral.sh/uv/) y los paquetes de `[codigo.python]`, y el paquete de prácticas las lleva.
 
 ## Choques de nombres
 

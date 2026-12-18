@@ -524,11 +524,17 @@ herramientas del autor pueden seguir en Julia (el taller).
       con DoWhy. Ahora `[codigo.python] solo_servidor` (los módulos, como se importan): en una página que importa
       alguno, la nota pide el servidor y «Ejecutar» lo dice al momento, sin cargar Pyodide. Inferencia Causal, con
       `["dowhy"]`.
-- [ ] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
-      JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`) (~2–3 sesiones; la parte
-      que más se tiende a subestimar).
-      (14-12-2026) Esperan a un códice con librerías de Python o JavaScript (hoy ninguno: Inferencia Causal declara
-      `[codigo.python]`, pero sin carpeta). El importador de LaTeX ya conserva el lenguaje de cada listado.
+- [x] 4. Las herramientas derivadas para Python y JS: huellas (`import`/`require`), ayuda emergente (docstrings,
+      JSDoc), prácticas (celdas `# %%`), importador de LaTeX (lenguaje de los `lstlisting`).
+      (14-12-2026) El importador de LaTeX ya conserva el lenguaje de cada listado.
+      (19-12-2026) Hecho, con `ejemplo.py` y `ejemplo.js` en el códice de ejemplo (y `example.py`/`.js` en el inglés),
+      sección «Librerías de Python y de JavaScript» de «Librerías y prácticas». Huellas: `configuracion.jl`
+      (`carpetas_codigo`, `importados_python` con paquetes e imports relativos, `cargados_javascript`, `cargados`,
+      `cierre_cargados`) y `huellas.jl` (sin comentarios ni docstrings de Python y JS). Ayuda: `generar_ayuda.jl` LEE
+      los .py y .js (docstrings y JSDoc, sin ejecutarlos) y `md/ayuda.js` filtra por el lenguaje del bloque.
+      Prácticas: `ejecutar_practicas.jl` (Python con uv, JS con Node); el paquete las lleva; piezas del panel con
+      `{librerias_python}`, `{practicas_javascript}`…. Sin hacer (si un códice lo pide): los métodos de las clases en
+      la ayuda (solo el primer nivel), y los `require`/`import` de ES de los bloques de JavaScript (solo `cargar`).
 - [ ] 5. Otros lenguajes, solo si un códice real lo pide: Lua, en el navegador (wasmoon o fengari), barato; Rust y
       Haskell, que se compilan, con un adaptador al protocolo de los kernels de Jupyter (evcxr, IHaskell), que sirve
       para cualquier lenguaje con kernel (~2 sesiones, más lo que cueste cada instalación: IHaskell en Windows es

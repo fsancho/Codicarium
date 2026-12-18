@@ -1,5 +1,5 @@
 {
- "_comentario": "Las PIEZAS del códice y de qué depende cada una (PLAN_PANEL.md). Es la parte del panel propia de ESTE libro: otro códice con la misma metodología cambiaría este fichero, no el panel. capa: fuente (lo escribe el autor) | derivada (se rehace sola, sin revisión) | llm (la propone un modelo de lenguaje y la revisa el autor) | publicacion. tarea = id de una tarea del panel (lista cerrada de panel.jl); revision = página del panel donde se revisa. regla: cómo se calcula su ESTADO (reglas.jl, en el servidor): tipos genéricos, que sirven a cualquier códice (fuente; fechas: un fichero derivado frente a sus fuentes, con comodines * en las rutas) y propios de lo que tiene este códice (salidas, modelos, revision, resumenes, pegamento, preguntas, grabaciones, web, paquete, git). Lo PROPIO de este códice va en piezas_libro.json (misma forma: una pieza con un id de aquí le cambia campos; una nueva se añade). En las rutas, {librerias}, {practicas} y {proyectos} son las carpetas del código de libro.toml.",
+ "_comentario": "Las PIEZAS del códice y de qué depende cada una (PLAN_PANEL.md). Es la parte del panel propia de ESTE libro: otro códice con la misma metodología cambiaría este fichero, no el panel. capa: fuente (lo escribe el autor) | derivada (se rehace sola, sin revisión) | llm (la propone un modelo de lenguaje y la revisa el autor) | publicacion. tarea = id de una tarea del panel (lista cerrada de panel.jl); revision = página del panel donde se revisa. regla: cómo se calcula su ESTADO (reglas.jl, en el servidor): tipos genéricos, que sirven a cualquier códice (fuente; fechas: un fichero derivado frente a sus fuentes, con comodines * en las rutas) y propios de lo que tiene este códice (salidas, modelos, revision, resumenes, pegamento, preguntas, grabaciones, web, paquete, git). Lo PROPIO de este códice va en piezas_libro.json (misma forma: una pieza con un id de aquí le cambia campos; una nueva se añade). En las rutas, {librerias}, {practicas} y {proyectos} son las carpetas del código de libro.toml (las del lenguaje principal; las de Python y JavaScript, {librerias_python}, {practicas_javascript}…).",
  "capas": [
   {
    "id": "fuente",
@@ -72,10 +72,10 @@
   {
    "id": "librerias",
    "capa": "fuente",
-   "nombre": "Librerías de Julia",
+   "nombre": "Librerías",
    "que": "El código que acompaña a la teoría: una librería por tema, legible y comentada, que usan los capítulos, las prácticas y los proyectos.",
    "por_que": "La teoría se entiende ejecutándola. Las librerías son la «implementación de referencia» de cada algoritmo del códice.",
-   "ficheros": "{librerias}/*.jl",
+   "ficheros": "{librerias}/*.jl, {librerias_python}/*.py, {librerias_javascript}/*.js",
    "depende_de": [],
    "se_publica": true,
    "regla": {
@@ -89,7 +89,7 @@
    "nombre": "Prácticas y proyectos",
    "que": "Scripts de ejemplo por capítulo (celdas de VS Code), los datos que usan y los enunciados de ejercicios y proyectos.",
    "por_que": "Lo que el alumno ejecuta y modifica en su ordenador.",
-   "ficheros": "{practicas}/, {proyectos}/, Compl/Ejercicios/",
+   "ficheros": "{practicas}/, {proyectos}/, {practicas_python}/, {practicas_javascript}/, Compl/Ejercicios/",
    "depende_de": [
     "librerias"
    ],
@@ -228,7 +228,9 @@
      {
       "destino": "md/ayuda_julia.js",
       "fuentes": [
-       "{librerias}/*.jl"
+       "{librerias}/*.jl",
+       "{librerias_python}/*.py",
+       "{librerias_javascript}/*.js"
       ],
       "tarea": "ayuda"
      }

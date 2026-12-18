@@ -462,6 +462,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Librerías de Python y de JavaScript",
+   "ancla": "librer%C3%ADas_de_python_y_de_javascript"
+  },
+  {
+   "nivel": 2,
    "texto": "Choques de nombres",
    "ancla": "choques_de_nombres"
   },

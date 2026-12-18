@@ -3145,6 +3145,12 @@
    },
    "aparece_en": [
     {
+     "unidad": "librerias_y_practicas",
+     "seccion": "Librerías de Python y de JavaScript",
+     "ancla": "librer%C3%ADas_de_python_y_de_javascript",
+     "rol": "usa"
+    },
+    {
      "unidad": "muestrario",
      "seccion": "Código",
      "ancla": "c%C3%B3digo",
@@ -4319,6 +4325,12 @@
      "seccion": "Las huellas",
      "ancla": "las_huellas",
      "rol": "usa"
+    },
+    {
+     "unidad": "librerias_y_practicas",
+     "seccion": "Librerías de Python y de JavaScript",
+     "ancla": "librer%C3%ADas_de_python_y_de_javascript",
+     "rol": "amplía"
     }
    ],
    "requisitos": [
@@ -4361,6 +4373,12 @@
      "rol": "usa"
     },
     {
+     "unidad": "librerias_y_practicas",
+     "seccion": "Librerías de Python y de JavaScript",
+     "ancla": "librer%C3%ADas_de_python_y_de_javascript",
+     "rol": "amplía"
+    },
+    {
      "unidad": "donde_esta_cada_cosa",
      "seccion": "Lo que se deriva solo",
      "ancla": "lo_que_se_deriva_solo",
@@ -4401,6 +4419,12 @@
    },
    "aparece_en": [
     {
+     "unidad": "librerias_y_practicas",
+     "seccion": "Librerías de Python y de JavaScript",
+     "ancla": "librer%C3%ADas_de_python_y_de_javascript",
+     "rol": "amplía"
+    },
+    {
      "unidad": "donde_esta_cada_cosa",
      "seccion": "Lo que escribe el autor",
      "ancla": "lo_que_escribe_el_autor",
@@ -4433,7 +4457,14 @@
     "seccion": "Prácticas",
     "ancla": "pr%C3%A1cticas"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "librerias_y_practicas",
+     "seccion": "Librerías de Python y de JavaScript",
+     "ancla": "librer%C3%ADas_de_python_y_de_javascript",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "id": "librerias_y_practicas.fichero_de_practicas",
@@ -4507,7 +4538,14 @@
     "seccion": "Las huellas",
     "ancla": "las_huellas"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "librerias_y_practicas",
+     "seccion": "Librerías de Python y de JavaScript",
+     "ancla": "librer%C3%ADas_de_python_y_de_javascript",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "id": "librerias_y_practicas.libreria",
@@ -4523,6 +4561,48 @@
      "id": "ejecutar_el_codigo.resultado_guardado",
      "fuerza": "necesario",
      "por_que": "La huella sirve para saber cuándo quedan desfasados los resultados guardados de una página."
+    }
+   ]
+  },
+  {
+   "id": "librerias_y_practicas.libreria_en_otro_lenguaje",
+   "nombre": "Librería de Python o de JavaScript",
+   "tipo": "herramienta",
+   "unidad": "librerias_y_practicas",
+   "descripcion": "Una librería del códice escrita en Python o en JavaScript, en las carpetas de [codigo.python] o [codigo.javascript] de libro.toml, que los bloques de su lenguaje cargan con import o con cargar. Tiene, como las de Julia, ayuda emergente (de sus docstrings o su JSDoc), huellas y prácticas.",
+   "alias": [
+    "librería de Python",
+    "librería de JavaScript",
+    "ejemplo.py",
+    "ejemplo.js",
+    "JSDoc"
+   ],
+   "codigo": [
+    "suma_hasta",
+    "media",
+    "sumaHasta"
+   ],
+   "definido_en": {
+    "unidad": "librerias_y_practicas",
+    "seccion": "Librerías de Python y de JavaScript",
+    "ancla": "librer%C3%ADas_de_python_y_de_javascript"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "librerias_y_practicas.libreria",
+     "por_que": "es una librería del códice como las de Julia, en otro lenguaje"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "julia_y_javascript.codice_multilenguaje",
+     "por_que": "solo tiene sentido en un códice con bloques de más de un lenguaje"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "librerias_y_practicas.indice_de_la_ayuda_emergente",
+     "por_que": "su ayuda emergente sale igual, de sus docstrings o su JSDoc"
     }
    ]
   },

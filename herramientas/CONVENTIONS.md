@@ -267,6 +267,17 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   `using InteractiveUtils` outside the console. Task «Run all exercise scripts» after touching a library.
 - When touching a library: check its exercises and the blocks of the chapter (the panel marks which pages depend on
   its code, by the FINGERPRINT of the code without comments: changing a comment does not force redoing anything).
+- **Python and JavaScript libraries and exercises** (the folders of `[codigo.python]` and `[codigo.javascript]`; if
+  not declared, `Python/Librerias`, `Javascript/Practicas`…): the same tools apply. Blocks load them with
+  `import example` (packages too, with their relative imports) and `load("example.js")`, and the panel follows them
+  for their fingerprints (without comments or docstrings). The pop-up help READS them without running them: in
+  Python, the docstring of each top-level function and class (if its first line is the signature,
+  `mean(xs) -> float`, it is shown as such; if not, that of its `def`); in JavaScript, the JSDoc comment (`/** … */`,
+  with `@param` and `@returns`) right before each `function`, `class` or `const f = (…) =>`. What starts with `_` is
+  left out. Python exercises, with `# %%` cells and the libraries' folder in `sys.path` (relative: VS Code runs them
+  from their folder); JavaScript ones, Node scripts (a library meant to serve them ends with
+  `if (typeof module !== "undefined") module.exports = {…}`). «Run all exercise scripts» runs them (Python with uv and
+  the packages of `[codigo.python]`; JavaScript with Node) and the exercise package carries them.
 
 ## 5. Rules for the text
 

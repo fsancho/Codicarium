@@ -437,6 +437,12 @@ function leer_piezas(carpeta = @__DIR__)
     c = configuracion_libro(RAIZ)
     huecos = ["{$k}" => replace(strip(dato(c, "codigo", k, CONFIGURACION_POR_DEFECTO["codigo"][k]), '/'), '\\' => '/')
               for k in ("librerias", "practicas", "proyectos")]
+    # (y {librerias_python}, {practicas_javascript}…: las de los otros lenguajes, de [codigo.python] y [codigo.javascript]
+    #  o, si no se declaran, las de siempre, Python/Librerias…; si no existen, sus comodines no encuentran nada)
+    for k in ("librerias", "practicas", "proyectos"), (l, carpeta) in carpetas_codigo(RAIZ, k)
+        l == "julia" && continue
+        push!(huecos, "{$(k)_$l}" => replace(relpath(carpeta, RAIZ), '\\' => '/'))
+    end
     leer(f) = JSON.parse(replace(read(f, String), huecos...))
     P = leer(joinpath(carpeta, "piezas.json"))
     propio = joinpath(carpeta, "piezas_libro.json")

@@ -14,6 +14,8 @@ El zip contiene una carpeta <clave>/ con:
   · Julia/, salvo: las carpetas _antiguos, las páginas .html (están en la web), los .zip de
     las carpetas datasets (van sus CSV, que el zip ya comprime), el Manifest del servidor (se genera al arrancar)
     y guardar_resultados.jl (solo lo usa el profesor)
+  · las librerías, prácticas y proyectos de Python y de JavaScript, si el códice los tiene ([codigo.python] y
+    [codigo.javascript] de libro.toml), con el mismo filtro
   · Julia/Servidor/VERSION, con la fecha del paquete: el servidor la comunica a las páginas,
     que avisan al alumno si en la web hay un paquete más nuevo (md/ejecutable.js)
 
@@ -50,7 +52,7 @@ const USA_LLM = isfile(joinpath(carpeta_codigo(RAIZ), "LLM.jl"))
 # Los servidores acompañantes que van en el paquete (libro.toml, [[servidores]] con `paquete`; ver Julia/Servidor/src/acompanantes.jl)
 const ACOMPANANTES = [s for s in get(CONFIGURACION, "servidores", Any[]) if s isa AbstractDict && haskey(s, "paquete")]
 
-"¿Se deja fuera este fichero de Julia/? (`rel`: ruta desde la raíz del libro)"
+"¿Se deja fuera este fichero de Julia/ (o de las carpetas del código de Python y JavaScript)? (`rel`: ruta desde la raíz del libro)"
 function excluir(rel)
     partes = splitpath(rel)
     return "_antiguos" in partes ||
@@ -143,9 +145,14 @@ function preparar_carpeta(dest)
         end
     end
 
-    # 2. Julia/, sin lo que no es para los alumnos
+    # 2. Julia/, sin lo que no es para los alumnos; y, si el códice tiene código de Python o de JavaScript, sus
+    #    librerías, prácticas y proyectos (las carpetas de [codigo.python] y [codigo.javascript]), con el mismo filtro
     n, bytes = 0, 0
-    for (dir, _, ficheros) in walkdir(joinpath(RAIZ, "Julia"))
+    otras = [c for k in ("librerias", "practicas", "proyectos") for (l, c) in carpetas_codigo(RAIZ, k)
+             if l != "julia" && isdir(c) && !startswith(relpath(c, RAIZ), "..") &&
+                !startswith(relpath(c, RAIZ), "Julia")]
+    for (dir, _, ficheros) in Iterators.flatten(walkdir(c) for c in vcat([joinpath(RAIZ, "Julia")], unique(otras)))
+        any(x -> x in ("__pycache__", "node_modules"), splitpath(dir)) && continue
         for f in ficheros
             origen = joinpath(dir, f)
             rel = relpath(origen, RAIZ)
