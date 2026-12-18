@@ -44,7 +44,7 @@ const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", "")
 const MIN_PALABRAS = 150                    # secciones más cortas: sin preguntas propias
 const MAX_FUENTE = 12000                    # caracteres del texto de la sección que se le pasan
 const TIEMPO_CODIGO = 240                   # segundos para ejecutar el código de las preguntas de una sección
-const SIN_PREGUNTAS = r"^(Referencias|Resumen|Ejercicios|Para saber más)"i
+const SIN_PREGUNTAS = r"^(Referencias|Resumen|Ejercicios|Para saber más|References|Summary|Exercises|Further reading)"i
 
 const DATOS = JSON.parsefile(joinpath(RAIZ, "Mapa", "conceptos.json"))
 const SECCIONES = JSON.parsefile(joinpath(RAIZ, "Mapa", "secciones.json"))
@@ -627,7 +627,8 @@ end
 
 # Las de opción múltiple que esperan al juez, en secciones que no han cambiado: (ancla, sección del registro, k, preguntas)
 function pendientes_de_juez(reg, pagina)
-    por_ancla = Dict(s["ancla"] => k for (k, s) in enumerate(SECCIONES[pagina]) if s["ancla"] !== nothing)
+    # (con anclas repetidas, «The references» y «References», la primera, como en el navegador: por eso al revés)
+    por_ancla = Dict(s["ancla"] => k for (k, s) in reverse(collect(enumerate(SECCIONES[pagina]))) if s["ancla"] !== nothing)
     lista = Any[]
     for (ancla, s) in sort(collect(reg["secciones"]); by = x -> get(por_ancla, x[1], 0))
         k = get(por_ancla, ancla, nothing)

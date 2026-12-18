@@ -28,7 +28,7 @@ module ConceptosPropuestos
 using Main.Comun
 using JSON, Dates
 
-const SIN_CONCEPTOS = r"^(Referencias|Resumen|Ejercicios|Para saber más|Lecturas)"i
+const SIN_CONCEPTOS = r"^(Referencias|Resumen|Ejercicios|Para saber más|Lecturas|References|Summary|Exercises|Further reading)"i
 const MIN_PALABRAS = 25          # secciones con menos texto propio: no definen conceptos (sus subsecciones, sí)
 const INTRO = "_introduccion"    # (la clave de la introducción del capítulo, que no tiene ancla)
 

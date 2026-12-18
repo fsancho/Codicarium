@@ -38,7 +38,7 @@ const CARPETA_PROPUESTAS = Ref(joinpath(@__DIR__, "propuestas"))   # (--como-nue
 const COMO_NUEVO = Ref(false)
 const MAX_FUENTE = 14000                     # caracteres del texto de la sección que se le pasan
 const MIN_PALABRAS = 25                      # (como conceptos_propuestos.py)
-const SIN_CONCEPTOS = r"^(Referencias|Resumen|Ejercicios|Para saber más|Lecturas)"i
+const SIN_CONCEPTOS = r"^(Referencias|Resumen|Ejercicios|Para saber más|Lecturas|References|Summary|Exercises|Further reading)"i
 const TIPOS = ["definicion", "algoritmo", "tecnica", "modelo", "teorema", "propiedad", "problema", "metrica", "idea", "herramienta"]
 const ROLES = ["usa", "amplía", "ejemplo", "práctica", "se anticipa", "también se presenta aquí"]
 

@@ -42,7 +42,8 @@ function guardar(raiz, carpeta, reg)
     escribir_js(raiz, carpeta)
 end
 secciones_de(raiz, pagina) = get(leer_json(joinpath(raiz, "Mapa", "secciones.json")), pagina, [])
-huellas_actuales(raiz, pagina) = Dict(s["ancla"] => s["huella"] for s in secciones_de(raiz, pagina) if verdadero(get(s, "ancla", nothing)))
+# (si dos secciones tienen la misma ancla, «The references» y «References», vale la PRIMERA, como en el navegador)
+huellas_actuales(raiz, pagina) = Dict(s["ancla"] => s["huella"] for s in reverse(secciones_de(raiz, pagina)) if verdadero(get(s, "ancla", nothing)))
 carpetas(raiz) = isdir(carpeta_registros(raiz)) ? sort([f[1:end-5] for f in readdir(carpeta_registros(raiz)) if endswith(f, ".json")]) : String[]
 
 function escribir_js(raiz, carpeta)
@@ -96,8 +97,9 @@ end
 function registro(raiz, carpeta)
     reg = leer(raiz, carpeta)
     lista = secciones_de(raiz, reg["pagina"])
-    orden = Dict(s["ancla"] => k - 1 for (k, s) in enumerate(lista) if verdadero(get(s, "ancla", nothing)))
-    huellas = Dict(s["ancla"] => s["huella"] for s in lista if verdadero(get(s, "ancla", nothing)))
+    # (con anclas repetidas, la primera: por eso al revés)
+    orden = Dict(s["ancla"] => k - 1 for (k, s) in reverse(collect(enumerate(lista))) if verdadero(get(s, "ancla", nothing)))
+    huellas = Dict(s["ancla"] => s["huella"] for s in reverse(lista) if verdadero(get(s, "ancla", nothing)))
     secs = Any[]
     for (ancla, s) in sort(collect(reg["secciones"]); by = x -> get(orden, x[1], 999))   # (estable, como sorted)
         d = objeto([k => v for (k, v) in s]...)
