@@ -1,0 +1,370 @@
+{
+ "pagina": "Crear_un_Codice/index.html",
+ "secciones": {
+  "el_scriptorium": {
+   "fecha": "2026-12-18 23:11",
+   "huella": "35c10822fad6",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.scriptorium"
+     ],
+     "correcta": 2,
+     "enunciado": "Una autora ya tiene un códice en una carpeta de su ordenador (con su `libro.toml`), pero no aparece en su Scriptorium. ¿Qué debe hacer para que aparezca en la lista?",
+     "errores": [
+      "Ese botón trae la última versión del sistema, no añade códices a la lista.",
+      "",
+      "Crear un códice nuevo empieza otro códice; no añade el que ya existe.",
+      "`~/.libros-vivos/` guarda la lista, no los códices."
+     ],
+     "explicacion": "«Añadir un códice que ya tengo» toma una carpeta con su `libro.toml` y la pone en la lista, sin moverla ni copiar nada. La lista se guarda en `~/.libros-vivos/`, pero los códices se quedan donde están.",
+     "id": "67d150fe8c",
+     "nivel": "aplicar",
+     "opciones": [
+      "Usar «Poner al día la aplicación», que busca los códices que hay en el ordenador",
+      "Usar «Añadir un códice que ya tengo»: aparece en la lista sin moverla ni copiar nada",
+      "Usar «＋ Crear un códice nuevo» con esa carpeta, que lleva sus capítulos a un códice nuevo",
+      "Copiar la carpeta a `~/.libros-vivos/`, donde el Scriptorium guarda sus códices"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.scriptorium"
+     ],
+     "correcta": 1,
+     "enunciado": "Un autor quita un códice de la lista de su Scriptorium. ¿Qué le pasa a la carpeta de ese códice?",
+     "errores": [
+      "",
+      "Quitar un códice de la lista no toca ni su carpeta ni su repositorio.",
+      "No cambia nada de la carpeta, ni el sistema ni el contenido.",
+      "La carpeta no se mueve a ningún sitio: se queda donde estaba."
+     ],
+     "explicacion": "La lista es solo el registro de los códices del autor, guardado en su carpeta personal, fuera de cualquier repositorio. Quitar un códice de ella no borra nada; la carpeta se puede volver a añadir después con «Añadir un códice que ya tengo».",
+     "id": "cc0e46a3e6",
+     "nivel": "analizar",
+     "opciones": [
+      "Nada: quitarlo de la lista no borra nada y la carpeta queda como estaba",
+      "Se borra, junto con su repositorio, tras pedir confirmación",
+      "Se borra su copia del sistema y solo se conserva el contenido que escribió el autor",
+      "Se mueve a una carpeta de códices retirados, desde donde se puede recuperar"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.pestana_mantenimiento",
+      "crear_un_codice.panel"
+     ],
+     "correcta": 3,
+     "enunciado": "Un autor con cinco códices quiere poner al día tres de ellos, guardarlos y subirlos, y publicar sus webs, sin abrir cada uno. ¿Dónde lo hace?",
+     "errores": [
+      "Ese botón solo pone al día el sistema; ni guarda, ni sube, ni publica.",
+      "Esa pestaña genera y publica el portal de códices, no la web de cada códice.",
+      "",
+      "Cada panel trabaja solo con su propio códice."
+     ],
+     "explicacion": "La pestaña Mantenimiento muestra el estado de cada códice y, con los que se marquen, hace uno tras otro lo mismo que se haría en el panel de cada uno: ponerlos al día, guardarlos y subirlos, publicar su web o probar su paquete de prácticas.",
+     "id": "db286283d5",
+     "nivel": "aplicar",
+     "opciones": [
+      "En la pestaña Inicio, pulsando «Poner al día el sistema» en los tres",
+      "En la pestaña Portal y referencias, que publica las webs de todos los códices",
+      "En la pestaña Mantenimiento: marca los tres y las acciones se hacen uno tras otro",
+      "En el panel de uno cualquiera de ellos, que actúa a la vez sobre todos los de la lista"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "El Scriptorium"
+  },
+  "un_c%C3%B3dice_nuevo": {
+   "fecha": "2026-12-18 23:12",
+   "huella": "8e09dd72a80d",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.codice_nuevo"
+     ],
+     "correcta": 1,
+     "enunciado": "Una autora quiere convertir en códice un libro que escribió en LaTeX, y quiere que su carpeta de LaTeX se quede como está. ¿Qué forma de empezar le conviene y qué hace?",
+     "errores": [
+      "",
+      "El códice de ejemplo sirve para ver cómo se hace cada cosa, no para importar un libro en LaTeX.",
+      "El original no se toca: las fuentes se copian al códice.",
+      "El esqueleto trae muestras para sustituirlas; la migración desde LaTeX es otra forma de empezar."
+     ],
+     "explicacion": "Empezar «A partir de un libro en LaTeX» copia las fuentes a la carpeta `LaTeX/` del códice, sin tocar el original, y el panel guía la migración paso a paso hasta publicarlo («Herramientas» → «Migración desde LaTeX»).",
+     "id": "702702f720",
+     "nivel": "aplicar",
+     "opciones": [
+      "«A partir de un libro en LaTeX»: sus fuentes se copian a `LaTeX/` y el panel la guía",
+      "«Con el códice de ejemplo», y después pega sus capítulos sobre los del ejemplo",
+      "«A partir de un libro en LaTeX», que convierte su carpeta original en el códice nuevo",
+      "El esqueleto, sin más, y después convierte su carpeta de LaTeX en su sitio con el panel"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.codice_nuevo"
+     ],
+     "correcta": 2,
+     "enunciado": "Una autora ejecuta `nuevo_libro.jl ../MiCodice --titulo \"Mi códice\" --autor \"Yo\" --ejemplo --git` desde la carpeta del sistema, pero en `../MiCodice` ya tiene algunos ficheros suyos. ¿Cuál es el problema?",
+     "errores": [
+      "La orden no mezcla un códice nuevo con ficheros que ya estaban: la carpeta debe estar vacía.",
+      "",
+      "La condición es sobre la carpeta, sean cuales sean las opciones; `--git` solo crea el repositorio.",
+      "La condición es sobre la carpeta, sean cuales sean las opciones; `--ejemplo` solo añade el ejemplo pequeño."
+     ],
+     "explicacion": "La orden crea el códice en la carpeta indicada, que tiene que estar vacía (o no existir). Después copia el sistema, pone el esqueleto, aplica la configuración y, con `--ejemplo` y `--git`, añade el ejemplo y crea el repositorio.",
+     "id": "33eb989202",
+     "nivel": "analizar",
+     "opciones": [
+      "Ninguno: el sistema se copia encima y sus ficheros se conservan como contenido",
+      "La carpeta indicada tiene que estar vacía o no existir, así que debe dar otra nueva",
+      "`--git` no se puede usar en una carpeta con ficheros; sin esa opción, la orden funcionaría",
+      "`--ejemplo` sobrescribiría sus ficheros; sin esa opción, la orden funcionaría"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.estructura_de_la_carpeta"
+     ],
+     "correcta": 4,
+     "enunciado": "Un autor quiere cambiar el orden de dos capítulos tal como aparecen en el «Contenido» de la portada del códice. ¿Qué fichero guarda ese orden?",
+     "errores": [
+      "`libro.toml` guarda la configuración (título, autor, web, carpetas del código, modelos), no el orden de los capítulos.",
+      "Los itinerarios son recorridos de lectura; el orden del índice está en `Temas/indice.json`.",
+      "La portada se genera del índice; no se edita a mano.",
+      ""
+     ],
+     "explicacion": "El índice, con las partes y los capítulos en orden, es `Temas/indice.json`, y la portada se genera de él. `libro.toml` guarda la configuración y `Mapa/`, el mapa de conceptos y los itinerarios.",
+     "id": "7f63dd4cfc",
+     "nivel": "aplicar",
+     "opciones": [
+      "`libro.toml`, que guarda el título y la lista de los capítulos",
+      "`Mapa/itinerarios.json`, que guarda los recorridos por los capítulos",
+      "El HTML de la portada, cuyas tarjetas de capítulos se editan a mano",
+      "`Temas/indice.json`, el índice de partes y capítulos del que se genera la portada"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Un códice nuevo"
+  },
+  "la_configuraci%C3%B3n": {
+   "fecha": "2026-12-18 23:12",
+   "huella": "a45179d80a02",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.aplicar_la_configuracion",
+      "crear_un_codice.libro_toml"
+     ],
+     "correcta": 2,
+     "enunciado": "Un autor cambia el título del códice editando `libro.toml` a mano, pero las páginas y la portada siguen mostrando el título antiguo. ¿Qué tiene que hacer?",
+     "errores": [
+      "`md/tema.js` es un fichero del sistema que escribe la tarea, no se edita a mano.",
+      "",
+      "Las páginas no leen `libro.toml`; leen lo que se lleva a `md/tema.js`.",
+      "El servidor ejecuta código; no es lo que lleva la configuración a las páginas."
+     ],
+     "explicacion": "Las páginas leen los datos del códice de `md/tema.js` (como `window.LIBRO`) y de la portada. Al guardar en la página Configuración, los cambios llegan allí solos; tras editar `libro.toml` a mano, la tarea «Aplicar la configuración del códice» hace lo mismo.",
+     "id": "ad358c4576",
+     "nivel": "aplicar",
+     "opciones": [
+      "Editar también `md/tema.js` a mano, porque las páginas leen de allí el título",
+      "Ejecutar la tarea «Aplicar la configuración del códice», que lleva los datos a `md/tema.js` y a la portada",
+      "Nada: las páginas leen `libro.toml` directamente y basta con recargarlas",
+      "Reiniciar el servidor del códice, que vuelve a leer `libro.toml` al arrancar"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.libro_toml"
+     ],
+     "correcta": 2,
+     "enunciado": "Varios códices de materias distintas, con títulos y carpetas de código distintos, usan exactamente los mismos ficheros del sistema. ¿Qué lo hace posible?",
+     "errores": [
+      "Las herramientas no adivinan: las carpetas del código se declaran en `[codigo]` de `libro.toml`.",
+      "",
+      "No se escribe nada en las herramientas; leen `libro.toml` cada vez.",
+      "La copia del sistema no se edita en cada códice; eso es justo lo que evita `libro.toml`."
+     ],
+     "explicacion": "Todo lo propio del códice que el sistema necesita saber (título, web, carpetas del código, modelos…) está en `libro.toml`, y las herramientas del sistema lo leen de allí en vez de llevarlo escrito. Por eso el mismo sistema sirve a todos.",
+     "id": "676d7ad6bc",
+     "nivel": "analizar",
+     "opciones": [
+      "Las herramientas del sistema adivinan las rutas de cada códice por los nombres de sus carpetas",
+      "Ninguna herramienta del sistema escribe a fuego nada de un códice: todo se lee de `libro.toml`",
+      "Cada herramienta se reescribe con el título y las rutas del códice al crearlo",
+      "Cada códice guarda su propia copia editada de las herramientas del sistema, con sus rutas"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "La configuración"
+  },
+  "sistema_y_contenido": {
+   "fecha": "2026-12-18 23:12",
+   "huella": "dce39613eef1",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.personalizar_sin_tocar_el_sistema",
+      "crear_un_codice.sistema_y_contenido"
+     ],
+     "correcta": 3,
+     "enunciado": "Un autor quiere que su códice se comporte de otra manera y la única forma que encuentra es editar un fichero de la copia del sistema de su códice. ¿Qué es lo correcto?",
+     "errores": [
+      "`herramientas/libro/` es para las herramientas que solo sirven a ese códice, no para ficheros del sistema editados.",
+      "Qué es sistema se decide en el repositorio del sistema; no lo redefine cada códice.",
+      "",
+      "Si un fichero cambió en los dos sitios, la puesta al día deja la versión nueva al lado para decidir a mano: el cambio choca."
+     ],
+     "explicacion": "Un fichero es del sistema o del códice, nunca de los dos, y la copia del sistema de un códice no se edita, porque el cambio chocaría en la siguiente puesta al día. Si el códice no puede ser como quiere sin tocarla, al sistema le falta un punto de personalización (un dato en `libro.toml`, un sitio para ficheros propios), y se añade al sistema.",
+     "id": "f7a353b657",
+     "nivel": "analizar",
+     "opciones": [
+      "Mover el fichero editado a `herramientas/libro/`, para que la puesta al día no lo alcance",
+      "Editarlo y declararlo excluido en el `sistema.toml` del códice, para que pase a ser contenido",
+      "No editarlo: el cambio chocaría en la siguiente puesta al día; se añade al sistema un punto de personalización",
+      "Editarlo: la siguiente puesta al día respeta los cambios del códice y los conserva para siempre"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.actualizar_sistema"
+     ],
+     "correcta": 3,
+     "enunciado": "Al poner al día el sistema con `actualizar_sistema.jl ../MiCodice --aplicar`, un fichero del sistema ha cambiado tanto en el repositorio del sistema como en el códice. ¿Qué hace con él la puesta al día?",
+     "errores": [
+      "La versión nueva no se pierde: se deja al lado.",
+      "La puesta al día respeta lo que el códice haya cambiado; no lo sobrescribe.",
+      "",
+      "La puesta al día sigue; solo ese fichero queda para decidir a mano."
+     ],
+     "explicacion": "Cada códice guarda un registro de lo que se instaló, así que la puesta al día sabe qué ha cambiado el códice y lo respeta. Si un fichero cambió en los dos sitios, deja la versión nueva al lado (`*.sistema-nuevo`) para que el autor decida a mano.",
+     "id": "b90aa4d2e3",
+     "nivel": "aplicar",
+     "opciones": [
+      "Conserva la versión del códice y descarta la nueva sin avisar",
+      "Sobrescribe la versión del códice, porque el fichero es del sistema",
+      "Deja la versión nueva al lado, como `*.sistema-nuevo`, para decidir a mano",
+      "Cancela toda la puesta al día hasta que el códice deshaga su cambio"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Sistema y contenido"
+  },
+  "servidores_acompa%C3%B1antes": {
+   "fecha": "2026-12-18 23:12",
+   "huella": "7de06a2471a9",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.servidor_acompanante"
+     ],
+     "correcta": 4,
+     "enunciado": "Un códice declara en `libro.toml` un servidor acompañante que calcula algunos de sus widgets. En el ordenador de un lector, ese servidor acompañante no consigue arrancar. ¿Qué pasa?",
+     "errores": [
+      "Declararlo sirve precisamente para que el lector nunca tenga que arrancarlo a mano.",
+      "Las páginas se abren igual; solo falta lo que depende del acompañante.",
+      "El acompañante no es imprescindible para el códice: su fallo no para el servidor del códice.",
+      ""
+     ],
+     "explicacion": "El servidor del códice arranca y para con él al servidor acompañante, para que el lector no tenga que arrancar dos servicios. Si ese servicio falla, el códice sigue sin él y muestra lo que puede.",
+     "id": "6543e79848",
+     "nivel": "analizar",
+     "opciones": [
+      "El lector tiene que arrancar a mano el servidor acompañante desde su carpeta",
+      "Las páginas no se abren hasta que el servidor acompañante responda",
+      "Se para también el servidor del códice, porque depende de su acompañante",
+      "El códice sigue sin él y muestra lo que puede"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "crear_un_codice.servidor_acompanante"
+     ],
+     "correcta": 3,
+     "enunciado": "Un servidor acompañante está declarado con `puertos = [8300, 8309]`, y en el ordenador del lector el puerto 8300 ya está ocupado. ¿Qué ocurre?",
+     "errores": [
+      "Un puerto ocupado no se puede usar; se toma el siguiente libre del rango.",
+      "El rango existe precisamente para saltarse un puerto ocupado.",
+      "",
+      "8100–8119 es el rango del propio servidor del códice, no el del acompañante."
+     ],
+     "explicacion": "Los servicios nunca usan un puerto fijo: con `puertos = [primero, último]`, el acompañante se lanza en el primero libre, que recibe en su orden como `{puerto}`, y sus páginas lo buscan en ese rango.",
+     "id": "aaa5da1830",
+     "nivel": "aplicar",
+     "opciones": [
+      "Se lanza igualmente en el 8300 y se pide a las páginas que esperen a que quede libre",
+      "Falla, porque un servidor acompañante siempre arranca en el primer puerto de su rango",
+      "Se lanza en el primer puerto libre del rango, que recibe como `{puerto}`",
+      "Se lanza en el puerto 8100, el primero que usa el servidor del códice"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Servidores acompañantes"
+  }
+ }
+}

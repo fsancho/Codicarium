@@ -308,6 +308,28 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "ejercicios_que_se_corrigen_solos": {
+   "apariciones": [
+    {
+     "id": "ejecutar_el_codigo.ejercicio_autocorregible",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "julia_y_javascript.guardar_resultados",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [],
+   "definidos": [],
+   "estado": "aceptada",
+   "fecha": "2026-12-18 23:29",
+   "huella": "9f9ecb11ce3e",
+   "modelo": "claude-opus-5-5",
+   "titulo": "Ejercicios que se corrigen solos",
+   "ya_no_estan": []
   }
  }
 }

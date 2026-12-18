@@ -2802,6 +2802,12 @@
      "rol": "usa"
     },
     {
+     "unidad": "referencias_e_imagenes",
+     "seccion": "Referencias e imágenes",
+     "ancla": null,
+     "rol": "usa"
+    },
+    {
      "unidad": "muestrario",
      "seccion": "Citas",
      "ancla": "citas",
@@ -3365,6 +3371,12 @@
      "unidad": "julia_y_javascript",
      "seccion": "La pizarra: compartir y compartido",
      "ancla": "los_lenguajes_juntos/la_pizarra_compartir_y_compartido",
+     "rol": "usa"
+    },
+    {
+     "unidad": "julia_y_javascript",
+     "seccion": "Ejercicios que se corrigen solos",
+     "ancla": "ejercicios_que_se_corrigen_solos",
      "rol": "usa"
     },
     {

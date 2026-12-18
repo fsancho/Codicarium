@@ -1,0 +1,192 @@
+{
+ "pagina": "Idiomas/index.html",
+ "secciones": {
+  "el_idioma_del_c%C3%B3dice": {
+   "fecha": "2026-12-18 23:16",
+   "huella": "90f746636b55",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "idiomas.idioma_del_codice"
+     ],
+     "correcta": 4,
+     "enunciado": "Un autor cambia el idioma de su códice del español al inglés en la página Configuración del panel. ¿Qué más hace falta para que la portada, el mapa de conceptos y lo demás que se genera salgan en inglés?",
+     "errores": [
+      "El inglés ya es uno de los idiomas posibles: su catálogo existe.",
+      "Lo que se genera se hizo en el idioma anterior y hay que rehacerlo.",
+      "Las claves de los ficheros de configuración siguen en español en un códice de cualquier idioma.",
+      ""
+     ],
+     "explicacion": "El idioma se cambia en la página Configuración, y después «Aplicar la configuración del códice» y «Poner al día» rehacen la portada, el mapa y lo demás que se genera, ya en el idioma nuevo.",
+     "id": "4836f63e1f",
+     "nivel": "aplicar",
+     "opciones": [
+      "Crear desde cero el catálogo del lector en inglés, `md/idiomas/en.js`.",
+      "Nada: las páginas leen el idioma de `libro.toml` cada vez que se abren.",
+      "Traducir al inglés las claves de `libro.toml` y de los registros.",
+      "«Aplicar la configuración del códice» y después «Poner al día»."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "idiomas.atributo_lang"
+     ],
+     "correcta": 1,
+     "enunciado": "En un códice en inglés, el navegador parte las palabras de la página de un capítulo como si fueran españolas, mientras que las demás páginas están bien. ¿Cuál es la causa más probable?",
+     "errores": [
+      "",
+      "Las dos formas de los nombres de los bloques valen, y no afectan a cómo parte las palabras el navegador.",
+      "La clave de `libro.toml` es común a todas las páginas, y las demás están bien.",
+      "El catálogo traduce los textos del sistema; partir las palabras depende del `lang` de la página."
+     ],
+     "explicacion": "Cada página repite el idioma del códice en su primera línea, en el atributo `lang`, y eso es lo que usa el navegador para partir palabras o leer la página en voz alta. Solo falla esa página, así que la causa es su propio `lang`.",
+     "id": "0b63efc00c",
+     "nivel": "analizar",
+     "opciones": [
+      "El atributo `lang` de la primera línea de esa página sigue diciendo `\"es\"`.",
+      "Esa página usa `!!!def` en vez de `!!!definition` en sus bloques.",
+      "La clave `[libro] idioma` de `libro.toml` sigue diciendo `\"es\"`.",
+      "Al catálogo del lector en inglés le faltan textos de esa página."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "El idioma del códice"
+  },
+  "escribir_en_el_idioma_del_c%C3%B3dice": {
+   "fecha": "2026-12-18 23:16",
+   "huella": "4a73e397e747",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "idiomas.sintaxis_en_ingles"
+     ],
+     "correcta": 1,
+     "enunciado": "En un códice cuyo idioma es el inglés, un capítulo tiene un bloque escrito como `!!!def:#mean Arithmetic mean`. ¿Qué ve el lector?",
+     "errores": [
+      "",
+      "`!!!def` es un tipo de bloque que se reconoce en cualquier códice.",
+      "El nombre que se ve depende del idioma del códice, no de cómo se escribió el bloque.",
+      "La forma española también vale en un códice en inglés."
+     ],
+     "explicacion": "Las dos formas, la española y la inglesa, valen en cualquier códice, sea cual sea su idioma; lo que cambia es cómo se ven. Un `!!!def` en un códice en inglés sale como «Definition».",
+     "id": "128e4991bd",
+     "nivel": "aplicar",
+     "opciones": [
+      "Un bloque de definición, que se ve como «Definition» con su número.",
+      "El texto tal cual, porque el tipo de bloque no se reconoce.",
+      "Un bloque titulado «Definición», porque se escribió en español.",
+      "Un error: en un códice en inglés el bloque tiene que escribirse `!!!definition`."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "idiomas.sintaxis_en_ingles"
+     ],
+     "correcta": 4,
+     "enunciado": "El autor de un códice en inglés quiere usar palabras inglesas en todas partes. ¿Cuál de estas cosas conserva su forma española, sin versión inglesa?",
+     "errores": [
+      "Tiene versión inglesa, `canvas`.",
+      "Tiene versión inglesa, `{advanced}`.",
+      "Tiene versión inglesa, `!!!theorem`.",
+      ""
+     ],
+     "explicacion": "Lo que el autor escribe en las páginas y en el código tiene su versión inglesa (`!!!theorem`, `canvas`, `{advanced}`…). Los ficheros de configuración y los registros mantienen sus claves en español, pero se editan desde las páginas del panel, que le hablan al autor en su idioma.",
+     "id": "6604a15e11",
+     "nivel": "analizar",
+     "opciones": [
+      "La función de JavaScript que crea un lienzo vivo, `lienzo`.",
+      "La marca al final del título de una sección avanzada, `{avanzado}`.",
+      "El tipo del bloque de un teorema, `!!!teorema`.",
+      "Las claves de `libro.toml` y de `curso.json`, como `idioma` o `titulo`."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Escribir en el idioma del códice"
+  },
+  "traducir_el_sistema": {
+   "fecha": "2026-12-18 23:16",
+   "huella": "ea21a71a98b2",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "idiomas.texto_espanol_como_clave",
+      "idiomas.pieza_traducciones"
+     ],
+     "correcta": 2,
+     "enunciado": "Un desarrollador retoca un texto en español del código del panel añadiéndole una coma. Su traducción al inglés estaba en el catálogo. ¿Qué dice después la pieza Traducciones?",
+     "errores": [
+      "Los catálogos solo cambian al añadirles traducciones (a mano o aceptando propuestas), no solos.",
+      "",
+      "Las traducciones se emparejan por el texto en español, no por su posición.",
+      "El texto retocado cuenta también como sin traducir, además de la traducción que ya no se usa."
+     ],
+     "explicacion": "La frase en español es la clave de su traducción. Retocada, es una clave nueva sin traducción, y la clave vieja ya no se usa en el código: la pieza queda desfasada y dice las dos cosas.",
+     "id": "e1a7a2666d",
+     "nivel": "analizar",
+     "opciones": [
+      "Nada: el código pone al día solo la clave de la traducción.",
+      "Que hay un texto sin traducir, y que la traducción vieja ya no se usa.",
+      "Nada: la traducción se empareja con el texto por su posición en el código.",
+      "Solo que hay una traducción que ya no usa nadie."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "idiomas.catalogo_de_traducciones"
+     ],
+     "correcta": 4,
+     "enunciado": "Aparece un botón nuevo en el panel, la herramienta del autor, y su texto necesita traducción al inglés. ¿En qué catálogo va esa traducción?",
+     "errores": [
+      "Ese es el catálogo de lo que ve el lector en las páginas del códice.",
+      "Ese es el catálogo del Scriptorium.",
+      "Ese fichero tiene las instrucciones a los modelos de lenguaje de las herramientas, no los textos del panel.",
+      ""
+     ],
+     "explicacion": "Hay un catálogo por cada clase de texto: lo que ve el autor en el panel y en las herramientas va en `herramientas/idiomas/<código>.js`. Los textos del lector van en `md/idiomas/`, y los del Scriptorium, en `biblioteca/idiomas/`.",
+     "id": "2eb6ccef80",
+     "nivel": "aplicar",
+     "opciones": [
+      "md/idiomas/en.js",
+      "biblioteca/idiomas/en.js",
+      "herramientas/idiomas/modelos_en.toml",
+      "herramientas/idiomas/en.js"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Traducir el sistema"
+  }
+ }
+}

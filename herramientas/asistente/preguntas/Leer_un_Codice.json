@@ -1,0 +1,777 @@
+{
+ "pagina": "Leer_un_Codice/index.html",
+ "secciones": {
+  "la_portada_y_el_%C3%ADndice": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "7169db1ffce7",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.portada_y_contenido"
+     ],
+     "correcta": 1,
+     "enunciado": "En la portada de un códice, una tarjeta del contenido lleva la letra «B» en vez de un número. ¿Qué le dice eso al lector sobre ese capítulo?",
+     "errores": [
+      "",
+      "Qué capítulos incluye un curso lo decide cada curso; no se indica con una letra en la tarjeta.",
+      "Un prólogo puede no llevar número, pero lo que identifica una letra es un apéndice.",
+      "Las partes agrupan capítulos, pero los capítulos de dentro conservan su número; la letra señala un apéndice."
+     ],
+     "explicacion": "Los apéndices llevan una letra en vez de un número, y su página dice «Apéndice B» encima del título. Son material de consulta, de apoyo o extensión al resto, así que no hace falta leerlos en orden.",
+     "id": "4227e5ff95",
+     "nivel": "aplicar",
+     "opciones": [
+      "Que es un apéndice: material de consulta que no hace falta leer en orden.",
+      "Que es un capítulo optativo, que los cursos del códice dejan fuera.",
+      "Que es un prólogo, colocado en la franja a todo el ancho encima de las demás partes.",
+      "Que es un capítulo de la segunda parte, que el autor numera con letras."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.portada_y_contenido"
+     ],
+     "correcta": 3,
+     "enunciado": "Un lector nuevo quiere saber, antes de empezar, cómo preparar su ordenador para ejecutar el código del códice. ¿Dónde debe mirar en la portada?",
+     "errores": [
+      "Los cursos son recorridos por los capítulos preparados para una asignatura, no guías de instalación.",
+      "La primera franja lleva una parte introductoria (prólogo, agradecimientos), no las instrucciones de instalación.",
+      "",
+      "El mapa de conceptos muestra los conceptos del códice y sus requisitos, no cómo preparar el ordenador."
+     ],
+     "explicacion": "Debajo del contenido están los recursos del códice, que normalmente incluyen un «Empieza aquí» que explica cómo preparar el ordenador del lector para ejecutar el código del texto.",
+     "id": "040250f426",
+     "nivel": "aplicar",
+     "opciones": [
+      "En la lista de cursos, en la portada del curso que sigue.",
+      "En la primera parte del contenido, en la franja a todo el ancho encima de las demás.",
+      "En los recursos, debajo del contenido, en «Empieza aquí».",
+      "En el mapa de conceptos, buscando el concepto de ejecutar código."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "La portada y el índice"
+  },
+  "dentro_de_un_cap%C3%ADtulo/bloques_con_nombre": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "fc63666b74b3",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 3,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.bloque_con_nombre"
+     ],
+     "correcta": 1,
+     "enunciado": "Un capítulo tiene tres definiciones y dos ejemplos, y el texto cita la tercera definición por su etiqueta como «Definición 3». El autor añade una definición nueva antes de la primera. ¿Qué ve después el lector?",
+     "errores": [
+      "",
+      "Cada tipo tiene su propia cuenta, así que una definición nueva no renumera los ejemplos.",
+      "Los números y las citas se ponen al día solos; nunca se escriben a mano.",
+      "Un bloque numerado recibe su número automáticamente, según su posición."
+     ],
+     "explicacion": "Los bloques numerados se numeran solos, cada tipo con su cuenta independiente, y las citas siguen a los números: nunca se escriben a mano. Añadir una definición antes de la citada corre la cuenta de las definiciones, así que la cita pasa a «Definición 4», mientras que los ejemplos, con su propia cuenta, no cambian.",
+     "id": "a9cc4fbc3c",
+     "nivel": "analizar",
+     "opciones": [
+      "La cita dice ahora «Definición 4», y los ejemplos conservan sus números.",
+      "La cita dice ahora «Definición 4», y los ejemplos pasan a ser el 5 y el 6.",
+      "La cita sigue diciendo «Definición 3» hasta que el autor la corrija a mano.",
+      "La definición nueva aparece sin número hasta que el autor le ponga uno."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.aviso_de_dependencia"
+     ],
+     "correcta": 4,
+     "enunciado": "Leyendo una sección, encuentras un recuadro «⏭ Requiere el capítulo de Librerías», y ese capítulo viene más adelante en el libro. ¿Cuál es la forma sensata de seguir leyendo?",
+     "errores": [
+      "Ese material hace falta; solo se entiende mejor después del capítulo posterior, desde el que se vuelve.",
+      "Los avisos de problemas frecuentes son otro tipo de recuadro; este trata de un capítulo posterior.",
+      "El recuadro permite saltar esa parte y volver; no pide adelantarse en el libro.",
+      ""
+     ],
+     "explicacion": "El recuadro avisa de que lo que sigue usa algo que se explica más adelante. Se puede saltar y volver cuando se haya leído ese capítulo, que a su vez avisa con «⏮ Ahora puedes volver a…» y el enlace.",
+     "id": "7ed1be7aef",
+     "nivel": "aplicar",
+     "opciones": [
+      "No hacer caso del recuadro: marca material que una primera lectura nunca necesita.",
+      "Leerlo como un aviso sobre un error frecuente, no como una cuestión de orden de lectura.",
+      "Parar y leer primero el capítulo de Librerías, porque el resto del libro depende de él.",
+      "Saltar lo que sigue al recuadro y volver tras leer ese capítulo, que enlaza de vuelta."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Bloques con nombre"
+  },
+  "las_referencias": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "308970999990",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.referencias"
+     ],
+     "correcta": 1,
+     "enunciado": "El autor recomienda un libro útil para el capítulo, pero que nunca se cita en su texto. ¿Dónde lo encuentra el lector?",
+     "errores": [
+      "",
+      "«Fuentes» recoge solo las obras citadas explícitamente en el capítulo.",
+      "La lista tiene también una parte para las lecturas recomendadas que no se citan.",
+      "Las lecturas recomendadas van en la lista del final del capítulo, no en notas al margen."
+     ],
+     "explicacion": "La lista del final del capítulo puede tener dos partes: «Fuentes», las que se citan explícitamente, y «Para saber más», lecturas recomendadas que no se citan, a veces con una nota sobre qué aporta cada una.",
+     "id": "1653bb3b4c",
+     "nivel": "aplicar",
+     "opciones": [
+      "En «Para saber más», al final del capítulo.",
+      "En «Fuentes», al final del capítulo, con las obras citadas.",
+      "En ningún sitio: la lista del final solo recoge lo que el capítulo cita.",
+      "En una nota al margen, junto al párrafo con el que se relaciona."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.referencias"
+     ],
+     "correcta": 4,
+     "enunciado": "Un lector quiere tener el códice entero en su lector de libros electrónicos, para leerlo sin conexión. ¿Qué usa?",
+     "errores": [
+      "«❝ Cómo citar» da una cita lista para copiar, no el texto del códice.",
+      "Los enlaces al DOI llevan a las obras que el códice cita, no al propio códice.",
+      "«🖨 Imprimir» imprime un capítulo o lo guarda en PDF, no el códice entero en EPUB.",
+      ""
+     ],
+     "explicacion": "Si el códice lo ofrece, la portada tiene en «Recursos» el códice entero en PDF y en EPUB, para imprimirlo o leerlo en un lector de libros electrónicos, sin conexión.",
+     "id": "6200eb7224",
+     "nivel": "aplicar",
+     "opciones": [
+      "«❝ Cómo citar», que da el códice en BibTeX para importarlo.",
+      "El enlace al DOI de las referencias del códice, que lleva a su versión abierta.",
+      "«🖨 Imprimir», al pie de cada capítulo, que guarda cada capítulo como EPUB.",
+      "El EPUB de «Recursos», en la portada, si el códice lo ofrece."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Las referencias"
+  },
+  "el_mapa_de_conceptos": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "5152f40d881b",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.mapa_de_conceptos",
+      "leer_un_codice.concepto_y_requisito"
+     ],
+     "correcta": 1,
+     "enunciado": "En el mapa de conceptos hay una flecha discontinua, no roja, «Suma → Mediana». ¿Qué dice?",
+     "errores": [
+      "",
+      "El rojo marca un requisito que se explica más adelante; la línea discontinua, que solo es recomendable.",
+      "Invierte la flecha: A → B significa que B necesita A, no al revés.",
+      "El sentido es correcto, pero una flecha discontinua marca un requisito recomendable, no necesario."
+     ],
+     "explicacion": "Una flecha A → B dice que para entender B hace falta A; si es discontinua, el requisito solo es recomendable. Como no es roja, «Suma» no se explica después que «Mediana».",
+     "id": "a4c1da3d89",
+     "nivel": "analizar",
+     "opciones": [
+      "Que conviene conocer antes «Suma» para entender «Mediana».",
+      "Que «Suma» se explica en el libro más adelante que «Mediana».",
+      "Que para entender «Suma» hace falta «Mediana», y es un requisito necesario.",
+      "Que para entender «Mediana» hace falta «Suma», y es un requisito necesario."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.mapa_de_conceptos"
+     ],
+     "correcta": 4,
+     "enunciado": "Un lector quiere partir de un solo concepto e ir abriendo, poco a poco, solo los requisitos que le interesan. ¿Qué herramienta del mapa le conviene más?",
+     "errores": [
+      "Enfocar muestra de una vez todo lo que el concepto necesita y todo lo que lo necesita, no poco a poco.",
+      "La búsqueda encuentra el concepto, pero no abre sus requisitos uno a uno.",
+      "«Mi avance» colorea los conceptos según lo que dominas o has leído; no explora requisitos.",
+      ""
+     ],
+     "explicacion": "«Explorar paso a paso» empieza solo con el concepto y deja abrir sus requisitos (▲) o lo que lo usa (▼) poco a poco. Enfocar, en cambio, reduce el mapa al concepto y a todos sus relacionados a la vez, en capas.",
+     "id": "9f9e2027a1",
+     "nivel": "aplicar",
+     "opciones": [
+      "Enfocar el concepto, que muestra todas sus capas a la vez.",
+      "Buscar el concepto, arriba a la izquierda del mapa.",
+      "Activar «Mi avance», que colorea lo que domina.",
+      "Explorar paso a paso, abriendo sus requisitos con ▲."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "El mapa de conceptos"
+  },
+  "el_mapa_de_conceptos/el_glosario_emergente": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "0ca5b0445621",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 3,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.glosario_emergente"
+     ],
+     "correcta": 1,
+     "enunciado": "El mapa tiene un concepto «agente». Una sección de un capítulo que el mapa no relaciona con ese concepto usa la palabra «agente» sin explicarla. ¿Cómo aparece allí la palabra?",
+     "errores": [
+      "",
+      "Lo de la primera vez vale para los términos que se marcan; los de una palabra no se marcan en los capítulos no relacionados.",
+      "Cuando un término se marca, su globo lleva siempre los dos enlaces; aquí, sencillamente, no se marca.",
+      "Incluso los términos marcados se subrayan solo la primera vez en cada sección."
+     ],
+     "explicacion": "Un término de una sola palabra, como «agente», es también una palabra corriente, así que solo se marca en los capítulos que el mapa relaciona con su concepto. En un capítulo que el mapa no relaciona con él, queda sin marcar.",
+     "id": "4bf39f862c",
+     "nivel": "aplicar",
+     "opciones": [
+      "Sin el subrayado de puntos, como una palabra corriente.",
+      "Con el subrayado de puntos, la primera vez en la sección.",
+      "Con el subrayado de puntos, pero sin el enlace «En el mapa».",
+      "Con el subrayado de puntos, cada vez que aparece."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.glosario_emergente"
+     ],
+     "correcta": 1,
+     "enunciado": "A un lector le distraen los subrayados de puntos y pulsa «Ocultar el glosario» en uno de los globos. ¿Qué efecto tiene?",
+     "errores": [
+      "",
+      "Solo el autor puede quitar el glosario de todo el códice, en libro.toml.",
+      "Ocultarlo no se limita a una página: quita los subrayados de todas.",
+      "Ocultar el glosario quita los propios subrayados, no solo el globo."
+     ],
+     "explicacion": "«Ocultar el glosario» quita los subrayados de todas las páginas para ese lector, que los recupera en «📝 Mis notas». Quitar el glosario de todo el códice, para todos, lo decide el autor, en la configuración del códice.",
+     "id": "3afe0f0764",
+     "nivel": "analizar",
+     "opciones": [
+      "Los subrayados desaparecen de todas las páginas, para ese lector, hasta que los recupere en «📝 Mis notas».",
+      "Los subrayados desaparecen para todos los lectores del códice.",
+      "Los subrayados desaparecen solo de esa página, hasta que se recarga.",
+      "Los subrayados siguen, pero al pasar por ellos ya no se abre el globo."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "El glosario emergente"
+  },
+  "itinerarios_y_cursos": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "c48ac3f17f5d",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.itinerario"
+     ],
+     "correcta": 2,
+     "enunciado": "Construyes un itinerario con un único objetivo G. G necesita directamente P, y P necesita Q (así que Q es un requisito indirecto de G). En «📖 Ver como curso», ¿cómo aparecen los tres?",
+     "errores": [
+      "Solo los objetivos y sus requisitos directos van completos; los indirectos se resumen.",
+      "",
+      "Los requisitos directos también van completos, no solo el objetivo.",
+      "Los requisitos indirectos no se omiten: el itinerario incluye toda la cadena, resumida en recuadros."
+     ],
+     "explicacion": "«Ver como curso» da completas y en orden las secciones de los objetivos y de sus requisitos directos; el resto de la cadena va en recuadros «Antes de seguir» que lo recuerdan en una frase, con un enlace a donde se explica.",
+     "id": "8c1ca61ba2",
+     "nivel": "analizar",
+     "opciones": [
+      "Las secciones de Q, P y G, las tres completas y en orden de estudio.",
+      "Las secciones de P y G completas y en orden; Q, en un recuadro «Antes de seguir» con su enlace.",
+      "Solo la sección de G completa; P y Q, cada uno en un recuadro «Antes de seguir».",
+      "Las secciones de P y G completas; Q queda fuera, porque no es un requisito directo."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.itinerario"
+     ],
+     "correcta": 4,
+     "enunciado": "Has construido un itinerario y quieres que un compañero abra exactamente el mismo en su ordenador. ¿Qué haces?",
+     "errores": [
+      "El grafo solo muestra los conceptos del itinerario; no es una forma de compartir el itinerario en sí.",
+      "Guardar deja el itinerario solo en tu navegador; nadie más lo ve.",
+      "Guardar no cambia el códice: el catálogo recoge los itinerarios preparados por el autor.",
+      ""
+     ],
+     "explicacion": "«🔗 Copiar enlace» comparte el itinerario. «💾 Guardar» lo guarda en «Mis itinerarios», pero solo en tu navegador, y no afecta al códice original.",
+     "id": "a70168ca57",
+     "nivel": "aplicar",
+     "opciones": [
+      "«🕸 Ver como grafo» y le mandas los conceptos numerados.",
+      "«💾 Guardar», para que aparezca en sus «Mis itinerarios».",
+      "«💾 Guardar», para que se añada al catálogo del mapa.",
+      "«🔗 Copiar enlace» y le mandas el enlace."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Itinerarios y cursos"
+  },
+  "el_repaso": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "c4f5b6e79fc9",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.repaso_espaciado"
+     ],
+     "correcta": 1,
+     "enunciado": "Una tarjeta de concepto ya ha vuelto dos veces, a los 2 días y luego a los 4, y las dos veces la recordaste. Hoy contestas «No lo recordaba». ¿Cuándo vuelve?",
+     "errores": [
+      "",
+      "Una tarjeta olvidada vuelve al día siguiente, no a los 2 días.",
+      "Las tarjetas olvidadas vuelven antes, no desaparecen.",
+      "El intervalo de 8 días solo tocaría si la hubieras recordado."
+     ],
+     "explicacion": "Cada tarjeta vuelve cuando estás a punto de olvidarla: si la recuerdas, cada vez más tarde (2, 4, 8… días); si no, al día siguiente, y otra vez al final de esa sesión.",
+     "id": "0a948fd52e",
+     "nivel": "aplicar",
+     "opciones": [
+      "Otra vez al final de la sesión de hoy, y al día siguiente.",
+      "A los 2 días, empezando de nuevo la serie.",
+      "Nunca: las tarjetas olvidadas salen del repaso.",
+      "A los 8 días, siguiendo su serie de intervalos."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.repaso_espaciado"
+     ],
+     "correcta": 4,
+     "enunciado": "Llegas al códice desde la página de un curso que incluye tres capítulos y quita una de sus secciones. ¿Qué entra en tu repaso?",
+     "errores": [
+      "Las secciones que el curso quita también quedan fuera del repaso.",
+      "Llegar desde un curso limita el repaso a los capítulos de ese curso.",
+      "Los conceptos del mapa también entran como tarjetas, no solo las preguntas contestadas en el texto.",
+      ""
+     ],
+     "explicacion": "Si llegas al códice desde la página de un curso, el repaso solo incluye sus capítulos, sin las secciones que el curso quita.",
+     "id": "4a2cf23c1e",
+     "nivel": "aplicar",
+     "opciones": [
+      "Los de los tres capítulos del curso, incluida la sección que quita.",
+      "Los conceptos y las preguntas de todos los capítulos del códice.",
+      "Solo las preguntas que has contestado en el texto de esos capítulos.",
+      "Los de los tres capítulos del curso, sin la sección que quita."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "El repaso"
+  },
+  "tu_avance": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "c7d008a5b34f",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.tu_avance"
+     ],
+     "correcta": 4,
+     "enunciado": "¿Cuál de estas cosas hace que un concepto cuente como «lo dominas» (contorno verde oscuro) en «Mi avance»?",
+     "errores": [
+      "La tarjeta del repaso hay que recordarla al menos dos veces seguidas.",
+      "Mirar su ficha en el mapa no cambia su estado.",
+      "Leer la sección que lo explica lo deja como «leído» (verde claro), no como dominado.",
+      ""
+     ],
+     "explicacion": "Un concepto se domina cuando aciertas una de sus preguntas (en «¿Lo has entendido?» o en el repaso), recuerdas su tarjeta del repaso al menos dos veces seguidas o resuelves un ejercicio de la sección que lo explica.",
+     "id": "ccb98c1d70",
+     "nivel": "aplicar",
+     "opciones": [
+      "Recordar una vez su tarjeta del repaso.",
+      "Abrir su ficha en el mapa y leer sus requisitos.",
+      "Llegar al final de la sección que lo explica, tras un rato en ella.",
+      "Acertar una de sus preguntas en el repaso."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.tu_avance"
+     ],
+     "correcta": 2,
+     "enunciado": "El concepto C tiene un requisito necesario B y uno recomendable D; B, a su vez, tiene un requisito necesario A. Dominas B, pero ni A ni D. ¿Qué dice la ficha de C que te falta?",
+     "errores": [
+      "D solo es recomendable, y la lista recoge los requisitos necesarios.",
+      "",
+      "B ya está dominado, así que no falta.",
+      "Los requisitos necesarios indirectos también cuentan, y A no está dominado."
+     ],
+     "explicacion": "La ficha lista los requisitos necesarios, directos e indirectos, que aún no dominas. A es un requisito necesario indirecto sin dominar, así que aparece; B está dominado y D solo es recomendable, así que ninguno de los dos aparece.",
+     "id": "a983f206ff",
+     "nivel": "analizar",
+     "opciones": [
+      "A y D.",
+      "Solo A.",
+      "A y B.",
+      "Nada, porque su requisito necesario directo, B, está dominado."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Tu avance"
+  },
+  "mis_notas": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "d3be7c6d3a31",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.mis_notas"
+     ],
+     "correcta": 4,
+     "enunciado": "Subrayaste una frase con un comentario. Más tarde, el autor reescribe ese párrafo por completo. ¿Qué pasa con tu nota?",
+     "errores": [
+      "Las notas no se pierden cuando cambia el texto; siguen en «Mis notas».",
+      "El ancla es el texto y su contexto, no la posición; un texto completamente nuevo ya no coincide.",
+      "Los subrayados no se anclan por su posición, así que no saltan a otro texto.",
+      ""
+     ],
+     "explicacion": "No se guarda dónde estaba el subrayado, sino el texto subrayado y lo que lo rodea. Los retoques pequeños se toleran; si el autor cambia el trozo del todo o lo quita, la nota no se pierde: «Mis notas» avisa de que ya no se encuentra.",
+     "id": "01214b1dee",
+     "nivel": "analizar",
+     "opciones": [
+      "Se borra junto con el párrafo antiguo.",
+      "El subrayado se queda en el párrafo nuevo, porque estaba anclado a su posición.",
+      "El subrayado pasa al texto que ahora ocupa el sitio de la frase.",
+      "Se conserva, y «Mis notas» avisa de que ya no se encuentra en el texto."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.mis_notas"
+     ],
+     "correcta": 3,
+     "enunciado": "Quieres que un modelo de lenguaje, en tu chat habitual, te pregunte sobre los trozos que has guardado, con sus fórmulas. ¿Cuál es la forma más directa?",
+     "errores": [
+      "«⬇ Mi avance» descarga lo que has leído y dominas, no tus notas.",
+      "«📥 Este capítulo» descarga el texto del capítulo para un chat, no las notas del lector.",
+      "",
+      "«🖍 Subrayar» solo subraya un trozo, sin abrir el recuadro del comentario; no manda nada a ninguna parte."
+     ],
+     "explicacion": "Desde «📝 Mis notas» las notas se descargan o se copian en Markdown, con las fórmulas en LaTeX, por ejemplo para llevarlas a un chat con un modelo de lenguaje y pedirle que te pregunte sobre ellas.",
+     "id": "316a9cf9ec",
+     "nivel": "aplicar",
+     "opciones": [
+      "Descargar «⬇ Mi avance», que lleva el texto de tus notas.",
+      "Descargar «📥 Este capítulo», que incluye tus notas.",
+      "Descargarlas o copiarlas desde «📝 Mis notas» en Markdown, con las fórmulas en LaTeX.",
+      "Usar «🖍 Subrayar» en cada trozo, que lo manda al chat."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Mis notas"
+  },
+  "anotaciones_con_otros_lectores": {
+   "fecha": "2026-12-18 23:15",
+   "huella": "dae9bd9f8f1c",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.anotaciones_hypothesis"
+     ],
+     "correcta": 4,
+     "enunciado": "Una estudiante quiere dejar una pregunta sobre un párrafo para que los demás estudiantes de su asignatura la vean y la contesten. ¿Qué debe usar?",
+     "errores": [
+      "Las notas son solo tuyas y no salen de tu ordenador.",
+      "Los subrayados forman parte de tus notas; nadie más los ve.",
+      "«Pregunta sobre esto» es el asistente, que busca en el libro; no manda nada a otros lectores.",
+      ""
+     ],
+     "explicacion": "Las anotaciones con Hypothesis son públicas o de un grupo (por ejemplo, el de la asignatura), y otros lectores las ven y las responden; para escribirlas hace falta una cuenta de Hypothesis. Las notas y los subrayados del lector, en cambio, son solo suyos.",
+     "id": "ca1dbcb70b",
+     "nivel": "aplicar",
+     "opciones": [
+      "«📝 A mis notas», que comparte la nota con el grupo del curso.",
+      "«🖍 Subrayar», que los demás lectores ven en la misma página.",
+      "«Pregunta sobre esto», que manda la pregunta al autor.",
+      "«💬 Anotaciones», en el grupo de su asignatura, con una cuenta de Hypothesis."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.anotaciones_hypothesis"
+     ],
+     "correcta": 3,
+     "enunciado": "El autor ha activado las anotaciones, y un lector recorre el códice sin pulsar nunca «💬 Anotaciones». ¿Qué carga la página de Hypothesis?",
+     "errores": [
+      "Leer no exige cuenta, pero no se carga nada antes de que el lector acepte.",
+      "No se carga nada por adelantado, ni siquiera oculto.",
+      "",
+      "El grupo de un curso se abre al llegar desde su página, pero solo después de que el lector acepte el servicio."
+     ],
+     "explicacion": "Hypothesis es un servicio externo, así que el botón primero explica qué es, y no se carga nada de fuera hasta que el lector lo acepta (desde entonces, en todas las páginas del códice, hasta que lo desactiva).",
+     "id": "e9aa0339a4",
+     "nivel": "analizar",
+     "opciones": [
+      "Las anotaciones públicas, solo para leer, porque leerlas no exige cuenta.",
+      "Las anotaciones, cargadas pero ocultas hasta que se pulse el botón.",
+      "Nada en absoluto hasta que el lector lo acepte.",
+      "Solo las anotaciones del grupo del curso, si lo hay."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Anotaciones con otros lectores"
+  },
+  "mi_cuaderno": {
+   "fecha": "2026-12-18 23:15",
+   "huella": "304b880f22f1",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.mi_cuaderno"
+     ],
+     "correcta": 4,
+     "enunciado": "En tu portátil acertaste una pregunta de «¿Lo has entendido?»; en el ordenador de sobremesa, la misma pregunta figura como fallada. Haces una copia en el portátil y usas «Recuperar de una copia» en el de sobremesa. ¿Cómo queda esa pregunta en el de sobremesa?",
+     "errores": [
+      "El resultado es acertada, pero por la fusión: la copia no sustituye lo que había.",
+      "La fusión no mira fechas: lo acertado en cualquiera de las dos queda acertado.",
+      "Recuperar junta las dos; no se queda solo con lo que tenía el navegador.",
+      ""
+     ],
+     "explicacion": "Recuperar de una copia la junta con lo que ya hay, y lo acertado en cualquiera de las dos queda acertado. Así que la pregunta cuenta como acertada en el de sobremesa, y se conserva el resto de lo que tenía.",
+     "id": "ba9297fd5a",
+     "nivel": "analizar",
+     "opciones": [
+      "Acertada, porque la copia sustituye todo lo que había en el navegador.",
+      "Depende de cuál de las dos respuestas sea más reciente.",
+      "Fallada, porque manda lo que ya había en el navegador.",
+      "Acertada, porque las dos se juntan y lo acertado en cualquiera de ellas queda acertado."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.mi_cuaderno"
+     ],
+     "correcta": 3,
+     "enunciado": "Un lector usa Firefox y nunca arranca el servidor del códice. ¿Qué puede hacer para no perder su cuaderno si se borran los datos del navegador?",
+     "errores": [
+      "La copia de la carpeta personal la deja el servidor del códice, que este lector no arranca.",
+      "El fichero que se guarda solo solo está disponible en Chrome y Edge.",
+      "",
+      "No hay ninguna copia en la nube: nada sale del ordenador del lector."
+     ],
+     "explicacion": "En los navegadores que no son Chrome ni Edge, el lector descarga una copia de vez en cuando, y un punto naranja en el botón avisa cuando no hay ninguna reciente. A Firefox también se le puede pedir, desde el cuaderno, que no lo borre por su cuenta.",
+     "id": "6b692299b8",
+     "nivel": "aplicar",
+     "opciones": [
+      "Confiar en la copia que queda en su carpeta personal.",
+      "Elegir una vez un fichero de su ordenador, para que el cuaderno se guarde en él solo.",
+      "Descargar una copia de vez en cuando, cuando avise el punto naranja.",
+      "Nada: el cuaderno se guarda también en la nube."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Mi cuaderno"
+  },
+  "el_asistente": {
+   "fecha": "2026-12-18 23:15",
+   "huella": "d7882ce50e96",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.asistente",
+      "leer_un_codice.libro_para_chat"
+     ],
+     "correcta": 1,
+     "enunciado": "Un lector estudia en la web publicada del códice, sin servidor del códice y sin modelo de lenguaje. ¿Cuál de estas cosas puede usar igualmente?",
+     "errores": [
+      "",
+      "Redactar una respuesta necesita un modelo de lenguaje configurado por el lector.",
+      "Explicar un error es también algo que el asistente hace con un modelo.",
+      "«Explícame esto» solo aparece con modelo."
+     ],
+     "explicacion": "La búsqueda de «Pregunta al libro», «📋 Copiar para un chat» y las descargas «📥 Este capítulo» y «📥 El libro entero» no necesitan ni servidor ni modelo, así que funcionan también en la web publicada. Redactar respuestas, explicar una selección y explicar errores necesitan un modelo configurado por el lector.",
+     "id": "6002b71401",
+     "nivel": "aplicar",
+     "opciones": [
+      "«📥 Este capítulo», que descarga el capítulo en Markdown para un chat.",
+      "«✍ Redactar una respuesta», que responde con fragmentos citados del libro.",
+      "«🛟 ¿Por qué falla?», bajo un error de un bloque de código.",
+      "«Explícame esto», sobre un trozo seleccionado del texto."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.asistente_con_modelo"
+     ],
+     "correcta": 4,
+     "enunciado": "Un lector quiere que, al seleccionar texto, aparezca «Explícame esto». ¿Qué le hace falta?",
+     "errores": [
+      "Hypothesis sirve para las anotaciones con otros lectores; no tiene nada que ver con el asistente.",
+      "Las descargas son para usar el chat propio fuera del códice; no activan el modelo del asistente.",
+      "El asistente usa el acceso del propio lector, no uno que ponga el autor.",
+      ""
+     ],
+     "explicacion": "El modelo usa el acceso a la API del propio lector: se configura en el servidor del códice que el lector arranca en su ordenador, con su dirección y su clave, que no salen de su ordenador.",
+     "id": "0d29943790",
+     "nivel": "aplicar",
+     "opciones": [
+      "Una cuenta de Hypothesis, con la que se manda la selección para que la expliquen.",
+      "Una copia del capítulo descargada con «📥 Este capítulo» y subida a la web.",
+      "Nada: el códice trae el modelo del autor, que puede usar cualquier lector.",
+      "Un modelo con API, configurado con su dirección y su clave en el servidor del códice que arranca en su ordenador."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.libro_para_chat"
+     ],
+     "correcta": 3,
+     "enunciado": "Un lector quiere estudiar un códice largo, entero, con un chat de uso general. ¿Qué forma de hacerlo recomienda la sección?",
+     "errores": [
+      "Un libro largo no cabe en una conversación normal.",
+      "Pegar todos los capítulos en una misma conversación choca con el mismo límite de tamaño que el libro entero.",
+      "",
+      "«Copiar para un chat» copia una pregunta con los fragmentos que la responden, no secciones enteras para estudiar."
+     ],
+     "explicacion": "El libro entero, si es largo, no cabe en una conversación normal, así que es mejor subirlo a un proyecto o a NotebookLM; el aviso de la descarga lo dice.",
+     "id": "2f379e822d",
+     "nivel": "analizar",
+     "opciones": [
+      "Pegar «📥 El libro entero» en una conversación normal, de una vez.",
+      "Descargar «📥 Este capítulo» de cada capítulo y pegarlos por turnos.",
+      "Subir «📥 El libro entero» a un proyecto o a NotebookLM.",
+      "Usar «📋 Copiar para un chat» en cada sección, una tras otra."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "El asistente"
+  }
+ }
+}

@@ -101,6 +101,38 @@
    "definidos": [],
    "conceptos": [],
    "apariciones": []
+  },
+  "_introduccion": {
+   "apariciones": [
+    {
+     "id": "referencias_e_imagenes.referencia_de_memoria",
+     "revisado": true,
+     "rol": "se anticipa"
+    },
+    {
+     "id": "referencias_e_imagenes.registro_de_referencias",
+     "revisado": true,
+     "rol": "se anticipa"
+    },
+    {
+     "id": "referencias_e_imagenes.registro_de_creditos",
+     "revisado": true,
+     "rol": "se anticipa"
+    },
+    {
+     "id": "escribir_un_capitulo.cita_bibliografica",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [],
+   "definidos": [],
+   "estado": "aceptada",
+   "fecha": "2026-12-18 23:29",
+   "huella": "78e362033737",
+   "modelo": "claude-opus-5-5",
+   "titulo": "Referencias e imágenes",
+   "ya_no_estan": []
   }
  }
 }

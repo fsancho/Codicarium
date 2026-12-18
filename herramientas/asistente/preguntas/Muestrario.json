@@ -1,0 +1,282 @@
+{
+ "pagina": "Muestrario/index.html",
+ "secciones": {
+  "bloques": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "3cf5b908f89d",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "escribir_un_capitulo.bloque_numerado"
+     ],
+     "correcta": 4,
+     "enunciado": "Un capítulo empieza con tres bloques, en este orden: `!!!def:# Número triangular`, `!!!teorema:# Fórmula de Gauss` y `!!!def:# Número cuadrado`. ¿Qué número le da la página al tercer bloque?",
+     "errores": [
+      "Un bloque de otro tipo no reinicia el contador de las definiciones.",
+      "Usa un único contador para todos los tipos, pero cada tipo tiene el suyo.",
+      "Se numera todo bloque con `#`, no solo el primero de su tipo.",
+      ""
+     ],
+     "explicacion": "Con `#`, los bloques se numeran solos, cada tipo con su propio contador. El teorema no cuenta entre las definiciones, así que la segunda definición del capítulo es la Definición 2.",
+     "id": "4404b67825",
+     "nivel": "aplicar",
+     "opciones": [
+      "Definición 1, porque la numeración vuelve a empezar tras un bloque de otro tipo",
+      "Definición 3, porque es el tercer bloque numerado del capítulo",
+      "Ninguno, porque solo se numera el primer bloque de cada tipo",
+      "Definición 2, porque las definiciones y los teoremas tienen contadores distintos"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "escribir_un_capitulo.bloque_numerado"
+     ],
+     "correcta": 4,
+     "enunciado": "Un capítulo contiene `!!!teorema:#gauss Fórmula de los números triangulares`. En un párrafo posterior, la autora quiere escribir «como dice el Teorema N», con el tipo y el número siempre correctos aunque se reordenen los bloques. ¿Qué debe escribir?",
+     "errores": [
+      "`[[##gauss]]` da solo el número, sin el tipo.",
+      "Los números nunca se escriben a mano: quedarían mal al reordenar.",
+      "`!!!teorema:#gauss` abre un bloque nuevo; no cita ninguno.",
+      ""
+     ],
+     "explicacion": "Un bloque con una etiqueta detrás del `#` se cita con `[[#etiqueta]]`, que escribe su tipo y su número («Teorema 1»); `[[##etiqueta]]` escribe solo el número. Como los números nunca se escriben a mano, la cita sigue al bloque si cambia la numeración.",
+     "id": "670d194c86",
+     "nivel": "aplicar",
+     "opciones": [
+      "«como dice el [[##gauss]]», que da el tipo y el número",
+      "«como dice el Teorema 1», con el número actual escrito a mano",
+      "«como dice el !!!teorema:#gauss», repitiendo la etiqueta del bloque",
+      "«como dice el [[#gauss]]», que da el tipo y el número"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Bloques"
+  },
+  "c%C3%B3digo": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "1694fc94b7f8",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "codigo": "[suma_hasta(n) for n in 1:4]",
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "comprobada ejecutándola (da [1, 3, 6, 10])",
+     "conceptos": [
+      "ejecutar_el_codigo.bloque_ejecutable"
+     ],
+     "correcta": 2,
+     "enunciado": "Con la librería del libro cargada, un lector edita el bloque ejecutable y lo ejecuta con el servidor del códice. ¿Qué valor muestra la página bajo el bloque?",
+     "errores": [
+      "Toma cada $n$ tal cual, no la suma de los $n$ primeros números.",
+      "",
+      "Calcula los cuadrados $n^2$ en lugar de las sumas $T_n$.",
+      "Detiene cada suma en $n - 1$, como si `1:n` no incluyera `n`."
+     ],
+     "explicacion": "`suma_hasta(n)` suma $1 + 2 + \\dots + n$, es decir, el número triangular $T_n$. Para $n = 1, \\dots, 4$ da 1, 3, 6 y 10, y la página muestra el valor de la última línea, el vector entero.",
+     "id": "ccbf4b0617",
+     "nivel": "aplicar",
+     "opciones": [
+      "[1, 2, 3, 4]",
+      "[1, 3, 6, 10]",
+      "[1, 4, 9, 16]",
+      "[0, 1, 3, 6]"
+     ],
+     "revisado": true,
+     "tipo": "codigo"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "julia_y_javascript.modo_repl"
+     ],
+     "correcta": 4,
+     "enunciado": "Un bloque contiene las dos líneas `t = suma_hasta(100)` y `t == 100 * 101 ÷ 2`. ¿Qué muestra la página al ejecutarlo como `~~~~ Julia live repl`, comparado con `~~~~ Julia live`?",
+     "errores": [
+      "Los resultados salen en el orden de las expresiones, y un bloque normal muestra solo el último valor.",
+      "El modo consola muestra el resultado de todas las expresiones, no solo el de la primera.",
+      "Pasa por alto que el modo consola muestra el resultado de cada expresión.",
+      ""
+     ],
+     "explicacion": "En el modo consola, el bloque se ejecuta expresión a expresión, cada una con su resultado, como en la consola de Julia: primero 5050 y después `true`. Un bloque ejecutable normal muestra lo que escribe y el valor de su última línea, que es `true`.",
+     "id": "b6555baf74",
+     "nivel": "analizar",
+     "opciones": [
+      "Con `repl`, `true` y después `5050`; con `live`, también los dos valores",
+      "Con `repl`, solo `5050`; con `live`, solo `true`",
+      "Lo mismo en los dos modos: solo `true`, el valor de la última línea",
+      "Con `repl`, `5050` y después `true`; con `live`, solo `true`"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "ejecutar_el_codigo.lienzo_vivo",
+      "ejecutar_el_codigo.sesion_de_la_pagina"
+     ],
+     "correcta": 2,
+     "enunciado": "El bloque de JavaScript que dibuja los números triangulares latiendo en un `lienzo` está escrito entre llaves `{ … }`. ¿Por qué?",
+     "errores": [
+      "Los bloques de JavaScript se ejecutan siempre en el navegador, con llaves o sin ellas.",
+      "",
+      "`lienzo` está disponible en cualquier bloque de JavaScript; las llaves tienen que ver con los nombres.",
+      "Las llaves no tienen nada que ver con el ratón; solo hacen locales los nombres."
+     ],
+     "explicacion": "Los bloques de una página comparten sesión, así que un nombre como `g` definido en el primer nivel lo podría redefinir otro bloque, y la animación dibujaría entonces en el lienzo de ese otro bloque. Entre llaves, los nombres del bloque son solo suyos.",
+     "id": "972b57acbc",
+     "nivel": "analizar",
+     "opciones": [
+      "Para que el bloque se ejecute en el navegador y no en el servidor del códice",
+      "Para que sus nombres sean solo suyos y otro bloque que redefina `g` no se lleve el dibujo",
+      "Porque `lienzo(ancho, alto)` solo funciona dentro de un bloque entre llaves",
+      "Para que la animación se pare cuando el lector saca el ratón del lienzo"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Código"
+  },
+  "figuras_y_diagramas": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "925cfbbe8fd7",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "escribir_un_capitulo.diagrama"
+     ],
+     "correcta": 1,
+     "enunciado": "Un autor dibuja unas cajas y unas flechas con caracteres (`+`, `-`, `|`, `>`) dentro de un bloque de tres comillas invertidas. ¿Qué hace que markdeep las convierta en un dibujo?",
+     "errores": [
+      "",
+      "La sangría es cómo va el contenido dentro de un bloque `!!!`, no cómo se hace un diagrama.",
+      "`none` muestra el bloque como texto sin más, como en el ejemplo de la etiqueta de la página incrustada.",
+      "Una leyenda numera una figura; no convierte caracteres en un dibujo."
+     ],
+     "explicacion": "Un diagrama sencillo se dibuja con caracteres en un bloque de tres comillas invertidas con la palabra `diagram`, y markdeep lo convierte en un dibujo.",
+     "id": "e95cb21ffe",
+     "nivel": "aplicar",
+     "opciones": [
+      "Escribir la palabra `diagram` justo detrás de las tres comillas invertidas",
+      "Sangrar el bloque cuatro espacios, como el contenido de un bloque `!!!`",
+      "Escribir la palabra `none` justo detrás de las tres comillas invertidas",
+      "Añadir una leyenda `Figura [etiqueta]: …` justo debajo del bloque"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.pagina_incrustada"
+     ],
+     "correcta": 2,
+     "enunciado": "Un capítulo tiene un simulador incrustado con `data-sobre-imagen`, seguido de una imagen. ¿Qué ve la lectora al abrir el capítulo, antes de pulsar nada?",
+     "errores": [
+      "No se carga en segundo plano, y la imagen ocupa su sitio en vez de ir debajo.",
+      "",
+      "La imagen es lo que se ve antes, como cartel, no después.",
+      "Una página incrustada nunca se carga antes de pulsar su botón."
+     ],
+     "explicacion": "Una página incrustada no se carga hasta que se pulsa su botón. Con `data-sobre-imagen` ocupa el sitio de la imagen que la sigue, que mientras tanto hace de cartel.",
+     "id": "8f85cbb03f",
+     "nivel": "analizar",
+     "opciones": [
+      "El simulador cargado en segundo plano, y la imagen debajo, como leyenda",
+      "La imagen, que hace de cartel; el simulador solo se carga al pulsar su botón",
+      "Solo el botón, porque la imagen se muestra después de cerrar el simulador",
+      "El simulador ya en marcha, con la imagen escondida detrás"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Figuras y diagramas"
+  },
+  "pesta%C3%B1as": {
+   "fecha": "2026-12-18 23:14",
+   "huella": "4ae2620a36f3",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.pestanas_sincronizadas",
+      "escribir_un_capitulo.pestanas"
+     ],
+     "correcta": 4,
+     "enunciado": "Una página tiene un bloque `:::tabs` con las pestañas «Con la fórmula» y «Sumando», y dos bloques `:::tabs sincronizadas`, cada uno con las pestañas «Python» y «Julia». La lectora elige «Julia» en el primer bloque sincronizado. ¿Qué cambia?",
+     "errores": [
+      "Solo cambian los bloques sincronizados con una pestaña «Julia»; los demás ni cambian ni se ocultan.",
+      "Solo son independientes los bloques sin `sincronizadas`.",
+      "La sincronización va por el título de la pestaña, no por su posición, y solo entre bloques sincronizados.",
+      ""
+     ],
+     "explicacion": "En los bloques sincronizados, elegir una pestaña elige la del mismo título en los demás bloques sincronizados de la página (y el navegador lo recuerda en las demás páginas). Un bloque sin la palabra `sincronizadas` es independiente, así que no cambia.",
+     "id": "663f0aa0bf",
+     "nivel": "analizar",
+     "opciones": [
+      "Todos los bloques de la página pasan a «Julia», y el bloque `:::tabs` se oculta",
+      "Solo ese bloque: todos los bloques de pestañas de una página son independientes",
+      "El otro bloque sincronizado y el bloque `:::tabs` pasan los dos a su segunda pestaña",
+      "El otro bloque sincronizado pasa a «Julia», y el bloque `:::tabs` queda como estaba"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
+     "conceptos": [
+      "leer_un_codice.pestanas_sincronizadas"
+     ],
+     "correcta": 1,
+     "enunciado": "Una autora muestra cada fragmento de código de su códice en Python y en Julia, en pestañas. Quiere que un lector que elija Python una vez lo encuentre elegido en los demás bloques y en las demás páginas. ¿Cómo debe escribir las pestañas?",
+     "errores": [
+      "",
+      "Sin `sincronizadas`, cada bloque es independiente, aunque tenga los mismos títulos.",
+      "La sincronización va por el título: títulos distintos no se corresponderían.",
+      "La elección se hace en cualquier bloque sincronizado, por el título; no hay un bloque especial en la portada."
+     ],
+     "explicacion": "Con `:::tabs sincronizadas`, elegir una pestaña elige la del mismo título en los demás bloques sincronizados, y el navegador lo recuerda en las demás páginas. Así que los bloques tienen que ser sincronizados y usar los mismos títulos de pestaña.",
+     "id": "3ebd786c40",
+     "nivel": "aplicar",
+     "opciones": [
+      "Como `:::tabs sincronizadas`, con los mismos títulos «Python» y «Julia» en todos los bloques",
+      "Como `:::tabs`, con los mismos títulos «Python» y «Julia» en todos los bloques",
+      "Como `:::tabs sincronizadas`, con títulos que describan cada fragmento, como «Suma en Python»",
+      "Como un único bloque `:::tabs sincronizadas` en la portada, que fija la elección para todo el códice"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Pestañas"
+  }
+ }
+}

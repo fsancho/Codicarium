@@ -44,7 +44,8 @@ const DEL_LIBRO = let t = dato(configuracion_libro(RAIZ), "libro", "titulo", "")
 const MIN_PALABRAS = 150                    # secciones más cortas: sin preguntas propias
 const MAX_FUENTE = 12000                    # caracteres del texto de la sección que se le pasan
 const TIEMPO_CODIGO = 240                   # segundos para ejecutar el código de las preguntas de una sección
-const SIN_PREGUNTAS = r"^(Referencias|Resumen|Ejercicios|Para saber más|References|Summary|Exercises|Further reading)"i
+# (el título ENTERO: «Ejercicios que se corrigen solos» sí lleva preguntas)
+const SIN_PREGUNTAS = r"^(Referencias|Resumen|Ejercicios|Para saber más|References|Summary|Exercises|Further reading)( del capítulo| of the chapter)?\s*$"i
 
 const DATOS = JSON.parsefile(joinpath(RAIZ, "Mapa", "conceptos.json"))
 const SECCIONES = JSON.parsefile(joinpath(RAIZ, "Mapa", "secciones.json"))
