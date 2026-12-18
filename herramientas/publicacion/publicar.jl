@@ -37,6 +37,7 @@ const MARCA = ".publicacion"                 # (solo se borra una carpeta public
 # Lo que NUNCA se publica (el sistema y el trabajo del autor); lo propio de cada libro, en libro.toml ([web] excluir)
 const EXCLUIR_SIEMPRE = [
     "herramientas/*", "*/_antiguos/*", "_antiguos/*",
+    ".claude/*", ".github/*",                   # (las skills y los ajustes de Claude Code; las acciones de GitHub)
     "CLAUDE.md", "LEEME.md", "sistema.toml", "PLAN_*.md", "PROPUESTA_*.md", "REVISION_*.md", "GIT_LEEME.md",
     "Project.toml", "Manifest.toml", "empaquetar.jl", "llm.toml.ejemplo", "*.code-workspace",
     ".gitignore", ".sync-exclude.lst",

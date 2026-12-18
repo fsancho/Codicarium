@@ -4,7 +4,8 @@
 # para recoger las fichas que los libros hayan vuelto a publicar. También a mano (Actions → Portal → Run workflow).
 # Con el portal va el TUTORIAL, el códice de ejemplo de este repositorio («Cómo se hace un códice»), en
 # codicarium.eu/tutorial/ ([web] url de libro.toml): su web es la que prepara publicar.jl, como la de cualquier códice
-# (con su paquete de prácticas), y se rehace al cambiar el códice o lo que lleva su web.
+# (con su paquete de prácticas), y se rehace al cambiar el códice o lo que lleva su web. Y su traducción, el tutorial
+# INGLÉS («How a codex is made»), otro códice con su propio repositorio, en codicarium.eu/en/tutorial/.
 name: Portal
 
 on:
@@ -39,20 +40,33 @@ jobs:
         run: julia --project=Julia/Servidor -e "using Pkg; Pkg.instantiate()"
       - name: Generar el portal
         run: julia --project=Julia/Servidor portal/motor/generar.jl portal
-      - name: El tutorial, en codicarium.eu/tutorial/
+      - name: Los tutoriales, en codicarium.eu/tutorial/ y codicarium.eu/en/tutorial/
         run: |
-          julia --project=Julia/Servidor herramientas/publicacion/publicar.jl
           # Las ANOTACIONES de trabajo entre el autor y Claude («<!-- CLAUDE: … -->», «<!-- NOTA: … -->») no se ven en
           # la página, pero sí en su código fuente y en lo que se deriva del texto (el cuerpo de las secciones en
           # Mapa/secciones.js y .json, el índice del asistente): se quitan de la copia que se publica y, si queda
           # alguna (un comentario sin cerrar), no se publica nada (la web sigue como estaba)
-          find publicar \( -name '*.html' -o -name '*.js' -o -name '*.json' \) -exec perl -0pi -e 's/<!--\s*(?:CLAUDE|NOTA)\b.*?-->//gs' {} +
-          if grep -rlE '<!--[[:space:]]*(CLAUDE|NOTA)' publicar --include='*.html' --include='*.js' --include='*.json'; then
-            echo "::error::Quedan anotaciones CLAUDE o NOTA sin cerrar en esos ficheros: no se publica"; exit 1
-          fi
+          sin_anotaciones() {
+            find "$1" \( -name '*.html' -o -name '*.js' -o -name '*.json' \) -exec perl -0pi -e 's/<!--\s*(?:CLAUDE|NOTA)\b.*?-->//gs' {} +
+            if grep -rlE '<!--[[:space:]]*(CLAUDE|NOTA)' "$1" --include='*.html' --include='*.js' --include='*.json'; then
+              echo "::error::Quedan anotaciones CLAUDE o NOTA sin cerrar en esos ficheros: no se publica"; exit 1
+            fi
+          }
+          # el español: el códice de ejemplo de este repositorio
+          julia --project=Julia/Servidor herramientas/publicacion/publicar.jl
+          sin_anotaciones publicar
           mkdir -p portal/web/tutorial
           cp -r publicar/. portal/web/tutorial/
           rm -f portal/web/tutorial/.publicacion
+          # el inglés: su traducción, otro códice con su propio repositorio (diseno/PLAN_IDIOMAS.md, fase 3), que se
+          # trae y se prepara igual, con su copia del sistema y el entorno de Julia de este. Un cambio en él no lanza
+          # esta acción: llega con la de cada día, o a mano (Actions → Portal → Run workflow)
+          git clone --depth 1 https://github.com/fsancho/HowACodexIsMade.git "$RUNNER_TEMP/en"
+          (cd "$RUNNER_TEMP/en" && julia --project="$GITHUB_WORKSPACE/Julia/Servidor" herramientas/publicacion/publicar.jl)
+          sin_anotaciones "$RUNNER_TEMP/en/publicar"
+          mkdir -p portal/web/en/tutorial
+          cp -r "$RUNNER_TEMP/en/publicar/." portal/web/en/tutorial/
+          rm -f portal/web/en/tutorial/.publicacion
       - uses: actions/upload-pages-artifact@v5
         with:
           path: portal/web
