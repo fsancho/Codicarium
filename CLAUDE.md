@@ -48,5 +48,8 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
   a trozos): su copia de seguridad es git, con su remoto en GitHub: `https://github.com/fsancho/Codicarium` (PÚBLICO desde el
   30-11-2026: nada de lo que se suba puede llevar claves ni datos personales; `llm.toml` y `~/.libros-vivos/` nunca
   entran). El nombre del repositorio de GitHub sigue al del sistema: si este cambia, se renombra (GitHub redirige).
+- **Dos idiomas en la documentación** (decidido el 18-12-2026): `README.md` (inglés) y `README.es.md`;
+  `herramientas/CONVENCIONES.md` y su traducción `herramientas/CONVENTIONS.md` (la importa el `CLAUDE.md` de un códice en
+  inglés). Al cambiar uno, el otro en el mismo cambio.
 - Commit y push solo cuando el autor lo pida. Lo retirado, a `_antiguos/`.
 - Pendientes y decisiones abiertas: `PLAN.md`.

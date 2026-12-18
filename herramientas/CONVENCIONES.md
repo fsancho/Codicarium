@@ -3,7 +3,8 @@
 Este documento es del SISTEMA (viaja con `sistema.toml`: `nuevo_libro.jl` lo copia a cada códice nuevo y
 `actualizar_sistema.jl` lo pone al día). Recoge cómo se escribe y se mantiene un códice con él: lo aprendido al hacer los
 primeros. Lo propio de cada códice (su tema, sus capítulos, sus decisiones) va en el `CLAUDE.md` del códice, que importa
-este fichero. Si una convención cambia, se cambia AQUÍ, en el REPOSITORIO DEL SISTEMA, y se propaga a los códices.
+este fichero (el de un códice en inglés importa su traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia
+AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio), y se propaga a los códices.
 
 ## 1. Sistema y contenido
 
@@ -339,7 +340,7 @@ cambian sus rutas en todo el códice. La primera parte
   demás, en `herramientas/idiomas/modelos_<código>.toml`); también los avisos que se le devuelven al modelo en los
   reintentos (los de `LLM.pedir_json`, entradas `llm.…`) y las notas que una herramienta escribe en un fichero del códice.
   Un texto que una herramienta ESCRIBE en el códice (créditos, citas, descripciones), con `t()` e `Idioma.cargar!(raiz)`.
-  Las traducciones que faltan las puede proponer un modelo (tarea «Proponer traducciones», `idiomas/proponer_traducciones.jl`):
+  Las traducciones que faltan las puede proponer un modelo (tarea «Proponer las traducciones que faltan», `idiomas/proponer_traducciones.jl`):
   esperan en la bandeja y solo entran en el catálogo al aceptarlas. La comprobación mira los tres conjuntos (lector, autor,
   Scriptorium), cada uno con su catálogo; `--fusionar [autor|scriptorium] en [--sin-huerfanas] f.json` añade
   traducciones.

@@ -707,6 +707,9 @@ PIEZA del panel que propone un modelo y se revisa (así el coste continuo baja d
       autor trabaja en su idioma (preferencia del Scriptorium) con cualquier códice; las traducciones que faltan las
       propone un modelo y se revisan en la bandeja. Siguen la 3 (documentación y tutorial en inglés) y la 4 (portal).
       Detalle, en `diseno/PLAN_IDIOMAS.md` §7 y §8.
+- [x] (18-12-2026) La fase 3: el tutorial inglés, un SEXTO códice con su repositorio y su web en codicarium.eu/en/tutorial/;
+      README.md en inglés (y README.es.md) y CONVENCIONES.md con su traducción, CONVENTIONS.md. Hechos el README y
+      las convenciones; los pasos que quedan, en `diseno/PLAN_IDIOMAS.md` §9.
 
 ## 9. Bibliotecas de códices replicables (decidido el 15-12-2026)
 

@@ -28,7 +28,7 @@ panel that keeps an eye on everything staying up to date.
 | Concept map, reading paths | `Mapa/conceptos.json`, `Mapa/itinerarios.json` |
 | Courses | `Cursos/<course>/curso.json` (a new one: panel task «Create a new course») |
 | References, image credits | `Bibliografia/referencias.json`, `img/creditos.json` |
-| The system's conventions and what is specific to this codex, for Claude Code | `herramientas/CONVENCIONES.md` and `CLAUDE.md` |
+| The system's conventions and what is specific to this codex, for Claude Code | `herramientas/CONVENTIONS.md` (in Spanish, `CONVENCIONES.md`) and `CLAUDE.md` |
 | The system (not edited here: it comes from the system's repository) | `md/`, `Julia/Servidor/`, `herramientas/`, the map engine; the exact list, in `sistema.toml` |
 
 ## A new chapter

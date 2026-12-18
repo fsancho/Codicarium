@@ -258,3 +258,27 @@ del códice; y que lo que los modelos proponen para el códice se pida en el idi
       `situacion_salidas` y `situacion_modelo` (panel.jl) dan el estado en español, que compara la lógica, y un
       texto traducido para el autor.
 
+
+## 9. La fase 3, paso a paso (empezada el 18-12-2026)
+
+Decidido con el autor (18-12-2026): el tutorial inglés es un SEXTO CÓDICE, con su carpeta y su repositorio (como los
+otros cinco: recibe el sistema al propagar), y su web va a codicarium.eu/en/tutorial/ (la acción del portal la trae, como
+hoy la del tutorial español). La documentación, en los dos idiomas: `README.md` en inglés y `README.es.md`;
+`herramientas/CONVENCIONES.md` y su traducción, `herramientas/CONVENTIONS.md`.
+
+- [x] **3.1 README** (18-12-2026): `README.md` en inglés (lo primero que ve quien abre el repositorio) y el español, en
+      `README.es.md`, cada uno con un enlace al otro (`libro.toml` excluye los dos de la web del tutorial). De paso, la
+      errata «Un códice es un códice» del README español.
+- [x] **3.2 Las convenciones** (18-12-2026): `herramientas/CONVENTIONS.md`, la traducción entera (la española manda si
+      no coinciden), con los nombres en inglés que da el panel (comprobados en sus catálogos) y los alias en inglés de lo
+      que escribe el autor. Viaja con el sistema (`herramientas/*`); el `CLAUDE.md` del esqueleto inglés la importa, y el
+      LEEME inglés la nombra. La regla de cambiar las dos a la vez, en CONVENCIONES y en el CLAUDE.md del repositorio.
+- [ ] **3.3 El códice del tutorial inglés**: crearlo (`nuevo_libro.jl --idioma en`), con el mismo índice, el mismo
+      código y los mismos cursos que el español; los capítulos, traducidos (primero los de la demostración de JuliaCon:
+      la Parte I y «El código ejecutable», §5); las capturas del panel y del Scriptorium, rehechas con el autor en inglés
+      (`capturas.jl` con `CODICE_IDIOMA_AUTOR=en`); su mapa de conceptos y sus resúmenes, propuestos en inglés.
+- [ ] **3.4 Publicarlo**: su repositorio en GitHub, su web en codicarium.eu/en/tutorial/ (la acción del portal) y su
+      ficha en el portal.
+- [ ] **3.5 Lo demás que lee un autor**: `herramientas/README.md` (las órdenes de cada herramienta, ~7.300 palabras),
+      la guía de las piezas (`md/piezas/GUIA.md`, que también lee un modelo: en un códice inglés, la inglesa) y las
+      skills `codice-*`.

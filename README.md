@@ -1,77 +1,82 @@
-# El sistema de códices
+# The codex system
 
-> Su nombre es el que diga `nombre` en [`sistema.toml`](sistema.toml) (el único sitio donde se escribe; también lo
-> llevan la carpeta y el repositorio de GitHub).
+*English · [Español](README.es.md)*
 
-Un **códice** es un códice que se puede recorrer de muchas formas: de principio a fin o saltando por su mapa de conceptos,
-con itinerarios y cursos a medida, con código que se ejecuta en la propia página y con un asistente para las dudas. (Como
-el códice histórico, que sustituyó al rollo e hizo posible saltar de página en página.) Este sistema es el TALLER donde
-se escriben y se mantienen coherentes: capítulos en markdeep con bloques de código que el lector
-ejecuta, librerías y prácticas propias en Julia, un mapa de conceptos con sus requisitos, cursos como itinerarios sobre
-el códice y un panel de mantenimiento que vigila que todo siga al día (y que nada de lo que propone un modelo de lenguaje
-se publique sin la revisión del autor).
+> Its name is whatever `nombre` says in [`sistema.toml`](sistema.toml) (the only place where it is written; the folder
+> and the GitHub repository carry it too).
 
-Nació dentro del códice *Inteligencia Artificial en Julia* y desde el 28-11-2026 vive en este repositorio, del que lo
-reciben todos los códices que lo usan.
+A **codex** is a book that can be read in many ways: from beginning to end or jumping through its concept map, with
+itineraries and courses made to measure, with code that runs in the page itself and with an assistant for questions.
+(Like the historical codex, which replaced the scroll and made it possible to jump from page to page.) This system is
+the WORKSHOP where codices are written and kept consistent: chapters in markdeep with code blocks the reader runs, their
+own libraries and exercises in Julia, a concept map with its prerequisites, courses as itineraries over the codex, and a
+maintenance panel that checks that everything stays up to date (and that nothing a language model proposes is published
+without the author's review).
 
-## Qué hay aquí
+It was born inside the codex *Inteligencia Artificial en Julia* and since 28-11-2026 it lives in this repository, from
+which every codex that uses it receives it.
 
-| Qué | Dónde |
+The system speaks Spanish and English: a codex is read in its own language (`[libro] idioma` in `libro.toml`), and the
+author works in theirs, whatever the codex's (the 🌐 selector of the Scriptorium). The source code, its comments and the
+configuration files are in Spanish.
+
+## What is here
+
+| What | Where |
 |---|---|
-| La APLICACIÓN del autor, el Scriptorium (no se propaga: es la puerta de entrada) | `biblioteca/`, `scriptorium.bat`, `scriptorium.sh` |
-| El PORTAL de códices (no se propaga), la biblioteca de códices del sistema: sus datos (`portal/biblioteca.toml`), la lista de fichas (`portal/libros.toml`), sus pestañas (`portal/paginas.toml`; las propias, en `portal/paginas/`: todo se edita a mano) y sus conceptos comunes | `portal/` (`julia --project=Julia/Servidor portal/motor/generar.jl`; lo publica la acción «Portal» en https://codicarium.eu/) |
-| El MOTOR de las bibliotecas de códices (no se propaga: cada biblioteca, en su repositorio, lo trae con su acción de GitHub): el generador, la plantilla, las pestañas comunes, los conceptos comunes y el esqueleto de una biblioteca nueva | `portal/motor/` (`nueva_biblioteca.jl <carpeta>`; PLAN.md §9) |
-| El SISTEMA (lo que se propaga a los códices) | lo que lista `sistema.toml`: `md/`, `Julia/Servidor/`, `herramientas/`, el motor de `Mapa/`, `empaquetar.jl`… |
-| Las convenciones de un códice hecho con él | [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md) |
-| Las herramientas y sus órdenes | [`herramientas/README.md`](herramientas/README.md) |
-| El tutorial para otros autores | el códice de ejemplo de este repositorio (`Temas/`), publicado en `[portal] tutorial` de `sistema.toml` |
-| Un LIBRO DE EJEMPLO, para probar el sistema aquí mismo | `libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`, `Mapa/*.json`… (su guía: [`LEEME.md`](LEEME.md)) |
-| Los documentos de diseño | [`diseno/`](diseno/) |
-| Lo pendiente | [`PLAN.md`](PLAN.md) |
+| The author's APPLICATION, the Scriptorium (not propagated: it is the way in) | `biblioteca/`, `scriptorium.bat`, `scriptorium.sh` |
+| The codex PORTAL (not propagated), the system's library of codices: its data (`portal/biblioteca.toml`), the list of cards (`portal/libros.toml`), its tabs (`portal/paginas.toml`; its own, in `portal/paginas/`: everything is edited by hand) and its shared concepts | `portal/` (`julia --project=Julia/Servidor portal/motor/generar.jl`; published by the «Portal» action at https://codicarium.eu/) |
+| The ENGINE of the codex libraries (not propagated: each library, in its repository, brings it with its GitHub action): the generator, the template, the common tabs, the shared concepts and the skeleton of a new library | `portal/motor/` (`nueva_biblioteca.jl <folder>`; PLAN.md §9) |
+| The SYSTEM (what is propagated to the codices) | what `sistema.toml` lists: `md/`, `Julia/Servidor/`, `herramientas/`, the engine of `Mapa/`, `empaquetar.jl`… |
+| The conventions of a codex made with it | [`herramientas/CONVENTIONS.md`](herramientas/CONVENTIONS.md) (in Spanish, [`herramientas/CONVENCIONES.md`](herramientas/CONVENCIONES.md)) |
+| The tools and their commands | [`herramientas/README.md`](herramientas/README.md) (in Spanish) |
+| The tutorial for other authors | the example codex of this repository (`Temas/`, in Spanish), published at `[portal] tutorial` of `sistema.toml`; the English tutorial, *How a codex is made*, is a codex of its own (in progress) |
+| An EXAMPLE BOOK, to test the system right here | `libro.toml`, `index.html`, `Temas/`, `Julia/Librerias`, `Julia/Practicas`, `Mapa/*.json`… (its guide: [`LEEME.md`](LEEME.md), in Spanish) |
+| The design documents | [`diseno/`](diseno/) (in Spanish) |
+| What is pending | [`PLAN.md`](PLAN.md) (in Spanish) |
 
-El códice de ejemplo es el banco de pruebas: el panel, el servidor y las herramientas suponen un códice en la raíz, así
-que un cambio del sistema se prueba aquí antes de llevarlo a los códices.
+The example codex is the test bench: the panel, the server and the tools assume a codex at the root, so a change to the
+system is tested here before it is taken to the codices.
 
-## Para un autor: el Scriptorium
+## For an author: the Scriptorium
 
-Doble clic en `scriptorium.bat` (Windows; `scriptorium.sh` en Mac y Linux) abre en el navegador la lista de tus códices:
-crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code.
-Mientras arranca un panel (la primera vez, minutos: Julia descarga y compila), su pestaña enseña qué está haciendo
-(`biblioteca/esperando.html`: los pasos que anuncia el panel, lo que hace Pkg dentro de cada uno, el tiempo y consejos)
-y se convierte en el panel cuando responde. Hacen
-falta Julia y git: si no están, el lanzador ofrece instalarlos (en Windows con `winget`; en Mac y Linux, Julia con
-juliaup y, para git, dice cómo). La lista es tuya, fuera de git: `~/.libros-vivos/biblioteca.json`. Desde el panel de
-cada códice se escribe («Escribir»), se ordenan sus capítulos («Contenido») y se publica («Publicar»: GitHub Pages o un
-servidor propio).
+Double-clicking `scriptorium.bat` (Windows; `scriptorium.sh` on Mac and Linux) opens your list of codices in the
+browser: create a new one with a form, open its panel, view it, bring it up to date with the system. No terminal and no
+VS Code. While a panel starts (the first time, minutes: Julia downloads and compiles), its tab shows what it is doing
+(`biblioteca/esperando.html`: the steps the panel announces, what Pkg does inside each of them, the time and some tips)
+and turns into the panel when it answers. Julia and git are needed: if they are missing, the launcher offers to install
+them (on Windows with `winget`; on Mac and Linux, Julia with juliaup and, for git, it says how). The list is yours,
+outside git: `~/.libros-vivos/biblioteca.json`. From the panel of each codex you write («Write»), order its chapters
+(«Contents») and publish («Publish»: GitHub Pages or a server of your own).
 
-## Instalarlo y probarlo
+## Installing and trying it
 
-    git clone https://github.com/fsancho/Codicarium      (o «Code → Download ZIP» en GitHub)
+    git clone https://github.com/fsancho/Codicarium      (or «Code → Download ZIP» on GitHub)
 
-Para un autor basta el ZIP (el portal lo enlaza): la primera vez, el Scriptorium convierte la carpeta descomprimida en un
-clon del repositorio sin tocar sus ficheros (`biblioteca/aplicacion.jl`; el commit del zip lo escribe GitHub en
-`biblioteca/version_descargada.txt`, `export-subst` de `.gitattributes`; sin conexión, un commit local). Después avisa de
-las versiones nuevas y las trae con un botón («Poner al día la aplicación»), solo si no se pierde nada: en el repositorio
-de desarrollo del sistema (con cambios o commits propios) no ofrece nada.
+For an author the ZIP is enough (the portal links to it): the first time, the Scriptorium turns the unzipped folder into
+a clone of the repository without touching its files (`biblioteca/aplicacion.jl`; GitHub writes the commit of the zip in
+`biblioteca/version_descargada.txt`, `export-subst` of `.gitattributes`; without a connection, a local commit). Later it
+announces new versions and brings them with a button («Bring the application up to date»), only if nothing is lost: in the
+system's development repository (with changes or commits of its own) it offers nothing.
 
-    julia --project=. -e "using Pkg; Pkg.instantiate()"     (una vez)
-    julia herramientas/panel/panel.jl                      (el panel: http://127.0.0.1:8200)
-    julia Julia/Servidor/arrancar.jl                       (el servidor del códice: http://127.0.0.1:8100, o el siguiente puerto libre)
+    julia --project=. -e "using Pkg; Pkg.instantiate()"     (once)
+    julia herramientas/panel/panel.jl                      (the panel: http://127.0.0.1:8200)
+    julia Julia/Servidor/arrancar.jl                       (the codex server: http://127.0.0.1:8100, or the next free port)
 
-## Los códices
+## The codices
 
-Todo se hace desde ESTE repositorio (con `--project=Julia/Servidor`):
+Everything is done from THIS repository (with `--project=Julia/Servidor`):
 
-| Para… | Orden |
+| To… | Command |
 |---|---|
-| crear un códice nuevo | `herramientas/nuevo_libro/nuevo_libro.jl <carpeta> --titulo "…" --autor "…" [--git]` |
-| poner al día el sistema de un códice | `herramientas/nuevo_libro/actualizar_sistema.jl <libro> [--aplicar]` |
-| traer aquí un arreglo del sistema hecho en un códice | `herramientas/nuevo_libro/devolver_al_sistema.jl <libro> [--aplicar]` |
+| create a new codex | `herramientas/nuevo_libro/nuevo_libro.jl <folder> --titulo "…" --autor "…" [--idioma en] [--git]` |
+| bring a codex's copy of the system up to date | `herramientas/nuevo_libro/actualizar_sistema.jl <book> [--aplicar]` |
+| bring here a fix to the system made in a codex | `herramientas/nuevo_libro/devolver_al_sistema.jl <book> [--aplicar]` |
 
-Un códice no edita su copia del sistema; si lo hace (un arreglo urgente mientras trabaja en él), se devuelve aquí, se
-hace el commit y se propaga a los demás. Lo propio de cada códice dentro de las carpetas del sistema (sus piezas y tareas
-del panel, sus herramientas en `herramientas/libro/`, sus registros) está en `excluir` de `sistema.toml` y nunca viaja.
+A codex does not edit its copy of the system; if it does (an urgent fix while working on it), the fix is brought back
+here, committed and propagated to the others. What belongs to each codex inside the system's folders (its panel pieces
+and tasks, its tools in `herramientas/libro/`, its registers) is in `excluir` of `sistema.toml` and never travels.
 
-## Licencia
+## Licence
 
-Código: MIT ([`LICENSE`](LICENSE)). Textos: CC BY-NC-SA 4.0 ([`LICENCIA.md`](LICENCIA.md)).
+Code: MIT ([`LICENSE`](LICENSE)). Texts: CC BY-NC-SA 4.0 ([`LICENCIA.md`](LICENCIA.md)).

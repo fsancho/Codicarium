@@ -5,7 +5,7 @@ libraries, a concept map, courses and a maintenance panel). The GENERAL conventi
 the code are written, what has to be redone after each change, the rules for the text) are in this file, which is
 updated along with the system:
 
-@herramientas/CONVENCIONES.md
+@herramientas/CONVENTIONS.md
 
 What follows is SPECIFIC to this codex: fill it in and keep it up to date. If anything here contradicts the general
 conventions, what is written here takes precedence.
