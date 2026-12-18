@@ -3,12 +3,12 @@
      los libros, con sus requisitos, y los enlaces entre libros que el autor ha decidido en conceptos_comunes.json, de la biblioteca).
      {{matriz_conceptos}} es la tabla de lo que comparten. -->
 <h2>Index rerum</h2>
-<p class="intro">Los {{n_conceptos}} conceptos que explican los códices de la biblioteca, en un solo índice: escribe uno y verás en
+<p class="intro">{{t:Los {n_conceptos} conceptos que explican los códices de la biblioteca, en un solo índice: escribe uno y verás en
 qué códices se explica, en qué capítulo y con qué otros conceptos de otros códices está relacionado. Con «Ver su
-vecindario», qué hay que saber antes y qué se puede estudiar después, aunque esté en otro códice.</p>
+vecindario», qué hay que saber antes y qué se puede estudiar después, aunque esté en otro códice.}}</p>
 
 <div class="buscador">
-  <input type="search" id="buscar-concepto" placeholder="Un concepto: unificación, red bayesiana, autómata celular…" aria-label="Buscar un concepto">
+  <input type="search" id="buscar-concepto" placeholder="{{t:Un concepto: unificación, red bayesiana, autómata celular…}}" aria-label="{{t:Buscar un concepto}}">
 </div>
 <p class="nota" id="cuantos"></p>
 
@@ -16,14 +16,14 @@ vecindario», qué hay que saber antes y qué se puede estudiar después, aunque
   <div class="vec-cabecera">
     <h3 id="vec-titulo"></h3>
     <span class="vec-controles">
-      <label>antes <select id="vec-antes"><option>1</option><option selected>2</option><option>3</option></select></label>
-      <label>después <select id="vec-despues"><option>0</option><option selected>1</option><option>2</option></select></label>
-      <label title="Por fuerzas: los conceptos se separan hasta que no se pisan sus nombres (deja de estar por filas)"><input type="checkbox" id="vec-libre"> disposición libre</label>
-      <button type="button" id="vec-cerrar" title="Cerrar el vecindario">×</button>
+      <label>{{t:antes}} <select id="vec-antes"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <label>{{t:después}} <select id="vec-despues"><option>0</option><option selected>1</option><option>2</option></select></label>
+      <label title="{{t:Por fuerzas: los conceptos se separan hasta que no se pisan sus nombres (deja de estar por filas)}}"><input type="checkbox" id="vec-libre"> {{t:disposición libre}}</label>
+      <button type="button" id="vec-cerrar" title="{{t:Cerrar el vecindario}}">×</button>
     </span>
   </div>
   <div class="vec-cuerpo">
-    <div id="vec-grafo" aria-label="El vecindario del concepto en el grafo de los códices"></div>
+    <div id="vec-grafo" aria-label="{{t:El vecindario del concepto en el grafo de los códices}}"></div>
     <div id="vec-info"></div>
   </div>
   <div class="nota" id="vec-leyenda"></div>
@@ -31,26 +31,26 @@ vecindario», qué hay que saber antes y qué se puede estudiar después, aunque
 
 <div id="resultados"></div>
 
-<h3>Lo que comparten los códices</h3>
-<p class="nota">Cuántos conceptos explica cada pareja de códices (en negrita, los mismos conceptos; entre paréntesis, los
+<h3>{{t:Lo que comparten los códices}}</h3>
+<p class="nota">{{t:Cuántos conceptos explica cada pareja de códices (en negrita, los mismos conceptos; entre paréntesis, los
 relacionados). Los ha revisado el autor a partir de los mapas de conceptos de cada uno. Pulsa una casilla para ver esos
-puentes en el mapa.</p>
+puentes en el mapa.}}</p>
 {{matriz_conceptos}}
 
 <section id="puentes">
   <div class="vec-cabecera">
-    <h3 id="pue-titulo">El mapa de los puentes</h3>
+    <h3 id="pue-titulo">{{t:El mapa de los puentes}}</h3>
     <span class="vec-controles">
-      <label><input type="checkbox" id="pue-vecinos"> con sus requisitos y lo que los necesita</label>
-      <button type="button" id="pue-todos" hidden>Todos los códices</button>
+      <label><input type="checkbox" id="pue-vecinos"> {{t:con sus requisitos y lo que los necesita}}</label>
+      <button type="button" id="pue-todos" hidden>{{t:Todos los códices}}</button>
     </span>
   </div>
-  <p class="nota">Los conceptos que unen unos códices con otros: los que explican varios (un nodo con borde de otro color) y
+  <p class="nota">{{t:Los conceptos que unen unos códices con otros: los que explican varios (un nodo con borde de otro color) y
   los relacionados entre códices (línea de puntos), con los requisitos que hay entre ellos. Clic: sus datos; doble clic:
-  su vecindario. Acércate (rueda del ratón) para leer los nombres.</p>
+  su vecindario. Acércate (rueda del ratón) para leer los nombres.}}</p>
   <div class="vec-cuerpo">
-    <div id="pue-grafo" aria-label="Los conceptos que comparten los códices"></div>
-    <div id="pue-info"><p class="nota">Pulsa un concepto para ver dónde se explica.</p></div>
+    <div id="pue-grafo" aria-label="{{t:Los conceptos que comparten los códices}}"></div>
+    <div id="pue-info"><p class="nota">{{t:Pulsa un concepto para ver dónde se explica.}}</p></div>
   </div>
   <div class="nota" id="pue-leyenda"></div>
 </section>
@@ -96,7 +96,7 @@ puentes en el mapa.</p>
                                       background: #fff; color: var(--acento); cursor: pointer; }
   @media (max-width: 800px) { .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } }
 </style>
-<script src="cytoscape.min.js"></script>
+<script src="{{raiz}}cytoscape.min.js"></script>
 <script>
   // EL BUSCADOR: los conceptos cuyo nombre o algún alias contienen lo escrito (sin tildes ni mayúsculas), juntando en una
   // tarjeta los que son el MISMO concepto en varios códices, con los relacionados de otros códices debajo.
@@ -110,10 +110,11 @@ puentes en el mapa.</p>
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
     const COLORES = ['#1d3a5f', '#8b1e1e', '#2e7d32', '#b8862b', '#6a4c93', '#00838f', '#c2185b', '#5d4037'];
     const clave = (l, id) => l + '|' + id;
+    const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);     // (los huecos de los textos: {n})
     let I = null, puentesVisto = false;
     const G = {nodo: {}, miembros: {}, req: {}, dep: {}, rel: {}};   // el grafo unido
 
-    fetch('conceptos.json?v={{version_conceptos}}').then(r => r.json()).then(d => {
+    fetch('{{raiz}}conceptos.json?v={{version_conceptos}}').then(r => r.json()).then(d => {
       I = d;
       I.por = {};
       I.conceptos.forEach(c => { I.por[clave(c.l, c.id)] = c; c.formas = [norm(c.n), ...(c.a || []).map(norm)]; });
@@ -128,7 +129,7 @@ puentes en el mapa.</p>
       const p = new URLSearchParams(location.search);
       if (p.get('q')) { caja.value = p.get('q'); buscar(); }
       if (p.get('v') && G.miembros[p.get('v')]) verVecindario(p.get('v'), false);
-    }).catch(() => { cuantos.textContent = 'No se ha podido leer el índice de conceptos.'; });
+    }).catch(() => { cuantos.textContent = {{tjs:No se ha podido leer el índice de conceptos.}}; });
 
     // ── el grafo unido ──
     function construirGrafo() {
@@ -174,16 +175,16 @@ puentes en el mapa.</p>
       if (q.length < 2) { salida.innerHTML = ''; cuantos.textContent = ''; return; }
       const halla = I.conceptos.map(c => [c, puntos(c, q)]).filter(x => x[1] >= 0).sort((x, y) => x[1] - y[1] || x[0].n.length - y[0].n.length);
       const nodos = [...new Set(halla.map(([c]) => G.nodo[clave(c.l, c.id)]))];
-      cuantos.textContent = nodos.length ? `${nodos.length} ${nodos.length === 1 ? 'concepto' : 'conceptos'}` + (nodos.length > 40 ? ' (los 40 primeros)' : '') : 'Ningún concepto con eso.';
+      cuantos.textContent = nodos.length ? fmt(nodos.length === 1 ? {{tjs:{n} concepto}} : {{tjs:{n} conceptos}}, {n: nodos.length}) + (nodos.length > 40 ? ' ' + {{tjs:(los 40 primeros)}} : '') : {{tjs:Ningún concepto con eso.}};
       salida.innerHTML = nodos.slice(0, 40).map(n => {
         const miembros = G.miembros[n];
         const rel = [];
         const vistos = new Set(miembros.map(c => clave(c.l, c.id)));
         miembros.forEach(c => (I.rel[clave(c.l, c.id)] || []).forEach(r => { const k = clave(r.l, r.id); if (!vistos.has(k)) { vistos.add(k); rel.push(r); } }));
-        return `<div class="grupo-c"><h4>${esc(miembros[0].n)} <button type="button" data-vecindario="${esc(n)}">Ver su vecindario</button></h4>` +
-          (miembros.length > 1 ? `<div class="nota">Se explica en ${miembros.length} códices:</div>` : '') +
+        return `<div class="grupo-c"><h4>${esc(miembros[0].n)} <button type="button" data-vecindario="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></h4>` +
+          (miembros.length > 1 ? `<div class="nota">${fmt({{tjs:Se explica en {n} códices:}}, {n: miembros.length})}</div>` : '') +
           `<ul>${miembros.map(c => `<li>${enlace(c)}<div class="desc">${esc(c.d)}</div></li>`).join('')}</ul>` +
-          (rel.length ? `<div class="rel">Relacionado: ${rel.map(enlace).join('; ')}</div>` : '') + '</div>';
+          (rel.length ? `<div class="rel">${ {{tjs:Relacionado:}} } ${rel.map(enlace).join('; ')}</div>` : '') + '</div>';
       }).join('');
     }
     let reloj = null;
@@ -205,7 +206,7 @@ puentes en el mapa.</p>
       {selector: 'edge[tipo = "relacionado"]', style: {'line-style': 'dotted', 'line-color': '#b8862b', 'target-arrow-shape': 'none', width: 2.2}}];
     function nodoEl(m, extra) {
       const ls = libros(m);
-      return {data: Object.assign({id: m, nombre: nombre(m) + (ls.length > 1 ? `\n(${ls.length} códices)` : ''), color: COLORES[ls[0] % COLORES.length],
+      return {data: Object.assign({id: m, nombre: nombre(m) + (ls.length > 1 ? '\n' + fmt({{tjs:({n} códices)}}, {n: ls.length}) : ''), color: COLORES[ls[0] % COLORES.length],
                                    borde: ls.length > 1 ? COLORES[ls[1] % COLORES.length] : '#fff', varios: ls.length > 1 ? 1 : 0}, extra || {})};
     }
     const leyendaLibros = ids => [...new Set(ids.flatMap(libros))].sort((a, b) => a - b)
@@ -214,7 +215,7 @@ puentes en el mapa.</p>
       const req = Object.keys(G.req[n] || {}).length, dep = Object.keys(G.dep[n] || {}).length;
       return `<div class="vec-info-c"><h4>${esc(nombre(n))}</h4>` +
         `<ul>${G.miembros[n].map(c => `<li>${enlace(c)}<div class="desc nota">${esc(c.d)}</div></li>`).join('')}</ul>` +
-        `<div class="nota">Necesita ${req} · lo necesitan ${dep}${G.rel[n] ? ' · relacionados ' + G.rel[n].size : ''}</div>` + botones + '</div>';
+        `<div class="nota">${fmt({{tjs:Necesita {req} · lo necesitan {dep}}}, {req, dep})}${G.rel[n] ? ' · ' + fmt({{tjs:relacionados {n}}}, {n: G.rel[n].size}) : ''}</div>` + botones + '</div>';
     }
 
     const MAX_NIVEL = 12;               // (conceptos por nivel, como mucho: los demás se cuentan)
@@ -242,7 +243,7 @@ puentes en el mapa.</p>
       const ANCHO = 175, ALTO = 105;
       filas.forEach(([y, f]) => {
         const vis = f.slice(0, MAX_NIVEL);
-        if (f.length > vis.length) ocultos.push(`${f.length - vis.length} ${y < 0 ? 'requisitos' : 'conceptos posteriores'} más en el nivel ${Math.abs(y)}`);
+        if (f.length > vis.length) ocultos.push(fmt(y < 0 ? {{tjs:{n} requisitos más en el nivel {k}}} : {{tjs:{n} conceptos posteriores más en el nivel {k}}}, {n: f.length - vis.length, k: Math.abs(y)}));
         vis.forEach((m, i) => pos[m] = {x: (i - (vis.length - 1) / 2) * ANCHO, y: y * ALTO});
       });
       // (los relacionados, en la fila del centro, a un lado y a otro)
@@ -267,18 +268,18 @@ puentes en el mapa.</p>
       cy.fit(undefined, 30);
       cy.on('tap', 'node', e => info(e.target.id()));
       cy.on('dbltap', 'node', e => { if (e.target.id() !== centro) verVecindario(e.target.id(), false); });
-      $('vec-titulo').textContent = 'Vecindario de «' + nombre(n) + '»';
+      $('vec-titulo').textContent = fmt({{tjs:Vecindario de «{c}»}}, {c: nombre(n)});
       $('vec-leyenda').innerHTML = leyendaLibros(Object.keys(pos)) +
-        (libre ? ' · Las flechas van de lo que se necesita a lo que lo necesita' : ' · Arriba, lo que necesita; abajo, lo que lo necesita') +
-        ' (flecha: «necesita»; discontinua: recomendable; de puntos: relacionado). ' +
-        'Un círculo con borde de otro color está en varios códices. Clic: sus datos; doble clic: centrar ahí.' +
-        (ocultos.length ? ' No caben: ' + ocultos.join('; ') + '.' : '');
+        ' · ' + (libre ? {{tjs:Las flechas van de lo que se necesita a lo que lo necesita}} : {{tjs:Arriba, lo que necesita; abajo, lo que lo necesita}}) +
+        ' ' + {{tjs:(flecha: «necesita»; discontinua: recomendable; de puntos: relacionado).}} + ' ' +
+        {{tjs:Un círculo con borde de otro color está en varios códices. Clic: sus datos; doble clic: centrar ahí.}} +
+        (ocultos.length ? ' ' + {{tjs:No caben:}} + ' ' + ocultos.join('; ') + '.' : '');
       info(n);
       const u = new URL(location); u.searchParams.set('v', n); history.replaceState(null, '', u);
       if (desplazar) $('vecindario').scrollIntoView({behavior: 'smooth', block: 'start'});
     }
     function info(n) {
-      $('vec-info').innerHTML = fichaNodo(n, n !== centro ? `<p><button type="button" data-centrar="${esc(n)}">Centrar aquí</button></p>` : '');
+      $('vec-info').innerHTML = fichaNodo(n, n !== centro ? `<p><button type="button" data-centrar="${esc(n)}">${ {{tjs:Centrar aquí}} }</button></p>` : '');
     }
     $('vec-info').addEventListener('click', ev => { const n = ev.target.dataset.centrar; if (n) verVecindario(n, false); });
     ['vec-antes', 'vec-despues', 'vec-libre'].forEach(id => $(id).addEventListener('change', () => centro && verVecindario(centro, false)));
@@ -327,13 +328,13 @@ puentes en el mapa.</p>
                                 gravity: quedan.size > 60 ? .6 : 1.2, numIter: 2500, padding: 20}});
       cyP.on('tap', 'node', e => {
         const n = e.target.id();
-        $('pue-info').innerHTML = fichaNodo(n, `<p><button type="button" data-vecindario-p="${esc(n)}">Ver su vecindario</button></p>`);
+        $('pue-info').innerHTML = fichaNodo(n, `<p><button type="button" data-vecindario-p="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></p>`);
       });
       cyP.on('dbltap', 'node', e => verVecindario(e.target.id(), true));
-      $('pue-titulo').textContent = par ? `Los puentes entre ${I.libros[par[0]].titulo} y ${I.libros[par[1]].titulo}` : 'El mapa de los puentes';
+      $('pue-titulo').textContent = par ? fmt({{tjs:Los puentes entre {a} y {b}}}, {a: I.libros[par[0]].titulo, b: I.libros[par[1]].titulo}) : {{tjs:El mapa de los puentes}};
       $('pue-todos').hidden = !par;
-      $('pue-leyenda').innerHTML = leyendaLibros([...quedan]) + ` · ${puente.size} conceptos puente` +
-        (quedan.size > puente.size ? ` y ${quedan.size - puente.size} vecinos (más pequeños)` : '') + '.';
+      $('pue-leyenda').innerHTML = leyendaLibros([...quedan]) + ' · ' + fmt({{tjs:{n} conceptos puente}}, {n: puente.size}) +
+        (quedan.size > puente.size ? ' ' + fmt({{tjs:y {n} vecinos (más pequeños)}}, {n: quedan.size - puente.size}) : '') + '.';
       document.querySelectorAll('table.matriz td.elegida').forEach(td => td.classList.remove('elegida'));
       if (par) document.querySelectorAll(`table.matriz td[data-par="${par[0]},${par[1]}"], table.matriz td[data-par="${par[1]},${par[0]}"]`)
         .forEach(td => td.classList.add('elegida'));

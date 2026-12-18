@@ -13,6 +13,10 @@ saltando por su mapa de conceptos, con código que se ejecuta en la propia pági
 # los autores piden entrar (el panel de cada códice rellena la solicitud con lo que publica la biblioteca)
 web = "{{nueva:web}}"
 repositorio = "{{nueva:repositorio}}"
+# El idioma de la web (los textos del motor salen en él: portal/motor/idiomas/). Para una web en VARIOS idiomas,
+# idiomas = ["es", "en"]: el primero en la raíz y cada uno de los demás en su carpeta (…/en/), con un enlace en cada
+# página a su versión en los otros; sus textos propios, en [biblioteca.en] (titulo, descripcion, cabecera_alt), y sus
+# páginas propias, en paginas/<nombre>.en.html (sin ella, sale la de siempre)
 idioma = "es"
 # La imagen de la cabecera (sin ella, el título): una imagen ancha, p. ej. 2400 × 400, en cabecera/
 # cabecera = "cabecera/cabecera.jpg"
@@ -20,3 +24,6 @@ idioma = "es"
 # cabecera_alt = "Lo que se ve en la imagen"
 # Carpetas que se publican tal cual (imágenes que usan las páginas propias, p. ej.)
 copiar = []
+
+# [biblioteca.en]
+# descripcion = """The codices of {{biblioteca}}: …"""

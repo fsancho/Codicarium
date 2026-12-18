@@ -1,0 +1,151 @@
+<!-- portal/paginas/de-codicibus.en.html — English version of de-codicibus.html (keep both in step): the DE CODICIBUS
+     tab («On codices»): what a codex is and why the name; its parts, for readers and for writers, with screenshots of a
+     codex (portal/capturas/). -->
+<h2>De codicibus</h2>
+
+<p class="indice-pagina"><a href="#nombre">Why «codex»</a> <a href="#lector">For readers</a>
+<a href="#autor">For writers</a> <a href="#formas">Ways to use it</a></p>
+
+<section id="nombre">
+<p>With the arrival of the 1st century AD came the <i>codex</i>, the first device for holding knowledge in a non-linear way. Before it, text was kept on a scroll that was read from beginning to end: to reach a passage you had to unroll everything that came before it. The codex, with its leaves sewn together into the book as we know it, made it possible for the first time to jump between pages, compare passages, go back, write in the margin or add an index. It was the technology that turned reading into navigation and, with it, the start of a road towards a new way of imagining and interacting with knowledge.</p>
+
+<p>The codices of <b>{{sistema}}</b> are an evolution of this idea. With personalised paths, concept maps and assistants to accompany you, you can go through the content in many ways: linearly, jumping between related concepts, assessing your progress, working on the proposed tasks, with an assistant or on your own.</p>
+
+<p>But a codex is not only a relational aggregate of information; it is also a space for work and for learning guided by a narrative. Without the narrative that threads the contents together, information scatters and gets lost. That is why the alternative paths are presented as roads that let you explore knowledge in a richer way, creating customisable <i>palimpsests</i>: you can build complete courses from a codex, highlight partial routes as chapters adapted to your needs, develop tailor-made exercises, and share all your content with other users on the same footing as the main content.</p>
+
+<p>But the role of <b>{{sistema}}</b> is not only to be the gateway to the <i>Bibliotheca</i> of codices, but also its <i>Scriptorium</i>, the workshop where they are conceived, created, managed and published. A place that provides the tools to accompany you through every step from the first pages to the moment of publication, helping you keep your references checked, your images properly credited and your code verified.</p>
+</section>
+
+<section id="lector">
+<h2>For readers</h2>
+<p>A codex is a website: it opens in the browser, with nothing to install. The screenshots are from
+<a href="https://fsancho.github.io/Inteligencia-Artificial/" target="_blank" rel="noopener"><i>Inteligencia Artificial en Julia</i></a>, a codex in Spanish.</p>
+
+<div class="dos">
+  <div>
+    <h3>Chapters with code that runs</h3>
+    <p>The text has numbered definitions, theorems, examples and exercises, formulas, margin notes and citations with
+    their full reference. And <b>runnable</b> code blocks, in Julia, Python or JavaScript: the reader changes the code
+    and runs it again in the page itself, and sees its output, its value and its figures.</p>
+  </div>
+  <figure class="captura"><img src="{{raiz}}capturas/lector-capitulo.jpg" alt="A chapter with a code block and its result: a search in a maze" loading="lazy">
+    <figcaption>A runnable block: the code, its output and the figure it draws.</figcaption></figure>
+</div>
+
+<div class="partes">
+  <div class="parte"><b>Julia</b><p>With nothing installed, each block shows its saved result. With the exercise package, a server on your computer runs it with the codex's libraries; also figures you can rotate and zoom.</p></div>
+  <div class="parte"><b>Python</b><p>In the browser itself, with <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a>: nothing to install, on the website too. numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib… and the PyPI packages written purely in Python, which load when imported.</p></div>
+  <div class="parte"><b>JavaScript</b><p>Also in the browser, with nothing else: the value of each expression, as in its console, figures and a live canvas under the block, with animations and 3D scenes (WebGL, three.js) you can rotate with the mouse.</p></div>
+  <div class="parte"><b>Like a notebook</b><p>The blocks of a page share what they define; if you run one, the ones it needs run first. They are edited in the page, stop if they take too long and, in console mode, go expression by expression.</p></div>
+  <div class="parte"><b>In your language</b><p>A codex can give the same example in two languages, in tabs: you pick yours once and the other pages remember it.</p></div>
+</div>
+
+<div class="dos">
+  <figure class="captura"><img src="{{raiz}}capturas/lector-mapa.jpg" alt="The concept map, focused on one concept, with its card" loading="lazy">
+    <figcaption>The concept map, focused on «Heurística admisible» (admissible heuristic): what it needs and what needs it.</figcaption></figure>
+  <div>
+    <h3>The concept map</h3>
+    <p>Each idea the codex explains is a concept with its definition, the place where it is explained, where it appears
+    again and what you need to know first. You can browse it, search it, focus on a concept and its dependencies, or ask
+    for the minimal <b>path</b> to reach it: the codex is no longer a single line.</p>
+  </div>
+</div>
+
+<div class="dos">
+  <div>
+    <h3>Paths and courses</h3>
+    <p>A course is a route through the codex for a subject: which chapters and in what order, with its practical
+    information. The same codex serves several courses without copying it; and when you enter a chapter from a course,
+    the page remembers where you came from.</p>
+  </div>
+  <figure class="captura"><img src="{{raiz}}capturas/lector-curso.jpg" alt="The page of a course: its path through the chapters of the codex" loading="lazy">
+    <figcaption>An undergraduate course: its path through the parts of the codex.</figcaption></figure>
+</div>
+
+<div class="dos">
+  <figure class="captura"><img src="{{raiz}}capturas/lector-asistente.jpg" alt="The «Ask the book» assistant with the results of a search" loading="lazy">
+    <figcaption>«Ask the book»: the concepts that answer, where they are explained and the path to reach them.</figcaption></figure>
+  <div>
+    <h3>An assistant for questions</h3>
+    <p>«Ask the book» searches the codex itself and takes you to the place where each thing is explained, without a
+    language model. With one (whichever the reader chooses, even a small one on their computer), it writes an answer
+    based on the precise context the codex gives it, and explains why a code block fails.</p>
+  </div>
+</div>
+
+<div class="dos">
+  <div>
+    <h3>Checking what you've learned</h3>
+    <p>At the end of each section, «Got it?»: multiple-choice, numerical or code questions, marked on the spot. All of
+    them have been reviewed by the author.</p>
+  </div>
+  <figure class="captura"><img src="{{raiz}}capturas/lector-autoevaluacion.jpg" alt="Self-assessment questions at the end of a section" loading="lazy">
+    <figcaption>Self-assessment questions after a section.</figcaption></figure>
+</div>
+
+<div class="partes">
+  <div class="parte"><b>Start here</b><p>How to install Julia and the exercise package to run the codex's code on your computer.</p></div>
+  <div class="parte"><b>The exercise package</b><p>The codex's libraries, the examples to work on in VS Code and the server that runs the blocks of the pages.</p></div>
+  <div class="parte"><b>References and credits</b><p>Each citation leads to its full, checked reference; each image by others, to its authorship and its licence.</p></div>
+</div>
+</section>
+
+<section id="autor">
+<h2>For writers</h2>
+<p>Behind each codex there is a <b>panel</b>, on its author's computer, that keeps it consistent as it grows
+(<a href="codicarium.html">more in Codicarium</a>).</p>
+
+<div class="dos">
+  <div>
+    <h3>The status of the codex</h3>
+    <p>The codex as a chain of pieces: what the author writes, what is derived automatically (the results of the
+    blocks, the help, the citations, the credits…), what a language model proposes and what is published. Each piece
+    says whether it is up to date, and «Bring up to date» rebuilds what is needed, in order.</p>
+  </div>
+  <figure class="captura"><img src="{{raiz}}capturas/autor-estado.jpg" alt="The panel: the status of the codex as a chain of pieces" loading="lazy">
+    <figcaption>«Status»: each piece of the codex, where it comes from and whether it is up to date.</figcaption></figure>
+</div>
+
+<div class="dos">
+  <figure class="captura"><img src="{{raiz}}capturas/autor-escribir.jpg" alt="The editor: the chapter's text and, alongside, how it will look" loading="lazy">
+    <figcaption>«Write»: the text and the page, side by side.</figcaption></figure>
+  <div>
+    <h3>Writing</h3>
+    <p>A chapter's text on one side and, on the other, the page as the reader will see it; or directly on the page. A
+    toolbar inserts anything a chapter can contain without having to remember how it is written.</p>
+  </div>
+</div>
+
+<div class="dos">
+  <div>
+    <h3>The contents</h3>
+    <p>Parts and chapters, in order: they are dragged, created, renamed or retired, and the whole codex (links, map,
+    courses) updates itself.</p>
+  </div>
+  <figure class="captura"><img src="{{raiz}}capturas/autor-contenido.jpg" alt="The contents of the codex: parts and chapters" loading="lazy">
+    <figcaption>«Contents»: the parts and chapters of the codex.</figcaption></figure>
+</div>
+
+<div class="partes">
+  <div class="parte"><b>From LaTeX</b><p>What you have already written is not lost: a loose fragment is pasted into the editor and converted on the spot; a complete book (its main .tex or a .zip, with chapters, figures, TikZ drawings and bibliography) comes in as new chapters.</p></div>
+  <div class="parte"><b>Step-by-step assistants</b><p>A new codex is born from its title and its author, in the Scriptorium; if it starts from a book in LaTeX, the panel guides the migration step by step until it is published, with the status of each step in view. New chapters, parts, courses and references, with a button.</p></div>
+  <div class="parte"><b>Checked references</b><p>Each reference is checked against Crossref (by its DOI), arXiv, OpenLibrary (by its ISBN) or, if it isn't there, Semantic Scholar; what it lacks is suggested (the DOI, an open PDF) and its links are checked to respond. None gets in without the author's review.</p></div>
+  <div class="parte"><b>Images with their credit</b><p>A record of all the images in the codex, with their origin, author and licence; under each image by others, its credit with the link to the licence. Better still, your own figures, rebuilt with code.</p></div>
+  <div class="parte"><b>Consistency</b><p>What is derived from what you write (the results of the blocks, the map, the anchors, the index) is kept up to date with the text and the code: the panel warns of what is out of date and rebuilds it.</p></div>
+  <div class="parte"><b>A language model, reviewed</b><p>It proposes concepts and their prerequisites, summaries, link texts and questions. Nothing is published without going through the review queue.</p></div>
+  <div class="parte"><b>Versions</b><p>Every version of the codex is saved (with git) and you can go back to any of them.</p></div>
+  <div class="parte"><b>Publishing</b><p>On GitHub Pages or on your own server, with a button; and joining the Bibliotheca, without accounts.</p></div>
+</div>
+</section>
+
+<section id="formas">
+<h2>Ways to use it</h2>
+<div class="partes">
+  <div class="parte"><b>Reading online</b><p>With nothing to install: the text, the figures, the map, the courses, the self-assessment, the Python and JavaScript blocks, which run in the browser, and the saved results of the Julia ones.</p></div>
+  <div class="parte"><b>Reading and running</b><p>With the exercise package: the Julia blocks run and can be modified in the page, and the exercise scripts are worked on in VS Code.</p></div>
+  <div class="parte"><b>In a classroom without internet</b><p>The whole codex on a USB stick, with Julia inside, that starts on any computer.</p></div>
+  <div class="parte"><b>With your language model</b><p>The assistant uses the model you choose, local or from a service; without it, the codex works just the same.</p></div>
+  <div class="parte"><b>As a teacher</b><p>Your own course on a codex: your path through its chapters, without copying the codex.</p></div>
+  <div class="parte"><b>As an author</b><p>Your own codex, with the same workshop: <a href="codicarium.html">start in Codicarium</a>.</p></div>
+</div>
+</section>

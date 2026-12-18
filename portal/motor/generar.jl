@@ -15,6 +15,11 @@ lo tiene, las del motor, portal/motor/paginas.toml), paginas/ (sus páginas; las
 entera), que es lo que se publica:
   · una página por PESTAÑA: el MARCO común (plantilla.html: cabecera, pestañas, estilo, pie) con el CONTENIDO de cada
     una. Los dos se editan a mano; aquí solo se rellenan sus huecos ({{…}}, explicados en la cabecera de plantilla.html);
+  · y, si la biblioteca tiene VARIOS IDIOMAS (biblioteca.toml, idiomas = ["es", "en"]), las mismas pestañas en cada uno:
+    el primero en web/, los demás en web/<código>/, cada página con un enlace a su versión en los otros. Los textos del
+    motor ({{t:…}} en las páginas, T("…") aquí), con su catálogo, portal/motor/idiomas/<código>.toml; los de la
+    biblioteca, en [biblioteca.<código>] y en las variantes paginas/<nombre>.<código>.html. Las tarjetas de los libros
+    son las mismas en todos (cada códice, en su idioma; la Bibliotheca filtra por idioma si hay más de uno);
   · libros.json (qué libros hay: el panel de cada libro lo mira para saber si ya está), biblioteca.json (su título, su
     web y su repositorio, donde se pide entrar: el panel de cada libro lo lee para rellenar la solicitud), la imagen
     de la cabecera y las carpetas que diga `copiar` de biblioteca.toml (las capturas de pantalla de la nuestra);
@@ -67,6 +72,53 @@ end
 "Un fichero de la biblioteca o, si no lo tiene, el del motor."
 de_la_biblioteca(carpeta, partes...) = (f = joinpath(carpeta, partes...); isfile(f) ? f : joinpath(MOTOR, partes...))
 
+# ── Los IDIOMAS de la biblioteca (diseno/PLAN_IDIOMAS.md, fase 4) ──────────────────────────────────────────────────
+# Una biblioteca se publica en uno o varios idiomas: `idiomas = ["es", "en"]` en biblioteca.toml (o solo `idioma`). El
+# primero va en la raíz de la web; cada uno de los demás, en su carpeta (web/en/), con las mismas pestañas y un enlace
+# en cada página a su versión en los otros. Los textos del MOTOR (las pestañas comunes, las tarjetas, el pie) están en
+# español, marcados en las páginas con {{t:…}} (o {{tjs:…}} dentro de JavaScript: el texto entre comillas, como JSON;
+# un hueco dentro, con llaves sencillas: {n_conceptos}); su traducción, en portal/motor/idiomas/<código>.toml («texto
+# en español» = "traducción"), y la biblioteca puede añadir o cambiar traducciones con su idiomas/<código>.toml. Una
+# página PROPIA de la biblioteca en otro idioma es su variante, paginas/<nombre>.<código>.html (si no la tiene, la de
+# siempre); sus datos de biblioteca.toml en otro idioma, en [biblioteca.<código>] (titulo, descripcion, cabecera_alt);
+# y en paginas.toml, cada pestaña con `<código> = {pestana = "…", titulo = "…"}`. Lo que falte por traducir se dice.
+const NOMBRES_IDIOMA = Dict("es" => "Español", "en" => "English", "fr" => "Français", "pt" => "Português",
+                            "it" => "Italiano", "de" => "Deutsch", "ca" => "Català")
+const CATALOGOS = Dict{Tuple{String, String}, Dict{String, String}}()
+const FALTAN = Dict{String, Set{String}}()
+normalizar(s) = strip(replace(string(s), r"\s+" => " "))
+
+"Los idiomas de la biblioteca (el principal, el primero)."
+idiomas_de(b) = (l = [string(x) for x in get(b, "idiomas", Any[])]; isempty(l) ? [string(get(b, "idioma", "es"))] : l)
+
+function catalogo(carpeta, idioma)
+    get!(CATALOGOS, (carpeta, idioma)) do
+        c = Dict{String, String}()
+        for f in (joinpath(MOTOR, "idiomas", "$idioma.toml"), joinpath(carpeta, "idiomas", "$idioma.toml"))
+            isfile(f) && for (k, v) in TOML.parsefile(f); c[normalizar(k)] = string(v); end
+        end
+        c
+    end
+end
+
+"Un texto del motor (en español) en `idioma`; si no está en el catálogo, tal cual (y se apunta, para decirlo)."
+function traducir(carpeta, idioma, s)
+    idioma == "es" && return string(s)
+    v = get(catalogo(carpeta, idioma), normalizar(s), nothing)
+    v === nothing || return v
+    push!(get!(FALTAN, idioma, Set{String}()), normalizar(s))
+    return string(s)
+end
+
+"Los textos marcados de una página ({{t:…}}, {{tjs:…}}), en su idioma; en los {{t:…}}, sus huecos de llaves sencillas, ya dobles."
+function con_textos(t, T)
+    replace(t, r"\{\{(tjs|t):(.*?)\}\}(?!\})"s => function (m)
+        k = match(r"\{\{(tjs|t):(.*?)\}\}(?!\})"s, m)
+        # (en JavaScript, los huecos de llaves sencillas los rellena la página: fmt(texto, {n: …}))
+        k[1] == "tjs" ? JSON.json(T(k[2])) : replace(T(k[2]), r"(?<![\$\{])\{(\w+)\}(?!\})" => s"{{\1}}")
+    end)
+end
+
 "Un JSON de internet, o nothing."
 function leer_url(url)
     try
@@ -103,7 +155,7 @@ function cursos_de(f, base, carpeta)
     reg === nothing ? Any[] : collect(get(reg, "cursos", Any[]))
 end
 
-cifra(n, uno, varios) = n == 1 ? "1 $uno" : "$n $varios"
+cifra(n, uno, varios, T = identity) = n == 1 ? "1 " * T(uno) : "$n " * T(varios)
 
 "Las áreas de una ficha (una lista; las fichas de antes traen un texto solo, que vale por una)."
 function areas_de(f)
@@ -112,8 +164,8 @@ function areas_de(f)
     return String.(filter(!isempty, lista))
 end
 
-"La TARJETA de un libro en la Bibliotheca: portada, datos, áreas, accesos a lo que el libro tiene y sus cursos."
-function tarjeta(f, portada, cursos)
+"La TARJETA de un libro en la Bibliotheca: portada, datos, áreas, accesos a lo que el libro tiene y sus cursos (`T`: sus textos, en el idioma de la página)."
+function tarjeta(f, portada, cursos, T = identity)
     c = get(f, "cifras", Dict())
     p = get(f, "portal", Dict())
     r = get(f, "recursos", Dict())
@@ -121,20 +173,20 @@ function tarjeta(f, portada, cursos)
     !isempty(web) && !endswith(web, "/") && (web *= "/")
     enlace(href, texto; clase = "boton sec") = "<a class=\"$clase\" href=\"$(esc(href))\" target=\"_blank\" rel=\"noopener\">$texto</a>"
     datos = filter(!isempty, [
-        haskey(c, "capitulos") ? cifra(c["capitulos"], "capítulo", "capítulos") : "",
-        get(c, "bloques_ejecutables", 0) > 0 ? cifra(c["bloques_ejecutables"], "bloque ejecutable", "bloques ejecutables") : "",
-        get(c, "conceptos", 0) > 0 ? cifra(c["conceptos"], "concepto", "conceptos") : "",
-        get(c, "practicas", 0) > 0 ? cifra(c["practicas"], "práctica", "prácticas") : ""])
+        haskey(c, "capitulos") ? cifra(c["capitulos"], "capítulo", "capítulos", T) : "",
+        get(c, "bloques_ejecutables", 0) > 0 ? cifra(c["bloques_ejecutables"], "bloque ejecutable", "bloques ejecutables", T) : "",
+        get(c, "conceptos", 0) > 0 ? cifra(c["conceptos"], "concepto", "conceptos", T) : "",
+        get(c, "practicas", 0) > 0 ? cifra(c["practicas"], "práctica", "prácticas", T) : ""])
     # (los accesos: solo lo que el libro tiene, según su ficha)
     accesos = String[]
     if !isempty(web)
-        push!(accesos, enlace(web, "Leer ↗"; clase = "boton"))
-        haskey(r, "empieza") && push!(accesos, enlace(web * r["empieza"], "▶ Empieza aquí"))
-        haskey(r, "mapa_conceptos") && push!(accesos, enlace(web * "Mapa/index.html", "⌘ Mapa de conceptos"))
-        haskey(r, "ejercicios") && push!(accesos, enlace(web * r["ejercicios"], "✎ Ejercicios"))
+        push!(accesos, enlace(web, T("Leer ↗"); clase = "boton"))
+        haskey(r, "empieza") && push!(accesos, enlace(web * r["empieza"], T("▶ Empieza aquí")))
+        haskey(r, "mapa_conceptos") && push!(accesos, enlace(web * "Mapa/index.html", T("⌘ Mapa de conceptos")))
+        haskey(r, "ejercicios") && push!(accesos, enlace(web * r["ejercicios"], T("✎ Ejercicios")))
     end
     lista_cursos = isempty(cursos) || isempty(web) ? "" :
-        "<details class=\"cursos\"><summary>$(cifra(length(cursos), "curso lo usa", "cursos lo usan"))</summary><ul>" *
+        "<details class=\"cursos\"><summary>$(cifra(length(cursos), "curso lo usa", "cursos lo usan", T))</summary><ul>" *
         join(["<li><a href=\"$(esc(web * string(get(k, "pagina", ""))))\" target=\"_blank\" rel=\"noopener\">$(esc(get(k, "titulo", "")))</a>" *
               "<span class=\"nota\"> · $(esc(join(filter(!isempty, [string(get(k, "titulacion", "")), string(get(k, "periodo", "")), string(get(k, "institucion", ""))]), " · ")))</span></li>"
               for k in cursos], "") * "</ul></details>"
@@ -144,31 +196,41 @@ function tarjeta(f, portada, cursos)
                              join(palabras, " "), join([string(get(k, "titulo", "")) * " " * string(get(k, "corto", "")) for k in cursos], " ")], " "))
     titulo = esc(get(f, "titulo", ""))
     return """
-    <article class="libro" data-buscar="$(esc(buscar))" data-areas="|$(esc(join(areas_de(f), "|")))|">
+    <article class="libro" data-buscar="$(esc(buscar))" data-areas="|$(esc(join(areas_de(f), "|")))|" data-idioma="$(esc(get(f, "idioma", "")))" lang="$(esc(get(f, "idioma", "")))">
       $(portada === nothing ? "<div class=\"portada vacia\">$(esc(first(string(get(f, "titulo", "?")), 1)))</div>" :
                               (isempty(web) ? "<img class=\"portada\" src=\"$(esc(portada))\" alt=\"\">" :
                               "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"portada\" src=\"$(esc(portada))\" alt=\"\"></a>"))
       <div class="texto">
         <h3>$(isempty(web) ? titulo : "<a href=\"$(esc(web))\" target=\"_blank\" rel=\"noopener\">$titulo</a>")</h3>
         <div class="autor">$(esc(get(f, "autor", "")))</div>
-        <div class="etiquetas">$(join(["<button type=\"button\" class=\"area-etq\" data-area=\"$(esc(a))\" title=\"Ver los códices de $(esc(a))\">$(esc(a))</button>" for a in areas_de(f)], ""))</div>
+        <div class="etiquetas">$(join(["<button type=\"button\" class=\"area-etq\" data-area=\"$(esc(a))\" title=\"$(esc(replace(T("Ver los códices de {area}"), "{area}" => a)))\">$(esc(a))</button>" for a in areas_de(f)], ""))</div>
         <p>$(esc(get(f, "descripcion", "")))</p>
         <div class="cifras">$(join(esc.(datos), " · "))</div>
         <div class="acciones">$(join(accesos, ""))</div>
         $lista_cursos
-        $(isempty(palabras) ? "" : "<div class=\"palabras\">" * join(["<button type=\"button\" data-palabra=\"$(esc(w))\" title=\"Buscar «$(esc(w))»\">$(esc(w))</button>" for w in palabras], "") * "</div>")
+        $(isempty(palabras) ? "" : "<div class=\"palabras\">" * join(["<button type=\"button\" data-palabra=\"$(esc(w))\" title=\"$(esc(replace(T("Buscar «{palabra}»"), "{palabra}" => w)))\">$(esc(w))</button>" for w in palabras], "") * "</div>")
         <div class="pie">$(join(filter(!isempty, [esc(uppercase(string(get(f, "idioma", "")))), esc(get(lic, "textos", "")),
-                                                isempty(web) ? "<i>aún sin web</i>" : ""]), " · "))</div>
+                                                isempty(web) ? "<i>" * T("aún sin web") * "</i>" : ""]), " · "))</div>
       </div>
     </article>"""
 end
 
-"Los botones para filtrar por área (con cuántos libros tiene cada una)."
-function filtros(cuenta)
-    isempty(cuenta) && return ""
+"""
+Los botones para filtrar por área (con cuántos libros tiene cada una) y, si los libros están en más de un idioma, por
+idioma (`por_idioma`: código => cuántos).
+"""
+function filtros(cuenta, por_idioma = Dict{String, Int}(), T = identity)
+    h = ""
+    if length(por_idioma) > 1
+        h *= "<div class=\"filtros\" role=\"group\" aria-label=\"$(esc(T("Filtrar por idioma")))\">" *
+             "<button type=\"button\" data-idioma=\"\" aria-pressed=\"true\">$(esc(T("Todos los idiomas")))</button>" *
+             join(["<button type=\"button\" data-idioma=\"$(esc(i))\" aria-pressed=\"false\" lang=\"$(esc(i))\">$(esc(get(NOMBRES_IDIOMA, i, uppercase(i)))) <span>$(por_idioma[i])</span></button>"
+                   for i in sort(collect(keys(por_idioma)))], "") * "</div>"
+    end
+    isempty(cuenta) && return h
     areas = sort(collect(keys(cuenta)))
-    return "<div class=\"filtros\" role=\"group\" aria-label=\"Filtrar por área\">" *
-           "<button type=\"button\" data-area=\"\" aria-pressed=\"true\">Todas</button>" *
+    return h * "<div class=\"filtros\" role=\"group\" aria-label=\"$(esc(T("Filtrar por área")))\">" *
+           "<button type=\"button\" data-area=\"\" aria-pressed=\"true\">$(esc(T("Todas")))</button>" *
            join(["<button type=\"button\" data-area=\"$(esc(a))\" aria-pressed=\"false\">$(esc(a)) <span>$(cuenta[a])</span></button>" for a in areas], "") *
            "</div>"
 end
@@ -239,7 +301,7 @@ function indice_conceptos(mapas, reg)
 end
 
 "La tabla de cuántos conceptos comparten los libros (los «mismo» y, entre paréntesis, los «relacionados»)."
-function matriz_conceptos(indice)
+function matriz_conceptos(indice, T = identity)
     libros = indice["libros"]
     length(libros) < 2 && return ""
     n = length(libros)
@@ -251,7 +313,7 @@ function matriz_conceptos(indice)
     end
     celda(i, j) = i == j ? "<td class=\"diag\"></td>" :
         mismo[i, j] + rel[i, j] == 0 ? "<td class=\"cero\">·</td>" :
-        "<td data-par=\"$(i - 1),$(j - 1)\" title=\"Ver sus puentes en el mapa\"><b>$(mismo[i, j])</b>$(rel[i, j] > 0 ? " <span class=\"nota\">(+$(rel[i, j]))</span>" : "")</td>"
+        "<td data-par=\"$(i - 1),$(j - 1)\" title=\"$(esc(T("Ver sus puentes en el mapa")))\"><b>$(mismo[i, j])</b>$(rel[i, j] > 0 ? " <span class=\"nota\">(+$(rel[i, j]))</span>" : "")</td>"
     corto(t) = esc(first(split(string(t), r"[.:]"), 1)[1])
     return "<table class=\"matriz\"><tr><th></th>" * join(["<th>$(corto(l["titulo"]))</th>" for l in libros], "") * "</tr>" *
            join(["<tr><th>$(corto(libros[i]["titulo"]))</th>" * join([celda(i, j) for j in 1:n], "") * "</tr>" for i in 1:n], "") *
@@ -268,25 +330,26 @@ rellenar(t, huecos) = replace(t, r"\{\{(\w+)\}\}" => m -> get(huecos, m[3:end-2]
 La cabecera de las páginas: la imagen de biblioteca.toml (`cabecera`, con `cabecera_alt` y `cabecera_tamano`),
 copiada a la web, o, si no tiene, el título de la biblioteca.
 """
-function cabecera(b, carpeta, salida)
+function cabecera(b, carpeta, salida; raiz = "", textos = b)
+    titulo = string(get(textos, "titulo", b["titulo"]))
     img = string(get(b, "cabecera", ""))
     f = isempty(img) || occursin("..", img) ? "" : joinpath(carpeta, img)
     if isempty(f) || !isfile(f)
-        return "  <h1 class=\"titulo-sitio\">$(esc(b["titulo"]))</h1>"
+        return "  <h1 class=\"titulo-sitio\">$(esc(titulo))</h1>"
     end
     destino = "cabecera" * lowercase(splitext(f)[2])
     cp(f, joinpath(salida, destino); force = true)
     t = get(b, "cabecera_tamano", Any[])
     tam = length(t) == 2 ? " width=\"$(Int(t[1]))\" height=\"$(Int(t[2]))\"" : ""
-    alt = string(get(b, "cabecera_alt", b["titulo"]))
-    return "  <img class=\"cabecera\" src=\"$destino\"$tam\n       alt=\"$(esc(alt))\">\n  <h1 class=\"sr\">$(esc(b["titulo"]))</h1>"
+    alt = string(get(textos, "cabecera_alt", get(b, "cabecera_alt", titulo)))
+    return "  <img class=\"cabecera\" src=\"$raiz$destino\"$tam\n       alt=\"$(esc(alt))\">\n  <h1 class=\"sr\">$(esc(titulo))</h1>"
 end
 
 "El pie: la biblioteca y su repositorio, el sistema con el que está hecha, la fecha y cuántos libros tiene."
-function pie(b)
-    b["del_sistema"] && return "{{sistema}} · <a href=\"{{repositorio}}\">código abierto en GitHub</a> · portal generado el {{fecha}} · {{n_libros}}"
-    repo = isempty(b["repositorio"]) ? "" : " · <a href=\"{{repositorio_biblioteca}}\">su repositorio</a>"
-    return "{{biblioteca}}$repo · hecha con <a href=\"{{repositorio}}\">{{sistema}}</a> · generada el {{fecha}} · {{n_libros}}"
+function pie(b, T = identity)
+    b["del_sistema"] && return "{{sistema}} · <a href=\"{{repositorio}}\">$(T("código abierto en GitHub"))</a> · $(T("portal generado el")) {{fecha}} · {{n_libros}}"
+    repo = isempty(b["repositorio"]) ? "" : " · <a href=\"{{repositorio_biblioteca}}\">$(T("su repositorio"))</a>"
+    return "{{biblioteca}}$repo · $(T("hecha con")) <a href=\"{{repositorio}}\">{{sistema}}</a> · $(T("generada el")) {{fecha}} · {{n_libros}}"
 end
 
 """
@@ -301,18 +364,18 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
     entradas = isfile(lista) ? get(TOML.parsefile(lista), "libro", Any[]) : Any[]
     isdir(SALIDA) && rm(SALIDA; recursive = true)
     mkpath(joinpath(SALIDA, "portadas"))
-    # (la imagen de la cabecera, el grafo de Index rerum y las carpetas que la biblioteca quiere tal cual)
-    html_cabecera = cabecera(b, carpeta, SALIDA)
+    # (el grafo de Index rerum y las carpetas que la biblioteca quiere tal cual: en la raíz, para todos los idiomas)
     cp(joinpath(RAIZ, "md", "cytoscape.min.js"), joinpath(SALIDA, "cytoscape.min.js"))
     for c in get(b, "copiar", Any[])
         c = string(c)
         (occursin("..", c) || !isdir(joinpath(carpeta, c))) && continue
         cp(joinpath(carpeta, c), joinpath(SALIDA, c))
     end
-    estilos = isfile(joinpath(carpeta, "estilo.css")) ?
-        (cp(joinpath(carpeta, "estilo.css"), joinpath(SALIDA, "estilo.css")); "\n<link rel=\"stylesheet\" href=\"estilo.css\">") : ""
-    tarjetas = String[]
+    hay_estilo = isfile(joinpath(carpeta, "estilo.css"))
+    hay_estilo && cp(joinpath(carpeta, "estilo.css"), joinpath(SALIDA, "estilo.css"))
+    leidos = Any[]           # (ficha, portada, cursos) de cada libro: sus tarjetas, en cada idioma
     cuenta = Dict{String, Int}()
+    por_idioma = Dict{String, Int}()
     en_portal = Any[]        # (libros.json: qué libros hay, para que el panel de cada libro sepa si ya está)
     mapas = Any[]            # (título, web, mapa de conceptos) de cada libro: el índice de conceptos
     for (i, e) in enumerate(entradas)
@@ -334,56 +397,87 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
                 portada = base * pr
             end
         end
-        push!(tarjetas, tarjeta(f, portada, cursos_de(f, base, en_carpeta)))
+        push!(leidos, (f, portada, cursos_de(f, base, en_carpeta)))
         for a in areas_de(f)
             cuenta[a] = get(cuenta, a, 0) + 1
         end
+        li = string(get(f, "idioma", ""))
+        isempty(li) || (por_idioma[li] = get(por_idioma, li, 0) + 1)
         haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
                                                     "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
         m = mapa_de(f, base, en_carpeta)
         m === nothing || push!(mapas, (string(get(f, "titulo", "")), string(get(f, "web", "")), m))
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end
-    n = length(tarjetas)
-    catalogo = n == 0 ? "<p class=\"nota\">Todavía no hay libros en el portal.</p>" :
-               "<div class=\"libros\">" * join(tarjetas, "\n") * "</div><p class=\"nota\" id=\"ninguno\" hidden>Ningún libro con eso.</p>"
+    n = length(leidos)
     indice = indice_conceptos(mapas, joinpath(carpeta, "conceptos_comunes.json"))
     texto_indice = JSON.json(indice)
     write(joinpath(SALIDA, "conceptos.json"), texto_indice)
-    # (la página lo pide con su versión, conceptos.json?v=…: si el navegador guarda la copia anterior —GitHub Pages deja
-    #  guardarla 10 minutos—, una página nueva no se mezcla con un índice viejo)
-    comunes = Dict("matriz_conceptos" => matriz_conceptos(indice), "n_conceptos" => string(length(indice["conceptos"])),
-                   "version_conceptos" => string(hash(texto_indice); base = 16),
-                   "sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
-                   "biblioteca" => esc(b["titulo"]), "web_biblioteca" => esc(b["web"]),
-                   "repositorio_biblioteca" => esc(b["repositorio"]), "cabecera" => html_cabecera, "estilos" => estilos,
-                   "filtros" => filtros(cuenta), "fecha" => Dates.format(today(), "dd-mm-yyyy"),
-                   "n_libros" => n == 1 ? "1 libro" : "$n libros")
-    # (la descripción y el pie llevan huecos: se rellenan antes)
-    comunes["descripcion"] = rellenar(string(get(b, "descripcion", "Los códices de {{biblioteca}}: libros abiertos que se leen en el navegador, de principio a fin o saltando por su mapa de conceptos, con código que se ejecuta en la propia página.")), comunes)
-    comunes["pie"] = rellenar(pie(b), comunes)
-    comunes["cabecera"] = rellenar(html_cabecera, comunes)
-    # Las PÁGINAS: el marco (plantilla.html) con el contenido de cada pestaña (paginas/), según paginas.toml
     marco = sin_instrucciones(read(de_la_biblioteca(carpeta, "plantilla.html"), String))
     paginas = TOML.parsefile(de_la_biblioteca(carpeta, "paginas.toml"))["pagina"]
-    for p in paginas
-        pestanas = join(["<a href=\"$(esc(q["salida"]))\"$(q === p ? " aria-current=\"page\"" : "")>$(esc(q["pestana"]))</a>" for q in paginas], "\n   ")
-        contenido = rellenar(sin_instrucciones(read(de_la_biblioteca(carpeta, "paginas", p["fichero"]), String)), comunes)
-        huecos = merge(comunes, Dict("contenido" => contenido, "pestanas" => pestanas, "titulo_pagina" => esc(get(p, "titulo", p["pestana"]))))
-        html = rellenar(marco, huecos)
-        sobran = unique(m.match for m in eachmatch(r"\{\{\w+\}\}", html))
-        isempty(sobran) || println(io, "  ! $(p["fichero"]): huecos que no conoce generar.jl (se quedan tal cual): ", join(sobran, ", "))
-        write(joinpath(SALIDA, p["salida"]), html)
+    idiomas = idiomas_de(b)
+    # Cada IDIOMA, su web: el primero en la raíz, los demás en su carpeta (web/en/…), con las mismas pestañas
+    for (k, idioma) in enumerate(idiomas)
+        T = s -> traducir(carpeta, idioma, s)
+        salida = k == 1 ? SALIDA : joinpath(SALIDA, idioma)
+        raiz = k == 1 ? "" : "../"
+        mkpath(salida)
+        textos = merge(b, Dict{String, Any}(string(x) => v for (x, v) in get(b, idioma, Dict()) if !(v isa AbstractDict)))
+        con_raiz(p) = p === nothing || occursin("://", p) ? p : raiz * p
+        tarjetas = [tarjeta(f, con_raiz(portada), cursos, T) for (f, portada, cursos) in leidos]
+        catalogo = n == 0 ? "<p class=\"nota\">$(T("Todavía no hay libros en el portal."))</p>" :
+                   "<div class=\"libros\">" * join(tarjetas, "\n") * "</div><p class=\"nota\" id=\"ninguno\" hidden>$(T("Ningún libro con eso."))</p>"
+        # (la página pide conceptos.json con su versión, conceptos.json?v=…: si el navegador guarda la copia anterior
+        #  —GitHub Pages deja guardarla 10 minutos—, una página nueva no se mezcla con un índice viejo)
+        comunes = Dict("matriz_conceptos" => matriz_conceptos(indice, T), "n_conceptos" => string(length(indice["conceptos"])),
+                       "version_conceptos" => string(hash(texto_indice); base = 16),
+                       "sistema" => esc(nombre_sistema()), "repositorio" => esc(repositorio()), "catalogo" => catalogo,
+                       "biblioteca" => esc(string(get(textos, "titulo", b["titulo"]))), "web_biblioteca" => esc(b["web"]),
+                       "repositorio_biblioteca" => esc(b["repositorio"]), "estilos" => hay_estilo ? "\n<link rel=\"stylesheet\" href=\"$(raiz)estilo.css\">" : "",
+                       "filtros" => filtros(cuenta, por_idioma, T), "raiz" => raiz, "lang" => idioma,
+                       "fecha" => Dates.format(today(), idioma == "es" ? "dd-mm-yyyy" : "yyyy-mm-dd"),
+                       "n_libros" => cifra(n, "libro", "libros", T))
+        # (la descripción, la cabecera y el pie llevan huecos: se rellenan antes)
+        comunes["descripcion"] = rellenar(con_textos(string(get(textos, "descripcion", "{{t:Los códices de {biblioteca}: libros abiertos que se leen en el navegador, de principio a fin o saltando por su mapa de conceptos, con código que se ejecuta en la propia página.}}")), T), comunes)
+        comunes["pie"] = rellenar(pie(b, T), comunes)
+        comunes["cabecera"] = rellenar(cabecera(b, carpeta, SALIDA; raiz, textos), comunes)
+        # (el nombre de una pestaña y su título, en el idioma: los de paginas.toml para él, o los de siempre traducidos)
+        del_idioma(q, clave, defecto) = (v = get(get(q, idioma, Dict()), clave, nothing); v !== nothing ? string(v) : k == 1 ? defecto : T(defecto))
+        nombre_pestana(q) = del_idioma(q, "pestana", q["pestana"])
+        # Las PÁGINAS: el marco (plantilla.html) con el contenido de cada pestaña (paginas/), según paginas.toml
+        for p in paginas
+            pestanas = join(["<a href=\"$(esc(q["salida"]))\"$(q === p ? " aria-current=\"page\"" : "")>$(esc(nombre_pestana(q)))</a>" for q in paginas], "\n   ")
+            # (el enlace a esta misma página en los otros idiomas)
+            otros = join(["<a class=\"idioma\" href=\"$(raiz)$(j == 1 ? "" : o * "/")$(esc(p["salida"]))\" hreflang=\"$o\" lang=\"$o\">$(esc(get(NOMBRES_IDIOMA, o, uppercase(o))))</a>"
+                          for (j, o) in enumerate(idiomas) if o != idioma], "")
+            base_p, ext = splitext(p["fichero"])
+            variante = joinpath(carpeta, "paginas", "$base_p.$idioma$ext")
+            fuente = k > 1 && isfile(variante) ? variante : de_la_biblioteca(carpeta, "paginas", p["fichero"])
+            k > 1 && fuente != variante && !occursin(r"\{\{tj?s?:", read(fuente, String)) &&
+                println(io, "  ! $(p["fichero"]): sin versión en «$idioma» ($(basename(variante))): sale la de siempre")
+            contenido = rellenar(con_textos(sin_instrucciones(read(fuente, String)), T), comunes)
+            titulo_p = del_idioma(p, "titulo", string(get(p, "titulo", p["pestana"])))
+            huecos = merge(comunes, Dict("contenido" => contenido, "pestanas" => pestanas, "idiomas" => otros, "titulo_pagina" => esc(titulo_p)))
+            html = rellenar(con_textos(marco, T), huecos)
+            sobran = unique(m.match for m in eachmatch(r"\{\{\w+\}\}", html))
+            isempty(sobran) || println(io, "  ! $(p["fichero"]): huecos que no conoce generar.jl (se quedan tal cual): ", join(sobran, ", "))
+            write(joinpath(salida, p["salida"]), html)
+        end
     end
     write(joinpath(SALIDA, "libros.json"), JSON.json(Dict("generado" => string(today()), "libros" => en_portal), 1))
     # (biblioteca.json: quién es, para el panel de cada códice —dónde pedir entrar— y para quien la enlace)
     write(joinpath(SALIDA, "biblioteca.json"), JSON.json(Dict(
         "titulo" => string(b["titulo"]), "web" => b["web"], "repositorio" => b["repositorio"],
         "solicitud" => isempty(b["repositorio"]) ? "" : b["repositorio"] * "/issues/new?template=anadir-libro.yml",
-        "idioma" => string(get(b, "idioma", "es")), "libros" => n, "generado" => string(today()),
+        "idioma" => idiomas[1], "idiomas" => idiomas, "libros" => n, "generado" => string(today()),
         "sistema" => Dict("nombre" => nombre_sistema(), "repositorio" => repositorio())), 1))
     touch(joinpath(SALIDA, ".nojekyll"))       # (GitHub Pages: servir tal cual, sin Jekyll)
-    println(io, "\n$(b["titulo"]): $n libro(s), $(length(paginas)) páginas en $SALIDA")
+    for (idioma, faltan) in FALTAN
+        isempty(faltan) && continue
+        println(io, "  ! textos del motor sin traducir al «$idioma» (portal/motor/idiomas/$idioma.toml): ", length(faltan))
+        foreach(x -> println(io, "      ", x), sort(collect(faltan)))
+    end
+    println(io, "\n$(b["titulo"]): $n libro(s), $(length(paginas)) páginas en $(join(idiomas, ", ")), en $SALIDA")
     return n
 end
 

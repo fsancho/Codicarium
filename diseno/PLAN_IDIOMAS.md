@@ -293,3 +293,18 @@ hoy la del tutorial español). La documentación, en los dos idiomas: `README.md
       `proponer_pieza.jl` le da al modelo en un códice inglés (`GUIA.<idioma>.md` si existe); y `SKILL.en.md` en la
       carpeta de cada skill `codice-*`, cuyo `SKILL.md` lleva la descripción en los dos idiomas y remite a ella en un códice
       inglés. Las convenciones (las dos) lo dicen. Al cambiar una, la otra en el mismo cambio.
+
+## 10. La fase 4, paso a paso (hecha el 18-12-2026)
+
+- [x] **El motor de las bibliotecas, en varios idiomas**: `idiomas = ["es", "en"]` en `biblioteca.toml` (el primero en la
+      raíz, codicarium.eu/; los demás en su carpeta, codicarium.eu/en/), cada página con un enlace a su versión en los
+      otros. Los textos del motor, marcados en sus páginas (`{{t:…}}`, y `{{tjs:…}}` dentro de JavaScript) y en
+      `generar.jl` (`T("…")`), con su catálogo `portal/motor/idiomas/en.toml` (al generar, dice qué falta). Lo propio
+      de una biblioteca: `[biblioteca.en]` (descripción, texto de la cabecera), `en = {pestana, titulo}` en
+      `paginas.toml` y sus páginas en `paginas/<nombre>.en.html`. Vale para cualquier biblioteca (el esqueleto lo explica).
+- [x] **El portal de este repositorio, bilingüe**: las cuatro pestañas en inglés (`codicarium.en.html` y
+      `de-codicibus.en.html`, traducidas; las capturas de De codicibus siguen siendo las españolas). El tutorial inglés,
+      en codicarium.eu/en/tutorial/, lo enlaza la pestaña Codicarium inglesa.
+- [x] **La Bibliotheca, con fichas de los dos idiomas**: cada tarjeta lleva su idioma y, si hay códices en más de uno,
+      un filtro por idioma (probado con una biblioteca de prueba que lleva también el tutorial inglés). Hoy todos los
+      códices de la lista son españoles; los dos tutoriales siguen sin ficha (los enlaza la pestaña Codicarium).

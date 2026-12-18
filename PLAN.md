@@ -710,6 +710,8 @@ PIEZA del panel que propone un modelo y se revisa (así el coste continuo baja d
 - [x] (18-12-2026) La fase 3: el tutorial inglés, un SEXTO códice con su repositorio y su web en codicarium.eu/en/tutorial/;
       README.md en inglés (y README.es.md) y CONVENCIONES.md con su traducción, CONVENTIONS.md. Hechos el README y
       las convenciones; los pasos que quedan, en `diseno/PLAN_IDIOMAS.md` §9.
+- [x] (18-12-2026) La fase 4: el portal bilingüe (codicarium.eu en español y codicarium.eu/en/ en inglés), con el
+      motor de las bibliotecas en varios idiomas. Detalle, en `diseno/PLAN_IDIOMAS.md` §10.
 
 ## 9. Bibliotecas de códices replicables (decidido el 15-12-2026)
 
@@ -740,8 +742,8 @@ sin propagar nada.
       «Conceptos comunes» por biblioteca) y el capítulo «Una biblioteca de códices» del tutorial.
 - [ ] Probar una biblioteca de verdad en GitHub (su acción, con el motor traído del repositorio del sistema): solo se
       ha probado en este ordenador.
-- [ ] Las pestañas y textos del motor, en el idioma de la biblioteca (hoy, en español; una biblioteca en otro idioma
-      pone sus propias páginas). Va con la fase 4 de los idiomas (§8).
+- [x] (18-12-2026) Las pestañas y textos del motor, en el idioma de la biblioteca, o en varios (`idiomas` de
+      `biblioteca.toml`; catálogos en `portal/motor/idiomas/`). Fase 4 de los idiomas (§8; `diseno/PLAN_IDIOMAS.md` §10).
 - [x] (15-12-2026) Rehecha la captura `scriptorium_portal` del capítulo, con las bibliotecas.
 
 ## 10. Herramientas nuevas para lectores y profesores (propuesta del 15-12-2026; le gustan al autor; empezadas el 15-12-2026)

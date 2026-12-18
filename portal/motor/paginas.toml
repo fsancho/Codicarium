@@ -4,6 +4,8 @@
 #   salida   = la página que se publica (la primera, index.html: la portada)
 #   pestana  = el nombre en la barra de pestañas
 #   titulo   = el título en la pestaña del navegador
+#   en       = {pestana = "…", titulo = "…"}: los mismos en otro idioma de la biblioteca (biblioteca.toml, idiomas); sin
+#              ellos, los de arriba pasados por el catálogo del motor (portal/motor/idiomas/<código>.toml)
 
 [[pagina]]
 fichero = "bibliotheca.html"

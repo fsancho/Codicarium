@@ -4,27 +4,33 @@
 #   salida   = la página que se publica (la primera, index.html: la portada)
 #   pestana  = el nombre en la barra de pestañas
 #   titulo   = el título en la pestaña del navegador
+#   en       = {pestana = "…", titulo = "…"}: los mismos en otro idioma de la biblioteca (biblioteca.toml, idiomas); sin
+#              ellos, los de arriba pasados por el catálogo del motor (portal/motor/idiomas/<código>.toml)
 
 [[pagina]]
 fichero = "bibliotheca.html"
 salida = "index.html"
 pestana = "Bibliotheca"
 titulo = "Bibliotheca: los códices"
+en = {pestana = "Bibliotheca", titulo = "Bibliotheca: the codices"}
 
 [[pagina]]
 fichero = "index-rerum.html"
 salida = "index-rerum.html"
 pestana = "Index rerum"
 titulo = "Index rerum: los conceptos de los códices"
+en = {pestana = "Index rerum", titulo = "Index rerum: the concepts of the codices"}
 
 [[pagina]]
 fichero = "codicarium.html"
 salida = "codicarium.html"
 pestana = "Codicarium"
 titulo = "Codicarium: hacer un códice"
+en = {pestana = "Codicarium", titulo = "Codicarium: making a codex"}
 
 [[pagina]]
 fichero = "de-codicibus.html"
 salida = "de-codicibus.html"
 pestana = "De codicibus"
 titulo = "De codicibus: qué es un códice"
+en = {pestana = "De codicibus", titulo = "De codicibus: what a codex is"}

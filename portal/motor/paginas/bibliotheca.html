@@ -1,26 +1,29 @@
 <!-- portal/motor/paginas/bibliotheca.html — la pestaña BIBLIOTHECA (la portada): el catálogo de códices. {{descripcion}}
      es la de biblioteca.toml. {{filtros}} son los
-     botones de las áreas y {{catalogo}}, las tarjetas de los códices (las hace generar.jl a partir de sus fichas). -->
+     botones de las áreas (y de los idiomas, si hay códices en varios) y {{catalogo}}, las tarjetas de los códices (las hace generar.jl a partir de sus fichas). -->
 <h2>Bibliotheca</h2>
 <p class="intro">{{descripcion}}</p>
 
 <div class="buscador">
-  <input type="search" id="buscar" placeholder="Buscar por título, autor, tema, curso…" aria-label="Buscar códices">
+  <input type="search" id="buscar" placeholder="{{t:Buscar por título, autor, tema, curso…}}" aria-label="{{t:Buscar códices}}">
   {{filtros}}
 </div>
 
 {{catalogo}}
 
 <script>
-  // el buscador y los filtros por área, juntos: se ven los códices que tienen todas las palabras y el área elegida
+  // el buscador y los filtros por área y por idioma, juntos: se ven los códices que tienen todas las palabras, el área
+  // elegida y el idioma elegido
   (function () {
-    const buscar = document.getElementById('buscar'), botones = [...document.querySelectorAll('.filtros button')];
-    let area = '';
+    const buscar = document.getElementById('buscar'), botones = [...document.querySelectorAll('.filtros button[data-area]')];
+    const idiomas = [...document.querySelectorAll('.filtros button[data-idioma]')];
+    let area = '', idioma = '';
     function filtrar() {
       const palabras = buscar.value.toLowerCase().split(/\s+/).filter(Boolean);
       let vistos = 0;
       document.querySelectorAll('.libro').forEach(l => {
-        const si = palabras.every(p => l.dataset.buscar.includes(p)) && (!area || l.dataset.areas.includes('|' + area + '|'));
+        const si = palabras.every(p => l.dataset.buscar.includes(p)) && (!area || l.dataset.areas.includes('|' + area + '|'))
+                   && (!idioma || l.dataset.idioma === idioma);
         l.hidden = !si; if (si) vistos++;
       });
       const ninguno = document.getElementById('ninguno'); if (ninguno) ninguno.hidden = vistos > 0;
@@ -31,6 +34,11 @@
       filtrar();
     }
     buscar.addEventListener('input', filtrar);
+    idiomas.forEach(b => b.addEventListener('click', () => {
+      idioma = b.dataset.idioma;
+      idiomas.forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+      filtrar();
+    }));
     botones.forEach(b => b.addEventListener('click', () => elegirArea(b.dataset.area)));
     // las etiquetas de cada tarjeta también filtran: su área, como el botón de arriba; una palabra clave, al buscador
     document.querySelectorAll('.libro .area-etq').forEach(b => b.addEventListener('click', () => {

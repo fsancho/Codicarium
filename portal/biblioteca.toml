@@ -5,6 +5,9 @@
 # conceptos_comunes.json.
 
 [biblioteca]
+# los idiomas de la web: el primero, en la raíz (https://codicarium.eu/); los demás, en su carpeta (…/en/), con sus textos
+# abajo ([biblioteca.en]) y sus páginas propias en paginas/<nombre>.<código>.html
+idiomas = ["es", "en"]
 # titulo, web y repositorio: sin ellos, el nombre del sistema y [portal] de sistema.toml (es la biblioteca del sistema)
 descripcion = """Los códices publicados con {{sistema}}: libros abiertos que se leen en el navegador, de principio a fin o
 saltando por su mapa de conceptos, con código que se ejecuta en la propia página, itinerarios y cursos que los recorren,
@@ -13,3 +16,9 @@ cabecera = "cabecera/cabecera.jpg"
 cabecera_tamano = [2624, 400]
 cabecera_alt = "{{sistema}}: una arcada que pasa de un scriptorium medieval, con un monje copiando, a un códice de hoy, con código, fórmulas, un mapa de conceptos y un asistente"
 copiar = ["capturas"]
+
+[biblioteca.en]
+descripcion = """The codices published with {{sistema}}: open books read in the browser, from beginning to end or jumping
+through their concept map, with code that runs in the page itself, paths and courses that go through them, and an
+assistant for questions. Most of them are in Spanish. <a href="de-codicibus.html">What is a codex?</a>"""
+cabecera_alt = "{{sistema}}: an archway that leads from a medieval scriptorium, with a monk copying, to a codex of today, with code, formulas, a concept map and an assistant"

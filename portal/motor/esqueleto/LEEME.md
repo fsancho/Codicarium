@@ -14,6 +14,7 @@ la acción de GitHub de este repositorio se lo trae cada vez, así que sus mejor
 | `biblioteca.toml` | Título, descripción, web, repositorio y cabecera de la biblioteca |
 | `libros.toml` | Los códices de la biblioteca (la dirección de la ficha de cada uno) |
 | `paginas.toml` y `paginas/` | Las pestañas; las que no estén en `paginas/` son las del motor |
+| `idiomas/` (opcional) | Cambios a los textos del motor en otro idioma (`en.toml`…); una web en varios idiomas se pide con `idiomas` en `biblioteca.toml` |
 | `estilo.css` (opcional) | Una hoja de estilo propia, que se carga después de la común |
 | `cabecera/` (opcional) | La imagen de la cabecera (se dice en `biblioteca.toml`) |
 | `conceptos_comunes.json` | Los conceptos que comparten los códices: se deciden en el Scriptorium, página «Conceptos comunes» |
