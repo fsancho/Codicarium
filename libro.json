@@ -12,16 +12,25 @@
  "generado": "2026-12-18",
  "idioma": "es",
  "portal": {
-  "area": [],
-  "palabras": [],
-  "portada": ""
+  "area": [
+   "Tutorial"
+  ],
+  "palabras": [
+   "códices",
+   "markdeep",
+   "Julia",
+   "libros interactivos",
+   "mapas de conceptos",
+   "publicación"
+  ],
+  "portada": "img/portada.jpg"
  },
  "cifras": {
   "capitulos": 16,
   "conceptos": 214,
   "bloques_ejecutables": 43,
   "practicas": 1,
-  "imagenes": 41
+  "imagenes": 43
  },
  "bloques": [
   {

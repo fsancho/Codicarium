@@ -12,6 +12,13 @@
 # [[libro]]
 # ficha = "https://usuario.github.io/mi-libro/libro.json"
 
+# los dos tutoriales (el códice de ejemplo del sistema y su traducción), publicados en este mismo portal por su acción
+[[libro]]
+ficha = "https://codicarium.eu/tutorial/libro.json"
+
+[[libro]]
+ficha = "https://codicarium.eu/en/tutorial/libro.json"
+
 [[libro]]
 ficha = "https://fsancho.github.io/Inteligencia-Artificial/libro.json"
 

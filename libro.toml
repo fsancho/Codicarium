@@ -33,7 +33,7 @@ origenes = []
 # lo que NO se publica, además de lo que nunca se publica (herramientas, notas de trabajo, entorno…): comodines desde la raíz
 # (en el repositorio del sistema: lo que es del repositorio y no del códice de ejemplo —el portal, el Scriptorium,
 # las pruebas, el diseño y sus documentos—; las herramientas que leen las páginas del códice también lo saltan)
-excluir = [".github/*", ".claude/*", ".gitattributes", "portal/*", "biblioteca/*", "pruebas/*", "diseno/*", "README.md", "README.es.md", "CLAUDE.md", "PLAN.md", "scriptorium.bat", "scriptorium.sh"]
+excluir = [".github/*", ".claude/*", ".gitattributes", "portal/*", "biblioteca/*", "pruebas/*", "diseno/*", "README.md", "README.es.md", "CLAUDE.md", "PLAN.md", "scriptorium.bat", "scriptorium.sh", "img/portada_original.png"]
 # el códice entero en PDF y en EPUB, en descargas/, que la portada ofrece: "pdf", "epub" o los dos
 # (herramientas/edicion/edicion.jl; se rehacen al publicar)
 edicion = ["pdf", "epub"]
@@ -63,6 +63,13 @@ lectores = ""
 [anotaciones]
 # anotaciones públicas y de grupo con Hypothesis (hypothes.is): "sí" ofrece a los lectores el botón «💬 Anotaciones»
 hypothesis = "sí"
+
+[portal]
+# la ficha del libro en el portal de libros (libro.json): sus materias (el portal lo pone en el grupo de cada una; una o
+# dos), palabras para buscarlo y una imagen de portada
+area = ["Tutorial"]
+palabras = ["códices", "markdeep", "Julia", "libros interactivos", "mapas de conceptos", "publicación"]
+portada = "img/portada.jpg"
 
 [cita]
 # cómo se cita el códice (CITATION.cff, que escribe «Aplicar la configuración del códice», y «❝ Citar» al pie de las
