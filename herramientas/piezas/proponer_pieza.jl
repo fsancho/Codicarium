@@ -103,9 +103,14 @@ function rellenar(plantilla; pares...)
     return t
 end
 
-"La guía de las piezas para el modelo: md/piezas/GUIA.md sin lo que no le sirve (cómo comprobarla, más allá)."
+"""
+La guía de las piezas para el modelo: md/piezas/GUIA.md sin lo que no le sirve (cómo comprobarla, más allá). En un
+códice en otro idioma, su versión en ese idioma si la hay (GUIA.en.md, con la misma numeración de secciones).
+"""
 function guia(raiz)
     f = joinpath(raiz, "md", "piezas", "GUIA.md")
+    otra = joinpath(raiz, "md", "piezas", "GUIA." * Idioma.idioma_del_libro(raiz) * ".md")
+    isfile(otra) && (f = otra)
     isfile(f) || error(ta("Falta md/piezas/GUIA.md: pon el sistema al día."))
     trozos = split(replace(read(f, String), "\r\n" => "\n"), r"\n(?=## )")
     return strip(join(filter(t -> !occursin(r"^## (6|8)\.", t), trozos), "\n"))

@@ -273,12 +273,20 @@ hoy la del tutorial español). La documentación, en los dos idiomas: `README.md
       no coinciden), con los nombres en inglés que da el panel (comprobados en sus catálogos) y los alias en inglés de lo
       que escribe el autor. Viaja con el sistema (`herramientas/*`); el `CLAUDE.md` del esqueleto inglés la importa, y el
       LEEME inglés la nombra. La regla de cambiar las dos a la vez, en CONVENCIONES y en el CLAUDE.md del repositorio.
-- [ ] **3.3 El códice del tutorial inglés**: crearlo (`nuevo_libro.jl --idioma en`), con el mismo índice, el mismo
+- [x] **3.3 El códice del tutorial inglés** (18-12-2026): crearlo (`nuevo_libro.jl --idioma en`), con el mismo índice, el mismo
       código y los mismos cursos que el español; los capítulos, traducidos (primero los de la demostración de JuliaCon:
       la Parte I y «El código ejecutable», §5); las capturas del panel y del Scriptorium, rehechas con el autor en inglés
       (`capturas.jl` con `CODICE_IDIOMA_AUTOR=en`); su mapa de conceptos y sus resúmenes, propuestos en inglés.
+      Hecho: `HowACodexIsMade`, con los 16 capítulos, sus capturas (`herramientas/libro/capturas/` del códice) y el mapa
+      TRADUCIDO del español (sus 214 conceptos y 343 requisitos, en las secciones inglesas emparejadas por orden; el
+      registro de propuestas, importado; el pegamento del itinerario, traducido). Resúmenes no hay en ninguno de los dos.
+      Desde el 18-12-2026 está en la lista de códices a los que se propaga el sistema.
 - [ ] **3.4 Publicarlo**: su repositorio en GitHub, su web en codicarium.eu/en/tutorial/ (la acción del portal) y su
       ficha en el portal.
-- [ ] **3.5 Lo demás que lee un autor**: `herramientas/README.md` (las órdenes de cada herramienta, ~7.300 palabras),
+- [x] **3.5 Lo demás que lee un autor** (18-12-2026): `herramientas/README.md` (las órdenes de cada herramienta, ~7.300 palabras),
       la guía de las piezas (`md/piezas/GUIA.md`, que también lee un modelo: en un códice inglés, la inglesa) y las
-      skills `codice-*`.
+      skills `codice-*`. Hecho, como VERSIONES INGLESAS al lado de las españolas (la española manda): `herramientas/README.en.md`;
+      `md/piezas/GUIA.en.md`, con la sintaxis inglesa que admite `md/piezas.js` (`:::widget function`…), que
+      `proponer_pieza.jl` le da al modelo en un códice inglés (`GUIA.<idioma>.md` si existe); y `SKILL.en.md` en la
+      carpeta de cada skill `codice-*`, cuyo `SKILL.md` lleva la descripción en los dos idiomas y remite a ella en un códice
+      inglés. Las convenciones (las dos) lo dicen. Al cambiar una, la otra en el mismo cambio.

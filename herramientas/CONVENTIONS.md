@@ -134,7 +134,7 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   or a tab, and in a slide, without a server. A codex's OWN widget: `libroPiezas.crear(name, {parametros, formulas,
   dibujar, leyenda, tabla})` (the table, optional, beside the plot; in the legend and the table, TeX formulas between
   `$…$`; or, with the full API, `libroPiezas.registrar`) in a script of its own (`md/libro/piezas/`, in
-  `[web] scripts`); how, in `md/piezas/GUIA.md` (in Spanish; and `md/piezas/plantilla.js`, to copy it). The library:
+  `[web] scripts`); how, in `md/piezas/GUIA.en.md` (the English version of `GUIA.md`; and `md/piezas/plantilla.js`, to copy it). The library:
   `md/piezas.js`. A widget can be PROPOSED by a model (task «Propose an interactive widget», `piezas/proponer_pieza.jl`:
   you say what the reader has to see and from what); it is checked by itself in Chrome and reviewed, live, in the
   tray. After adding or changing widgets, task «Check the interactive widgets».
@@ -315,7 +315,7 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   the codex) and, if it generates something, its piece in `piezas.json` (or `piezas_libro.json`). Tasks are a closed
   list of validated data: the panel does not run free commands. A tool SPECIFIC to a codex (that only makes sense for
   it) goes in `herramientas/libro/`, which `sistema.toml` excludes: it is not propagated to other codices.
-- The commands of each tool: `herramientas/README.md` (in Spanish).
+- The commands of each tool: `herramientas/README.en.md` (the English version of `herramientas/README.md`).
 - **The system's tools are written in JULIA** (Python is not needed): each one is a `.jl` in
   `herramientas/<folder>/`, a MODULE that uses the common base `herramientas/comun/Comun.jl` (codex configuration,
   ordered JSON, text with its line ending, wildcards…), and is run in the SYSTEM's environment, not the codex's:
@@ -361,7 +361,8 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
 - **The system's skills** (in `.claude/skills/codice-*`, which travel with the system and are kept up to date with
   it): `codice-presentaciones` (prepare or review the presentation of a chapter) and `codice-figuras-y-piezas` (choose
   and write an interactive widget, a JavaScript canvas, a Julia figure or an embedded page). They are used by
-  themselves when the task is theirs. A codex's OWN skill, with another name (without `codice-`).
+  themselves when the task is theirs; in a codex in English, their English version is followed, the `SKILL.en.md` in
+  their folder (their `SKILL.md` says so). A codex's OWN skill, with another name (without `codice-`).
 - Commit and push only when the author asks.
 - Before deleting or overwriting something, look at it; what is retired goes to an `_antiguos/` folder.
 - Long processes against a language model (summaries, questions, concepts…) are proof against interruptions: if they

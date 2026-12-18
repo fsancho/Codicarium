@@ -125,7 +125,7 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
   diapositiva, sin servidor. Una pieza PROPIA de un códice: `libroPiezas.crear(nombre, {parametros, formulas,
   dibujar, leyenda, tabla})` (la tabla, opcional, al lado de la gráfica; en la leyenda y la tabla, fórmulas TeX entre
   `$…$`; o, con la API completa, `libroPiezas.registrar`) en un script suyo (`md/libro/piezas/`, en
-  `[web] scripts`); cómo, en `md/piezas/GUIA.md` (y `md/piezas/plantilla.js`, para copiarla). La librería: `md/piezas.js`.
+  `[web] scripts`); cómo, en `md/piezas/GUIA.md` (en inglés, `GUIA.en.md`; y `md/piezas/plantilla.js`, para copiarla). La librería: `md/piezas.js`.
   Una pieza la puede PROPONER un modelo (tarea «Proponer una pieza interactiva», `piezas/proponer_pieza.jl`: se dice qué
   tiene que ver el lector y a partir de qué); se comprueba sola en Chrome y se revisa, viva, en la bandeja. Tras poner o
   cambiar piezas, tarea «Comprobar las piezas interactivas».
@@ -304,7 +304,7 @@ cambian sus rutas en todo el códice. La primera parte
   es propia del códice) y, si genera algo, su pieza en `piezas.json` (o `piezas_libro.json`). Las tareas son una lista
   cerrada de datos validados: el panel no ejecuta órdenes libres. Una herramienta PROPIA de un códice (que solo tiene
   sentido para él) va en `herramientas/libro/`, que `sistema.toml` excluye: no se propaga a otros códices.
-- Las órdenes de cada herramienta: `herramientas/README.md`.
+- Las órdenes de cada herramienta: `herramientas/README.md` (en inglés, `herramientas/README.en.md`).
 - **Las herramientas del sistema están escritas en JULIA** (no hace falta Python): cada una es un `.jl` en
   `herramientas/<carpeta>/`, un MÓDULO que usa la base común `herramientas/comun/Comun.jl` (configuración del códice,
   JSON con orden, texto con su fin de línea, comodines…), y se ejecuta en el entorno del SISTEMA, no en el del códice:
@@ -350,7 +350,8 @@ cambian sus rutas en todo el códice. La primera parte
 - **Skills del sistema** (en `.claude/skills/codice-*`, que viajan con el sistema y se ponen al día con él):
   `codice-presentaciones` (preparar o revisar la presentación de un capítulo) y `codice-figuras-y-piezas` (elegir y
   escribir una pieza interactiva, un lienzo de JavaScript, una figura de Julia o una página incrustada). Se usan solas
-  cuando la tarea es de lo suyo. Una skill PROPIA de un códice, con otro nombre (sin `codice-`).
+  cuando la tarea es de lo suyo; en un códice en inglés se sigue su versión inglesa, el `SKILL.en.md` de su carpeta (lo
+  dice su `SKILL.md`). Una skill PROPIA de un códice, con otro nombre (sin `codice-`).
 - Commit y push solo cuando el autor lo pida.
 - Antes de borrar o sobrescribir algo, mirarlo; lo retirado va a una carpeta `_antiguos/`.
 - Los procesos largos contra un modelo de lenguaje (resúmenes, preguntas, conceptos…) son a prueba de cortes: si se
