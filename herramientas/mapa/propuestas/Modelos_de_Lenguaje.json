@@ -29,18 +29,85 @@
    "apariciones": []
   },
   "lo_que_propone": {
-   "titulo": "Lo que propone",
-   "huella": "0584e2923a03",
-   "estado": "aceptada",
-   "fecha": "2026-12-14 22:32",
-   "modelo": "importado (mapa ya existente)",
+   "apariciones": [
+    {
+     "id": "ejecutar_el_codigo.ejercicio_autocorregible",
+     "revisado": true,
+     "rol": "usa"
+    },
+    {
+     "id": "mapa_de_conceptos.concepto",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [
+    {
+     "alias": [
+      "Proponer ejercicios que se corrigen solos",
+      "ejercicios propuestos"
+     ],
+     "avisos": [],
+     "codigo": [],
+     "descripcion": "Uno o dos ejercicios que se corrigen solos por sección (enunciado, código de partida, pruebas y solución), propuestos por un modelo y comprobados ejecutándolos: la solución tiene que pasar sus pruebas en una página provisional, tras los bloques anteriores del capítulo.",
+     "id": "modelos_de_lenguaje.ejercicios_propuestos",
+     "nombre": "Ejercicios propuestos por un modelo",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "ejecutar_el_codigo.ejercicio_autocorregible",
+       "por_que": "es lo que propone el modelo: un ejercicio con sus pruebas y su solución"
+      },
+      {
+       "fuerza": "necesario",
+       "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
+       "por_que": "como todo lo que propone un modelo, espera la revisión del autor antes de entrar en el capítulo"
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    },
+    {
+     "alias": [
+      "revisión crítica"
+     ],
+     "avisos": [],
+     "codigo": [],
+     "descripcion": "Un modelo lee cada sección como un colega exigente y señala lo que conviene arreglar (lo que no entendería un lector que empieza, dependencias hacia delante, errores, notación incoherente, resultados guardados que no casan, afirmaciones sin fuente), cada observación con el trozo literal del texto; no cambia nada.",
+     "id": "modelos_de_lenguaje.revision_critica",
+     "nombre": "Revisión crítica de un capítulo",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
+       "por_que": "sus observaciones esperan al autor, como todo lo que propone un modelo"
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "escribir_un_capitulo.dependencias_hacia_delante",
+       "por_que": "una de sus lentes busca las dependencias hacia delante"
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "mapa_de_conceptos.concepto",
+       "por_que": "sabe qué explica el códice más adelante por los conceptos del mapa"
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    }
+   ],
    "definidos": [
     "modelos_de_lenguaje.comprobacion_de_las_preguntas",
     "modelos_de_lenguaje.modo_autor",
     "modelos_de_lenguaje.usos_de_funciones_y_conceptos"
    ],
-   "conceptos": [],
-   "apariciones": []
+   "estado": "aceptada",
+   "fecha": "2026-12-19 10:12",
+   "huella": "ec6d0b8df7b8",
+   "modelo": "claude-opus-5-5",
+   "titulo": "Lo que propone",
+   "ya_no_estan": []
   },
   "lo_que_propone/c%C3%B3mo_trabajan": {
    "titulo": "Cómo trabajan",

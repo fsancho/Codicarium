@@ -713,6 +713,142 @@
    "poner_al_dia": false
   },
   {
+   "id": "proponer_ejercicios",
+   "seccion": "Páginas",
+   "titulo": "Proponer ejercicios que se corrigen solos (LLM)",
+   "cuando": "Un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) propone uno o dos ejercicios para cada sección del capítulo: su enunciado, el código de partida, sus pruebas y su solución. Se comprueban solos ejecutándolos, como los del autor: la solución tiene que pasar sus pruebas en la página, tras los bloques anteriores del capítulo (Julia, con el servidor; Python, con uv; JavaScript, con Node); si no las pasa, se le pide una vez que lo corrija. Se revisan en «Revisar», donde se aceptan (tal cual o retocados) y van al final de su sección, o se quitan. Por defecto, las secciones que aún no tienen propuesta, en el lenguaje principal del códice. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "medio minuto por sección, y un minuto o dos para comprobarlos",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (su carpeta en Temas/, o su id en el mapa)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Solo las secciones cuyo título contiene… (vacío = todas)"
+    },
+    {
+     "nombre": "lenguaje",
+     "tipo": "texto",
+     "etiqueta": "Lenguaje (julia, python o javascript; vacío = el principal)"
+    },
+    {
+     "nombre": "desfasadas",
+     "tipo": "casilla",
+     "etiqueta": "rehacer los de las secciones que han cambiado"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/ejercicios/proponer_ejercicios.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_\\-]+$",
+     "error": "capítulo no válido (su carpeta, p. ej. Mi_Capitulo)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[^\n\r]{1,150}$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "lenguaje",
+     "forma": "opcion",
+     "prefijo": "--lenguaje=",
+     "patron": "^(julia|python|javascript|Julia|Python|JavaScript|JS|js)$",
+     "error": "lenguaje no válido (julia, python o javascript)"
+    },
+    {
+     "param": "desfasadas",
+     "forma": "bandera",
+     "valor": "--desfasadas"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
+   "id": "revision_critica",
+   "seccion": "Páginas",
+   "titulo": "Revisión crítica de un capítulo (LLM)",
+   "cuando": "Un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) lee cada sección del capítulo como un colega exigente y señala lo que conviene arreglar: lo que no entendería un lector que empieza, lo que usa algo que el códice explica más adelante (con el mapa de conceptos), errores e imprecisiones, notación incoherente, lo que el texto dice de un bloque y no casa con su resultado guardado y las afirmaciones que piden una fuente. No cambia nada: cada observación, con el trozo literal del texto donde está, espera en «Revisar», donde la arreglas en el texto y la marcas como atendida, o la quitas. Por defecto, las secciones que aún no se han revisado. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "medio minuto por sección",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (su carpeta en Temas/, o su id en el mapa)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Solo las secciones cuyo título contiene… (vacío = todas)"
+    },
+    {
+     "nombre": "desfasadas",
+     "tipo": "casilla",
+     "etiqueta": "volver a revisar las secciones que han cambiado"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/revision/revision_critica.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_\\-]+$",
+     "error": "capítulo no válido (su carpeta, p. ej. Mi_Capitulo)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[^\n\r]{1,150}$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "desfasadas",
+     "forma": "bandera",
+     "valor": "--desfasadas"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
    "id": "escribir_indice",
    "seccion": "Cursos y libro",
    "titulo": "Escribir el índice en la portada",

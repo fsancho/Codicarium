@@ -439,3 +439,122 @@ TEXT OF THE SECTION (so that the widget uses its notation and its examples):
 "proponer_pieza.sin_linea" = """the line “:::pieza name parameters…” is missing"""
 "proponer_pieza.desconocida" = """the widget “{nombre}” does not exist: use one from the guide or write its code with libroPiezas.crear('{nombre}', …)"""
 "proponer_pieza.reintento" = """When checking your answer (and the widget, in the browser): {problemas}. Fix it and repeat the COMPLETE answer (the line and, if it is your own widget, all its code), in the same format."""
+
+# ── herramientas/ejercicios/proponer_ejercicios.jl: self-checking exercises for each section of a chapter ──
+"proponer_ejercicios" = """
+You propose EXERCISES for one section of a university textbook (a “codex”). They are SELF-CHECKING exercises: the
+reader writes their code in the page, presses “Check” and some tests, which the reader does not see, tell them whether it
+is right.
+
+Write 1 or 2 exercises (one, if the section gives little to practise) in {lenguaje}, that practise what THIS section
+explains with what the reader already has: what is in the section and in the earlier blocks of the chapter; nothing from
+later chapters. Few and good: they should make the reader understand the idea, not copy a line of the text.
+
+Each exercise, with exactly this form (nothing before or after, and no ``` around the whole):
+
+!!!{bloque}:# A short title
+    The statement, indented with four spaces: what has to be completed, what it receives and what it returns, with an
+    example if it helps. Formulas between $…$, as in the text.
+
+    ```{valla} live {ejercicio}
+    the starting code: the signature and a body that does not solve it yet (with a “your code” comment)
+    ```
+
+    ```{valla} {pruebas}
+    one test per line   # with its name in a comment at the end
+    ```
+
+    ```{valla} {solucion}
+    a correct and clear solution, in the style of the book
+    ```
+
+The rules:
+- Each line of the tests is an expression that must give true. COMPARISONS are better (`f(3) == 14`; in JavaScript,
+  `===`; with decimals, `≈` in Julia or `abs(a - b) < 1e-9`): when they fail, they say what came out and what was
+  expected. From 3 to 6 tests per exercise, that really check (normal cases and some edge case), fast and without
+  randomness (or with a seed).
+- The solution MUST PASS its tests: they will be run to check it, in the page, after the earlier blocks of the chapter.
+- What the page already defines (functions, data, loaded libraries) can be used, without loading it again (a JavaScript
+  library loaded twice gives an error). Anything new, with a name that does not clash with what is already there,
+  expressive and in the language of the text.
+- No files, no network, no keyboard input; no figures.
+- No label after the “#” of the title (exercises are numbered automatically).
+- If the section teaches nothing that can be practised by programming (an introduction, a section of context or of
+  history), answer only NONE.
+"""
+"proponer_ejercicios.rotulos" = """
+BOOK: “{libro}”. CHAPTER: “{capitulo}”. SECTION: “{seccion}”. LANGUAGE: {lenguaje}.
+
+CODE OF THE EARLIER BLOCKS OF THE CHAPTER IN {lenguaje} (already run when the exercise comes):
+<<<
+{codigo}
+>>>
+
+TEXT OF THE SECTION:
+<<<
+{texto}
+>>>
+"""
+"proponer_ejercicios.sin_codigo" = """(none)"""
+# (the problems that go back to the model in the retries)
+"proponer_ejercicios.ninguno" = """there is no exercise (each one starts with “!!!exercise:# Title”, without indentation)"""
+"proponer_ejercicios.muchos" = """they are too many: 1 or 2"""
+"proponer_ejercicios.otros" = """there is a “!!!” block that is not an exercise: remove it"""
+"proponer_ejercicios.etiqueta" = """the label #{etiqueta} is already in the chapter: remove it"""
+"proponer_ejercicios.no_ejercicio" = """there is a “live” block that is not an exercise: remove it"""
+"proponer_ejercicios.sin_bloque" = """an exercise does not have its “live exercise” block"""
+"proponer_ejercicios.lenguaje" = """an exercise is in {otro}: they must be in {lenguaje}"""
+"proponer_ejercicios.sin_pruebas" = """an exercise does not have its tests (the tests block, right after it)"""
+"proponer_ejercicios.sin_solucion" = """an exercise does not have its solution (the solution block, after the tests)"""
+"proponer_ejercicios.cita" = """the citation @{clave} is not in the section: do not invent citations"""
+"proponer_ejercicios.reintento" = """There are problems: {problemas}. Repeat the COMPLETE exercises, corrected, in the same form."""
+"proponer_ejercicios.no_pasa" = """When run, the solution does NOT pass its tests: {problemas}. Fix the solution or the tests (whichever is wrong) and repeat the COMPLETE exercises, in the same form."""
+
+# ── herramientas/revision/revision_critica.jl: the critical review of a chapter, section by section ──
+"revision_critica" = """
+You are a demanding and helpful REVIEWER of a university textbook (a “codex”). You read ONE section and point out what
+should be fixed before publishing it, as a good colleague would. You do not rewrite it: you point out concrete problems.
+
+Look at it through these lenses (the word in brackets is the one that goes in "lente"):
+- (lector) A reader who is starting out: a term used without explanation, a jump in the reasoning, an ambiguous
+  sentence, an example missing where one is needed.
+- (adelante) A forward dependency: the section uses as known an idea that the book explains LATER (I give you the
+  list). An explicit preview (“we will see it in…”) is not a problem.
+- (error) A mistake or an imprecision: a false statement, a wrong formula or calculation, an incomplete definition.
+- (coherencia) The notation or the names change within the section or do not match the concepts the book has already
+  explained (I give you their names), or the text says the code does something it does not do.
+- (resultados) What the text says about the result of a block does not match its saved result (I give them to you).
+- (cita) A statement that needs a source (a figure, a historical fact, a result that is not proved) and does not have
+  one. NEVER propose a specific reference: only say that it is missing.
+
+Answer ONLY with a JSON object, with nothing before or after:
+{"observaciones": [{"lente": "…", "cita": "…", "problema": "…", "sugerencia": "…"}]}
+
+- "cita": a LITERAL and short piece of the section (from 3 to 25 words), copied exactly, where the problem is. It will
+  be checked that it is in the text: if it is not, the observation is discarded.
+- "problema": what is wrong, concretely, in one or two sentences.
+- "sugerencia": how to fix it, in one or two sentences (it can be the corrected text).
+- From 0 to 6 observations, the most important first. If the section is fine: {"observaciones": []}. Better none than
+  a filler one. No matters of taste or style, nor of the book's format (the “!!!” blocks, the “~~~~” fences,
+  “[[#label]]”, “^[note]”, “{advanced}” belong to the system and are fine).
+- In the language of the text.
+"""
+"revision_critica.rotulos" = """
+BOOK: “{libro}”. CHAPTER: “{capitulo}”. SECTION: “{seccion}”.
+
+CONCEPTS THAT THE BOOK EXPLAINS LATER (for the lens “adelante”):
+{despues}
+
+CONCEPTS THAT THE BOOK HAS ALREADY EXPLAINED (for the lens “coherencia”):
+{antes}
+
+SAVED RESULTS OF THE BLOCKS OF THE SECTION (for the lens “resultados”):
+{resultados}
+
+TEXT OF THE SECTION:
+<<<
+{texto}
+>>>
+"""
+"revision_critica.ninguno" = """(none)"""
+"revision_critica.reintento" = """Your answer is not valid: it must be ONLY the JSON object {"observaciones": […]}. Repeat it."""

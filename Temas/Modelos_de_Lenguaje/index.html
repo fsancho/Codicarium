@@ -43,6 +43,8 @@ En `libro.toml`, la sección `[modelos]` puede elegir un modelo distinto para ca
 | Resúmenes de los conceptos | los recuadros «Antes de seguir» de los itinerarios | Itinerarios |
 | Textos de enlace | la introducción, las transiciones y el cierre del curso de un itinerario | Itinerarios |
 | Diapositivas de un capítulo | su presentación: puntos breves, los bloques del capítulo traídos (no copiados) y las notas del ponente | Revisiones · Diapositivas propuestas (y van a `presentacion.html`) |
+| Ejercicios que se corrigen solos | uno o dos por sección: enunciado, código de partida, pruebas y solución | Revisiones · Ejercicios propuestos (y van al final de su sección) |
+| Revisión crítica de un capítulo | lo que conviene arreglar en el texto, con el trozo donde está (no cambia nada) | Revisiones · Revisión crítica |
 | Usos de funciones y conceptos | que el asistente encuentre «el camino más corto en un laberinto» aunque el códice diga «A*» | (no se publica: va al índice del asistente) |
 
 Cómo se hacen los conceptos y los itinerarios lo contó [Mapa de conceptos e itinerarios](../Mapa_de_Conceptos/index.html). Las **preguntas de autoevaluación** salen del texto de cada sección (dos o tres: de opciones, numéricas y «¿qué devuelve este código?») y se COMPRUEBAN antes de que las vea el autor:
@@ -51,6 +53,10 @@ Cómo se hacen los conceptos y los itinerarios lo contó [Mapa de conceptos e it
 * las de opciones las responde OTRO modelo sin ver la solución; si elige otra, o ve dos defendibles, quedan como dudosas.
 
 En la página del capítulo, con `?autor` en la dirección (**modo autor**), se ven todas, con su estado; sin él, solo las revisadas.
+
+Los **ejercicios** también se comprueban EJECUTÁNDOLOS, como los del autor (lo contó [Ejercicios que se corrigen solos](../Codigo_Ejecutable/index.html#ejercicios_que_se_corrigen_solos)): en una página provisional, con el capítulo hasta el final de su sección y el ejercicio detrás, la solución tiene que pasar sus pruebas; si no, el modelo tiene una oportunidad de corregirla, y si sigue mal, llega a Revisiones con lo que ha fallado.
+
+La **revisión crítica** no propone texto: señala. El modelo lee cada sección como un colega exigente, con varias lentes: lo que no entendería un lector que empieza, lo que usa algo que el códice explica más adelante (lo sabe por el mapa de conceptos), errores e imprecisiones, notación incoherente, lo que el texto dice de un bloque y no casa con su resultado guardado, y lo que pide una fuente. Cada observación lleva el trozo LITERAL del texto donde está; si ese trozo no está en la sección, se descarta.
 
 ### Cómo trabajan
 
@@ -72,6 +78,8 @@ La página **Revisiones** del panel junta en una cola todo lo que espera al auto
     1. En los conceptos, sobre todo los requisitos. 
     2. En las preguntas, que la respuesta correcta lo sea de verdad y que las incorrectas sean errores verosímiles.
     3. En los resúmenes y los textos de enlace, que no digan nada que no diga el códice.
+    4. En los ejercicios, que practiquen la idea de la sección y que sus pruebas la comprueben de verdad (que pasen no basta).
+    5. En las observaciones de la revisión crítica, si tienen razón: se arreglan en el texto («Arreglarlo en «Escribir» →») y se marcan como atendidas, o se quitan.
 
 ## El asistente del lector
 

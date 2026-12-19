@@ -225,7 +225,10 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
   de cada ejercicio pasa sus pruebas (y avisa si no): las de Julia, con el servidor; las de Python, con su núcleo (si
   hay uv); las de JavaScript, con Node (sin lo que solo hay en el navegador: el lienzo, `julia(…)`…). Las pruebas y la
   solución están en el fuente de la página: no sirven para un examen. Detalles: `Julia/Servidor/src/ejercicios.jl` y
-  `md/ejercicios.js`.
+  `md/ejercicios.js`. Los ejercicios de una sección los puede PROPONER un modelo (tarea «Proponer ejercicios que se
+  corrigen solos», `ejercicios/proponer_ejercicios.jl`): se comprueban solos ejecutándolos igual (la solución tiene
+  que pasar sus pruebas, tras los bloques anteriores del capítulo) y se revisan en la bandeja; al aceptarlos, van al
+  final de su sección.
 - Los bloques con un modelo de lenguaje usan `ModeloGrabado("<nombre>")` (graba y reproduce; cualquier cambio en el
   texto de un prompt obliga a regrabar con `CODICE_LLM_GRABAR=1`).
 
@@ -315,7 +318,11 @@ cambian sus rutas en todo el códice. La primera parte
   piezas (lo que escribe el autor, lo que se deriva solo, lo que propone un modelo de lenguaje, lo que se publica), con
   el estado de cada una y «⟳ Poner al día» (rehace lo desfasado en orden; lo que usa un modelo, solo si se marca; sin abrir el panel, lo mismo con
   `julia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl [--ver] [--llm]`).
-  **Revisar**: todo lo que espera al autor (nada de lo que propone un modelo se publica sin revisar). **Publicar**:
+  **Revisar**: todo lo que espera al autor (nada de lo que propone un modelo se publica sin revisar; también las
+  observaciones de la REVISIÓN CRÍTICA de un capítulo, tarea «Revisión crítica de un capítulo»,
+  `revision/revision_critica.jl`: un modelo señala, sección a sección y con el trozo literal del texto, lo que no
+  entendería un lector que empieza, las dependencias hacia delante, errores, notación incoherente, lo que no casa con
+  los resultados guardados y lo que pide una fuente; no cambia nada: se arregla en el texto). **Publicar**:
   lista previa, guardar en el repositorio (commit + push, con aviso de secretos) y preparar `publicar/`.
 - Qué rehacer tras cada cambio (el panel lo dice; esto es la regla): texto de un capítulo → secciones y anclas
   (tarea «Actualizar el mapa»), y lo que depende de ellas; bloques ejecutables o librerías → sus salidas; librerías →

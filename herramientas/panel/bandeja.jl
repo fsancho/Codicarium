@@ -14,7 +14,8 @@ Cada elemento: {tipo, clave, titulo, subtitulo, motivo, estado, contenido, edita
 tipos_bandeja() = Dict("concepto" => ta("Conceptos propuestos"), "pregunta" => ta("Preguntas de autoevaluación"), "resumen" => ta("Resúmenes de conceptos"),
                        "pegamento" => ta("Textos de enlace"), "referencia" => ta("Referencias"), "imagen" => ta("Imágenes"),
                        "traduccion" => ta("Traducciones propuestas"), "diapositivas" => ta("Diapositivas propuestas"),
-                       "pieza" => ta("Piezas propuestas"))
+                       "pieza" => ta("Piezas propuestas"), "ejercicio" => ta("Ejercicios propuestos"),
+                       "observacion" => ta("Revisión crítica"))
 
 # (el nombre de un conjunto de textos y la clave de una traducción propuesta en la bandeja: conjunto|código|texto)
 nombre_conjunto(c) = c == "lector" ? ta("lo que ve el lector") : c == "autor" ? ta("el panel y las herramientas") : ta("el Scriptorium")
@@ -128,6 +129,35 @@ function datos_bandeja()
             "editar" => enlace, "editar_rotulo" => ta("Ver el capítulo →"),
             "boton" => ta("✓ Aceptar (al capítulo)"), "quitable" => true))
     end
+    # Ejercicios que ha propuesto un modelo (herramientas/ejercicios/proponer_ejercicios.jl), ya comprobados (que la
+    # solución pasa sus pruebas): se aceptan tal cual o retocados en la tarjeta y van al final de su sección
+    for x in (try ProponerEjercicios.pendientes(RAIZ) catch; [] end)
+        enlace = "/libro/Temas/" * x.carpeta * "/index.html" * (isempty(x.ancla) ? "" : "#" * x.ancla)
+        push!(elementos, Dict("tipo" => "ejercicio", "clave" => x.carpeta * "|" * x.clave, "titulo" => x.titulo,
+            "subtitulo" => x.capitulo * " · " * x.lenguaje,
+            "estado" => (x.comprobacion == "falla" || !isempty(x.avisos)) ? "error" : x.desfasada ? "desfasada" : "revisar",
+            "motivo" => x.desfasada ? ta("su sección ha cambiado desde que se propusieron") :
+                        x.comprobacion == "pasa" ? ta("propuestos por {modelo}; la solución pasa sus pruebas"; modelo = x.modelo) :
+                        x.comprobacion == "falla" ? ta("propuestos por {modelo}; la solución NO pasa sus pruebas"; modelo = x.modelo) :
+                        ta("propuestos por {modelo}; sin comprobar"; modelo = x.modelo),
+            "contenido" => Dict("texto" => x.texto, "avisos" => x.avisos, "comprobacion" => x.comprobacion, "enlace" => enlace),
+            "editar" => enlace, "editar_rotulo" => ta("Ver la sección →"),
+            "boton" => ta("✓ Aceptar (a su sección)"), "quitable" => true))
+    end
+    # Observaciones de la revisión crítica (herramientas/revision/revision_critica.jl): se arreglan en el texto (con
+    # «Escribir») y se marcan como atendidas, o se descartan
+    for x in (try RevisionCritica.pendientes(RAIZ) catch; [] end)
+        enlace = "/libro/Temas/" * x.carpeta * "/index.html" * (isempty(x.ancla) ? "" : "#" * x.ancla)
+        push!(elementos, Dict("tipo" => "observacion", "clave" => join([x.carpeta, x.clave, x.id], "|"),
+            "titulo" => x.problema, "subtitulo" => x.capitulo * " › " * x.titulo,
+            "estado" => x.desfasada ? "desfasada" : "revisar",
+            "motivo" => !x.sigue ? ta("el texto citado ya no está en la sección: quizá ya está atendida") :
+                        x.desfasada ? ta("su sección ha cambiado desde la revisión") : RevisionCritica.nombre_lente(x.lente),
+            "contenido" => Dict("lente" => RevisionCritica.nombre_lente(x.lente), "cita" => x.cita, "problema" => x.problema,
+                                "sugerencia" => x.sugerencia, "enlace" => enlace, "modelo" => x.modelo, "sigue" => x.sigue),
+            "editar" => "/escribir?capitulo=" * HTTP.escapeuri(x.carpeta), "editar_rotulo" => ta("Arreglarlo en «Escribir» →"),
+            "boton" => ta("✓ Atendida"), "quitable" => true))
+    end
     tipos = tipos_bandeja()
     cuentas = Dict(t => count(x -> x["tipo"] == t, elementos) for t in keys(tipos))
     return Dict("elementos" => elementos, "cuentas" => cuentas, "tipos" => tipos)
@@ -137,7 +167,7 @@ end
 function marcar_bandeja(orden)
     tipo, clave, accion = String(orden["tipo"]), String(orden["clave"]), String(get(orden, "accion", "revisado"))
     accion in ("revisado", "quitar") || error(ta("acción no válida"))
-    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion", "diapositivas", "pieza")) && error(ta("eso no se puede quitar desde la bandeja"))
+    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion", "diapositivas", "pieza", "ejercicio", "observacion")) && error(ta("eso no se puede quitar desde la bandeja"))
     if tipo == "concepto"
         carpeta, ancla, cual, id = split(clave, '|'; limit = 4)
         return editar_conceptos(Dict("accion" => accion == "quitar" ? "quitar" : "aceptar",
@@ -167,6 +197,13 @@ function marcar_bandeja(orden)
                                     ProponerDiapositivas.aceptar!(RAIZ, carpeta, cual, get(orden, "valor", nothing))
     elseif tipo == "pieza"                            # (con «valor», la línea y el código retocados en la tarjeta)
         return accion == "quitar" ? ProponerPieza.quitar!(RAIZ, clave) : ProponerPieza.aceptar!(RAIZ, clave, get(orden, "valor", nothing))
+    elseif tipo == "ejercicio"                        # (con «valor», los ejercicios retocados en la tarjeta)
+        carpeta, cual = split(clave, '|'; limit = 2)
+        return accion == "quitar" ? ProponerEjercicios.quitar!(RAIZ, carpeta, cual) :
+                                    ProponerEjercicios.aceptar!(RAIZ, carpeta, cual, get(orden, "valor", nothing))
+    elseif tipo == "observacion"                      # (atendida o descartada: se arregla en el texto, no aquí)
+        carpeta, cual, id = split(clave, '|'; limit = 3)
+        return RevisionCritica.marcar!(RAIZ, carpeta, cual, id, accion == "quitar" ? "descartada" : "atendida")
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
@@ -196,6 +233,10 @@ function desmarcar_bandeja(tipo, clave, accion = "revisado")
         return ProponerDiapositivas.deshacer!(RAIZ, split(clave, '|'; limit = 2)...)
     elseif tipo == "pieza"
         return ProponerPieza.deshacer!(RAIZ, clave)
+    elseif tipo == "ejercicio"
+        return ProponerEjercicios.deshacer!(RAIZ, split(clave, '|'; limit = 2)...)
+    elseif tipo == "observacion"
+        return RevisionCritica.marcar!(RAIZ, split(clave, '|'; limit = 3)..., nothing)
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end

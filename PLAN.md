@@ -1073,3 +1073,27 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          errores frecuentes; comprobar.mjs, el número de filas, las fórmulas con error o sin dibujar y la tabla en la huella
          de cada deslizador. Probado en pantalla ancha, en el móvil, arrastrando deprisa y con LLAMUS: «la suma de los n
          primeros impares es n²» → una pieza propia con el cuadrado en capas, la tabla y la fórmula, a la primera.
+- [x] 10.13 **El asistente del AUTOR** (propuesta del 19-12-2026, a raíz de «ayudas con el asistente al autor de códices»;
+      el autor eligió las dos primeras de cinco ideas): que un modelo ayude a escribir, sin publicar nada sin revisar.
+      a) EJERCICIOS PROPUESTOS que se comprueban solos. HECHO (19-12-2026): herramientas/ejercicios/proponer_ejercicios.jl
+         (tarea «Proponer ejercicios que se corrigen solos (LLM)»; cuaderno --pedir/--respuestas). Por sección, 1 o 2
+         ejercicios (o NINGUNO) en el lenguaje pedido, con el código de los bloques anteriores del capítulo. La prueba de
+         verdad: una página provisional (el capítulo hasta el final de la sección y el ejercicio) por guardar_resultados.jl
+         --ejercicios=f.json (modo nuevo: solo los ejercicios, con su estado pasa/falla/sin_comprobar en JSON), todas en un
+         proceso; lo que no pasa vuelve una vez al modelo. En la bandeja, «Ejercicios propuestos», retocables; al aceptarlos,
+         al final de su sección (deshacer los saca, byte a byte). Probado con Julia (pasa; una prueba mal escrita, cazada) y
+         JavaScript (cazó una solución que volvía a cargar una librería ya cargada: `cargar` dos veces da error si la
+         librería tiene `const` de primer nivel, también en el navegador; las instrucciones lo dicen).
+      b) REVISIÓN CRÍTICA de un capítulo. HECHO (19-12-2026): herramientas/revision/revision_critica.jl (tarea «Revisión
+         crítica de un capítulo (LLM)»). Por sección, un JSON de observaciones con su lente (lector, adelante, error,
+         coherencia, resultados, cita), el trozo LITERAL y una sugerencia; recibe los conceptos del mapa de antes y de
+         después y los resultados guardados de sus bloques. La que cita algo que no está en la sección se descarta. En la
+         bandeja, «Revisión crítica»: «✓ Atendida», «Quitar» y «Arreglarlo en «Escribir» →»; se marca la que ya no tiene su
+         cita en el texto. Lo común a las dos: herramientas/comun/secciones_capitulo.jl (las unidades de un capítulo, sus
+         líneas en el fuente, el cuaderno y el registro). SIN PROBAR con LLAMUS (solo con el cuaderno y el modelo falso).
+      Pendientes, de la misma propuesta: c) el asistente en el editor «Escribir» (seleccionar un párrafo y pedir
+      «aclarar», «un ejemplo», «comprobar la notación»…, con la respuesta como sugerencia); d) ayuda con el código
+      (docstrings con su firma, una práctica a partir de los bloques de un capítulo, pruebas de una función); e)
+      preguntar al propio códice desde el panel («¿dónde defino la heurística admisible?», «¿qué capítulos usan
+      `media`?»). Y, visto al probar a): que `cargar("x.js")` no vuelva a cargar una librería ya cargada (como el
+      `include` de Julia), en el navegador y en src/ejercicios_javascript.js.

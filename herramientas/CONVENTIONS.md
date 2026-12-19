@@ -232,7 +232,10 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   solution of each exercise passes its tests (and warns if not): Julia's, with the server; Python's, with its kernel
   (if there is uv); JavaScript's, with Node (without what only exists in the browser: the canvas, `julia(…)`…). The tests
   and the solution are in the page's source: they are no use for an exam. Details: `Julia/Servidor/src/ejercicios.jl`
-  and `md/ejercicios.js`.
+  and `md/ejercicios.js`. The exercises of a section can be PROPOSED by a model (task «Propose self-checking
+  exercises», `ejercicios/proponer_ejercicios.jl`): they are checked by running them in the same way (the solution has
+  to pass its tests, after the earlier blocks of the chapter) and reviewed in the tray; when accepted, they go to the
+  end of their section.
 - Blocks with a language model use `ModeloGrabado("<name>")` (records and replays; any change in the text of a prompt
   requires re-recording with `CODICE_LLM_GRABAR=1`).
 
@@ -325,7 +328,11 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   the state of each one and «⟳ Bring up to date» (redoes what is out of date, in order; what uses a model, only if
   ticked; without opening the panel, the same with
   `julia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl [--ver] [--llm]`). **Review**: everything waiting
-  for the author (nothing a model proposes is published without review). **Publish**: a checklist, save to the
+  for the author (nothing a model proposes is published without review; also the observations of the CRITICAL REVIEW
+  of a chapter, task «Critical review of a chapter», `revision/revision_critica.jl`: a model points out, section by
+  section and with the literal piece of text, what a reader who is starting out would not understand, forward
+  dependencies, mistakes, inconsistent notation, what does not match the saved results and what needs a source; it
+  changes nothing: it is fixed in the text). **Publish**: a checklist, save to the
   repository (commit + push, with a warning about secrets) and prepare `publicar/`.
 - What to redo after each change (the panel says it; this is the rule): text of a chapter → sections and anchors (task
   «Update the map»), and what depends on them; runnable blocks or libraries → their outputs; libraries → the help and

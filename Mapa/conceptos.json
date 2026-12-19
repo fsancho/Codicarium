@@ -1691,6 +1691,12 @@
      "seccion": "Ejercicios que se corrigen solos",
      "ancla": "ejercicios_que_se_corrigen_solos",
      "rol": "amplía"
+    },
+    {
+     "unidad": "modelos_de_lenguaje",
+     "seccion": "Lo que propone",
+     "ancla": "lo_que_propone",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -4634,6 +4640,12 @@
      "seccion": "Conceptos comunes",
      "ancla": "conceptos_comunes",
      "rol": "usa"
+    },
+    {
+     "unidad": "modelos_de_lenguaje",
+     "seccion": "Lo que propone",
+     "ancla": "lo_que_propone",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -6441,6 +6453,70 @@
      "id": "modelos_de_lenguaje.modelo_grabado",
      "fuerza": "necesario",
      "por_que": "Lo que se graba son las respuestas que reproduce ModeloGrabado."
+    }
+   ]
+  },
+  {
+   "id": "modelos_de_lenguaje.ejercicios_propuestos",
+   "nombre": "Ejercicios propuestos por un modelo",
+   "tipo": "herramienta",
+   "unidad": "modelos_de_lenguaje",
+   "descripcion": "Uno o dos ejercicios que se corrigen solos por sección (enunciado, código de partida, pruebas y solución), propuestos por un modelo y comprobados ejecutándolos: la solución tiene que pasar sus pruebas en una página provisional, tras los bloques anteriores del capítulo.",
+   "alias": [
+    "Proponer ejercicios que se corrigen solos",
+    "ejercicios propuestos"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "modelos_de_lenguaje",
+    "seccion": "Lo que propone",
+    "ancla": "lo_que_propone"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "ejecutar_el_codigo.ejercicio_autocorregible",
+     "por_que": "es lo que propone el modelo: un ejercicio con sus pruebas y su solución"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
+     "por_que": "como todo lo que propone un modelo, espera la revisión del autor antes de entrar en el capítulo"
+    }
+   ]
+  },
+  {
+   "id": "modelos_de_lenguaje.revision_critica",
+   "nombre": "Revisión crítica de un capítulo",
+   "tipo": "herramienta",
+   "unidad": "modelos_de_lenguaje",
+   "descripcion": "Un modelo lee cada sección como un colega exigente y señala lo que conviene arreglar (lo que no entendería un lector que empieza, dependencias hacia delante, errores, notación incoherente, resultados guardados que no casan, afirmaciones sin fuente), cada observación con el trozo literal del texto; no cambia nada.",
+   "alias": [
+    "revisión crítica"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "modelos_de_lenguaje",
+    "seccion": "Lo que propone",
+    "ancla": "lo_que_propone"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
+     "por_que": "sus observaciones esperan al autor, como todo lo que propone un modelo"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "escribir_un_capitulo.dependencias_hacia_delante",
+     "por_que": "una de sus lentes busca las dependencias hacia delante"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "mapa_de_conceptos.concepto",
+     "por_que": "sabe qué explica el códice más adelante por los conceptos del mapa"
     }
    ]
   },

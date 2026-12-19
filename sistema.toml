@@ -60,6 +60,10 @@ excluir = [
     "herramientas/presentaciones/propuestas/*",
     # (y las piezas interactivas: herramientas/piezas/proponer_pieza.jl)
     "herramientas/piezas/propuestas/*",
+    # (y los ejercicios: herramientas/ejercicios/proponer_ejercicios.jl; y las observaciones de la revisión crítica, que
+    #  se quedan con lo atendido y lo descartado: herramientas/revision/revision_critica.jl)
+    "herramientas/ejercicios/propuestas/*",
+    "herramientas/revision/observaciones/*",
     # (las herramientas propias de cada libro)
     "herramientas/libro/*",
     # (los ficheros propios de las páginas de cada libro: estilos, scripts, letras…)

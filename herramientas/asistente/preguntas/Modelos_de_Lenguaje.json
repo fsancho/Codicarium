@@ -66,7 +66,7 @@
   },
   "lo_que_propone": {
    "fecha": "2026-12-18 23:15",
-   "huella": "cef98d91160c",
+   "huella": "ec6d0b8df7b8",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -120,6 +120,58 @@
       "Ninguna, hasta que se revisen todas las preguntas de la sección.",
       "Las tres preguntas, cada una con su estado.",
       "Las dos preguntas revisadas."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "modelos_de_lenguaje.ejercicios_propuestos"
+     ],
+     "correcta": 3,
+     "enunciado": "Un modelo propone un ejercicio para una sección. Al comprobarlo, su solución no pasa una de sus pruebas, y la versión que el modelo corrige tampoco. ¿Qué pasa con el ejercicio?",
+     "errores": [
+      "No se descarta: llega al autor con lo que ha fallado.",
+      "Nada entra en el capítulo sin que el autor lo acepte, y no se quitan pruebas.",
+      "",
+      "«Dudosa» es de las preguntas de opciones; los ejercicios se comprueban ejecutándolos."
+     ],
+     "explicacion": "La solución de un ejercicio propuesto se ejecuta con sus pruebas, en una página provisional con el capítulo hasta el final de su sección. Si no las pasa, el modelo tiene una oportunidad de corregirlo; si sigue mal, llega a Revisiones con lo que ha fallado.",
+     "id": "7d4e23f4f3",
+     "nivel": "aplicar",
+     "opciones": [
+      "Se descarta sin que el autor lo vea.",
+      "Se añade al capítulo sin la prueba que falla.",
+      "Llega a Revisiones marcado, con lo que ha fallado, para que el autor lo corrija o lo quite.",
+      "Queda como dudoso, y lo resuelve otro modelo sin ver la solución."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "modelos_de_lenguaje.revision_critica"
+     ],
+     "correcta": 2,
+     "enunciado": "La revisión crítica de una sección devuelve una observación cuyo trozo «literal» del texto no está en la sección. ¿Qué se hace con ella?",
+     "errores": [
+      "La revisión crítica no cambia nada del texto.",
+      "",
+      "Esa marca es para la observación cuyo trozo estaba en la sección y ya no está, porque el autor la ha cambiado después.",
+      "No se repite: se descarta (y se cuenta cuántas)."
+     ],
+     "explicacion": "Cada observación de la revisión crítica lleva el trozo literal del texto donde está el problema; si ese trozo no está en la sección, la observación se descarta: un modelo no puede señalar lo que no está.",
+     "id": "1b2206fc83",
+     "nivel": "comprender",
+     "opciones": [
+      "Se cambia el texto del capítulo para que ese trozo aparezca.",
+      "Se descarta: una observación tiene que señalar un trozo que esté en la sección.",
+      "Llega a Revisiones marcada como «quizá ya atendida».",
+      "Se le pide al modelo que la repita con otro trozo."
      ],
      "revisado": true,
      "tipo": "opcion"

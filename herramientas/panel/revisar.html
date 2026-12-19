@@ -133,6 +133,21 @@ const CONTENIDO = {
                               : t('Al aceptarlas se crea la presentación del capítulo (<code>presentacion.html</code>) con ellas.')}
       ${t('Puedes retocarlas aquí antes. «[[> #etiqueta]]» trae un bloque del capítulo; «!!!notas», lo que ve solo el ponente.')}
       <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
+  ejercicio: c => `${(c.avisos || []).length ? `<p class="comprobacion" style="white-space: pre-line">${c.avisos.map(esc).join('\n')}</p>` : ''}
+    <p class="nota">${c.comprobacion === 'pasa' ? t('✓ Comprobado: la solución de cada ejercicio pasa sus pruebas, ejecutada en la página tras los bloques anteriores del capítulo.')
+                    : c.comprobacion === 'falla' ? t('✗ Comprobado: alguna solución NO pasa sus pruebas (arriba, qué ha fallado). Corrígelo aquí o quítalo.')
+                    : t('Sin comprobar (sin el ejecutor de su lenguaje): compruébalo tras aceptarlo, al poner al día sus salidas.')}</p>
+    <div class="rotulo">${t('Ejercicios propuestos (enunciado, código de partida, pruebas y solución)')}</div>
+    <textarea id="ejer" rows="22" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.texto)}</textarea>
+    <p class="nota">${t('Al aceptarlos se añaden al final de su sección, en el capítulo. Puedes retocarlos aquí antes; si cambias las pruebas o la solución, al poner al día las salidas del capítulo se vuelve a comprobar que la solución pasa sus pruebas.')}
+      <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
+  observacion: c => `<div class="rotulo">${esc(c.lente)}</div>
+    <blockquote style="border-left: 3px solid #ccc; margin: .5em 0; padding: .2em .8em; color: #444">${esc(c.cita)}</blockquote>
+    ${c.sigue ? '' : `<p class="comprobacion">${t('Este texto ya no está en la sección: quizá ya lo has cambiado.')}</p>`}
+    <div class="rotulo">${t('El problema')}</div>${parrafos(c.problema)}
+    ${c.sugerencia ? `<div class="rotulo">${t('Una sugerencia')}</div>${parrafos(c.sugerencia)}` : ''}
+    <p class="nota">${t('Revisión crítica de {modelo}. Arréglalo en el texto (si estás de acuerdo) y márcala como atendida; si no, quítala.', {modelo: esc(c.modelo)})}
+      <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
   pieza: c => `${(c.errores || []).length ? `<p class="comprobacion">${c.errores.map(e => '✗ ' + esc(e)).join('<br>')}</p>` : ''}
     ${(c.avisos || []).length ? `<p class="comprobacion">${c.avisos.map(e => '⚠ ' + esc(e)).join('<br>')}</p>` : ''}
     ${c.a_partir ? `<p class="nota">${t('A partir de: {texto}', {texto: esc(c.a_partir)})}</p>` : ''}
@@ -220,6 +235,7 @@ function marcar(accion) {
     orden.valor = x.contenido.plural ? {one: $('trad-one').value, other: $('trad-other').value} : $('trad').value;
   }
   if (x.tipo === 'diapositivas' && accion === 'revisado') orden.valor = $('diapos').value;   // (también retocadas)
+  if (x.tipo === 'ejercicio' && accion === 'revisado') orden.valor = $('ejer').value;        // (también retocados)
   if (x.tipo === 'pieza' && accion === 'revisado') {                  // (la línea y el código, tal como estén en la tarjeta)
     orden.valor = {linea: $('pieza-linea').value, codigo: $('pieza-codigo') ? $('pieza-codigo').value : null};
   }

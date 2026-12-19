@@ -21,6 +21,14 @@ de Python, con su núcleo, y los de JavaScript, con Node: src/ejercicios_javascr
 en otra sesión, ejecuta la página con la SOLUCIÓN en el sitio de cada ejercicio y, tras él, sus pruebas, y avisa si
 la solución no las pasa (unas pruebas mal escritas no deben llegar al lector). Las pruebas y la solución de cada
 ejercicio se guardan con su bloque: así el panel sabe que hay que volver a comprobarlo si cambian.
+
+SOLO LOS EJERCICIOS, para otra herramienta (herramientas/ejercicios/proponer_ejercicios.jl comprueba así los que
+propone un modelo, en una página provisional):
+
+    julia --project=. Julia/Servidor/guardar_resultados.jl --ejercicios=<salida.json> pagina.html …
+
+no escribe los .salidas.js ni pone al día la ayuda: escribe en <salida.json>, por página, lo que ha dado cada ejercicio,
+`{"<pagina>": [{"bloque", "linea", "lenguaje", "estado", "avisos"}]}`, con estado «pasa», «falla» o «sin_comprobar».
 =#
 
 include(joinpath(@__DIR__, "src", "ejecutor.jl"))
@@ -164,13 +172,21 @@ function guardar(pagina)
     comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
 end
 
+"Solo los ejercicios de una página (`--ejercicios=`): lo que ha dado cada uno, sin escribir sus salidas."
+function solo_ejercicios(pagina)
+    texto = read(pagina, String)
+    codigos = bloques_de_pagina(texto)
+    carpeta_py = something(get(Dict(lenguajes_codigo(RAIZ)), "python", nothing), Dict("librerias" => "Python/Librerias"))["librerias"]
+    return comprobar_ejercicios(pagina, codigos, carpeta_de(texto), normpath(joinpath(RAIZ, carpeta_py)), Dict{String, Any}())
+end
+
 """
 Los ejercicios de la página: los que tienen pruebas y solución se comprueban (la página entera, en una sesión nueva,
 con la solución en el sitio de cada ejercicio y sus pruebas detrás): los de Julia, con el servidor; los de Python, con
 su núcleo (si hay uv); los de JavaScript, con Node (src/ejercicios_javascript.js). De los demás, se dice por qué no.
 """
 function comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
-    any(b -> b.ejercicio, codigos) || return
+    any(b -> b.ejercicio, codigos) || return Dict{String, Any}[]
     println("  Ejercicios:")
     comprobable(b, l) = b.ejercicio && b.lenguaje == l && !isempty(b.pruebas) && !isempty(b.solucion)
     hay = Dict(l => any(b -> comprobable(b, l), codigos) for l in ("julia", "python", "javascript"))
@@ -187,18 +203,26 @@ function comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
     pasos_js = Dict{String, Any}[]                 # (los de JavaScript, para Node, al final)
     nombres = Dict{Int, String}()
     avisos = Dict{Int, Vector{String}}()
+    estados = Dict{Int, String}()                  # (pasa, falla; sin estado, sin comprobar)
     decir(k, texto) = push!(get!(avisos, k, String[]), texto)
-    ejecutar(b, codigo) = b.lenguaje == "julia" ? Ejecutor.ejecutar(id, codigo, carpeta; consola = b.consola, interactivo = b.interactivo) :
+    fallar(k, texto) = (estados[k] = "falla"; decir(k, texto))
+    # (lo que comparten los bloques de Julia, para los de JavaScript: sin guardar(…) antes, se recoge aquí)
+    ejecutar(b, codigo) = b.lenguaje == "julia" ?
+        (r = Ejecutor.ejecutar(id, codigo, carpeta; consola = b.consola, interactivo = b.interactivo);
+         get(r, "compartido", nothing) isa AbstractDict && merge!(compartido, r["compartido"]); r) :
         (r = ejecutar_python(id, codigo, carpeta_py, carpeta; consola = false, compartido = compartido_py);
          r isa AbstractDict && get(r, "compartido", nothing) isa AbstractDict && merge!(compartido_py, r["compartido"]); r)
     function informar(k, b, lista, error_pruebas)
         malas = filter(p -> !p["ok"], lista)
         if error_pruebas !== nothing
-            decir(k, "AVISO: las pruebas dan un error: " * first(split(error_pruebas, '\n')))
+            fallar(k, "AVISO: las pruebas dan un error: " * first(split(error_pruebas, '\n')))
+        elseif isempty(lista)
+            fallar(k, "AVISO: el bloque de pruebas no tiene ninguna prueba")
         elseif isempty(malas)
+            estados[k] = "pasa"
             decir(k, "la solución pasa sus $(length(lista)) pruebas")
         else
-            decir(k, "AVISO: la solución NO pasa $(length(malas)) de sus $(length(lista)) pruebas:")
+            fallar(k, "AVISO: la solución NO pasa $(length(malas)) de sus $(length(lista)) pruebas:")
             for p in malas
                 decir(k, "  " * replace(p["codigo"], '\n' => " ") * (haskey(p, "error") ? "  → " * p["error"] :
                          haskey(p, "obtenido") ? "  → da " * p["obtenido"] * (haskey(p, "esperado") ? "; se esperaba " * p["esperado"] : "") :
@@ -241,7 +265,7 @@ function comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
         else
             r = ejecutar(b, b.solucion)
             if r["error"] !== nothing
-                decir(k, "AVISO: la solución da un error: " * first(split(r["error"], '\n')))
+                fallar(k, "AVISO: la solución da un error: " * first(split(r["error"], '\n')))
                 continue
             end
             r = ejecutar(b, programa_pruebas(b.pruebas; lenguaje = l))
@@ -258,7 +282,7 @@ function comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
             read(Cmd(`$node $(joinpath(@__DIR__, "src", "ejercicios_javascript.js")) $f`; dir = carpeta), String)
         catch e
             for p in pasos_js
-                p["tipo"] == "pruebas" && decir(p["k"], "AVISO: Node ha fallado: " * first(sprint(showerror, e), 200))
+                p["tipo"] == "pruebas" && fallar(p["k"], "AVISO: Node ha fallado: " * first(sprint(showerror, e), 200))
             end
             ""
         end
@@ -275,9 +299,9 @@ function comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
             sol = get(respuestas, (k, "solucion"), nothing)
             pr = get(respuestas, (k, "pruebas"), nothing)
             if sol === nothing || pr === nothing
-                haskey(avisos, k) || decir(k, "AVISO: Node no ha dicho nada de este ejercicio")
+                haskey(avisos, k) || fallar(k, "AVISO: Node no ha dicho nada de este ejercicio")
             elseif sol["error"] !== nothing
-                decir(k, "AVISO: la solución da un error: " * first(split(sol["error"], '\n')))
+                fallar(k, "AVISO: la solución da un error: " * first(split(sol["error"], '\n')))
             else
                 lista, _ = resultados_pruebas(p["texto"], something(pr["salida"], ""); lenguaje = "javascript")
                 informar(k, nothing, lista, pr["error"])
@@ -289,13 +313,20 @@ function comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
             println(i == 1 ? nombres[k] * ": " * a : "      " * a)
         end
     end
+    return [Dict{String, Any}("bloque" => k, "linea" => codigos[k].linea, "lenguaje" => codigos[k].lenguaje,
+                              "estado" => get(estados, k, "sin_comprobar"), "avisos" => get(avisos, k, String[]))
+            for k in sort(collect(keys(nombres)))]
 end
 
-isempty(ARGS) && println("Uso: julia --project=. Julia/Servidor/guardar_resultados.jl pagina.html …")
+isempty(ARGS) && println("Uso: julia --project=. Julia/Servidor/guardar_resultados.jl [--ejercicios=salida.json] pagina.html …")
+const SOLO_EJERCICIOS = let i = findfirst(a -> startswith(a, "--ejercicios="), ARGS)
+    i === nothing ? nothing : String(split(ARGS[i], "="; limit = 2)[2])
+end
+const PAGINAS = filter(a -> !startswith(a, "--"), ARGS)
 
 # De paso, la ayuda emergente de las librerías (md/ayuda_julia.js), si alguna ha cambiado
 # (en otro proceso: carga todas las librerías)
-try
+SOLO_EJERCICIOS === nothing && try
     run(`$(Base.julia_cmd()) --project=$RAIZ $(joinpath(RAIZ, "herramientas", "ayuda", "generar_ayuda.jl")) --si-hace-falta`)
 catch e
     println("(No se ha podido actualizar la ayuda de las librerías: ", sprint(showerror, e), ")")
@@ -303,5 +334,18 @@ end
 
 Ejecutor.Idioma.cargar!(RAIZ)            # (los mensajes que se guardan, en el idioma del códice)
 Ejecutor.preparar()
-foreach(guardar, ARGS)
+if SOLO_EJERCICIOS === nothing
+    foreach(guardar, PAGINAS)
+else
+    resultados = Dict{String, Any}()
+    for p in PAGINAS
+        resultados[p] = try
+            solo_ejercicios(p)
+        catch e
+            [Dict{String, Any}("bloque" => 0, "linea" => 0, "lenguaje" => "", "estado" => "falla",
+                               "avisos" => ["AVISO: " * first(sprint(showerror, e), 300)])]
+        end
+    end
+    open(io -> json(io, resultados), SOLO_EJERCICIOS, "w")
+end
 NucleoPython.matar(NUCLEO[])
