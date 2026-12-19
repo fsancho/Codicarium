@@ -405,7 +405,9 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
         isempty(li) || (por_idioma[li] = get(por_idioma, li, 0) + 1)
         haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
                                                     "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
-        m = mapa_de(f, base, en_carpeta)
+        # (`conceptos = false` en su [[libro]]: sus conceptos no van al índice, p. ej. los de un tutorial, que son del
+        #  sistema y no del saber de su autor)
+        m = get(e, "conceptos", true) === false ? nothing : mapa_de(f, base, en_carpeta)
         m === nothing || push!(mapas, (string(get(f, "titulo", "")), string(get(f, "web", "")), m))
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end

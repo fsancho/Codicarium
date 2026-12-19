@@ -1,6 +1,7 @@
 # portal/libros.toml — LOS LIBROS DEL PORTAL (portal/motor/generar.jl). Uno por bloque [[libro]], en el orden en que se quieran:
 #   ficha   = la dirección del libro.json que el libro publica con su web (p. ej. "https://usuario.github.io/libro/libro.json")
 #   carpeta = un libro en este ordenador (solo para probar el portal: en el portal de verdad, siempre `ficha`)
+#   conceptos = false: el libro está en la biblioteca, pero sus conceptos no van al índice (Index rerum)
 #
 # CÓMO ENTRA UN LIBRO (sin cuentas): su autor lo pide con una solicitud en el repositorio del sistema (formulario
 # .github/ISSUE_TEMPLATE/anadir-libro.yml; el panel del libro, página «Publicar», la deja rellena). Para aceptarla:
@@ -12,12 +13,15 @@
 # [[libro]]
 # ficha = "https://usuario.github.io/mi-libro/libro.json"
 
-# los dos tutoriales (el códice de ejemplo del sistema y su traducción), publicados en este mismo portal por su acción
+# los dos tutoriales (el códice de ejemplo del sistema y su traducción), publicados en este mismo portal por su acción;
+# sus conceptos son de la herramienta, no del saber del autor: no van al Index rerum
 [[libro]]
 ficha = "https://codicarium.eu/tutorial/libro.json"
+conceptos = false
 
 [[libro]]
 ficha = "https://codicarium.eu/en/tutorial/libro.json"
+conceptos = false
 
 [[libro]]
 ficha = "https://fsancho.github.io/Inteligencia-Artificial/libro.json"

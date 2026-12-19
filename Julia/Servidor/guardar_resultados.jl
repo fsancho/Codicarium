@@ -16,7 +16,8 @@ servidor arrancado verá esas salidas bajo cada bloque (md/ejecutable.js las car
 Vuelve a ejecutarlo cuando cambies los bloques de la página: un bloque cuyo código
 ya no coincide con el guardado no muestra resultado (para no enseñar uno falso).
 
-De paso, los EJERCICIOS de Julia (`~~~~ Julia live ejercicio`, con sus pruebas y su solución: src/ejercicios.jl):
+De paso, los EJERCICIOS (`~~~~ Julia live ejercicio`, con sus pruebas y su solución: src/ejercicios.jl; también los
+de Python, con su núcleo, y los de JavaScript, con Node: src/ejercicios_javascript.js):
 en otra sesión, ejecuta la página con la SOLUCIÓN en el sitio de cada ejercicio y, tras él, sus pruebas, y avisa si
 la solución no las pasa (unas pruebas mal escritas no deben llegar al lector). Las pruebas y la solución de cada
 ejercicio se guardan con su bloque: así el panel sabe que hay que volver a comprobarlo si cambian.
@@ -160,54 +161,132 @@ function guardar(pagina)
     println(pagina, " → ", salida, " (", length(codigos), " bloques, ",
             round(filesize(salida) / 1024, digits = 1), " KB)")
     isempty(sin_ejecutor) || println("  (sin ejecutor en este códice: ", join(sin_ejecutor, ", "), ")")
-    comprobar_ejercicios(pagina, codigos, carpeta)
+    comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
 end
 
 """
-Los ejercicios de la página: los de Julia con pruebas y solución se comprueban (la página entera, en una sesión nueva,
-con la solución en el sitio de cada ejercicio y sus pruebas detrás); de los demás, se dice por qué no.
+Los ejercicios de la página: los que tienen pruebas y solución se comprueban (la página entera, en una sesión nueva,
+con la solución en el sitio de cada ejercicio y sus pruebas detrás): los de Julia, con el servidor; los de Python, con
+su núcleo (si hay uv); los de JavaScript, con Node (src/ejercicios_javascript.js). De los demás, se dice por qué no.
 """
-function comprobar_ejercicios(pagina, codigos, carpeta)
+function comprobar_ejercicios(pagina, codigos, carpeta, carpeta_py, compartido)
     any(b -> b.ejercicio, codigos) || return
     println("  Ejercicios:")
-    hay = any(b -> b.ejercicio && b.lenguaje == "julia" && !isempty(b.pruebas) && !isempty(b.solucion), codigos)
+    comprobable(b, l) = b.ejercicio && b.lenguaje == l && !isempty(b.pruebas) && !isempty(b.solucion)
+    hay = Dict(l => any(b -> comprobable(b, l), codigos) for l in ("julia", "python", "javascript"))
+    # (sin uv o sin Node, los de su lenguaje no se comprueban: se dice)
+    hay["python"] && !CON_PYTHON && (hay["python"] = false)
+    node = Sys.which("node")
+    hay["javascript"] && node === nothing && (hay["javascript"] = false)
     id = "ejercicios:" * abspath(pagina)
-    hay && Ejecutor.reiniciar(id)
+    # Julia hace falta también si un bloque de Python de un ejercicio que se comprueba llama a julia(…)
+    con_julia = hay["julia"] || hay["python"]
+    con_julia && Ejecutor.reiniciar(id)
+    hay["python"] && NucleoPython.reiniciar(nucleo(), id)
+    compartido_py = Dict{String, Any}()
+    pasos_js = Dict{String, Any}[]                 # (los de JavaScript, para Node, al final)
+    nombres = Dict{Int, String}()
+    avisos = Dict{Int, Vector{String}}()
+    decir(k, texto) = push!(get!(avisos, k, String[]), texto)
+    ejecutar(b, codigo) = b.lenguaje == "julia" ? Ejecutor.ejecutar(id, codigo, carpeta; consola = b.consola, interactivo = b.interactivo) :
+        (r = ejecutar_python(id, codigo, carpeta_py, carpeta; consola = false, compartido = compartido_py);
+         r isa AbstractDict && get(r, "compartido", nothing) isa AbstractDict && merge!(compartido_py, r["compartido"]); r)
+    function informar(k, b, lista, error_pruebas)
+        malas = filter(p -> !p["ok"], lista)
+        if error_pruebas !== nothing
+            decir(k, "AVISO: las pruebas dan un error: " * first(split(error_pruebas, '\n')))
+        elseif isempty(malas)
+            decir(k, "la solución pasa sus $(length(lista)) pruebas")
+        else
+            decir(k, "AVISO: la solución NO pasa $(length(malas)) de sus $(length(lista)) pruebas:")
+            for p in malas
+                decir(k, "  " * replace(p["codigo"], '\n' => " ") * (haskey(p, "error") ? "  → " * p["error"] :
+                         haskey(p, "obtenido") ? "  → da " * p["obtenido"] * (haskey(p, "esperado") ? "; se esperaba " * p["esperado"] : "") :
+                         "  → no se ha evaluado"))
+            end
+        end
+    end
     for (k, b) in enumerate(codigos)
+        l = b.lenguaje
+        se_ejecuta = (l == "julia" && con_julia) || (l == "python" && hay["python"]) || (l == "javascript" && hay["javascript"])
         if !b.ejercicio
-            hay && b.lenguaje == "julia" && Ejecutor.ejecutar(id, b.codigo, carpeta; consola = b.consola, interactivo = b.interactivo)
+            if l == "javascript"
+                hay["javascript"] && push!(pasos_js, Dict{String, Any}("k" => k, "tipo" => "bloque", "codigo" => b.codigo))
+            elseif se_ejecuta
+                ejecutar(b, b.codigo)
+            end
             continue
         end
-        nombre = "    bloque $k (línea $(b.linea), $(b.lenguaje))"
+        nombres[k] = "    bloque $k (línea $(b.linea), $l)"
         if isempty(b.pruebas)
-            println(nombre, ": AVISO: ejercicio sin bloque de pruebas (`~~~~ ", b.lenguaje, " pruebas`, justo detrás)")
-            hay && b.lenguaje == "julia" && Ejecutor.ejecutar(id, b.codigo, carpeta)
-        elseif b.lenguaje != "julia"
-            println(nombre, ": se comprueba en el navegador del lector (su solución no se comprueba aquí)")
+            decir(k, "AVISO: ejercicio sin bloque de pruebas (`~~~~ $l pruebas`, justo detrás)")
+            se_ejecuta && l != "javascript" && ejecutar(b, b.codigo)
         elseif isempty(b.solucion)
-            println(nombre, ": sin solución (`~~~~ Julia solucion`): no se comprueba que sus pruebas sean correctas")
-            Ejecutor.ejecutar(id, b.codigo, carpeta)
+            decir(k, "sin solución (`~~~~ $l solucion`): no se comprueba que sus pruebas sean correctas")
+            if l == "javascript"
+                hay["javascript"] && push!(pasos_js, Dict{String, Any}("k" => k, "tipo" => "bloque", "codigo" => b.codigo))
+            elseif se_ejecuta
+                ejecutar(b, b.codigo)
+            end
+        elseif l == "python" && !CON_PYTHON
+            decir(k, "sin uv, su solución no se comprueba aquí (se comprueba en el navegador del lector)")
+        elseif l == "javascript" && node === nothing
+            decir(k, "sin Node, su solución no se comprueba aquí (se comprueba en el navegador del lector)")
+        elseif l == "javascript"
+            push!(pasos_js, Dict{String, Any}("k" => k, "tipo" => "solucion", "codigo" => b.solucion))
+            push!(pasos_js, Dict{String, Any}("k" => k, "tipo" => "pruebas", "codigo" => programa_pruebas(b.pruebas; lenguaje = l),
+                                              "texto" => b.pruebas))
+        elseif !(l in ("julia", "python"))
+            decir(k, "este servidor no ejecuta $l: su solución no se comprueba")
         else
-            r = Ejecutor.ejecutar(id, b.solucion, carpeta)
+            r = ejecutar(b, b.solucion)
             if r["error"] !== nothing
-                println(nombre, ": AVISO: la solución da un error: ", first(split(r["error"], '\n')))
+                decir(k, "AVISO: la solución da un error: " * first(split(r["error"], '\n')))
                 continue
             end
-            r = Ejecutor.ejecutar(id, programa_pruebas(b.pruebas), carpeta)
-            lista, _ = resultados_pruebas(b.pruebas, something(r["salida"], ""))
-            malas = filter(p -> !p["ok"], lista)
-            if r["error"] !== nothing
-                println(nombre, ": AVISO: las pruebas dan un error: ", first(split(r["error"], '\n')))
-            elseif isempty(malas)
-                println(nombre, ": la solución pasa sus ", length(lista), " pruebas")
-            else
-                println(nombre, ": AVISO: la solución NO pasa ", length(malas), " de sus ", length(lista), " pruebas:")
-                for p in malas
-                    println("      ", replace(p["codigo"], '\n' => " "), haskey(p, "error") ? "  → " * p["error"] :
-                            haskey(p, "obtenido") ? "  → da " * p["obtenido"] * (haskey(p, "esperado") ? "; se esperaba " * p["esperado"] : "") :
-                            "  → no se ha evaluado")
-                end
+            r = ejecutar(b, programa_pruebas(b.pruebas; lenguaje = l))
+            lista, _ = resultados_pruebas(b.pruebas, something(r["salida"], ""); lenguaje = l)
+            informar(k, b, lista, r["error"])
+        end
+    end
+    # Los de JavaScript, con Node: todos los pasos de la página en un mismo contexto
+    if !isempty(pasos_js) && any(p -> p["tipo"] == "pruebas", pasos_js)
+        f = tempname() * ".json"
+        open(io -> json(io, Dict("librerias" => carpetas_codigo(RAIZ, "librerias")["javascript"], "compartido" => compartido,
+                                 "pasos" => [Dict(k => v for (k, v) in p if k != "texto") for p in pasos_js])), f, "w")
+        salida = try
+            read(Cmd(`$node $(joinpath(@__DIR__, "src", "ejercicios_javascript.js")) $f`; dir = carpeta), String)
+        catch e
+            for p in pasos_js
+                p["tipo"] == "pruebas" && decir(p["k"], "AVISO: Node ha fallado: " * first(sprint(showerror, e), 200))
             end
+            ""
+        end
+        rm(f; force = true)
+        respuestas = Dict{Tuple{Int, String}, Any}()
+        for linea in split(salida, '\n')
+            isempty(strip(linea)) && continue
+            r = NucleoPython.leer_json(linea)
+            respuestas[(Int(r["k"]), r["tipo"])] = r
+        end
+        for p in pasos_js
+            p["tipo"] == "pruebas" || continue
+            k = p["k"]
+            sol = get(respuestas, (k, "solucion"), nothing)
+            pr = get(respuestas, (k, "pruebas"), nothing)
+            if sol === nothing || pr === nothing
+                haskey(avisos, k) || decir(k, "AVISO: Node no ha dicho nada de este ejercicio")
+            elseif sol["error"] !== nothing
+                decir(k, "AVISO: la solución da un error: " * first(split(sol["error"], '\n')))
+            else
+                lista, _ = resultados_pruebas(p["texto"], something(pr["salida"], ""); lenguaje = "javascript")
+                informar(k, nothing, lista, pr["error"])
+            end
+        end
+    end
+    for k in sort(collect(keys(nombres)))
+        for (i, a) in enumerate(get(avisos, k, String[]))
+            println(i == 1 ? nombres[k] * ": " * a : "      " * a)
         end
     end
 end

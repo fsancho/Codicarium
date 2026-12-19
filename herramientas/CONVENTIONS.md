@@ -229,7 +229,8 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   has to give `true` (those starting with spaces, `end`, `)`, `]` or `}` continue the previous one; the comment at the
   end is its name); better COMPARISONS (`f(3) == 14`, `≈` for decimals), which on failing say what was given and what
   was expected. Julia's need the server; Python's and JavaScript's do not. `guardar_resultados.jl` checks that the
-  solution of a Julia exercise passes its tests (and warns if not); Python's and JavaScript's, in the page. The tests
+  solution of each exercise passes its tests (and warns if not): Julia's, with the server; Python's, with its kernel
+  (if there is uv); JavaScript's, with Node (without what only exists in the browser: the canvas, `julia(…)`…). The tests
   and the solution are in the page's source: they are no use for an exam. Details: `Julia/Servidor/src/ejercicios.jl`
   and `md/ejercicios.js`.
 - Blocks with a language model use `ModeloGrabado("<name>")` (records and replays; any change in the text of a prompt

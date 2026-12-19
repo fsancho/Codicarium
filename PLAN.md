@@ -643,7 +643,7 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       retirados con `Capitulos.retirar` (a `_antiguos/`), y la parte «Provisional», quitada. «Mapa de conceptos e
       itinerarios» (conceptos y requisitos, con la media de ejemplo; mantenerlo; proponer y aceptar; itinerarios,
       resúmenes y pegamento; conceptos comunes). El LEEME («Un capítulo nuevo», con «＋ Capítulo nuevo») y el
-      Muestrario, sin enlaces a lo retirado. Pendiente: proponer los conceptos de los capítulos nuevos (LLM).
+      Muestrario, sin enlaces a lo retirado. Los conceptos de los capítulos nuevos, propuestos y aceptados (hecho).
 - [x] (12-12-2026) Tanda D: «Cursos» (un curso y la página Cursos del panel; lo que ve el alumno; quitar secciones y
       lo avanzado; versiones; los JSON públicos) con un CURSO DE EJEMPLO, `Cursos/taller-autores` («Taller: escribe tu
       primer códice», estado «de ejemplo»), que quita la sección avanzada de ejemplo de «Leer un códice» (subida a
@@ -893,8 +893,10 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       el panel lo da por desfasado si cambian. Tutorial: «Los ejercicios que se corrigen solos» (Ejecutar el código,
       con uno de JS que se resuelve allí) y «Ejercicios que se corrigen solos» (El código ejecutable). Un ejercicio resuelto
       cuenta en el avance y en el mapa: domina los conceptos de su sección (`md/avance.js`, 16-12-2026). PENDIENTE:
-      probar la pista («🛟 ¿Por qué no pasa?») con un modelo de verdad (con el falso, el mensaje es el correcto); comprobar en el
-      panel las soluciones de Python y JavaScript (hoy, a mano en la página); un recuento por curso para el profesor.
+      probar la pista («🛟 ¿Por qué no pasa?») con un modelo de verdad (con el falso, el mensaje es el correcto); un recuento por
+      curso para el profesor. (19-12-2026) Hecho: las soluciones de Python (con su núcleo, si hay uv) y de JavaScript
+      (con Node, `Julia/Servidor/src/ejercicios_javascript.js`) las comprueba `guardar_resultados.jl`, como las de
+      Julia (`ejercicios.jl` traduce sus pruebas como `md/ejercicios.js`).
 - [x] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
       bloques `!!!`, figuras y fórmulas (reveal.js o similar), y BLOQUES EJECUTABLES en las diapositivas (Julia en
       clase). Un modelo propone las diapositivas de una sección y se revisan en la bandeja, como todo lo que propone

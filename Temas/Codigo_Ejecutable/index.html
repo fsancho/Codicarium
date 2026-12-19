@@ -271,7 +271,7 @@ Cómo se ve, y cómo lo usa el lector, lo cuenta [Ejecutar el código](../Ejecut
 
 Las pruebas de JavaScript y Python se ejecutan en el navegador, también en la web publicada; las de Julia, en el servidor del códice (sin él, el ejercicio se ve, con una nota que dice cómo comprobarlo). Si el código del lector no las pasa, la página le ofrece una pista de un modelo de lenguaje que no le da la solución (con su modelo o, copiándola, en un chat), y tras el primer intento, la solución, si la hay.
 
-¿Y si la solución del autor no pasa sus propias pruebas? En Julia, `guardar_resultados.jl` lo comprueba cada vez que guarda los resultados de la página (en otra sesión, con la solución en el sitio del ejercicio) y avisa si no las pasa; el panel sabe que hay que volver a hacerlo cuando cambian las pruebas o la solución. Las de JavaScript y Python, en la página: pega la solución en el ejercicio y pulsa «✓ Comprobar».
+¿Y si la solución del autor no pasa sus propias pruebas? `guardar_resultados.jl` lo comprueba cada vez que guarda los resultados de la página (en otra sesión, con la solución en el sitio del ejercicio) y avisa si no las pasa; el panel sabe que hay que volver a hacerlo cuando cambian las pruebas o la solución. Las de Julia, con el servidor; las de Python, con su núcleo, si el ordenador tiene uv; las de JavaScript, con [Node](https://nodejs.org), si lo tiene (sin lo que solo existe en el navegador, como el lienzo: si un ejercicio lo necesita, se comprueba en la página, pegando la solución en el ejercicio y pulsando «✓ Comprobar»).
 
 !!!note
     Las pruebas y la solución van en el fuente de la página: un lector que lo mire puede verlas. Los ejercicios son para aprender, no para un examen.

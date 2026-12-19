@@ -1,6 +1,7 @@
 # libros.toml — LOS CÓDICES DE ESTA BIBLIOTECA. Uno por bloque [[libro]], en el orden en que se quieran:
 #   ficha   = la dirección del libro.json que el códice publica con su web (p. ej. "https://usuario.github.io/libro/libro.json")
 #   carpeta = un códice en este ordenador (solo para probar la biblioteca: en la de verdad, siempre `ficha`)
+#   conceptos = false: el códice está en la biblioteca, pero sus conceptos no van al índice (p. ej. un tutorial)
 #
 # CÓMO ENTRA UN CÓDICE (sin cuentas): su autor pone esta biblioteca en `[portal] bibliotecas` de su libro.toml (página
 # «Configuración» de su panel) y la pide con una solicitud en el repositorio de la biblioteca (formulario

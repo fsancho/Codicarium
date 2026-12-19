@@ -1219,7 +1219,7 @@
   },
   "ejercicios_que_se_corrigen_solos": {
    "fecha": "2026-12-18 23:17",
-   "huella": "9f9ecb11ce3e",
+   "huella": "917ecd32db1e",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -1283,24 +1283,25 @@
       "ejecutar_el_codigo.ejercicio_autocorregible"
      ],
      "correcta": 3,
-     "enunciado": "El autor de un ejercicio de JavaScript quiere asegurarse de que su bloque `solucion` pasa sus propias `pruebas`. ¿Qué debe hacer?",
+     "enunciado": "La solución de un ejercicio de JavaScript dibuja en un lienzo con `lienzo(…)` antes de devolver su resultado. ¿Qué pasa cuando `guardar_resultados.jl` comprueba que pasa sus pruebas?",
      "errores": [
-      "Esa comprobación automática del panel es para los ejercicios de Julia, no para los de JavaScript.",
-      "`guardar_resultados.jl` solo comprueba las soluciones de los ejercicios de Julia.",
+      "`guardar_resultados.jl` no usa el navegador del lector: comprueba las soluciones de JavaScript con Node.",
+      "Comprueba también las de Python (con su núcleo, si hay uv) y las de JavaScript (con Node).",
       "",
-      "Enseñar la solución a un lector no la comprueba con sus pruebas."
+      "Node no tiene lo que solo existe en el navegador, como el lienzo: llamarlo da un error."
      ],
-     "explicacion": "En Julia, `guardar_resultados.jl` comprueba la solución del autor cada vez que guarda los resultados, y el panel sabe cuándo hay que volver a hacerlo. Los ejercicios de JavaScript y Python se comprueban en la página: el autor pega la solución en el ejercicio y pulsa «✓ Comprobar».",
+     "explicacion": "`guardar_resultados.jl` comprueba la solución de cada ejercicio: las de JavaScript, con Node, sin lo que solo existe en el navegador. Si la solución usa el lienzo, da un error, y ese ejercicio se comprueba en la página: se pega la solución en el ejercicio y se pulsa «✓ Comprobar».",
      "id": "79f88b94da",
      "nivel": "analizar",
      "opciones": [
-      "Nada: el panel lo comprueba solo cada vez que cambian las pruebas o la solución.",
-      "Ejecutar `guardar_resultados.jl`, que comprueba la solución con sus pruebas.",
-      "Pegar la solución en el ejercicio, en la página, y pulsar «✓ Comprobar».",
-      "Nada: la página comprueba la solución cuando un lector pide verla."
+      "Pasa sus pruebas: `guardar_resultados.jl` ejecuta los ejercicios de JavaScript en el navegador del lector.",
+      "No se comprueba: `guardar_resultados.jl` solo comprueba las soluciones de los ejercicios de Julia.",
+      "Avisa de que la solución da un error: la comprueba con Node, que no tiene lienzo, y ese ejercicio hay que comprobarlo en la página.",
+      "Pasa sus pruebas: Node imita el lienzo del navegador."
      ],
      "revisado": true,
-     "tipo": "opcion"
+     "tipo": "opcion",
+     "editada": true
     }
    ],
    "titulo": "Ejercicios que se corrigen solos"
