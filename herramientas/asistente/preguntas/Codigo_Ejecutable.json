@@ -1104,7 +1104,7 @@
   },
   "de_javascript_y_python_julia/un_ajuste_con_el_rat%C3%B3n": {
    "fecha": "2026-12-18 23:15",
-   "huella": "6cf900e23dbe",
+   "huella": "1e460d2e1b17",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 3,
@@ -1144,7 +1144,7 @@
       "julia_y_javascript.ajuste_minimos_cuadrados"
      ],
      "enunciado": "Con grado 0, el polinomio es una constante $a_0$ y cada fila de $A$ es $[1]$. ¿Qué valor de $a_0$ da el ajuste por mínimos cuadrados para los puntos $(0, 1)$, $(1, 2)$ y $(2, 6)$?",
-     "explicacion": "Con $A$ una columna de unos, las ecuaciones normales $A^T\\!A\\,a = A^T y$ quedan $3\\,a_0 = 1 + 2 + 6 = 9$, así que $a_0 = 3$: la media de los valores de $y$.",
+     "explicacion": "Con $A$ una columna de unos, las ecuaciones normales $A^T\\!A\\,\\mathbf{a} = A^T\\mathbf{y}$ quedan $3\\,a_0 = 1 + 2 + 6 = 9$, así que $a_0 = 3$: la media de los valores de $y$.",
      "id": "57926eac5d",
      "nivel": "aplicar",
      "respuesta": 3.0,

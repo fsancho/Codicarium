@@ -616,7 +616,7 @@ Promise.all([
 
 ### Un ajuste con el ratón
 
-Cada pulsación en el lienzo añade un punto; JavaScript los manda a Julia, que busca el polinomio del grado elegido más cercano a ellos por **mínimos cuadrados** (`ajustar_polinomio`, en la librería, busca el $a$ que hace $A\,a$ lo más parecido posible a $y$: resuelve las ecuaciones normales, $A^T\!A\,a = A^T y$), y dibuja la curva con los coeficientes que vuelven. Los puntos llegan a Julia como una matriz $n \times 2$, una fila por punto.
+Cada pulsación en el lienzo añade un punto; JavaScript los manda a Julia, que busca el polinomio del grado elegido más cercano a ellos por **mínimos cuadrados** (`ajustar_polinomio`, en la librería: si $A$ es la matriz con una fila $(1, x_i, x_i^2, \dots)$ por punto, hasta el grado elegido, y $\mathbf{y}$ el vector de las alturas $y_i$, busca el vector de coeficientes $\mathbf{a}$ que hace $A\mathbf{a}$ lo más parecido posible a $\mathbf{y}$: resuelve las ecuaciones normales, $A^T\!A\,\mathbf{a} = A^T\mathbf{y}$), y dibuja la curva con los coeficientes que vuelven. Los puntos llegan a Julia como una matriz $n \times 2$, una fila por punto.
 
 ~~~~ JS live
 {   // (entre llaves: sus nombres son solo suyos, ver la nota)

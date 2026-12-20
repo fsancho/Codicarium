@@ -95,6 +95,13 @@ function escribir_registro(destino, rels, origen)
     for r in sort(rels)
         ficheros[r] = huella_sistema(joinpath(origen, r), r, propias)
     end
+    # (si el códice ya tenía recibidos estos mismos ficheros, el registro se queda como estaba: reescribirlo solo por la
+    #  fecha dejaría un cambio, y un commit, sin nada dentro en cada propagación que no le trae nada)
+    camino = joinpath(destino, REGISTRO)
+    if isfile(camino)
+        antes = try get(leer_json(camino), "ficheros", nothing) catch; nothing end
+        antes !== nothing && Dict{String, Any}(antes) == Dict{String, Any}(ficheros) && return
+    end
     reg = objeto("descripcion" => "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y " *
                                   "actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
                  "origen_commit" => commit_de(origen), "fecha" => Dates.format(now(), "yyyy-mm-ddTHH:MM"), "ficheros" => ficheros)
