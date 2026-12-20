@@ -141,6 +141,16 @@ const CONTENIDO = {
     <textarea id="ejer" rows="22" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.texto)}</textarea>
     <p class="nota">${t('Al aceptarlos se añaden al final de su sección, en el capítulo. Puedes retocarlos aquí antes; si cambias las pruebas o la solución, al poner al día las salidas del capítulo se vuelve a comprobar que la solución pasa sus pruebas.')}
       <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
+  docstring: c => `${(c.avisos || []).length ? `<p class="comprobacion" style="white-space: pre-line">${c.avisos.map(esc).join('\n')}</p>` : ''}
+    <div class="rotulo">${t('Su definición ({fichero})', {fichero: esc(c.fichero)})}</div>
+    <pre style="max-height: 16em; overflow: auto; background: #f6f6f8; padding: .5em .7em; border-radius: 4px; font-size: .9em">${esc(c.codigo)}</pre>
+    <div class="rotulo">${c.caso === 'sin_firma' ? t('Su docstring, con la firma delante') : t('Docstring propuesto')}</div>
+    <textarea id="docs" rows="10" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.texto)}</textarea>
+    <p class="nota">${c.comprobacion === 'pasa' ? t('✓ Comprobado: con él, el fichero sigue siendo código válido.')
+                    : c.comprobacion === 'falla' ? t('✗ Con él, el fichero no sería código válido (arriba, por qué). Corrígelo aquí o quítalo.')
+                    : t('Sin comprobar que el fichero siga siendo válido (falta su lenguaje en este ordenador).')}
+      ${c.lenguaje === 'julia' ? t('La primera línea, sangrada, es la firma que muestra la ayuda.') : c.lenguaje === 'javascript' ? t('Es un comentario JSDoc: los «/**», «*/» y los asteriscos los pone la herramienta.') : ''}
+      ${t('Al aceptarlo va a su sitio en la librería, sin las comillas (las pone la herramienta); después, «Poner al día» rehace la ayuda emergente.')}</p>`,
   observacion: c => `<div class="rotulo">${esc(c.lente)}</div>
     <blockquote style="border-left: 3px solid #ccc; margin: .5em 0; padding: .2em .8em; color: #444">${esc(c.cita)}</blockquote>
     ${c.sigue ? '' : `<p class="comprobacion">${t('Este texto ya no está en la sección: quizá ya lo has cambiado.')}</p>`}
@@ -236,6 +246,7 @@ function marcar(accion) {
   }
   if (x.tipo === 'diapositivas' && accion === 'revisado') orden.valor = $('diapos').value;   // (también retocadas)
   if (x.tipo === 'ejercicio' && accion === 'revisado') orden.valor = $('ejer').value;        // (también retocados)
+  if (x.tipo === 'docstring' && accion === 'revisado') orden.valor = $('docs').value;        // (también retocado)
   if (x.tipo === 'pieza' && accion === 'revisado') {                  // (la línea y el código, tal como estén en la tarjeta)
     orden.valor = {linea: $('pieza-linea').value, codigo: $('pieza-codigo') ? $('pieza-codigo').value : null};
   }

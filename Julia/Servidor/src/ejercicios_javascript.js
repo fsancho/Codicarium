@@ -34,10 +34,14 @@ const contexto = vm.createContext({
 contexto.globalThis = contexto;
 contexto.self = contexto;
 contexto.compartir = contexto.share = (nombre, valor) => { contexto.compartido[nombre] = valor; };
-// cargar("x.js"): el fichero de las librerías, en el mismo contexto (como importScripts en el navegador)
+// cargar("x.js"): el fichero de las librerías, en el mismo contexto (como importScripts en el navegador), una sola
+// vez, como en md/ejecutor_javascript.js
+const cargadas = new Set();
 contexto.cargar = contexto.load = (nombre) => {
     const f = path.resolve(datos.librerias, nombre);
+    if (cargadas.has(f)) { return; }
     vm.runInContext(fs.readFileSync(f, 'utf8'), contexto, {filename: f});
+    cargadas.add(f);
 };
 
 (async () => {

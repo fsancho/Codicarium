@@ -167,7 +167,7 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
 - **El lenguaje** es la primera palabra de la valla: `~~~~ Julia live`, `~~~~ Python live`, `~~~~ JS live`. Cada
   lenguaje tiene su sesión (los bloques de uno no ven lo de otro) y su ejecutor: Julia, el servidor del códice;
   JavaScript, el propio navegador (`md/ejecutor_javascript.js`: funciona también sin servidor y en la web publicada;
-  sus librerías se cargan con `cargar("x.js")` y los módulos ES con `import("url").then(…)`; sus figuras son un
+  sus librerías se cargan con `cargar("x.js")` (una vez por sesión, como un `import`) y los módulos ES con `import("url").then(…)`; sus figuras son un
   `OffscreenCanvas` o `figura(svg)`, o un LIENZO VIVO, `lienzo(ancho, alto)`, que se ve al momento bajo el bloque
   (animaciones, WebGL con three.js, eventos del ratón y el teclado; un bloque con animación o eventos va ENTRE
   LLAVES, `{ … }`, para que sus nombres sean solo suyos: los bloques comparten el espacio global, y si otro
@@ -250,7 +250,10 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
   comentarios didácticos que conecten cada bloque con la teoría; interfaz con FUNCIONES COMO ARGUMENTO (vecinos,
   heurística, energía…); compatibilidad con Julia 1.10.
 - **Docstrings**: la primera línea sangrada es la FIRMA (`    f(x, y; k) -> Tipo`). De ellos sale la ayuda emergente
-  de las páginas (`md/ayuda_julia.js`, tarea «Regenerar el índice de la ayuda emergente»).
+  de las páginas (`md/ayuda_julia.js`, tarea «Regenerar el índice de la ayuda emergente»). Los que faltan (y la firma
+  de los de Julia que no empiezan por ella) los puede PROPONER un modelo (tarea «Proponer los docstrings que faltan»,
+  `ayuda/proponer_docstrings.jl`), con el estilo de los que ya hay: se comprueban solos (la firma, con los argumentos
+  de la definición; el fichero, válido con ellos) y se revisan en la bandeja; al aceptarlos, van a su sitio en el fichero.
 - Una librería no supone que se carga en `Main` (usa `@__MODULE__`).
 - **Choques de nombres** entre librerías (se cargan juntas en la misma sesión): sin módulo salvo que la librería sea
   grande o tenga un TIPO que chocaría con otro y no se pueda renombrar con naturalidad. Solo chocan tipos con el mismo

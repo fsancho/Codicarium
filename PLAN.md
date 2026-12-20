@@ -1090,10 +1090,23 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          después y los resultados guardados de sus bloques. La que cita algo que no está en la sección se descarta. En la
          bandeja, «Revisión crítica»: «✓ Atendida», «Quitar» y «Arreglarlo en «Escribir» →»; se marca la que ya no tiene su
          cita en el texto. Lo común a las dos: herramientas/comun/secciones_capitulo.jl (las unidades de un capítulo, sus
-         líneas en el fuente, el cuaderno y el registro). SIN PROBAR con LLAMUS (solo con el cuaderno y el modelo falso).
-      Pendientes, de la misma propuesta: c) el asistente en el editor «Escribir» (seleccionar un párrafo y pedir
-      «aclarar», «un ejemplo», «comprobar la notación»…, con la respuesta como sugerencia); d) ayuda con el código
-      (docstrings con su firma, una práctica a partir de los bloques de un capítulo, pruebas de una función); e)
-      preguntar al propio códice desde el panel («¿dónde defino la heurística admisible?», «¿qué capítulos usan
-      `media`?»). Y, visto al probar a): que `cargar("x.js")` no vuelva a cargar una librería ya cargada (como el
-      `include` de Julia), en el navegador y en src/ejercicios_javascript.js.
+         líneas en el fuente, el cuaderno y el registro). PROBADAS CON LLAMUS (20-12-2026, DeepSeek 1214): ejercicios de
+         Julia buenos y que pasan sus pruebas (1,5 min por sección; «ninguno» donde no hay qué practicar) y observaciones
+         razonables (2-3 min por sección; alguna sugerencia inventa detalles de la interfaz: se revisan, no se aplican).
+      d.1) DOCSTRINGS PROPUESTOS. HECHO (20-12-2026): herramientas/ayuda/proponer_docstrings.jl (tarea «Proponer los
+         docstrings que faltan (LLM)»; cuaderno --pedir/--respuestas). Lo que falta, del índice de la ayuda (que se rehace
+         antes si está desfasado): lo que no tiene docstring en Julia, Python y JavaScript y, en Julia, el docstring de una
+         función que no empieza por su firma («Listar lo que no tiene docstring» también los lista). El modelo recibe la
+         definición, la cabecera de la librería, dos docstrings suyos como muestra y dónde la usa el códice. Se comprueban
+         solos: la firma de Julia (sangrada, con los argumentos de la definición), los @param de JavaScript y que el fichero
+         con él siga siendo código válido (Meta.parseall, node --check, ast.parse). En la bandeja, «Docstrings propuestos»,
+         retocables; al aceptarlos van a su sitio en el fichero (deshacer lo deja como estaba).
+      Y, visto al probar a): `cargar("x.js")` ya no vuelve a cargar una librería ya cargada en la sesión (como un
+      `import` de Python; «Reiniciar» la recarga). HECHO (20-12-2026), en el navegador y en src/ejercicios_javascript.js.
+      Pendientes, de la misma propuesta (para los autores que no trabajan con Claude Code: integradas en el panel y con
+      cualquier modelo): c) el asistente en el editor «Escribir» (seleccionar un párrafo y pedir «aclarar», «un
+      ejemplo», «comprobar la notación»…, con la respuesta como sugerencia; el panel tendría que llamar al modelo en su
+      proceso, como el servidor del lector); d.2) una práctica a partir de los bloques de un capítulo (casi mecánica: el
+      modelo solo redacta las explicaciones; se comprueba ejecutándola); e) «Buscar en el códice» desde el panel, primero
+      SIN modelo (conceptos, funciones y quién las usa, texto), y el modelo solo para preguntas libres. Las pruebas de
+      las funciones de una librería, descartadas mientras las librerías no tengan dónde ponerlas.

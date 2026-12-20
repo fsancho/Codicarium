@@ -372,7 +372,13 @@ if "--faltan" in ARGS
                               for f in ficheros_codigo(CARPETAS[l], ext)])
         sin = sort([n for (n, es) in ENTRADAS for e in es if e["lib"] == lib && isempty(e["doc"])])
         isempty(sin) || println(rpad(lib, 18), length(sin), ": ", join(sin, ", "))
+        # (en Julia, la primera línea sangrada del docstring de una función es su firma, la que muestra la ayuda)
+        endswith(lib, ".jl") || continue
+        sin_firma = sort([n for (n, es) in ENTRADAS for e in es
+                          if e["lib"] == lib && !isempty(e["doc"]) && e["tipo"] == "función" && isempty(e["firmas"])])
+        isempty(sin_firma) || println(rpad(lib, 18), ta("{n} sin su firma: {nombres}"; n = length(sin_firma), nombres = join(sin_firma, ", ")))
     end
+    println(ta("(«Proponer los docstrings que faltan» los propone con un modelo de lenguaje, para revisarlos en «Revisar»)"))
     exit(0)
 end
 

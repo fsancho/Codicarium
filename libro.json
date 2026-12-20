@@ -9,7 +9,7 @@
  },
  "edicion": "2026",
  "web": "https://codicarium.eu/tutorial/",
- "generado": "2026-12-19",
+ "generado": "2026-12-20",
  "idioma": "es",
  "portal": {
   "area": [
@@ -27,7 +27,7 @@
  },
  "cifras": {
   "capitulos": 16,
-  "conceptos": 217,
+  "conceptos": 218,
   "bloques_ejecutables": 45,
   "practicas": 1,
   "imagenes": 43

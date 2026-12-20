@@ -31,12 +31,7 @@
   "lo_que_propone": {
    "apariciones": [
     {
-     "id": "ejecutar_el_codigo.ejercicio_autocorregible",
-     "revisado": true,
-     "rol": "usa"
-    },
-    {
-     "id": "mapa_de_conceptos.concepto",
+     "id": "librerias_y_practicas.indice_de_la_ayuda_emergente",
      "revisado": true,
      "rol": "usa"
     }
@@ -44,53 +39,24 @@
    "conceptos": [
     {
      "alias": [
-      "Proponer ejercicios que se corrigen solos",
-      "ejercicios propuestos"
+      "Proponer los docstrings que faltan",
+      "docstrings propuestos"
      ],
      "avisos": [],
      "codigo": [],
-     "descripcion": "Uno o dos ejercicios que se corrigen solos por sección (enunciado, código de partida, pruebas y solución), propuestos por un modelo y comprobados ejecutándolos: la solución tiene que pasar sus pruebas en una página provisional, tras los bloques anteriores del capítulo.",
-     "id": "modelos_de_lenguaje.ejercicios_propuestos",
-     "nombre": "Ejercicios propuestos por un modelo",
+     "descripcion": "El docstring de lo que aún no lo tiene en las librerías (y la firma de los de Julia que no empiezan por ella), propuesto por un modelo con el estilo de la librería y comprobado sin ejecutar nada: la firma lleva los argumentos de la definición y el fichero, con él, sigue siendo código válido.",
+     "id": "modelos_de_lenguaje.docstrings_propuestos",
+     "nombre": "Docstrings propuestos por un modelo",
      "requisitos": [
       {
        "fuerza": "necesario",
-       "id": "ejecutar_el_codigo.ejercicio_autocorregible",
-       "por_que": "es lo que propone el modelo: un ejercicio con sus pruebas y su solución"
+       "id": "librerias_y_practicas.docstring",
+       "por_que": "es lo que propone el modelo: el docstring, con su firma en la primera línea"
       },
       {
        "fuerza": "necesario",
        "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
-       "por_que": "como todo lo que propone un modelo, espera la revisión del autor antes de entrar en el capítulo"
-      }
-     ],
-     "revisado": true,
-     "tipo": "herramienta"
-    },
-    {
-     "alias": [
-      "revisión crítica"
-     ],
-     "avisos": [],
-     "codigo": [],
-     "descripcion": "Un modelo lee cada sección como un colega exigente y señala lo que conviene arreglar (lo que no entendería un lector que empieza, dependencias hacia delante, errores, notación incoherente, resultados guardados que no casan, afirmaciones sin fuente), cada observación con el trozo literal del texto; no cambia nada.",
-     "id": "modelos_de_lenguaje.revision_critica",
-     "nombre": "Revisión crítica de un capítulo",
-     "requisitos": [
-      {
-       "fuerza": "necesario",
-       "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
-       "por_que": "sus observaciones esperan al autor, como todo lo que propone un modelo"
-      },
-      {
-       "fuerza": "recomendable",
-       "id": "escribir_un_capitulo.dependencias_hacia_delante",
-       "por_que": "una de sus lentes busca las dependencias hacia delante"
-      },
-      {
-       "fuerza": "recomendable",
-       "id": "mapa_de_conceptos.concepto",
-       "por_que": "sabe qué explica el códice más adelante por los conceptos del mapa"
+       "por_que": "como todo lo que propone un modelo, espera la revisión del autor antes de entrar en la librería"
       }
      ],
      "revisado": true,
@@ -100,11 +66,13 @@
    "definidos": [
     "modelos_de_lenguaje.comprobacion_de_las_preguntas",
     "modelos_de_lenguaje.modo_autor",
-    "modelos_de_lenguaje.usos_de_funciones_y_conceptos"
+    "modelos_de_lenguaje.usos_de_funciones_y_conceptos",
+    "modelos_de_lenguaje.ejercicios_propuestos",
+    "modelos_de_lenguaje.revision_critica"
    ],
    "estado": "aceptada",
-   "fecha": "2026-12-19 10:12",
-   "huella": "ec6d0b8df7b8",
+   "fecha": "2026-12-20 10:59",
+   "huella": "c93d160294c1",
    "modelo": "claude-opus-5-5",
    "titulo": "Lo que propone",
    "ya_no_estan": []

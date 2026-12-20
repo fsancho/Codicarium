@@ -66,7 +66,7 @@
   },
   "lo_que_propone": {
    "fecha": "2026-12-18 23:15",
-   "huella": "ec6d0b8df7b8",
+   "huella": "c93d160294c1",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -172,6 +172,32 @@
       "Se descarta: una observación tiene que señalar un trozo que esté en la sección.",
       "Llega a Revisiones marcada como «quizá ya atendida».",
       "Se le pide al modelo que la repita con otro trozo."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "modelos_de_lenguaje.docstrings_propuestos"
+     ],
+     "correcta": 0,
+     "enunciado": "Un modelo propone el docstring de una función de Julia de una librería del códice. ¿Qué se comprueba antes de que llegue a Revisiones?",
+     "errores": [
+      "",
+      "Los docstrings se comprueban sin ejecutar nada: la firma contra la definición y el fichero, que siga siendo código válido.",
+      "Se comprueban solos, aunque luego también se revisan: la firma y que el fichero siga siendo válido.",
+      "El modelo imita el estilo de los docstrings de la librería, pero no se compara con ninguno."
+     ],
+     "explicacion": "Los docstrings propuestos se comprueban sin ejecutar nada: en Julia, la primera línea tiene que ser la firma, con los argumentos de la definición (en JavaScript, los `@param` tienen que ser sus parámetros), y el fichero, con el docstring puesto, tiene que seguir siendo código válido.",
+     "id": "6cac5c7510",
+     "nivel": "recordar",
+     "opciones": [
+      "Que su primera línea sea la firma, con los argumentos de la definición, y que el fichero, con el docstring puesto, siga siendo código válido.",
+      "Que la función devuelva lo que dice el docstring, ejecutándola con varios valores.",
+      "Nada: los docstrings no se comprueban, solo se revisan.",
+      "Que el docstring sea igual al de la misma función en otra librería."
      ],
      "revisado": true,
      "tipo": "opcion"

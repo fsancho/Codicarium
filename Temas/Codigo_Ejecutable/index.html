@@ -178,7 +178,7 @@ figura(svg.join(''));
 lados.length + ' polígonos regulares'
 ~~~~
 
-Las librerías del códice se cargan con `cargar("Ejemplo.js")` (las de `[codigo.javascript] librerias`), y los módulos de la web con `import("url")`: si la última expresión del bloque es una promesa, el bloque la espera. No hay `await` de primer nivel (un bloque es un script, no un módulo): se encadena con `.then(…)`.
+Las librerías del códice se cargan con `cargar("Ejemplo.js")` (las de `[codigo.javascript] librerias`; una sola vez en la sesión de la página, como un `import` de Python: volver a cargarla no hace nada, y tras editarla, «Reiniciar»), y los módulos de la web con `import("url")`: si la última expresión del bloque es una promesa, el bloque la espera. No hay `await` de primer nivel (un bloque es un script, no un módulo): se encadena con `.then(…)`.
 
 ### Un mismo ejemplo en varios lenguajes
 

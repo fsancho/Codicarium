@@ -736,7 +736,9 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
 # (y las piezas interactivas que propone un modelo, que se ven funcionando en la bandeja y van a su sección)
 "piezas/proponer_pieza.jl",
 # (y los ejercicios que propone un modelo, ya comprobados, y las observaciones de la revisión crítica: en la bandeja)
-"ejercicios/proponer_ejercicios.jl", "revision/revision_critica.jl")
+"ejercicios/proponer_ejercicios.jl", "revision/revision_critica.jl",
+# (y los docstrings que propone un modelo para lo que no lo tiene en las librerías, que van a su sitio en el fichero)
+"ayuda/proponer_docstrings.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 # (los mensajes al AUTOR —errores y avisos que llegan a la página, lo que se escribe en la consola—, en su idioma: ta y tna

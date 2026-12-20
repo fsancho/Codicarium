@@ -457,7 +457,7 @@ Each exercise, with exactly this form (nothing before or after, and no ``` aroun
     example if it helps. Formulas between $…$, as in the text.
 
     ```{valla} live {ejercicio}
-    the starting code: the signature and a body that does not solve it yet (with a “your code” comment)
+    the starting code: the signature and a body that does not solve it yet (with a “your code” comment), which can be run as it is (in Python, with a “pass”)
     ```
 
     ```{valla} {pruebas}
@@ -474,8 +474,8 @@ The rules:
   expected. From 3 to 6 tests per exercise, that really check (normal cases and some edge case), fast and without
   randomness (or with a seed).
 - The solution MUST PASS its tests: they will be run to check it, in the page, after the earlier blocks of the chapter.
-- What the page already defines (functions, data, loaded libraries) can be used, without loading it again (a JavaScript
-  library loaded twice gives an error). Anything new, with a name that does not clash with what is already there,
+- What the page already defines (functions, data, loaded libraries) can be used, without loading it again. Anything
+  new, with a name that does not clash with what is already there,
   expressive and in the language of the text.
 - No files, no network, no keyboard input; no figures.
 - No label after the “#” of the title (exercises are numbered automatically).
@@ -506,6 +506,8 @@ TEXT OF THE SECTION:
 "proponer_ejercicios.lenguaje" = """an exercise is in {otro}: they must be in {lenguaje}"""
 "proponer_ejercicios.sin_pruebas" = """an exercise does not have its tests (the tests block, right after it)"""
 "proponer_ejercicios.sin_solucion" = """an exercise does not have its solution (the solution block, after the tests)"""
+"proponer_ejercicios.redefine" = """the exercise defines “{nombre}” again, which is already defined in the page (by a library or an earlier block): the following blocks would use the reader's one; ask for something with another name"""
+"proponer_ejercicios.partida" = """the starting code is not valid code as it is ({error}): it must be possible to run it before completing it (in Python, with a “pass”)"""
 "proponer_ejercicios.cita" = """the citation @{clave} is not in the section: do not invent citations"""
 "proponer_ejercicios.reintento" = """There are problems: {problemas}. Repeat the COMPLETE exercises, corrected, in the same form."""
 "proponer_ejercicios.no_pasa" = """When run, the solution does NOT pass its tests: {problemas}. Fix the solution or the tests (whichever is wrong) and repeat the COMPLETE exercises, in the same form."""
@@ -558,3 +560,78 @@ TEXT OF THE SECTION:
 """
 "revision_critica.ninguno" = """(none)"""
 "revision_critica.reintento" = """Your answer is not valid: it must be ONLY the JSON object {"observaciones": […]}. Repeat it."""
+"proponer_docstrings" = """
+You write the DOCSTRING of a function (or a type) of a library of a university book (a “codex”). It is the source of
+the help the reader sees when hovering over its name in the book's code blocks: in a few lines and in English, it has
+to tell WHAT it does, what it receives and what it returns, with the names of the code and without repeating the code.
+
+{forma}
+
+The rules:
+- Short: from 2 to 10 lines. What it does, in one sentence; then, the arguments that are not self-explanatory and what
+  it returns; if it helps, one line about when to use it or a short example. Nothing that is not in the code.
+- In the style of the sample docstrings of the same library, if there are any (their tone, their form, how they name
+  things).
+- Formulas, if needed, as in the text of the book ($…$).
+- Answer ONLY with the content of the docstring, without the quotes or the comment around it (the tool adds them) and
+  with nothing before or after.
+"""
+"proponer_docstrings.forma_julia" = """
+In Julia, the FIRST line is the SIGNATURE, indented with four spaces, as it is called (with its arguments, the keyword
+ones after “;” and, if known, what it returns: `    mean(xs) -> Float64`); if it has several forms, one indented line
+for each. Then, a blank line and the explanation, without indentation. For a type, the first line is its constructor
+(`    Point(x, y)`). Inside a Julia docstring, `$` and `\\` are written `\\$` and `\\\\` (a formula: `\\$\\\\sqrt{n}\\$`):
+without the backslash, Julia would interpolate the `$` and take `\\f` or `\\n` as special characters."""
+"proponer_docstrings.forma_python" = """
+In Python, the first line is a one-sentence summary; then, a blank line and the rest (the arguments, in a short list if
+there are several). Without the signature: the help takes it from its `def`."""
+"proponer_docstrings.forma_javascript" = """
+In JavaScript it is a JSDoc comment: first the explanation; then, one line `@param {type} name - what it is` for each
+parameter (with the EXACT names of the definition) and one `@returns {type} what it returns`. Without the “/**”, “*/”
+or the asterisks at the start of each line."""
+"proponer_docstrings.sin_firma" = """
+This function ALREADY has a docstring, but it does not start with its signature. Return it COMPLETE with the signature
+in front (the indented line and a blank one), without changing the rest except for an obvious error."""
+"proponer_docstrings.rotulos" = """
+BOOK: “{libro}”. LIBRARY: {libreria} ({lenguaje}). {cual}: {nombre}.
+{caso}
+HEADER OF THE LIBRARY:
+<<<
+{cabecera}
+>>>
+
+SAMPLE DOCSTRINGS (from the same library):
+<<<
+{muestras}
+>>>
+
+WHERE THE BOOK USES IT:
+<<<
+{usos}
+>>>
+
+ITS DEFINITION:
+<<<
+{codigo}
+>>>
+{actual}"""
+"proponer_docstrings.actual" = """
+ITS CURRENT DOCSTRING (without the signature):
+<<<
+{doc}
+>>>
+"""
+"proponer_docstrings.sin_muestras" = """(none: this library has no docstrings yet)"""
+"proponer_docstrings.sin_usos" = """(it does not appear in the chapters)"""
+"proponer_docstrings.tipo" = """TYPE"""
+"proponer_docstrings.funcion" = """FUNCTION"""
+"proponer_docstrings.vacio" = """the answer is empty"""
+"proponer_docstrings.comillas" = """do not write “{delimitador}”: only the content of the docstring"""
+"proponer_docstrings.largo" = """it is too long: from 2 to 10 lines"""
+"proponer_docstrings.firma" = """the first line must be the signature, indented with four spaces: “    {nombre}(…)”"""
+"proponer_docstrings.argumento" = """“{argumento}”, from the signature, is not in the definition"""
+"proponer_docstrings.param" = """@param {parametro} is not a parameter of the function"""
+"proponer_docstrings.dolar" = """in Julia, “$” is written “\\$” inside a docstring (otherwise it is interpolated)"""
+"proponer_docstrings.barra" = """in Julia, the backslash of a formula is written double inside a docstring (“\\\\frac”, not “\\frac”)"""
+"proponer_docstrings.sintaxis" = """with it, the file is no longer valid code: {error}"""
+"proponer_docstrings.reintento" = """There are problems: {problemas}. Repeat the COMPLETE docstring, corrected, in the same form."""

@@ -290,7 +290,7 @@
    "id": "ayuda_faltan",
    "seccion": "Ayuda de las librerías",
    "titulo": "Listar lo que no tiene docstring",
-   "cuando": "Tras añadir funciones a una librería.",
+   "cuando": "Tras añadir funciones a una librería. Lista también las funciones de Julia cuyo docstring no empieza por su firma.",
    "duracion": "unos 20 s",
    "parametros": [],
    "programa": "julia_libro",
@@ -298,6 +298,57 @@
    "argumentos": [
     "--faltan"
    ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "proponer_docstrings",
+   "seccion": "Ayuda de las librerías",
+   "titulo": "Proponer los docstrings que faltan (LLM)",
+   "cuando": "Un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) escribe el docstring de lo que no lo tiene en las librerías (Julia, Python y JavaScript), con el estilo de los que ya tienen, y la firma de los de Julia que no empiezan por ella. Recibe el código de la definición y dónde la usa el códice. Se comprueban solos: la firma tiene los argumentos de la definición, los @param de JavaScript son sus parámetros y el fichero, con el docstring puesto, sigue siendo código válido. Se revisan en «Revisar», donde se aceptan (tal cual o retocados) y van a su sitio en el fichero, o se quitan. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "unos segundos por docstring",
+   "parametros": [
+    {
+     "nombre": "libreria",
+     "tipo": "texto",
+     "etiqueta": "Solo las librerías cuyo nombre contiene… (vacío = todas)"
+    },
+    {
+     "nombre": "lenguaje",
+     "tipo": "texto",
+     "etiqueta": "Lenguaje (julia, python o javascript; vacío = todos)"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/ayuda/proponer_docstrings.jl",
+   "argumentos": [
+    {
+     "param": "libreria",
+     "forma": "opcion",
+     "prefijo": "--libreria=",
+     "patron": "^[A-Za-z0-9_./\\-]{1,100}$",
+     "error": "nombre de librería no válido"
+    },
+    {
+     "param": "lenguaje",
+     "forma": "opcion",
+     "prefijo": "--lenguaje=",
+     "patron": "^(julia|python|javascript|Julia|Python|JavaScript|JS|js)$",
+     "error": "lenguaje no válido (julia, python o javascript)"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
    "poner_al_dia": false
   },
   {

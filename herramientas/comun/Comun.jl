@@ -28,6 +28,7 @@ include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "configuracio
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "bloques.jl"))   # los bloques ejecutables de una página
 using .Bloques
 include(joinpath(@__DIR__, "entidades_html.jl"))
+include(joinpath(@__DIR__, "sintaxis.jl"))           # codigo_valido: ¿se puede leer este código, sin ejecutarlo?
 include(joinpath(@__DIR__, "reemplazar.jl"))
 # (t y tn, los del servidor del códice: los textos que una herramienta ESCRIBE en las páginas del códice —un capítulo o
 #  un curso nuevos—, en su idioma. En la herramienta: using Main.Comun.Idioma: t, tn; e Idioma.cargar!(raiz) antes)
@@ -37,7 +38,7 @@ export RAIZ_SISTEMA, ta, tna, ta_luego, ta_dato, instrucciones_modelo, configura
        bloques_de_pagina, lenguaje_normalizado,
        ruta_libreria, leer_json, json_texto, leer_texto, escribir_texto, casa_comodin, casa_algun_comodin,
        ruta_desde, desescapar_html, objeto, texto_python, verdadero, Objeto, copiar_con_fecha, recorrer, sustituir_con, FIN_TEXTO_PYTHON, lineas_python, codificar_url,
-       reemplazar_fichero, titulo_sin_nivel, seccion_avanzada, ALIAS_BLOQUES, tipo_bloque, es_bloque
+       reemplazar_fichero, codigo_valido, titulo_sin_nivel, seccion_avanzada, ALIAS_BLOQUES, tipo_bloque, es_bloque
 
 # ───────────────────── el NIVEL de una sección (PLAN.md §4): «## Título {avanzado}» ─────────────────────
 # El autor marca una sección como avanzada al final de su título; markdeep-plus quita la marca del texto (el ancla no

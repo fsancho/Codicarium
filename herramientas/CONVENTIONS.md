@@ -177,7 +177,7 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
 - **The language** is the first word of the fence: `~~~~ Julia live`, `~~~~ Python live`, `~~~~ JS live`. Each language
   has its session (the blocks of one do not see what is in another) and its runner: Julia, the codex server;
   JavaScript, the browser itself (`md/ejecutor_javascript.js`: it also works without a server and on the published
-  website; its libraries are loaded with `load("x.js")` and ES modules with `import("url").then(…)`; its figures are an
+  website; its libraries are loaded with `load("x.js")` (once per session, like an `import`) and ES modules with `import("url").then(…)`; its figures are an
   `OffscreenCanvas` or `figure(svg)`, or a LIVE CANVAS, `canvas(width, height)`, shown at once under the block
   (animations, WebGL with three.js, mouse and keyboard events; a block with animation or events goes BETWEEN BRACES,
   `{ … }`, so that its names are its own: the blocks share the global space, and if another one redefines `g`, the
@@ -259,7 +259,11 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   block with the theory; an interface with FUNCTIONS AS ARGUMENTS (neighbours, heuristic, energy…); compatibility with
   Julia 1.10.
 - **Docstrings**: the first indented line is the SIGNATURE (`    f(x, y; k) -> Type`). The pages' pop-up help comes
-  from them (`md/ayuda_julia.js`, task «Regenerate the tooltip help index»).
+  from them (`md/ayuda_julia.js`, task «Regenerate the tooltip help index»). The missing ones (and the signature of the
+  Julia ones that do not start with it) can be PROPOSED by a model (task «Propose the missing docstrings»,
+  `ayuda/proponer_docstrings.jl`), in the style of the existing ones: they are checked automatically (the signature,
+  with the arguments of the definition; the file, still valid with them) and reviewed in the tray; when accepted, they
+  go to their place in the file.
 - A library does not assume it is loaded in `Main` (it uses `@__MODULE__`).
 - **Name clashes** between libraries (they are loaded together in the same session): no module unless the library is
   large or has a TYPE that would clash with another one and cannot be renamed naturally. Only types with the same name

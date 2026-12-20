@@ -376,7 +376,7 @@
   },
   "los_lenguajes/javascript": {
    "fecha": "2026-12-18 23:14",
-   "huella": "c52b76ac1f1b",
+   "huella": "aeb7f5db85c6",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 3,
@@ -429,6 +429,32 @@
       "import(url).then(m => m.f(3))",
       "const m = await import(url); m.f(3)",
       "const m = import(url); m.f(3)"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "julia_y_javascript.javascript_en_el_navegador"
+     ],
+     "correcta": 1,
+     "enunciado": "Dos bloques de JavaScript de la misma página empiezan con `cargar(\"Ejemplo.js\")`, una librería del códice que define `const media = …` en su primer nivel. ¿Qué pasa al ejecutar el segundo?",
+     "errores": [
+      "Eso pasaría si se cargara dos veces; `cargar` carga cada librería una sola vez en la sesión de la página.",
+      "",
+      "Para volver a cargarla tras editarla está «Reiniciar», que empieza una sesión nueva.",
+      "Los bloques de un mismo lenguaje de una página comparten su sesión."
+     ],
+     "explicacion": "`cargar` carga cada librería una sola vez en la sesión de la página, como un `import` de Python: volver a pedirla no hace nada (cargarla otra vez daría error con las declaraciones `const` de su primer nivel). Tras editarla, «Reiniciar» la vuelve a cargar.",
+     "id": "9a1ef34faf",
+     "nivel": "comprender",
+     "opciones": [
+      "Da un error: `media` ya estaba declarada en la sesión de la página.",
+      "Nada especial: la librería ya está cargada en la sesión, así que ese `cargar` no hace nada y el bloque usa la `media` que ya había.",
+      "Vuelve a cargar la librería, con lo que haya cambiado en el fichero desde el primer bloque.",
+      "El segundo bloque no ve `media`: cada bloque de JavaScript tiene su propia sesión."
      ],
      "revisado": true,
      "tipo": "opcion"

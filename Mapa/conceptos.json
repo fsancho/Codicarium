@@ -4385,6 +4385,12 @@
      "rol": "amplía"
     },
     {
+     "unidad": "modelos_de_lenguaje",
+     "seccion": "Lo que propone",
+     "ancla": "lo_que_propone",
+     "rol": "usa"
+    },
+    {
      "unidad": "donde_esta_cada_cosa",
      "seccion": "Lo que se deriva solo",
      "ancla": "lo_que_se_deriva_solo",
@@ -6517,6 +6523,36 @@
      "fuerza": "recomendable",
      "id": "mapa_de_conceptos.concepto",
      "por_que": "sabe qué explica el códice más adelante por los conceptos del mapa"
+    }
+   ]
+  },
+  {
+   "id": "modelos_de_lenguaje.docstrings_propuestos",
+   "nombre": "Docstrings propuestos por un modelo",
+   "tipo": "herramienta",
+   "unidad": "modelos_de_lenguaje",
+   "descripcion": "El docstring de lo que aún no lo tiene en las librerías (y la firma de los de Julia que no empiezan por ella), propuesto por un modelo con el estilo de la librería y comprobado sin ejecutar nada: la firma lleva los argumentos de la definición y el fichero, con él, sigue siendo código válido.",
+   "alias": [
+    "Proponer los docstrings que faltan",
+    "docstrings propuestos"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "modelos_de_lenguaje",
+    "seccion": "Lo que propone",
+    "ancla": "lo_que_propone"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "librerias_y_practicas.docstring",
+     "por_que": "es lo que propone el modelo: el docstring, con su firma en la primera línea"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
+     "por_que": "como todo lo que propone un modelo, espera la revisión del autor antes de entrar en la librería"
     }
    ]
   },

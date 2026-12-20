@@ -76,7 +76,7 @@ Cada ejercicio, exactamente con esta forma (sin nada antes ni después y sin ```
     ayuda. Las fórmulas, entre $…$, como en el texto.
 
     ```{valla} live {ejercicio}
-    el código de partida: la firma y un cuerpo que todavía no lo resuelve (con un comentario «tu código»)
+    el código de partida: la firma y un cuerpo que todavía no lo resuelve (con un comentario «tu código»), que se pueda ejecutar tal cual (en Python, con un «pass»)
     ```
 
     ```{valla} {pruebas}
@@ -94,8 +94,8 @@ Las reglas:
   (o con semilla).
 - La solución TIENE QUE PASAR sus pruebas: se ejecutarán para comprobarlo, en la página, después de los bloques
   anteriores del capítulo.
-- Lo que ya define la página (funciones, datos, librerías cargadas) se puede usar, sin volver a cargarlo (una
-  librería de JavaScript cargada dos veces da error). Lo nuevo, con un nombre que no choque con lo que ya hay,
+- Lo que ya define la página (funciones, datos, librerías cargadas) se puede usar, sin volver a cargarlo. Lo nuevo,
+  con un nombre que no choque con lo que ya hay,
   expresivo y en el idioma del texto.
 - Nada de ficheros, red ni entrada por teclado; nada de figuras.
 - Sin etiqueta tras el «#» del título (los ejercicios se numeran solos).
@@ -121,12 +121,16 @@ instrucciones(raiz, lenguaje) = (p = palabras(raiz);
     rellenar(INSTRUCCIONES; lenguaje = VALLA[lenguaje] == "JS" ? "JavaScript" : VALLA[lenguaje], valla = VALLA[lenguaje],
              bloque = p.bloque, ejercicio = p.ejercicio, pruebas = p.pruebas, solucion = p.solucion))
 
+"Todo el código de los bloques del capítulo en ese lenguaje ANTES de la unidad (o, con `con_la_unidad`, hasta su final: donde va el ejercicio)."
+function codigo_previo(lineas, u, lenguaje; con_la_unidad = false)
+    r = lineas_unidad(lineas, u)
+    hasta = r === nothing ? 0 : con_la_unidad ? last(r) : first(r)
+    return join([b.codigo for b in bloques_de_pagina(join(lineas, "\n")) if b.linea < hasta && b.lenguaje == lenguaje], "\n\n")
+end
+
 "El código de los bloques del capítulo en ese lenguaje ANTES de la unidad (los últimos MAX_CODIGO caracteres)."
 function codigo_anterior(lineas, u, lenguaje)
-    r = lineas_unidad(lineas, u)
-    hasta = r === nothing ? 0 : first(r)
-    trozos = [b.codigo for b in bloques_de_pagina(join(lineas, "\n")) if b.linea < hasta && b.lenguaje == lenguaje]
-    codigo = join(trozos, "\n\n")
+    codigo = codigo_previo(lineas, u, lenguaje)
     length(codigo) > MAX_CODIGO && (codigo = "[…]\n" * last(codigo, MAX_CODIGO))
     return isempty(strip(codigo)) ? instrucciones_modelo("proponer_ejercicios.sin_codigo", "(ninguno)") : codigo
 end
@@ -149,12 +153,61 @@ end
 
 aviso(texto; huecos...) = rellenar(texto; huecos...)
 
-"""
-    problemas(texto, lenguaje, seccion, etiquetas_capitulo) -> [String]
+"Los nombres que DEFINE un código (funciones, tipos, constantes; no las variables sueltas)."
+function nombres_definidos(codigo, lenguaje)
+    patrones = lenguaje == "julia" ? [r"(?m)^\s*function\s+([^\W\d][\w!]*)", r"(?m)^\s*([^\W\d][\w!]*)\s*\([^()]*\)\s*=(?!=)",
+                                      r"(?m)^\s*(?:mutable\s+)?struct\s+([^\W\d]\w*)", r"(?m)^\s*const\s+([^\W\d]\w*)"] :
+               lenguaje == "python" ? [r"(?m)^\s*(?:async\s+)?def\s+([A-Za-z_]\w*)", r"(?m)^\s*class\s+([A-Za-z_]\w*)"] :
+               [r"(?m)^\s*(?:async\s+)?function\s*\*?\s+([A-Za-z_$][\w$]*)", r"(?m)^\s*(?:const|let|var|class)\s+([A-Za-z_$][\w$]*)"]
+    return Set(String(m.captures[1]) for p in patrones for m in eachmatch(p, codigo))
+end
 
-Lo que no vale de la FORMA de unos ejercicios (para pedir al modelo que lo corrija, y para avisar al autor).
 """
-function problemas(texto, lenguaje, seccion, etiq)
+    nombres_de_la_pagina(raiz, codigo, lenguaje) -> Set{String}
+
+Lo que ya está definido en la sesión de la página cuando llega el ejercicio: lo que definen los bloques anteriores y lo
+que traen al espacio de nombres las librerías que cargan (los `include` de Julia, con lo que incluyen; los `cargar` de
+JavaScript; los `from x import` de Python, porque un `import x` deja sus nombres dentro de `x`). Del índice de la ayuda.
+"""
+function nombres_de_la_pagina(raiz, codigo, lenguaje)
+    ya = nombres_definidos(codigo, lenguaje)
+    f = joinpath(raiz, "md", "ayuda_julia.js")
+    isfile(f) || return ya
+    s = read(f, String)
+    ind = try Comun.JSON.parse(s[findfirst('{', s):findlast('}', s)]) catch; return ya end
+    libs = get(ind, "librerias", Dict())
+    cargadas, sueltos = Set{String}(), Set{String}()
+    if lenguaje == "julia"
+        pendientes = [String(m.captures[1]) for m in eachmatch(r"include\(\s*\"([^\"]+)\"", codigo)]
+        while !isempty(pendientes)
+            l = basename(pop!(pendientes))
+            l in cargadas && continue
+            push!(cargadas, l)
+            append!(pendientes, get(get(libs, l, Dict()), "incluye", String[]))
+        end
+    elseif lenguaje == "javascript"
+        union!(cargadas, [basename(String(m.captures[1])) for m in eachmatch(r"(?:cargar|load)\(\s*[\"']([^\"']+)[\"']", codigo)])
+    else
+        for m in eachmatch(r"(?m)^\s*from\s+([\w.]+)\s+import\s+([^\n#]+)", codigo)
+            lib = replace(m.captures[1], '.' => '/') * ".py"
+            nombres = strip(replace(m.captures[2], r"[()]" => ""))
+            nombres == "*" ? push!(cargadas, lib) : union!(sueltos, [strip(first(split(x, " as "))) for x in split(nombres, ',')])
+        end
+    end
+    for (nombre, es) in get(ind, "nombres", Dict()), e in es
+        (e["lib"] in cargadas || basename(e["lib"]) in cargadas) && push!(ya, nombre)
+    end
+    return union!(ya, sueltos)
+end
+
+"""
+    problemas(texto, lenguaje, seccion, etiquetas_capitulo, ya = Set()) -> [String]
+
+Lo que no vale de la FORMA de unos ejercicios (para pedir al modelo que lo corrija, y para avisar al autor). `ya`: los
+nombres que ya están definidos en la página (`nombres_de_la_pagina`): un ejercicio que los vuelve a definir cambiaría
+lo que usan los bloques siguientes.
+"""
+function problemas(texto, lenguaje, seccion, etiq, ya = Set{String}())
     p = String[]
     cabeceras = [m for m in (match(RE_CABECERA, l) for l in split(texto, '\n')) if m !== nothing]
     ejercicios = filter(m -> tipo_bloque(m.captures[1]) == "ejercicio", cabeceras)
@@ -174,6 +227,13 @@ function problemas(texto, lenguaje, seccion, etiq)
                                                  otro = b.lenguaje, lenguaje = lenguaje))
         isempty(strip(b.pruebas)) && push!(p, aviso(instrucciones_modelo("proponer_ejercicios.sin_pruebas", "un ejercicio no tiene sus pruebas (el bloque de pruebas, justo detrás)")))
         isempty(strip(b.solucion)) && push!(p, aviso(instrucciones_modelo("proponer_ejercicios.sin_solucion", "un ejercicio no tiene su solución (el bloque de la solución, tras las pruebas)")))
+        # (el código de partida, tal cual, tiene que poder ejecutarse: el lector puede pulsar «Ejecutar» antes de escribir
+        #  nada, y un `def f():` con solo un comentario dentro ni siquiera es Python)
+        ok, error = codigo_valido(b.codigo, b.lenguaje)
+        ok === false && push!(p, aviso(instrucciones_modelo("proponer_ejercicios.partida", "el código de partida no es código válido tal cual ({error}): que se pueda ejecutar antes de completarlo (en Python, con un «pass»)"); error = error))
+        for n in sort(collect(intersect(union(nombres_definidos(b.codigo, b.lenguaje), nombres_definidos(b.solucion, b.lenguaje)), ya)))
+            push!(p, aviso(instrucciones_modelo("proponer_ejercicios.redefine", "el ejercicio vuelve a definir «{nombre}», que ya está definido en la página (por una librería o un bloque anterior): los bloques siguientes usarían el del lector; pide algo con otro nombre"); nombre = n))
+        end
     end
     for m in eachmatch(r"[\[{;]\s*@([\w:.\-]+)", texto)
         occursin("@" * m.captures[1], seccion) ||
@@ -326,7 +386,7 @@ function proponer(raiz, carpeta; lenguaje = nothing, seccion = nothing, desfasad
             texto = get(r, u.clave, "")
             isempty(texto) && (println(io, "  · ", ta("«{titulo}»: sin respuesta en el cuaderno"; titulo = u.titulo)); continue)
             texto = limpiar_respuesta(texto)
-            avisos = ninguno(texto) ? String[] : problemas(texto, lenguaje, u.texto, etiq)
+            avisos = ninguno(texto) ? String[] : problemas(texto, lenguaje, u.texto, etiq, nombres_de_la_pagina(raiz, codigo_previo(lineas, u, lenguaje; con_la_unidad = true), lenguaje))
             apuntar(u, texto, avisos, nombre_modelo)
             decir(u, texto, avisos)
         end
@@ -362,7 +422,7 @@ function proponer(raiz, carpeta; lenguaje = nothing, seccion = nothing, desfasad
             r === nothing && return nothing
             texto = limpiar_respuesta(r.texto)
             ninguno(texto) && return texto, String[]
-            avisos = problemas(texto, lenguaje, u.texto, etiq)
+            avisos = problemas(texto, lenguaje, u.texto, etiq, nombres_de_la_pagina(raiz, codigo_previo(lineas, u, lenguaje; con_la_unidad = true), lenguaje))
             push!(mensajes, M.asistente(r.texto))
             (isempty(avisos) || intento == 2) && break
             push!(mensajes, M.usuario(aviso(instrucciones_modelo("proponer_ejercicios.reintento", "Hay problemas: {problemas}. Repite los ejercicios COMPLETOS, corregidos, con la misma forma.");
