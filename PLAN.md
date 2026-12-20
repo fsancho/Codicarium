@@ -1138,9 +1138,10 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          documento, import(…), await); con un `cargar` que ejecuta cada librería una vez en el ámbito global (vm, con la
          ruta relativa), el valor de la última línea en un console.log si es una expresión completa, y los `const`/`let`
          que otro bloque vuelve a declarar, en `let` y asignaciones. Probado en los tres capítulos del ejemplo con
-         JavaScript (se ejecutan enteras) y con LLAMUS (21 s, sin avisos). PENDIENTE: los nombres internos del código
-         que pone la herramienta (el `compartir` que no hace nada con `nombre` y `valor`, `error_del_bloque`, y en
-         JavaScript `cargadas` y `ruta`) siguen en español en un códice en inglés: que salgan del idioma del códice.
+         JavaScript (se ejecutan enteras) y con LLAMUS (21 s, sin avisos). Y los nombres del código que pone la
+         herramienta (los argumentos del `compartir` que no hace nada, el error del `try`, y en JavaScript el conjunto de
+         las librerías cargadas y la ruta), en el idioma del códice con t(): en inglés, name, value, block_error,
+         loaded y path. HECHO (20-12-2026), probado en los dos tutoriales con los tres lenguajes.
       e) BUSCAR EN EL CÓDICE. HECHO (20-12-2026): herramientas/buscar/buscar.jl y la página «Buscar» del panel (la lupa
          de la barra). Sin modelo: los conceptos del mapa por nombre, alias o descripción (dónde se explican, qué
          necesitan, quién los pide, dónde aparecen); las funciones y tipos del índice de la ayuda (firma, docstring y

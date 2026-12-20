@@ -303,12 +303,18 @@ function comentario(texto, lenguaje)
     return join(vcat(["#="], ls, ["=#"]), "\n")
 end
 
-"El código de un bloque que falla a propósito, dentro de un `try` que muestra el error y sigue."
+"""
+    con_try(codigo, lenguaje) -> String
+
+El código de un bloque que falla a propósito, dentro de un `try` que muestra el error y sigue. Los nombres que pone
+la práctica (aquí, el del error) van en el idioma del códice, como los del autor: `t("error_del_bloque")`.
+"""
 function con_try(codigo, lenguaje)
     dentro = join([isempty(strip(l)) ? "" : "    " * l for l in split(codigo, '\n')], "\n")
-    lenguaje == "python" && return "try:\n" * dentro * "\nexcept Exception as error_del_bloque:\n    print(repr(error_del_bloque))"
-    lenguaje == "javascript" && return "try {\n" * dentro * "\n} catch (error_del_bloque) {\n    console.log(String(error_del_bloque));\n}"
-    return "try\n" * dentro * "\ncatch error_del_bloque\n    showerror(stdout, error_del_bloque)\n    println()\nend"
+    e = t("error_del_bloque")
+    lenguaje == "python" && return "try:\n" * dentro * "\nexcept Exception as " * e * ":\n    print(repr(" * e * "))"
+    lenguaje == "javascript" && return "try {\n" * dentro * "\n} catch (" * e * ") {\n    console.log(String(" * e * "));\n}"
+    return "try\n" * dentro * "\ncatch " * e * "\n    showerror(stdout, " * e * ")\n    println()\nend"
 end
 
 "Una celda: su marca con el título, su explicación (si la hay) y su código."
@@ -360,6 +366,8 @@ function montar(raiz, carpeta, lenguaje, cs, fuera, comparte, cabecera, textos)
                                           join(vcat(["\"\"\""], cab, ["\"\"\""]), "\n")]
     libs = Comun.carpetas_codigo(raiz, "librerias")[lenguaje]
     destino = carpeta_practica(raiz, carpeta, lenguaje)
+    # (los nombres del código que pone la práctica, en el idioma del códice, como los del autor)
+    nom, val, ruta, cargadas = t("nombre"), t("valor"), t("ruta"), t("cargadas")
     if lenguaje == "python" && isdir(libs)
         push!(partes, celda_texto(t("La carpeta de las librerías del códice (relativa a esta)"), "",
                                   "import sys\nsys.path.insert(0, \"" * ruta_relativa(libs, destino) * "\")", lenguaje))
@@ -370,18 +378,19 @@ function montar(raiz, carpeta, lenguaje, cs, fuera, comparte, cabecera, textos)
         fn = usa_cargar ? "cargar" : "load"           # (el nombre que usan los bloques; los dos, si usan los dos)
         push!(partes, celda_texto(t("{funcion}(): una librería del códice, como en la página"; funcion = fn),
                                   t("Como en la página, {funcion}(\"x.js\") ejecuta la librería en el ámbito global, una sola vez; aquí la busca en la carpeta de las librerías, relativa a esta."; funcion = fn),
-                                  "const cargadas = new Set();\n" *
-                                  "function " * fn * "(nombre) {\n" *
-                                  "    if (cargadas.has(nombre)) return;\n" *
-                                  "    cargadas.add(nombre);\n" *
-                                  "    const ruta = require(\"path\").join(__dirname, \"" * ruta_relativa(libs, destino) * "\", nombre);\n" *
-                                  "    require(\"vm\").runInThisContext(require(\"fs\").readFileSync(ruta, \"utf8\"), {filename: ruta});\n" *
+                                  "const " * cargadas * " = new Set();\n" *
+                                  "function " * fn * "(" * nom * ") {\n" *
+                                  "    if (" * cargadas * ".has(" * nom * ")) return;\n" *
+                                  "    " * cargadas * ".add(" * nom * ");\n" *
+                                  "    const " * ruta * " = require(\"path\").join(__dirname, \"" * ruta_relativa(libs, destino) * "\", " * nom * ");\n" *
+                                  "    require(\"vm\").runInThisContext(require(\"fs\").readFileSync(" * ruta * ", \"utf8\"), {filename: " * ruta * "});\n" *
                                   "}" * (usa_load && usa_cargar ? "\nconst load = cargar;" : ""), lenguaje))
     end
     if !isempty(comparte)
-        defs = lenguaje == "julia" ? join([c * "(nombre, valor; kw...) = valor" for c in comparte], "\n") :
-               lenguaje == "javascript" ? join(["function " * c * "(nombre, valor) { return valor; }" for c in comparte], "\n") :
-                                     join(["def " * c * "(nombre, valor, **kw):\n    return valor" for c in comparte], "\n\n")
+        args = nom * ", " * val
+        defs = lenguaje == "julia" ? join([c * "(" * args * "; kw...) = " * val for c in comparte], "\n") :
+               lenguaje == "javascript" ? join(["function " * c * "(" * args * ") { return " * val * "; }" for c in comparte], "\n") :
+                                     join(["def " * c * "(" * args * ", **kw):\n    return " * val for c in comparte], "\n\n")
         push!(partes, celda_texto(t("Lo que en el capítulo pasa datos a otro lenguaje"),
                                   t("En el capítulo, {funcion}(nombre, valor) deja un dato para los bloques de otro lenguaje; aquí no hace falta, así que no hace nada."; funcion = first(comparte)),
                                   defs, lenguaje))
