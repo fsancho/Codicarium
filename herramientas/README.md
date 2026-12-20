@@ -171,7 +171,7 @@ El panel solo escucha en este ordenador, solo ejecuta las tareas de su lista (co
 - `imagenes/`: el registro de créditos de las imágenes.
 - `bibliografia/`: el registro de referencias bibliográficas, su verificación y su validación.
 - `vscode-markdeep/`: la extensión de VS Code para editar las páginas.
-- `editor/`: el editor de capítulos de la página «Escribir» del panel (desde «Contenido», el ✎ de cada capítulo) (leer, guardar con cuidado, comprobar).
+- `editor/`: el editor de capítulos de la página «Escribir» del panel (desde «Contenido», el ✎ de cada capítulo) (leer, guardar con cuidado, comprobar) y su asistente (`asistente_escribir.jl`).
 - `configuracion/`: libro.toml (leerlo, editarlo y aplicar lo estático) y llm.toml (la página «Configuración»).
 - `nuevo_libro/`: crear un códice nuevo con este sistema (`nuevo_libro.jl`, su `esqueleto/` y, con `--ejemplo`, el códice de
   ejemplo de `ejemplo/`), ponerle al día el sistema (`actualizar_sistema.jl`) y traer de él los arreglos del sistema
@@ -242,6 +242,16 @@ no cambia lo que se ve (comprobado con todos los capítulos de dos códices).
 «Imagen»: sube una imagen a `Temas/<capítulo>/img/` y la apunta en `img/creditos.json` con lo que dice el autor (suya, o
 ajena con autor, fuente y licencia, obligatorios), revisada; o inserta una que el capítulo ya tiene
 (`herramientas/imagenes/subir.jl`).
+
+«Asistente»: sobre el trozo seleccionado (o el párrafo del cursor), el modelo del autor (`[modelos] generar` de
+`libro.toml`, o el del `llm.toml`) lo aclara, propone un ejemplo, revisa la redacción o la notación, o hace otra
+petición. Recibe el trozo con su sección (o el capítulo entero, para la notación) y los conceptos que el códice explica
+más adelante (del mapa). La respuesta es una sugerencia retocable que se comprueba sin modelo: los avisos de
+`Editor.comprobar` que añadiría, las citas, referencias y etiquetas que se perderían del trozo (y, al revisar la
+redacción, sus fórmulas), un `$` sin pareja, `<` o `>` pegados en una fórmula, un bloque `!!!` sin sangrar y el código
+de sus bloques (`codigo_valido`). Solo entra en el texto con «Ponerla en el texto» (Ctrl+Z la quita). La petición va en
+segundo plano, en el proceso del panel (`/api/asistente`); sin modelo por la API, la página da la petición para
+copiarla a un chat y comprueba igual la respuesta pegada. Por dentro: `herramientas/editor/asistente_escribir.jl`.
 
     julia --project=Julia/Servidor herramientas/editor/editor.jl comprobar <carpeta>    los avisos de un capítulo
 

@@ -178,6 +178,27 @@
   .existente { border: 1px solid var(--borde); border-radius: 6px; padding: .4em; font-size: .8em; text-align: center; }
   .existente img { max-width: 100%; height: 6.5em; object-fit: contain; display: block; margin: 0 auto .3em; }
   .existente .sin { color: var(--rojo); }
+  /* el ASISTENTE: la sugerencia del modelo sobre el trozo, retocable, con sus comprobaciones */
+  #d-asistente { max-width: min(60em, 96vw); }
+  #d-asistente pre.antigua { max-height: 10em; margin: .4em 0 .6em; }
+  #d-asistente details { margin-bottom: .6em; }
+  #d-asistente summary { cursor: pointer; }
+  #d-asistente textarea { font-family: Consolas, 'Courier New', monospace; font-size: .85em; margin: .25em 0 .4em; }
+  #d-asistente .botones.izquierda { justify-content: flex-start; margin-top: 0; }
+  #d-asistente .botones a { margin-right: auto; align-self: center; }
+  #a-espera { display: flex; gap: .8em; align-items: center; border-radius: 6px; margin: .4em 0; }
+  #a-espera:empty { display: none; }
+  #a-espera .girando { display: inline-block; width: .9em; height: .9em; border: 2px solid currentColor; border-right-color: transparent;
+                       border-radius: 50%; animation: girar 1s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  #a-espera button { margin-left: auto; }
+  #a-espera button + button { margin-left: 0; }
+  #a-obs { white-space: pre-wrap; background: var(--suave); border: 1px solid var(--borde); border-radius: 6px; padding: .6em .8em;
+           max-height: 50vh; overflow: auto; font-size: .92em; }
+  #a-obs:empty { display: none; }
+  #a-avisos .aviso { border-radius: 6px; margin-top: .4em; padding: .45em .8em; font-size: .88em; }
+  #a-avisos ul { margin: .3em 0 0; padding-left: 1.3em; }
+  .a-modo label { margin-right: 1.2em; }
   .solo-pagina { display: none; }
   body.pagina .solo-pagina { display: inline-block; }
   body.pagina .solo-texto { display: none; }
@@ -232,6 +253,11 @@
   <div class="menu-ins">
     <button class="her" data-menu="m-ref" data-ico="referencia" title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)" data-t data-t-title="Citar un bloque o una figura de este capítulo por su etiqueta («Definición 3»)">Referencia</button>
     <div class="desplegable" id="m-ref"></div>
+  </div>
+  <span class="sep"></span>
+  <div class="menu-ins">
+    <button class="her" data-menu="m-asistente" data-ico="asistente" data-con-texto title="Pedir ayuda al modelo de lenguaje sobre lo seleccionado (o el párrafo del cursor): aclararlo, un ejemplo, la redacción, la notación… Lo que proponga es una sugerencia que revisas antes de ponerla" data-t data-t-title="Pedir ayuda al modelo de lenguaje sobre lo seleccionado (o el párrafo del cursor): aclararlo, un ejemplo, la redacción, la notación… Lo que proponga es una sugerencia que revisas antes de ponerla">Asistente</button>
+    <div class="desplegable" id="m-asistente"></div>
   </div>
 </div>
 
@@ -315,6 +341,43 @@
   <div class="botones"><button class="sec" data-cerrar data-t>Cancelar</button><button id="l-convertir" data-t>Convertir e insertar</button></div>
 </dialog>
 
+<dialog id="d-asistente">
+  <h2 id="a-titulo" data-t>Asistente</h2>
+  <details><summary class="nota" id="a-trozo-resumen"></summary><pre class="antigua" id="a-trozo"></pre></details>
+  <div id="a-libre">
+    <label for="a-peticion" class="nota" data-t>Qué quieres que haga con el trozo:</label>
+    <textarea id="a-peticion" rows="2" placeholder="p. ej. «hazlo más breve», «añade la intuición geométrica», «pásalo a una lista»" data-t-placeholder="p. ej. «hazlo más breve», «añade la intuición geométrica», «pásalo a una lista»"></textarea>
+    <div class="botones"><button id="a-pedir" data-t>Pedir</button></div>
+  </div>
+  <div id="a-espera" class="aviso info a-fila"></div>
+  <div id="a-chat">
+    <p class="nota" id="a-chat-nota"></p>
+    <textarea id="a-peticion-chat" rows="5" readonly spellcheck="false"></textarea>
+    <div class="botones izquierda"><button class="sec" id="a-copiar" data-t>Copiar la petición</button></div>
+    <label for="a-pegada" class="nota" data-t>Pega aquí la respuesta del modelo:</label>
+    <textarea id="a-pegada" rows="6"></textarea>
+    <div class="botones"><button id="a-usar" data-t>Comprobar la respuesta</button></div>
+  </div>
+  <div id="a-resultado">
+    <div id="a-obs"></div>
+    <div id="a-con-propuesta">
+      <label for="a-propuesta" class="nota" id="a-propuesta-nota" data-t>La sugerencia (puedes retocarla antes de ponerla):</label>
+      <textarea id="a-propuesta" rows="12" spellcheck="true"></textarea>
+      <div class="a-modo nota">
+        <label><input type="radio" name="a-modo" value="sustituir"> <span data-t>en lugar del trozo</span></label>
+        <label><input type="radio" name="a-modo" value="insertar"> <span data-t>después del trozo</span></label>
+      </div>
+    </div>
+    <div id="a-avisos"></div>
+  </div>
+  <div class="botones">
+    <a href="#" id="a-otro-chat" class="nota" data-t>o cópiala para otro chat</a>
+    <button class="sec" id="a-cerrar" data-t>Descartar</button>
+    <button class="sec" id="a-copiar-obs" data-t>Copiar</button>
+    <button id="a-aplicar" data-t>Ponerla en el texto</button>
+  </div>
+</dialog>
+
 <dialog id="d-historial">
   <h2 id="h-titulo">Historial del capítulo</h2>
   <div id="h-cuerpo"></div>
@@ -347,6 +410,7 @@ const ICONOS_ED = {
   margen: '<rect x="3" y="4" width="12" height="16" rx="1"/><path d="M6 8h6M6 11.5h6M6 15h4"/><path d="M18 8h3M18 11.5h3"/>',
   cita: '<path d="M5 18c2.2-1.2 3.5-3.2 3.5-6.5V7H4v4.5h4.5M14.5 18c2.2-1.2 3.5-3.2 3.5-6.5V7h-4.5v4.5H18"/>',
   referencia: '<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+  asistente: '<path d="M11 3l1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4l-1.8-4.9L4.3 9.7l4.9-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
 };
 const DEL_PANEL = {vista: 'ver', imagen: 'imagenes', latex: 'migracion', ayuda: 'ayuda'};   // (los iconos de nav.js)
 const LETRAS = {negrita: t('<b>N</b>'), cursiva: t('<i>C</i>')};                                 // (como en los editores en español)
@@ -1410,6 +1474,249 @@ $('l-convertir').onclick = () => {
       ' ' + t('Revisa:') + '<ul>' + r.informe.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : ''));
   }).catch(e => { $('l-aviso').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; })
     .finally(() => { $('l-convertir').disabled = false; });
+};
+
+// ── El ASISTENTE (herramientas/editor/asistente_escribir.jl; PLAN.md §10.13 c) ──────────────────────────────────────────
+// Sobre lo seleccionado (o, sin selección, el párrafo del cursor), en el texto o en el trozo abierto sobre la página: el
+// modelo del autor propone y aquí se ve como SUGERENCIA, retocable y ya comprobada (sin modelo: los avisos que añadiría
+// al capítulo, lo que se pierde del trozo, los escollos de markdeep). Nada entra en el texto hasta «Ponerla en el texto»
+// (y Ctrl+Z la quita); nada se guarda hasta «Guardar». La petición va en segundo plano: se puede seguir escribiendo
+// mientras el modelo piensa. Sin modelo por la API, la petición se copia para cualquier chat y se pega su respuesta.
+const ACCIONES_ASIS = {
+  aclarar:   {nombre: t('Aclarar'), que: t('reescrito para un lector que empieza'), modo: 'sustituir'},
+  ejemplo:   {nombre: t('Un ejemplo'), que: t('un bloque de ejemplo, para ponerlo después'), modo: 'insertar'},
+  redaccion: {nombre: t('Revisar la redacción'), que: t('erratas, gramática, frases confusas'), modo: 'sustituir'},
+  notacion:  {nombre: t('Comprobar la notación'), que: t('frente al resto del capítulo; no cambia nada'), modo: null},
+  libre:     {nombre: t('Otra petición…'), que: t('lo que tú le pidas'), modo: 'sustituir'},
+};
+$('m-asistente').innerHTML = `<label>${t('Sobre lo seleccionado (o el párrafo del cursor):')}</label>` +
+  Object.entries(ACCIONES_ASIS).map(([a, x]) => `<button data-asis="${a}">${x.nombre} <small>${x.que}</small></button>`).join('');
+let ASIS = null;                       // la petición: {accion, el, desde, hasta, seleccion, antes, despues, id, peticion…}
+let MODELO_ASIS = null;                // ¿hay modelo por la API? {modelo, nombre, destino}
+const datosAsis = extra => Object.assign({carpeta: CAP, accion: ASIS.accion, antes: ASIS.antes, seleccion: ASIS.seleccion,
+                                          despues: ASIS.despues, peticion: ASIS.peticion || ''}, extra || {});
+// El trozo y lo que lo rodea en el capítulo entero (en «Sobre la página», el trozo abierto está en su caja)
+function trozoParaAsistente() {
+  const el = campo(), v = el.value;
+  let a = el.selectionStart, b = el.selectionEnd;
+  if (a === b) {                       // (sin selección: el párrafo del cursor, entre líneas en blanco)
+    const ini = v.lastIndexOf('\n\n', a - 1), fin = v.indexOf('\n\n', b);
+    a = ini < 0 ? 0 : ini + 2; b = fin < 0 ? v.length : fin;
+  }
+  while (a < b && v[a] === '\n') a++;
+  while (b > a && /\s/.test(v[b - 1])) b--;
+  if (a === b) return null;
+  el.setSelectionRange(a, b);
+  let pre = '', post = '';
+  if (el !== texto && TROZO) {
+    const L = texto.value.split('\n');
+    if (TROZO.nuevo) { pre = L.slice(0, TROZO.tras).join('\n') + '\n\n'; post = '\n\n' + L.slice(TROZO.tras).join('\n'); }
+    else { pre = L.slice(0, TROZO.a - 1).join('\n') + (TROZO.a > 1 ? '\n' : ''); post = (TROZO.b < L.length ? '\n' : '') + L.slice(TROZO.b).join('\n'); }
+  }
+  return {el, desde: a, hasta: b, seleccion: v.slice(a, b), antes: pre + v.slice(0, a), despues: v.slice(b) + post};
+}
+$('m-asistente').addEventListener('click', e => {
+  const b = e.target.closest('button[data-asis]'); if (!b) return;
+  e.stopPropagation(); cerrarMenus();
+  const tr = trozoParaAsistente();
+  if (!tr) { mensaje('info', t('Selecciona el trozo del capítulo sobre el que quieres ayuda (o deja el cursor en un párrafo).')); return; }
+  if (ASIS && ASIS.id) api('asistente', {accion: 'cancelar', id: ASIS.id}).catch(() => {});
+  ASIS = Object.assign(tr, {accion: b.dataset.asis, id: null});
+  abrirAsistente();
+});
+// (el diálogo, desde el principio: el trozo, y la petición libre, el modelo o el chat)
+function abrirAsistente() {
+  const x = ACCIONES_ASIS[ASIS.accion];
+  $('a-titulo').textContent = t('Asistente: {accion}', {accion: x.nombre.replace(/…$/, '')});
+  const lineas = ASIS.seleccion.split('\n').length;
+  $('a-trozo-resumen').textContent = tn(lineas, 'El trozo ({n} línea)', 'El trozo ({n} líneas)') + ': ' + ASIS.seleccion.replace(/\s+/g, ' ').slice(0, 90) + (ASIS.seleccion.length > 90 ? '…' : '');
+  $('a-trozo').textContent = ASIS.seleccion;
+  ['a-libre', 'a-chat', 'a-resultado'].forEach(id => $(id).style.display = 'none');
+  $('a-espera').innerHTML = ''; $('a-avisos').innerHTML = ''; $('a-obs').textContent = ''; $('a-pegada').value = '';
+  ponerBotonesAsis(false);
+  $('d-asistente').showModal();
+  const seguir = () => {
+    if (ASIS.accion === 'libre') { $('a-libre').style.display = ''; $('a-peticion').focus(); return; }
+    MODELO_ASIS.modelo ? pedirAsistente() : abrirChat();
+  };
+  // (cada vez: el autor puede haber configurado el modelo con esta página abierta)
+  api('asistente').then(r => { MODELO_ASIS = r; seguir(); }).catch(e => { MODELO_ASIS = {modelo: false}; seguir(); });
+}
+$('a-pedir').onclick = () => {
+  const p = $('a-peticion').value.trim();
+  if (!p) { $('a-peticion').focus(); return; }
+  ASIS.peticion = p;
+  $('a-libre').style.display = 'none';
+  MODELO_ASIS.modelo ? pedirAsistente() : abrirChat();
+};
+$('a-peticion').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('a-pedir').onclick(); } });
+function ponerBotonesAsis(conResultado) {
+  const obs = ASIS && ASIS.accion === 'notacion';
+  $('a-aplicar').style.display = conResultado && !obs ? '' : 'none';
+  $('a-copiar-obs').style.display = conResultado && obs ? '' : 'none';
+  $('a-cerrar').textContent = conResultado && obs ? t('Cerrar') : t('Descartar');
+  $('a-otro-chat').style.display = MODELO_ASIS && MODELO_ASIS.modelo && ASIS && !ASIS.id && $('a-chat').style.display === 'none' &&
+                                   $('a-libre').style.display === 'none' ? '' : 'none';
+}
+function pedirAsistente() {
+  const x = ACCIONES_ASIS[ASIS.accion];
+  pintarEspera(0);
+  api('asistente', {accion: 'pedir', datos: datosAsis({modo: x.modo || 'sustituir'})}).then(r => {
+    ASIS.id = r.id; ASIS.modelo = r.modelo;
+    esperarAsistente(r.id);
+  }).catch(e => errorAsistente(e.message));
+}
+function pintarEspera(segundos) {
+  const donde = MODELO_ASIS && MODELO_ASIS.destino ? ' ' + t('({modelo}, en {destino})', {modelo: esc(ASIS.modelo || MODELO_ASIS.nombre || ''), destino: esc(MODELO_ASIS.destino)}) : '';
+  $('a-espera').className = 'aviso info';
+  $('a-espera').innerHTML = `<span class="girando"></span><span>${t('El modelo está pensando…')} ${segundos ? esc(t('{n} s', {n: segundos})) : ''}${donde}</span>` +
+    `<button class="sec" id="a-seguir" title="${esc(t('Cierra esta ventana; cuando la sugerencia esté lista, se avisa arriba'))}">${t('Seguir escribiendo')}</button>` +
+    `<button class="sec" id="a-cancelar">${t('Cancelar')}</button>`;
+  $('a-seguir').onclick = () => $('d-asistente').close();
+  $('a-cancelar').onclick = cerrarAsistente;
+  ponerBotonesAsis(false);
+}
+function esperarAsistente(id) {
+  const paso = () => api('asistente?id=' + encodeURIComponent(id)).then(r => {
+    if (!ASIS || ASIS.id !== id) return;
+    if (r.estado === 'pensando') {
+      if ($('d-asistente').open) pintarEspera(r.segundos);
+      ASIS.reloj = setTimeout(paso, 1500); return;
+    }
+    ASIS.id = null;
+    if (r.estado === 'error') { errorAsistente(r.error); return; }
+    mostrarResultado(r.propuesta, r.avisos);
+    if (!$('d-asistente').open) {
+      mensaje('info', t('La sugerencia del asistente está lista.') + ` <button class="sec" id="a-ver">${t('Verla')}</button>`);
+      $('a-ver').onclick = () => { mensaje('', ''); $('d-asistente').showModal(); };
+    }
+  }).catch(e => { if (ASIS && ASIS.id === id) { ASIS.id = null; errorAsistente(e.message); } });
+  paso();
+}
+function errorAsistente(msg) {
+  $('a-espera').className = 'aviso error';
+  $('a-espera').textContent = t('El modelo no ha respondido: {error}', {error: msg});
+  if (!$('d-asistente').open) mensaje('error', esc(t('El asistente no ha podido responder: {error}', {error: msg})));
+  ponerBotonesAsis(false);
+  $('a-otro-chat').style.display = '';
+}
+// Sin modelo por la API (o para otro chat): la petición, para copiarla, y dónde pegar la respuesta
+function abrirChat() {
+  $('a-espera').innerHTML = '';
+  $('a-chat').style.display = '';
+  $('a-chat-nota').textContent = MODELO_ASIS.modelo ?
+    t('Copia la petición, pégala en el chat del modelo que quieras y pega aquí su respuesta: se comprueba igual.') :
+    t('Este panel no tiene un modelo de lenguaje configurado (página «Configuración»). Copia la petición, pégala en el chat del modelo que uses y pega aquí su respuesta: se comprueba igual.');
+  $('a-peticion-chat').value = t('Preparando…');
+  ponerBotonesAsis(false);
+  api('asistente', {accion: 'peticion', datos: datosAsis()}).then(r => { $('a-peticion-chat').value = r.texto; })
+    .catch(e => { $('a-peticion-chat').value = e.message; });
+}
+$('a-otro-chat').onclick = e => { e.preventDefault(); $('a-resultado').style.display = 'none'; abrirChat(); };
+$('a-copiar').onclick = () => {
+  const ta = $('a-peticion-chat');
+  ta.focus(); ta.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(
+    () => { $('a-copiar').textContent = t('Copiada ✓'); setTimeout(() => $('a-copiar').textContent = t('Copiar la petición'), 2000); },
+    () => { try { document.execCommand('copy'); } catch (e) {} });
+};
+$('a-usar').onclick = () => {
+  const r = $('a-pegada').value;
+  if (!r.trim()) { $('a-pegada').focus(); return; }
+  const x = ACCIONES_ASIS[ASIS.accion];
+  api('asistente', {accion: 'respuesta', datos: datosAsis({respuesta: r, modo: x.modo || 'sustituir'})})
+    .then(d => { $('a-chat').style.display = 'none'; mostrarResultado(d.propuesta, d.avisos); })
+    .catch(e => errorAsistente(e.message));
+};
+// La sugerencia (o las observaciones de la notación), con sus comprobaciones
+function mostrarResultado(propuesta, avisos) {
+  const x = ACCIONES_ASIS[ASIS.accion];
+  $('a-espera').innerHTML = '';
+  $('a-resultado').style.display = '';
+  const obs = ASIS.accion === 'notacion';
+  $('a-con-propuesta').style.display = obs ? 'none' : '';
+  $('a-obs').textContent = obs ? propuesta : '';
+  if (!obs) {
+    $('a-propuesta').value = propuesta;
+    document.querySelector(`input[name=a-modo][value=${x.modo}]`).checked = true;
+    pintarAvisosAsis(avisos);
+  } else $('a-avisos').innerHTML = `<div class="aviso info">${t('Son observaciones de un modelo: compruébalas en el texto antes de cambiar nada.')}</div>`;
+  ponerBotonesAsis(true);
+}
+function pintarAvisosAsis(avisos) {
+  $('a-avisos').innerHTML = avisos.length ?
+    `<div class="aviso info">${tn(avisos.length, 'Revisa antes de ponerla ({n} aviso):', 'Revisa antes de ponerla ({n} avisos):')}<ul>${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` :
+    `<div class="aviso ok">${t('Comprobada: no añade avisos al capítulo, no pierde citas, referencias ni etiquetas del trozo y su formato es válido. Lo que dice, revísalo tú.')}</div>`;
+}
+// (al retocarla o cambiar dónde va, se vuelve a comprobar)
+let relojAsis = null;
+const recomprobar = () => {
+  clearTimeout(relojAsis);
+  relojAsis = setTimeout(() => {
+    if (!ASIS || ASIS.accion === 'notacion') return;
+    const modo = document.querySelector('input[name=a-modo]:checked').value;
+    api('asistente', {accion: 'comprobar', datos: datosAsis({propuesta: $('a-propuesta').value, modo})})
+      .then(r => pintarAvisosAsis(r.avisos)).catch(e => { $('a-avisos').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
+  }, 700);
+};
+$('a-propuesta').addEventListener('input', recomprobar);
+document.querySelectorAll('input[name=a-modo]').forEach(r => r.onchange = recomprobar);
+$('a-copiar-obs').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('a-obs').textContent).catch(() => {}); };
+function cerrarAsistente() {
+  if (ASIS && ASIS.id) api('asistente', {accion: 'cancelar', id: ASIS.id}).catch(() => {});
+  if (ASIS) { clearTimeout(ASIS.reloj); ASIS.id = null; }
+  $('d-asistente').close();
+}
+$('a-cerrar').onclick = cerrarAsistente;
+// (Esc, mientras piensa: como «Seguir escribiendo»; con la sugerencia ya dada, como «Descartar»)
+$('d-asistente').addEventListener('cancel', e => { if (!(ASIS && ASIS.id)) { e.preventDefault(); cerrarAsistente(); } });
+// Dónde acaba el bloque en que está una posición: el final de su párrafo y de lo sangrado que lo sigue (el resto de un
+// bloque !!!, de una lista): una sugerencia que va DESPUÉS no se mete en medio
+function finDelBloque(v, pos) {
+  const L = v.split('\n'), sangrada = l => /^[ \t]+\S/.test(l);
+  let n = v.slice(0, pos).split('\n').length - 1;
+  // (¿está en un bloque o una lista? su párrafo está sangrado o empieza por !!!, por una viñeta o por un número)
+  let p = n; while (p > 0 && L[p - 1].trim()) p--;
+  const enBloque = sangrada(L[n]) || /^\s*(!!!|[-*+]\s|\d+[.)]\s)/.test(L[p]);
+  for (;;) {
+    while (n + 1 < L.length && L[n + 1].trim()) n++;               // (hasta el final del párrafo)
+    if (!enBloque) break;
+    let k = n + 1;
+    while (k < L.length && !L[k].trim()) k++;
+    if (k < L.length && sangrada(L[k])) { n = k; continue; }       // (lo sangrado que sigue es del mismo bloque)
+    break;
+  }
+  return L.slice(0, n + 1).join('\n').length;
+}
+$('a-aplicar').onclick = () => {
+  const prop = $('a-propuesta').value.replace(/\s+$/, '');
+  if (!prop.trim()) return;
+  const modo = document.querySelector('input[name=a-modo]:checked').value;
+  // (el trozo, donde estaba; si el texto ha cambiado mientras el modelo pensaba, se busca; si ya no está, no se adivina)
+  let el = ASIS.el.isConnected ? ASIS.el : texto, v = el.value, i = -1;
+  if (v.slice(ASIS.desde, ASIS.hasta) === ASIS.seleccion) i = ASIS.desde;
+  else { const k = v.indexOf(ASIS.seleccion); if (k >= 0 && k === v.lastIndexOf(ASIS.seleccion)) i = k; }
+  if (i < 0 && el !== texto) { el = texto; v = el.value; const k = v.indexOf(ASIS.seleccion); if (k >= 0 && k === v.lastIndexOf(ASIS.seleccion)) i = k; }
+  if (i < 0) { pintarAvisosAsis([t('El trozo ha cambiado desde que se pidió la sugerencia y no sé dónde ponerla: cópiala y pégala tú.')]); return; }
+  const j = i + ASIS.seleccion.length;
+  let desde, hasta, ins;
+  if (modo === 'sustituir') { desde = i; hasta = j; ins = prop; }
+  else {
+    desde = hasta = finDelBloque(v, j);
+    ins = '\n\n' + prop + (desde < v.length && v.slice(desde, desde + 2) !== '\n\n' ? '\n' : '');
+  }
+  const sobrePagina = el === texto && MODO === 'pagina';
+  if (sobrePagina) { DESHACER.push(texto.value); $('b-deshacer').disabled = false; }
+  $('d-asistente').close();
+  el.focus();
+  el.setSelectionRange(desde, hasta);
+  // (con execCommand, para que Ctrl+Z la quite; si el navegador no lo tiene, setRangeText)
+  if (!el.ownerDocument.execCommand('insertText', false, ins)) { el.setRangeText(ins, desde, hasta, 'end'); el.dispatchEvent(new Event('input')); }
+  const ini = modo === 'sustituir' ? desde : desde + 2;
+  el.setSelectionRange(ini, ini + prop.length);
+  if (sobrePagina) cambiadoSobrePagina();
+  ASIS = null;
+  mensaje('ok', t('Sugerencia puesta en el texto (queda seleccionada): mírala en la vista y guarda. Ctrl+Z la quita.'));
 };
 
 // ── Versiones ─────────────────────────────────────────────────────────────────────────────────────────────────────────

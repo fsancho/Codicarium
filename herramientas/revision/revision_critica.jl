@@ -103,38 +103,6 @@ TEXTO DE LA SECCIÓN:
 ninguno() = instrucciones_modelo("revision_critica.ninguno", "(ninguno)")
 
 # ── Lo que el modelo recibe además del texto ──
-"Los conceptos del mapa antes (o en) y después de la unidad: dos listas de líneas «- nombre (alias…) — «capítulo»»."
-function conceptos_alrededor(raiz, carpeta, u)
-    f = joinpath(raiz, "Mapa", "conceptos.json")
-    isfile(f) || return String[], String[]
-    datos = leer_json(f)
-    orden = Dict(x["id"] => get(x, "orden", 0) for x in get(datos, "unidades", []))
-    titulo = Dict(x["id"] => get(x, "titulo", x["id"]) for x in get(datos, "unidades", []))
-    i = findfirst(x -> x["pagina"] == pagina_de(carpeta), get(datos, "unidades", []))
-    i === nothing && return String[], String[]
-    esta = datos["unidades"][i]["id"]
-    # (dentro del capítulo, por la posición de su sección en Mapa/secciones.json: la unidad va de su encabezado al siguiente «##»)
-    secs = get(leer_json(joinpath(raiz, "Mapa", "secciones.json")), pagina_de(carpeta), [])
-    posicion = Dict(string(something(get(s, "ancla", ""), "")) => k for (k, s) in enumerate(secs))
-    fin_unidad = something(findnext(s -> parse(Int, string(get(s, "nivel", "2"))) <= 2, secs, u.indice + 1), length(secs) + 1) - 1
-    antes, despues = String[], String[]
-    for c in get(datos, "conceptos", [])
-        d = get(c, "definido_en", nothing)
-        d isa AbstractDict || continue
-        un = get(d, "unidad", get(c, "unidad", ""))
-        alias = [a for a in get(c, "alias", []) if a isa AbstractString]
-        linea = "- " * c["nombre"] * (isempty(alias) ? "" : " (" * join(alias, ", ") * ")") * " — «" * titulo_sin_nivel(get(titulo, un, un)) * "»"
-        if un == esta
-            k = get(posicion, string(something(get(d, "ancla", ""), "")), nothing)
-            k === nothing && continue
-            k > fin_unidad ? push!(despues, linea) : push!(antes, linea)
-        else
-            get(orden, un, 0) > get(orden, esta, 0) ? push!(despues, linea) : push!(antes, linea)
-        end
-    end
-    return last(antes, MAX_CONCEPTOS), first(despues, MAX_CONCEPTOS)
-end
-
 recorta(s, n) = (s = string(s); length(s) > n ? first(s, n) * " […]" : s)
 
 "Los bloques de la unidad con su resultado guardado (index.salidas.js), si su código es el de ahora."
@@ -166,7 +134,7 @@ function resultados_unidad(raiz, carpeta, u)
 end
 
 function peticion(raiz, carpeta, u)
-    antes, despues = conceptos_alrededor(raiz, carpeta, u)
+    antes, despues = conceptos_alrededor(raiz, carpeta, u; maximo = MAX_CONCEPTOS)
     texto = length(u.texto) > MAX_FUENTE ? first(u.texto, MAX_FUENTE) * "\n[…]" : u.texto
     rellenar(ROTULOS; libro = titulo_libro(raiz), capitulo = titulo_capitulo(raiz, carpeta), seccion = u.titulo,
              despues = isempty(despues) ? ninguno() : join(despues, "\n"), antes = isempty(antes) ? ninguno() : join(antes, "\n"),

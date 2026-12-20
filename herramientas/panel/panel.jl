@@ -803,6 +803,8 @@ end
 # ── EL EDITOR DE CAPÍTULOS (página «Escribir»; PLAN.md §3, fase 2): herramientas/editor/editor.jl, en este proceso ──
 paso_arranque("Cargando el editor de capítulos…")
 include(joinpath(RAIZ, "herramientas", "editor", "editor.jl"))
+# (y su ASISTENTE: aclarar, un ejemplo, la redacción, la notación… de un trozo, con el modelo del autor; PLAN.md §10.13 c)
+include(joinpath(RAIZ, "herramientas", "editor", "asistente_escribir.jl"))
 # La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html, que es la página del códice (markdeep la dibuja en el
 # navegador) pero con el BORRADOR del editor en lugar del fichero; lo demás (md/, imágenes, salidas guardadas) se sirve
 # del disco, como en /libro/. Los borradores viven en memoria: ruta → página entera (cabecera + texto).
@@ -999,6 +1001,9 @@ function atender(req::HTTP.Request)
 elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya tiene un capítulo (su img/)
             c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")
             return json(herramienta(() -> SubirImagen.del_capitulo(RAIZ, c)))
+        elseif ruta == "/api/asistente" && req.method == "GET"    # el asistente de «Escribir»: ¿hay modelo?, o cómo va una petición
+            id = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "id", "")
+            return json(isempty(id) ? herramienta(() -> AsistenteEscribir.disponible(RAIZ)) : herramienta(() -> AsistenteEscribir.estado(id)))
         elseif ruta == "/api/historial"                           # las versiones guardadas de un capítulo
             c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")
             return json(herramienta(() -> Repositorio.historial(RAIZ, capitulo_rel(c))))
@@ -1039,6 +1044,14 @@ elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya
                         error(ta("acción desconocida: {accion}"; accion = accion)))
         elseif ruta == "/api/capitulo"                            # el editor: vista previa del borrador o guardar
             return json(editar_capitulo(datos))
+        elseif ruta == "/api/asistente"                           # el asistente de «Escribir»: pedir, el texto para un chat, comprobar…
+            accion = String(get(datos, "accion", ""))
+            return json(accion == "pedir" ? herramienta(() -> AsistenteEscribir.pedir!(RAIZ, datos["datos"])) :
+                        accion == "peticion" ? herramienta(() -> AsistenteEscribir.peticion(RAIZ, datos["datos"])) :
+                        accion == "respuesta" ? herramienta(() -> AsistenteEscribir.responder_a(RAIZ, datos["datos"])) :
+                        accion == "comprobar" ? herramienta(() -> AsistenteEscribir.comprobar(RAIZ, datos["datos"])) :
+                        accion == "cancelar" ? AsistenteEscribir.cancelar!(String(get(datos, "id", ""))) :
+                        error(ta("acción desconocida: {accion}"; accion = accion)))
         elseif ruta == "/api/imagen_subir"                        # el editor: añadir una imagen al capítulo (y a los créditos)
             return json(herramienta(() -> SubirImagen.subir(RAIZ, datos)))
         elseif ruta == "/api/version"                             # «Guardar versión»: commit local (sin subir)

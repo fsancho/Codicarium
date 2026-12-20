@@ -66,7 +66,7 @@
   },
   "lo_que_propone": {
    "fecha": "2026-12-18 23:15",
-   "huella": "c93d160294c1",
+   "huella": "1a28abdddbfd",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -198,6 +198,32 @@
       "Que la función devuelva lo que dice el docstring, ejecutándola con varios valores.",
       "Nada: los docstrings no se comprueban, solo se revisan.",
       "Que el docstring sea igual al de la misma función en otra librería."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "modelos_de_lenguaje.asistente_de_escribir"
+     ],
+     "correcta": 0,
+     "enunciado": "En la página Escribir, un autor pide al asistente «Revisar la redacción» de un párrafo que cita una referencia con `[@id]`. El modelo devuelve el párrafo bien corregido, pero sin la cita. ¿Qué ocurre?",
+     "errores": [
+      "",
+      "Nada del asistente entra solo en el texto, y no se guarda hasta «Guardar»; tampoco pasa por Revisiones: se revisa en su diálogo.",
+      "Las comprobaciones no descartan la sugerencia: avisan, y el autor decide.",
+      "Sí se comprueban, sin modelo: entre otras cosas, que no se pierdan las citas, referencias y etiquetas del trozo."
+     ],
+     "explicacion": "La respuesta del asistente es una sugerencia que se comprueba sin modelo antes de enseñarla: los avisos nuevos que añadiría al capítulo, lo que se perdería del trozo (citas, referencias, etiquetas), los escollos de markdeep y el código. El autor la retoca si quiere y solo entra en el texto al pulsar «Ponerla en el texto».",
+     "id": "fe315f2eba",
+     "nivel": "aplicar",
+     "opciones": [
+      "La sugerencia llega con un aviso de que se pierde la cita, y no entra en el texto hasta que el autor la pone (antes puede retocarla).",
+      "Se pone sola en el texto y se guarda; el autor la revisa después en Revisiones.",
+      "Se descarta sin enseñarla, porque no pasa las comprobaciones.",
+      "Nada especial: las sugerencias del asistente no se comprueban, porque las revisa el autor."
      ],
      "revisado": true,
      "tipo": "opcion"

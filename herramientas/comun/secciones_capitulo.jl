@@ -19,7 +19,7 @@ module SeccionesCapitulo
 using Main.Comun
 
 export INTRO, pagina_de, carpeta_capitulo, fuente_capitulo, titulo_capitulo, rellenar, unidades, lineas_unidad,
-       encabezados, MARCA_CUADERNO, leer_cuaderno, leer_registro, guardar_registro, titulo_libro
+       encabezados, MARCA_CUADERNO, leer_cuaderno, leer_registro, guardar_registro, titulo_libro, conceptos_alrededor
 
 const INTRO = "_introduccion"
 # (las secciones en las que no hay nada que proponer: la bibliografía, el resumen, los ejercicios, por su título ENTERO)
@@ -92,6 +92,44 @@ function unidades(raiz, carpeta; min_palabras = 40)
                  length(split(u["texto"])) >= min_palabras, us)
     return [(clave = u["clave"], titulo = u["titulo"], texto = u["texto"], huella = join(u["huellas"], ","),
              orden = u["orden"], indice = u["indice"]) for u in us]
+end
+
+# ── Los conceptos del mapa alrededor de una unidad ──
+"""
+    conceptos_alrededor(raiz, carpeta, u; maximo = 150) -> (antes, despues)
+
+Los conceptos del mapa antes (o en) y después de la unidad `u` (basta con su `indice` en Mapa/secciones.json): dos
+listas de líneas «- nombre (alias…) — «capítulo»». Los usan la revisión crítica y el asistente de «Escribir».
+"""
+function conceptos_alrededor(raiz, carpeta, u; maximo = 150)
+    f = joinpath(raiz, "Mapa", "conceptos.json")
+    isfile(f) || return String[], String[]
+    datos = leer_json(f)
+    orden = Dict(x["id"] => get(x, "orden", 0) for x in get(datos, "unidades", []))
+    titulo = Dict(x["id"] => get(x, "titulo", x["id"]) for x in get(datos, "unidades", []))
+    i = findfirst(x -> x["pagina"] == pagina_de(carpeta), get(datos, "unidades", []))
+    i === nothing && return String[], String[]
+    esta = datos["unidades"][i]["id"]
+    # (dentro del capítulo, por la posición de su sección en Mapa/secciones.json: la unidad va de su encabezado al siguiente «##»)
+    secs = get(leer_json(joinpath(raiz, "Mapa", "secciones.json")), pagina_de(carpeta), [])
+    posicion = Dict(string(something(get(s, "ancla", ""), "")) => k for (k, s) in enumerate(secs))
+    fin_unidad = something(findnext(s -> parse(Int, string(get(s, "nivel", "2"))) <= 2, secs, u.indice + 1), length(secs) + 1) - 1
+    antes, despues = String[], String[]
+    for c in get(datos, "conceptos", [])
+        d = get(c, "definido_en", nothing)
+        d isa AbstractDict || continue
+        un = get(d, "unidad", get(c, "unidad", ""))
+        alias = [a for a in get(c, "alias", []) if a isa AbstractString]
+        linea = "- " * c["nombre"] * (isempty(alias) ? "" : " (" * join(alias, ", ") * ")") * " — «" * titulo_sin_nivel(get(titulo, un, un)) * "»"
+        if un == esta
+            k = get(posicion, string(something(get(d, "ancla", ""), "")), nothing)
+            k === nothing && continue
+            k > fin_unidad ? push!(despues, linea) : push!(antes, linea)
+        else
+            get(orden, un, 0) > get(orden, esta, 0) ? push!(despues, linea) : push!(antes, linea)
+        end
+    end
+    return last(antes, maximo), first(despues, maximo)
 end
 
 # ── Dónde está una unidad en el fuente del capítulo ──

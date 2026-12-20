@@ -327,6 +327,12 @@ cambian sus rutas en todo el códice. La primera parte
   entendería un lector que empieza, las dependencias hacia delante, errores, notación incoherente, lo que no casa con
   los resultados guardados y lo que pide una fuente; no cambia nada: se arregla en el texto). **Publicar**:
   lista previa, guardar en el repositorio (commit + push, con aviso de secretos) y preparar `publicar/`.
+- **El asistente de «Escribir»** (botón «Asistente»): sobre el trozo seleccionado (o el párrafo del cursor), el modelo
+  del autor lo aclara, propone un ejemplo, revisa la redacción o la notación, o hace lo que se le pida
+  (`editor/asistente_escribir.jl`, en el proceso del panel y en segundo plano). Es una SUGERENCIA: retocable,
+  comprobada sin modelo (los avisos nuevos del editor; las citas, referencias y etiquetas del trozo que se perderían;
+  los escollos de markdeep; que su código sea válido) y solo entra en el texto cuando el autor la pone. Sin modelo por
+  la API, la petición se copia para cualquier chat y la respuesta que se pega se comprueba igual.
 - Qué rehacer tras cada cambio (el panel lo dice; esto es la regla): texto de un capítulo → secciones y anclas
   (tarea «Actualizar el mapa»), y lo que depende de ellas; bloques ejecutables o librerías → sus salidas; librerías →
   la ayuda y las prácticas; registros (referencias, créditos, cursos, índice) → su tarea de actualizar.

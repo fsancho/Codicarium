@@ -174,7 +174,7 @@ The panel only listens on this computer, only runs the tasks in its list (with v
 - `imagenes/`: the register of image credits.
 - `bibliografia/`: the register of bibliographic references, its verification and its validation.
 - `vscode-markdeep/`: the VS Code extension for editing the pages.
-- `editor/`: the chapter editor of the panel's «Write» page (from «Contents», the ✎ of each chapter) (read, save carefully, check).
+- `editor/`: the chapter editor of the panel's «Write» page (from «Contents», the ✎ of each chapter) (read, save carefully, check) and its assistant (`asistente_escribir.jl`).
 - `configuracion/`: libro.toml (read it, edit it and apply the static part) and llm.toml (the «Settings» page).
 - `nuevo_libro/`: create a new codex with this system (`nuevo_libro.jl`, its `esqueleto/` and, with `--ejemplo`, the example
   codex in `ejemplo/`), bring its system up to date (`actualizar_sistema.jl`) and bring back from it the fixes to the system
@@ -245,6 +245,17 @@ it does not change what is seen (checked with all the chapters of two codices).
 «Image»: uploads an image to `Temas/<capítulo>/img/` and records it in `img/creditos.json` with what the author says (their own, or
 third-party with author, source and licence, mandatory), as reviewed; or inserts one the chapter already has
 (`herramientas/imagenes/subir.jl`).
+
+«Assistant»: on the selected text (or the paragraph at the cursor), the author's model (`[modelos] generar` of
+`libro.toml`, or the one in `llm.toml`) clarifies it, proposes an example, revises the wording or the notation, or does
+another request. It receives the selection with its section (or the whole chapter, for the notation) and the concepts
+the codex explains later (from the map). The answer is an editable suggestion checked without a model: the
+`Editor.comprobar` warnings it would add, the citations, references and labels of the selection that would be lost
+(and, when revising the wording, its formulas), an unpaired `$`, `<` or `>` touching something in a formula, an
+unindented `!!!` block and the code of its blocks (`codigo_valido`). It only goes into the text with «Put it in the
+text» (Ctrl+Z removes it). The request runs in the background, in the panel's process (`/api/asistente`); without a
+model through the API, the page gives the request to copy into a chat and checks the pasted answer the same way.
+Inside: `herramientas/editor/asistente_escribir.jl`.
 
     julia --project=Julia/Servidor herramientas/editor/editor.jl comprobar <carpeta>    the warnings of a chapter
 

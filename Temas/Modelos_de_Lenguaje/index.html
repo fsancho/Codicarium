@@ -46,6 +46,7 @@ En `libro.toml`, la sección `[modelos]` puede elegir un modelo distinto para ca
 | Ejercicios que se corrigen solos | uno o dos por sección: enunciado, código de partida, pruebas y solución | Revisiones · Ejercicios propuestos (y van al final de su sección) |
 | Revisión crítica de un capítulo | lo que conviene arreglar en el texto, con el trozo donde está (no cambia nada) | Revisiones · Revisión crítica |
 | Docstrings de las librerías | la ayuda emergente de lo que aún no la tiene (y la firma de los de Julia que no empiezan por ella) | Revisiones · Docstrings propuestos (y van a su sitio en la librería) |
+| Sugerencias del asistente de «Escribir» | sobre el trozo seleccionado: aclararlo, un ejemplo, la redacción, la notación o lo que se le pida | en su diálogo, antes de ponerla en el texto |
 | Usos de funciones y conceptos | que el asistente encuentre «el camino más corto en un laberinto» aunque el códice diga «A*» | (no se publica: va al índice del asistente) |
 
 Cómo se hacen los conceptos y los itinerarios lo contó [Mapa de conceptos e itinerarios](../Mapa_de_Conceptos/index.html). Las **preguntas de autoevaluación** salen del texto de cada sección (dos o tres: de opciones, numéricas y «¿qué devuelve este código?») y se COMPRUEBAN antes de que las vea el autor:
@@ -60,6 +61,8 @@ Los **ejercicios** también se comprueban EJECUTÁNDOLOS, como los del autor (lo
 La **revisión crítica** no propone texto: señala. El modelo lee cada sección como un colega exigente, con varias lentes: lo que no entendería un lector que empieza, lo que usa algo que el códice explica más adelante (lo sabe por el mapa de conceptos), errores e imprecisiones, notación incoherente, lo que el texto dice de un bloque y no casa con su resultado guardado, y lo que pide una fuente. Cada observación lleva el trozo LITERAL del texto donde está; si ese trozo no está en la sección, se descarta.
 
 Los **docstrings** se comprueban sin ejecutar nada: la firma de Julia tiene que llevar los argumentos de la definición, los `@param` de JavaScript tienen que ser sus parámetros y el fichero, con el docstring puesto, tiene que seguir siendo código válido. El modelo los escribe con el estilo de los docstrings que ya tiene la librería.
+
+El **asistente de «Escribir»** trabaja mientras se escribe, sobre el trozo seleccionado (o el párrafo del cursor): lo **aclara** para un lector que empieza, propone **un ejemplo** para ponerlo detrás, **revisa la redacción** con los menores cambios, **comprueba la notación** frente al resto del capítulo o hace **otra petición** que se le escriba. El modelo recibe el trozo con su sección (para la notación, el capítulo entero) y los conceptos que el códice explica más adelante, para que no los dé por sabidos. Su respuesta es una SUGERENCIA, que se puede retocar y que llega ya comprobada, sin modelo: los avisos que añadiría al capítulo, las citas, referencias y etiquetas del trozo que se perderían, una fórmula que markdeep rompería, un bloque sin sangrar, un código que no es válido. Solo entra en el texto al pulsar «Ponerla en el texto» (en lugar del trozo o detrás de él), y no se guarda hasta «Guardar». Mientras el modelo piensa se puede seguir escribiendo. Y sin modelo por la API, el asistente da la petición para copiarla en el chat de cualquier modelo, y comprueba igual la respuesta que se pegue.
 
 ### Cómo trabajan
 
@@ -84,6 +87,7 @@ La página **Revisiones** del panel junta en una cola todo lo que espera al auto
     4. En los ejercicios, que practiquen la idea de la sección y que sus pruebas la comprueben de verdad (que pasen no basta).
     5. En las observaciones de la revisión crítica, si tienen razón: se arreglan en el texto («Arreglarlo en «Escribir» →») y se marcan como atendidas, o se quitan.
     6. En los docstrings, que digan lo que hace el código y nada más (el modelo lo lee, pero puede suponer).
+    7. En las sugerencias del asistente de «Escribir», lo que dicen: sus comprobaciones miran la forma (que no rompa nada ni pierda nada del trozo), no si el contenido es correcto.
 
 ## El asistente del lector
 

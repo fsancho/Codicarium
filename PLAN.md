@@ -1103,10 +1103,25 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          retocables; al aceptarlos van a su sitio en el fichero (deshacer lo deja como estaba).
       Y, visto al probar a): `cargar("x.js")` ya no vuelve a cargar una librería ya cargada en la sesión (como un
       `import` de Python; «Reiniciar» la recarga). HECHO (20-12-2026), en el navegador y en src/ejercicios_javascript.js.
+      c) EL ASISTENTE EN «ESCRIBIR». HECHO (20-12-2026): herramientas/editor/asistente_escribir.jl, botón «Asistente» de
+         la barra de insertar. Sobre lo seleccionado (o el párrafo del cursor; también en el trozo abierto «Sobre la
+         página»): «Aclarar», «Un ejemplo», «Revisar la redacción», «Comprobar la notación» (solo observaciones) y «Otra
+         petición…». El modelo ([modelos] generar o el del llm.toml) recibe el trozo con su sección (el capítulo, para
+         la notación) y los conceptos de MÁS ADELANTE (conceptos_alrededor, que pasó de la revisión crítica a
+         secciones_capitulo.jl). La petición va en segundo plano en el proceso del panel (/api/asistente: pedir, y la
+         página pregunta cómo va; «Seguir escribiendo» cierra el diálogo y se avisa al acabar). La respuesta es una
+         SUGERENCIA retocable, comprobada sin modelo (los avisos NUEVOS de Editor.comprobar, lo que se pierde del trozo
+         —citas, referencias, etiquetas; en la redacción, las fórmulas—, un $ sin pareja, < o > pegados, un bloque !!!
+         sin sangrar, el código con codigo_valido, que ahora da el error de Julia legible), que se vuelve a comprobar al
+         retocarla; se pone en lugar del trozo o tras su bloque, con Ctrl+Z para quitarla, y no se guarda sola. Sin
+         modelo por la API, «Copiar la petición» para cualquier chat y su respuesta pegada se comprueba igual. Probado
+         en el navegador con el modelo falso (los dos modos de edición, los cinco caminos y las comprobaciones) y con
+         LLAMUS (DeepSeek, 20-12-2026: de 76 a 158 s por petición, sin avisos y atinadas). Para la notación, mandar el
+         capítulo entero (33 000 caracteres) se pasaba de los 5 minutos: ahora va la sección del trozo y, del resto,
+         solo los títulos y los párrafos con fórmulas o bloques (como mucho 12 000 caracteres); y el asistente espera
+         al menos 15 minutos (va en segundo plano), con un aviso que dice qué hacer si aun así se pasa.
       Pendientes, de la misma propuesta (para los autores que no trabajan con Claude Code: integradas en el panel y con
-      cualquier modelo): c) el asistente en el editor «Escribir» (seleccionar un párrafo y pedir «aclarar», «un
-      ejemplo», «comprobar la notación»…, con la respuesta como sugerencia; el panel tendría que llamar al modelo en su
-      proceso, como el servidor del lector); d.2) una práctica a partir de los bloques de un capítulo (casi mecánica: el
+      cualquier modelo): d.2) una práctica a partir de los bloques de un capítulo (casi mecánica: el
       modelo solo redacta las explicaciones; se comprueba ejecutándola); e) «Buscar en el códice» desde el panel, primero
       SIN modelo (conceptos, funciones y quién las usa, texto), y el modelo solo para preguntas libres. Las pruebas de
       las funciones de una librería, descartadas mientras las librerías no tengan dónde ponerlas.

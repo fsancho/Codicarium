@@ -15,7 +15,14 @@ function codigo_valido(texto, lenguaje)
     if lenguaje == "julia"
         e = try Meta.parseall(texto) catch err; return false, sprint(showerror, err) end
         malo = findfirst(x -> x isa Expr && x.head in (:error, :incomplete), e.args)
-        return malo === nothing ? (true, "") : (false, first(string(e.args[malo]), 200))
+        malo === nothing && return true, ""
+        # (el error, legible: «línea 1, columna 13: Expected `)`», del ParseError que lleva dentro)
+        x = e.args[malo]
+        m = isempty(x.args) ? "" : x.args[1]
+        msg = m isa Exception ? sprint(showerror, m) : string(m)
+        donde, que = match(r"Error @ [^\n]*?:(\d+):(\d+)", msg), match(r"──\s*(.+)$"m, msg)
+        que === nothing || (msg = (donde === nothing ? "" : "$(donde[1]):$(donde[2]): ") * strip(que[1]))
+        return false, first(strip(msg), 200)
     end
     lenguaje in ("python", "javascript") || return nothing, ""
     f = tempname() * (lenguaje == "python" ? ".py" : ".js")

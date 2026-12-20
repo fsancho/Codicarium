@@ -6557,6 +6557,43 @@
    ]
   },
   {
+   "id": "modelos_de_lenguaje.asistente_de_escribir",
+   "nombre": "Asistente de la página Escribir",
+   "tipo": "herramienta",
+   "unidad": "modelos_de_lenguaje",
+   "descripcion": "Sobre el trozo seleccionado en la página Escribir, un modelo lo aclara, propone un ejemplo, revisa la redacción o la notación, o hace lo que se le pida. La respuesta es una sugerencia retocable, comprobada sin modelo (avisos nuevos, citas, referencias y etiquetas perdidas, escollos de markdeep, código válido), que solo entra en el texto cuando el autor la pone; sin modelo por la API, la petición se copia a cualquier chat.",
+   "alias": [
+    "asistente de Escribir",
+    "sugerencia del asistente"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "modelos_de_lenguaje",
+    "seccion": "Lo que propone",
+    "ancla": "lo_que_propone"
+   },
+   "aparece_en": [
+    {
+     "unidad": "escribir_un_capitulo",
+     "seccion": "Dónde escribir",
+     "ancla": "la_p%C3%A1gina/d%C3%B3nde_escribir",
+     "rol": "se anticipa"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "escribir_un_capitulo.pagina_escribir",
+     "por_que": "el asistente es un botón de esa página y trabaja sobre el texto que se edita en ella"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
+     "por_que": "como todo lo que propone un modelo, su sugerencia no entra en el texto sin que el autor la revise"
+    }
+   ]
+  },
+  {
    "id": "panel_y_mantenimiento.pieza",
    "nombre": "Pieza",
    "tipo": "definicion",

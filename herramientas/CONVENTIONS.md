@@ -338,6 +338,13 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   dependencies, mistakes, inconsistent notation, what does not match the saved results and what needs a source; it
   changes nothing: it is fixed in the text). **Publish**: a checklist, save to the
   repository (commit + push, with a warning about secrets) and prepare `publicar/`.
+- **The assistant in «Write»** («Assistant» button): on the selected text (or the paragraph at the cursor), the
+  author's model clarifies it, proposes an example, revises the wording or the notation, or does what it is asked
+  (`editor/asistente_escribir.jl`, in the panel's process and in the background). It is a SUGGESTION: editable,
+  checked without a model (the editor's new warnings; the citations, references and labels of the selection that
+  would be lost; the markdeep pitfalls; that its code is valid) and it only goes into the text when the author puts it
+  there. Without a model through the API, the request is copied for any chat and the pasted answer is checked the
+  same way.
 - What to redo after each change (the panel says it; this is the rule): text of a chapter → sections and anchors (task
   «Update the map»), and what depends on them; runnable blocks or libraries → their outputs; libraries → the help and
   the exercises; registers (references, credits, courses, index) → their update task.
