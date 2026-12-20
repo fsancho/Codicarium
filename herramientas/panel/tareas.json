@@ -838,6 +838,68 @@
    "poner_al_dia": false
   },
   {
+   "id": "proponer_practica",
+   "seccion": "Páginas",
+   "titulo": "Proponer la práctica de un capítulo (LLM)",
+   "cuando": "Monta la práctica de un capítulo con sus bloques ejecutables (de Julia, de Python o de JavaScript, que es un script de Node), una celda por bloque y en su orden, con las rutas de las librerías relativas a su carpeta y la cabecera «CÓMO USARLO»; los ejercicios, los bloques que usan datos de otro lenguaje y, en JavaScript, los que usan lo que solo hay en la página (el lienzo, las figuras, los controles) se quedan en el capítulo, y los que fallan a propósito van dentro de un «try». Un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) solo redacta la cabecera y el título y la explicación de cada celda; sin modelo, cada celda lleva el título de su sección, para escribirlas a mano. Se comprueba sola EJECUTÁNDOLA, como «Ejecutar todas las prácticas». Se revisa en «Revisar», donde se acepta (tal cual o retocada) y va a la carpeta de las prácticas del capítulo, o se quita.",
+   "duracion": "un minuto o dos para redactarla, y lo que tarde en ejecutarse",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (su carpeta en Temas/, o su id en el mapa)"
+    },
+    {
+     "nombre": "lenguaje",
+     "tipo": "texto",
+     "etiqueta": "Lenguaje (julia, python o javascript; vacío = el principal)"
+    },
+    {
+     "nombre": "sin_modelo",
+     "tipo": "casilla",
+     "etiqueta": "sin modelo: cada celda con el título de su sección, sin explicaciones"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/practicas/proponer_practica.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_\\-]+$",
+     "error": "capítulo no válido (su carpeta, p. ej. Mi_Capitulo)"
+    },
+    {
+     "param": "lenguaje",
+     "forma": "opcion",
+     "prefijo": "--lenguaje=",
+     "patron": "^(julia|python|Julia|Python)$",
+     "error": "lenguaje no válido (julia o python)"
+    },
+    {
+     "param": "sin_modelo",
+     "forma": "bandera",
+     "valor": "--sin-modelo"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
    "id": "revision_critica",
    "seccion": "Páginas",
    "titulo": "Revisión crítica de un capítulo (LLM)",

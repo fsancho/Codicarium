@@ -15,7 +15,8 @@ tipos_bandeja() = Dict("concepto" => ta("Conceptos propuestos"), "pregunta" => t
                        "pegamento" => ta("Textos de enlace"), "referencia" => ta("Referencias"), "imagen" => ta("Imágenes"),
                        "traduccion" => ta("Traducciones propuestas"), "diapositivas" => ta("Diapositivas propuestas"),
                        "pieza" => ta("Piezas propuestas"), "ejercicio" => ta("Ejercicios propuestos"),
-                       "observacion" => ta("Revisión crítica"), "docstring" => ta("Docstrings propuestos"))
+                       "observacion" => ta("Revisión crítica"), "docstring" => ta("Docstrings propuestos"),
+                       "practica" => ta("Prácticas propuestas"))
 
 # (el nombre de un conjunto de textos y la clave de una traducción propuesta en la bandeja: conjunto|código|texto)
 nombre_conjunto(c) = c == "lector" ? ta("lo que ve el lector") : c == "autor" ? ta("el panel y las herramientas") : ta("el Scriptorium")
@@ -172,6 +173,22 @@ function datos_bandeja()
                                 "comprobacion" => get(x, "comprobacion", ""), "fichero" => x["fichero"], "caso" => x["caso"]),
             "editar" => "", "boton" => ta("✓ Aceptar (a la librería)"), "quitable" => true))
     end
+    # Prácticas montadas con los bloques de un capítulo (herramientas/practicas/proponer_practica.jl), con las
+    # explicaciones de un modelo y ya ejecutadas: se aceptan tal cual o retocadas y van a la carpeta de las prácticas
+    for x in (try ProponerPractica.pendientes(RAIZ) catch; [] end)
+        avisos = get(x, "avisos", [])
+        push!(elementos, Dict("tipo" => "practica", "clave" => x["clave"], "titulo" => x["capitulo"],
+            "subtitulo" => x["fichero"] * " · " * get(ProponerPractica.NOMBRE_LENGUAJE, x["lenguaje"], x["lenguaje"]),
+            "estado" => (get(x, "comprobacion", "") == "falla" || !isempty(avisos)) ? "error" : x["desfasada"] ? "desfasada" : "revisar",
+            "motivo" => x["desfasada"] ? ta("los bloques de su capítulo han cambiado desde que se propuso") :
+                        ta("{n} celdas; explicaciones de {modelo}"; n = get(x, "celdas", 0), modelo = x["modelo"]),
+            "contenido" => Dict("texto" => x["texto"], "avisos" => avisos, "comprobacion" => get(x, "comprobacion", ""),
+                                "salida" => get(x, "salida", ""), "fichero" => x["fichero"], "existe" => x["existe"],
+                                "lenguaje" => x["lenguaje"],
+                                "enlace" => "/libro/Temas/" * x["carpeta"] * "/index.html"),
+            "editar" => "/libro/Temas/" * x["carpeta"] * "/index.html", "editar_rotulo" => ta("Ver el capítulo →"),
+            "boton" => ta("✓ Aceptar (a las prácticas)"), "quitable" => true))
+    end
     tipos = tipos_bandeja()
     cuentas = Dict(t => count(x -> x["tipo"] == t, elementos) for t in keys(tipos))
     return Dict("elementos" => elementos, "cuentas" => cuentas, "tipos" => tipos)
@@ -181,7 +198,7 @@ end
 function marcar_bandeja(orden)
     tipo, clave, accion = String(orden["tipo"]), String(orden["clave"]), String(get(orden, "accion", "revisado"))
     accion in ("revisado", "quitar") || error(ta("acción no válida"))
-    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion", "diapositivas", "pieza", "ejercicio", "observacion", "docstring")) && error(ta("eso no se puede quitar desde la bandeja"))
+    accion == "quitar" && !(tipo in ("pregunta", "concepto", "traduccion", "diapositivas", "pieza", "ejercicio", "observacion", "docstring", "practica")) && error(ta("eso no se puede quitar desde la bandeja"))
     if tipo == "concepto"
         carpeta, ancla, cual, id = split(clave, '|'; limit = 4)
         return editar_conceptos(Dict("accion" => accion == "quitar" ? "quitar" : "aceptar",
@@ -221,6 +238,9 @@ function marcar_bandeja(orden)
     elseif tipo == "docstring"                        # (con «valor», el docstring retocado en la tarjeta)
         return accion == "quitar" ? ProponerDocstrings.quitar!(RAIZ, clave) :
                                     ProponerDocstrings.aceptar!(RAIZ, clave, get(orden, "valor", nothing))
+    elseif tipo == "practica"                         # (con «valor», la práctica retocada en la tarjeta)
+        return accion == "quitar" ? ProponerPractica.quitar!(RAIZ, clave) :
+                                    ProponerPractica.aceptar!(RAIZ, clave, get(orden, "valor", nothing))
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end
@@ -256,6 +276,8 @@ function desmarcar_bandeja(tipo, clave, accion = "revisado")
         return RevisionCritica.marcar!(RAIZ, split(clave, '|'; limit = 3)..., nothing)
     elseif tipo == "docstring"
         return ProponerDocstrings.deshacer!(RAIZ, clave)
+    elseif tipo == "practica"
+        return ProponerPractica.deshacer!(RAIZ, clave)
     end
     error(ta("tipo desconocido: {tipo}"; tipo = tipo))
 end

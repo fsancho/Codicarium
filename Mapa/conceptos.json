@@ -6594,6 +6594,85 @@
    ]
   },
   {
+   "id": "modelos_de_lenguaje.practica_propuesta",
+   "nombre": "Práctica propuesta de un capítulo",
+   "tipo": "herramienta",
+   "unidad": "modelos_de_lenguaje",
+   "descripcion": "La práctica de un capítulo montada con sus bloques de Julia, de Python o de JavaScript, una celda por bloque y en su orden, con las rutas de las librerías relativas a su carpeta; los ejercicios, lo que usa datos de otro lenguaje y, en JavaScript, lo que solo hay en la página se quedan en el capítulo, y lo que falla a propósito va en un try. Un modelo solo redacta la cabecera y la explicación de cada celda; se comprueba ejecutándola entera y se revisa en la bandeja.",
+   "alias": [
+    "práctica propuesta",
+    "Proponer la práctica de un capítulo"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "modelos_de_lenguaje",
+    "seccion": "Lo que propone",
+    "ancla": "lo_que_propone"
+   },
+   "aparece_en": [
+    {
+     "unidad": "librerias_y_practicas",
+     "seccion": "Prácticas",
+     "ancla": "pr%C3%A1cticas",
+     "rol": "se anticipa"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "librerias_y_practicas.fichero_de_practicas",
+     "por_que": "lo que se propone es un fichero de prácticas, con sus celdas y su cabecera para VS Code"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "modelos_de_lenguaje.un_modelo_propone_el_autor_revisa",
+     "por_que": "las explicaciones las redacta un modelo, y la práctica no entra en el códice sin que el autor la revise"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "librerias_y_practicas.ejecutar_todas_las_practicas",
+     "por_que": "se comprueba ejecutándola como hace esa tarea con todas"
+    }
+   ]
+  },
+  {
+   "id": "modelos_de_lenguaje.buscar_en_el_codice",
+   "nombre": "Buscar en el códice",
+   "tipo": "herramienta",
+   "unidad": "modelos_de_lenguaje",
+   "descripcion": "La página Buscar del panel: sin modelo, encuentra los conceptos del mapa, las funciones de las librerías con quién las usa y las secciones que tienen unas palabras; una pregunta libre va al modelo del autor con las secciones que más tienen que ver, numeradas, y la responde citándolas con [n], que llevan a su sección.",
+   "alias": [
+    "página Buscar",
+    "pregunta libre sobre el códice"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "modelos_de_lenguaje",
+    "seccion": "Lo que propone",
+    "ancla": "lo_que_propone"
+   },
+   "aparece_en": [
+    {
+     "unidad": "panel_y_mantenimiento",
+     "seccion": "Las páginas del panel",
+     "ancla": "las_p%C3%A1ginas_del_panel",
+     "rol": "también se presenta aquí"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "mapa_de_conceptos.concepto",
+     "por_que": "lo primero que encuentra son los conceptos del mapa, con dónde se explican y qué necesitan"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "librerias_y_practicas.indice_de_la_ayuda_emergente",
+     "por_que": "las funciones que encuentra, con su firma y su ayuda, salen de ese índice"
+    }
+   ]
+  },
+  {
    "id": "panel_y_mantenimiento.pieza",
    "nombre": "Pieza",
    "tipo": "definicion",

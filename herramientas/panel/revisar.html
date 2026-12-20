@@ -151,6 +151,16 @@ const CONTENIDO = {
                     : t('Sin comprobar que el fichero siga siendo válido (falta su lenguaje en este ordenador).')}
       ${c.lenguaje === 'julia' ? t('La primera línea, sangrada, es la firma que muestra la ayuda.') : c.lenguaje === 'javascript' ? t('Es un comentario JSDoc: los «/**», «*/» y los asteriscos los pone la herramienta.') : ''}
       ${t('Al aceptarlo va a su sitio en la librería, sin las comillas (las pone la herramienta); después, «Poner al día» rehace la ayuda emergente.')}</p>`,
+  practica: c => `${(c.avisos || []).length ? `<p class="comprobacion" style="white-space: pre-line">${c.avisos.map(esc).join('\n')}</p>` : ''}
+    <p class="nota">${c.comprobacion === 'pasa' ? t('✓ Comprobada: se ejecuta entera sin errores, como en «Ejecutar todas las prácticas».')
+                    : c.comprobacion === 'falla' ? t('✗ Comprobada: falla al ejecutarla. Corrígela aquí, o en el capítulo, o quítala.')
+                    : t('Sin ejecutar (falta el programa que la ejecuta en este ordenador): pruébala tras aceptarla.')}</p>
+    ${c.salida ? `<pre style="max-height: 10em; overflow: auto; background: #fbeeee; padding: .5em .7em; border-radius: 4px; font-size: .85em">${esc(c.salida)}</pre>` : ''}
+    <div class="rotulo">${t('La práctica ({fichero})', {fichero: esc(c.fichero)})}</div>
+    <textarea id="prac" rows="24" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.texto)}</textarea>
+    <p class="nota">${c.existe ? t('Ya hay un fichero con ese nombre: al aceptarla irá a otro, al lado (practica_2…).') : ''}
+      ${t('Al aceptarla se crea el fichero en la carpeta de las prácticas del capítulo. Su código es el de los bloques: si lo cambias aquí, cámbialo también en el capítulo. Después, «Ejecutar todas las prácticas» la ejecuta con las demás.')}
+      <a href="${esc(c.enlace)}" target="_blank">${t('El capítulo ↗')}</a></p>`,
   observacion: c => `<div class="rotulo">${esc(c.lente)}</div>
     <blockquote style="border-left: 3px solid #ccc; margin: .5em 0; padding: .2em .8em; color: #444">${esc(c.cita)}</blockquote>
     ${c.sigue ? '' : `<p class="comprobacion">${t('Este texto ya no está en la sección: quizá ya lo has cambiado.')}</p>`}
@@ -247,6 +257,7 @@ function marcar(accion) {
   if (x.tipo === 'diapositivas' && accion === 'revisado') orden.valor = $('diapos').value;   // (también retocadas)
   if (x.tipo === 'ejercicio' && accion === 'revisado') orden.valor = $('ejer').value;        // (también retocados)
   if (x.tipo === 'docstring' && accion === 'revisado') orden.valor = $('docs').value;        // (también retocado)
+  if (x.tipo === 'practica' && accion === 'revisado') orden.valor = $('prac').value;         // (también retocada)
   if (x.tipo === 'pieza' && accion === 'revisado') {                  // (la línea y el código, tal como estén en la tarjeta)
     orden.valor = {linea: $('pieza-linea').value, codigo: $('pieza-codigo') ? $('pieza-codigo').value : null};
   }

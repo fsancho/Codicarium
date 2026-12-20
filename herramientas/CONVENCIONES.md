@@ -263,7 +263,12 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
   VS CODE». Ojo: una línea que empieza por `##` es una celda nueva (cuidado con tableros o laberintos escritos como
   texto); en un fichero, una cadena sola justo antes de otra línea es un DOCSTRING de lo que sigue; `@which` y
   compañía necesitan `using InteractiveUtils` fuera de la consola. Tarea «Ejecutar todas las prácticas» tras tocar
-  una librería.
+  una librería. La práctica de un capítulo se puede MONTAR con sus bloques (tarea «Proponer la práctica de un
+  capítulo», `practicas/proponer_practica.jl`, de Julia, de Python o de JavaScript, que es un script de Node): una
+  celda por bloque, con las rutas de las librerías relativas a su carpeta; los ejercicios, lo que usa datos de otro
+  lenguaje y, en JavaScript, lo que solo hay en la página (el lienzo, las figuras, los controles) se quedan en el
+  capítulo, y lo que falla a propósito va en un `try`. Un modelo solo redacta la cabecera y la explicación de cada celda (o nadie: el
+  título de su sección); se comprueba ejecutándola y se revisa en la bandeja.
 - Al tocar una librería: comprobar sus prácticas y los bloques del capítulo (el panel marca qué páginas dependen de
   su código, por la HUELLA del código sin comentarios: cambiar un comentario no obliga a rehacer nada).
 - **Librerías y prácticas de Python y JavaScript** (las carpetas de `[codigo.python]` y `[codigo.javascript]`; sin
@@ -333,6 +338,10 @@ cambian sus rutas en todo el códice. La primera parte
   comprobada sin modelo (los avisos nuevos del editor; las citas, referencias y etiquetas del trozo que se perderían;
   los escollos de markdeep; que su código sea válido) y solo entra en el texto cuando el autor la pone. Sin modelo por
   la API, la petición se copia para cualquier chat y la respuesta que se pega se comprueba igual.
+- **Buscar en el códice** (la página «Buscar» del panel, `buscar/buscar.jl`): sin modelo, los conceptos del mapa (dónde
+  se explican, qué necesitan, quién los pide), las funciones de las librerías (y quién las usa) y las secciones con
+  todas las palabras («entre comillas», una frase). Una PREGUNTA LIBRE va al modelo del autor con los fragmentos que da
+  esa búsqueda, numerados: responde citándolos con [n], que llevan a su sección (sin modelo, para cualquier chat).
 - Qué rehacer tras cada cambio (el panel lo dice; esto es la regla): texto de un capítulo → secciones y anclas
   (tarea «Actualizar el mapa»), y lo que depende de ellas; bloques ejecutables o librerías → sus salidas; librerías →
   la ayuda y las prácticas; registros (referencias, créditos, cursos, índice) → su tarea de actualizar.

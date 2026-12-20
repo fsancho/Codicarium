@@ -13,6 +13,7 @@
   const ZONAS = [
     ['/', t('Estado'), t('El códice como una cadena de piezas: qué está al día y qué no, y «Poner al día»'), 'estado'],
     ['/contenido', t('Contenido'), t('Partes y capítulos, en orden; desde aquí se escribe cada capítulo (✎)'), 'contenido'],
+    ['/buscar', t('Buscar'), t('Conceptos, funciones y texto del códice; y preguntas al modelo sobre él'), 'buscar'],
     ['/revisiones', t('Revisiones'), t('Todo lo que espera tu revisión, en una cola'), 'revisiones'],
     ['/cursos', t('Cursos'), t('Los cursos que usan el códice: datos e itinerario'), 'cursos'],
     ['/publicar', t('Publicar'), t('Lista previa, guardar en el repositorio y publicar la web'), 'publicar'],
@@ -55,6 +56,7 @@
     tutorial: '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>',
     acerca: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
     migracion: '<path d="M4 4h7l3 3v13H4z"/><path d="M11 4v3h3"/><path d="M14 14h6M17.5 11.5L20 14l-2.5 2.5"/><path d="M7 11h4M7 14h4"/>',
+    buscar: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
     escribir: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3M4 20h16"/>',
   };
   const icono = id => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONOS[id] || ''}</svg>`;

@@ -272,7 +272,14 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
 - **Exercises**: VS Code scripts with `##` cells and explanations in `#= … =#`, with a «HOW TO USE IT IN VS CODE»
   header. Beware: a line that starts with `##` is a new cell (careful with boards or mazes written as text); in a file,
   a string alone right before another line is a DOCSTRING of what follows; `@which` and the like need
-  `using InteractiveUtils` outside the console. Task «Run all exercise scripts» after touching a library.
+  `using InteractiveUtils` outside the console. Task «Run all exercise scripts» after touching a library. The
+  exercise script of a chapter can be BUILT from its blocks (task «Propose the exercise script of a chapter»,
+  `practicas/proponer_practica.jl`, in Julia, Python or JavaScript, which is a Node script): one cell per block, with
+  the paths of the libraries relative to its folder; the exercises, what uses data from another language and, in
+  JavaScript, what only exists on the page (the canvas, the figures, the controls) stay in the chapter, and what fails
+  on purpose goes in a `try`. A model only
+  writes the header and the explanation of each cell (or nobody: the title of its section); it is checked by running it
+  and reviewed in the tray.
 - When touching a library: check its exercises and the blocks of the chapter (the panel marks which pages depend on
   its code, by the FINGERPRINT of the code without comments: changing a comment does not force redoing anything).
 - **Python and JavaScript libraries and exercises** (the folders of `[codigo.python]` and `[codigo.javascript]`; if
@@ -345,6 +352,11 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
   would be lost; the markdeep pitfalls; that its code is valid) and it only goes into the text when the author puts it
   there. Without a model through the API, the request is copied for any chat and the pasted answer is checked the
   same way.
+- **Search the codex** (the panel's «Search» page, `buscar/buscar.jl`): without a model, the concepts of the map (where
+  they are explained, what they need, what requires them), the functions of the libraries (and who uses them) and the
+  sections with all the words («in quotes», an exact phrase). A FREE QUESTION goes to the author's model with the
+  fragments that search finds, numbered: it answers citing them with [n], which lead to their section (without a
+  model, for any chat).
 - What to redo after each change (the panel says it; this is the rule): text of a chapter → sections and anchors (task
   «Update the map»), and what depends on them; runnable blocks or libraries → their outputs; libraries → the help and
   the exercises; registers (references, credits, courses, index) → their update task.

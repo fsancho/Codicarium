@@ -738,7 +738,11 @@ for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl
 # (y los ejercicios que propone un modelo, ya comprobados, y las observaciones de la revisión crítica: en la bandeja)
 "ejercicios/proponer_ejercicios.jl", "revision/revision_critica.jl",
 # (y los docstrings que propone un modelo para lo que no lo tiene en las librerías, que van a su sitio en el fichero)
-"ayuda/proponer_docstrings.jl")
+"ayuda/proponer_docstrings.jl",
+# (y las prácticas montadas con los bloques de un capítulo, con las explicaciones de un modelo, que van a las prácticas)
+"practicas/proponer_practica.jl",
+# (y «Buscar en el códice»: conceptos, funciones y texto sin modelo; una pregunta libre, con el modelo del autor)
+"buscar/buscar.jl")
     include(joinpath(RAIZ, "herramientas", f))
 end
 # (los mensajes al AUTOR —errores y avisos que llegan a la página, lo que se escribe en la consola—, en su idioma: ta y tna
@@ -878,7 +882,7 @@ const PAGINAS_PANEL = Dict("/" => "estado.html", "/index.html" => "estado.html",
                            "/itinerarios" => "itinerarios.html", "/autoevaluacion" => "autoevaluacion.html",
                            "/referencias" => "referencias.html", "/imagenes" => "imagenes.html",
                            "/presentacion" => "presentacion.html", "/escribir" => "escribir.html", "/acerca" => "acerca.html",
-                           "/migracion" => "migracion.html",
+                           "/migracion" => "migracion.html", "/buscar" => "buscar.html",
                            # (los nombres de antes de reordenar la barra, 30-11-2026: siguen valiendo)
                            "/herramientas" => "herramientas.html", "/revisar" => "revisar.html", "/indice" => "indice.html")
 # Los scripts comunes de las páginas (sin clave: no llevan datos)
@@ -1004,6 +1008,11 @@ elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya
         elseif ruta == "/api/asistente" && req.method == "GET"    # el asistente de «Escribir»: ¿hay modelo?, o cómo va una petición
             id = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "id", "")
             return json(isempty(id) ? herramienta(() -> AsistenteEscribir.disponible(RAIZ)) : herramienta(() -> AsistenteEscribir.estado(id)))
+        elseif ruta == "/api/buscar" && req.method == "GET"      # «Buscar»: lo encontrado (q), ¿hay modelo? (modelo), o cómo va una pregunta (id)
+            q = HTTP.URIs.queryparams(HTTP.URI(req.target))
+            return json(haskey(q, "id") ? herramienta(() -> BuscarCodice.estado(q["id"])) :
+                        haskey(q, "modelo") ? herramienta(() -> BuscarCodice.disponible(RAIZ)) :
+                        herramienta(() -> BuscarCodice.buscar(RAIZ, get(q, "q", ""))))
         elseif ruta == "/api/historial"                           # las versiones guardadas de un capítulo
             c = get(HTTP.URIs.queryparams(HTTP.URI(req.target)), "carpeta", "")
             return json(herramienta(() -> Repositorio.historial(RAIZ, capitulo_rel(c))))
@@ -1051,6 +1060,13 @@ elseif ruta == "/api/imagenes_capitulo"                   # las imágenes que ya
                         accion == "respuesta" ? herramienta(() -> AsistenteEscribir.responder_a(RAIZ, datos["datos"])) :
                         accion == "comprobar" ? herramienta(() -> AsistenteEscribir.comprobar(RAIZ, datos["datos"])) :
                         accion == "cancelar" ? AsistenteEscribir.cancelar!(String(get(datos, "id", ""))) :
+                        error(ta("acción desconocida: {accion}"; accion = accion)))
+        elseif ruta == "/api/buscar"                              # «Buscar»: una pregunta al modelo, el texto para un chat, la respuesta pegada…
+            accion, pregunta = String(get(datos, "accion", "")), String(get(datos, "pregunta", ""))
+            return json(accion == "preguntar" ? herramienta(() -> BuscarCodice.preguntar!(RAIZ, pregunta)) :
+                        accion == "peticion" ? herramienta(() -> BuscarCodice.peticion(RAIZ, pregunta)) :
+                        accion == "respuesta" ? herramienta(() -> BuscarCodice.responder_a(RAIZ, pregunta, String(get(datos, "texto", "")))) :
+                        accion == "cancelar" ? BuscarCodice.cancelar!(String(get(datos, "id", ""))) :
                         error(ta("acción desconocida: {accion}"; accion = accion)))
         elseif ruta == "/api/imagen_subir"                        # el editor: añadir una imagen al capítulo (y a los créditos)
             return json(herramienta(() -> SubirImagen.subir(RAIZ, datos)))

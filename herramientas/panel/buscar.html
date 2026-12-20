@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t>Buscar en el códice</title>
+<style>
+  /* BUSCAR EN EL CÓDICE (herramientas/buscar/buscar.jl): conceptos, funciones y texto, sin modelo; y una pregunta libre
+     al modelo del autor, con los fragmentos encontrados y sus fuentes enlazadas */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  main { padding: 1em 1.2em 3em; max-width: 900px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.4em 0 .4em; font-size: 1.25em; }
+  h2 .cuenta { font-size: .7em; color: var(--gris); font-family: Palatino, Georgia, serif; }
+  .nota { font-size: .85em; color: var(--gris); }
+  code { font-family: Consolas, monospace; font-size: .88em; background: #f5f7fa; padding: 0 .25em; border-radius: 3px; }
+  a { color: #1d5a8e; }
+  form.busca { display: flex; gap: .5em; margin: .4em 0 .2em; }
+  form.busca input { flex: 1; font: inherit; font-size: 1.1em; padding: .45em .65em; border: 1px solid #c9ced8; border-radius: 6px; }
+  button { font: inherit; padding: .4em .9em; border: 1px solid var(--acento); background: var(--acento); color: #fff; border-radius: 6px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button:disabled { opacity: .5; cursor: default; }
+  .tarjeta { border: 1px solid var(--borde); border-radius: 6px; padding: .55em .8em; margin: .45em 0; }
+  .tarjeta .cab { display: flex; gap: .6em; align-items: baseline; flex-wrap: wrap; }
+  .tarjeta .cab b { font-size: 1.02em; }
+  .tarjeta .donde { font-size: .88em; color: #555; }
+  .tarjeta .enlaces { margin-left: auto; font-size: .85em; white-space: nowrap; }
+  .tarjeta .enlaces a { margin-left: .6em; }
+  .tarjeta p { margin: .35em 0; }
+  .fragmento { font-size: .92em; color: #444; }
+  .fragmento mark { background: #fff1a8; padding: 0 .1em; }
+  .lista-chica { font-size: .88em; margin: .3em 0 0; padding-left: 1.2em; }
+  .lista-chica li { margin: .1em 0; }
+  .etiqueta { font-size: .75em; padding: .05em .45em; border-radius: 10px; background: #eef2f7; color: var(--acento); }
+  pre.firma { margin: .3em 0; background: #f6f6f8; padding: .35em .6em; border-radius: 4px; font-size: .86em; white-space: pre-wrap; }
+  #pregunta-zona { border: 1px solid var(--borde); border-radius: 8px; padding: .7em .9em; background: #fafbfd; margin-top: 1.6em; }
+  #pregunta-zona textarea { width: 100%; font: inherit; padding: .45em .6em; border: 1px solid #c9ced8; border-radius: 6px; }
+  #respuesta { margin-top: .7em; }
+  #respuesta .texto { white-space: pre-wrap; line-height: 1.45; }
+  #respuesta a.cita { text-decoration: none; background: #e7eef7; border-radius: 3px; padding: 0 .2em; }
+  .aviso { color: #8a4b00; font-size: .9em; }
+  .error { color: #a12; }
+  .girando { display: inline-block; width: .9em; height: .9em; border: 2px solid #c9d3e0; border-top-color: var(--acento); border-radius: 50%;
+             animation: gira 1s linear infinite; vertical-align: -.1em; margin-right: .4em; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .oculto { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t>Buscar en el códice</h1>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <form class="busca" id="f-buscar">
+    <input id="q" type="search" autocomplete="off" data-t-placeholder="Un concepto, una función, unas palabras o «una frase»" placeholder="Un concepto, una función, unas palabras o «una frase»">
+    <button type="submit" data-t>Buscar</button>
+  </form>
+  <p class="nota" data-t>Sin modelo: los conceptos del mapa (dónde se explican, qué necesitan y quién los pide), las funciones de las librerías (y quién las usa) y las secciones que tienen todas las palabras, sin distinguir mayúsculas ni acentos.</p>
+  <div id="resultados"></div>
+
+  <section id="pregunta-zona">
+    <h2 style="margin-top: 0" data-t>Preguntar al modelo</h2>
+    <p class="nota" id="p-nota"></p>
+    <textarea id="pregunta" rows="2" data-t-placeholder="Por ejemplo: ¿dónde explico qué es un itinerario, y lo uso antes?" placeholder="Por ejemplo: ¿dónde explico qué es un itinerario, y lo uso antes?"></textarea>
+    <p style="margin: .4em 0 0; display: flex; gap: .5em; flex-wrap: wrap">
+      <button id="b-preguntar" data-t>Preguntar</button>
+      <button id="b-copiar" class="sec" data-t>Copiar la petición para un chat</button>
+    </p>
+    <div id="chat" class="oculto">
+      <p class="nota" data-t>Pega la petición en el chat que uses y su respuesta aquí:</p>
+      <textarea id="pegada" rows="5"></textarea>
+      <p style="margin: .3em 0"><button id="b-usar" class="sec" data-t>Usar esta respuesta</button></p>
+    </div>
+    <div id="respuesta"></div>
+  </section>
+</main>
+<script>
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
+const CLAVE = '__CLAVE__';
+const api = ruta => fetch('/api/' + ruta, {headers: {'X-Panel-Clave': CLAVE}}).then(r => r.json());
+const enviar = (ruta, datos) => fetch('/api/' + ruta, {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'},
+                                                      body: JSON.stringify(datos)}).then(r => r.json());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+// (lo encontrado viene entre ⟦ y ⟧: se marca)
+const marcar = s => esc(s).replace(/⟦/g, '<mark>').replace(/⟧/g, '</mark>');
+const ir = (enlace, rotulo) => enlace ? `<a href="${esc(enlace)}" target="_blank">${esc(rotulo)} ↗</a>` : '';
+const enlaces = x => `<span class="enlaces">${ir(x.enlace, t('Ver'))}${x.escribir ? `<a href="${esc(x.escribir)}" target="_blank">${esc(t('Escribir'))} ✎</a>` : ''}</span>`;
+
+// ── Buscar, sin modelo ──
+function buscar(q) {
+  q = q.trim();
+  if (!q) return;
+  history.replaceState(null, '', '/buscar?q=' + encodeURIComponent(q));
+  $('resultados').innerHTML = `<p><span class="girando"></span>${esc(t('Buscando…'))}</p>`;
+  api('buscar?q=' + encodeURIComponent(q)).then(r => {
+    if (r.error) { $('resultados').innerHTML = `<p class="error">${esc(r.error)}</p>`; return; }
+    $('resultados').innerHTML = pintarConceptos(r.conceptos) + pintarFunciones(r.funciones) + pintarTexto(r) +
+      (!r.mapa ? `<p class="aviso">${esc(t('El mapa no tiene las secciones de los capítulos: «Actualizar el mapa» en «Estado».'))}</p>` : '') +
+      (!r.conceptos.length && !r.funciones.length && !r.texto.length ? `<p>${esc(t('No hay nada con eso en el códice.'))}</p>` : '');
+  }).catch(e => { $('resultados').innerHTML = `<p class="error">${esc(e.message)}</p>`; });
+}
+function titulo(nombre, n) { return `<h2>${esc(nombre)} <span class="cuenta">${esc(String(n))}</span></h2>`; }
+function pintarConceptos(cs) {
+  if (!cs.length) return '';
+  const fuerza = r => r.fuerza === 'recomendable' ? ` <span class="nota">(${esc(t('recomendable'))})</span>` : '';
+  return titulo(t('Conceptos del mapa'), cs.length) + cs.map(c => `<div class="tarjeta">
+    <div class="cab"><b>${esc(c.nombre)}</b><span class="donde">${esc(c.capitulo)}${c.seccion ? ' › ' + esc(c.seccion) : ''}</span>${enlaces(c)}</div>
+    <p>${esc(c.descripcion)}</p>
+    ${c.alias && c.alias.length ? `<p class="nota">${esc(t('También: {alias}', {alias: c.alias.join(', ')}))}</p>` : ''}
+    ${c.requisitos.length ? `<p class="nota">${esc(t('Necesita:'))} ${c.requisitos.map(r => esc(r.nombre) + fuerza(r)).join('; ')}</p>` : ''}
+    ${c.lo_piden.length ? `<p class="nota">${esc(t('Lo piden:'))} ${c.lo_piden.map(r => esc(r.nombre) + fuerza(r)).join('; ')}</p>` : ''}
+    ${c.apariciones.length ? `<p class="nota">${esc(t('Aparece en:'))} ${c.apariciones.map(a => `<a href="${esc(a.enlace)}" target="_blank">${esc(a.capitulo)} › ${esc(a.seccion)}</a>`).join('; ')}</p>` : ''}
+  </div>`).join('');
+}
+function pintarFunciones(fs) {
+  if (!fs.length) return '';
+  const uso = u => u.donde === 'capitulo'
+    ? `<li>${esc(u.capitulo)} › <a href="${esc(u.enlace)}" target="_blank">${esc(u.seccion)}</a></li>`
+    : `<li><code>${esc(u.fichero)}:${u.linea}</code> <span class="nota">${esc(u.texto)}</span></li>`;
+  return titulo(t('Funciones y tipos de las librerías'), fs.length) + fs.map(f => `<div class="tarjeta">
+    <div class="cab"><b><code>${esc(f.nombre)}</code></b><span class="etiqueta">${esc(f.lenguaje)}</span>
+      <span class="donde"><code>${esc(f.fichero)}${f.linea ? ':' + f.linea : ''}</code></span></div>
+    ${f.firmas && f.firmas.length ? `<pre class="firma">${esc(f.firmas.join('\n'))}</pre>` : ''}
+    ${f.doc ? `<p class="fragmento">${esc(f.doc)}</p>` : `<p class="aviso">${esc(t('Sin docstring.'))}</p>`}
+    <p class="nota">${f.usos.length ? esc(tn(f.usos.length, 'La usa {n} sitio:', 'La usan {n} sitios:', {n: f.usos.length})) : esc(t('No la usa nada del códice.'))}</p>
+    ${f.usos.length ? `<ul class="lista-chica">${f.usos.map(uso).join('')}</ul>` : ''}
+  </div>`).join('');
+}
+function pintarTexto(r) {
+  if (!r.texto.length) return '';
+  return titulo(t('En el texto'), r.total_texto) +
+    (r.total_texto > r.texto.length ? `<p class="nota">${esc(t('Las {n} secciones con más apariciones.', {n: r.texto.length}))}</p>` : '') +
+    r.texto.map(s => `<div class="tarjeta">
+      <div class="cab"><b>${esc(s.seccion)}</b><span class="donde">${esc(s.capitulo)} · ${esc(tn(s.veces, '{n} vez', '{n} veces', {n: s.veces}))}</span>${enlaces(s)}</div>
+      <p class="fragmento">${marcar(s.fragmento)}</p></div>`).join('');
+}
+$('f-buscar').addEventListener('submit', e => { e.preventDefault(); buscar($('q').value); });
+
+// ── Preguntar al modelo ──
+let MODELO = null, FUENTES = [], RELOJ = null, ID = null;
+api('buscar?modelo=1').then(r => {
+  MODELO = r && !r.error && r.modelo ? r : null;
+  $('p-nota').textContent = MODELO
+    ? t('Con los fragmentos que encuentra la búsqueda, el modelo ({modelo}, en {destino}) responde citándolos: cada [n] lleva a su sección. Comprueba lo que diga en el códice.', {modelo: MODELO.nombre || '?', destino: MODELO.destino || '?'})
+    : t('No hay un modelo por la API (en tu llm.toml): copia la petición para cualquier chat y pega aquí su respuesta. Cada [n] llevará a su sección.');
+  $('b-preguntar').classList.toggle('oculto', !MODELO);
+});
+// (los [n] de la respuesta, enlazados a su fuente; los que no están entre las fuentes, marcados)
+function conCitas(texto) {
+  return esc(texto).replace(/\[(\d{1,3})\]/g, (m, n) => {
+    const f = FUENTES[Number(n) - 1];
+    return f ? `<a class="cita" href="${esc(f.enlace)}" target="_blank" title="${esc(f.capitulo + ' › ' + f.seccion)}">[${n}]</a>` : `<span class="aviso">[${n}?]</span>`;
+  });
+}
+function pintarRespuesta(r) {
+  FUENTES = r.fuentes || FUENTES;
+  $('respuesta').innerHTML = `<div class="texto">${conCitas(r.respuesta || '')}</div>
+    ${(r.avisos || []).map(a => `<p class="aviso">⚠ ${esc(a)}</p>`).join('')}
+    <p class="nota">${esc(t('Fuentes:'))}</p><ol class="lista-chica">${FUENTES.map(f =>
+      `<li>${esc(f.capitulo)} › <a href="${esc(f.enlace)}" target="_blank">${esc(f.seccion)}</a> <a href="${esc(f.escribir)}" target="_blank" class="nota">✎</a></li>`).join('')}</ol>`;
+}
+function esperar() {
+  clearTimeout(RELOJ);
+  RELOJ = setTimeout(() => api('buscar?id=' + encodeURIComponent(ID)).then(r => {
+    if (r.error) { $('respuesta').innerHTML = `<p class="error">${esc(r.error)}</p>`; $('b-preguntar').disabled = false; return; }
+    if (r.estado === 'pensando') {
+      $('respuesta').innerHTML = `<p><span class="girando"></span>${esc(t('{modelo} está pensando… ({s} s)', {modelo: r.modelo || '', s: r.segundos || 0}))}
+        <button class="sec" id="b-cancelar">${esc(t('Cancelar'))}</button></p>`;
+      $('b-cancelar').onclick = () => { enviar('buscar', {accion: 'cancelar', id: ID}); clearTimeout(RELOJ); $('respuesta').innerHTML = ''; $('b-preguntar').disabled = false; };
+      return esperar();
+    }
+    $('b-preguntar').disabled = false;
+    if (r.estado === 'error') { $('respuesta').innerHTML = `<p class="error">${esc(r.error)}</p>`; return; }
+    pintarRespuesta(r);
+  }), 1500);
+}
+$('b-preguntar').addEventListener('click', () => {
+  const p = $('pregunta').value.trim();
+  if (!p) return;
+  $('b-preguntar').disabled = true;
+  $('respuesta').innerHTML = `<p><span class="girando"></span>${esc(t('Preguntando…'))}</p>`;
+  enviar('buscar', {accion: 'preguntar', pregunta: p}).then(r => {
+    if (r.error) { $('respuesta').innerHTML = `<p class="error">${esc(r.error)}</p>`; $('b-preguntar').disabled = false; return; }
+    ID = r.id; esperar();
+  });
+});
+$('b-copiar').addEventListener('click', () => {
+  const p = $('pregunta').value.trim();
+  if (!p) return;
+  enviar('buscar', {accion: 'peticion', pregunta: p}).then(r => {
+    if (r.error) { $('respuesta').innerHTML = `<p class="error">${esc(r.error)}</p>`; return; }
+    FUENTES = r.fuentes;
+    $('chat').classList.remove('oculto');
+    const hecho = () => { $('respuesta').innerHTML = `<p class="nota">${esc(t('Copiada: pégala en el chat y su respuesta, abajo.'))}</p>`; };
+    (navigator.clipboard ? navigator.clipboard.writeText(r.texto) : Promise.reject()).then(hecho, () => {
+      // (si el navegador no deja copiar, el texto a la vista, para copiarlo a mano)
+      $('respuesta').innerHTML = `<p class="nota">${esc(t('Cópiala de aquí (Ctrl+C):'))}</p><textarea rows="8" style="width: 100%" readonly>${esc(r.texto)}</textarea>`;
+    });
+  });
+});
+$('b-usar').addEventListener('click', () => {
+  enviar('buscar', {accion: 'respuesta', pregunta: $('pregunta').value.trim(), texto: $('pegada').value}).then(r => {
+    if (r.error) { $('respuesta').innerHTML = `<p class="error">${esc(r.error)}</p>`; return; }
+    pintarRespuesta(r);
+  });
+});
+
+const pedida = new URLSearchParams(location.search).get('q');
+if (pedida) { $('q').value = pedida; buscar(pedida); }
+$('q').focus();
+</script>
+</body>
+</html>

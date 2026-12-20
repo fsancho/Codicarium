@@ -1120,8 +1120,33 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          capítulo entero (33 000 caracteres) se pasaba de los 5 minutos: ahora va la sección del trozo y, del resto,
          solo los títulos y los párrafos con fórmulas o bloques (como mucho 12 000 caracteres); y el asistente espera
          al menos 15 minutos (va en segundo plano), con un aviso que dice qué hacer si aun así se pasa.
-      Pendientes, de la misma propuesta (para los autores que no trabajan con Claude Code: integradas en el panel y con
-      cualquier modelo): d.2) una práctica a partir de los bloques de un capítulo (casi mecánica: el
-      modelo solo redacta las explicaciones; se comprueba ejecutándola); e) «Buscar en el códice» desde el panel, primero
-      SIN modelo (conceptos, funciones y quién las usa, texto), y el modelo solo para preguntas libres. Las pruebas de
-      las funciones de una librería, descartadas mientras las librerías no tengan dónde ponerlas.
+      d.2) LA PRÁCTICA DE UN CAPÍTULO, a partir de sus bloques. HECHO (20-12-2026): herramientas/practicas/
+         proponer_practica.jl (tarea «Proponer la práctica de un capítulo (LLM)»; cuaderno --pedir/--respuestas;
+         --sin-modelo). Casi mecánica: una celda por bloque de Julia, de Python o de JavaScript (un script de Node), en su orden, con los include de las
+         librerías reescritos relativos a <practicas>/<carpeta>/ (en Python, sys.path), la cabecera «CÓMO USARLO EN VS
+         CODE», un `compartir` que no hace nada si hace falta y, en un `try`, lo que falla a propósito (su resultado
+         guardado en index.salidas.js es un error). Se quedan en el capítulo (y la cabecera lo dice) los ejercicios y lo
+         que usa datos de otro lenguaje o llama a `julia(…)`. El modelo SOLO redacta la cabecera y el título y la
+         explicación de cada celda (de 12 en 12; sin modelo, el título de su sección), y se comprueba su forma (ni `=#`
+         ni líneas `##` que partirían la celda). La prueba de verdad: ejecutarla con ejecutar_practicas.jl desde su
+         carpeta. En la bandeja, «Prácticas propuestas», retocables; al aceptarla va a practica.jl (o practica_2.jl…, si
+         ya hay una), y deshacer la borra si nadie la ha tocado. Probado: el capítulo del código ejecutable en Julia (11
+         celdas) y en Python (3), sin modelo y con LLAMUS (DeepSeek, 41 s, sin avisos; alguna explicación hablaba de los
+         botones de la página: las instrucciones ahora dicen que se ejecuta en VS Code), las dos se ejecutan enteras; y en
+         el navegador, aceptar una retocada y deshacerla. JAVASCRIPT, el mismo día: un script de Node (como las prácticas
+         escritas a mano), sin los bloques que usan lo que solo hay en la página (el lienzo, figura, los controles, el
+         documento, import(…), await); con un `cargar` que ejecuta cada librería una vez en el ámbito global (vm, con la
+         ruta relativa), el valor de la última línea en un console.log si es una expresión completa, y los `const`/`let`
+         que otro bloque vuelve a declarar, en `let` y asignaciones. Probado en los tres capítulos del ejemplo con
+         JavaScript (se ejecutan enteras) y con LLAMUS (21 s, sin avisos).
+      e) BUSCAR EN EL CÓDICE. HECHO (20-12-2026): herramientas/buscar/buscar.jl y la página «Buscar» del panel (la lupa
+         de la barra). Sin modelo: los conceptos del mapa por nombre, alias o descripción (dónde se explican, qué
+         necesitan, quién los pide, dónde aparecen); las funciones y tipos del índice de la ayuda (firma, docstring y
+         quién los usa: secciones, prácticas y otras librerías); y las secciones con todas las palabras (sin mayúsculas
+         ni acentos; «entre comillas», una frase), con un fragmento y los enlaces a la sección y a «Escribir». La
+         PREGUNTA LIBRE va al modelo del autor con las 10 secciones que más tienen que ver (por sus palabras, pesadas
+         por lo raras que son), numeradas y con su capítulo, y unos conceptos; responde citando [n], que la página
+         enlaza, y se avisa de las citas que no están entre las fuentes o de que no cite ninguna. En segundo plano
+         (/api/buscar); sin modelo por la API, la petición se copia para un chat. Probado en el navegador con el modelo
+         falso (la primera búsqueda, unos 7 s mientras compila; las demás, menos de 1 s).
+      Las pruebas de las funciones de una librería, descartadas mientras las librerías no tengan dónde ponerlas.

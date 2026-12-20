@@ -27,13 +27,13 @@ const IDIOMA_ORIGEN = "es"
 # Dónde se buscan los textos (rutas desde la raíz, con comodines): los scripts de las páginas, sin los minificados de
 # otros ni los índices que se derivan de cada códice, y el servidor del códice (Julia/Servidor/src/idioma.jl: t y tn
 # en Julia, con los mismos catálogos), el motor del mapa de conceptos, las herramientas que ESCRIBEN páginas del códice
-# (un capítulo o un curso nuevos) y los textos {{t:…}} del esqueleto de un códice nuevo (nuevo_libro.jl)
+# (un capítulo o un curso nuevos, una práctica) y los textos {{t:…}} del esqueleto de un códice nuevo (nuevo_libro.jl)
 const ESQUELETO = "herramientas/nuevo_libro/esqueleto"
 const CARPETAS = ["md", joinpath("Julia", "Servidor"), "Mapa", "herramientas"]
 const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.html", "Mapa/*.js", "Mapa/index.html",
                  "herramientas/indice/capitulos.jl", "herramientas/cursos/nuevo_curso.jl", "herramientas/nuevo_libro/nuevo_libro.jl",
                  "herramientas/bibliografia/comun.jl", "herramientas/bibliografia/fuentes_mapa.jl", "herramientas/bibliografia/bibtex.jl",
-                 "herramientas/imagenes/generar_creditos.jl", "herramientas/edicion/edicion.jl",
+                 "herramientas/imagenes/generar_creditos.jl", "herramientas/edicion/edicion.jl", "herramientas/practicas/proponer_practica.jl",
                  ESQUELETO * "/*"]   # («*» vale también «/»)
 const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*",
                     # (los datos del mapa de cada códice, que se generan)

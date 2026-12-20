@@ -66,7 +66,7 @@
   },
   "lo_que_propone": {
    "fecha": "2026-12-18 23:15",
-   "huella": "1a28abdddbfd",
+   "huella": "586f4bfa1ec7",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -182,7 +182,7 @@
      "conceptos": [
       "modelos_de_lenguaje.docstrings_propuestos"
      ],
-     "correcta": 0,
+     "correcta": 1,
      "enunciado": "Un modelo propone el docstring de una función de Julia de una librería del códice. ¿Qué se comprueba antes de que llegue a Revisiones?",
      "errores": [
       "",
@@ -208,7 +208,7 @@
      "conceptos": [
       "modelos_de_lenguaje.asistente_de_escribir"
      ],
-     "correcta": 0,
+     "correcta": 1,
      "enunciado": "En la página Escribir, un autor pide al asistente «Revisar la redacción» de un párrafo que cita una referencia con `[@id]`. El modelo devuelve el párrafo bien corregido, pero sin la cita. ¿Qué ocurre?",
      "errores": [
       "",
@@ -224,6 +224,58 @@
       "Se pone sola en el texto y se guarda; el autor la revisa después en Revisiones.",
       "Se descarta sin enseñarla, porque no pasa las comprobaciones.",
       "Nada especial: las sugerencias del asistente no se comprueban, porque las revisa el autor."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "modelos_de_lenguaje.practica_propuesta"
+     ],
+     "correcta": 1,
+     "enunciado": "Un autor lanza «Proponer la práctica de un capítulo» sobre un capítulo con cinco bloques de Julia: uno falla a propósito (el capítulo enseña ese error) y otro es un ejercicio que se corrige solo. ¿Qué llega a Revisiones?",
+     "errores": [
+      "",
+      "El código no lo escribe el modelo: son los bloques del capítulo, y la práctica se ejecuta antes de llegar a Revisiones; el modelo solo redacta las explicaciones.",
+      "Los ejercicios se quedan en el capítulo, donde se corrigen solos; y lo que falla a propósito no se quita: va en un `try`, para que se vea el error sin parar la práctica.",
+      "Lo que falla a propósito se reconoce por su resultado guardado y va en un `try`: no impide la práctica."
+     ],
+     "explicacion": "La práctica se monta con los bloques del capítulo, en su orden y con las rutas ya relativas a su carpeta. Se quedan fuera los ejercicios y lo que usa datos de otro lenguaje, y lo que falla a propósito (su resultado guardado es un error) va en un `try`. El modelo solo escribe la cabecera y la explicación de cada celda, y la práctica se ejecuta entera antes de que la vea el autor.",
+     "id": "b5c4f0064d",
+     "nivel": "aplicar",
+     "opciones": [
+      "Una práctica con una celda por bloque, salvo el ejercicio, que se queda en el capítulo; el bloque que falla va dentro de un `try`, y la práctica se ha ejecutado entera para comprobarla.",
+      "Una práctica escrita entera por el modelo, código incluido, que el autor tiene que ejecutar para saber si funciona.",
+      "Una práctica con los cinco bloques, el ejercicio incluido; el que falla se quita, porque pararía la práctica.",
+      "Nada: un capítulo con un bloque que falla no puede tener una práctica propuesta."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "modelos_de_lenguaje.buscar_en_el_codice"
+     ],
+     "correcta": 1,
+     "enunciado": "En la página Buscar del panel, una autora escribe `media` y, después, hace la pregunta libre «¿uso la media antes de explicarla?». ¿Qué necesita un modelo de lenguaje?",
+     "errores": [
+      "",
+      "Sin modelo, la página encuentra los conceptos del mapa, las funciones de las librerías y las secciones que tienen esas palabras.",
+      "Una pregunta libre la responde el modelo de la autora, con las secciones que más tienen que ver, citándolas con [n].",
+      "Las funciones salen del índice de la ayuda emergente, sin modelo; es la pregunta libre la que lo necesita."
+     ],
+     "explicacion": "La página Buscar encuentra sin modelo los conceptos del mapa, las funciones de las librerías (con su firma y quién las usa) y las secciones que tienen unas palabras. Solo una pregunta libre va al modelo, con las secciones que más tienen que ver, numeradas; responde citándolas con [n], y cada cita lleva a su sección.",
+     "id": "2c677524f9",
+     "nivel": "aplicar",
+     "opciones": [
+      "Solo la pregunta libre: la búsqueda de `media` encuentra sin modelo el concepto, la función con quién la usa y las secciones donde aparece.",
+      "Las dos: sin modelo, la página Buscar no encuentra nada.",
+      "Ninguna: la pregunta libre también se responde sin modelo, juntando los resultados de la búsqueda.",
+      "Solo la búsqueda de `media`, porque las funciones las encuentra el modelo leyendo las librerías."
      ],
      "revisado": true,
      "tipo": "opcion"

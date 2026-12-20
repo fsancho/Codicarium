@@ -66,6 +66,8 @@ excluir = [
     "herramientas/revision/observaciones/*",
     # (y los docstrings que propone un modelo para las librerías: herramientas/ayuda/proponer_docstrings.jl)
     "herramientas/ayuda/docstrings_propuestos.json",
+    # (y las prácticas montadas con los bloques de un capítulo: herramientas/practicas/proponer_practica.jl)
+    "herramientas/practicas/practicas_propuestas.json",
     # (las herramientas propias de cada libro)
     "herramientas/libro/*",
     # (los ficheros propios de las páginas de cada libro: estilos, scripts, letras…)

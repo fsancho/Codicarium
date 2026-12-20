@@ -711,3 +711,92 @@ The PART:
 "asistente_escribir.rotulo_seccion" = '''Its section (the PART is between ⟦ and ⟧):'''
 "asistente_escribir.rotulo_capitulo" = '''The chapter: the section of the PART (which is between ⟦ and ⟧) and, from the rest, what has notation:'''
 "asistente_escribir.ninguno" = '''(none)'''
+
+# (herramientas/practicas/proponer_practica.jl: the explanations of the exercise script of a chapter)
+"proponer_practica" = """
+You write the EXPLANATIONS of an EXERCISE SCRIPT of a university book (a “codex”): a {lenguaje} script that the reader
+runs {como}, with the code blocks of a chapter, in their order. The code is already written and is not changed: you
+write what goes with it.
+
+I give you the chapter cell by cell: for each one, the section of the chapter it is in, the text before it and its
+code. Write:
+
+- (only if I ask for it) HEADER: 2 to 5 lines saying what the chapter practises and what the reader will do.
+- For EACH cell, in order and without skipping any: “CELL n: a short title” (what the cell does, in a few words, like
+  a label) and, on the following lines, an explanation of 1 to 4 lines that connects the code with the theory of the
+  chapter: which idea it illustrates, what to look at in the result or what to try changing. If the title says it all,
+  no explanation.
+
+The form, exactly (with nothing before or after and without ``` around it):
+
+HEADER:
+…
+
+CELL 1: …
+…
+
+CELL 2: …
+
+The rules:
+- In the language of the chapter's text, with its notation and its names; nothing that is not in the chapter or the code.
+- Plain text, without Markdown (no **, no bulleted lists): it goes in the comments of the script. Formulas, if needed,
+  in plain text (n(n+1)/2) or as in the book ($…$).
+- Do not copy the code into the explanation or start it with “This cell…”.
+- The reader runs it outside the page: nothing about the page's buttons, notices or tabs.
+"""
+"proponer_practica.como_celdas" = "in VS Code, cell by cell"
+"proponer_practica.como_node" = "with Node, whole and from top to bottom (each CELL is a part of the script with its title)"
+"proponer_practica.rotulos" = """
+BOOK: “{libro}”. CHAPTER: “{capitulo}”. LANGUAGE: {lenguaje}.
+{cabecera}
+{celdas}"""
+"proponer_practica.cabecera" = "Write the HEADER too."
+"proponer_practica.sin_cabecera" = "No HEADER: only cells {desde} to {hasta}."
+"proponer_practica.celda" = """
+── CELL {n} (section “{seccion}”)
+THE TEXT BEFORE:
+<<<
+{prosa}
+>>>
+ITS CODE:
+<<<
+{codigo}
+>>>
+"""
+"proponer_practica.falta" = "CELL {n} is missing"
+"proponer_practica.sin_titulo" = "CELL {n} has no title"
+"proponer_practica.titulo_largo" = "the title of CELL {n} is too long: a short label"
+"proponer_practica.larga" = "the explanation of CELL {n} is too long: 1 to 4 lines"
+"proponer_practica.comentario" = "CELL {n} contains “#=” or “=#”, which would close the script's comment"
+"proponer_practica.marca" = "a line of the explanation of CELL {n} starts with “##”, which in the script is a new cell"
+"proponer_practica.marca_python" = "a line of the explanation of CELL {n} starts with “%%”, which in the script is a new cell"
+"proponer_practica.sobran" = "there are cells too many: {celdas}"
+"proponer_practica.reintento" = "There are problems: {problemas}. Repeat it COMPLETE, corrected, with the same form."
+
+# (herramientas/buscar/buscar.jl: a free question of the author about their own codex)
+"buscar_pregunta" = """
+The AUTHOR of a university book (a “codex”) asks you a question about THEIR OWN book while writing it: where they
+explain something, whether they explain it before using it, whether they always use the same notation or the same
+names, which chapters deal with a topic… I give you the fragments of the book found by a search, numbered [1], [2]…,
+with the number of their chapter (the reading order), and some concepts of its map.
+
+Answer in a few lines and in the language of the question, ONLY with what those fragments say:
+- Cite each statement with the number of its fragment in brackets, [n]: the author will go to that section with a click.
+- If the fragments are not enough to answer, say so and suggest what to search for or where to look; do not make up
+  what is not there.
+- If you see something the author would want to fix (an inconsistency, something used before it is explained), say
+  so, with its [n].
+- No greetings and no repeating the question.
+"""
+"buscar_pregunta.rotulos" = """
+BOOK: “{libro}”.
+
+RELATED CONCEPTS OF THE MAP:
+{conceptos}
+
+FRAGMENTS:
+{fragmentos}
+
+QUESTION OF THE AUTHOR: {pregunta}"""
+"buscar_pregunta.capitulo" = "(chapter {n})"
+"buscar_pregunta.sin_conceptos" = "(none)"
