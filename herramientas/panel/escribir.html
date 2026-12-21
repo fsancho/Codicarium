@@ -56,6 +56,11 @@
   .desplegable input[type=text] { width: 100%; font-family: inherit; font-size: .9em; padding: .25em .4em; border: 1px solid #ccd; border-radius: 4px; margin-bottom: .3em; }
   .desplegable label { font-size: .82em; color: var(--gris); display: block; padding: .2em .5em .4em; }
   .desplegable .vacio { font-size: .85em; color: var(--gris); padding: .4em .5em; }
+  .desplegable hr { border: none; border-top: 1px solid #e3e7ee; margin: .3em 0; }
+  .desplegable details { font-size: .88em; padding: .2em .5em; }
+  .desplegable details textarea { width: 100%; min-height: 6em; font-family: var(--mono, monospace); font-size: .85em; margin: .3em 0; }
+  .menu-contexto { position: fixed; top: 0; left: 0; }
+  #a-indicador:not([hidden]) { display: inline-flex; gap: .35em; align-items: center; }
   /* el editor y la vista previa */
   #zona { flex: 1; display: grid; grid-template-columns: var(--ancho-texto, 1fr) 16px 1fr; min-height: 0; }
   #zona.sin-vista { grid-template-columns: 1fr; }
@@ -188,7 +193,7 @@
   #d-asistente .botones a { margin-right: auto; align-self: center; }
   #a-espera { display: flex; gap: .8em; align-items: center; border-radius: 6px; margin: .4em 0; }
   #a-espera:empty { display: none; }
-  #a-espera .girando { display: inline-block; width: .9em; height: .9em; border: 2px solid currentColor; border-right-color: transparent;
+  #a-espera .girando, #a-indicador .girando { display: inline-block; width: .9em; height: .9em; border: 2px solid currentColor; border-right-color: transparent;
                        border-radius: 50%; animation: girar 1s linear infinite; }
   @keyframes girar { to { transform: rotate(360deg); } }
   #a-espera button { margin-left: auto; }
@@ -259,6 +264,7 @@
     <button class="her" data-menu="m-asistente" data-ico="asistente" data-con-texto title="Pedir ayuda al modelo de lenguaje sobre lo seleccionado (o el párrafo del cursor): aclararlo, un ejemplo, la redacción, la notación… Lo que proponga es una sugerencia que revisas antes de ponerla" data-t data-t-title="Pedir ayuda al modelo de lenguaje sobre lo seleccionado (o el párrafo del cursor): aclararlo, un ejemplo, la redacción, la notación… Lo que proponga es una sugerencia que revisas antes de ponerla">Asistente</button>
     <div class="desplegable" id="m-asistente"></div>
   </div>
+  <button class="her" id="a-indicador" hidden title="El asistente está preparando su sugerencia: pulsa para ver la consulta" data-t-title="El asistente está preparando su sugerencia: pulsa para ver la consulta"></button>
 </div>
 
 <div id="mensajes"></div>
@@ -341,9 +347,11 @@
   <div class="botones"><button class="sec" data-cerrar data-t>Cancelar</button><button id="l-convertir" data-t>Convertir e insertar</button></div>
 </dialog>
 
+<div class="desplegable menu-contexto" id="m-contexto"></div>
 <dialog id="d-asistente">
   <h2 id="a-titulo" data-t>Asistente</h2>
   <details><summary class="nota" id="a-trozo-resumen"></summary><pre class="antigua" id="a-trozo"></pre></details>
+  <p class="nota" id="a-peticion-vista" hidden></p>
   <div id="a-libre">
     <label for="a-peticion" class="nota" data-t>Qué quieres que haga con el trozo:</label>
     <textarea id="a-peticion" rows="2" placeholder="p. ej. «hazlo más breve», «añade la intuición geométrica», «pásalo a una lista»" data-t-placeholder="p. ej. «hazlo más breve», «añade la intuición geométrica», «pásalo a una lista»"></textarea>
@@ -1094,23 +1102,46 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenus(
 
 function pintarCitas(filtro) {
   const m = $('m-cita');
-  if (!AYUDAS.referencias.length) {
-    m.innerHTML = `<div class="vacio">${t('El códice aún no tiene referencias: se añaden en <a href="/referencias">Referencias</a> (pegando su BibTeX o su DOI).')}</div>`;
-    return;
-  }
-  if (!m.querySelector('input')) {
-    m.innerHTML = `<input type="text" placeholder="${esc(t('Buscar por autor, año o título…'))}"><div class="lista"></div>`;
+  if (!m.querySelector('.lista')) {
+    // (la búsqueda, la lista entera y, al final, una referencia nueva desde su BibTeX, sin salir de aquí)
+    m.innerHTML = `<input type="text" placeholder="${esc(t('Buscar por autor, año o título…'))}"><div class="lista"></div><hr>` +
+      `<details><summary>${t('＋ Una referencia nueva, desde su BibTeX')}</summary>` +
+      `<textarea data-bib placeholder="@article{clave, author = {…}, title = {…}, …}"></textarea>` +
+      `<button class="sec" data-nueva>${t('Añadirla a la bibliografía y citarla')}</button>` +
+      `<div class="vacio" data-estado>${t('BibTeX de Google Scholar («Citar»), DBLP, arXiv, la editorial o doi2bib.org (desde un DOI). Su ficha completa, en <a href="/referencias">Referencias</a>.')}</div></details>`;
     m.querySelector('input').addEventListener('input', e => pintarCitas(e.target.value));
   }
   const f = filtro.toLowerCase();
-  const lista = AYUDAS.referencias.filter(r => !f || (r.id + ' ' + r.texto).toLowerCase().includes(f)).slice(0, 60);
-  m.querySelector('.lista').innerHTML = lista.length ? lista.map(r =>
-    `<button data-id="${esc(r.id)}">${esc(r.texto)} <small>@${esc(r.id)}</small></button>`).join('') : '<div class="vacio">' + t('Ninguna coincide.') + '</div>';
+  const lista = AYUDAS.referencias.filter(r => !f || (r.id + ' ' + r.texto).toLowerCase().includes(f));
+  m.querySelector('.lista').innerHTML = !AYUDAS.referencias.length ? `<div class="vacio">${t('El códice aún no tiene referencias.')}</div>` :
+    lista.length ? lista.map(r => `<button data-id="${esc(r.id)}">${esc(r.texto)} <small>@${esc(r.id)}</small></button>`).join('') :
+    '<div class="vacio">' + t('Ninguna coincide.') + '</div>';
+}
+// (el texto de una referencia en la lista, como los demás: autores, año y título)
+function textoReferencia(e) {
+  const a = (e.author || []).map(x => x.family || x.literal || '').filter(Boolean);
+  const anio = ((e.issued || {})['date-parts'] || [[]])[0][0] || '';
+  return `${a.length > 2 ? a[0] + ' et al.' : a.join(' y ')}${anio ? ' (' + anio + ')' : ''}. ${e.title || ''}`;
 }
 $('m-cita').addEventListener('click', e => {
+  if (e.target.closest('[data-nueva]')) { e.stopPropagation(); nuevaReferencia(); return; }
   const b = e.target.closest('button[data-id]'); if (!b) return;
   e.stopPropagation(); poner(`[@${b.dataset.id}]`); cerrarMenus();
 });
+function nuevaReferencia() {
+  const m = $('m-cita'), bib = m.querySelector('[data-bib]').value.trim(), est = m.querySelector('[data-estado]');
+  if (!bib.startsWith('@')) { est.textContent = t('Pega el BibTeX de la referencia (empieza por @article{, @book{…).'); return; }
+  est.textContent = t('Añadiendo…');
+  api('referencia', {accion: 'bibtex', bibtex: bib}).then(x => {
+    if (x.error) { est.textContent = '✗ ' + x.error; return; }
+    AYUDAS.referencias.push({id: x.entrada.id, texto: textoReferencia(x.entrada)});
+    m.querySelector('[data-bib]').value = '';
+    cerrarMenus();
+    poner(`[@${x.entrada.id}]`);
+    mensaje('ok', esc(t('Añadida a la bibliografía como @{id} y citada. Compruébala en Referencias.', {id: x.entrada.id})));
+    api('verificar_referencia', {id: x.entrada.id, completar: false}).catch(() => {});   // (como al añadirla en Referencias)
+  }).catch(err => { est.textContent = '✗ ' + err.message; });
+}
 const NOMBRE_TIPO = Object.fromEntries(BLOQUES);
 function pintarEtiquetas() {
   const m = $('m-ref');
@@ -1286,6 +1317,7 @@ function abrirTrozo(m) {
   d.body.append(caja);
   const ajustar = () => { area.style.height = 'auto'; area.style.height = Math.max(area.scrollHeight, 40) + 'px'; };
   area.addEventListener('input', ajustar);
+  area.addEventListener('contextmenu', e => menuContexto(e, area));
   area.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); cerrarTrozo(false); }
     else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cerrarTrozo(true); }
@@ -1333,6 +1365,7 @@ function abrirNuevo(el) {
   d.body.append(caja);
   const ajustar = () => { area.style.height = 'auto'; area.style.height = Math.max(area.scrollHeight, 60) + 'px'; };
   area.addEventListener('input', ajustar);
+  area.addEventListener('contextmenu', e => menuContexto(e, area));
   area.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); cerrarTrozo(false); }
     else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cerrarTrozo(true); }
@@ -1515,15 +1548,60 @@ function trozoParaAsistente() {
   }
   return {el, desde: a, hasta: b, seleccion: v.slice(a, b), antes: pre + v.slice(0, a), despues: v.slice(b) + post};
 }
-$('m-asistente').addEventListener('click', e => {
-  const b = e.target.closest('button[data-asis]'); if (!b) return;
-  e.stopPropagation(); cerrarMenus();
+function accionAsistente(accion) {
   const tr = trozoParaAsistente();
   if (!tr) { mensaje('info', t('Selecciona el trozo del capítulo sobre el que quieres ayuda (o deja el cursor en un párrafo).')); return; }
   if (ASIS && ASIS.id) api('asistente', {accion: 'cancelar', id: ASIS.id}).catch(() => {});
-  ASIS = Object.assign(tr, {accion: b.dataset.asis, id: null});
+  if (ASIS) clearTimeout(ASIS.reloj);
+  indicadorAsis(null);
+  ASIS = Object.assign(tr, {accion, id: null});
   abrirAsistente();
+}
+$('m-asistente').addEventListener('click', e => {
+  const b = e.target.closest('button[data-asis]'); if (!b) return;
+  e.stopPropagation(); cerrarMenus();
+  accionAsistente(b.dataset.asis);
 });
+// El BOTÓN DERECHO sobre el texto (o sobre el trozo abierto en la página): lo del asistente y «No es del glosario».
+// Con Mayús, el menú del navegador (ortografía, copiar, pegar)
+$('m-contexto').innerHTML = `<label>${t('Sobre lo seleccionado (o el párrafo del cursor):')}</label>` +
+  Object.entries(ACCIONES_ASIS).map(([a, x]) => `<button data-asis="${a}">${x.nombre} <small>${x.que}</small></button>`).join('') +
+  `<hr><button data-ctx="sin-glosario">${t('No es del glosario')} <small>${t('aquí este término no es el concepto del mapa: no se enlaza')}</small></button>` +
+  `<label>${t('Mayús + botón derecho: el menú del navegador (ortografía, copiar, pegar).')}</label>`;
+function menuContexto(e, el) {
+  if (e.shiftKey || !CAP) return;
+  e.preventDefault();
+  cerrarMenus();
+  const m = $('m-contexto'), dentro = el.ownerDocument !== document;
+  const r = dentro ? $('vista').getBoundingClientRect() : {left: 0, top: 0};
+  m.classList.add('abierto');
+  const x = Math.min(e.clientX + r.left, innerWidth - m.offsetWidth - 8), y = Math.min(e.clientY + r.top, innerHeight - m.offsetHeight - 8);
+  Object.assign(m.style, {left: Math.max(4, x) + 'px', top: Math.max(4, y) + 'px'});
+}
+texto.addEventListener('contextmenu', e => menuContexto(e, texto));
+$('m-contexto').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  e.stopPropagation(); cerrarMenus();
+  if (b.dataset.asis) { accionAsistente(b.dataset.asis); return; }
+  if (b.dataset.ctx === 'sin-glosario') {
+    const s = seleccion();
+    if (!s.trim()) { mensaje('info', t('Selecciona el término que no debe enlazarse al glosario.')); return; }
+    poner(`<span class="sin-glosario">${s}</span>`);
+  }
+});
+// (mientras el modelo piensa con la ventana cerrada, «Seguir escribiendo»: un aviso en la barra, que la vuelve a abrir)
+function indicadorAsis(segundos) {
+  const b = $('a-indicador');
+  b.hidden = segundos === null;
+  if (segundos !== null) b.innerHTML = `<span class="girando"></span>${esc(t('Asistente: pensando…'))} ${segundos ? esc(t('{n} s', {n: segundos})) : ''}`;
+}
+$('a-indicador').onclick = () => { if (ASIS) { pintarEspera(0); $('d-asistente').showModal(); } };
+// (en «Otra petición», lo que se le ha pedido: a la vista mientras piensa y con la sugerencia)
+function pintarPeticion() {
+  const p = ASIS && ASIS.accion === 'libre' && ASIS.peticion;
+  $('a-peticion-vista').hidden = !p;
+  if (p) $('a-peticion-vista').textContent = t('Tu petición: «{peticion}»', {peticion: p});
+}
 // (el diálogo, desde el principio: el trozo, y la petición libre, el modelo o el chat)
 function abrirAsistente() {
   const x = ACCIONES_ASIS[ASIS.accion];
@@ -1533,6 +1611,7 @@ function abrirAsistente() {
   $('a-trozo').textContent = ASIS.seleccion;
   ['a-libre', 'a-chat', 'a-resultado'].forEach(id => $(id).style.display = 'none');
   $('a-espera').innerHTML = ''; $('a-avisos').innerHTML = ''; $('a-obs').textContent = ''; $('a-pegada').value = '';
+  pintarPeticion();
   ponerBotonesAsis(false);
   $('d-asistente').showModal();
   const seguir = () => {
@@ -1546,6 +1625,7 @@ $('a-pedir').onclick = () => {
   const p = $('a-peticion').value.trim();
   if (!p) { $('a-peticion').focus(); return; }
   ASIS.peticion = p;
+  pintarPeticion();
   $('a-libre').style.display = 'none';
   MODELO_ASIS.modelo ? pedirAsistente() : abrirChat();
 };
@@ -1572,7 +1652,7 @@ function pintarEspera(segundos) {
   $('a-espera').innerHTML = `<span class="girando"></span><span>${t('El modelo está pensando…')} ${segundos ? esc(t('{n} s', {n: segundos})) : ''}${donde}</span>` +
     `<button class="sec" id="a-seguir" title="${esc(t('Cierra esta ventana; cuando la sugerencia esté lista, se avisa arriba'))}">${t('Seguir escribiendo')}</button>` +
     `<button class="sec" id="a-cancelar">${t('Cancelar')}</button>`;
-  $('a-seguir').onclick = () => $('d-asistente').close();
+  $('a-seguir').onclick = () => { $('d-asistente').close(); indicadorAsis(segundos); };
   $('a-cancelar').onclick = cerrarAsistente;
   ponerBotonesAsis(false);
 }
@@ -1580,10 +1660,11 @@ function esperarAsistente(id) {
   const paso = () => api('asistente?id=' + encodeURIComponent(id)).then(r => {
     if (!ASIS || ASIS.id !== id) return;
     if (r.estado === 'pensando') {
-      if ($('d-asistente').open) pintarEspera(r.segundos);
+      if ($('d-asistente').open) { pintarEspera(r.segundos); indicadorAsis(null); } else indicadorAsis(r.segundos);
       ASIS.reloj = setTimeout(paso, 1500); return;
     }
     ASIS.id = null;
+    indicadorAsis(null);
     if (r.estado === 'error') { errorAsistente(r.error); return; }
     mostrarResultado(r.propuesta, r.avisos);
     if (!$('d-asistente').open) {
@@ -1594,6 +1675,7 @@ function esperarAsistente(id) {
   paso();
 }
 function errorAsistente(msg) {
+  indicadorAsis(null);
   $('a-espera').className = 'aviso error';
   $('a-espera').textContent = t('El modelo no ha respondido: {error}', {error: msg});
   if (!$('d-asistente').open) mensaje('error', esc(t('El asistente no ha podido responder: {error}', {error: msg})));
@@ -1665,6 +1747,7 @@ $('a-copiar-obs').onclick = () => { navigator.clipboard && navigator.clipboard.w
 function cerrarAsistente() {
   if (ASIS && ASIS.id) api('asistente', {accion: 'cancelar', id: ASIS.id}).catch(() => {});
   if (ASIS) { clearTimeout(ASIS.reloj); ASIS.id = null; }
+  indicadorAsis(null);
   $('d-asistente').close();
 }
 $('a-cerrar').onclick = cerrarAsistente;

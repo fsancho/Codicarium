@@ -195,7 +195,9 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
   sección; si otra la usa, es una APARICIÓN. Requisitos solo DIRECTOS, con su fuerza (`necesario` o `recomendable`) y
   su porqué; al revisar, mirar sobre todo los requisitos. Criterios: `herramientas/mapa/README.md`. El nombre y los
   alias son los términos del GLOSARIO emergente: mejor alias concretos (uno genérico se marcaría donde no toca;
-  `[web] glosario = "no"` lo quita).
+  `[web] glosario = "no"` lo quita). Donde un término NO tiene el sentido del concepto,
+  `<span class="sin-glosario">…</span>` (en «Escribir», botón derecho → «No es del glosario»): no se marca ahí ni
+  después en esa sección.
 - **Cursos**: un itinerario sobre el códice por asignatura (`Cursos/<id>/curso.json`), en la página «Cursos» del panel.
 
 ## 7. El panel y el mantenimiento

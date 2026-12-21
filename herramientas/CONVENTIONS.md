@@ -197,7 +197,9 @@ propagated to the codices.
   uses it, it is an APPEARANCE. Only DIRECT prerequisites, with their strength (`necesario` or `recomendable`) and
   their why; when reviewing, look above all at the prerequisites. Criteria: `herramientas/mapa/README.md` (in
   Spanish). The name and aliases are the terms of the pop-up GLOSSARY: better concrete aliases (a generic one would be
-  marked where it does not belong; `[web] glosario = "no"` removes it).
+  marked where it does not belong; `[web] glosario = "no"` removes it). Where a term does NOT have the concept's
+  meaning, `<span class="sin-glosario">…</span>` (in «Write», right click → «Not the glossary term»): it is not marked
+  there, nor later in that section.
 - **Courses**: one itinerary over the codex per subject (`Cursos/<id>/curso.json`), in the panel's «Courses» page.
 
 ## 7. The panel and maintenance

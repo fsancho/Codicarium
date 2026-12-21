@@ -1189,3 +1189,12 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       Al probarlo salieron dos cosas más: el Scriptorium daba por cerrado uno abierto si tardaba más de 2 s en contestar
       (con la máquina ocupada) y abría otro; y el paquete de prácticas del tutorial no dejaba ejecutar desde su web
       (`origenes = []` tras pasar a codicarium.eu): el servidor admite ya siempre el origen de `[web] url`.
+- [x] (21-12-2026, lo encontró el autor editando un capítulo) En «Escribir»: el BOTÓN DERECHO sobre el texto (o el trozo
+      abierto en la página) da las acciones del asistente y «No es del glosario» (con Mayús, el menú del navegador); en
+      «Otra petición», la petición del autor a la vista mientras piensa y con la sugerencia; tras «Seguir escribiendo»,
+      «Asistente: pensando… N s» en la barra (pulsándolo, se vuelve a la consulta); el menú «Cita» enseña TODAS las
+      referencias (cortaba en 60) y añade una nueva desde su BibTeX y la cita. El GLOSARIO: `<span
+      class="sin-glosario">…</span>` donde un término no tiene el sentido del concepto (no se marca ahí ni después en
+      esa sección). El ✓ de una sección en el índice del capítulo, solo con todas sus subsecciones leídas (se marcaba al
+      leer la entradilla). Y en IA, 129 preguntas de autoevaluación escritas el 28 y el 29-11-2026 sin barajar (la
+      correcta, en la A; con ids a mano que compartían el principio): barajadas con una semilla del id entero.
