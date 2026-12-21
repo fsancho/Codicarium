@@ -22,13 +22,27 @@ import Pkg
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 # Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera del Scriptorium (biblioteca/esperando.html) para
 # decir qué está haciendo el panel mientras arranca (la primera vez, Julia compila todo y tarda)
-paso_arranque(texto) = (println("· ", texto); flush(stdout))
-paso_arranque("Preparando el entorno de Julia del panel…")
-Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
-Pkg.instantiate()
-paso_arranque("Cargando HTTP y JSON…")
-using HTTP, JSON, Random, Dates, Base64
-paso_arranque("Leyendo la configuración del códice…")
+# (y los anuncia también la PÁGINA DE ARRANQUE, si el panel se abre directamente —panel.bat, sin el Scriptorium—: en
+#  el navegador desde el primer segundo, en el puerto del panel, y se convierte en él cuando está listo;
+#  Julia/Servidor/src/arranque.jl. Abierto desde el Scriptorium, CODICE_NO_NAVEGADOR=1: no hace nada)
+paso_arranque(texto, clave) = (println("· ", texto); flush(stdout); Arranque.fase(clave))
+include(joinpath(RAIZ, "Julia", "Servidor", "src", "arranque.jl"))
+import TOML
+const PUERTO_ARRANQUE = isempty(ARGS) ? Arranque.primero_libre(8200:8219) : parse(Int, ARGS[1])
+Arranque.empezar(RAIZ, PUERTO_ARRANQUE; perfil = :panel, idioma_autor = true,
+                 titulo = try strip(replace(replace(string(TOML.parsefile(joinpath(RAIZ, "libro.toml"))["libro"]["titulo"]),
+                                                    r"<[^>]*>" => " "), r"\s+" => " ")) catch; "" end)
+try
+    paso_arranque("Preparando el entorno de Julia del panel…", "entorno")
+    Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = devnull)
+    Pkg.instantiate(; io = Arranque.salida(eco = true))
+    paso_arranque("Cargando HTTP y JSON…", "paquetes")
+    using HTTP, JSON, Random, Dates, Base64
+catch e
+    Arranque.fallo(e)
+    rethrow()
+end
+paso_arranque("Leyendo la configuración del códice…", "configuracion")
 include(joinpath(RAIZ, "Julia", "Servidor", "src", "configuracion.jl"))   # libro.toml (fase 6 bis)
 include(joinpath(@__DIR__, "huellas.jl"))      # huellas del código (sin comentarios) y su registro: PLAN_PANEL.md, fase 2
 
@@ -77,7 +91,20 @@ end
 
 # El del panel: el que se pida (panel.jl 8300); si no, el del panel de este códice que ya esté abierto (se abre ese) o el
 # primero libre desde 8200 (el panel de otro códice, abierto en otro puerto, no se toca)
-const PUERTO = !isempty(ARGS) ? parse(Int, ARGS[1]) : something(del_libro(PUERTOS_PANEL, "/quien"), primero_libre(PUERTOS_PANEL))
+# (con la página de arranque abierta, el puerto es el suyo, y si el panel de este códice ya estaba abierto en otro, la
+#  página se va a él)
+const PUERTO = if Arranque.puerto() != 0
+    let otro = del_libro(filter(!=(Arranque.puerto()), PUERTOS_PANEL), "/quien")
+        if otro !== nothing
+            println(ta("El panel de este códice ya está abierto en el puerto {puerto} (busca su ventana)."; puerto = otro))
+            Arranque.ir_a("http://127.0.0.1:$otro/")
+            exit(0)
+        end
+        Arranque.puerto()
+    end
+else
+    !isempty(ARGS) ? parse(Int, ARGS[1]) : something(del_libro(PUERTOS_PANEL, "/quien"), primero_libre(PUERTOS_PANEL))
+end
 const CLAVE = randstring(32)
 const JULIA = Base.julia_cmd()
 
@@ -334,7 +361,7 @@ end
 
 # Las tareas están en tareas.json (DATOS, validados al arrancar: si algo no es válido, el panel no arranca); tareas.jl es
 # su intérprete (PLAN_PANEL.md, fase 3). La lista sigue siendo cerrada: es lo único que el panel puede ejecutar
-paso_arranque("Cargando las tareas y las reglas del estado del códice…")
+paso_arranque("Cargando las tareas y las reglas del estado del códice…", "tareas")
 include(joinpath(@__DIR__, "tareas.jl"))
 const TAREAS = cargar_tareas()
 # El estado de cada pieza del códice, según las reglas declaradas en piezas.json (reglas.jl; validadas al arrancar)
@@ -712,7 +739,7 @@ end
 # ── Las herramientas del sistema ya escritas en Julia (PLAN_SISTEMA_JULIA.md): se cargan UNA vez y se llaman en este
 # proceso, sin arrancar nada. Configuración (libro.toml y llm.toml, que NUNCA devuelve la clave), índice del códice y
 # cursos. Un error de una herramienta llega a la página como su mensaje, igual que antes el de Python.
-paso_arranque("Cargando las herramientas (configuración, mapa, cursos, imágenes, publicación…)…")
+paso_arranque("Cargando las herramientas (configuración, mapa, cursos, imágenes, publicación…)…", "herramientas")
 for f in ("comun/Comun.jl", "configuracion/aplicar.jl", "configuracion/editar.jl", "configuracion/llm.jl",
           "indice/indice.jl", "indice/capitulos.jl", "cursos/editar_curso.jl",
           # (F3: los registros que se editan desde el panel)
@@ -805,7 +832,7 @@ function acerca()
 end
 
 # ── EL EDITOR DE CAPÍTULOS (página «Escribir»; PLAN.md §3, fase 2): herramientas/editor/editor.jl, en este proceso ──
-paso_arranque("Cargando el editor de capítulos…")
+paso_arranque("Cargando el editor de capítulos…", "editor")
 include(joinpath(RAIZ, "herramientas", "editor", "editor.jl"))
 # (y su ASISTENTE: aclarar, un ejemplo, la redacción, la notación… de un trozo, con el modelo del autor; PLAN.md §10.13 c)
 include(joinpath(RAIZ, "herramientas", "editor", "asistente_escribir.jl"))
@@ -892,6 +919,8 @@ json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/js
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, ta("Host no permitido"))
     ruta = String(first(split(req.target, '?')))
+    # (la página de arranque pregunta esto hasta que el panel ha preparado su primera respuesta: entonces se va a él)
+    ruta == "/arranque" && return json(Dict("listo" => PANEL_LISTO[]))
     if haskey(PAGINAS_PANEL, ruta)
         fichero = joinpath(@__DIR__, PAGINAS_PANEL[ruta])
         html = replace(read(fichero, String), "__CLAVE__" => CLAVE)
@@ -1117,7 +1146,7 @@ end
 
 # ¿Ya hay algo en el puerto? Sin puerto pedido, solo pasa si es el panel de ESTE códice, abierto en otra ventana (el de
 # otro códice se salta: este se abre en el siguiente libre). Se dice claro, en vez del error de HTTP
-if !puerto_libre(PUERTO)
+if Arranque.puerto() == 0 && !puerto_libre(PUERTO)     # (con la página de arranque, el puerto es suyo hasta ahora)
     mio = something(preguntar_puerto(PUERTO, "/quien"), Dict())
     println(get(mio, "libro", "") == ID_LIBRO ?
         ta("El panel de este códice ya está abierto en el puerto {puerto} (busca su ventana)."; puerto = PUERTO) * "\n" *
@@ -1135,19 +1164,26 @@ let t = strip(replace(replace(string(dato(configuracion_libro(RAIZ), "libro", "t
                                               print(stdout, "\e]0;", ta("Panel: {titulo}"; titulo = t), "\a"))
     println(ta("Panel de mantenimiento del códice «{titulo}» en {url}  (Ctrl+C para cerrarlo)"; titulo = t, url = "http://127.0.0.1:$PUERTO"))
 end
-servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
+const PANEL_LISTO = Ref(false)
+const PAGINA_ARRANQUE = Arranque.abierta()
 # (la primera respuesta, aquí mismo: la primera vez, Julia compila todo lo que atiende una petición, y así no la paga
-#  la primera página que se abre ni el Scriptorium, que pregunta /quien con poca paciencia y lo daría por no arrancado)
-paso_arranque("Preparando la primera respuesta del panel…")
+#  la primera página que se abre ni el Scriptorium, que pregunta /quien con poca paciencia y lo daría por no arrancado;
+#  la página de arranque, que ya la ve como fase en curso, espera su respuesta mientras tanto)
+paso_arranque("Preparando la primera respuesta del panel…", "primera")
+Arranque.terminar()                  # (deja el puerto, en el que estaba la página de arranque, al panel de verdad)
+servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 try
     HTTP.get("http://127.0.0.1:$PUERTO/quien"; readtimeout = 300, retry = false)
     HTTP.get("http://127.0.0.1:$PUERTO/"; readtimeout = 300, retry = false)
 catch
 end
-paso_arranque("Panel listo.")
+PANEL_LISTO[] = true
+println("· Panel listo."); flush(stdout)
 try
-    # CODICE_NO_NAVEGADOR (como el servidor del códice): no abrir el navegador
+    # CODICE_NO_NAVEGADOR (como el servidor del códice): no abrir el navegador; ni si ya está la página de arranque, que se
+    # va sola al panel
     get(ENV, "CODICE_NO_NAVEGADOR", "") in ("", "0") || error("sin navegador")
+    PAGINA_ARRANQUE && error("ya está abierta")
     Sys.iswindows() ? run(`cmd /c start "" http://127.0.0.1:$PUERTO/`; wait = false) :
     Sys.isapple() ? run(`open http://127.0.0.1:$PUERTO/`; wait = false) : run(`xdg-open http://127.0.0.1:$PUERTO/`; wait = false)
 catch

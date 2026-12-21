@@ -31,23 +31,24 @@ for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[
 const RAIZ = rstrip(normpath(joinpath(@__DIR__, "..")), ['\\', '/'])
 const PUERTOS = 8090:8099
 # (lo PRIMERO, con lo que trae Julia de serie: la página de arranque en el navegador, que cuenta cada fase y se convierte
-#  en el Scriptorium cuando está listo; arranque.jl)
-include(joinpath(@__DIR__, "arranque.jl"))
-const PUERTO = Arranque.empezar(RAIZ, PUERTOS)
+#  en el Scriptorium cuando está listo; Julia/Servidor/src/arranque.jl, la misma del panel y del servidor del códice)
+include(joinpath(RAIZ, "Julia", "Servidor", "src", "arranque.jl"))
+const PUERTO = Arranque.primero_libre(PUERTOS)
+Arranque.empezar(RAIZ, PUERTO; perfil = :scriptorium, idioma_autor = true)
 try
     # (descargada en un zip, sin .git: la primera vez se convierte en un clon del repositorio, sin tocar sus ficheros)
     include(joinpath(@__DIR__, "aplicacion.jl"))
     if !isdir(joinpath(RAIZ, ".git"))
-        Arranque.fase("aplicacion")
+        Arranque.fase("aplicacion"; consola = true)
     end
     Aplicacion.preparar(RAIZ; io = Arranque.salida())
-    Arranque.fase("entorno")
+    Arranque.fase("entorno"; consola = true)
     import Pkg
     Pkg.activate(joinpath(RAIZ, "Julia", "Servidor"); io = Arranque.salida())
     Pkg.instantiate(; io = Arranque.salida())
-    Arranque.fase("paquetes")
+    Arranque.fase("paquetes"; consola = true)
     using HTTP, JSON, Random, Dates, Sockets, Unicode, TOML
-    Arranque.fase("herramientas")
+    Arranque.fase("herramientas"; consola = true)
     include(joinpath(RAIZ, "herramientas", "nuevo_libro", "nuevo_libro.jl"))           # (trae Comun y SistemaLibro)
     include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
     include(joinpath(RAIZ, "portal", "motor", "conceptos_comunes.jl"))                      # (el motor de «Conceptos comunes»)
@@ -57,7 +58,7 @@ catch e
     rethrow()
 end
 using .Comun, .SistemaLibro
-Arranque.fase("servidor")
+Arranque.fase("servidor"; consola = true)
 
 const PUERTOS_PANEL = 8200:8219                       # (los del panel de cada códice: panel.jl)
 const CLAVE = randstring(32)
@@ -104,9 +105,9 @@ function puerto_libre(p)
         return false
     end
 end
-function preguntar(p, ruta)
+function preguntar(p, ruta; espera = 2)
     try
-        r = HTTP.get("http://127.0.0.1:$p$ruta"; readtimeout = 2, connect_timeout = 1, retry = false, status_exception = false)
+        r = HTTP.get("http://127.0.0.1:$p$ruta"; readtimeout = espera, connect_timeout = 1, retry = false, status_exception = false)
         r.status == 200 ? JSON.parse(String(r.body)) : nothing
     catch
         nothing
@@ -1273,7 +1274,9 @@ function abrir_navegador(url)
 end
 
 # ¿Ya está abierta? Entonces solo se abre en el navegador
-const YA = findfirst(p -> p != PUERTO && !puerto_libre(p) && get(something(preguntar(p, "/quien"), Dict()), "biblioteca", "") == RAIZ, collect(PUERTOS))
+# (con paciencia: si la máquina está ocupada, uno abierto puede tardar en contestar, y se abriría otro)
+const YA = findfirst(p -> p != PUERTO && !puerto_libre(p) &&
+                         get(something(preguntar(p, "/quien"; espera = 10), Dict()), "biblioteca", "") == RAIZ, collect(PUERTOS))
 if YA !== nothing
     println(ta("El Scriptorium ya estaba abierto (en otra ventana, o arrancado sin ventana): lo abro en el navegador,"))
     println(ta("{url} . Para cerrarla, cierra la ventana donde se arrancó."; url = "http://127.0.0.1:$(PUERTOS[YA])/"))

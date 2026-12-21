@@ -1178,3 +1178,14 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       tarda cada una; al acabar, deja el puerto al servidor de verdad y la página se convierte en el Scriptorium. Si ya
       estaba abierto, la página se va a él; si algo falla, lo dice en ella. Mientras Julia carga y compila no puede
       contestar (un hilo aparte tampoco lo evita: se probó), y la página lo dice con el reloj en marcha.
+- [x] (21-12-2026, a continuación) La misma página para los otros dos arranques con ventana negra: el SERVIDOR DEL
+      LECTOR (`arrancar.bat`/`.sh`, también el del paquete de prácticas de los alumnos; al acabar, la página se va a la
+      portada o, en el paquete, a la web del códice) y el PANEL abierto directamente (`panel.bat`; el que abre el
+      Scriptorium ya tenía la suya, `esperando.html`). Ahora es del sistema: `Julia/Servidor/src/arranque.jl` (con un
+      perfil por programa: sus fases, sus consejos y su título; en el idioma del autor o, el servidor, en el del códice)
+      y `Julia/Servidor/paginas/arrancando.html`; cada programa responde `/arranque` (`listo`) cuando ya es él. Sin
+      navegador (`CODICE_NO_NAVEGADOR`: el panel desde el Scriptorium, «Ver ●»), nada cambia. La página espera las
+      respuestas sin cortarlas: cortadas mientras Julia compilaba, dejaban un error de HTTP con su traza en la ventana.
+      Al probarlo salieron dos cosas más: el Scriptorium daba por cerrado uno abierto si tardaba más de 2 s en contestar
+      (con la máquina ocupada) y abría otro; y el paquete de prácticas del tutorial no dejaba ejecutar desde su web
+      (`origenes = []` tras pasar a codicarium.eu): el servidor admite ya siempre el origen de `[web] url`.

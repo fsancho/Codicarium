@@ -527,7 +527,7 @@
 "Repositorio de la web (GitHub Pages)": "Website repository (GitHub Pages)",
 "Si el repositorio del códice es PRIVADO (GitHub Pages pediría un plan de pago), la web se publica en ESTE otro repositorio de GitHub, público y solo para ella (p. ej. https://github.com/usuario/mi-libro-web): las fuentes siguen privadas. Vacío = en el propio repositorio del códice. Cambia la dirección de la web: ponla también en «Dónde se publica».": "If the codex repository is PRIVATE (GitHub Pages would require a paid plan), the website is published in THIS other GitHub repository, public and only for it (e.g. https://github.com/user/my-book-web): the sources stay private. Empty = in the codex’s own repository. It changes the website address: put it in “Where it is published” too.",
 "Orígenes permitidos": "Allowed origins",
-"Webs a las que el servidor del códice deja ejecutar código (además de él mismo), separadas por comas.": "Websites the codex server allows to run code (besides itself), separated by commas.",
+"Webs a las que el servidor del códice deja ejecutar código (además de él mismo y de la web del códice), separadas por comas.": "Websites the codex server allows to run code (besides itself and the codex's website), separated by commas.",
 "Lo que no se publica": "What is not published",
 "Además de lo que nunca se publica (herramientas, notas de trabajo…): comodines desde la raíz, separados por comas.": "Besides what is never published (tools, working notes…): wildcards from the root, separated by commas.",
 "Scripts propios del códice": "The codex’s own scripts",
