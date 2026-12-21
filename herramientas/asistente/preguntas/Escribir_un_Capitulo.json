@@ -177,9 +177,9 @@
      "id": "c9ac3208c2",
      "nivel": "aplicar",
      "opciones": [
-      "Las definiciones [[#a]] y [[#b]] son equivalentes",
-      "Las definiciones [[##a]] y [[##b]] son equivalentes",
-      "[[#a]] y [[#b]] son definiciones equivalentes",
+      "Las definiciones `[[#a]]` y `[[#b]]` son equivalentes",
+      "Las definiciones `[[##a]]` y `[[##b]]` son equivalentes",
+      "`[[#a]]` y `[[#b]]` son definiciones equivalentes",
       "Las definiciones 1 y 2 son equivalentes"
      ],
      "revisado": true,

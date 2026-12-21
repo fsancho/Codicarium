@@ -11,7 +11,12 @@ que el autor lo haya pedido en esta conversación («súbelo», «propágalo», 
 ## Antes de empezar
 
 1. **Probado en el códice de ejemplo** (este repositorio): la página en el navegador (skill `probar-en-navegador`), el
-   servidor o el panel, según lo que se haya cambiado. No se propaga nada sin probar.
+   servidor o el panel, según lo que se haya cambiado. No se propaga nada sin probar. Si el cambio es grande o toca
+   herramientas que regeneran algo, la BATERÍA DE PRUEBAS, que trabaja sobre una copia y no toca nada:
+   `julia --project=Julia/Servidor pruebas/bateria.jl [<códice>] [--rapida] [--solo=a,b]` (sin códice, el de ejemplo;
+   con `../HowACodexIsMade`, el tutorial inglés con el sistema de aquí; `--rapida` se salta los resultados, las
+   prácticas y las páginas en Chrome, que son lo lento: unos 5 min en total). Sus avisos pueden ser esperados (un
+   registro que el sistema nuevo escribe distinto): mirarlos antes de seguir.
 2. **Los códices**: los de la lista de `CLAUDE.md` (hoy IA, Lógica, FYPI, NetLogo, Inferencia Causal y el
    tutorial en inglés, HowACodexIsMade; carpetas hermanas de esta). Un códice sin remoto recibe el commit sin push
    y no se publica (tampoco uno sin `[web] url`). Mira si en `C:\Users\fsancho\Proyectos` ha aparecido otro códice (tiene `libro.toml` y

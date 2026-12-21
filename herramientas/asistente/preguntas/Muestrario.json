@@ -52,10 +52,10 @@
      "id": "670d194c86",
      "nivel": "aplicar",
      "opciones": [
-      "«como dice el [[##gauss]]», que da el tipo y el número",
+      "«como dice el `[[##gauss]]`», que da el tipo y el número",
       "«como dice el Teorema 1», con el número actual escrito a mano",
-      "«como dice el !!!teorema:#gauss», repitiendo la etiqueta del bloque",
-      "«como dice el [[#gauss]]», que da el tipo y el número"
+      "«como dice el `!!!teorema:#gauss`», repitiendo la etiqueta del bloque",
+      "«como dice el `[[#gauss]]`», que da el tipo y el número"
      ],
      "revisado": true,
      "tipo": "opcion"

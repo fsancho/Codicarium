@@ -144,7 +144,8 @@ both `CONVENCIONES.md` and this translation), and propagated to the codices.
 - **Known pitfalls of markdeep 2.01**: a fence `~~~~Julia ` with a space at the end is NOT recognised; a block without
   a language that looks like a drawing becomes a diagram (use ` ```none `); diagrams only in ` ```diagram `; do not use
   `<h1>`–`<h6>` inside your own HTML (it takes them as sections and breaks the layout); the anchors of a subsection are
-  `#parent_section/subsection` (lower case, `_` for spaces and accents encoded, `%C3%B3`: check them in the browser);
+  `#parent_section/subsection` (lower case, `_` for spaces and accents encoded, `%C3%B3`; in English, without a leading
+  article: `## A function…` gives `#function…`; check them in the browser);
   markdeep processes `~~~~` fences even inside a block quote, so to SHOW an example runnable block use an outer
   `~~~~none` fence and an inner one with backquotes. Markdeep turns into a SCHEDULE two or more consecutive paragraphs
   whose first line has a year and, further on, «: » («…in 2020 … [@x]: a single model…»); markdeep-plus prevents it

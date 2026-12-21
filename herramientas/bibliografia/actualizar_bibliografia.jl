@@ -60,9 +60,10 @@ end
 paginas(raiz) = vcat([glob_python(raiz, p) for p in ("Temas/*/index.html", "Compl/**/*.html",
                                                     carpeta_relativa(raiz, "proyectos") * "/index.html", "index.html")]...)
 
-"Las claves citadas (fuera de los bloques de código y del código en línea) y las de la lista de lecturas."
+"Las claves citadas y las de la lista de lecturas (unas y otras, fuera de los bloques de código y del código en línea: un
+capítulo que ENSEÑA cómo se escriben no las cita)."
 function citas_de(texto)
-    citadas, valla = String[], nothing
+    citadas, lecturas, valla = String[], String[], nothing
     for linea in split(texto, '\n')
         m = match(RE_VALLA, linea)
         if m !== nothing
@@ -76,6 +77,9 @@ function citas_de(texto)
         end
         valla === nothing || continue
         sin_codigo = replace(linea, r"`[^`]*`" => "")
+        for m in eachmatch(RE_LECTURAS, sin_codigo), k in split(m[1], ',')
+            isempty(strip(k)) || push!(lecturas, String(strip(k)))
+        end
         for c in eachmatch(RE_CITA, sin_codigo)
             for trozo in split(something(c[1], c[2]), ';')
                 clave = strip(split(lstrip(strip(trozo), '@'), ',')[1])
@@ -83,7 +87,6 @@ function citas_de(texto)
             end
         end
     end
-    lecturas = [String(strip(k)) for m in eachmatch(RE_LECTURAS, texto) for k in split(m[1], ',') if !isempty(strip(k))]
     return citadas, lecturas
 end
 

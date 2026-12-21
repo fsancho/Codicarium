@@ -134,8 +134,8 @@ AQUÍ, en el REPOSITORIO DEL SISTEMA (y en `CONVENTIONS.md`, en el mismo cambio)
 - **Escollos conocidos de markdeep 2.01**: una valla `~~~~Julia ` con un espacio al final NO se reconoce; un bloque
   sin lenguaje que parezca un dibujo se vuelve diagrama (usa ` ```none `); diagramas solo en ` ```diagram `; no uses
   `<h1>`–`<h6>` dentro de HTML propio (los toma como secciones y rompe la maqueta); las anclas de una subsección son
-  `#seccion_padre/subseccion` (minúsculas, `_` por espacios y los acentos codificados, `%C3%B3`: compruébalas en el
-  navegador); markdeep procesa las vallas `~~~~` incluso dentro de un bloque de comillas, así que para MOSTRAR un
+  `#seccion_padre/subseccion` (minúsculas, `_` por espacios y los acentos codificados, `%C3%B3`; en inglés, sin el artículo
+  del principio: `## A function…` da `#function…`; compruébalas en el navegador); markdeep procesa las vallas `~~~~` incluso dentro de un bloque de comillas, así que para MOSTRAR un
   bloque ejecutable de ejemplo usa valla exterior `~~~~none` e interior con comillas. Markdeep convierte en un
   CALENDARIO (schedule) dos o más párrafos seguidos cuya primera línea lleva un año y, más adelante, «: » («…en 2020 …
   [@x]: un único modelo…»); markdeep-plus lo evita cambiando ese espacio por `&nbsp;` (opción `calendarios: true`

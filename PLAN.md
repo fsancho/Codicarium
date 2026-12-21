@@ -1160,3 +1160,12 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
          (/api/buscar); sin modelo por la API, la petición se copia para un chat. Probado en el navegador con el modelo
          falso (la primera búsqueda, unos 7 s mientras compila; las demás, menos de 1 s).
       Las pruebas de las funciones de una librería, descartadas mientras las librerías no tengan dónde ponerlas.
+
+## 11. Etapa de pruebas de uso (decidido el 21-12-2026)
+
+Se ha construido mucho: ahora toca USARLO (escribir y mantener los códices de verdad, darlos en clase) y que de ahí
+salgan los detalles que mejorar y las utilidades pequeñas que falten. Nada nuevo de las listas de arriba sin que el uso
+lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
+
+- [ ] Pendiente de antes: el paquete de prácticas de Lógica que no arrancaba en el PC del aula (10-12-2026): faltan los
+      datos del aula (el mensaje de arrancar.bat, `julia --version`, los puertos reservados por Windows).
