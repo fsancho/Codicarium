@@ -24,6 +24,8 @@ isdefined(Main, :Comun) || Base.include(Main, joinpath(@__DIR__, "..", "comun", 
 module IndiceAsistente
 
 using Main.Comun
+using Main.Comun.Idioma: t
+const Idioma = Main.Comun.Idioma
 using Dates, Printf, JSON
 
 const PALABRAS_TROZO, SOLAPE = 120, 20                 # las secciones largas se parten en trozos de ~120 palabras
@@ -158,8 +160,10 @@ end
 function docs_ayuda(raiz, usos)
     f = joinpath(raiz, "md", "ayuda_julia.js")
     isfile(f) || return Any[]                    # (un libro nuevo, antes de generar la ayuda)
-    t = read(f, String)
-    ay = JSON.parse(rstrip(rstrip(t[findfirst('{', t):end]), ';'))
+    texto = read(f, String)
+    ay = JSON.parse(rstrip(rstrip(texto[findfirst('{', texto):end]), ';'))
+    # (qué es cada nombre, como lo ve el lector: en el idioma del códice)
+    clases = Dict("función" => t("función"), "tipo" => t("tipo"), "constante" => t("constante"))
     docs = Any[]
     librerias = carpeta_relativa(raiz, "librerias")
     for (nombre, entradas) in ay["nombres"], e in entradas
@@ -167,7 +171,7 @@ function docs_ayuda(raiz, usos)
         partes = split(doc, "\n\n"; limit = 2)
         firma = isempty(doc) ? nombre : String(strip(partes[1]))
         resto = (isempty(doc) || length(partes) < 2) ? "" : String(strip(partes[2]))
-        d = objeto("t" => "f", "ti" => nombre, "ru" => e["lib"] * (verdadero(get(e, "tipo", nothing)) ? " · " * e["tipo"] : ""),
+        d = objeto("t" => "f", "ti" => nombre, "ru" => e["lib"] * (verdadero(get(e, "tipo", nothing)) ? " · " * get(clases, e["tipo"], e["tipo"]) : ""),
                    "fi" => first(firma, 300), "tx" => first(replace(resto, r"\s+" => " "), 700), "u" => librerias * "/" * e["lib"])
         verdadero(get(usos, "f|" * e["lib"] * "|" * nombre, nothing)) && (d["us"] = usos["f|"*e["lib"]*"|"*nombre])
         push!(docs, d)
@@ -215,6 +219,7 @@ function docs_ejercicios(raiz, ruta_pagina, tipo, nombre_pagina)
 end
 
 function principal(raiz = RAIZ_SISTEMA; io = stdout)
+    Idioma.cargar!(raiz)
     datos = leer_json(joinpath(raiz, "Mapa", "conceptos.json"))
     secc = leer_json(joinpath(raiz, "Mapa", "secciones.json"))
     res = leer_json(joinpath(raiz, "Mapa", "resumenes.json"))

@@ -10,7 +10,10 @@ Las herramientas están en `pruebas/` (de este repositorio, no del sistema: no v
 - `pruebas/navegador.mjs`: abre una página en Chrome sin ventana, espera, evalúa una expresión (o un fichero `@x.js`)
   e imprime su valor en JSON, los errores de la página y, con `--foto`, una captura.
 - `pruebas/modelo_falso.jl`: un servicio de modelos falso (compatible con OpenAI) que guarda cada petición recibida
-  (`eco_N.txt`: el prompt tal cual) y responde un texto fijo con fórmula, cita [1] y «Fuera del libro».
+  (`eco_N.txt`: el prompt tal cual) y responde un texto fijo con fórmula, cita [1] y «Fuera del libro». Con un tercer
+  argumento, una carpeta de RESPUESTAS GRABADAS de un modelo de verdad (`.toml` con `contiene`, `respuesta` y
+  `segundos`), responde la grabada a la petición que la contenga: así salen las capturas del tutorial que enseñan una
+  respuesta del asistente (`herramientas/libro/capturas/grabadas/`).
 - `pruebas/llm_falso.toml` (apunta al modelo falso) y `pruebas/sin_modelo.toml` (sin modelo).
 
 ## Reglas

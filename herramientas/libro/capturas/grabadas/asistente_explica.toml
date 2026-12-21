@@ -1,0 +1,14 @@
+# La respuesta de un modelo de verdad que enseña la captura «asistente_explica» (capturas.jl la reproduce con el
+# modelo falso de pruebas/: la captura sale igual sin modelo y sin la configuración de nadie). Es «Explícame esto» sobre
+# la definición de la media de «Librerías y prácticas»; grabada el 21-12-2026. Para grabarla de nuevo: el servidor del
+# códice con un modelo, seleccionar ese párrafo, «Explícame esto», y copiar aquí lo que devuelve /api/explicar-seleccion.
+modelo = "mlx-community--DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp"
+segundos = 34
+contiene = "su suma dividida entre cuántos son"
+respuesta = '''
+Este recuadro define la media aritmética de $n$ números $x_1,\dots,x_n$: $\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i$. Los símbolos: $x_i$ son los datos, $n$ cuántos hay, $\sum_{i=1}^n x_i$ su suma desde el primero hasta el $n$-ésimo, y $\frac{1}{n}$ divide esa suma entre $n$; de ahí la frase «su suma dividida entre cuántos son» [1].
+
+Su papel en la sección «Una función que usa otra» es ser la definición de la función `media` de la librería, que el libro comprueba con ejemplos [2] y cuyo docstring repite esa misma idea [4]. Lo relevante del sitio es que la media se apoya en la suma: para calcularla hay que sumar primero, y por eso el libro dice que la media tiene como requisito la suma [2], algo que se detalla en el capítulo «Mapa de conceptos e itinerarios». Combinando la definición con la fórmula de la suma de los $n$ primeros números, $n(n+1)/2$, resulta que la media de esos $n$ primeros números es $(n+1)/2$ [2].
+
+Fuera del libro: piensa en la media como un reparto a partes iguales: si juntas lo que tienen $n$ personas y lo repartes por igual, cada una recibe la media. Por eso la media de $1,2,\dots,n$ cae justo en el centro, $(n+1)/2$.
+'''

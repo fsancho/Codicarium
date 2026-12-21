@@ -686,7 +686,13 @@ tutorial se publica en codicarium.eu y la página suelta `herramientas/tutorial/
       `herramientas/libro/capturas/capturas.jl` (propia de este códice: arranca servidor y panel en el 8117 y el 8217,
       sin modelo de lenguaje, y una acción de JavaScript por captura con pruebas/navegador.mjs, que gana `--alto`).
       En el registro de créditos, como capturas propias. La del Scriptorium, hecha el 13-12-2026 (de uno APARTE,
-      con un registro temporal y solo el códice de IA). Pendiente: alguna del asistente (necesita un modelo).
+      con un registro temporal y solo el códice de IA). La del asistente con un modelo, hecha
+      el 21-12-2026: «Explícame esto» sobre la definición de la media (en los dos tutoriales), con la respuesta de LLAMUS
+      GRABADA (herramientas/libro/capturas/grabadas/) que reproduce el modelo falso de pruebas/ (con un tercer argumento,
+      la carpeta de grabadas) en un segundo servidor del códice (8118): sale igual sin modelo. Al sacarla se arreglaron
+      tres cosas del asistente del lector en un códice en inglés: las fuentes de una función decían «función» (el
+      índice del asistente, herramientas/asistente/indice.jl, y md/ejecutable.js, ahora con t()), la nota de «Explícame
+      esto» decía «Fuera del libro» y la cursiva con un asterisco (*así*) no se veía.
 - [x] (13-12-2026) El tutorial, más visual y con enlaces: 14 capturas más (el itinerario en el mapa y «Pregunta al
       libro» sin modelo; «Empieza aquí» y un lienzo en 3D; el formulario de un códice nuevo y la pestaña Mantenimiento
       del Scriptorium; el atractor con deslizadores; las páginas Itinerarios, Configuración [modelos], Revisiones,
@@ -892,9 +898,9 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       solución de un ejercicio de Julia pasa sus pruebas (avisa si no) y guarda pruebas y solución con el bloque, así
       el panel lo da por desfasado si cambian. Tutorial: «Los ejercicios que se corrigen solos» (Ejecutar el código,
       con uno de JS que se resuelve allí) y «Ejercicios que se corrigen solos» (El código ejecutable). Un ejercicio resuelto
-      cuenta en el avance y en el mapa: domina los conceptos de su sección (`md/avance.js`, 16-12-2026). PENDIENTE:
-      probar la pista («🛟 ¿Por qué no pasa?») con un modelo de verdad (con el falso, el mensaje es el correcto); un recuento por
-      curso para el profesor. (19-12-2026) Hecho: las soluciones de Python (con su núcleo, si hay uv) y de JavaScript
+      cuenta en el avance y en el mapa: domina los conceptos de su sección (`md/avance.js`, 16-12-2026). La pista («🛟 ¿Por qué no pasa?»),
+      PROBADA CON LLAMUS (20-12-2026, DeepSeek 1214: 11 s; dice qué hace mal el código y por dónde ir, sin la solución).
+      PENDIENTE: un recuento por curso para el profesor. (19-12-2026) Hecho: las soluciones de Python (con su núcleo, si hay uv) y de JavaScript
       (con Node, `Julia/Servidor/src/ejercicios_javascript.js`) las comprueba `guardar_resultados.jl`, como las de
       Julia (`ejercicios.jl` traduce sus pruebas como `md/ejercicios.js`).
 - [x] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
@@ -928,8 +934,9 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       `[[> #etiqueta]]`, `{pasos}` y `!!!notas`); se comprueban (etiquetas que existen; imágenes, citas y código de la
       sección) con un reintento; registro sin publicar `herramientas/presentaciones/propuestas/<carpeta>.json`; en la
       bandeja se retocan, se aceptan (a `presentacion.html`, que se crea si falta, en el orden de las secciones, tras
-      una marca `<!-- diapositivas: ancla -->`) o se quitan, y «deshacer» las saca. CON ESTO, 10.8 HECHO. Queda por
-      probar con un modelo de verdad por la API (probado con el cuaderno).
+      una marca `<!-- diapositivas: ancla -->`) o se quitan, y «deshacer» las saca. CON ESTO, 10.8 HECHO. PROBADO CON
+      LLAMUS por la API (20-12-2026, DeepSeek 1214: 3 secciones del código ejecutable, 10 diapositivas en 2 min, sin avisos;
+      bien en el visor, con la figura traída del capítulo).
 - [x] 10.9 **Piezas interactivas para autores que no programan**: un catálogo de widgets de JavaScript (una función con
       deslizadores, un editor de grafos, un animador de algoritmos paso a paso, geometría, tablas que se ordenan)
       sobre lo que ya hay (bloques de JS, `lienzo`, `deslizador`, `julia()`), que se pongan desde el texto sin escribir
