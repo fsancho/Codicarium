@@ -1198,3 +1198,36 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       esa sección). El ✓ de una sección en el índice del capítulo, solo con todas sus subsecciones leídas (se marcaba al
       leer la entradilla). Y en IA, 129 preguntas de autoevaluación escritas el 28 y el 29-11-2026 sin barajar (la
       correcta, en la A; con ids a mano que compartían el principio): barajadas con una semilla del id entero.
+- [ ] (21-12-2026, Teoría de la Computabilidad) Una cita de UNA sola línea (`> texto`) no la reconoce markdeep 2.01:
+      sale el `>` tal cual; con dos líneas o más, sí. Escollo para CONVENCIONES §2 (y CONVENTIONS) o, mejor, que
+      markdeep-plus la reconozca.
+- [ ] (21-12-2026, Teoría de la Computabilidad) El índice del asistente (`md/asistente_indice.js`) deja un «]» suelto
+      de cada nota al margen `^[…]`: «…Teoría de la Recursión ... veremos por qué a lo largo de este libro.] es una…»
+      (quita el `^[` pero no su cierre).
+- [ ] (21-12-2026, Teoría de la Computabilidad) Los bloques de JavaScript no se ejecutan igual en el navegador y en el
+      comprobador de Node (`Julia/Servidor/src/ejercicios_javascript.js`): el navegador convierte los `let`/`const`/`class`
+      de primer nivel en `var` (quedan en `globalThis` y se pueden redefinir), y Node no (un `const` no está en `globalThis`
+      y redefinirlo en otro bloque da error). Goto.js lo esquiva buscando el nombre con una evaluación indirecta; lo suyo
+      sería que el comprobador hiciera la misma conversión.
+- [ ] (21-12-2026, Teoría de la Computabilidad) La ayuda emergente (`herramientas/ayuda/generar_ayuda.jl`) no recoge las
+      funciones de JavaScript con nombre griego (`function Π(i, n)`, `function μ(f)` de `Recursivas.js`: salen `Pi` y
+      `mu`, sus alias) ni las constantes con JSDoc (`/** … @type {Function} */ var S = …`). Su expresión regular solo
+      admite identificadores ASCII.
+- [ ] (21-12-2026, Teoría de la Computabilidad) Un `~~~~ JS live ejercicio` se ejecuta también como bloque anterior
+      cuando el lector ejecuta uno de después: si el esqueleto da un error (p. ej. está vacío y la librería lo rechaza),
+      corta los siguientes. Escollo para CONVENCIONES §3: el esqueleto de un ejercicio ha de ejecutarse sin error
+      (o que la página no cuente los ejercicios entre los anteriores que corta).
+- [ ] (21-12-2026, Teoría de la Computabilidad) `herramientas/mapa/resumenes.jl --respuestas=…` solo acepta las
+      respuestas escritas DENTRO del cuaderno de `--pedir`: en un fichero aparte con las mismas marcas `##### SECCIÓN`
+      falta la línea `HUELLA:` de cada sección y rechaza todas con «su texto ha cambiado desde que se pidió (pídela de
+      nuevo)», que confunde (el texto no ha cambiado). `proponer_conceptos.jl` sí acepta un fichero aparte. O que lea
+      la huella del cuaderno de la petición, o que el aviso diga «falta la huella de la sección».
+- [ ] (21-12-2026, Teoría de la Computabilidad) Un códice cuyo código es SOLO JavaScript (bloques `~~~~ JS live`,
+      librerías en `Javascript/Librerias/`) recibe del esqueleto lo de un códice de Julia: `Julia/empieza.html`
+      («instala Julia y el paquete de prácticas»), la tarjeta «Empieza aquí» de la portada con ese texto, el enlace
+      «▶ Empieza aquí» de la ficha del portal (`actualizar_cursos.jl` lo pone si el fichero existe) y un paquete de
+      prácticas con el servidor de Julia. Se vio al publicar: en el portal, «Empieza aquí» mandaba al lector a instalar
+      Julia. Arreglado a mano en el códice (página y tarjeta reescritas: todo se ejecuta en el navegador; las librerías
+      también en Node). Para el sistema: que `nuevo_libro.jl` (o «Aplicar la configuración») sepa de un códice sin
+      Julia (`[codigo] lenguaje = "javascript"`, que hoy no parece usarse) y le dé otro «Empieza aquí» y otro paquete,
+      o ninguno.
