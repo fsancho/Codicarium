@@ -37,3 +37,6 @@ ficha = "https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/libro.jso
 
 [[libro]]
 ficha = "https://fsancho.github.io/Introduccion-a-la-Inferencia-Causal/libro.json"
+
+[[libro]]
+ficha = "https://fsancho.github.io/Teoria-de-la-Computabilidad/libro.json"
