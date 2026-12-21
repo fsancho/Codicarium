@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abriendo el Scriptorium…</title>
+<style>
+  /* ARRANCANDO (arranque.jl): lo que se ve mientras arranca el Scriptorium, desde el primer segundo. Las FASES las anuncia
+     biblioteca.jl (Arranque.fase); la última línea y los detalles son lo que ha escrito Julia (también la salida de Pkg,
+     la primera vez). Cuando el Scriptorium responde por sí mismo ({"listo": true}), se va a su portada. Sin recursos de
+     fuera: se sirve antes de que haya nada más. Mismo aspecto que esperando.html (la espera de un panel). */
+  :root { --acento: #1d3a5f; --gris: #777; --borde: #e1e3e8; --ok: #2e7d32; --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fafbfc; color: #333; }
+  main { max-width: 640px; margin: 8vh auto 3em; padding: 0 1.2em; }
+  .caja { background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--acento); border-radius: 8px; padding: 1.2em 1.5em; }
+  h1 { font-family: Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.5em; margin: 0 0 .2em; }
+  .barra { height: 6px; background: #eef2f7; border-radius: 3px; overflow: hidden; margin: .8em 0 .4em; }
+  .barra div { height: 100%; width: 5%; background: var(--acento); border-radius: 3px; transition: width .6s ease; position: relative; overflow: hidden; }
+  .barra div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+                      animation: brillo 1.4s infinite; }
+  @keyframes brillo { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .tiempo { font-size: .85em; color: var(--gris); display: flex; justify-content: space-between; }
+  ol.pasos { list-style: none; padding: 0; margin: 1em 0; }
+  ol.pasos li { display: flex; gap: .6em; align-items: flex-start; padding: .22em 0; color: #aaa; }
+  ol.pasos li .m { width: 1.3em; height: 1.3em; flex: none; display: inline-flex; align-items: center; justify-content: center;
+                   border-radius: 50%; border: 1.5px solid #ccd; font-size: .8em; }
+  ol.pasos li .s { margin-left: auto; font-size: .8em; color: var(--gris); font-weight: normal; }
+  ol.pasos li.hecho { color: #555; }
+  ol.pasos li.hecho .m { background: var(--ok); border-color: var(--ok); color: #fff; }
+  ol.pasos li.ahora { color: var(--acento); font-weight: bold; }
+  ol.pasos li .detalle { display: block; font-weight: normal; font-size: .82em; color: #556; }
+  ol.pasos li.ahora .m { border-color: var(--acento); border-top-color: transparent; animation: gira .9s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  ol.pasos li.fallo { color: var(--rojo); }
+  ol.pasos li.fallo .m { border-color: var(--rojo); color: var(--rojo); animation: none; }
+  .ultima { font-family: Consolas, monospace; font-size: .78em; color: #556; background: #f5f7fa; border-radius: 4px; padding: .35em .6em;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.9em; }
+  .consejo { margin: 1.2em 0 0; padding: .7em .9em; background: #f4f8fd; border-left: 3px solid var(--acento); border-radius: 4px;
+             font-size: .93em; min-height: 3.6em; transition: opacity .4s; }
+  .consejo b { color: var(--acento); }
+  .calma { font-size: .88em; color: #6b4a12; background: #fdf3e0; border-radius: 4px; padding: .45em .7em; margin: .8em 0 0; }
+  .error { background: var(--rojo-fondo); color: var(--rojo); border-radius: 4px; padding: .5em .8em; margin: .8em 0 0; white-space: pre-wrap; }
+  details { margin-top: 1em; font-size: .9em; }
+  details summary { cursor: pointer; color: var(--acento); }
+  pre { max-height: 16em; overflow: auto; background: #1e2430; color: #dfe6ee; font-size: .78em; padding: .5em .7em; border-radius: 4px;
+        white-space: pre-wrap; margin: .4em 0 0; }
+  .sr { position: absolute; left: -9999px; }
+  @media (prefers-reduced-motion: reduce) { .barra div::after, ol.pasos li.ahora .m { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="caja">
+    <h1 id="titulo">Abriendo el Scriptorium…</h1>
+    <div class="barra" aria-hidden="true"><div id="barra"></div></div>
+    <div class="tiempo"><span id="fase" role="status" aria-live="polite"></span><span id="segundos"></span></div>
+    <ol class="pasos" id="pasos"></ol>
+    <div class="ultima" id="ultima" title="Lo último que ha escrito Julia" data-t-title="Lo último que ha escrito Julia"></div>
+    <div class="calma" id="calma" hidden></div>
+    <div class="error" id="error" hidden></div>
+    <p class="consejo" id="consejo"></p>
+    <details><summary data-t>Detalles (lo que ha escrito Julia)</summary><pre id="salida"></pre></details>
+  </div>
+  <p style="font-size:.85em;color:#777;text-align:center" data-t>Esta pestaña se convertirá en el Scriptorium en cuanto esté listo. Para cerrarlo, cierra la ventana donde se arrancó.</p>
+</main>
+<script>
+var t = CODICE_IDIOMA.t;
+const $ = id => document.getElementById(id);
+document.title = $('titulo').textContent = t('Abriendo el Scriptorium…');
+$('salida').textContent = t('(todavía nada)');
+
+// Las fases, en el orden en que las anuncia biblioteca.jl (Arranque.fase): [clave, rótulo, ¿solo si aparece?]
+const FASES = [
+  ['julia', t('Arrancar Julia')],
+  ['aplicacion', t('Registrar la versión de la aplicación (solo la primera vez)'), true],
+  ['entorno', t('Preparar los paquetes de Julia'), false, t('La primera vez los descarga y los compila: puede tardar unos minutos.')],
+  ['paquetes', t('Cargar los paquetes (HTTP, JSON…)')],
+  ['herramientas', t('Cargar las herramientas del sistema')],
+  ['servidor', t('Abrir el Scriptorium')],
+];
+const CONSEJOS = [
+  t('<b>¿Por qué tarda?</b> La primera vez, Julia descarga y compila lo que necesita. Las siguientes veces, el Scriptorium se abre en unos segundos.'),
+  t('El <b>Scriptorium</b> es tu biblioteca personal: desde él creas códices, abres el panel de cada uno y lo pones al día con el sistema.'),
+  t('Cada códice tiene su <b>panel</b>, que se abre desde aquí: en él se escribe, se revisa lo que propone un modelo y se publica.'),
+  t('Para cerrar el Scriptorium (y los paneles que hayas abierto desde él), cierra la ventana donde se arrancó.'),
+];
+let consejo = Math.floor(Math.random() * CONSEJOS.length);
+function cambiarConsejo() {
+  const c = $('consejo');
+  c.style.opacity = 0;
+  setTimeout(() => { c.innerHTML = CONSEJOS[consejo]; c.style.opacity = 1; consejo = (consejo + 1) % CONSEJOS.length; }, 400);
+}
+cambiarConsejo(); const consejos = setInterval(cambiarConsejo, 7000);
+
+const inicio = Date.now();
+let segundos = 0, tRespuesta = Date.now(), ultimaVista = '', desdeCambio = Date.now(), fallos = 0, terminado = false;
+// (el reloj sigue aunque Julia no pueda contestar un rato, mientras compila)
+const reloj = () => { $('segundos').textContent = `${segundos + Math.round((Date.now() - tRespuesta) / 1000)} s`; };
+setInterval(reloj, 1000);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+function pintar(r) {
+  if (r.segundos !== undefined) { segundos = r.segundos; tRespuesta = Date.now(); }
+  reloj();
+  const vistas = r.fases || [{clave: 'julia', desde: 0}];
+  const desde = Object.fromEntries(vistas.map(f => [f.clave, f.desde]));
+  const lista = FASES.filter(f => !f[2] || f[0] in desde);
+  const ultima = vistas[vistas.length - 1].clave;
+  const actual = r.listo ? lista.length : Math.max(0, lista.findIndex(f => f[0] === ultima));
+  $('pasos').innerHTML = lista.map((f, i) => {
+    const clase = i < actual ? 'hecho' : i === actual ? 'ahora' : '';
+    // (lo que ha tardado cada fase hecha: de su principio al de la siguiente)
+    const fin = i + 1 < lista.length && lista[i + 1][0] in desde ? desde[lista[i + 1][0]] : null;
+    const dura = i < actual && fin !== null && f[0] in desde ? Math.max(0, fin - desde[f[0]]) : null;
+    const detalle = i === actual && f[3] ? `<small class="detalle">${esc(f[3])}</small>` : '';
+    return `<li class="${clase}"><span class="m" aria-hidden="true">${i < actual ? '✓' : ''}</span><span>${esc(f[1])}${detalle}</span>` +
+           (dura !== null ? `<span class="s">${dura < 1 ? '< 1' : Math.round(dura)} s</span>` : '') +
+           `<span class="sr">${i < actual ? ' ' + t('(hecho)') : i === actual ? ' ' + t('(en curso)') : ''}</span></li>`;
+  }).join('');
+  $('barra').style.width = Math.max(5, Math.round(100 * Math.min(actual + .5, lista.length) / lista.length)) + '%';
+  const fase = r.listo ? t('Listo: abriendo el Scriptorium…') : lista[actual][1] + '…';
+  if ($('fase').textContent !== fase) $('fase').textContent = fase;
+  if (r.ultima !== undefined && r.ultima !== ultimaVista) { ultimaVista = r.ultima; desdeCambio = Date.now(); }
+  if (r.ultima !== undefined) $('ultima').textContent = r.ultima;
+  if (r.salida) { const p = $('salida'), abajo = p.scrollTop + p.clientHeight >= p.scrollHeight - 4;
+                  p.textContent = r.salida; if (abajo) p.scrollTop = p.scrollHeight; }
+  calma(r.listo);
+}
+
+// (si lleva rato sin escribir nada: tranquilizar, sin mentir)
+function calma(listo) {
+  const quieto = Math.round((Date.now() - desdeCambio) / 1000);
+  $('calma').hidden = !(quieto > 25 && !listo);
+  $('calma').textContent = quieto > 300
+    ? t('Lleva {s} s sin escribir nada. Puede seguir trabajando, pero si no avanza, mira los detalles y la ventana donde se arrancó.', {s: quieto})
+    : t('Sigue trabajando (lleva {s} s sin escribir nada: es normal la primera vez, mientras compila).', {s: quieto});
+}
+
+function consultar() {
+  if (terminado) return;
+  // (con plazo: mientras Julia compila, la petición se quedaría esperando sin respuesta)
+  fetch('/arranque', {cache: 'no-store', signal: AbortSignal.timeout(2500)}).then(r => r.json()).then(r => {
+    fallos = 0;
+    if (r.listo) {                       // (ya responde el Scriptorium de verdad)
+      terminado = true;
+      pintar({...r, listo: true});
+      $('titulo').textContent = t('Scriptorium listo');
+      setTimeout(() => location.replace('/'), 300);
+      return;
+    }
+    pintar(r);
+    if (r.ir) {                          // (ya estaba abierto, en otro puerto)
+      terminado = true;
+      $('titulo').textContent = t('El Scriptorium ya estaba abierto');
+      $('fase').textContent = t('Yendo a él…');
+      setTimeout(() => location.replace(r.ir), 600);
+      return;
+    }
+    if (r.error) {
+      terminado = true;
+      $('titulo').textContent = t('El Scriptorium no ha podido arrancar');
+      $('error').hidden = false;
+      $('error').textContent = r.error + '\n\n' + t('El error completo está en la ventana donde se arrancó el Scriptorium. Cuando esté arreglado, ciérrala y vuelve a abrirlo.');
+      const li = document.querySelector('ol.pasos li.ahora');
+      if (li) { li.className = 'fallo'; li.querySelector('.m').textContent = '✗'; li.querySelector('.sr').textContent = ' ' + t('(ha fallado)'); }
+      clearInterval(consejos); $('consejo').hidden = true; $('calma').hidden = true;
+      document.querySelector('details').open = true;
+      return;
+    }
+    setTimeout(consultar, 700);
+  }).catch(() => {
+    // (no responde: está cambiando al servidor de verdad, o compilando sin poder contestar; o se ha cerrado)
+    fallos++;
+    calma(false);
+    if (fallos > 1) $('ultima').textContent = t('Julia está cargando y compilando código: no puede contestar hasta que acabe.');
+    if (fallos > 60) {
+      terminado = true;
+      $('error').hidden = false;
+      $('error').textContent = t('El Scriptorium ha dejado de responder. Mira la ventana donde se arrancó: si se ha cerrado, vuelve a abrirlo.');
+      return;
+    }
+    setTimeout(consultar, 1000);
+  });
+}
+consultar();
+</script>
+</body>
+</html>

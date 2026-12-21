@@ -1167,5 +1167,14 @@ Se ha construido mucho: ahora toca USARLO (escribir y mantener los códices de v
 salgan los detalles que mejorar y las utilidades pequeñas que falten. Nada nuevo de las listas de arriba sin que el uso
 lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
 
-- [ ] Pendiente de antes: el paquete de prácticas de Lógica que no arrancaba en el PC del aula (10-12-2026): faltan los
-      datos del aula (el mensaje de arrancar.bat, `julia --version`, los puertos reservados por Windows).
+- [x] (21-12-2026) El paquete de prácticas de Lógica que no arrancaba en el PC del aula (10-12-2026): los alumnos de
+      Lógica se han descargado el servidor y lo han instalado en sus ordenadores sin problema. Primeros casos de uso
+      reales del lado del lector, satisfactorios; lo del PC del aula no se volvió a ver.
+- [x] (21-12-2026, lo pidió el autor al usarlo) Una PÁGINA DE ARRANQUE del Scriptorium, como la que se ve mientras
+      arranca un panel: scriptorium.bat dejaba una ventana negra y nada en el navegador hasta que estaba listo (unos
+      segundos; la primera vez, minutos). Ahora `biblioteca/arranque.jl`, lo primero que carga biblioteca.jl (solo con
+      Sockets y el módulo de idiomas), sirve `arrancando.html` en el puerto del Scriptorium desde el primer segundo, con
+      sus fases (preparar los paquetes —y la salida de Pkg en los detalles—, cargarlos, las herramientas, abrir) y lo que
+      tarda cada una; al acabar, deja el puerto al servidor de verdad y la página se convierte en el Scriptorium. Si ya
+      estaba abierto, la página se va a él; si algo falla, lo dice en ella. Mientras Julia carga y compila no puede
+      contestar (un hilo aparte tampoco lo evita: se probó), y la página lo dice con el reloj en marcha.
