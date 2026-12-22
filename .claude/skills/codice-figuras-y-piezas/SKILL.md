@@ -101,6 +101,8 @@ aquí.
 
 - ENTRE LLAVES si anima o atiende eventos: los bloques de una página comparten el espacio global, y otro bloque que
   redefina `g` haría que la animación dibujara en su lienzo.
+- Para recorrer algo PASO A PASO (una computación, una traza), `deslizador("paso", {min: 0, max: n, valor: 0, paso: 1,
+  botones: true}, …)`: lleva ◀ y ▶ a los lados, que lo mueven un paso (y el deslizador sigue sirviendo para saltar).
 - `cargar("x.js")` para librerías, `import("url").then(…)` para módulos ES (three.js para WebGL).
 - Funciona sin servidor y en la web publicada; lo que depende de Julia (`julia(…)`) necesita el servidor: el bloque
   debe verse bien sin él (con lo compartido y guardado).

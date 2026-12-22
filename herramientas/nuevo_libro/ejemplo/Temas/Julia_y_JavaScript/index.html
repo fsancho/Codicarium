@@ -147,7 +147,7 @@ El camino de vuelta: `julia(código, variables)`, en un bloque de JavaScript, pi
 que ejecute el código, con las `variables` (un objeto, `{nombre: valor}`) ya definidas, y da una promesa con su valor
 como datos. Si faltan los bloques de Julia anteriores (los que cargan la librería), la página los ejecuta antes. Con
 `deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`, el bloque pone controles sobre
-su lienzo: así se hace una pequeña aplicación en la que **JavaScript atiende al lector y dibuja, y Julia calcula**.
+su lienzo (con `botones: true`, el deslizador lleva ◀ y ▶, que lo mueven un paso): así se hace una pequeña aplicación en la que **JavaScript atiende al lector y dibuja, y Julia calcula**.
 
 !!!warn: Necesita el servidor del códice
     `julia(…)` calcula en el servidor del códice: en la web publicada no lo hay. Sin él, el atractor se dibuja con los

@@ -104,6 +104,8 @@ author for the system: it is done in its repository, not here.
 
 - BETWEEN BRACES if it animates or handles events: the blocks of a page share the global space, and another block that
   redefines `g` would make the animation draw on its canvas.
+- To go through something STEP BY STEP (a computation, a trace), `slider("step", {min: 0, max: n, value: 0, step: 1,
+  buttons: true}, …)`: it carries ◀ and ▶ on its sides, which move it one step (and the slider still serves to jump).
 - `load("x.js")` for libraries, `import("url").then(…)` for ES modules (three.js for WebGL).
 - It works without a server and on the published website; what depends on Julia (`julia(…)`) needs the server: the
   block must look right without it (with what is shared and saved).

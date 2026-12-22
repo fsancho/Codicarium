@@ -1231,3 +1231,11 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       también en Node). Para el sistema: que `nuevo_libro.jl` (o «Aplicar la configuración») sepa de un códice sin
       Julia (`[codigo] lenguaje = "javascript"`, que hoy no parece usarse) y le dé otro «Empieza aquí» y otro paquete,
       o ninguno.
+- [x] (23-12-2026, Teoría de la Computabilidad; lo pidió el autor) Recorrer PASO A PASO una computación con un
+      deslizador obligaba a arrastrarlo un solo paso. `deslizador(nombre, {…, botones: true}, alCambiar)` (en inglés,
+      `buttons: true`) pone ◀ y ▶ a sus lados, que lo mueven un paso (y el deslizador los sigue: un bloque no puede
+      mover su deslizador, así que los botones tenían que ser de la página). En `md/ejecutor_javascript.js` (con
+      botones, la caja del control es un `<span>`: en una `<label>`, un clic en el nombre pulsaba ◀), su estilo en
+      `md/ejecutable.css` y sus textos en `md/idiomas/en.js`; contado en la skill de figuras (los dos idiomas), en el
+      tutorial y en el esqueleto. FALTA la frase en el tutorial inglés (`HowACodexIsMade`, «Runnable Code»), que es
+      otro códice.

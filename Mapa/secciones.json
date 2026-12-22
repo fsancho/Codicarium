@@ -545,8 +545,8 @@
    "ancla": "de_javascript_y_python_julia",
    "titulo": "De JavaScript (y Python) a Julia",
    "nivel": 2,
-   "cuerpo": "El camino de vuelta: `julia(código, variables)`, en un bloque de JavaScript, pide a la sesión de Julia de la página que ejecute el código, con las `variables` (un objeto, `{nombre: valor}`) ya definidas, y da una promesa con su valor como datos. Si faltan los bloques de Julia anteriores (los que cargan la librería), la página los ejecuta antes. Con `deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`, el bloque pone controles sobre su lienzo: así se hace una pequeña aplicación en la que **JavaScript atiende al lector y dibuja, y Julia calcula**.\n\n!!!warn: Necesita el servidor del códice\n    `julia(…)` calcula en el servidor del códice: en la web publicada no lo hay. Sin él, el atractor se dibuja con los datos guardados, pero al mover un deslizador aparece el aviso; y el ajuste no se calcula.",
-   "huella": "cf64c893bcd6"
+   "cuerpo": "El camino de vuelta: `julia(código, variables)`, en un bloque de JavaScript, pide a la sesión de Julia de la página que ejecute el código, con las `variables` (un objeto, `{nombre: valor}`) ya definidas, y da una promesa con su valor como datos. Si faltan los bloques de Julia anteriores (los que cargan la librería), la página los ejecuta antes. Con `deslizador(nombre, {min, max, valor, paso}, alCambiar)` y `boton(nombre, alPulsar)`, el bloque pone controles sobre su lienzo (con `botones: true`, el deslizador lleva ◀ y ▶ a los lados, que lo mueven un paso: para recorrer una computación paso a paso): así se hace una pequeña aplicación en la que **JavaScript atiende al lector y dibuja, y Julia calcula**.\n\n!!!warn: Necesita el servidor del códice\n    `julia(…)` calcula en el servidor del códice: en la web publicada no lo hay. Sin él, el atractor se dibuja con los datos guardados, pero al mover un deslizador aparece el aviso; y el ajuste no se calcula.",
+   "huella": "16b71c7fd0ed"
   },
   {
    "ancla": "de_javascript_y_python_julia/el_atractor_con_deslizadores",

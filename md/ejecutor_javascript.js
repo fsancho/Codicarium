@@ -30,8 +30,9 @@
    textos, arrays, objetos), y da una promesa con su VALOR como datos (una matriz, sus filas). Antes,
    la página ejecuta los bloques de Julia anteriores que falten. Sin servidor, la promesa se rechaza
    con un aviso. CONTROLES bajo el bloque: deslizador(nombre, {min, max, valor, paso}, alCambiar) y
-   boton(nombre, alPulsar); si alCambiar devuelve una promesa (una llamada a julia…), los cambios
-   que llegan mientras tanto se juntan en uno: siempre se acaba con el último valor.
+   boton(nombre, alPulsar); con {…, botones: true}, el deslizador lleva ◀ y ▶, que lo mueven un
+   paso (para recorrer una computación paso a paso). Si alCambiar devuelve una promesa (una llamada
+   a julia…), los cambios que llegan mientras tanto se juntan en uno: se acaba con el último valor.
 
    window.LibroEjecutores.javascript = {sesion, ejecutar(codigo, {consola, base}), reiniciar,
    detener}: lo que md/ejecutable.js espera de un ejecutor en el navegador. El resultado tiene
@@ -201,7 +202,8 @@
             var o = opciones || {}, min = Number(o.min !== undefined ? o.min : 0), max = Number(o.max !== undefined ? o.max : 1);
             var dado = o.valor !== undefined ? o.valor : o.value;      // (value y step: las opciones con su nombre en inglés)
             var valor = Number(dado !== undefined ? dado : (min + max) / 2);
-            control('deslizador', nombre, {min: min, max: max, valor: valor, paso: Number(o.paso || o.step || (max - min) / 100)},
+            control('deslizador', nombre, {min: min, max: max, valor: valor, paso: Number(o.paso || o.step || (max - min) / 100),
+                                           botones: !!(o.botones || o.buttons)},
                     alCambiar);
             return valor;
         };
@@ -534,7 +536,8 @@
             return;
         }
         function cambio(v) { if (w === worker) { w.postMessage({cambio: d.control, valor: v}); } }
-        var caja = document.createElement('label');
+        // (una label, salvo con botones: un botón dentro sería su control, y un clic en el nombre lo pulsaría)
+        var caja = document.createElement(d.tipo === 'deslizador' && d.datos.botones ? 'span' : 'label');
         caja.className = 'ej-control';
         if (d.tipo === 'deslizador') {
             var nombre = document.createElement('span'), entrada = document.createElement('input'), valor = document.createElement('output');
@@ -543,7 +546,27 @@
             entrada.min = d.datos.min; entrada.max = d.datos.max; entrada.step = d.datos.paso; entrada.value = d.datos.valor;
             valor.textContent = entrada.value;
             entrada.addEventListener('input', function () { valor.textContent = entrada.value; cambio(Number(entrada.value)); });
-            caja.append(nombre, entrada, valor);
+            if (d.datos.botones) {                      // (◀ y ▶: un paso en cada dirección, y el deslizador los sigue)
+                var atras = document.createElement('button'), adelante = document.createElement('button');
+                [[atras, '◀', t('Un paso atrás'), -1], [adelante, '▶', t('Un paso adelante'), 1]].forEach(function (b) {
+                    b[0].type = 'button';
+                    b[0].className = 'ej-paso';
+                    b[0].textContent = b[1];
+                    b[0].title = b[2];
+                    b[0].setAttribute('aria-label', b[2]);
+                    b[0].addEventListener('click', function () {
+                        var antes = Number(entrada.value);
+                        if (b[3] < 0) { entrada.stepDown(); } else { entrada.stepUp(); }
+                        if (Number(entrada.value) !== antes) {
+                            valor.textContent = entrada.value;
+                            cambio(Number(entrada.value));
+                        }
+                    });
+                });
+                caja.append(nombre, atras, entrada, adelante, valor);
+            } else {
+                caja.append(nombre, entrada, valor);
+            }
         } else {
             var b = document.createElement('button');
             b.type = 'button';

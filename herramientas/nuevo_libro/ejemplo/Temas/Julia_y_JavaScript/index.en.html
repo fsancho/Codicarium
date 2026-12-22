@@ -147,7 +147,8 @@ Promise.all([
 The way back: `julia(code, variables)`, in a JavaScript block, asks the page's Julia session to run the code, with the
 `variables` (an object, `{name: value}`) already defined, and gives a promise with its value as data. If the earlier
 Julia blocks (the ones that load the library) are missing, the page runs them first. With
-`slider(name, {min, max, value, step}, onChange)` and `button(name, onClick)`, the block puts controls on its canvas:
+`slider(name, {min, max, value, step}, onChange)` and `button(name, onClick)`, the block puts controls on its canvas
+(with `buttons: true`, the slider carries ◀ and ▶, which move it one step):
 that is how a small application is made in which **JavaScript attends to the reader and draws, and Julia computes**.
 
 !!!warn: It needs the codex server
