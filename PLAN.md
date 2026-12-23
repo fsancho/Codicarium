@@ -1282,3 +1282,6 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
 - [x] (23-12-2026) La cita del asistente («Sobre: …») enseñaba el código de las fórmulas (`$\bar{x} = …$`). Ahora las
       dibuja, sin partir ninguna al recortar el trozo; en un bloque de código, `$x` se queda como está. Al modelo y a
       «Copiar para un chat» les sigue llegando el TeX original.
+- [x] (23-12-2026) Al seleccionar SOLO una fórmula no salía el globo de la selección (el navegador da un texto vacío:
+      MathJax la dibuja con la hoja de estilo). Ahora salen sus cuatro botones (preguntar, explicar, nota y subrayar) y
+      se busca, además, con el texto que la rodea. Probado arrastrando con el ratón, en línea y centradas.
