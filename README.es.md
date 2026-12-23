@@ -39,7 +39,7 @@ que un cambio del sistema se prueba aquí antes de llevarlo a los códices.
 Doble clic en `scriptorium.bat` (Windows; `scriptorium.sh` en Mac y Linux) abre en el navegador la lista de tus códices:
 crear uno nuevo con un formulario, abrir su panel, verlo, ponerlo al día con el sistema. Sin terminal ni VS Code.
 En Windows, el botón «Crear el icono» lo deja en el escritorio y en el menú de inicio: con él se abre en su propia
-ventana y sin la ventana negra (`biblioteca/ventana.jl`).
+ventana, con cada panel en una pestaña, y sin la ventana negra (`biblioteca/ventana.jl`, `biblioteca/ventana.html`).
 Mientras arranca un panel (la primera vez, minutos: Julia descarga y compila), su pestaña enseña qué está haciendo
 (`biblioteca/esperando.html`: los pasos que anuncia el panel, lo que hace Pkg dentro de cada uno, el tiempo y consejos)
 y se convierte en el panel cuando responde. Hacen

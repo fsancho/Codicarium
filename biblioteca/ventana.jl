@@ -6,6 +6,7 @@ ventana.jl — EL SCRIPTORIUM COMO UN PROGRAMA MÁS: su icono, su ventana propia
     no arrancaba). Lo crea el botón «Crear el icono» de la portada: `crear_icono`.
   · La VENTANA: Chrome, Edge o Brave en «modo aplicación» (`--app=`: sin pestañas ni barra de direcciones), con el perfil
     de siempre del autor. Sin ninguno de los tres, el navegador que tenga.
+  · Las PESTAÑAS: esa ventana no las tiene; las pone `ventana.html` (una para el Scriptorium y una por panel abierto).
   · CERRARLO: sin ventana negra que cerrar, el programa acaba solo al cerrar su ventana. Cada página del Scriptorium
     mantiene una conexión con `escuchar` (navegacion.html): cuando se corta (el navegador la corta al cerrar la página,
     aunque esté parada en segundo plano: por eso no se cuentan preguntas periódicas), `vigilar` espera un poco (una

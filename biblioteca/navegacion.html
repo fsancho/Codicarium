@@ -54,8 +54,12 @@
 
   // Abierto con su icono: esta conexión, que dura lo que la página, dice al Scriptorium que su ventana sigue abierta
   var PUERTO_VENTANA = __VENTANA__;
+  // En la ventana con pestañas (ventana.html): la conexión es la suya; y si se ha llegado al Scriptorium desde la pestaña
+  // de un panel («Mis códices»), a la del Scriptorium, y el panel vuelve a donde estaba
+  var MARCO = window.parent !== window && /^scriptorium-/.test(window.name);
+  if (window.name === 'scriptorium-panel' && MARCO) { window.parent.postMessage({scriptorium: 'inicio'}, location.origin); history.back(); return; }
   if (!PUERTO_VENTANA) return;
-  var t = CODICE_IDIOMA.t, viva = new EventSource('http://127.0.0.1:' + PUERTO_VENTANA + '/');
+  var t = CODICE_IDIOMA.t, viva = MARCO ? null : new EventSource('http://127.0.0.1:' + PUERTO_VENTANA + '/');
   var boton = document.getElementById('cerrar-todo');
   boton.hidden = false;
   function cerrar(seguro) {
@@ -71,6 +75,7 @@
       }).catch(function () { if (seguro) cerrado(); });       // (puede apagarse antes de que llegue su respuesta)
   }
   function cerrado() {
+    if (MARCO) { window.parent.PESTANAS.cerrado(); return; }
     viva.close();
     document.body.innerHTML = '<main style="text-align:center;padding:4em 1em"><h1></h1><p></p></main>';
     document.querySelector('h1').textContent = t('El Scriptorium está cerrado');

@@ -8,6 +8,26 @@
 (function () {
   'use strict';
   var t = CODICE_IDIOMA.t;
+
+  // EN LA VENTANA DEL SCRIPTORIUM (la que abre su icono: biblioteca/ventana.html, en el repositorio del sistema), este panel
+  // es una de sus pestañas: lo que aquí abriría otra pestaña con una página DEL PANEL (no el códice ni el tutorial, que
+  // van al navegador) la abre allí, y «Mis códices» va a la del Scriptorium
+  if (window.parent !== window && window.name === 'scriptorium-panel') {
+    const decir = m => window.parent.postMessage(m, '*');
+    const delPanel = u => { try { const x = new URL(u, location.href);
+      return x.origin === location.origin && !/^\/(libro|tutorial|imagen)(\/|$)/.test(x.pathname) && x.href; } catch { return false; } };
+    const abrirFuera = window.open.bind(window);
+    window.open = (u, ...resto) => { const d = u && delPanel(u); if (!d) return abrirFuera(u, ...resto); decir({scriptorium: 'abrir', url: d}); return null; };
+    document.addEventListener('click', ev => {
+      const a = ev.target.closest && ev.target.closest('a[href]');
+      if (!a || ev.defaultPrevented) return;
+      if (a.classList.contains('al-scriptorium')) { ev.preventDefault(); decir({scriptorium: 'inicio'}); return; }
+      const d = (a.target === '_blank' || ev.ctrlKey) && delPanel(a.href);
+      if (d) { ev.preventDefault(); decir({scriptorium: 'abrir', url: d}); }
+    });
+    const titulo = () => decir({scriptorium: 'titulo', titulo: document.title});
+    addEventListener('load', () => { titulo(); new MutationObserver(titulo).observe(document.querySelector('title') || document.head, {childList: true, characterData: true, subtree: true}); });
+  }
   // [ruta, nombre, qué es, icono]. En la barra, cada zona es un ICONO; su nombre y qué es salen en una etiqueta
   // emergente (al pasar el ratón o al llegar con el teclado) y los lectores de pantalla leen el nombre (texto oculto).
   const ZONAS = [
@@ -295,7 +315,7 @@
     if (libro.biblioteca) {
       const v = document.createElement('a');
       v.href = libro.biblioteca;
-      v.className = 'volver';
+      v.className = 'volver al-scriptorium';
       v.textContent = '← Scriptorium';
       v.title = t('La lista de tus códices');
       rotulo.append(v);

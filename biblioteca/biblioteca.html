@@ -236,18 +236,23 @@ function tarjeta(l) {
 }
 
 // ── Las acciones ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// En la ventana del Scriptorium (ventana.html), los paneles van en sus pestañas; en el navegador, en una suya
+const PESTANAS = window.name === 'scriptorium-inicio' && window.parent !== window ? window.parent.PESTANAS : null;
+const pestana = (url, titulo, id) => PESTANAS ? PESTANAS.abrir(url, titulo, id) : window.open(url, '_blank');
 function abrir(id) {
   // (la ventana se abre ya, con el clic: después, el navegador la bloquearía. Abre la página de ESPERA, que enseña qué
   //  está haciendo el panel mientras arranca y se convierte en él cuando responde: esperando.html)
-  const w = window.open('/esperando?id=' + encodeURIComponent(id) + (nuevos.has(id) ? '&nuevo=1' : ''), '_blank');
+  const espera = '/esperando?id=' + encodeURIComponent(id) + (nuevos.has(id) ? '&nuevo=1' : '');
+  const w = pestana(espera, (datos.libros.find(x => x.id === id) || {}).titulo, id);
   nuevos.delete(id);
-  api('/api/abrir', {id}).then(() => cargar())
+  // (si su pestaña ya estaba, se va a ella tal cual; solo si el panel se había parado, otra vez a la espera)
+  api('/api/abrir', {id}).then(r => { if (w && w.estaba && r.nuevo) w.location = espera; cargar(); })
     .catch(e => { if (w) w.close(); aviso('#aviso', 'error', esc(e.message)); });
 }
 function cerrar(id) {
   const l = datos.libros.find(x => x.id === id);
   if (!confirm(t('¿Cerrar el panel de «{titulo}»?\n\nSi está haciendo algo (poner al día, una tarea), se interrumpe.', {titulo: l.titulo || l.ruta}))) return;
-  api('/api/cerrar', {id}).then(cargar).catch(e => { aviso('#aviso', 'error', esc(e.message)); cargar(); });
+  (PESTANAS ? PESTANAS.soltarPanel(id) : Promise.resolve()).then(() => api('/api/cerrar', {id})).then(cargar).catch(e => { aviso('#aviso', 'error', esc(e.message)); cargar(); });
 }
 // (al volver a esta pestaña, el estado de verdad: un panel puede haberse cerrado o abierto mientras tanto)
 document.addEventListener('visibilitychange', () => { if (!document.hidden && datos) cargar(); });
@@ -321,9 +326,9 @@ $('#c-ir').onclick = () => {
   $('#c-ir').disabled = true;
   aviso('#c-aviso', 'info', t('Creando el códice… (unos segundos)'));
   // (la ventana del panel, ya: si no, el navegador la bloquearía)
-  const w = window.open('/esperando', '_blank');      // («Creando el códice…»; cuando se sepa cuál es, su arranque)
+  const w = pestana('/esperando', d.titulo, null);      // («Creando el códice…»; cuando se sepa cuál es, su arranque)
   api('/api/crear', d).then(r => {
-    if (w && !w.closed) w.location = '/esperando?id=' + encodeURIComponent(r.id) + '&nuevo=1';
+    if (w && !w.closed) { if (w.nombrar) w.nombrar(d.titulo, r.id); w.location = '/esperando?id=' + encodeURIComponent(r.id) + '&nuevo=1'; }
     else nuevos.add(r.id);        // (si cerraron la espera: «Abrir el panel» la abrirá como la primera vez)
     aviso('#c-aviso', 'ok', t('Códice creado. Su panel se abre en otra pestaña; empieza por la página «Estado».'));
     ['#c-titulo', '#c-subtitulo'].forEach(s => $(s).value = '');

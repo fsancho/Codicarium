@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- ventana.html — LA VENTANA DEL SCRIPTORIUM cuando se abre con su icono (ventana.jl): una fila de PESTAÑAS y, debajo, la
+     página de la elegida. La primera, fija, es el Scriptorium; cada panel que se abre añade la suya (la ventana de
+     aplicación del navegador no tiene pestañas propias, y los paneles se iban al navegador de siempre).
+
+     Cada pestaña es un <iframe> que no se recarga al cambiar de una a otra: lo que se esté escribiendo sigue ahí. El
+     Scriptorium (mismo origen) llama a las funciones de aquí (window.parent.PESTANAS); los paneles, que están en otro
+     puerto, mandan mensajes (herramientas/panel/nav.js, «en la ventana del Scriptorium»):
+       {scriptorium: 'abrir', url}      otra página de ese panel, en una pestaña nueva
+       {scriptorium: 'inicio'}          a la pestaña del Scriptorium
+       {scriptorium: 'titulo', titulo}  el título de la página que enseña
+     Solo se atienden los de una pestaña de aquí, y solo se abren direcciones de este ordenador (el Scriptorium y los
+     puertos de los paneles). Lo demás (webs, «Ver el códice», GitHub) se abre en el navegador de siempre. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Scriptorium</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fafbfc; color: #333; font-family: Palatino, Georgia, serif; }
+  body { display: flex; flex-direction: column; }
+  #barra { display: flex; align-items: flex-end; gap: 2px; background: #dfe5ed; padding: 5px 8px 0; flex: none; }
+  .p { display: flex; align-items: center; min-width: 3.5em; max-width: 19em; flex: 0 1 auto; background: #eef2f7; border-radius: 6px 6px 0 0; }
+  .p.fija { flex: none; }
+  .p:hover { background: #f6f8fb; }
+  .p.activa { background: #fff; box-shadow: inset 0 2px 0 #1d3a5f; }
+  .p button { font: inherit; font-size: .88em; color: #1d3a5f; background: none; border: 0; cursor: pointer; padding: .45em .8em .4em; }
+  .p .ir { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; text-align: left; }
+  .p .ir img { width: 15px; height: 15px; vertical-align: -2px; margin-right: .45em; }
+  .p .quitar { padding: 0 .4em; margin-right: .35em; border-radius: 4px; color: #777; line-height: 1.4; }
+  .p .quitar:hover { background: #dfe5ed; color: #1d3a5f; }
+  .p button:focus-visible { outline: 2px solid #1d3a5f; outline-offset: -2px; }
+  #paginas { position: relative; flex: 1; }
+  /* (ocultas con visibility, no con display: así conservan su tamaño, y los editores no se descolocan) */
+  #paginas iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; background: #fff; }
+  #paginas iframe.activa { visibility: visible; }
+  dialog { border: 0; border-top: 3px solid #1d3a5f; box-shadow: 0 8px 30px rgba(29, 58, 95, .25); padding: 1.1em 1.4em; max-width: 30em; }
+  dialog::backdrop { background: rgba(250, 251, 252, .7); }
+  dialog p { margin: 0 0 1em; line-height: 1.45; }
+  dialog button { font: inherit; font-size: .92em; padding: .35em .9em; margin-right: .4em; border: 1px solid #1d3a5f; border-radius: 4px;
+                  background: #fff; color: #1d3a5f; cursor: pointer; }
+  dialog button.si { background: #1d3a5f; color: #fff; }
+  #fin { text-align: center; padding: 4em 1em; }
+  #fin h1 { font-weight: normal; color: #1d3a5f; }
+</style>
+</head>
+<body>
+<div id="barra" role="tablist" aria-label="Pestañas" data-t-aria-label="Pestañas"></div>
+<div id="paginas"></div>
+<dialog id="d"><p id="d-que"></p>
+  <button class="si" value="panel" data-t>Cerrar el panel</button><button value="pestana" data-t>Solo la pestaña</button><button value="" data-t>Cancelar</button></dialog>
+<script>
+'use strict';
+var t = CODICE_IDIOMA.t;
+const cab = {'X-Biblioteca-Clave': '__CLAVE__', 'Content-Type': 'application/json'};
+const barra = document.getElementById('barra'), paginas = document.getElementById('paginas');
+const lista = [];                    // {id, principal, url, marco, boton, titulo, cargada}; la 0, el Scriptorium
+const permitida = u => { try { const x = new URL(u, location.href); return x.protocol === 'http:' && x.hostname === '127.0.0.1' &&
+  (x.origin === location.origin || (+x.port >= 8200 && +x.port <= 8219)); } catch { return false; } };
+
+function elegir(p, enfocar = true) {
+  if (!p.cargada) { p.cargada = true; p.marco.src = p.url; }      // (las recuperadas al abrir la ventana, solo al ir a ellas)
+  for (const q of lista) {
+    const si = q === p;
+    q.marco.classList.toggle('activa', si); q.caja.classList.toggle('activa', si);
+    q.boton.setAttribute('aria-selected', si); q.boton.tabIndex = si ? 0 : -1;
+  }
+  document.title = p === lista[0] ? 'Scriptorium' : p.titulo + ' — Scriptorium';
+  if (enfocar) p.marco.focus();
+  if (p === lista[0]) refrescar();
+}
+// (al volver al Scriptorium, su lista con el estado de verdad)
+function refrescar() { try { const c = lista[0].marco.contentWindow.cargar; if (c) c(); } catch { /* otra página suya */ } }
+
+function rotular(p, titulo) {
+  p.titulo = titulo || t('Panel');
+  p.texto.textContent = p.titulo; p.boton.title = p.titulo;
+  if (p.quitar) p.quitar.setAttribute('aria-label', t('Cerrar la pestaña «{titulo}»', {titulo: p.titulo}));
+  if (p.caja.classList.contains('activa') && p !== lista[0]) document.title = p.titulo + ' — Scriptorium';
+}
+function nueva({url, titulo, id = null, principal = true, ir = true}) {
+  const p = {id, principal, url, cargada: false};
+  p.caja = document.createElement('div'); p.caja.className = 'p';
+  p.boton = document.createElement('button'); p.boton.className = 'ir'; p.boton.setAttribute('role', 'tab');
+  p.texto = document.createElement('span'); p.boton.append(p.texto); p.caja.append(p.boton);
+  p.marco = document.createElement('iframe');
+  p.marco.name = lista.length ? 'scriptorium-panel' : 'scriptorium-inicio';     // (por él saben las páginas que están aquí)
+  p.marco.allow = 'clipboard-read; clipboard-write; fullscreen';
+  p.boton.onclick = () => elegir(p);
+  if (lista.length) {
+    p.quitar = document.createElement('button'); p.quitar.className = 'quitar'; p.quitar.textContent = '×';
+    p.quitar.onclick = () => cerrarPestana(p);
+    p.caja.append(p.quitar);
+    p.caja.onauxclick = e => { if (e.button === 1) cerrarPestana(p); };
+  } else {
+    p.caja.classList.add('fija');
+    p.boton.insertAdjacentHTML('afterbegin', '<img src="/icono.ico" alt="">');
+  }
+  // (una página más de un panel, junto a las suyas)
+  const ultima = principal ? -1 : lista.findLastIndex(q => q.id === id);
+  if (ultima > 0) { lista[ultima].caja.after(p.caja); lista.splice(ultima + 1, 0, p); }
+  else { barra.append(p.caja); lista.push(p); }
+  paginas.append(p.marco);
+  rotular(p, titulo);
+  if (ir) elegir(p);
+  return p;
+}
+
+// Vaciar una página antes de quitarla: si tiene cambios sin guardar, ella misma lo pregunta (su beforeunload), y si el
+// autor decide quedarse, la promesa no se cumple y todo sigue como estaba
+function vaciar(p) {
+  return new Promise(si => {
+    if (!p.cargada) { si(); return; }
+    p.marco.onload = () => {
+      let vacia = false;
+      try { vacia = p.marco.contentWindow.location.href === 'about:blank'; } catch { /* sigue en su página */ }
+      if (vacia) { p.marco.onload = null; si(); }
+    };
+    p.marco.src = 'about:blank';
+  });
+}
+function retirar(p) {
+  const i = lista.indexOf(p);
+  if (i < 1) return;
+  const activa = p.caja.classList.contains('activa');
+  lista.splice(i, 1); p.caja.remove(); p.marco.remove();
+  if (activa) elegir(lista[Math.min(i, lista.length - 1)]);
+}
+// (primero la que se está viendo: si pregunta, que se vea por qué)
+async function soltarPanel(id) {
+  const suyas = lista.filter(p => p.id === id && p !== lista[0]);
+  for (const p of suyas) { if (p.cargada) elegir(p, false); await vaciar(p); retirar(p); }
+}
+function preguntar(p) {
+  const d = document.getElementById('d');
+  document.getElementById('d-que').textContent = t('¿Cerrar también el panel de «{titulo}»? Si está haciendo algo, se interrumpe. Con «Solo la pestaña», sigue en marcha.', {titulo: p.titulo});
+  return new Promise(ok => {
+    d.returnValue = '';
+    d.querySelectorAll('button').forEach(b => { b.onclick = () => d.close(b.value); });
+    d.onclose = () => ok(d.returnValue);
+    d.showModal();
+  });
+}
+async function cerrarPestana(p) {
+  if (p.id === null || !p.principal) { await vaciar(p); retirar(p); return; }
+  const que = await preguntar(p);
+  if (!que) return;
+  if (que === 'pestana') { await vaciar(p); retirar(p); return; }
+  await soltarPanel(p.id);
+  const r = await fetch('/api/cerrar', {method: 'POST', headers: cab, body: JSON.stringify({id: p.id})}).then(r => r.json()).catch(() => ({}));
+  if (r.error) alert(r.error);
+  refrescar();
+}
+function cerrado() {
+  if (viva) viva.close();
+  document.body.innerHTML = '<div id="fin"><h1></h1><p></p></div>';
+  document.querySelector('#fin h1').textContent = t('El Scriptorium está cerrado');
+  document.querySelector('#fin p').textContent = t('Ya puedes cerrar esta ventana. Para volver a abrirlo, usa su icono.');
+  window.close();
+}
+
+// Lo que usa el Scriptorium. `abrir`: la pestaña del panel de un códice (si ya la tiene, esa); devuelve algo que se maneja
+// como lo que devuelve window.open (close, closed, location)
+window.PESTANAS = {
+  abrir(url, titulo, id = null) {
+    let p = id === null ? null : lista.find(q => q.id === id && q.principal);
+    const estaba = !!p;
+    if (p) elegir(p); else p = nueva({url, titulo, id});
+    return {estaba, close: () => retirar(p), get closed() { return !lista.includes(p); }, set location(u) { p.url = u; p.cargada = true; p.marco.src = u; },
+            nombrar(nombre, suyo) { p.id = suyo; rotular(p, nombre); }};
+  },
+  soltarPanel, cerrado,
+};
+addEventListener('message', e => {
+  const p = lista.find(q => q.marco.contentWindow === e.source), m = e.data;
+  if (!p || p === lista[0] || !m || !permitida(e.origin)) return;
+  if (m.scriptorium === 'inicio') elegir(lista[0]);
+  else if (m.scriptorium === 'abrir' && permitida(m.url)) nueva({url: m.url, titulo: p.titulo, id: p.id, principal: false});
+  else if (m.scriptorium === 'titulo' && !p.principal) rotular(p, String(m.titulo || '').slice(0, 120));
+});
+barra.addEventListener('keydown', e => {
+  const i = lista.findIndex(p => p.boton === document.activeElement), paso = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+  if (i < 0 || !paso) return;
+  const q = lista[(i + paso + lista.length) % lista.length];
+  elegir(q, false); q.boton.focus();
+});
+
+// La conexión que dice al Scriptorium que su ventana sigue abierta (ventana.jl)
+const viva = __VENTANA__ ? new EventSource('http://127.0.0.1:__VENTANA__/') : null;
+nueva({url: '/', titulo: 'Scriptorium'});
+// Los paneles que siguen en marcha (la ventana se cerró con ellos abiertos, o se ha recargado): sus pestañas, sin cargarlas
+fetch('/api/libros', {headers: cab}).then(r => r.json()).then(d => {
+  for (const l of d.libros || []) {
+    if (l.panel && l.panel.estado === 'abierto' && !lista.some(p => p.id === l.id)) nueva({url: l.panel.url, titulo: l.titulo, id: l.id, ir: false});
+  }
+}).catch(() => {});
+</script>
+</body>
+</html>

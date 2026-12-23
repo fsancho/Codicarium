@@ -37,12 +37,14 @@ include(joinpath(RAIZ, "Julia", "Servidor", "src", "arranque.jl"))
 # (abierto con su icono: en una ventana propia y sin consola; si ya está en marcha, solo se abre otra vez su ventana)
 include(joinpath(@__DIR__, "ventana.jl"))
 abrir_ventana(url) = Ventana.abrir(url) || Arranque.abrir(url)
+const PORTADA = Ventana.ACTIVA ? "ventana" : ""        # (en su ventana, la página de las pestañas: ventana.html)
 if Ventana.ACTIVA
     let url = Ventana.en_marcha(RAIZ, PUERTOS, Arranque.puerto_libre)
-        url === nothing || (abrir_ventana(url); exit(0))
+        url === nothing || (abrir_ventana(url * PORTADA); exit(0))
     end
 end
 const PUERTO = Arranque.primero_libre(PUERTOS)
+Arranque.destino!("/" * PORTADA)
 Ventana.ACTIVA && Ventana.registro(PUERTO)
 Arranque.empezar(RAIZ, PUERTO; perfil = :scriptorium, idioma_autor = true, ventana = Ventana.ACTIVA,
                  abridor = Ventana.ACTIVA ? abrir_ventana : Arranque.abrir)
@@ -134,6 +136,17 @@ function paneles_abiertos()
         pid = get(q, "pid", 0)
         abiertos[String(q["libro"])] = (puerto = p, pid = pid isa Integer ? Int(pid) : 0)
     end
+    # (uno de los que ha arrancado el Scriptorium que ya respondió y sigue en marcha, pero ahora no contesta, está OCUPADO
+    #  —compilando, en una tarea larga—: sigue abierto, no «arrancando»)
+    lock(CERROJO) do
+        for (id, a) in ARRANCADOS
+            if haskey(abiertos, id)
+                abiertos[id].puerto == a.puerto && (a.visto[] = true)
+            elseif a.visto[] && process_running(a.proceso)
+                abiertos[id] = (puerto = a.puerto, pid = Int(getpid(a.proceso)))
+            end
+        end
+    end
     return abiertos
 end
 
@@ -174,7 +187,7 @@ end
 matar(pid) = Sys.iswindows() ? run(Cmd(`taskkill /PID $pid /T /F`; ignorestatus = true), devnull, devnull, devnull) :
                                run(Cmd(`kill $pid`; ignorestatus = true))
 
-"Los paneles que ha arrancado la biblioteca: id → (proceso, salida, desde)."
+"Los paneles que ha arrancado la biblioteca: id → (proceso, salida, desde, puerto, visto: si ya ha respondido)."
 const ARRANCADOS = Dict{String, Any}()
 const CERROJO = ReentrantLock()
 
@@ -187,6 +200,11 @@ function abrir_panel(id)
         a !== nothing && process_running(a.proceso) && return Dict("arrancando" => true)
         panel = joinpath(ruta, "herramientas", "panel", "panel.jl")
         isfile(panel) || error(ta("ese códice no tiene panel (herramientas/panel/panel.jl)"))
+        # (su puerto se lo da el Scriptorium: dos que arrancaran a la vez y lo buscaran ellos elegían el mismo)
+        dados = [a.puerto for a in values(ARRANCADOS) if process_running(a.proceso)]
+        libres = filter(p -> !(p in dados) && puerto_libre(p), collect(PUERTOS_PANEL))
+        isempty(libres) && error(ta("No queda ningún puerto libre para el panel: cierra alguno."))
+        puerto = first(libres)
         salida = IOBuffer()
         entorno = merge(Dict(ENV), Dict("CODICE_NO_NAVEGADOR" => "1", "BIBLIOTECA_URL" => "http://127.0.0.1:$PUERTO/"))
         # Antes que el panel, en el mismo proceso, el ENTORNO DE JULIA DEL LIBRO (su Project.toml: lo que usan sus bloques,
@@ -202,10 +220,10 @@ function abrir_panel(id)
             end
             include($(repr(panel)))
             """
-        proceso = run(pipeline(Cmd(`$JULIA --startup-file=no -e $codigo`; dir = ruta, env = entorno, ignorestatus = true);
+        proceso = run(pipeline(Cmd(`$JULIA --startup-file=no -e $codigo $puerto`; dir = ruta, env = entorno, ignorestatus = true);
                                stdout = salida, stderr = salida); wait = false)
-        ARRANCADOS[id] = (proceso = proceso, salida = salida, desde = time())
-        return Dict("arrancando" => true)
+        ARRANCADOS[id] = (proceso = proceso, salida = salida, desde = time(), puerto = puerto, visto = Ref(false))
+        return Dict("arrancando" => true, "nuevo" => true)
     end
 end
 
@@ -1236,10 +1254,11 @@ end
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, ta("Host no permitido"))
     ruta = String(first(split(req.target, '?')))
-    if ruta in ("/", "/index.html", "/esperando", "/conceptos", "/todos", "/comun")
+    if ruta in ("/", "/index.html", "/esperando", "/conceptos", "/todos", "/comun", "/ventana")
         # (/esperando: la página que se ve mientras arranca el panel de un códice, en vez de una pestaña en blanco)
         pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" :
-                 ruta == "/todos" ? "todos.html" : ruta == "/comun" ? "comun.html" : "biblioteca.html"
+                 ruta == "/todos" ? "todos.html" : ruta == "/comun" ? "comun.html" :
+                 ruta == "/ventana" ? "ventana.html" : "biblioteca.html"
         # (la clave, también en la barra: su selector de idioma la usa)
         html = replace(navegacion(read(joinpath(@__DIR__, pagina), String)), "__CLAVE__" => CLAVE,
                        "__VENTANA__" => string(Ventana.PUERTO[]), "__WINDOWS__" => string(Sys.iswindows()))
@@ -1318,7 +1337,9 @@ if YA !== nothing
     println(ta("El Scriptorium ya estaba abierto (en otra ventana, o arrancado sin ventana): lo abro en el navegador,"))
     println(ta("{url} . Para cerrarla, cierra la ventana donde se arrancó."; url = "http://127.0.0.1:$(PUERTOS[YA])/"))
     # (la página de arranque, si se abrió, se va a él; si no, se abre en el navegador)
-    Arranque.abierta() ? Arranque.ir_a("http://127.0.0.1:$(PUERTOS[YA])/") : abrir_navegador("http://127.0.0.1:$(PUERTOS[YA])/")
+    let url = "http://127.0.0.1:$(PUERTOS[YA])/" * PORTADA
+        Arranque.abierta() ? Arranque.ir_a(url) : abrir_navegador(url)
+    end
     isinteractive() || sleep(6)          # (que se pueda leer antes de que se cierre esta ventana)
     exit(0)
 end
@@ -1334,7 +1355,7 @@ Arranque.terminar()                  # (deja el puerto, en el que estaba la pág
 Ventana.ACTIVA && Ventana.escuchar(PUERTO)
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
 Ventana.ACTIVA && Ventana.vigilar(ocupado)      # (cerrada su ventana, termina: no hay otra que cerrar)
-PAGINA_ARRANQUE || abrir_navegador("http://127.0.0.1:$PUERTO/")   # (si no, la página de arranque se va a la portada)
+PAGINA_ARRANQUE || abrir_navegador("http://127.0.0.1:$PUERTO/" * PORTADA)   # (si no, la página de arranque se va a la portada)
 # (y, mientras el autor mira la portada, se prepara «Conceptos comunes»: su primera llamada compilaba en ella ~2 s)
 @async try conceptos_estado() catch end
 if !isinteractive()

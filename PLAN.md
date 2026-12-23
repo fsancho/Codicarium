@@ -1292,3 +1292,10 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       trabajo en marcha: sigue, y el icono vuelve a abrir su ventana. `scriptorium.bat` a secas, como siempre. Probado con
       un perfil y una carpeta personal aparte. El autor lo ha usado y va bien. Falta: Mac y Linux;
       un instalador, solo si otros autores se atascan (se habló de Inno Setup).
+- [x] (23-12-2026, lo pidió el autor: al abrir un panel se saltaba al navegador) La ventana del Scriptorium, con PESTAÑAS:
+      la suya, fija, y una por cada panel abierto (`biblioteca/ventana.html`; lo del panel, en `herramientas/panel/nav.js`).
+      Cambiar de una a otra no recarga; al cerrar una se elige si también el panel, y avisa si hay cambios sin guardar.
+      «Ver el códice» y las webs siguen en el navegador; con `scriptorium.bat` a secas, todo como antes. De paso: dos
+      paneles abiertos a la vez ya no eligen el mismo puerto (se lo da el Scriptorium), y uno ocupado más de 2 s ya no
+      sale como «arrancando». Probado en Chrome sin ventana. El autor lo ha usado y va bien;
+      contado en los tutoriales y los README.
