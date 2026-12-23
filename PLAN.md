@@ -1279,3 +1279,6 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       presentaciones y el mapa. Sin tocar: los signos ▶ ✎ ↺ que los TEXTOS de los códices usan al hablar de los botones
       (se entienden igual) y los ⏭ ⏮ de los avisos de capítulos. De paso: el bloque ejecutable de un ejercicio ya no
       dibuja otro recuadro dentro del suyo. Norma en CONVENCIONES §7.
+- [x] (23-12-2026) La cita del asistente («Sobre: …») enseñaba el código de las fórmulas (`$\bar{x} = …$`). Ahora las
+      dibuja, sin partir ninguna al recortar el trozo; en un bloque de código, `$x` se queda como está. Al modelo y a
+      «Copiar para un chat» les sigue llegando el TeX original.
