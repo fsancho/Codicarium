@@ -327,8 +327,11 @@
             var bs = [0].concat(cortes(limpio));
             for (var k = 0; k < bs.length; k++) {
                 var expr = limpio.slice(bs[k]).trim().replace(/;$/, '');
+                // (la palabra con que empieza, sin los comentarios de delante: «// …\nfunction f() {…}» es una
+                // declaración, aunque compile como expresión; tomada por expresión, f no quedaría declarada)
+                var palabra = expr.replace(/^(?:\/\/[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/|\s)+/, '');
                 // (import(…), el dinámico, sí es una expresión: una promesa con el módulo)
-                if (!expr || /^(let|const|var|function|class|if|for|while|do|switch|try|return|throw|import(?!\s*\()|export|break|continue)\b/.test(expr)) { continue; }
+                if (!palabra || /^(let|const|var|function|class|if|for|while|do|switch|try|return|throw|import(?!\s*\()|export|break|continue)\b/.test(palabra)) { continue; }
                 // (lo de antes conserva los blancos que preceden a la expresión: así sigue en su línea)
                 var antes = limpio.slice(0, bs[k]) + /^\s*/.exec(limpio.slice(bs[k]))[0];
                 if (esExpresion(expr) && compila(antes)) { return {antes: antes, expr: expr}; }
