@@ -61,7 +61,7 @@ descripcion = "un libro con librerías propias en Julia"
 lectores = ""
 
 [anotaciones]
-# anotaciones públicas y de grupo con Hypothesis (hypothes.is): "sí" ofrece a los lectores el botón «💬 Anotaciones»
+# anotaciones públicas y de grupo con Hypothesis (hypothes.is): "sí" ofrece a los lectores el botón «Anotaciones»
 hypothesis = "sí"
 
 [portal]
@@ -72,7 +72,7 @@ palabras = ["códices", "markdeep", "Julia", "libros interactivos", "mapas de co
 portada = "img/portada.jpg"
 
 [cita]
-# cómo se cita el códice (CITATION.cff, que escribe «Aplicar la configuración del códice», y «❝ Citar» al pie de las
+# cómo se cita el códice (CITATION.cff, que escribe «Aplicar la configuración del códice», y «Citar» al pie de las
 # páginas): los apellidos del autor (vacío = todo su nombre menos la primera palabra), su ORCID y el DOI del códice
 # (el de Zenodo que vale para todas sus versiones)
 apellidos = ""

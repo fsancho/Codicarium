@@ -1271,3 +1271,11 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       (`anclas.mjs` usaba siempre el puerto 9371) y un mapa perdía las anclas de capítulos enteros, sin error. Ahora
       `anclas.mjs`, `paginas.mjs`, `tikz.mjs` y `pintar.mjs` piden un puerto libre, como ya hacían `edicion/navegador.mjs`
       y `piezas/comprobar.mjs`. Probado con tres mapas, dos revisiones de páginas y una portada a la vez, y dos TikZ.
+- [x] (23-12-2026, lo pidió el autor) Las herramientas del lector rompían con el estilo sobrio de los códices (emojis de
+      colores, píldoras, fondos crema, letra de sistema). Ahora: iconos de línea propios (`md/iconos.js`), papel blanco
+      con un filete del acento, la letra del texto y un solo juego de colores (`--lector-…`, en `md/newsmag2.css`), en la
+      barra (con el punto de «copia pendiente» en ocre apagado), sus ventanas, el glosario, los subrayados, el asistente,
+      «Índice», los botones del código, los ejercicios, la autoevaluación, las piezas, la ayuda, la cita, las
+      presentaciones y el mapa. Sin tocar: los signos ▶ ✎ ↺ que los TEXTOS de los códices usan al hablar de los botones
+      (se entienden igual) y los ⏭ ⏮ de los avisos de capítulos. De paso: el bloque ejecutable de un ejercicio ya no
+      dibuja otro recuadro dentro del suyo. Norma en CONVENCIONES §7.

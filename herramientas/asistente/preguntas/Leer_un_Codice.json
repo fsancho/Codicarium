@@ -127,7 +127,7 @@
   },
   "las_referencias": {
    "fecha": "2026-12-18 23:14",
-   "huella": "308970999990",
+   "huella": "3070ec9963aa",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -167,18 +167,18 @@
      "correcta": 4,
      "enunciado": "Un lector quiere tener el códice entero en su lector de libros electrónicos, para leerlo sin conexión. ¿Qué usa?",
      "errores": [
-      "«❝ Cómo citar» da una cita lista para copiar, no el texto del códice.",
+      "«Cómo citar» da una cita lista para copiar, no el texto del códice.",
       "Los enlaces al DOI llevan a las obras que el códice cita, no al propio códice.",
-      "«🖨 Imprimir» imprime un capítulo o lo guarda en PDF, no el códice entero en EPUB.",
+      "«Imprimir» imprime un capítulo o lo guarda en PDF, no el códice entero en EPUB.",
       ""
      ],
      "explicacion": "Si el códice lo ofrece, la portada tiene en «Recursos» el códice entero en PDF y en EPUB, para imprimirlo o leerlo en un lector de libros electrónicos, sin conexión.",
      "id": "6200eb7224",
      "nivel": "aplicar",
      "opciones": [
-      "«❝ Cómo citar», que da el códice en BibTeX para importarlo.",
+      "«Cómo citar», que da el códice en BibTeX para importarlo.",
       "El enlace al DOI de las referencias del códice, que lleva a su versión abierta.",
-      "«🖨 Imprimir», al pie de cada capítulo, que guarda cada capítulo como EPUB.",
+      "«Imprimir», al pie de cada capítulo, que guarda cada capítulo como EPUB.",
       "El EPUB de «Recursos», en la portada, si el códice lo ofrece."
      ],
      "revisado": true,
@@ -252,7 +252,7 @@
   },
   "el_mapa_de_conceptos/el_glosario_emergente": {
    "fecha": "2026-12-18 23:14",
-   "huella": "0ca5b0445621",
+   "huella": "3e20fdccdad1",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 3,
@@ -297,11 +297,11 @@
       "Ocultarlo no se limita a una página: quita los subrayados de todas.",
       "Ocultar el glosario quita los propios subrayados, no solo el globo."
      ],
-     "explicacion": "«Ocultar el glosario» quita los subrayados de todas las páginas para ese lector, que los recupera en «📝 Mis notas». Quitar el glosario de todo el códice, para todos, lo decide el autor, en la configuración del códice.",
+     "explicacion": "«Ocultar el glosario» quita los subrayados de todas las páginas para ese lector, que los recupera en «Mis notas». Quitar el glosario de todo el códice, para todos, lo decide el autor, en la configuración del códice.",
      "id": "3afe0f0764",
      "nivel": "analizar",
      "opciones": [
-      "Los subrayados desaparecen de todas las páginas, para ese lector, hasta que los recupere en «📝 Mis notas».",
+      "Los subrayados desaparecen de todas las páginas, para ese lector, hasta que los recupere en «Mis notas».",
       "Los subrayados desaparecen para todos los lectores del códice.",
       "Los subrayados desaparecen solo de esa página, hasta que se recarga.",
       "Los subrayados siguen, pero al pasar por ellos ya no se abre el globo."
@@ -314,7 +314,7 @@
   },
   "itinerarios_y_cursos": {
    "fecha": "2026-12-18 23:14",
-   "huella": "c48ac3f17f5d",
+   "huella": "a34331533219",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -326,7 +326,7 @@
       "leer_un_codice.itinerario"
      ],
      "correcta": 2,
-     "enunciado": "Construyes un itinerario con un único objetivo G. G necesita directamente P, y P necesita Q (así que Q es un requisito indirecto de G). En «📖 Ver como curso», ¿cómo aparecen los tres?",
+     "enunciado": "Construyes un itinerario con un único objetivo G. G necesita directamente P, y P necesita Q (así que Q es un requisito indirecto de G). En «Ver como curso», ¿cómo aparecen los tres?",
      "errores": [
       "Solo los objetivos y sus requisitos directos van completos; los indirectos se resumen.",
       "",
@@ -359,14 +359,14 @@
       "Guardar no cambia el códice: el catálogo recoge los itinerarios preparados por el autor.",
       ""
      ],
-     "explicacion": "«🔗 Copiar enlace» comparte el itinerario. «💾 Guardar» lo guarda en «Mis itinerarios», pero solo en tu navegador, y no afecta al códice original.",
+     "explicacion": "«Copiar enlace» comparte el itinerario. «Guardar» lo guarda en «Mis itinerarios», pero solo en tu navegador, y no afecta al códice original.",
      "id": "a70168ca57",
      "nivel": "aplicar",
      "opciones": [
-      "«🕸 Ver como grafo» y le mandas los conceptos numerados.",
-      "«💾 Guardar», para que aparezca en sus «Mis itinerarios».",
-      "«💾 Guardar», para que se añada al catálogo del mapa.",
-      "«🔗 Copiar enlace» y le mandas el enlace."
+      "«Ver como grafo» y le mandas los conceptos numerados.",
+      "«Guardar», para que aparezca en sus «Mis itinerarios».",
+      "«Guardar», para que se añada al catálogo del mapa.",
+      "«Copiar enlace» y le mandas el enlace."
      ],
      "revisado": true,
      "tipo": "opcion"
@@ -376,7 +376,7 @@
   },
   "el_repaso": {
    "fecha": "2026-12-18 23:14",
-   "huella": "c4f5b6e79fc9",
+   "huella": "3a2d7dd7f675",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -438,7 +438,7 @@
   },
   "tu_avance": {
    "fecha": "2026-12-18 23:14",
-   "huella": "c7d008a5b34f",
+   "huella": "7218fff66229",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -500,7 +500,7 @@
   },
   "mis_notas": {
    "fecha": "2026-12-18 23:14",
-   "huella": "d3be7c6d3a31",
+   "huella": "709a56bf23d8",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -540,19 +540,19 @@
      "correcta": 3,
      "enunciado": "Quieres que un modelo de lenguaje, en tu chat habitual, te pregunte sobre los trozos que has guardado, con sus fórmulas. ¿Cuál es la forma más directa?",
      "errores": [
-      "«⬇ Mi avance» descarga lo que has leído y dominas, no tus notas.",
-      "«📥 Este capítulo» descarga el texto del capítulo para un chat, no las notas del lector.",
+      "«Mi avance» descarga lo que has leído y dominas, no tus notas.",
+      "«Este capítulo» descarga el texto del capítulo para un chat, no las notas del lector.",
       "",
-      "«🖍 Subrayar» solo subraya un trozo, sin abrir el recuadro del comentario; no manda nada a ninguna parte."
+      "«Subrayar» solo subraya un trozo, sin abrir el recuadro del comentario; no manda nada a ninguna parte."
      ],
-     "explicacion": "Desde «📝 Mis notas» las notas se descargan o se copian en Markdown, con las fórmulas en LaTeX, por ejemplo para llevarlas a un chat con un modelo de lenguaje y pedirle que te pregunte sobre ellas.",
+     "explicacion": "Desde «Mis notas» las notas se descargan o se copian en Markdown, con las fórmulas en LaTeX, por ejemplo para llevarlas a un chat con un modelo de lenguaje y pedirle que te pregunte sobre ellas.",
      "id": "316a9cf9ec",
      "nivel": "aplicar",
      "opciones": [
-      "Descargar «⬇ Mi avance», que lleva el texto de tus notas.",
-      "Descargar «📥 Este capítulo», que incluye tus notas.",
-      "Descargarlas o copiarlas desde «📝 Mis notas» en Markdown, con las fórmulas en LaTeX.",
-      "Usar «🖍 Subrayar» en cada trozo, que lo manda al chat."
+      "Descargar «Mi avance», que lleva el texto de tus notas.",
+      "Descargar «Este capítulo», que incluye tus notas.",
+      "Descargarlas o copiarlas desde «Mis notas» en Markdown, con las fórmulas en LaTeX.",
+      "Usar «Subrayar» en cada trozo, que lo manda al chat."
      ],
      "revisado": true,
      "tipo": "opcion"
@@ -562,7 +562,7 @@
   },
   "anotaciones_con_otros_lectores": {
    "fecha": "2026-12-18 23:15",
-   "huella": "dae9bd9f8f1c",
+   "huella": "90d08292eed2",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -585,10 +585,10 @@
      "id": "ca1dbcb70b",
      "nivel": "aplicar",
      "opciones": [
-      "«📝 A mis notas», que comparte la nota con el grupo del curso.",
-      "«🖍 Subrayar», que los demás lectores ven en la misma página.",
+      "«A mis notas», que comparte la nota con el grupo del curso.",
+      "«Subrayar», que los demás lectores ven en la misma página.",
       "«Pregunta sobre esto», que manda la pregunta al autor.",
-      "«💬 Anotaciones», en el grupo de su asignatura, con una cuenta de Hypothesis."
+      "«Anotaciones», en el grupo de su asignatura, con una cuenta de Hypothesis."
      ],
      "revisado": true,
      "tipo": "opcion"
@@ -600,7 +600,7 @@
       "leer_un_codice.anotaciones_hypothesis"
      ],
      "correcta": 3,
-     "enunciado": "El autor ha activado las anotaciones, y un lector recorre el códice sin pulsar nunca «💬 Anotaciones». ¿Qué carga la página de Hypothesis?",
+     "enunciado": "El autor ha activado las anotaciones, y un lector recorre el códice sin pulsar nunca «Anotaciones». ¿Qué carga la página de Hypothesis?",
      "errores": [
       "Leer no exige cuenta, pero no se carga nada antes de que el lector acepte.",
       "No se carga nada por adelantado, ni siquiera oculto.",
@@ -624,7 +624,7 @@
   },
   "mi_cuaderno": {
    "fecha": "2026-12-18 23:15",
-   "huella": "304b880f22f1",
+   "huella": "c77187d3d818",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -686,7 +686,7 @@
   },
   "el_asistente": {
    "fecha": "2026-12-18 23:15",
-   "huella": "658459d111ab",
+   "huella": "c9728e278711",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -706,13 +706,13 @@
       "Explicar un error es también algo que el asistente hace con un modelo.",
       "«Explícame esto» solo aparece con modelo."
      ],
-     "explicacion": "La búsqueda de «Pregunta al libro», «📋 Copiar para un chat» y las descargas «📥 Este capítulo» y «📥 El libro entero» no necesitan ni servidor ni modelo, así que funcionan también en la web publicada. Redactar respuestas, explicar una selección y explicar errores necesitan un modelo configurado por el lector.",
+     "explicacion": "La búsqueda de «Pregunta al libro», «Copiar para un chat» y las descargas «Este capítulo» y «El libro entero» no necesitan ni servidor ni modelo, así que funcionan también en la web publicada. Redactar respuestas, explicar una selección y explicar errores necesitan un modelo configurado por el lector.",
      "id": "6002b71401",
      "nivel": "aplicar",
      "opciones": [
-      "«📥 Este capítulo», que descarga el capítulo en Markdown para un chat.",
-      "«✍ Redactar una respuesta», que responde con fragmentos citados del libro.",
-      "«🛟 ¿Por qué falla?», bajo un error de un bloque de código.",
+      "«Este capítulo», que descarga el capítulo en Markdown para un chat.",
+      "«Redactar una respuesta», que responde con fragmentos citados del libro.",
+      "«¿Por qué falla?», bajo un error de un bloque de código.",
       "«Explícame esto», sobre un trozo seleccionado del texto."
      ],
      "revisado": true,
@@ -737,7 +737,7 @@
      "nivel": "aplicar",
      "opciones": [
       "Una cuenta de Hypothesis, con la que se manda la selección para que la expliquen.",
-      "Una copia del capítulo descargada con «📥 Este capítulo» y subida a la web.",
+      "Una copia del capítulo descargada con «Este capítulo» y subida a la web.",
       "Nada: el códice trae el modelo del autor, que puede usar cualquier lector.",
       "Un modelo con API, configurado con su dirección y su clave en el servidor del códice que arranca en su ordenador."
      ],
@@ -762,10 +762,10 @@
      "id": "2f379e822d",
      "nivel": "analizar",
      "opciones": [
-      "Pegar «📥 El libro entero» en una conversación normal, de una vez.",
-      "Descargar «📥 Este capítulo» de cada capítulo y pegarlos por turnos.",
-      "Subir «📥 El libro entero» a un proyecto o a NotebookLM.",
-      "Usar «📋 Copiar para un chat» en cada sección, una tras otra."
+      "Pegar «El libro entero» en una conversación normal, de una vez.",
+      "Descargar «Este capítulo» de cada capítulo y pegarlos por turnos.",
+      "Subir «El libro entero» a un proyecto o a NotebookLM.",
+      "Usar «Copiar para un chat» en cada sección, una tras otra."
      ],
      "revisado": true,
      "tipo": "opcion"

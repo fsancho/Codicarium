@@ -71,7 +71,7 @@ Salen **como se ven en la web**: la tarea «Preparar el PDF y el EPUB del códic
 
 Se piden en la página Configuración del panel, «PDF y EPUB del códice» (`edicion` en `[web]` de `libro.toml`: `["pdf", "epub"]`, uno de los dos o ninguno). Con eso, la portada del códice los ofrece en «Recursos», y la pieza «PDF y EPUB» del panel avisa cuando un capítulo es más reciente que ellos. No hace falta rehacerlos a mano: preparar la publicación los rehace cuando están desfasados. Necesitan Node y Chrome, como las anclas del mapa, y conexión: si faltan, se publica sin ellos y se avisa.
 
-Para **un capítulo suelto** no hace falta nada: al pie de cada capítulo, «🖨 Imprimir» lo imprime, o lo guarda en PDF, con el estilo de impresión de las páginas.
+Para **un capítulo suelto** no hace falta nada: al pie de cada capítulo, «Imprimir» lo imprime, o lo guarda en PDF, con el estilo de impresión de las páginas.
 
 ## En una biblioteca de códices
 
@@ -87,7 +87,7 @@ Después, la ficha se pone al día sola cada vez que el códice se publica. Cóm
 
 Un códice publicado se puede citar como cualquier libro, y el sistema lo pone fácil a quien lo lee y a los servicios que lo archivan:
 
-* **Al pie de cada página**, «❝ Cómo citar» da la cita del códice y, en un capítulo, la del capítulo, en texto y en BibTeX, listas para copiar.
+* **Al pie de cada página**, «Cómo citar» da la cita del códice y, en un capítulo, la del capítulo, en texto y en BibTeX, listas para copiar.
 * **`CITATION.cff`**, en la raíz del códice, la describe para las máquinas: título, autor, edición, web, licencias, palabras clave y DOI. GitHub la lee («Cite this repository», en la página del repositorio) y Zenodo también. Lo escribe la tarea «Aplicar la configuración del códice» desde `libro.toml`: no se edita a mano, y el panel avisa si no está al día.
 
 Los datos, en la página Configuración del panel, «Cómo se cita»: los **apellidos** del autor (si no, todo su nombre menos la primera palabra), su **ORCID** si lo tiene y el **DOI** del códice.

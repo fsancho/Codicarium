@@ -225,6 +225,9 @@ propagated to the codices.
 - **Saving a registry**: into `x.tmp` and then `reemplazar_fichero(tmp, x)` (`herramientas/comun/reemplazar.jl`).
   Exported by `Comun`, and it only uses Base: scripts that do not load `Comun` can include it too. NEVER
   `mv(tmp, x; force = true)`: on Windows, if another program has it open, `mv` DELETES the registry.
+- **The look of what the READER sees** (buttons, windows, bubbles): sober, like the text. Icons are line drawings, with
+  `libroIcono('cuaderno')` (`md/iconos.js`: if one is missing, it is drawn there), never emojis; colours, corners and
+  typeface come from the `--lector-…` variables of `md/newsmag2.css`, never fixed. A codex can redefine them in its sheet.
 - **Texts for the READER** (what the system puts in the pages): every visible text with `t("…")` (or
   `tn(n, "one", "several")`) of `md/idioma.js`, the key in Spanish and always LITERAL (data saved in Spanish, with a
   map of literals, never `t(variable)`); its translation, in `md/idiomas/<code>.js`. In the server,

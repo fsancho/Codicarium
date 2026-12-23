@@ -257,7 +257,7 @@
   },
   "cuando_algo_falla": {
    "fecha": "2026-12-18 23:16",
-   "huella": "f830f08501d6",
+   "huella": "18a4bcc28e50",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -319,7 +319,7 @@
   },
   "los_ejercicios_que_se_corrigen_solos": {
    "fecha": "2026-12-18 23:16",
-   "huella": "1ca1050380c7",
+   "huella": "6b4fc2a33d70",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,

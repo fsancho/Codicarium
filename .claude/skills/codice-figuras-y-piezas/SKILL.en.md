@@ -69,7 +69,7 @@ The system's widgets (all the parameters, in the header of `md/piezas/<widget>.j
   STEP BY STEP: `algorithm=bfs|dfs|dijkstra|prim|kruskal from=S to=T` (Prim and Kruskal, undirected; without weights,
   each edge weighs 1; neighbours, in name order).
 - `sort`: `data="5 2 8 1 9" algorithm=bubble|insertion|selection|merge|quick` (or `n=12`: shuffled numbers, with
-  «🔀 Other data»); up to 60.
+  «Other data»); up to 60.
 - `scene`: `t=0..2pi animate=t O="point(0, 0)" P="point(cos(t), sin(t), trace)" r="segment(O, P)"` — each object, a
   parameter with its construction, drawn in order: `point(x, y)` (then `P.x`, `P.y` in the formulas),
   `segment(A, B)`, `arrow`, `line`, `circle(C, r)`, `polygon(A, B, C…)`, `graph(formula of x)`,
@@ -122,7 +122,7 @@ author for the system: it is done in its repository, not here.
 
 ## 5. Embedded pages
 
-    <div class="incrustado" data-src="path.html" data-boton="▶ Open the simulator" data-sobre-imagen></div>
+    <div class="incrustado" data-src="path.html" data-boton="Open the simulator" data-sobre-imagen></div>
 
 On ONE line; it is not loaded until the button is pressed; with `data-sobre-imagen`, it takes the place of the image
 that follows it (which stays as a poster and when printing). Options: `md/incrustados.js`.

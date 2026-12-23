@@ -68,7 +68,7 @@ Las piezas del sistema (todos los parámetros, en la cabecera de `md/piezas/<pie
   PASO A PASO: `algoritmo=anchura|profundidad|dijkstra|prim|kruskal desde=S hasta=T` (Prim y Kruskal, sin dirección;
   sin pesos, cada arista pesa 1; los vecinos, por orden de nombre).
 - `ordenar`: `datos="5 2 8 1 9" algoritmo=burbuja|insercion|seleccion|mezcla|rapida` (o `n=12`: números
-  desordenados, con «🔀 Otros datos»); hasta 60.
+  desordenados, con «Otros datos»); hasta 60.
 - `escena`: `t=0..2pi animar=t O="punto(0, 0)" P="punto(cos(t), sin(t), rastro)" r="segmento(O, P)"` — cada objeto, un
   parámetro con su construcción, dibujados en orden: `punto(x, y)` (luego `P.x`, `P.y` en las fórmulas),
   `segmento(A, B)`, `flecha`, `recta`, `circulo(C, r)`, `poligono(A, B, C…)`, `grafica(fórmula de x)`,
@@ -119,7 +119,7 @@ aquí.
 
 ## 5. Páginas incrustadas
 
-    <div class="incrustado" data-src="ruta.html" data-boton="▶ Abrir el simulador" data-sobre-imagen></div>
+    <div class="incrustado" data-src="ruta.html" data-boton="Abrir el simulador" data-sobre-imagen></div>
 
 En UNA línea; no se carga hasta que se pulsa; con `data-sobre-imagen`, ocupa el sitio de la imagen que la sigue (que
 queda como cartel y al imprimir). Opciones: `md/incrustados.js`.

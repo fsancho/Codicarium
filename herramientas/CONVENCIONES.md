@@ -223,6 +223,9 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
 - **Guardar un registro**: en `x.tmp` y luego `reemplazar_fichero(tmp, x)` (`herramientas/comun/reemplazar.jl`).
   Exportado por `Comun`, y solo usa Base: lo pueden incluir también los scripts que no cargan `Comun`. NUNCA
   `mv(tmp, x; force = true)`: en Windows, si otro programa lo tiene abierto, `mv` BORRA el registro.
+- **El aspecto de lo que ve el LECTOR** (botones, ventanas, globos): sobrio, como el texto. Los iconos, de línea, con
+  `libroIcono('cuaderno')` (`md/iconos.js`: si falta uno, se dibuja allí), nunca emojis; los colores, las esquinas y la
+  letra, con las variables `--lector-…` de `md/newsmag2.css`, nunca fijos. Un códice las puede redefinir en su hoja.
 - **Textos para el LECTOR** (lo que el sistema pone en las páginas): cada texto visible con `t("…")` (o
   `tn(n, "uno", "varios")`) de `md/idioma.js`, la clave en español y siempre LITERAL (unos datos guardados en
   español, con un mapa de literales, nunca `t(variable)`); su traducción, en `md/idiomas/<código>.js`. En el servidor,

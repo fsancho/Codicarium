@@ -156,12 +156,12 @@ function lineas_esperadas(raiz)
     !isempty(acento) && isempty(suave) && (suave = "color-mix(in srgb, $acento 30%, white)")
     # ([web] url y [asistente]: la pregunta que el lector copia para un chat —md/asistente.js— se presenta como la que
     # manda el servidor del códice, y enlaza los fragmentos a la web publicada)
-    # ([anotaciones] hypothesis: el botón «💬 Anotaciones» de las páginas, md/anotaciones.js)
+    # ([anotaciones] hypothesis: el botón «Anotaciones» de las páginas, md/anotaciones.js)
     hypothesis = lowercase(d("anotaciones", "hypothesis")) in ("sí", "si", "true") ? "1" : ""
     opcionales = [k => v for (k, v) in ("acento" => acento, "acento_suave" => suave, "web" => d("web", "url"),
                                         "asistente" => d("asistente", "descripcion"), "lectores" => d("asistente", "lectores"),
                                         "hypothesis" => hypothesis,
-                                        # ([cita]: «❝ Citar» del pie, md/citar.js: el autor como «Apellidos, Nombre» y el DOI)
+                                        # ([cita]: «Citar» del pie, md/citar.js: el autor como «Apellidos, Nombre» y el DOI)
                                         "cita_autor" => (na = nombre_autor(autor, d("cita", "apellidos"));
                                                          isempty(na[2]) ? "" : join(filter(!isempty, [na[2], na[1]]), ", ")),
                                         "doi" => d("cita", "doi"), "edicion" => d("libro", "edicion"),

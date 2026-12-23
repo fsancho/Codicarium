@@ -720,9 +720,9 @@
    "nombre": "Repaso espaciado",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "«🔁 Repaso»: tarjetas con los conceptos del mapa (nombre delante; definición, requisitos y enlaces detrás) y las preguntas de autoevaluación publicadas de los capítulos que el lector elige, unas pocas nuevas cada día; cada una vuelve cada vez más tarde si se recuerda (2, 4, 8… días) y al día siguiente si no. Con un curso, solo sus capítulos; se guarda en el cuaderno del lector.",
+   "descripcion": "«Repaso»: tarjetas con los conceptos del mapa (nombre delante; definición, requisitos y enlaces detrás) y las preguntas de autoevaluación publicadas de los capítulos que el lector elige, unas pocas nuevas cada día; cada una vuelve cada vez más tarde si se recuerda (2, 4, 8… días) y al día siguiente si no. Con un curso, solo sus capítulos; se guarda en el cuaderno del lector.",
    "alias": [
-    "🔁 Repaso",
+    "Repaso",
     "tarjetas de repaso"
    ],
    "codigo": [],
@@ -781,13 +781,13 @@
    "nombre": "Mis notas",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "El bloc de notas del lector: al seleccionar un trozo del texto, «📝 A mis notas» lo guarda con sus fórmulas, su capítulo y su sección y un comentario propio, y lo deja subrayado (o «🖍 Subrayar», sin comentario); los subrayados se anclan por su texto y su contexto, así que siguen en su sitio aunque el autor cambie la página, y los que ya no se encuentran se conservan en «📝 Mis notas», que las reúne por capítulo y sección y las descarga o copia en Markdown.",
+   "descripcion": "El bloc de notas del lector: al seleccionar un trozo del texto, «A mis notas» lo guarda con sus fórmulas, su capítulo y su sección y un comentario propio, y lo deja subrayado (o «Subrayar», sin comentario); los subrayados se anclan por su texto y su contexto, así que siguen en su sitio aunque el autor cambie la página, y los que ya no se encuentran se conservan en «Mis notas», que las reúne por capítulo y sección y las descarga o copia en Markdown.",
    "alias": [
-    "📝 A mis notas",
+    "A mis notas",
     "bloc de notas del lector",
     "notas del lector",
     "subrayados",
-    "🖍 Subrayar"
+    "Subrayar"
    ],
    "codigo": [],
    "definido_en": {
@@ -803,10 +803,10 @@
    "nombre": "Anotaciones con Hypothesis",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "Anotaciones públicas o de un grupo (el de una asignatura) sobre el texto, con Hypothesis, un servicio externo, abierto y gratuito que sigue el estándar del W3C: el autor las activa en libro.toml y el grupo de cada curso en su página; el botón «💬 Anotaciones» no carga nada de fuera hasta que el lector lo acepta, y son distintas de sus notas, que no salen de su ordenador.",
+   "descripcion": "Anotaciones públicas o de un grupo (el de una asignatura) sobre el texto, con Hypothesis, un servicio externo, abierto y gratuito que sigue el estándar del W3C: el autor las activa en libro.toml y el grupo de cada curso en su página; el botón «Anotaciones» no carga nada de fuera hasta que el lector lo acepta, y son distintas de sus notas, que no salen de su ordenador.",
    "alias": [
     "Hypothesis",
-    "💬 Anotaciones",
+    "Anotaciones",
     "anotaciones públicas",
     "anotaciones de grupo"
    ],
@@ -832,7 +832,6 @@
    "unidad": "leer_un_codice",
    "descripcion": "Lo que el lector hace en un códice (lo acertado en la autoevaluación, sus notas) guardado en su navegador, aparte para cada códice, con sus copias para no perderlo al limpiar el navegador: un fichero de su ordenador que se guarda solo (Chrome, Edge) o descargado, y la copia que deja el servidor del códice y recupera sola; nada sale de su ordenador.",
    "alias": [
-    "📓 Mi cuaderno",
     "copia de lo del lector"
    ],
    "codigo": [],
@@ -884,7 +883,7 @@
    "nombre": "Asistente «Pregunta al libro»",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "Búsqueda en todas las páginas (Ctrl+K) que encuentra en el códice conceptos, secciones, funciones y ejercicios que responden a una pregunta, con su enlace, y un itinerario si pide un camino; funciona sin servidor ni modelo, y «📋 Copiar para un chat» lleva la pregunta con sus fragmentos a otro chat.",
+   "descripcion": "Búsqueda en todas las páginas (Ctrl+K) que encuentra en el códice conceptos, secciones, funciones y ejercicios que responden a una pregunta, con su enlace, y un itinerario si pide un camino; funciona sin servidor ni modelo, y «Copiar para un chat» lleva la pregunta con sus fragmentos a otro chat.",
    "alias": [
     "Pregunta al libro",
     "Copiar para un chat"
@@ -1634,13 +1633,11 @@
   },
   {
    "id": "ejecutar_el_codigo.por_que_falla",
-   "nombre": "🛟 ¿Por qué falla?",
+   "nombre": "¿Por qué falla?",
    "tipo": "herramienta",
    "unidad": "ejecutar_el_codigo",
    "descripcion": "Botón que aparece bajo un error de Julia si hay un modelo configurado: manda al modelo el código, el error y la ayuda de las funciones del códice que usa, y su explicación sale debajo.",
-   "alias": [
-    "¿Por qué falla?"
-   ],
+   "alias": [],
    "codigo": [],
    "definido_en": {
     "unidad": "ejecutar_el_codigo",
@@ -7601,7 +7598,7 @@
    "nombre": "Citar el códice",
    "tipo": "tecnica",
    "unidad": "publicar",
-   "descripcion": "Cada página ofrece al pie «❝ Cómo citar», con la cita del códice (y la del capítulo) en texto y en BibTeX; CITATION.cff, escrito desde libro.toml, la describe para GitHub y Zenodo, que da al códice un DOI que vale para todas sus versiones.",
+   "descripcion": "Cada página ofrece al pie «Cómo citar», con la cita del códice (y la del capítulo) en texto y en BibTeX; CITATION.cff, escrito desde libro.toml, la describe para GitHub y Zenodo, que da al códice un DOI que vale para todas sus versiones.",
    "alias": [
     "CITATION.cff",
     "DOI del códice"

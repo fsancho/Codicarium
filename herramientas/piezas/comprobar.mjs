@@ -165,7 +165,7 @@ for (const [k, p] of pruebas.entries()) {
         await evaluar(`document.querySelector('.pieza .pieza-animar').click()`);
         await espera(800);
         const durante = (await evaluar(MIRAR)).huella;
-        await evaluar(`(() => { const b = document.querySelector('.pieza .pieza-animar'); if (b.textContent === '⏸') b.click();
+        await evaluar(`(() => { const b = document.querySelector('.pieza .pieza-animar'); if (b.classList.contains('andando')) b.click();
           const e = b.parentElement.querySelector('input'); e.value = e.dataset.antes || e.value; e.dispatchEvent(new Event('input')); })()`);
         r.animacion = { cambia: durante !== antesAnim };
       }

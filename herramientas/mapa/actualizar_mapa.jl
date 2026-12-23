@@ -41,7 +41,7 @@ const VACIAS = Set(split("el la los las lo un una unos unas este esta estos esta
 """
 Los términos con que un concepto aparece en el texto, para el GLOSARIO EMERGENTE de las páginas (md/glosario.js): su
 nombre y sus alias (los de una sola palabra con contenido, solo si son siglas), sin un paréntesis final («Inteligencia Artificial (definición del libro)»), sin símbolos delante
-(«📓 Mi cuaderno») y sin los que no se pueden buscar tal cual en el texto (con fórmulas, entre comillas, de menos de 3
+(«Mi cuaderno») y sin los que no se pueden buscar tal cual en el texto (con fórmulas, entre comillas, de menos de 3
 letras o de más de 6 palabras).
 """
 function terminos_glosario(c)

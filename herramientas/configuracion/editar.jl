@@ -77,7 +77,7 @@ const ESQUEMA = [
         ("descripcion", "texto", ta_luego("Cómo se presenta el códice"), ta_luego("«Eres el asistente del libro «<título>», <esto>.»"), nothing),
         ("lectores", "texto", ta_luego("Sobre sus lectores"), ta_luego("Se añade a las instrucciones de «¿Por qué falla?»."), nothing)]),
     ("anotaciones", ta_luego("Anotaciones públicas"), [
-        ("hypothesis", "texto", ta_luego("Anotaciones con Hypothesis"), ta_luego("«sí» para ofrecer a los lectores anotaciones públicas y de grupo con Hypothesis (hypothes.is, un servicio externo, abierto y gratuito): un botón «💬 Anotaciones» en la barra, que no carga nada de fuera hasta que el lector lo acepta. El grupo de cada curso, en su página de «Cursos». Vacío o «no» = sin ellas. Después, «Aplicar la configuración del códice»."), raw"^(sí|si|no|true|false)?$")]),
+        ("hypothesis", "texto", ta_luego("Anotaciones con Hypothesis"), ta_luego("«sí» para ofrecer a los lectores anotaciones públicas y de grupo con Hypothesis (hypothes.is, un servicio externo, abierto y gratuito): un botón «Anotaciones» en la barra, que no carga nada de fuera hasta que el lector lo acepta. El grupo de cada curso, en su página de «Cursos». Vacío o «no» = sin ellas. Después, «Aplicar la configuración del códice»."), raw"^(sí|si|no|true|false)?$")]),
 ]
 
 "Un error para la página (sin traza)."

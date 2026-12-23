@@ -390,7 +390,7 @@
    "Temas/Leer_un_Codice/index.html"
   ],
   "contexto": [
-   "* bajo un error de un bloque de código, el asistente mostrará **🛟 ¿Por qué falla?** (en [Ejecutar el código](../Ejecutar_el_Codigo/index.html)). ![Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su nú"
+   "* bajo un error de un bloque de código, el asistente mostrará **¿Por qué falla?** (en [Ejecutar el código](../Ejecutar_el_Codigo/index.html)). ![Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su nú"
   ],
   "alt": "Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su número los fragmentos del libro en que se apoya (abajo, en «Fuentes», con su enlace) y pone aparte lo que no sale de él; al final, quién la ha redactado y cuánto ha tardado, y los botones para seguir.",
   "existe": true
@@ -426,7 +426,7 @@
    "Temas/Leer_un_Codice/index.html"
   ],
   "contexto": [
-   "* **🔗 Copiar enlace** lo comparte, y **💾 Guardar** lo guarda en «Mis itinerarios» (solo en tu navegador, no afecta al códice original). ![Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.](img/mapa_itinerario."
+   "* **Copiar enlace** lo comparte, y **Guardar** lo guarda en «Mis itinerarios» (solo en tu navegador, no afecta al códice original). ![Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.](img/mapa_itinerario."
   ],
   "alt": "Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.",
   "existe": true
