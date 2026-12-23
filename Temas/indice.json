@@ -102,6 +102,7 @@
   },
   {
    "titulo": "Apéndices",
+   "banda": true,
    "capitulos": [
     {
      "carpeta": "Muestrario",

@@ -1266,4 +1266,4 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       Ahora vale siempre, y si todas son franjas no se escriben las columnas. Probado con las cuatro combinaciones en
       una copia de ese códice; la portada de los demás no cambia.
       Y, sin marcar nada (lo pidió el autor), la rejilla de las partes se ajusta a cuántas hay (`md/index.css`): una
-      sola, a todo el ancho con sus tarjetas en filas; dos, dos columnas; de tres en adelante, de tres en tres.
+      sola, a todo el ancho con sus tarjetas en filas; dos, dos columnas; cuatro, dos y dos; las demás, de tres en tres.
