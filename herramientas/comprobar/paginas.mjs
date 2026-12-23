@@ -17,6 +17,7 @@
 //   - ERRORES de la consola y excepciones de JavaScript (sin los intentos de servidor.js de encontrar el servidor).
 // Sale con 1 si hay algún aviso, 0 si no, 2 si no puede comprobar (sin Chrome).
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { existsSync, rmSync } from 'node:fs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
@@ -31,8 +32,8 @@ const candidatos = [process.env.CHROME,
 const navegador = candidatos.find(c => c && existsSync(c));
 if (!navegador) { console.error('No encuentro Chrome: indica su ruta en la variable CHROME'); process.exit(2); }
 
-// (un puerto y un perfil propios en cada ejecución: si una anterior dejó su Chrome abierto, no se mezclan)
-const PUERTO = 9400 + (process.pid % 300);
+// (un puerto libre y un perfil propio en cada ejecución: si una anterior dejó su Chrome abierto, no se mezclan)
+const PUERTO = await new Promise(r => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 const perfil = join(process.env.TEMP || process.env.TMPDIR || '/tmp', 'libro-paginas-' + process.pid);
 const chrome = spawn(navegador, ['--headless=new', `--remote-debugging-port=${PUERTO}`, '--allow-file-access-from-files',
   '--window-size=1400,1000', '--user-data-dir=' + perfil, 'about:blank']);

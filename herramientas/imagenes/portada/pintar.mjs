@@ -8,6 +8,7 @@
 // (las letras son de Google Fonts, licencia OFL). Después: registrarla en img/creditos.json (propia, con estos
 // parámetros en su nota) y ponerla en «Ficha en el portal» de la Configuración.
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -16,10 +17,12 @@ const [, , HTML, PNG, PARAMS, ANCHO] = process.argv;
 const ESCALA = ANCHO ? Number(ANCHO) / 900 : 1, JPEG = /\.jpe?g$/i.test(PNG);
 const CHROME = process.env.CHROME || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' :
   process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
+// (un puerto libre, nunca uno fijo: dos a la vez, p. ej. en los paneles de dos códices, hablarían con el mismo Chrome)
+const PUERTO = await new Promise(r => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 const chrome = spawn(CHROME,
-  ['--headless=new', '--remote-debugging-port=9347', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'portada-'))}`, '--window-size=900,1200', 'about:blank'], { stdio: 'ignore' });
+  ['--headless=new', `--remote-debugging-port=${PUERTO}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'portada-'))}`, '--window-size=900,1200', 'about:blank'], { stdio: 'ignore' });
 const espera = ms => new Promise(r => setTimeout(r, ms));
-let p; for (let i = 0; i < 60; i++) { try { p = await (await fetch('http://127.0.0.1:9347/json')).json(); break; } catch { await espera(250); } }
+let p; for (let i = 0; i < 60; i++) { try { p = await (await fetch(`http://127.0.0.1:${PUERTO}/json`)).json(); break; } catch { await espera(250); } }
 const ws = new WebSocket(p.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let n = 0; const pend = {};
 const cmd = (method, params = {}) => new Promise(r => { const id = ++n; pend[id] = r; ws.send(JSON.stringify({ id, method, params })); });

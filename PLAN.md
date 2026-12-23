@@ -1267,3 +1267,7 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       una copia de ese códice; la portada de los demás no cambia.
       Y, sin marcar nada (lo pidió el autor), la rejilla de las partes se ajusta a cuántas hay (`md/index.css`): una
       sola, a todo el ancho con sus tarjetas en filas; dos, dos columnas; cuatro, dos y dos; las demás, de tres en tres.
+- [x] (23-12-2026) «Actualizar el mapa» en dos códices a la vez: el segundo hablaba con el Chrome del primero
+      (`anclas.mjs` usaba siempre el puerto 9371) y un mapa perdía las anclas de capítulos enteros, sin error. Ahora
+      `anclas.mjs`, `paginas.mjs`, `tikz.mjs` y `pintar.mjs` piden un puerto libre, como ya hacían `edicion/navegador.mjs`
+      y `piezas/comprobar.mjs`. Probado con tres mapas, dos revisiones de páginas y una portada a la vez, y dos TikZ.

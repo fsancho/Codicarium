@@ -5,6 +5,7 @@
 // Uso: node anclas.mjs <carpeta de las páginas> <salida.json> <página> [<página> ...]
 // Salida: { "<página>": [ {nivel, texto, ancla}, ... ], ... }
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { writeFileSync, existsSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
@@ -20,7 +21,8 @@ const candidatos = [process.env.CHROME,
 const navegador = candidatos.find(c => c && existsSync(c));
 if (!navegador) { console.error('No encuentro Chrome: indica su ruta en la variable CHROME'); process.exit(2); }
 
-const PUERTO = 9371;
+// (un puerto libre, nunca uno fijo: dos a la vez, p. ej. en los paneles de dos códices, hablarían con el mismo Chrome)
+const PUERTO = await new Promise(r => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 // (un perfil propio en cada ejecución: si una anterior dejó su Chrome abierto con el mismo perfil, el nuevo se le uniría y
 // no abriría el puerto de depuración)
 const perfil = join(process.env.TEMP || process.env.TMPDIR || '/tmp', 'libro-anclas-' + process.pid);

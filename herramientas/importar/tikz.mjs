@@ -9,6 +9,7 @@
 // Por cada dibujo escribe una línea, «✓ salida» o «✗ salida», al acabarlo. Necesita Node 22+, Chrome e internet. Los
 // que fallan (TikZJax no tiene pgfplots ni todas las bibliotecas) no escriben nada: latex.jl lo avisa y deja su código.
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -22,7 +23,8 @@ const PARALELO = Math.max(1, Math.min(opcion('--paralelo', 4), trabajos.length |
 const LIMITE = opcion('--limite', 150) * 1000;
 const CHROME = process.env.CHROME || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' :
   process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
-const PUERTO = 9361 + Math.floor(Math.random() * 200);
+// (un puerto libre, nunca uno fijo: dos a la vez, p. ej. en los paneles de dos códices, hablarían con el mismo Chrome)
+const PUERTO = await new Promise(r => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 const tmp = mkdtempSync(join(tmpdir(), 'tikz-'));
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PUERTO}`, `--user-data-dir=${join(tmp, 'perfil')}`, 'about:blank'], { stdio: 'ignore' });
 const espera = ms => new Promise(r => setTimeout(r, ms));
