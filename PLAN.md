@@ -1309,3 +1309,6 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       la primera revisión del estado, de 15 a 8 s (`JSON.parse` de un `SubString`, 3,6 s de compilar; los huecos de los
       textos, `Idioma._rellenar`; `Comun.json_llano`). Descartado: `--compile=min` en todo el proceso (el estado tarda
       minutos). Lo que queda es compilar cientos de cosas pequeñas: solo lo quitaría un paquete precompilado por códice.
+- [x] (23-12-2026, lo pidió el autor) La consola del panel, PLEGADA de entrada (es técnica y quitaba sitio): solo una línea
+      con la tarea y cómo va, y «Ver la salida». Se recuerda si se deja abierta (una cookie: vale para todos los paneles)
+      y se abre sola si una tarea falla. En un solo sitio para las nueve páginas: `ponerConsola`, en `panel/nav.js`.

@@ -137,10 +137,68 @@
   cabecera.append(nav);
   ponerIconoTitulo(cabecera);
   ponerTrabajando();
+  // (la consola va al final de la página, que aún se está leyendo)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ponerConsola); else ponerConsola();
   ponerControlLibro(nav);
   ponerGlobo(nav);
   traducirTitulo();
   ponerTituloLibro(cabecera);
+
+  /* LA CONSOLA, PLEGADA: la salida de las tareas (#consola, en las páginas que lanzan alguna) es técnica y a la mayoría de
+     los autores solo le quita sitio. De entrada se ve solo su barra: qué tarea hay y cómo va. Se despliega con su botón
+     (o pulsando la barra), y se recuerda, en una cookie: vale para los paneles de todos los códices, que están en puertos
+     distintos y no comparten localStorage. Si una tarea FALLA se abre sola (los avisos dicen «mira la consola»), sin
+     cambiar lo que el autor prefiere: con la tarea siguiente se vuelve a plegar. */
+  function ponerConsola() {
+    const caja = document.getElementById('consola'), titulo = document.getElementById('consola-titulo'), pre = document.getElementById('salida');
+    const barra = caja && caja.querySelector('.barra, .barra-c');
+    if (!barra || !titulo || !pre) return;
+    const est = document.createElement('style');
+    est.textContent = `
+      #consola .plegar { margin-left: auto; font: inherit; background: none; border: 0; color: inherit; cursor: pointer; padding: .15em .5em; white-space: nowrap; }
+      #consola .plegar:hover { background: none; text-decoration: underline; }
+      #consola .barra, #consola .barra-c { cursor: pointer; }
+      #consola.plegada { height: auto; background: #eef2f7; color: #44546a; box-shadow: none; border-top: 1px solid #d5dde8; }
+      #consola.plegada .barra, #consola.plegada .barra-c { background: none; padding-top: .15em; padding-bottom: .15em; }
+      #consola.plegada #consola-titulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #consola.plegada pre, #consola.plegada #agrandar, #consola.plegada #detener:disabled { display: none; }
+      @media screen {
+        body.consola-plegada { padding-bottom: 3.5em !important; }
+        body.consola-plegada > main { padding-bottom: 1em !important; }
+        body.consola-plegada #guia { bottom: 3em; }
+      }`;
+    document.head.append(est);
+    const boton = document.createElement('button');
+    boton.type = 'button'; boton.className = 'plegar';
+    boton.setAttribute('aria-controls', 'salida');
+    const cerrar = document.getElementById('cerrar-consola');
+    if (cerrar) cerrar.before(boton); else barra.append(boton);
+    let prefiere = /(?:^|; )panel_consola=1/.test(document.cookie), sola = false, abierta;
+    function poner(abrir) {
+      abierta = abrir;
+      caja.classList.toggle('plegada', !abrir);
+      document.body.classList.toggle('consola-plegada', !abrir);
+      boton.textContent = abrir ? t('▾ Ocultar la salida') : t('▴ Ver la salida');
+      boton.setAttribute('aria-expanded', abrir);
+      if (abrir) pre.scrollTop = pre.scrollHeight;
+    }
+    barra.addEventListener('click', e => {
+      if (e.target.closest('button') && !e.target.closest('.plegar')) return;       // (Detener, agrandar…)
+      sola = false; prefiere = !abierta;
+      document.cookie = 'panel_consola=' + (prefiere ? 1 : 0) + '; path=/; max-age=31536000; samesite=lax';
+      poner(prefiere);
+    });
+    // (una tarea que ya había fallado al abrir la página no la despliega: solo las que fallan con el autor delante)
+    let antes = titulo.textContent;
+    new MutationObserver(() => {
+      const ahora = titulo.textContent;
+      if (ahora === antes) return;
+      antes = ahora;
+      if (/^✗/.test(ahora) && !abierta && navigator.userActivation?.hasBeenActive !== false) { sola = true; poner(true); }
+      else if (/^⏳/.test(ahora) && sola) { sola = false; poner(prefiere); }
+    }).observe(titulo, {childList: true, characterData: true, subtree: true});
+    poner(prefiere);
+  }
 
   /* «TRABAJANDO…»: si una petición al panel (/api/…) tarda, una línea que se mueve arriba del todo y un aviso con QUÉ
      está pidiendo la página y cuánto lleva, para que no parezca congelada (la primera vez que se usa cada parte del

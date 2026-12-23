@@ -954,6 +954,8 @@
 "Comprobar de nuevo": "Check again",
 "Consola: aquí aparece la salida de las tareas": "Console: the output of the tasks appears here",
 "■ Detener": "■ Stop",
+"▴ Ver la salida": "▴ Show the output",
+"▾ Ocultar la salida": "▾ Hide the output",
 "Vuelve a ejecutar el código de las preguntas numéricas y de código editadas (tarea del panel)": "Runs again the code of the edited numeric and code questions (panel task)",
 "Secciones cuyo texto cambió después de generar sus preguntas": "Sections whose text changed after their questions were generated",
 "{n} desfasadas": {"one": "{n} out of date", "other": "{n} out of date"},
