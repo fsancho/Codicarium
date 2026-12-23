@@ -2,7 +2,8 @@
 editor.jl — EL EDITOR DE CAPÍTULOS del panel (página «Escribir»; PLAN.md §3, fase 2): leer y guardar el texto de un
 capítulo, comprobarlo y lo que necesitan los botones de insertar (sus etiquetas y las referencias del libro).
 
-Un capítulo es Temas/<carpeta>/index.html: una CABECERA técnica (hasta la línea con <plaintext>: el charset, la carpeta
+Un capítulo es Temas/<carpeta>/index.html (y se editan igual las OTRAS páginas del códice —la portada, las de «Recursos»,
+las de los cursos—, nombradas por su ruta: herramientas/comun/paginas.jl): una CABECERA técnica (hasta la línea con <plaintext>: el charset, la carpeta
 de las librerías, tema.js) y, después, el texto en markdeep. El editor solo enseña el texto; al guardar, se le vuelve a
 poner la cabecera tal cual estaba, con el fin de línea del fichero.
 
@@ -32,12 +33,16 @@ end
 Base.showerror(io::IO, e::ErrorEditor) = print(io, e.mensaje)
 
 # ── El capítulo ───────────────────────────────────────────────────────────────────────────────────────────────────────
-"La página de un capítulo (la carpeta, un nombre simple: nada de rutas)."
+"""
+La página de un capítulo (la carpeta, un nombre simple) o de OTRA página del códice (su ruta desde la raíz: la portada,
+las de «Recursos»…; `ruta_pagina` de Comun, que no deja salir del códice ni tocar el sistema).
+"""
 function pagina(raiz, carpeta)
-    occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$", carpeta) && !occursin("..", carpeta) ||
+    rel = try ruta_pagina(raiz, carpeta) catch
         throw(ErrorEditor(ta("nombre de capítulo no válido: {carpeta}"; carpeta = carpeta)))
-    p = joinpath(raiz, "Temas", carpeta, "index.html")
-    isfile(p) || throw(ErrorEditor(ta("no existe el capítulo {carpeta} ({ruta})"; carpeta = carpeta, ruta = "Temas/$carpeta/index.html")))
+    end
+    p = joinpath(raiz, split(rel, '/')...)
+    isfile(p) || throw(ErrorEditor(ta("no existe el capítulo {carpeta} ({ruta})"; carpeta = carpeta, ruta = rel)))
     return p
 end
 
@@ -51,12 +56,13 @@ function partir(contenido)
     return contenido[1:corte], contenido[nextind(contenido, corte):end]
 end
 
-"El texto de un capítulo para el editor: {carpeta, texto, huella, cabecera} (la cabecera, solo para verla)."
+"El texto de un capítulo para el editor: {carpeta, ruta (la de la página), texto, huella, cabecera} (la cabecera, solo para verla)."
 function leer(raiz, carpeta)
     p = pagina(raiz, carpeta)
     contenido, _ = leer_texto(p)
     cabecera, texto = partir(contenido)
-    return objeto("carpeta" => carpeta, "texto" => texto, "huella" => huella_fichero(p), "cabecera" => rstrip(cabecera))
+    return objeto("carpeta" => carpeta, "ruta" => ruta_pagina(raiz, carpeta), "texto" => texto, "huella" => huella_fichero(p),
+                  "cabecera" => rstrip(cabecera))
 end
 
 "La página entera con este texto (la cabecera del fichero + el texto): para la vista previa, sin guardar nada."

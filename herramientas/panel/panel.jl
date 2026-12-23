@@ -775,7 +775,7 @@ end
 # (los mensajes al AUTOR —errores y avisos que llegan a la página, lo que se escribe en la consola—, en su idioma: ta y tna
 #  de Comun. Lo que se ejecuta antes de esta línea —los pasos del arranque, la validación de tareas.json y piezas.json— no
 #  los tiene, y sigue en español; las funciones definidas antes sí, porque se llaman después)
-using .Comun: ta, tna, ta_luego
+using .Comun: ta, tna, ta_luego, ruta_pagina, es_otra_pagina, otras_paginas
 herramienta(f) = try f() catch e; error(sprint(showerror, e)) end
 "«Migración desde LaTeX»: los pasos y su estado (con lo que solo sabe el panel: piezas desfasadas, bandeja y git)."
 function estado_migracion()
@@ -805,7 +805,12 @@ function importar_latex(datos)
         rm(dir; recursive = true, force = true)
     end
 end
-indice_del_libro() = herramienta(() -> Indice.leer(RAIZ))
+# (con las OTRAS páginas del códice, las que no son capítulos —la portada, las de «Recursos»…—: se editan igual)
+function indice_del_libro()
+    r = herramienta(() -> Indice.leer(RAIZ))
+    r["otras"] = try otras_paginas(RAIZ) catch; Any[] end
+    return r
+end
 guardar_indice(datos) = herramienta(() -> Indice.guardar(RAIZ, datos))
 cursos_del_libro() = herramienta(() -> EditarCurso.leer(RAIZ))
 guardar_curso(curso) = herramienta(() -> EditarCurso.guardar(RAIZ, curso))
@@ -836,18 +841,19 @@ paso_arranque("Cargando el editor de capítulos…", "editor")
 include(joinpath(RAIZ, "herramientas", "editor", "editor.jl"))
 # (y su ASISTENTE: aclarar, un ejemplo, la redacción, la notación… de un trozo, con el modelo del autor; PLAN.md §10.13 c)
 include(joinpath(RAIZ, "herramientas", "editor", "asistente_escribir.jl"))
-# La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html, que es la página del códice (markdeep la dibuja en el
-# navegador) pero con el BORRADOR del editor en lugar del fichero; lo demás (md/, imágenes, salidas guardadas) se sirve
-# del disco, como en /libro/. Los borradores viven en memoria: ruta → página entera (cabecera + texto).
+# La VISTA PREVIA: un iframe con /vista/Temas/<capítulo>/index.html (o /vista/<ruta> de otra página del códice), que es
+# la página del códice (markdeep la dibuja en el navegador) pero con el BORRADOR del editor en lugar del fichero; lo
+# demás (md/, imágenes, salidas guardadas) se sirve del disco, como en /libro/. Los borradores viven en memoria: ruta →
+# página entera (cabecera + texto).
 const BORRADORES = Dict{String, String}()
-capitulo_rel(carpeta) = "Temas/$carpeta/index.html"
+capitulo_rel(carpeta) = try ruta_pagina(RAIZ, carpeta) catch; "" end     # (un capítulo u otra página: Comun/paginas.jl)
 function vista(objetivo)
     ruta = String(first(split(objetivo, '?')))
     rel_ = HTTP.URIs.unescapeuri(replace(ruta, r"^/vista/?" => ""))
     html = get(BORRADORES, rel_, nothing)
     if html === nothing
         r = fichero_libro("/libro/" * rel_)
-        (r.status == 200 && occursin(r"^Temas/[^/]+/index\.html$", rel_)) || return r
+        (r.status == 200 && (occursin(r"^Temas/[^/]+/index\.html$", rel_) || es_otra_pagina(RAIZ, rel_))) || return r
         html = String(r.body)
     end
     # (?marcas=1: «Editar sobre la página», cada bloque con su marca invisible: Editor.marcar)

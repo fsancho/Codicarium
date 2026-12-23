@@ -1,6 +1,7 @@
 #=
 subir.jl — AÑADIR UNA IMAGEN a un capítulo desde el editor del panel (página «Escribir», botón «Imagen»; PLAN.md §3,
-fase 2): guarda el fichero en Temas/<capítulo>/img/ y lo apunta en el registro de créditos (img/creditos.json) con lo
+fase 2): guarda el fichero en Temas/<capítulo>/img/ (o en el img/ junto a otra página del códice: la portada, las de
+«Recursos»…; herramientas/comun/paginas.jl) y lo apunta en el registro de créditos (img/creditos.json) con lo
 que ha dicho el autor (de quién es, de dónde sale, con qué licencia), revisado: es su declaración (CONVENCIONES §5:
 cada imagen en el registro; las ajenas, de licencia comprobada). Después pone al día los créditos visibles.
 
@@ -27,12 +28,14 @@ const TIPOS = Set(["infografia", "retrato", "foto", "grafica", "diagrama", "anim
                    "ilustracion", "otro"])
 const ORIGENES = Set(["propia", "propia_notebooklm", "ajena_libre", "ajena"])
 
-function carpeta_capitulo(raiz, carpeta)
-    occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$", carpeta) && !occursin("..", carpeta) ||
+"(la carpeta de la página, desde la raíz y con «/»; la página): `Temas/<capítulo>` o la de otra página del códice."
+function pagina_y_carpeta(raiz, carpeta)
+    rel = try ruta_pagina(raiz, carpeta) catch
         throw(ErrorImagen(ta("nombre de capítulo no válido: {carpeta}"; carpeta = carpeta)))
-    d = joinpath(raiz, "Temas", carpeta)
-    isfile(joinpath(d, "index.html")) || throw(ErrorImagen(ta("no existe el capítulo {carpeta}"; carpeta = carpeta)))
-    return d
+    end
+    isfile(joinpath(raiz, rel)) || throw(ErrorImagen(ta("no existe el capítulo {carpeta}"; carpeta = carpeta)))
+    d = dirname(rel)
+    return isempty(d) ? "" : d * "/", rel
 end
 
 "Un nombre de fichero seguro: sin tildes ni espacios, solo letras, números, «_», «-» y «.», con su extensión en minúsculas."
@@ -77,8 +80,8 @@ end
 Guarda la imagen y la registra. Devuelve {ruta (desde la raíz), relativa (desde la página: ./img/…), nombre}.
 """
 function subir(raiz, datos)
-    dir = joinpath(carpeta_capitulo(raiz, String(get(datos, "carpeta", ""))), "img")
-    carpeta = String(datos["carpeta"])
+    base, pagina = pagina_y_carpeta(raiz, String(get(datos, "carpeta", "")))
+    dir = joinpath(raiz, base * "img")
     nombre = nombre_seguro(get(datos, "nombre", ""))
     bytes = try base64decode(String(get(datos, "datos", ""))) catch; throw(ErrorImagen(ta("el fichero no ha llegado bien"))) end
     isempty(bytes) && throw(ErrorImagen(ta("el fichero está vacío")))
@@ -103,14 +106,14 @@ function subir(raiz, datos)
     write(destino * ".tmp", bytes)
     reemplazar_fichero(destino * ".tmp", destino)
     # … y su entrada en el registro (con el orden de campos de inventario.jl)
-    ruta = "Temas/$carpeta/img/$nombre"
+    ruta = base * "img/$nombre"
     fichero = joinpath(raiz, "img", "creditos.json")
     registro = isfile(fichero) ? leer_json(fichero) : Objeto()
     registro[ruta] = objeto("tipo" => tipo, "origen" => origen, "autor" => startswith(origen, "propia") && isempty(autor) ?
                                 string(dato(configuracion_libro(raiz), "libro", "autor", "")) : autor,
                             "fuente" => fuente, "licencia" => licencia,
                             "accion" => startswith(origen, "propia") ? "mantener" : "atribuir", "nota" => campo("nota"),
-                            "revisado" => true, "paginas" => ["Temas/$carpeta/index.html"], "contexto" => Any[])
+                            "revisado" => true, "paginas" => [pagina], "contexto" => Any[])
     mkpath(dirname(fichero))
     escribir_texto(fichero * ".tmp", json_texto(registro; sangria = 1) * "\n")
     reemplazar_fichero(fichero * ".tmp", fichero)
@@ -120,14 +123,15 @@ end
 
 "Las imágenes que ya tiene un capítulo (en su img/): [{nombre, relativa, registrada, origen}]."
 function del_capitulo(raiz, carpeta)
-    dir = joinpath(carpeta_capitulo(raiz, carpeta), "img")
+    base, _ = pagina_y_carpeta(raiz, carpeta)
+    dir = joinpath(raiz, base * "img")
     isdir(dir) || return Any[]
     fichero = joinpath(raiz, "img", "creditos.json")
     registro = isfile(fichero) ? leer_json(fichero) : Objeto()
     res = Any[]
     for f in sort(readdir(dir))
         lowercase(splitext(f)[2]) in EXTENSIONES || continue
-        e = get(registro, "Temas/$carpeta/img/$f", nothing)
+        e = get(registro, base * "img/$f", nothing)
         push!(res, objeto("nombre" => f, "relativa" => "./img/$f", "registrada" => e !== nothing,
                           "origen" => e === nothing ? "" : string(get(e, "origen", ""))))
     end

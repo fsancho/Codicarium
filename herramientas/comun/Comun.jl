@@ -38,7 +38,8 @@ export RAIZ_SISTEMA, ta, tna, ta_luego, ta_dato, instrucciones_modelo, configura
        bloques_de_pagina, lenguaje_normalizado,
        ruta_libreria, leer_json, json_texto, leer_texto, escribir_texto, casa_comodin, casa_algun_comodin,
        ruta_desde, desescapar_html, objeto, texto_python, verdadero, Objeto, copiar_con_fecha, recorrer, sustituir_con, FIN_TEXTO_PYTHON, lineas_python, codificar_url,
-       reemplazar_fichero, codigo_valido, titulo_sin_nivel, seccion_avanzada, ALIAS_BLOQUES, tipo_bloque, es_bloque
+       reemplazar_fichero, codigo_valido, titulo_sin_nivel, seccion_avanzada, ALIAS_BLOQUES, tipo_bloque, es_bloque,
+       ruta_pagina, es_otra_pagina, otras_paginas
 
 # ───────────────────── el NIVEL de una sección (PLAN.md §4): «## Título {avanzado}» ─────────────────────
 # El autor marca una sección como avanzada al final de su título; markdeep-plus quita la marca del texto (el ancla no
@@ -457,5 +458,8 @@ function desescapar_html(s::AbstractString)
         haskey(ENTIDADES_HTML, cuerpo) ? string(Char(ENTIDADES_HTML[cuerpo])) : m
     end)
 end
+
+# ── Las páginas que escribe el autor: los capítulos y las otras (la portada, las de «Recursos»…) ──
+include(joinpath(@__DIR__, "paginas.jl"))
 
 end # module Comun

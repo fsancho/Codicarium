@@ -66,6 +66,9 @@
   dialog .botones { display: flex; gap: .6em; justify-content: flex-end; margin-top: .9em; }
   dialog ul { max-height: 40vh; overflow: auto; font-size: .88em; }
   #sueltas .cap { grid-template-columns: 1.4em 14em 1fr auto; }
+  #otras .cap { grid-template-columns: 1.4em minmax(14em, 1fr) 1fr auto; }
+  #otras .cap .carpeta { white-space: normal; overflow-wrap: anywhere; }
+  .etiqueta-recurso { font-size: .75em; background: #eef2f7; color: #556; border-radius: 3px; padding: 0 .35em; margin-left: .4em; }
   #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
   #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
   #consola pre { margin: 0; padding: .5em .9em; height: 8em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
@@ -96,6 +99,12 @@
   <h3 style="color:var(--acento)" data-t>Carpetas de Temas/ fuera del índice</h3>
   <p class="nota" data-t>No aparecen en la portada ni en el mapa. Arrástralas a una parte (o «→ a la parte…»).</p>
   <div id="sueltas" class="lista"></div>
+  <h3 style="color:var(--acento)" data-t>Otras páginas del códice</h3>
+  <p class="nota" data-t>Las páginas que no son capítulos: la portada, las de la sección «Recursos» de la portada (los ejercicios,
+  «Empieza aquí»…), las de los cursos y las demás páginas de markdeep del códice fuera de <code>Temas/</code>. Se escriben como
+  un capítulo, con ✎. (De la portada, el «Contenido» y el título, el subtítulo y el autor se escriben solos: el índice y
+  «Aplicar la configuración del códice».)</p>
+  <div id="otras" class="lista"></div>
 </main>
 
 <dialog id="d-nuevo">
@@ -158,11 +167,12 @@ let INDICE = null;        // el que se edita: {partes: [{titulo, banda, capitulo
 let CARPETAS = {};        // carpeta → título de su página
 let SUELTAS = [];         // carpetas fuera del índice (las que se van sacando, también)
 let PORTADA_DISTINTA = false;   // la portada no coincide con el índice: guardar la reescribe
+let OTRAS = [];           // las otras páginas del códice (no capítulos): [{ruta, titulo, recurso}]
 
 function cargar(mensaje) {
   return api('indice').then(d => {
     if (d.error) { aviso('error', esc(d.error)); return; }
-    INDICE = d.indice; ORIGINAL = JSON.stringify(d.indice); CARPETAS = d.carpetas; SUELTAS = d.sueltas;
+    INDICE = d.indice; ORIGINAL = JSON.stringify(d.indice); CARPETAS = d.carpetas; SUELTAS = d.sueltas; OTRAS = d.otras || [];
     PORTADA_DISTINTA = !!d.portada;                  // (indice.jl lo da aparte: su texto va en el idioma del autor)
     pintar();
     const probs = (d.problemas || []).filter(p => p !== d.portada);
@@ -212,6 +222,12 @@ function pintar() {
       <span class="asa">⠿</span><span class="carpeta">${esc(c)}</span><span>${esc(CARPETAS[c] || '')}</span>
       <span class="botones">${INDICE.partes.map((p, i) => `<button class="mini" data-a-parte="${i}" title="${t('Añadirlo al final de «{parte}»', {parte: esc(p.titulo)})}">→ ${esc(p.titulo.split('·')[0].trim())}</button>`).join('')}</span>
     </div>`).join('') : '<div class="vacia">' + t('Ninguna: todas las carpetas de Temas/ están en el índice.') + '</div>';
+  $('otras').innerHTML = OTRAS.length ? OTRAS.map(o => `
+    <div class="cap">
+      <span></span><span>${esc(o.titulo)}${o.recurso ? `<span class="etiqueta-recurso">${t('Recursos')}</span>` : ''}</span>
+      <span class="carpeta">${esc(o.ruta)}</span>
+      <span class="botones"><a class="mini-enlace" href="/escribir?capitulo=${encodeURIComponent(o.ruta)}" title="${t('Escribir esta página')}">✎</a></span>
+    </div>`).join('') : '<div class="vacia">' + t('Ninguna.') + '</div>';
   contar();
 }
 

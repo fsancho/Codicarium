@@ -1767,11 +1767,11 @@ la carpeta de imágenes del capítulo (con números que no choquen con los que y
 texto: se avisa).
 """
 function fragmento(raiz, carpeta, tex)
-    occursin(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$", carpeta) || throw(ArgumentError("capítulo no válido"))
-    isdir(joinpath(raiz, "Temas", carpeta)) || throw(ArgumentError("no existe el capítulo $carpeta"))
+    rel = ruta_pagina(raiz, carpeta)              # (un capítulo u otra página del códice: herramientas/comun/paginas.jl)
+    isfile(joinpath(raiz, rel)) || throw(ArgumentError("no existe el capítulo $carpeta"))
     capitulos, ctx = convertir_documento(String(tex); dividir = "no")
     texto = isempty(capitulos) ? "" : enlazar(capitulos[1].texto, Dict{Int, String}())
-    img = joinpath(raiz, "Temas", carpeta, "img")
+    img = joinpath(raiz, dirname(rel), "img")
     usados = isdir(img) ? [parse(Int, m[1]) for f in readdir(img) for m in (match(r"^tikz-(\d+)\.", f),) if m !== nothing] : Int[]
     desde = isempty(usados) ? 0 : maximum(usados)
     texto = replace(texto, r"img/tikz-(\d+)\.svg" => m -> "img/tikz-$(parse(Int, match(r"\d+", m).match) + desde).svg")
@@ -1788,14 +1788,16 @@ function registrar_imagenes!(raiz, carpeta, ficheros; tikz = false)
     f = joinpath(raiz, "img", "creditos.json")
     reg = isfile(f) ? leer_json(f) : Objeto()
     autor = string(dato(configuracion_libro(raiz), "libro", "autor", ""))
+    pagina = ruta_pagina(raiz, carpeta)                 # (Temas/<carpeta>/index.html, u otra página del códice)
+    base = isempty(dirname(pagina)) ? "" : dirname(pagina) * "/"
     for p in ficheros
-        clave = "Temas/$carpeta/img/" * basename(p)
+        clave = base * "img/" * basename(p)
         haskey(reg, clave) && continue
         reg[clave] = objeto("tipo" => tikz ? "diagrama" : "figura_libro", "origen" => tikz ? "propia" : "", "autor" => tikz ? autor : "",
                             "fuente" => tikz ? "img/" * replace(basename(p), ".svg" => ".tex") * " (TikZ)" : "importada de LaTeX",
                             "licencia" => "", "accion" => tikz ? "mantener" : "", "nota" => tikz ? "Dibujo TikZ convertido a SVG al importar de LaTeX." :
                             "Importada de LaTeX: di de dónde sale y su licencia.", "revisado" => tikz,
-                            "paginas" => ["Temas/$carpeta/index.html"], "contexto" => Any[])
+                            "paginas" => [pagina], "contexto" => Any[])
     end
     mkpath(dirname(f))
     escribir_texto(f * ".tmp", json_texto(reg; sangria = 1) * "\n"); reemplazar_fichero(f * ".tmp", f)

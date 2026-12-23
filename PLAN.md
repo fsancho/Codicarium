@@ -1249,3 +1249,14 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       mira la palabra con que empieza el trozo sin los comentarios de delante (`//…` y `/* … */`); probado en el
       Muestrario (`function` y `class` tras un comentario quedan declaradas; una expresión tras un comentario sigue
       dando su valor) y propagado.
+- [x] (23-12-2026, lo encontró el autor) Las páginas que no son capítulos (las de «Recursos» de la portada: los
+      ejercicios propuestos, «Empieza aquí», los proyectos…; la portada; las de los cursos) no se podían abrir en
+      «Escribir»: todo el editor suponía `Temas/<carpeta>/index.html`. Ahora `herramientas/comun/paginas.jl` (en Comun)
+      encuentra las OTRAS páginas de markdeep del códice (fuera de `Temas/` y de las carpetas del sistema; las de
+      «Recursos», marcadas y en su orden) y traduce lo que el editor llama «carpeta» a la ruta de la página (un nombre,
+      un capítulo; una ruta, otra página, que se comprueba: nada fuera del códice ni del sistema). «Contenido» las
+      lista en «Otras páginas del códice» con su ✎; «Escribir» las tiene en su selector, con su vista previa, su
+      historial, sus imágenes (en el `img/` junto a la página, con sus créditos) y el LaTeX. Al probarlo salió un
+      escollo: `eachline(fichero)` deja el fichero ABIERTO si se sale del bucle antes del final, y en Windows no se
+      puede reemplazar al guardar (se lee con `open(…) do`). Probado en el códice de ejemplo (portada, «Empieza
+      aquí», el curso, un capítulo, una imagen) y la lista en IA y Lógica.

@@ -190,7 +190,9 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
 - **Índice**: `Temas/indice.json`; el «Contenido» de la portada se genera de él (no se edita a mano). Un capítulo
   nuevo, en la página «Contenido» del panel (o, si se crea la carpeta a mano, aparece allí «fuera del índice»);
   renombrar su carpeta o retirarlo, también allí, NUNCA a mano (así se cambian sus rutas en todo el códice).
-  `"numerado": false`, sin número; `"letra": "A"`, un apéndice.
+  `"numerado": false`, sin número; `"letra": "A"`, un apéndice. Las OTRAS páginas del códice (la portada, las de
+  «Recursos», las de los cursos: las de markdeep fuera de `Temas/`) se escriben igual, desde «Otras páginas» de esa
+  misma página del panel.
 - **Mapa de conceptos** (`Mapa/conceptos.json`): un concepto es una idea con nombre que el códice EXPLICA, en UNA
   sección; si otra la usa, es una APARICIÓN. Requisitos solo DIRECTOS, con su fuerza (`necesario` o `recomendable`) y
   su porqué; al revisar, mirar sobre todo los requisitos. Criterios: `herramientas/mapa/README.md`. El nombre y los

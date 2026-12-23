@@ -451,7 +451,8 @@ const mensaje = (tipo, html) => { $('mensajes').innerHTML = html ? `<div class="
 
 const texto = $('texto');
 let vista = $('vista');   // (let: la doble vista la sustituye por la nueva, recargarVista)
-let CAP = null;            // la carpeta del capítulo abierto
+let CAP = null;            // la carpeta del capítulo abierto (o la ruta de otra página del códice: la portada, las de «Recursos»…)
+let RUTA = '';             // la ruta de su página desde la raíz (Temas/<carpeta>/index.html, o la de la otra página)
 let HUELLA = '';           // la del fichero cuando se abrió o se guardó (para no pisar cambios de fuera)
 let GUARDADO = '';         // el texto tal como está en el fichero
 let AYUDAS = {etiquetas: [], referencias: []};
@@ -470,6 +471,10 @@ function cargarCapitulos() {
     if (d.sueltas && d.sueltas.length)
       html += `<optgroup label="${esc(t('Fuera del índice'))}">` +
               d.sueltas.map(c => `<option value="${esc(c)}">${esc(d.carpetas[c] || c)}</option>`).join('') + '</optgroup>';
+    // (las otras páginas del códice, que no son capítulos: la portada, las de «Recursos», las de los cursos…)
+    if (d.otras && d.otras.length)
+      html += `<optgroup label="${esc(t('Otras páginas (portada, Recursos…)'))}">` +
+              d.otras.map(o => `<option value="${esc(o.ruta)}" title="${esc(o.ruta)}">${esc(o.titulo)}</option>`).join('') + '</optgroup>';
     sel.innerHTML = html;
     const pedido = new URLSearchParams(location.search).get('capitulo');
     const primero = sel.options.length ? sel.options[0].value : null;
@@ -489,7 +494,7 @@ function abrir(carpeta) {
   mensaje('', '');
   texto.disabled = true;
   return api('capitulo?carpeta=' + encodeURIComponent(carpeta)).then(d => {
-    CAP = carpeta; HUELLA = d.huella; GUARDADO = d.texto; AYUDAS = d.ayudas; LENGUAJE = d.lenguaje || 'julia';
+    CAP = carpeta; RUTA = d.ruta || `Temas/${carpeta}/index.html`; HUELLA = d.huella; GUARDADO = d.texto; AYUDAS = d.ayudas; LENGUAJE = d.lenguaje || 'julia';
     $('capitulo').value = carpeta;
     history.replaceState(null, '', '/escribir?capitulo=' + encodeURIComponent(carpeta));
     texto.value = d.texto; texto.disabled = false;
@@ -1178,7 +1183,9 @@ texto.addEventListener('keydown', sangrar);
 let MODO = 'texto', TROZO = null;
 const DESHACER = [];
 // (con marcas también en «Texto y vista»: las usan las flechas de la división para sincronizar el texto y la vista)
-const urlVista = () => '/vista/Temas/' + encodeURIComponent(CAP) + '/index.html?marcas=1';
+const rutaUrl = r => r.split('/').map(encodeURIComponent).join('/');
+const carpetaVista = () => '/vista/' + rutaUrl(RUTA.replace(/[^/]*$/, ''));   // (la carpeta de la página, con «/» al final)
+const urlVista = () => '/vista/' + rutaUrl(RUTA) + '?marcas=1';
 // Los dos modos: «Texto y vista» (para escribir y crear páginas) y «Sobre la página» (para retocar)
 function ponerModo(nuevo) {
   if (nuevo === MODO) return;
@@ -1438,7 +1445,7 @@ function pestana(p) {
     $('i-lista').innerHTML = '<p class="nota">' + t('Cargando…') + '</p>';
     api('imagenes_capitulo?carpeta=' + encodeURIComponent(CAP)).then(lista => {
       $('i-lista').innerHTML = lista.length ? lista.map(i => `<div class="existente">
-          <img src="/vista/Temas/${encodeURIComponent(CAP)}/img/${encodeURIComponent(i.nombre)}" alt="">
+          <img src="${carpetaVista()}img/${encodeURIComponent(i.nombre)}" alt="">
           <div>${esc(i.nombre)}</div>${i.registrada ? '' : `<div class="sin" title="${esc(t('No está en el registro de créditos: complétala en la página Imágenes'))}">${t('sin créditos')}</div>`}
           <button class="sec" data-relativa="${esc(i.relativa)}">${t('Insertar')}</button></div>`).join('') :
         '<p class="nota">' + t('Este capítulo no tiene aún imágenes en su carpeta <code>img/</code>.') + '</p>';

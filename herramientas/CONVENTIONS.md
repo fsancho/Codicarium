@@ -192,7 +192,9 @@ propagated to the codices.
 - **Index**: `Temas/indice.json`; the front page's «Contents» is generated from it (not edited by hand). A new
   chapter, in the panel's «Contents» page (or, if the folder is created by hand, it shows up there «outside the
   index»); renaming its folder or retiring it, there too, NEVER by hand (that way its paths change across the whole
-  codex). `"numerado": false`, no number; `"letra": "A"`, an appendix.
+  codex). `"numerado": false`, no number; `"letra": "A"`, an appendix. The OTHER pages of the codex (the front page,
+  those of «Resources», those of the courses: the markdeep pages outside `Temas/`) are written the same way, from
+  «Other pages» on that same panel page.
 - **Concept map** (`Mapa/conceptos.json`): a concept is a named idea the codex EXPLAINS, in ONE section; if another one
   uses it, it is an APPEARANCE. Only DIRECT prerequisites, with their strength (`necesario` or `recomendable`) and
   their why; when reviewing, look above all at the prerequisites. Criteria: `herramientas/mapa/README.md` (in
