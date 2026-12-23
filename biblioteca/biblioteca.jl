@@ -29,6 +29,8 @@ API lleva una clave aleatoria que solo conoce la página, y no ejecuta órdenes 
 
 # (las variables de entorno se llamaban IAJ_*: las que haya se copian a CODICE_*, que es lo que se lee, si no está ya)
 for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
+# (es un guion: que Julia no compile por adelantado, en cada arranque, todo lo que PODRÍA hacer; como el panel, donde se explica)
+Base.Experimental.@compiler_options compile=min optimize=0 infer=false
 const RAIZ = rstrip(normpath(joinpath(@__DIR__, "..")), ['\\', '/'])
 const PUERTOS = 8090:8099
 # (lo PRIMERO, con lo que trae Julia de serie: la página de arranque en el navegador, que cuenta cada fase y se convierte
@@ -220,8 +222,9 @@ function abrir_panel(id)
             end
             include($(repr(panel)))
             """
-        proceso = run(pipeline(Cmd(`$JULIA --startup-file=no -e $codigo $puerto`; dir = ruta, env = entorno, ignorestatus = true);
+        proceso = run(pipeline(Cmd(`$JULIA -O1 --startup-file=no -e $codigo $puerto`; dir = ruta, env = entorno, ignorestatus = true);
                                stdout = salida, stderr = salida); wait = false)
+        Arranque.velocidad_normal(getpid(proceso))
         ARRANCADOS[id] = (proceso = proceso, salida = salida, desde = time(), puerto = puerto, visto = Ref(false))
         return Dict("arrancando" => true, "nuevo" => true)
     end
@@ -702,7 +705,7 @@ function comprobar_piezas(avisar, lista = codices_de_trabajo())
             PIEZAS[id] = Dict("error" => strip(last(texto, 400)), "fecha" => Dates.format(now(), "HH:MM"))
             avisar(ta("{titulo}: no se ha podido saber ({s} s)"; titulo = titulo, s = round(Int, time() - t0)))
         else
-            plan = JSON.parse(m.captures[1])
+            plan = JSON.parse(String(m.captures[1]))
             plan["fecha"] = Dates.format(now(), "HH:MM")
             PIEZAS[id] = plan
             avisar(ta("{titulo}: {pasos} paso(s) para ponerlo al día, {a_mano} a mano, {revisar} para revisar ({s} s)";
@@ -1199,7 +1202,7 @@ end
 crear_icono() = Dict("ok" => true, "cuantos" => Ventana.crear_icono(RAIZ))
 
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
-json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
+json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(Comun.json_llano(x)))
 
 """La barra de navegación común (navegacion.html) en el sitio de la marca `<!--NAVEGACION:pagina-->` de una página, con
 su pestaña marcada; las páginas sin marca (esperando.html) quedan como están."""

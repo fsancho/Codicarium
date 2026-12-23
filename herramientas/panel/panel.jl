@@ -18,6 +18,11 @@ Usa el entorno del servidor del códice (Julia/Servidor: HTTP y JSON).
 
 # (las variables de entorno se llamaban IAJ_*: las que haya se copian a CODICE_*, que es lo que se lee, si no está ya)
 for (k, v) in collect(ENV); startswith(k, "IAJ_") && !haskey(ENV, "CODICE_" * k[5:end]) && (ENV["CODICE_" * k[5:end]] = v); end
+# El panel es un guion, no un paquete: lo que compila se pierde al cerrarlo, y compilar por adelantado todo lo que PODRÍA
+# hacer (atender llama a todo) costaba 25 s en cada arranque. Con esto, Julia interpreta su código (también el de los
+# módulos que incluye); lo pesado sigue compilado, en los paquetes y en las tareas, que son otros procesos. Va aquí y
+# no como opción de la orden (--compile=min) porque esa la heredarían las tareas (Base.julia_cmd).
+Base.Experimental.@compiler_options compile=min optimize=0 infer=false
 import Pkg
 const RAIZ = normpath(joinpath(@__DIR__, "..", ".."))
 # Los PASOS DEL ARRANQUE, en la salida: los lee la página de espera del Scriptorium (biblioteca/esperando.html) para
@@ -106,7 +111,8 @@ else
     !isempty(ARGS) ? parse(Int, ARGS[1]) : something(del_libro(PUERTOS_PANEL, "/quien"), primero_libre(PUERTOS_PANEL))
 end
 const CLAVE = randstring(32)
-const JULIA = Base.julia_cmd()
+# (el Julia de las tareas y del servidor, con su optimización normal: el del panel se arranca con -O1, que compila antes)
+const JULIA = Cmd(filter(a -> !startswith(a, "-O"), Base.julia_cmd().exec))
 
 # ── Utilidades de ficheros ─────────────────────────────────────────────────────
 const EXCLUIR = ("_antiguos", "archivar", "examenes", ".git", "descargas", "publicar", "node_modules", "nuevo_libro")   # (publicar: la copia para la web; nuevo_libro: el esqueleto y el ejemplo de un códice nuevo)
@@ -396,6 +402,7 @@ function lanzar(id, parametros)
     end
     salida = open(log, "a")
     proceso = run(pipeline(Cmd(Cmd(cmd; dir = RAIZ); env = entorno, ignorestatus = true); stdout = salida, stderr = salida); wait = false)
+    Arranque.velocidad_normal(getpid(proceso))
     e = Ejecucion(id, proceso, log, time(), 0.0, nothing)
     ACTUAL[] = e
     @async begin
@@ -565,7 +572,7 @@ function datos_referencias()
     if isfile(js)              # (el uso por página lo calcula actualizar_bibliografia.py)
         t = read(js, String)
         i = findfirst("window.LIBRO_REFERENCIAS = ", t)
-        i === nothing || (uso = get(JSON.parse(rstrip(t[last(i)+1:end], ['\n', ';'])), "uso", uso))
+        i === nothing || (uso = get(JSON.parse(String(rstrip(t[last(i)+1:end], ['\n', ';']))), "uso", uso))
     end
     return Dict("referencias" => reg["referencias"], "verificacion" => ver, "uso" => uso)
 end
@@ -920,7 +927,7 @@ const PAGINAS_PANEL = Dict("/" => "estado.html", "/index.html" => "estado.html",
                            "/herramientas" => "herramientas.html", "/revisar" => "revisar.html", "/indice" => "indice.html")
 # Los scripts comunes de las páginas (sin clave: no llevan datos)
 const SCRIPTS_PANEL = Dict("/nav.js" => "nav.js", "/guia.js" => "guia.js")
-json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
+json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(Comun.json_llano(x)))
 
 function atender(req::HTTP.Request)
     HTTP.header(req, "Host", "") in ("127.0.0.1:$PUERTO", "localhost:$PUERTO") || return HTTP.Response(403, ta("Host no permitido"))
@@ -1172,7 +1179,7 @@ let t = strip(replace(replace(string(dato(configuracion_libro(RAIZ), "libro", "t
 end
 const PANEL_LISTO = Ref(false)
 const PAGINA_ARRANQUE = Arranque.abierta()
-# (la primera respuesta, aquí mismo: la primera vez, Julia compila todo lo que atiende una petición, y así no la paga
+# (la primera respuesta, aquí mismo: prepara lo que atiende una petición, y así no la paga
 #  la primera página que se abre ni el Scriptorium, que pregunta /quien con poca paciencia y lo daría por no arrancado;
 #  la página de arranque, que ya la ve como fase en curso, espera su respuesta mientras tanto)
 paso_arranque("Preparando la primera respuesta del panel…", "primera")

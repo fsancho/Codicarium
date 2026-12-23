@@ -131,6 +131,23 @@ enteros como Int (o BigInt si no caben): lo mismo que `json.load` de Python.
 leer_json(ruta) = JSON.parse(read(ruta, String))
 
 """
+    json_llano(x)
+
+Los mismos datos con los tipos más corrientes (diccionarios `String` → `Any`, listas de `Any`, `String`), para dárselos a
+`JSON.json`: así Julia compila su escritura una vez y no por cada tipo distinto de diccionario que haga el panel o el
+Scriptorium (en ellos se compila en cada arranque). Los diccionarios con orden lo conservan.
+"""
+json_llano(x) = x
+json_llano(x::AbstractString) = String(x)
+json_llano(x::Symbol) = String(x)
+function json_llano(d::Union{AbstractDict, NamedTuple})
+    r = d isa Union{Dict, NamedTuple} ? Dict{String, Any}() : JSON.Object{String, Any}()
+    for (k, v) in pairs(d); r[string(k)] = json_llano(v); end
+    return r
+end
+json_llano(l::Union{AbstractVector, Tuple, AbstractSet}) = Any[json_llano(v) for v in l]
+
+"""
     json_texto(x; sangria = nothing, compacto = false, solo_ascii = false) -> String
 
 El texto JSON de `x` EXACTAMENTE como lo escribe `json.dumps` de Python:

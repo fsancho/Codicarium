@@ -1299,3 +1299,13 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       paneles abiertos a la vez ya no eligen el mismo puerto (se lo da el Scriptorium), y uno ocupado más de 2 s ya no
       sale como «arrancando». Probado en Chrome sin ventana. El autor lo ha usado y va bien;
       contado en los tutoriales y los README.
+- [x] (23-12-2026, lo vio el autor) Abrir un panel tardaba lo mismo cada vez (37 s, y más de 115 s con el icono) y la
+      espera decía «es normal la primera vez». Dos causas: (1) el panel es un guion y Julia volvía a compilar en cada
+      arranque todo lo que atiende (25 s): ahora lo interpreta (`@compiler_options compile=min`, en `panel.jl`; sus
+      páginas responden igual de rápido); (2) Windows frena a ratos los procesos sin ventana (tres veces más lentos): el
+      Scriptorium, el panel, el servidor, su trabajador y las tareas piden velocidad normal
+      (`Julia/Servidor/src/velocidad.jl`). Los mensajes ya no prometen que la segunda vez será mucho más rápida. Repaso
+      después: lo mismo en el Scriptorium (de 15 a 7 s en abrirse), el panel con `-O1` (11 s; las tareas no lo heredan) y
+      la primera revisión del estado, de 15 a 8 s (`JSON.parse` de un `SubString`, 3,6 s de compilar; los huecos de los
+      textos, `Idioma._rellenar`; `Comun.json_llano`). Descartado: `--compile=min` en todo el proceso (el estado tarda
+      minutos). Lo que queda es compilar cientos de cosas pequeñas: solo lo quitaría un paquete precompilado por códice.

@@ -69,7 +69,7 @@ if puerto === nothing
     println("Arrancando el panel de «$TITULO» (sin navegador; la primera vez tarda)…")
     registro = tempname() * "-panel.log"
     entorno = merge(Dict(ENV), Dict("CODICE_NO_NAVEGADOR" => "1"))
-    global proceso = run(pipeline(Cmd(Cmd(`$(Base.julia_cmd()) --startup-file=no $PANEL_JL`; dir = RAIZ); env = entorno);
+    global proceso = run(pipeline(Cmd(Cmd(`$(Base.julia_cmd()) -O1 --startup-file=no $PANEL_JL`; dir = RAIZ); env = entorno);
                                   stdout = registro, stderr = registro); wait = false)
     t0 = time()
     while puerto === nothing

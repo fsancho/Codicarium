@@ -161,7 +161,7 @@ function docs_ayuda(raiz, usos)
     f = joinpath(raiz, "md", "ayuda_julia.js")
     isfile(f) || return Any[]                    # (un libro nuevo, antes de generar la ayuda)
     texto = read(f, String)
-    ay = JSON.parse(rstrip(rstrip(texto[findfirst('{', texto):end]), ';'))
+    ay = JSON.parse(String(rstrip(rstrip(texto[findfirst('{', texto):end]), ';')))
     # (qué es cada nombre, como lo ve el lector: en el idioma del códice)
     clases = Dict("función" => t("función"), "tipo" => t("tipo"), "constante" => t("constante"))
     docs = Any[]

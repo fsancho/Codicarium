@@ -85,12 +85,12 @@ const PASOS = [
   ['Cargando las tareas', t('Cargar las tareas y las reglas del estado')],
   ['Cargando las herramientas', t('Cargar las herramientas')],
   ['Cargando el editor', t('Cargar el editor de capítulos')],
-  ['Preparando la primera respuesta', t('Preparar la primera respuesta (la primera vez, se compila)')],
+  ['Preparando la primera respuesta', t('Preparar la primera respuesta')],
   ['Panel listo', t('Abrir el panel')],
 ];
 // Mientras tanto, algo útil que leer (cambia cada pocos segundos)
 const CONSEJOS = [
-  t('<b>¿Por qué tarda?</b> La primera vez que se abre un panel, Julia compila su código. Las siguientes veces tarda mucho menos.'),
+  t('<b>¿Por qué tarda?</b> Julia se prepara cada vez que se abre un panel: unos segundos. Solo la primera vez, o si cambian los paquetes, son minutos: los descarga y los compila.'),
   t('El panel vigila que todo lo que se deriva del códice (salidas de los bloques, mapa, portada, créditos…) siga al día con lo que escribes: mira la página <b>Estado</b>.'),
   t('Cada capítulo se escribe desde <b>Contenido</b>: el ✎ abre su texto con la vista al lado, o directamente sobre la página.'),
   t('Nada de lo que propone un modelo de lenguaje se publica sin pasar por <b>Revisiones</b>.'),
@@ -138,7 +138,7 @@ function pintar(r) {
   $('calma').hidden = !(r.estado === 'arrancando' && quieto > 25);
   $('calma').textContent = quieto > 180
     ? t('Lleva {s} s sin escribir nada. Puede seguir compilando, pero si no avanza, mira los detalles o vuelve al Scriptorium y ciérralo.', {s: quieto})
-    : t('Sigue trabajando (lleva {s} s compilando sin escribir nada: es normal la primera vez).', {s: quieto});
+    : t('Sigue trabajando (lleva {s} s compilando sin escribir nada: es normal).', {s: quieto});
 }
 
 function consultar() {

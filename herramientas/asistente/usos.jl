@@ -80,7 +80,7 @@ end
 function elementos_funciones()
     t = read(joinpath(RAIZ, "md", "ayuda_julia.js"), String)
     inicio = findnext('{', t, findfirst("window.LIBRO_AYUDA", t)[1])
-    ay = JSON.parse(rstrip(rstrip(t[inicio:end]), ';'))
+    ay = JSON.parse(String(rstrip(rstrip(t[inicio:end]), ';')))
     out = Elemento[]
     for (nombre, entradas) in ay["nombres"], e in entradas
         doc = something(get(e, "doc", nothing), "")
