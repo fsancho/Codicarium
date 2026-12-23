@@ -1,0 +1,164 @@
+#=
+ventana.jl — EL SCRIPTORIUM COMO UN PROGRAMA MÁS: su icono, su ventana propia y sin ventana negra (de momento, en Windows).
+
+  · El ICONO: un acceso directo (en el escritorio y en el menú de inicio) que lanza `scriptorium.bat ventana` sin consola
+    (`conhost --headless`) y con la carpeta de trabajo en la aplicación (la ruta no va en la orden: con espacios o acentos
+    no arrancaba). Lo crea el botón «Crear el icono» de la portada: `crear_icono`.
+  · La VENTANA: Chrome, Edge o Brave en «modo aplicación» (`--app=`: sin pestañas ni barra de direcciones), con el perfil
+    de siempre del autor. Sin ninguno de los tres, el navegador que tenga.
+  · CERRARLO: sin ventana negra que cerrar, el programa acaba solo al cerrar su ventana. Cada página del Scriptorium
+    mantiene una conexión con `escuchar` (navegacion.html): cuando se corta (el navegador la corta al cerrar la página,
+    aunque esté parada en segundo plano: por eso no se cuentan preguntas periódicas), `vigilar` espera un poco (una
+    recarga, un cambio de página) y termina; NUNCA si hay algo `ocupado` (un panel abierto desde aquí, un trabajo en
+    marcha): cortarlo perdería lo que el autor tenga a medias. El icono, entonces, vuelve a abrir la ventana del que
+    sigue en marcha. También hay un botón «Cerrar».
+
+Con `scriptorium.bat` a secas (la ventana negra), nada de esto actúa. Lo que se escribiría en la consola queda en
+~/.libros-vivos/scriptorium-<puerto>.log. Solo usa lo que trae Julia de serie: se carga antes que los paquetes.
+=#
+module Ventana
+
+using Sockets
+
+"¿Se ha abierto con el icono? (scriptorium.bat ventana)"
+const ACTIVA = get(ENV, "SCRIPTORIUM_VENTANA", "") == "1"
+
+# ── La ventana ──
+const NAVEGADORES = [("Chrome", ["Google", "Chrome", "Application", "chrome.exe"]),
+                     ("MSEdge", ["Microsoft", "Edge", "Application", "msedge.exe"]),
+                     ("Brave", ["BraveSoftware", "Brave-Browser", "Application", "brave.exe"])]
+"El navegador para el modo aplicación: el del autor, si es uno de ellos; si no, el primero que haya. O nothing."
+function navegador()
+    Sys.iswindows() || return nothing
+    bases = [ENV[v] for v in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA") if haskey(ENV, v)]
+    hay = [(n, joinpath(b, r...)) for (n, r) in NAVEGADORES for b in bases if isfile(joinpath(b, r...))]
+    isempty(hay) && return nothing
+    clave = raw"HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice"
+    suyo = try read(pipeline(Cmd(`reg query $clave /v ProgId`; ignorestatus = true); stderr = devnull), String) catch; "" end
+    i = findfirst(h -> occursin(h[1], suyo), hay)
+    return hay[something(i, 1)][2]
+end
+"Abre `url` en una ventana propia. `false` si no se puede (y entonces, el navegador de siempre)."
+function abrir(url)
+    exe = navegador()
+    exe === nothing && return false
+    try
+        # (SCRIPTORIUM_NAVEGADOR_OPCIONES: para probar, p. ej. con un perfil aparte)
+        opciones = split(get(ENV, "SCRIPTORIUM_NAVEGADOR_OPCIONES", ""), '|'; keepempty = false)
+        run(Cmd(`$exe --app=$url $opciones`; detach = true); wait = false)
+        return true
+    catch
+        return false
+    end
+end
+
+"Lo que iría a la consola, a un fichero (uno por puerto: el de otro Scriptorium abierto no se puede escribir)."
+function registro(puerto)
+    try
+        f = joinpath(mkpath(joinpath(homedir(), ".libros-vivos")), "scriptorium-$puerto.log")
+        io = open(f, "w")
+        redirect_stdout(io); redirect_stderr(io)
+        @async while true
+            sleep(2)
+            flush(io)
+        end
+        atexit(() -> flush(io))
+    catch
+    end
+end
+
+"""
+La dirección del Scriptorium de esta misma aplicación que ya esté en marcha, o `nothing`. Antes de cargar nada: así el
+icono abre su ventana en un segundo. Se lo pregunta con `?abrir`, que además le dice que no termine: viene una ventana.
+"""
+function en_marcha(raiz, puertos, libre)
+    buscado = "\"biblioteca\":\"" * replace(raiz, "\\" => "\\\\") * "\""
+    for p in puertos
+        libre(p) && continue
+        respuesta = Ref("")
+        sock = try connect(ip"127.0.0.1", p) catch; continue end
+        plazo = Timer(_ -> close(sock), 4)
+        try
+            write(sock, "GET /quien?abrir HTTP/1.1\r\nHost: 127.0.0.1:$p\r\nConnection: close\r\n\r\n")
+            respuesta[] = read(sock, String)
+        catch
+        finally
+            close(plazo); close(sock)
+        end
+        occursin(buscado, respuesta[]) && return "http://127.0.0.1:$p/"
+    end
+    return nothing
+end
+
+# ── Saber si la ventana sigue abierta ──
+const PUERTO = Ref(0)                   # (el de las conexiones; 0: sin ventana propia, las páginas no se conectan)
+const ABIERTAS = Ref(0)
+const DESDE = Ref(Inf)                  # (desde cuándo no hay ninguna, más la espera que haga falta)
+const ESPERA = 20.0
+
+"Escucha las conexiones de las páginas, en un puerto propio: cada una dura lo que dure su página."
+function escuchar(puerto_scriptorium)
+    puerto, srv = listenany(ip"127.0.0.1", 18090)
+    PUERTO[] = puerto
+    DESDE[] = time() + 60               # (la primera vez, con tiempo para que el navegador arranque)
+    @async while isopen(srv)
+        sock = try accept(srv) catch; break end
+        @async try
+            while !isempty(readline(sock)) end
+            write(sock, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\n" *
+                        "Access-Control-Allow-Origin: http://127.0.0.1:$puerto_scriptorium\r\n\r\n: aquí\n\n")
+            ABIERTAS[] += 1
+            try
+                while !eof(sock) readavailable(sock) end
+            finally
+                ABIERTAS[] -= 1
+                ABIERTAS[] == 0 && (DESDE[] = max(DESDE[], time()))
+            end
+        catch
+        finally
+            close(sock)
+        end
+    end
+end
+"Que no termine todavía: viene una ventana nueva."
+esperar_ventana() = (DESDE[] = max(DESDE[] == Inf ? 0.0 : DESDE[], time() + 20))
+
+"Termina el programa cuando su ventana lleva un rato cerrada y no hay nada `ocupado()`."
+function vigilar(ocupado)
+    @async while true
+        sleep(2)
+        (ABIERTAS[] > 0 || time() < DESDE[] + ESPERA) && continue
+        try ocupado() catch; true end && continue
+        println("· La ventana se ha cerrado y no hay nada en marcha: fin.")
+        exit(0)
+    end
+end
+
+# ── El icono ──
+"Las carpetas donde va: el escritorio y el menú de inicio. (SCRIPTORIUM_ICONOS: otra, para probar)"
+function carpetas_icono()
+    haskey(ENV, "SCRIPTORIUM_ICONOS") && return [ENV["SCRIPTORIUM_ICONOS"]]
+    orden = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; [Environment]::GetFolderPath('Desktop'); [Environment]::GetFolderPath('Programs')"
+    return filter(isdir, strip.(split(read(`powershell -NoProfile -Command $orden`, String), '\n'; keepempty = false)))
+end
+"Crea (o rehace, si la aplicación ha cambiado de carpeta) los accesos directos. Devuelve cuántos."
+function crear_icono(raiz)
+    Sys.iswindows() || error("solo en Windows")
+    orden = raw"""
+        $ErrorActionPreference = 'Stop'
+        $s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:ICONO_LNK)
+        $s.TargetPath = "$env:SystemRoot\System32\conhost.exe"
+        $s.Arguments = '--headless cmd.exe /c .\scriptorium.bat ventana'
+        $s.WorkingDirectory = $env:ICONO_RAIZ
+        $s.IconLocation = "$env:ICONO_RAIZ\biblioteca\icono.ico"
+        $s.Description = 'Scriptorium'
+        $s.Save()"""
+    carpetas = carpetas_icono()
+    for c in carpetas
+        entorno = merge(Dict(ENV), Dict("ICONO_LNK" => joinpath(c, "Scriptorium.lnk"), "ICONO_RAIZ" => String(raiz)))
+        run(pipeline(Cmd(`powershell -NoProfile -Command $orden`; env = entorno); stdout = devnull, stderr = devnull))
+    end
+    return length(carpetas)
+end
+
+end # module

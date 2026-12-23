@@ -107,6 +107,9 @@
   <div id="aplicacion"></div>
   <div id="aviso"></div>
   <div id="lista"></div>
+  <p class="nota" id="icono" hidden><span data-t>¿Quieres abrir el Scriptorium como un programa más, en su propia ventana y sin la ventana negra?</span>
+    <button class="sec" id="b-icono" data-t>Crear el icono</button></p>
+  <div id="icono-aviso"></div>
 </main>
 <script>
 'use strict';
@@ -349,12 +352,23 @@ function mirarAplicacion() {
     $('#b-app').onclick = () => {
       $('#b-app').disabled = true;
       api('/api/aplicacion', {}).then(r => aviso('#aplicacion', 'ok', r.ya ? t('La aplicación ya estaba al día.') :
+        __VENTANA__ ? t('Aplicación al día ({antes} → {commit}). Para usarla, pulsa <b>Cerrar</b> (arriba a la derecha) y vuelve a abrir el Scriptorium con su icono; después, pon al día el sistema de cada códice con su botón.',
+          {antes: esc(r.antes), commit: esc(r.commit)}) :
         t('Aplicación al día ({antes} → {commit}). Para usarla, <b>cierra la ventana negra del Scriptorium y vuelve a abrirla</b> (doble clic en <code>scriptorium.bat</code>, o <code>scriptorium.sh</code>); después, pon al día el sistema de cada códice con su botón.',
           {antes: esc(r.antes), commit: esc(r.commit)})))
         .catch(e => { aviso('#aplicacion', 'error', esc(e.message)); });
     };
   }).catch(() => aviso('#aplicacion'));
 }
+
+// ── El icono (de momento, en Windows; biblioteca/ventana.jl): abierto con él, ya no hace falta ofrecerlo ──
+$('#icono').hidden = !__WINDOWS__ || !!__VENTANA__;
+$('#b-icono').onclick = () => {
+  $('#b-icono').disabled = true;
+  api('/api/icono', {}).then(() => aviso('#icono-aviso', 'ok', t('Hecho: «Scriptorium» está en el escritorio y en el menú de inicio. Cierra este (la ventana negra) y ábrelo con el icono.')))
+    .catch(e => aviso('#icono-aviso', 'error', t('No se ha podido crear el icono: {error}', {error: esc(e.message)})))
+    .finally(() => { $('#b-icono').disabled = false; });
+};
 
 document.addEventListener('click', ev => document.querySelectorAll('details.mas[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
 cargar();

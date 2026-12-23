@@ -1,6 +1,7 @@
 #=
 biblioteca.jl — EL SCRIPTORIUM: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
 
+    el icono «Scriptorium» (en Windows; se crea con un botón de la portada: ventana.jl)      o
     scriptorium.bat (doble clic, en la raíz del repositorio del sistema; scriptorium.sh en Mac y Linux)      o      julia biblioteca/biblioteca.jl
 
 Una página local con los códices de este ordenador: abrir el panel de cada uno, ver el códice, crear uno nuevo con un
@@ -33,8 +34,18 @@ const PUERTOS = 8090:8099
 # (lo PRIMERO, con lo que trae Julia de serie: la página de arranque en el navegador, que cuenta cada fase y se convierte
 #  en el Scriptorium cuando está listo; Julia/Servidor/src/arranque.jl, la misma del panel y del servidor del códice)
 include(joinpath(RAIZ, "Julia", "Servidor", "src", "arranque.jl"))
+# (abierto con su icono: en una ventana propia y sin consola; si ya está en marcha, solo se abre otra vez su ventana)
+include(joinpath(@__DIR__, "ventana.jl"))
+abrir_ventana(url) = Ventana.abrir(url) || Arranque.abrir(url)
+if Ventana.ACTIVA
+    let url = Ventana.en_marcha(RAIZ, PUERTOS, Arranque.puerto_libre)
+        url === nothing || (abrir_ventana(url); exit(0))
+    end
+end
 const PUERTO = Arranque.primero_libre(PUERTOS)
-Arranque.empezar(RAIZ, PUERTO; perfil = :scriptorium, idioma_autor = true)
+Ventana.ACTIVA && Ventana.registro(PUERTO)
+Arranque.empezar(RAIZ, PUERTO; perfil = :scriptorium, idioma_autor = true, ventana = Ventana.ACTIVA,
+                 abridor = Ventana.ACTIVA ? abrir_ventana : Arranque.abrir)
 try
     # (descargada en un zip, sin .git: la primera vez se convierte en un clon del repositorio, sin tocar sus ficheros)
     include(joinpath(@__DIR__, "aplicacion.jl"))
@@ -1151,6 +1162,24 @@ function comun_accion(d)
     error(ta("acción desconocida: {accion}"; accion = accion))
 end
 
+# ── Su icono, su ventana y cerrarlo (ventana.jl) ───────────────────────────────────────────────────────────────────────
+"Lo que se cortaría al cerrar el Scriptorium: los paneles arrancados desde aquí (sus títulos) y el trabajo en marcha."
+function en_curso()
+    ids = lock(() -> [id for (id, a) in ARRANCADOS if process_running(a.proceso)], CERROJO)
+    paneles = map(ids) do id
+        try string(dato(configuracion_libro(ruta_de(id)), "libro", "titulo", id)) catch; id end
+    end
+    return Dict("paneles" => paneles, "trabajo" => TRABAJO["activa"] ? TRABAJO["que"] : PROPUESTA["activa"] ? ta("Conceptos comunes") : "")
+end
+ocupado() = (e = en_curso(); !isempty(e["paneles"]) || !isempty(e["trabajo"]))
+"Cierra el Scriptorium; si hay algo en curso, antes lo dice, y solo sigue cuando se confirma (`seguro`)."
+function salir(seguro)
+    seguro || !ocupado() || return merge(en_curso(), Dict("preguntar" => true))
+    @async (sleep(0.7); exit(0))         # (que la respuesta llegue antes)
+    return Dict("ok" => true)
+end
+crear_icono() = Dict("ok" => true, "cuantos" => Ventana.crear_icono(RAIZ))
+
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(x))
 
@@ -1212,11 +1241,16 @@ function atender(req::HTTP.Request)
         pagina = ruta == "/esperando" ? "esperando.html" : ruta == "/conceptos" ? "conceptos.html" :
                  ruta == "/todos" ? "todos.html" : ruta == "/comun" ? "comun.html" : "biblioteca.html"
         # (la clave, también en la barra: su selector de idioma la usa)
-        html = replace(navegacion(read(joinpath(@__DIR__, pagina), String)), "__CLAVE__" => CLAVE)
+        html = replace(navegacion(read(joinpath(@__DIR__, pagina), String)), "__CLAVE__" => CLAVE,
+                       "__VENTANA__" => string(Ventana.PUERTO[]), "__WINDOWS__" => string(Sys.iswindows()))
+        html = replace(html, "</head>" => "<link rel=\"icon\" href=\"/icono.ico\"></head>"; count = 1)
         Comun.Idioma.al_dia_autor!(RAIZ; catalogos = CATALOGOS_AUTOR)
         html = Comun.Idioma.con_idioma_autor(html, "/sistema/md/idioma.js", ["/sistema/herramientas/idiomas/", "/sistema/biblioteca/idiomas/"])
         return HTTP.Response(200, ["Content-Type" => "text/html; charset=utf-8", "Cache-Control" => "no-store"], html)
+    elseif ruta == "/icono.ico"
+        return HTTP.Response(200, ["Content-Type" => "image/x-icon", "Cache-Control" => "max-age=86400"], read(joinpath(@__DIR__, "icono.ico")))
     elseif ruta == "/quien"
+        endswith(req.target, "?abrir") && Ventana.esperar_ventana()
         return json(Dict("biblioteca" => RAIZ))
     elseif ruta == "/arranque"
         # (la página de arranque, arrancando.html, pregunta esto hasta que contesta el Scriptorium: entonces se va a la portada)
@@ -1254,6 +1288,8 @@ function atender(req::HTTP.Request)
         ruta == "/api/arrancar" && return json(arrancar_codice(String(datos["id"])))
         ruta == "/api/actualizar" && return json(actualizar(String(datos["id"]), get(datos, "guardar_antes", false) === true))
         ruta == "/api/aplicacion" && return json(Aplicacion.poner_al_dia(RAIZ))
+        ruta == "/api/salir" && return json(salir(get(datos, "seguro", false) === true))
+        ruta == "/api/icono" && return json(crear_icono())
         ruta == "/api/conceptos" && return json(conceptos_accion(datos))
         ruta == "/api/todos" && return json(todos_accion(datos))
         ruta == "/api/comun" && return json(comun_accion(datos))
@@ -1266,6 +1302,7 @@ end
 
 function abrir_navegador(url)
     get(ENV, "CODICE_NO_NAVEGADOR", "") in ("", "0") || return
+    Ventana.ACTIVA && Ventana.abrir(url) && return
     try
         Sys.iswindows() ? run(`cmd /c start "" $url`; wait = false) : Sys.isapple() ? run(`open $url`; wait = false) :
                           run(`xdg-open $url`; wait = false)
@@ -1294,7 +1331,9 @@ stdout isa Base.TTY && (Sys.iswindows() ? ccall((:SetConsoleTitleW, "kernel32"),
 println(ta("Scriptorium en {url}   (para cerrarlo, cierra esta ventana o pulsa Ctrl+C)"; url = "http://127.0.0.1:$PUERTO/"))
 const PAGINA_ARRANQUE = Arranque.abierta()
 Arranque.terminar()                  # (deja el puerto, en el que estaba la página de arranque, al servidor de verdad)
+Ventana.ACTIVA && Ventana.escuchar(PUERTO)
 servidor = HTTP.serve!(atender, "127.0.0.1", PUERTO)
+Ventana.ACTIVA && Ventana.vigilar(ocupado)      # (cerrada su ventana, termina: no hay otra que cerrar)
 PAGINA_ARRANQUE || abrir_navegador("http://127.0.0.1:$PUERTO/")   # (si no, la página de arranque se va a la portada)
 # (y, mientras el autor mira la portada, se prepara «Conceptos comunes»: su primera llamada compilaba en ella ~2 s)
 @async try conceptos_estado() catch end

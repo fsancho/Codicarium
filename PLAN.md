@@ -1285,3 +1285,10 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
 - [x] (23-12-2026) Al seleccionar SOLO una fórmula no salía el globo de la selección (el navegador da un texto vacío:
       MathJax la dibuja con la hoja de estilo). Ahora salen sus cuatro botones (preguntar, explicar, nota y subrayar) y
       se busca, además, con el texto que la rodea. Probado arrastrando con el ratón, en línea y centradas.
+- [x] (23-12-2026, lo pidió el autor: que el Scriptorium parezca un programa más, sin Electron) En WINDOWS, un ICONO
+      (botón «Crear el icono» de la portada: escritorio y menú de inicio) que lo abre en su VENTANA (Chrome, Edge o Brave en
+      modo aplicación) y sin ventana negra: `biblioteca/ventana.jl`, `scriptorium.bat ventana`, `biblioteca/icono.svg` e
+      `icono.ico`. Se cierra con «Cerrar» o al cerrar su ventana (a los 20 s), salvo que haya un panel abierto desde él o un
+      trabajo en marcha: sigue, y el icono vuelve a abrir su ventana. `scriptorium.bat` a secas, como siempre. Probado con
+      un perfil y una carpeta personal aparte. El autor lo ha usado y va bien. Falta: Mac y Linux;
+      un instalador, solo si otros autores se atascan (se habló de Inno Setup).

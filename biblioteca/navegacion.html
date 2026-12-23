@@ -18,6 +18,9 @@
   .titulo-pagina .que { font-size: .88em; color: #777; }
   .titulo-pagina .acciones-pagina { margin-left: auto; display: flex; gap: .6em; flex-wrap: wrap; }
   .nav .idioma-autor { margin-left: auto; align-self: center; font-size: .85em; color: #777; display: flex; align-items: center; gap: .3em; }
+  .nav .cerrar { align-self: center; font: inherit; font-size: .85em; color: #1d3a5f; background: #fff; border: 1px solid #d5dae2;
+                 border-radius: 4px; padding: .2em .7em; cursor: pointer; }
+  .nav .cerrar:hover { background: #eef2f7; }
   .nav .idioma-autor select { font: inherit; color: #1d3a5f; border: 1px solid #d5dae2; border-radius: 4px; background: #fff; padding: .15em .3em; }
 </style>
 <header class="nav">
@@ -30,6 +33,8 @@
   </nav>
   <!-- (el IDIOMA DEL AUTOR: el del Scriptorium y los paneles, una preferencia personal; diseno/PLAN_IDIOMAS.md, fase 2) -->
   <label class="idioma-autor" title="El idioma en que trabajas: el del Scriptorium y el de los paneles de tus códices (no el de los códices, que es el de cada uno, en su configuración)" data-t-title="El idioma en que trabajas: el del Scriptorium y el de los paneles de tus códices (no el de los códices, que es el de cada uno, en su configuración)">🌐 <select id="idioma-autor" aria-label="Idioma" data-t-aria-label="Idioma"></select></label>
+  <!-- (solo si se ha abierto con su icono: sin ventana negra, se cierra desde aquí o cerrando la ventana; ventana.jl) -->
+  <button type="button" class="cerrar" id="cerrar-todo" hidden title="Cierra el Scriptorium y los paneles abiertos desde él" data-t-title="Cierra el Scriptorium y los paneles abiertos desde él" data-t>Cerrar</button>
 </header>
 <script>
 (function () {
@@ -46,5 +51,32 @@
                                 body: JSON.stringify({idioma: sel.value})})
       .then(function () { location.reload(); });
   };
+
+  // Abierto con su icono: esta conexión, que dura lo que la página, dice al Scriptorium que su ventana sigue abierta
+  var PUERTO_VENTANA = __VENTANA__;
+  if (!PUERTO_VENTANA) return;
+  var t = CODICE_IDIOMA.t, viva = new EventSource('http://127.0.0.1:' + PUERTO_VENTANA + '/');
+  var boton = document.getElementById('cerrar-todo');
+  boton.hidden = false;
+  function cerrar(seguro) {
+    fetch('/api/salir', {method: 'POST', headers: Object.assign({'Content-Type': 'application/json'}, cab), body: JSON.stringify({seguro: seguro})})
+      .then(function (r) { return r.json(); }).then(function (r) {
+        if (r.preguntar) {
+          var que = r.paneles.map(function (p) { return '· ' + t('El panel de «{titulo}»', {titulo: p}); })
+            .concat(r.trabajo ? ['· ' + r.trabajo] : []).join('\n');
+          if (confirm(t('¿Cerrar el Scriptorium? Se cerrará también lo que hay en marcha (guarda antes lo que estés escribiendo):') + '\n\n' + que)) cerrar(true);
+          return;
+        }
+        cerrado();
+      }).catch(function () { if (seguro) cerrado(); });       // (puede apagarse antes de que llegue su respuesta)
+  }
+  function cerrado() {
+    viva.close();
+    document.body.innerHTML = '<main style="text-align:center;padding:4em 1em"><h1></h1><p></p></main>';
+    document.querySelector('h1').textContent = t('El Scriptorium está cerrado');
+    document.querySelector('main p').textContent = t('Ya puedes cerrar esta ventana. Para volver a abrirlo, usa su icono.');
+    window.close();
+  }
+  boton.onclick = function () { cerrar(false); };
 })();
 </script>
