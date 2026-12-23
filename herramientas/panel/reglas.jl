@@ -126,6 +126,8 @@ end
 
 function regla_paquete(r, E)
     p = E["paquete"]
+    get(p, "no_hace_falta", false) === true &&
+        return Dict("base" => ["aldia", ta("no hace falta: el código del códice se ejecuta en el navegador, sin instalar nada")])
     # (sin la web del códice no se puede hacer: empaquetar.jl la necesita; eso no lo arregla una tarea, sino el autor)
     accion = get(p, "sin_web", false) === true ?
              Dict{String, Any}("enlace" => "/configuracion", "rotulo" => ta("Pon la web del códice en Configuración →")) : accion_tarea("paquete")

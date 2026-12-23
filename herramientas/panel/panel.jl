@@ -318,7 +318,9 @@ function estado()
         "libro" => avisos(!isfile(libro) || mtime(conceptos_json) > mtime(libro) || mtime(portada) > mtime(libro),
                           ta("el mapa o la portada son más recientes que libro.json")),
         # (sin_web: sin la web del códice en libro.toml no se puede hacer el paquete; reglas.jl lo dice en vez de lanzarlo)
-        "paquete" => let sin_web = isempty(strip(string(dato(configuracion_libro(RAIZ), "web", "url", ""))))
+        # (no_hace_falta: un códice solo de JavaScript, que se ejecuta entero en el navegador)
+        "paquete" => solo_navegador(RAIZ) ? Dict("no_hace_falta" => true, "fecha" => "—", "aviso" => "") :
+                     let sin_web = isempty(strip(string(dato(configuracion_libro(RAIZ), "web", "url", ""))))
                          isfile(version) ? Dict("fecha" => fecha(mtime(version)), "sin_web" => sin_web,
                                                 "aviso" => avisos(mas_reciente(julia_dist) > mtime(version),
                                                                   ta("hay ficheros de Julia/ más recientes que el paquete"))) :

@@ -1198,31 +1198,42 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       esa sección). El ✓ de una sección en el índice del capítulo, solo con todas sus subsecciones leídas (se marcaba al
       leer la entradilla). Y en IA, 129 preguntas de autoevaluación escritas el 28 y el 29-11-2026 sin barajar (la
       correcta, en la A; con ids a mano que compartían el principio): barajadas con una semilla del id entero.
-- [ ] (21-12-2026, Teoría de la Computabilidad) Una cita de UNA sola línea (`> texto`) no la reconoce markdeep 2.01:
+- [x] (21-12-2026, Teoría de la Computabilidad) Una cita de UNA sola línea (`> texto`) no la reconoce markdeep 2.01:
       sale el `>` tal cual; con dos líneas o más, sí. Escollo para CONVENCIONES §2 (y CONVENTIONS) o, mejor, que
       markdeep-plus la reconozca.
-- [ ] (21-12-2026, Teoría de la Computabilidad) El índice del asistente (`md/asistente_indice.js`) deja un «]» suelto
+      HECHO (23-12-2026): markdeep-plus le añade una línea `>` vacía y sale como cita. Lo que markdeep
+      no reconoce es una cita SANGRADA (dentro de un `!!!` o de una lista), tenga las líneas que tenga: escollo en
+      CONVENCIONES §2.
+- [x] (21-12-2026, Teoría de la Computabilidad) El índice del asistente (`md/asistente_indice.js`) deja un «]» suelto
       de cada nota al margen `^[…]`: «…Teoría de la Recursión ... veremos por qué a lo largo de este libro.] es una…»
       (quita el `^[` pero no su cierre).
-- [ ] (21-12-2026, Teoría de la Computabilidad) Los bloques de JavaScript no se ejecutan igual en el navegador y en el
+      HECHO (23-12-2026): `abrir_notas` (`herramientas/asistente/indice.jl`) quita también el cierre.
+- [x] (21-12-2026, Teoría de la Computabilidad) Los bloques de JavaScript no se ejecutan igual en el navegador y en el
       comprobador de Node (`Julia/Servidor/src/ejercicios_javascript.js`): el navegador convierte los `let`/`const`/`class`
       de primer nivel en `var` (quedan en `globalThis` y se pueden redefinir), y Node no (un `const` no está en `globalThis`
       y redefinirlo en otro bloque da error). Goto.js lo esquiva buscando el nombre con una evaluación indirecta; lo suyo
       sería que el comprobador hiciera la misma conversión.
-- [ ] (21-12-2026, Teoría de la Computabilidad) La ayuda emergente (`herramientas/ayuda/generar_ayuda.jl`) no recoge las
+      HECHO (23-12-2026): el comprobador de Node hace la misma conversión que la página, con el mismo
+      código (el trozo marcado `<redefinible>` de `md/ejecutor_javascript.js`).
+- [x] (21-12-2026, Teoría de la Computabilidad) La ayuda emergente (`herramientas/ayuda/generar_ayuda.jl`) no recoge las
       funciones de JavaScript con nombre griego (`function Π(i, n)`, `function μ(f)` de `Recursivas.js`: salen `Pi` y
       `mu`, sus alias) ni las constantes con JSDoc (`/** … @type {Function} */ var S = …`). Su expresión regular solo
       admite identificadores ASCII.
-- [ ] (21-12-2026, Teoría de la Computabilidad) Un `~~~~ JS live ejercicio` se ejecuta también como bloque anterior
+      HECHO (23-12-2026): nombres con cualquier letra, y las constantes cuyo JSDoc tenga `@type
+      {Function}` o `@param`.
+- [x] (21-12-2026, Teoría de la Computabilidad) Un `~~~~ JS live ejercicio` se ejecuta también como bloque anterior
       cuando el lector ejecuta uno de después: si el esqueleto da un error (p. ej. está vacío y la librería lo rechaza),
       corta los siguientes. Escollo para CONVENCIONES §3: el esqueleto de un ejercicio ha de ejecutarse sin error
       (o que la página no cuente los ejercicios entre los anteriores que corta).
-- [ ] (21-12-2026, Teoría de la Computabilidad) `herramientas/mapa/resumenes.jl --respuestas=…` solo acepta las
+      HECHO (23-12-2026): un ejercicio que falla ya no corta los bloques de detrás (en ningún
+      lenguaje); un bloque normal que falla, sí, como antes.
+- [x] (21-12-2026, Teoría de la Computabilidad) `herramientas/mapa/resumenes.jl --respuestas=…` solo acepta las
       respuestas escritas DENTRO del cuaderno de `--pedir`: en un fichero aparte con las mismas marcas `##### SECCIÓN`
       falta la línea `HUELLA:` de cada sección y rechaza todas con «su texto ha cambiado desde que se pidió (pídela de
       nuevo)», que confunde (el texto no ha cambiado). `proponer_conceptos.jl` sí acepta un fichero aparte. O que lea
       la huella del cuaderno de la petición, o que el aviso diga «falta la huella de la sección».
-- [ ] (21-12-2026, Teoría de la Computabilidad) Un códice cuyo código es SOLO JavaScript (bloques `~~~~ JS live`,
+      HECHO (23-12-2026): el aviso dice que falta la línea HUELLA y de dónde copiarla.
+- [x] (21-12-2026, Teoría de la Computabilidad) Un códice cuyo código es SOLO JavaScript (bloques `~~~~ JS live`,
       librerías en `Javascript/Librerias/`) recibe del esqueleto lo de un códice de Julia: `Julia/empieza.html`
       («instala Julia y el paquete de prácticas»), la tarjeta «Empieza aquí» de la portada con ese texto, el enlace
       «▶ Empieza aquí» de la ficha del portal (`actualizar_cursos.jl` lo pone si el fichero existe) y un paquete de
@@ -1231,6 +1242,10 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       también en Node). Para el sistema: que `nuevo_libro.jl` (o «Aplicar la configuración») sepa de un códice sin
       Julia (`[codigo] lenguaje = "javascript"`, que hoy no parece usarse) y le dé otro «Empieza aquí» y otro paquete,
       o ninguno.
+      HECHO (23-12-2026): `nuevo_libro.jl --lenguaje javascript` (y «Código» en el formulario del
+      Scriptorium) da otro «Empieza aquí», otro capítulo, librería y práctica de muestra (`esqueleto_javascript/`) y
+      carpetas `Javascript/…`; `solo_navegador` (`configuracion.jl`) dice qué códices no necesitan paquete, y ni se
+      hace ni se publica. Teoría de la Computabilidad se declara así desde el 23-12-2026.
 - [x] (23-12-2026, Teoría de la Computabilidad; lo pidió el autor) Recorrer PASO A PASO una computación con un
       deslizador obligaba a arrastrarlo un solo paso. `deslizador(nombre, {…, botones: true}, alCambiar)` (en inglés,
       `buttons: true`) pone ◀ y ▶ a sus lados, que lo mueven un paso (y el deslizador los sigue: un bloque no puede

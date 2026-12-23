@@ -400,6 +400,7 @@ function crear(datos)
                           "subtitulo" => strip(string(get(datos, "subtitulo", ""))), "autor-url" => "", "afiliacion" => "",
                           "anio" => string(year(today())), "idioma" => strip(string(get(datos, "idioma", "es"))), "clave" => "", "web" => "", "librerias" => "Julia/Librerias",
                           "practicas" => "Julia/Practicas", "proyectos" => "Julia/Proyectos", "ignorar" => "",
+                          "lenguaje" => string(get(datos, "lenguaje", "julia")),
                           "git" => true, "ejemplo" => get(datos, "ejemplo", false) === true, "carpeta-existente" => false,
                           "sin-ejemplos" => false)
     # «A partir de un libro en LaTeX»: sin ejemplos, y sus fuentes COPIADAS a LaTeX/ (herramientas/importar/migracion.jl)
@@ -860,6 +861,9 @@ function probar_paquetes(avisar, lista, local_::Bool, julia::AbstractString, lim
         TRABAJO["parar"][] && break
         if isempty(strip(string(dato(configuracion_libro(ruta), "libro", "nombre_clave", ""))))
             avisar(ta("{titulo}: no tiene paquete de prácticas"; titulo = titulo)); continue
+        end
+        if solo_navegador(ruta)
+            avisar(ta("{titulo}: no necesita paquete de prácticas (su código se ejecuta en el navegador)"; titulo = titulo)); continue
         end
         if !local_ && isempty(strip(string(dato(configuracion_libro(ruta), "web", "url", ""))))
             avisar(ta("{titulo}: no tiene web, así que no hay paquete publicado (para el de descargas/, marca esa casilla)"; titulo = titulo)); continue

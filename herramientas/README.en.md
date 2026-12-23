@@ -391,7 +391,7 @@ the map engine, the panel and these tools) and which ones, inside those folders,
 this codex in the panel is in `panel/piezas_libro.json` and `panel/tareas_libro.json`. The code folders are read
 from libro.toml (`[codigo]`): no tool should write `Julia/IALib` by hand (use `carpeta_codigo`).
 
-    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta vacía> --titulo "…" --autor "…" [--web URL] [--idioma en] [--git]
+    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta vacía> --titulo "…" --autor "…" [--web URL] [--idioma en] [--lenguaje javascript] [--git]
 
 copies the system, puts in the skeleton (home page, a chapter with a runnable block, an example library and exercise
 script, empty registers) and applies the configuration. With `--idioma` (by default, `es`), the codex is born in that language:
@@ -401,7 +401,11 @@ of the example can have its VARIANT in a language beside it (`LEEME.en.md`, `ind
 original; and the NAMES of the template (the folders of the example chapters, the ids that come from them, the
 example libraries and functions) are changed according to `nuevo_libro/nombres.toml` (`Primer_Capitulo` → `First_Chapter`…).
 Both things, in `nuevo_libro/plantilla.jl`, which the «First steps» card also uses to recognise the example
-chapters. To MIGRATE an earlier codex (the folder already has its chapters
+chapters. With `--lenguaje javascript`, a codex whose code is ONLY JavaScript: folders `Javascript/…` and, in place of
+what the skeleton has of Julia, what is in `esqueleto_javascript/` (the chapter, the library, the exercise script and a
+«Start here» that does not ask to install anything). Such a codex (`solo_navegador`, in
+`Julia/Servidor/src/configuracion.jl`: that language, no other and no companion servers) has no exercise package: it is
+neither built nor published. To MIGRATE an earlier codex (the folder already has its chapters
 in `Temas/`): `--carpeta-existente` (overwrites nothing that is there), `--sin-ejemplos` (without an example chapter, library or
 exercise script; the index, with the chapters it finds) and `--ignorar "Carpeta1,Carpeta2"` (to `.gitignore`).
 First case: «Lógica Computacional» (25-11-2026). To UPDATE the system of a codex already created (from the

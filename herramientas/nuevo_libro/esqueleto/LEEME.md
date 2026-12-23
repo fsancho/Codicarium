@@ -1,7 +1,7 @@
 # {{titulo}}
 
 Un códice, hecho con {{sistema}}: capítulos en markdeep con bloques
-de código ejecutables, librerías propias en Julia, mapa de conceptos, cursos como itinerarios y un panel de
+de código ejecutables, librerías propias en {{lenguaje_nombre}}, mapa de conceptos, cursos como itinerarios y un panel de
 mantenimiento que vigila que todo siga al día.
 
 ## Primeros pasos

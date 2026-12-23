@@ -34,7 +34,7 @@ include(joinpath(@__DIR__, "reemplazar.jl"))
 #  un curso nuevos—, en su idioma. En la herramienta: using Main.Comun.Idioma: t, tn; e Idioma.cargar!(raiz) antes)
 include(joinpath(@__DIR__, "..", "..", "Julia", "Servidor", "src", "idioma.jl"))
 
-export RAIZ_SISTEMA, ta, tna, ta_luego, ta_dato, instrucciones_modelo, configuracion_libro, dato, carpeta_codigo, lenguajes_codigo, carpeta_relativa, incluidos, ficheros_julia,
+export RAIZ_SISTEMA, ta, tna, ta_luego, ta_dato, instrucciones_modelo, configuracion_libro, dato, carpeta_codigo, lenguajes_codigo, solo_navegador, carpeta_relativa, incluidos, ficheros_julia,
        bloques_de_pagina, lenguaje_normalizado,
        ruta_libreria, leer_json, json_texto, leer_texto, escribir_texto, casa_comodin, casa_algun_comodin,
        ruta_desde, desescapar_html, objeto, texto_python, verdadero, Objeto, copiar_con_fecha, recorrer, sustituir_con, FIN_TEXTO_PYTHON, lineas_python, codificar_url,

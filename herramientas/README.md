@@ -386,7 +386,7 @@ el motor del mapa, el panel y estas herramientas) y cuáles, dentro de esas carp
 este códice en el panel está en `panel/piezas_libro.json` y `panel/tareas_libro.json`. Las carpetas del código se leen
 de libro.toml (`[codigo]`): ninguna herramienta debe escribir `Julia/IALib` a mano (usar `carpeta_codigo`).
 
-    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta vacía> --titulo "…" --autor "…" [--web URL] [--idioma en] [--git]
+    julia --project=Julia/Servidor herramientas/nuevo_libro/nuevo_libro.jl <carpeta vacía> --titulo "…" --autor "…" [--web URL] [--idioma en] [--lenguaje javascript] [--git]
 
 copia el sistema, pone el esqueleto (portada, un capítulo con un bloque ejecutable, una librería y una práctica de
 ejemplo, registros vacíos) y aplica la configuración. Con `--idioma` (por omisión, `es`), el códice nace en ese idioma:
@@ -396,7 +396,10 @@ del ejemplo puede tener al lado su VARIANTE en un idioma (`LEEME.en.md`, `index.
 original; y los NOMBRES de la plantilla (las carpetas de los capítulos de ejemplo, los ids que salen de ellas, las
 librerías y funciones de ejemplo) se cambian según `nuevo_libro/nombres.toml` (`Primer_Capitulo` → `First_Chapter`…).
 Las dos cosas, en `nuevo_libro/plantilla.jl`, que usa también la tarjeta «Primeros pasos» para reconocer los capítulos
-de ejemplo. Para MIGRAR un códice anterior (la carpeta ya tiene sus capítulos
+de ejemplo. Con `--lenguaje javascript`, un códice cuyo código es SOLO JavaScript: carpetas `Javascript/…` y, en el sitio
+de lo que el esqueleto tiene de Julia, lo de `esqueleto_javascript/` (el capítulo, la librería, la práctica y un «Empieza
+aquí» que no manda instalar nada). Un códice así (`solo_navegador`, en `Julia/Servidor/src/configuracion.jl`: ese
+lenguaje, ningún otro y sin servidores acompañantes) no tiene paquete de prácticas: ni se hace ni se publica. Para MIGRAR un códice anterior (la carpeta ya tiene sus capítulos
 en `Temas/`): `--carpeta-existente` (no sobrescribe nada de lo que haya), `--sin-ejemplos` (sin capítulo, librería ni
 práctica de ejemplo; el índice, con los capítulos que encuentre) e `--ignorar "Carpeta1,Carpeta2"` (a `.gitignore`).
 Primer caso: «Lógica Computacional» (25-11-2026). Para ACTUALIZAR el sistema de un códice ya creado (desde el

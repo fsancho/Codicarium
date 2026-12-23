@@ -1,7 +1,7 @@
 # {{titulo}}
 
 A codex, made with {{sistema}}: chapters in markdeep with executable code
-blocks, its own Julia libraries, a concept map, courses as reading paths and a maintenance
+blocks, its own {{lenguaje_nombre}} libraries, a concept map, courses as reading paths and a maintenance
 panel that keeps an eye on everything staying up to date.
 
 ## Getting started

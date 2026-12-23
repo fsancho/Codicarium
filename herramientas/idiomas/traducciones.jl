@@ -28,13 +28,13 @@ const IDIOMA_ORIGEN = "es"
 # otros ni los índices que se derivan de cada códice, y el servidor del códice (Julia/Servidor/src/idioma.jl: t y tn
 # en Julia, con los mismos catálogos), el motor del mapa de conceptos, las herramientas que ESCRIBEN páginas del códice
 # (un capítulo o un curso nuevos, una práctica) y los textos {{t:…}} del esqueleto de un códice nuevo (nuevo_libro.jl)
-const ESQUELETO = "herramientas/nuevo_libro/esqueleto"
+const ESQUELETO = "herramientas/nuevo_libro/esqueleto"      # (y esqueleto_javascript)
 const CARPETAS = ["md", joinpath("Julia", "Servidor"), "Mapa", "herramientas"]
 const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.html", "Mapa/*.js", "Mapa/index.html",
                  "herramientas/indice/capitulos.jl", "herramientas/cursos/nuevo_curso.jl", "herramientas/nuevo_libro/nuevo_libro.jl",
                  "herramientas/bibliografia/comun.jl", "herramientas/bibliografia/fuentes_mapa.jl", "herramientas/bibliografia/bibtex.jl",
                  "herramientas/imagenes/generar_creditos.jl", "herramientas/edicion/edicion.jl", "herramientas/practicas/proponer_practica.jl",
-                 ESQUELETO * "/*"]   # («*» vale también «/»)
+                 ESQUELETO * "/*", ESQUELETO * "_javascript/*"]   # («*» vale también «/»)
 const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*",
                     # (lo propio de cada códice: si está en varios idiomas, con su propio catálogo)
                     "md/libro/*",
@@ -54,7 +54,7 @@ const CONJUNTOS = [
      sin = SIN_TEXTOS, julia = ("t", "tn")),
     (id = "autor", nombre = "el panel y las herramientas", catalogos = "herramientas/idiomas", carpetas = ["herramientas"],
      fuentes = ["herramientas/panel/*.html", "herramientas/panel/*.js", "herramientas/*.jl"],
-     sin = [ESQUELETO * "/*", "herramientas/libro/*"], julia = ("ta", "tna")),
+     sin = [ESQUELETO * "/*", ESQUELETO * "_javascript/*", "herramientas/libro/*"], julia = ("ta", "tna")),
     (id = "scriptorium", nombre = "el Scriptorium", catalogos = "biblioteca/idiomas", carpetas = ["biblioteca"],
      fuentes = ["biblioteca/*.html", "biblioteca/*.js", "biblioteca/*.jl"], sin = String[], julia = ("ta", "tna")),
 ]
@@ -154,7 +154,7 @@ function textos_del_sistema(raiz, cj = conjunto("lector"))
     cj.id == "autor" && textos_definiciones!(textos, raiz)
     for rel in ficheros_con_textos(raiz, cj)
         s = read(joinpath(raiz, rel), String)
-        if startswith(rel, ESQUELETO * "/")              # (del esqueleto, solo los {{t:…}}: lo demás es su texto)
+        if any(s -> startswith(rel, ESQUELETO * s), ("/", "_javascript/"))              # (del esqueleto, solo los {{t:…}}: lo demás es su texto)
             for m in eachmatch(r"\{\{t:(.*?)\}\}"s, s)
                 push!(textos, (clave = m[1], plural = false, fichero = rel,
                                linea = count(==('\n'), SubString(s, 1, m.offset)) + 1))

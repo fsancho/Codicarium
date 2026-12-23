@@ -52,7 +52,7 @@ acento_suave = ""
 [codigo]
 # el lenguaje PRINCIPAL del código (el de los bloques `~~~~ Julia live`) y sus carpetas; si el códice usa otro más,
 # una subtabla con las suyas, p. ej. [codigo.python] librerias = "Python/Librerias" (bloques `~~~~ Python live`)
-lenguaje = "julia"
+lenguaje = "{{lenguaje}}"
 librerias = "{{librerias}}"
 practicas = "{{practicas}}"
 proyectos = "{{proyectos}}"
@@ -66,7 +66,7 @@ asistente = ""
 
 [asistente]
 # cómo se presenta el libro en las instrucciones del asistente: «Eres el asistente del libro «<título>», <esto>.»
-descripcion = "un libro con librerías propias en Julia"
+descripcion = "un libro con librerías propias en {{lenguaje_nombre}}"
 lectores = ""
 
 [portal]

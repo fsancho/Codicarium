@@ -172,9 +172,9 @@ function lineas_esperadas(raiz)
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *
                   (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") *
                   (isempty(descargas) ? "" : ", descargas: [" * join(["'$f'" for f in descargas], ", ") * "]") *
-                  # (los LENGUAJES del código, solo si hay más de uno: el de cada bloque ejecutable y la carpeta de sus
+                  # (los LENGUAJES del código, solo si hay más de uno o el principal no es Julia: el de cada bloque ejecutable y la carpeta de sus
                   #  librerías —md/ejecutable.js—; el primero es el principal)
-                  (length(lenguajes) < 2 ? "" : ", lenguajes: {" *
+                  (first.(lenguajes) == ["julia"] ? "" : ", lenguajes: {" *
                       join(["$(replace(l, r"[^a-z0-9]" => "")): '$(js(d["librerias"]))'" for (l, d) in lenguajes], ", ") * "}") *
                   (isempty(solo_servidor) ? "" : ", solo_servidor: {" *
                       join(["$(replace(l, r"[^a-z0-9]" => "")): [" * join(["'$(js(m))'" for m in ms], ", ") * "]" for (l, ms) in solo_servidor], ", ") * "}") * "};"

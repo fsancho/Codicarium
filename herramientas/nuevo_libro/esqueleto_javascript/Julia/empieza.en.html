@@ -1,0 +1,31 @@
+<meta charset="utf-8" lang="{{idioma}}"><script src="../md/tema.js" markdeep="2"></script><plaintext>
+# Start here
+
+In this book the programs are written in **JavaScript** and run **in your browser**: there is nothing to install. The pages of the chapters have blocks of code that you can **run and modify on the page itself**.
+
+## The blocks of code
+
+Each block has a **Run** button (or, with the cursor in the editor, Ctrl+Enter). With **Edit**, the code can be changed before running it: it is the best way to read the book. Some things worth knowing:
+
+* The blocks of a page share what they define and run **in order**, like the cells of a notebook: if you run one, the previous ones it needs are run first. If you change a block, run again the ones that come after it and use it.
+* **Original**, while you edit a block, leaves it as it was in the book; **Restart** forgets everything defined on the page, to start afresh.
+* In the **exercises**, write your solution in the block and press **Check**: your code goes through the exercise's tests and the page tells you which ones fail.
+
+Try it with this block: change the number and run it again.
+
+~~~~ JS live
+let total = 0
+for (let i = 1; i <= 10; i++) total += i
+total
+~~~~
+
+## On your computer (if you like)
+
+It is not needed, but the book's libraries also work with [Node.js](https://nodejs.org), outside the browser. They are the files that the blocks bring in with `load`, and they are in the book's folder `{{librerias}}/`. Download the one you want and, in the same folder, write a file like this one (`test.js`, which runs with `node test.js`), with the name of the library and of what you use from it:
+
+```none
+const { a_function } = require("./ALibrary.js");
+console.log(a_function(10));
+```
+
+In Node there is no `load`: each library is brought in with `require`, naming what is used from it.

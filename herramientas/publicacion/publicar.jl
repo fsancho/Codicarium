@@ -93,7 +93,10 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     fecha_paquete() = DateTime(leer_json(version)["paquete"], dateformat"yyyy-mm-ddTHH:MM")
     # (por minutos: la fecha del paquete no lleva segundos, y un commit de ese mismo minuto no lo hace más viejo)
     desfasado() = !isempty(ultimo) && floor(DateTime(ultimo[1:19], dateformat"yyyy-mm-ddTHH:MM:SS"), Minute) > fecha_paquete()
-    motivo = !hay_paquete() ? ta("no hay paquete de prácticas en descargas/") :
+    # (un códice solo de JavaScript no lo necesita: ni se hace ni se publica, aunque haya uno de antes)
+    con_paquete = !solo_navegador(raiz)
+    motivo = !con_paquete ? "" :
+             !hay_paquete() ? ta("no hay paquete de prácticas en descargas/") :
              desfasado() ? ta("el paquete de prácticas es del {fecha}, anterior al último cambio en las librerías, las prácticas o el servidor ({cambio})";
                               fecha = Dates.format(fecha_paquete(), "dd-mm-yyyy HH:MM"), cambio = replace(first(ultimo, 16), "T" => " ")) : ""
     if !isempty(motivo)
@@ -126,7 +129,7 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
     end
     no_pedidos = [relpath(Main.Edicion.fichero_edicion(raiz, f), raiz) for f in Main.Edicion.FORMATOS if !(f in ed["pedidos"])]
     paquete = [replace(relpath(joinpath(d, f), raiz), '\\' => '/') for (d, _, fs) in recorrer(descargas) for f in fs
-               if !(relpath(joinpath(d, f), raiz) in no_pedidos)]
+               if !(relpath(joinpath(d, f), raiz) in no_pedidos) && (con_paquete || !(f in (zip_paquete, "version.json")))]
 
     # 3. Copiar a publicar/ (rehecha entera: se VACÍA, no se borra, porque en Windows la carpeta puede estar abierta
     #    en el explorador o en la sincronización de Nextcloud)

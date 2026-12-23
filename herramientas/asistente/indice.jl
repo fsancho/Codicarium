@@ -39,10 +39,45 @@ const SIMBOLOS = ["times" => "×", "cdot" => "·", "to" => "→", "rightarrow" =
                   "mathbf" => "", "mathcal" => "", "mathbb" => "", "mathrm" => "", "text" => "", "textbf" => "", "big" => "", "Big" => ""]
 const RE_SIMBOLOS = [Regex("\\\\" * cmd * "(?![a-zA-Z])") => " " * s * " " for (cmd, s) in SIMBOLOS]
 
+"""
+Las notas al margen, `^[texto]`, como texto: sin su `^[` ni el `]` que las cierra. Los corchetes, equilibrados y sin contar
+los del `código`, como en la página (md/markdeep-plus.js, cierreDeNota).
+"""
+function abrir_notas(t)
+    salida = IOBuffer()
+    pila = Bool[]                                  # los corchetes abiertos: ¿es el de una nota?
+    i, n = firstindex(t), lastindex(t)
+    while i <= n
+        c = t[i]
+        if c == '`'
+            comillas = match(r"^`+", SubString(t, i)).match
+            cierre = findnext(comillas, t, i + ncodeunits(comillas))
+            hasta = cierre === nothing ? i + ncodeunits(comillas) - 1 : last(cierre)
+            print(salida, SubString(t, i, hasta))
+            i = nextind(t, hasta)
+            continue
+        elseif c == '^' && i < n && t[nextind(t, i)] == '['
+            push!(pila, true)
+            print(salida, ' ')
+            i = nextind(t, i, 2)
+            continue
+        elseif c == '[' && !isempty(pila)
+            push!(pila, false)
+        elseif c == ']' && !isempty(pila) && pop!(pila)
+            i = nextind(t, i)
+            continue
+        end
+        print(salida, c)
+        i = nextind(t, i)
+    end
+    return String(take!(salida))
+end
+
 "El markdeep de una sección, como texto plano para buscar y para mostrar un fragmento."
 function limpiar(texto)
     t = replace(texto, r"(?ms)^\s*(~{3,}|`{3,}).*?^\s*\1\s*$" => " ")          # bloques de código
     t = replace(t, r"(?s)<details.*?</details>" => " ")                       # desplegables (código, pistas)
+    t = abrir_notas(t)                                                         # notas al margen: su texto
     t = replace(t, r"<[^>]+>" => " ")                                          # etiquetas HTML
     t = replace(t, r"!\[(?:[^\[\]]|\[[^\[\]]*\])*\]\([^)]*\)" => " ")          # imágenes (también «![Figura [x]: …](…)»)
     t = replace(t, r"\[([^\]]*)\]\([^)]*\)" => s"\1")                          # enlaces: el texto
@@ -50,7 +85,6 @@ function limpiar(texto)
     t = replace(t, r"\[\[#{1,2}[\w-]+\]\]" => " ")                             # referencias a bloques
     t = replace(t, r"\$\^\{?#[\w-]*\}?\$" => " ")                              # llamadas a notas
     t = replace(t, r"(?m)^\s*!!!\s*[\w-]+\s*:?\s*#?[\w-]*\s*" => " ")          # cabeceras de bloques !!!
-    t = replace(t, "^[" => " ")
     for (re, s) in RE_SIMBOLOS                                                 # \times -> ×, \to -> →...
         t = replace(t, re => s)
     end

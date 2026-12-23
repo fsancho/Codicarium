@@ -1,0 +1,25 @@
+<meta charset="utf-8" lang="{{idioma}}"><script>libroLive = {folder: '{{librerias}}'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# {{t:Primer capítulo}}
+
+{{t:Este capítulo es un EJEMPLO que viene con el esqueleto de un libro nuevo: muestra cómo se escribe un capítulo y qué piezas usa. Sustitúyelo por el tuyo (o cópialo como plantilla). Está escrito en **markdeep**: Markdown dentro de un `.html`, con fórmulas como $\sum_{i=1}^n i = \frac{n(n+1)}{2}$, notas al margen ^[Una nota al margen se escribe así, entre `^[` y `]`, y se coloca a la altura de su llamada.] y bloques numerados.}}
+
+## {{t:Una definición}}
+
+!!!def:#suma {{t:Suma de los primeros números}}
+    {{t:La **suma de los $n$ primeros números naturales** es $S(n) = 1 + 2 + \dots + n$.}}
+
+{{t:Las definiciones, ejemplos y ejercicios se numeran solos; para citarlos se usa su etiqueta: la [[#suma]].}}
+
+## {{t:Un bloque ejecutable}}
+
+{{t:Un bloque `~~~~ JS live` se ejecuta en el navegador del lector, sin instalar nada, con las librerías del libro, que están en la carpeta `{librerias}`: basta con `cargar` y el nombre de la librería.}}
+
+~~~~ JS live
+{{cargar}}("Ejemplo.js")
+
+console.log(suma_hasta(10), suma_hasta(100))
+~~~~
+
+## {{t:Referencias}}
+
+<div class="referencias" data-lecturas=""></div>

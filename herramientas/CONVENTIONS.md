@@ -95,6 +95,8 @@ propagated to the codices.
     joiner) between the full stop and the space;
   - inside a formula, `<` and `>` ALWAYS with a space on each side (`$0 < r < 1$`): stuck to a letter, they break the
     formula and sometimes the paragraph;
+  - an INDENTED quote (`> text`), inside a `!!!` block or a list, is not recognised (without indentation it is, also of
+    a single line: markdeep-plus);
   - (paragraphs that look like a schedule —a year and then «: »— are already avoided by markdeep-plus).
 - markdeep 2 calls only ONE `postRenderCallback`: the scripts of `md/` share `window.libroTrasDibujar`; never register
   another.
@@ -114,6 +116,8 @@ propagated to the codices.
   with native code and no WebAssembly version (PyTorch, TensorFlow, numba, cvxpy…): those modules go in
   `[codigo.python] solo_servidor`, with the name they are IMPORTED by. A codex with more than one language declares it
   in `libro.toml` (`[codigo.python]`, `[codigo.javascript]`; undeclared, `Python/Librerias`, `Javascript/Practicas`…).
+  One whose code is ONLY JavaScript (`[codigo] lenguaje = "javascript"`, no others) has no exercise package: it is
+  neither built nor published.
 - Without a server, the result saved in `index.salidas.js` is shown
   (`julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Chapter>/index.html`; the panel warns when it is out
   of date).

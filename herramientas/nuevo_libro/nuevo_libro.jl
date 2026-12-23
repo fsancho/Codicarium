@@ -6,7 +6,9 @@ lo mismo que nuevo_libro.py)
 
 Opciones: --subtitulo, --autor-url, --afiliacion, --anio, --idioma (el del códice: es, en…; con él salen su libro.toml, el
 lang de sus páginas y los textos {{t:…}} del esqueleto, traducidos con los catálogos de md/idiomas/), --clave (nombre en clave: el del paquete de prácticas),
---web (dónde se publicará), --librerias / --practicas / --proyectos (carpetas del código, dentro de Julia/), --git
+--web (dónde se publicará), --lenguaje (julia, o javascript: un códice cuyo código es SOLO JavaScript, que se ejecuta en el
+navegador sin instalar nada: otro capítulo, otra librería y otro «Empieza aquí» de muestra, esqueleto_javascript/, y sin
+paquete de prácticas), --librerias / --practicas / --proyectos (carpetas del código, dentro de Julia/ o de Javascript/), --git
 (hace además «git init» y un primer commit), --ejemplo (un EJEMPLO PEQUEÑO, herramientas/nuevo_libro/ejemplo, encima del
 esqueleto: dos capítulos, «Primer capítulo» y «Medias», una librería con dos funciones y tres conceptos con un requisito
 entre capítulos y un itinerario; «Julia y JavaScript juntos», con su librería Espacio.jl; y el Muestrario, en un apéndice.
@@ -40,12 +42,15 @@ using Main.Plantilla
 using Dates, Unicode
 
 const ESQUELETO = joinpath(@__DIR__, "esqueleto")
+# (--lenguaje javascript: en el sitio de lo que el esqueleto tiene de Julia)
+const ESQUELETO_JAVASCRIPT = joinpath(@__DIR__, "esqueleto_javascript")
+const DE_JULIA = ("Julia/empieza.", "Temas/Primer_Capitulo/", "__librerias__/", "__practicas__/")
 const EJEMPLO = joinpath(@__DIR__, "ejemplo")        # (--ejemplo: encima del esqueleto)
 
 toml_cadena(v) = replace(string(v), "\\" => "\\\\", "\"" => "\\\"")
 
 # ── Los argumentos (como argparse: los mismos nombres, valores por defecto y códigos de salida) ──
-const CON_VALOR = ["titulo", "autor", "subtitulo", "autor-url", "afiliacion", "anio", "idioma", "clave", "web", "librerias",
+const CON_VALOR = ["titulo", "autor", "subtitulo", "autor-url", "afiliacion", "anio", "idioma", "clave", "web", "lenguaje", "librerias",
                    "practicas", "proyectos", "ignorar"]
 const BANDERAS = ["git", "ejemplo", "carpeta-existente", "sin-ejemplos"]
 struct ErrorArgumentos <: Exception
@@ -53,7 +58,7 @@ struct ErrorArgumentos <: Exception
 end
 function leer_argumentos(args)
     o = Dict{String, Any}("subtitulo" => "", "autor-url" => "", "afiliacion" => "", "anio" => string(year(today())), "idioma" => "es",
-                          "clave" => "", "web" => "", "librerias" => "Julia/Librerias", "practicas" => "Julia/Practicas",
+                          "clave" => "", "web" => "", "lenguaje" => "julia", "librerias" => "Julia/Librerias", "practicas" => "Julia/Practicas",
                           "proyectos" => "Julia/Proyectos", "ignorar" => "")
     foreach(b -> o[b] = false, BANDERAS)
     posicionales = String[]
@@ -97,6 +102,9 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
                             carpeta = destino)))
     end
     o["ejemplo"] && o["sin-ejemplos"] && throw(ErrorLibro(ta("--ejemplo y --sin-ejemplos no van juntos.")))
+    lenguaje = lowercase(strip(string(get(o, "lenguaje", "julia"))))
+    lenguaje in ("julia", "javascript") || throw(ErrorLibro(ta("--lenguaje: julia o javascript")))
+    o["ejemplo"] && lenguaje != "julia" && throw(ErrorLibro(ta("--ejemplo es un códice de Julia: no va con --lenguaje {lenguaje}."; lenguaje = lenguaje)))
     # (en una carpeta existente, nada se sobrescribe: lo que ya esté se respeta y se avisa)
     respetados = String[]
     function libre(d)
@@ -109,10 +117,12 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
     # (sin ejemplos: lo que no se pone del esqueleto)
     es_ejemplo(rel) = o["sin-ejemplos"] && (startswith(rel, "Temas/Primer_Capitulo/") || rel == "Temas/indice.json" ||
                                             startswith(rel, "__librerias__/") || startswith(rel, "__practicas__/"))
+    base = lenguaje == "javascript" ? "Javascript" : "Julia"
     for k in ("librerias", "practicas", "proyectos")
         v = replace(strip(o[k], '/'), '\\' => '/')
-        (occursin(r"^Julia/[A-Za-z0-9_-]+$", v) && v != "Julia/Servidor") ||
-            throw(ErrorLibro(ta("--{opcion}: una carpeta dentro de Julia/ (p. ej. Julia/Librerias), distinta de Julia/Servidor"; opcion = k)))
+        v == "Julia/" * uppercasefirst(k) && (v = base * "/" * uppercasefirst(k))       # (la de siempre, la de su lenguaje)
+        (occursin(Regex("^$base/[A-Za-z0-9_-]+\$"), v) && v != "Julia/Servidor") ||
+            throw(ErrorLibro(ta("--{opcion}: una carpeta dentro de {base}/ (p. ej. {base}/Librerias), distinta de Julia/Servidor"; opcion = k, base = base)))
         o[k] = v
     end
     clave = !isempty(o["clave"]) ? o["clave"] :
@@ -135,6 +145,10 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         "clave" => clave, "web" => web, "origenes" => isempty(origen_web) ? "" : "\"$origen_web\"",
         "librerias" => o["librerias"], "practicas" => o["practicas"], "proyectos" => o["proyectos"],
         "idioma" => idioma, "sistema" => nombre_sistema(raiz),
+        "lenguaje" => lenguaje, "lenguaje_nombre" => lenguaje == "javascript" ? "JavaScript" : "Julia",
+        "cargar" => idioma == "es" ? "cargar" : "load",
+        "empieza" => lenguaje == "javascript" ? t("El código del libro se ejecuta en tu navegador, sin instalar nada") :
+                                                t("Instala Julia y el paquete de prácticas"),
         "ruta_librerias" => replace(relpath(o["librerias"], practica), '\\' => '/'))
     en_toml = Dict(k => toml_cadena(v) for (k, v) in datos)
     en_toml["origenes"] = datos["origenes"]
@@ -160,6 +174,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
             origen = joinpath(dir, f)
             rel = replace(relpath(origen, carpeta), '\\' => '/')
             es_ejemplo(rel) && continue
+            carpeta == ESQUELETO && lenguaje == "javascript" && any(p -> startswith(rel, p), DE_JULIA) && continue
             v = variante(rel, codigos)
             if v !== nothing                                  # (una variante: solo la del idioma del códice, y con el nombre del original)
                 v[2] == idioma || continue
@@ -183,7 +198,7 @@ function crear(o; io = stdout, raiz = RAIZ_SISTEMA)
         end
         return n
     end
-    n = poner(ESQUELETO)
+    n = poner(ESQUELETO) + (lenguaje == "javascript" ? poner(ESQUELETO_JAVASCRIPT) : 0)
     for vacia in vcat(["descargas"], o["sin-ejemplos"] ? [o["librerias"], o["practicas"]] : String[])
         mkpath(joinpath(destino, vacia))
     end

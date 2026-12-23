@@ -55,7 +55,7 @@ plantilla.
 """
 function capitulo_de_plantilla(raiz, c, idioma, pares)
     original = original_de(c, pares)
-    for d in ("esqueleto", "ejemplo")
+    for d in (first(first(lenguajes_codigo(raiz))) == "javascript" ? "esqueleto_javascript" : "esqueleto", "ejemplo")
         f = fichero_de_plantilla(joinpath(raiz, "herramientas", "nuevo_libro", d, "Temas", original), "index.html", idioma)
         f === nothing && continue
         # (los huecos de los textos, {librerias}, también como huecos)

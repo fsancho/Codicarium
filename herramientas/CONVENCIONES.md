@@ -93,6 +93,8 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
     joiner) entre el punto y el espacio;
   - dentro de una fórmula, `<` y `>` SIEMPRE con un espacio a cada lado (`$0 < r < 1$`): pegados, rompen la fórmula
     y a veces el párrafo;
+  - una cita (`> texto`) SANGRADA, dentro de un bloque `!!!` o de una lista, no la reconoce (sin sangría sí, también de
+    una sola línea: markdeep-plus);
   - (los párrafos que parecen un calendario —un año y luego «: »— ya los evita markdeep-plus).
 - markdeep 2 solo llama a UN `postRenderCallback`: los scripts de `md/` comparten `window.libroTrasDibujar`; nunca
   registres otro.
@@ -111,7 +113,8 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
   si hay uv (`Julia/Servidor/src/python.jl`, con los `[codigo.python] paquetes`). Pyodide NO admite paquetes con
   código nativo sin versión para WebAssembly (PyTorch, TensorFlow, numba, cvxpy…): esos módulos, en
   `[codigo.python] solo_servidor`, con el nombre con que se IMPORTAN. Un códice con más de un lenguaje lo declara en
-  `libro.toml` (`[codigo.python]`, `[codigo.javascript]`; sin declarar, `Python/Librerias`, `Javascript/Practicas`…).
+  `libro.toml` (`[codigo.python]`, `[codigo.javascript]`; sin declarar, `Python/Librerias`, `Javascript/Practicas`…). Uno cuyo código es SOLO
+  JavaScript (`[codigo] lenguaje = "javascript"`, sin otros) no tiene paquete de prácticas: ni se hace ni se publica.
 - Sin servidor se ve el resultado guardado en `index.salidas.js`
   (`julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Capítulo>/index.html`; el panel avisa cuando está
   desfasado).

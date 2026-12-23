@@ -208,6 +208,8 @@ function registrar_cuaderno(fichero, orden, grupos, nombre_modelo)
         huella_pedida, texto = get(respuestas, clave_cuaderno(s), ("", ""))
         isempty(texto) && (println("  · ", ta("«{titulo}»: sin respuesta en el cuaderno"; titulo = titulo)); continue)
         _, huella = texto_seccion(s...)
+        # (en un fichero aparte es fácil dejarse la línea HUELLA: sin ella no se sabe si el texto ha cambiado)
+        isempty(huella_pedida) && (println("  ✗ ", ta("«{titulo}»: falta su línea «HUELLA: …» (cópiala del cuaderno, o escribe la respuesta en él)"; titulo = titulo)); continue)
         huella_pedida == huella || (println("  ✗ ", ta("«{titulo}»: su texto ha cambiado desde que se pidió (pídela de nuevo)"; titulo = titulo)); continue)
         ids = grupos[s]
         valor = leer_marcadores(texto, length(ids))

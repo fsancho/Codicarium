@@ -1,0 +1,31 @@
+<meta charset="utf-8" lang="{{idioma}}"><script src="../md/tema.js" markdeep="2"></script><plaintext>
+# Empieza aquí
+
+En este libro los programas se escriben en **JavaScript** y se ejecutan **en tu navegador**: no hay que instalar nada. Las páginas de los capítulos tienen bloques de código que puedes **ejecutar y modificar en la propia página**.
+
+## Los bloques de código
+
+Cada bloque tiene un botón **Ejecutar** (o, con el cursor en el editor, Ctrl+Intro). Con **Editar**, el código se puede cambiar antes de ejecutarlo: es la mejor forma de leer el libro. Algunas cosas que conviene saber:
+
+* Los bloques de una página comparten lo que definen y se ejecutan **en orden**, como las celdas de un cuaderno: si ejecutas uno, antes se ejecutan los anteriores que hagan falta. Si cambias un bloque, vuelve a ejecutar los que vienen detrás y lo usan.
+* **Original**, mientras editas un bloque, lo deja como estaba en el libro; **Reiniciar** olvida todo lo que se ha definido en la página, para empezar de cero.
+* En los **ejercicios**, escribe tu solución en el bloque y pulsa **Comprobar**: tu código pasa las pruebas del ejercicio y la página te dice cuáles fallan.
+
+Pruébalo con este bloque: cambia el número y vuelve a ejecutarlo.
+
+~~~~ JS live
+let total = 0
+for (let i = 1; i <= 10; i++) total += i
+total
+~~~~
+
+## En tu ordenador (si quieres)
+
+No hace falta, pero las librerías del libro también funcionan con [Node.js](https://nodejs.org), fuera del navegador. Son los ficheros que los bloques traen con `cargar`, y están en la carpeta `{{librerias}}/` del libro. Descarga la que quieras y, en la misma carpeta, escribe un fichero como este (`prueba.js`, que se ejecuta con `node prueba.js`), con el nombre de la librería y de lo que usas de ella:
+
+```none
+const { una_funcion } = require("./UnaLibreria.js");
+console.log(una_funcion(10));
+```
+
+En Node no existe `cargar`: cada librería se trae con `require`, nombrando lo que se usa de ella.

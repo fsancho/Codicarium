@@ -82,6 +82,10 @@
     <div class="campo"><label for="c-autor" data-t>Autor o autores</label><input type="text" id="c-autor"></div>
     <div class="campo"><label for="c-idioma" data-t>Idioma</label><select id="c-idioma"></select>
       <div class="ayuda" data-t>El idioma del códice: en él salen los textos que el sistema pone en sus páginas (botones, «Definición», «Figura»…), su portada y su mapa. Lo que escribes, en el idioma en que lo escribas.</div></div>
+    <div class="campo"><label for="c-lenguaje" data-t>Código</label><select id="c-lenguaje">
+        <option value="julia" data-t>Julia (y, si se quiere, Python y JavaScript)</option>
+        <option value="javascript" data-t>Solo JavaScript</option></select>
+      <div class="ayuda" data-t>Con Julia, el lector descarga un paquete de prácticas para ejecutar el código en su ordenador. Solo con JavaScript, se ejecuta en su navegador, sin instalar nada.</div></div>
     <div class="campo"><label for="c-carpeta" data-t>Carpeta</label><input type="text" id="c-carpeta">
       <div class="ayuda" data-t>Dónde se guarda el códice en tu ordenador (una carpeta nueva o vacía).</div></div>
     <div class="campo"><span></span><label style="padding:0"><input type="checkbox" id="c-ejemplo">
@@ -309,16 +313,23 @@ function proponerCarpeta() {
 }
 $('#c-titulo').addEventListener('input', proponerCarpeta);
 // (a partir de un LaTeX: la carpeta de sus fuentes; y sin el códice de ejemplo, que no van juntos)
+// (ni con un códice solo de JavaScript: el de ejemplo es de Julia)
+const sinEjemplo = () => {
+  $('#c-ejemplo').disabled = $('#c-latex').checked || $('#c-lenguaje').value !== 'julia';
+  if ($('#c-ejemplo').disabled) $('#c-ejemplo').checked = false;
+};
 $('#c-latex').addEventListener('change', () => {
   $('#c-latex-campo').hidden = !$('#c-latex').checked;
-  if ($('#c-latex').checked) { $('#c-ejemplo').checked = false; $('#c-latex-carpeta').focus(); }
-  $('#c-ejemplo').disabled = $('#c-latex').checked;
+  if ($('#c-latex').checked) $('#c-latex-carpeta').focus();
+  sinEjemplo();
 });
+$('#c-lenguaje').addEventListener('change', sinEjemplo);
 $('#c-carpeta').addEventListener('input', () => carpetaTocada = true);
 
 $('#c-ir').onclick = () => {
   const d = {titulo: $('#c-titulo').value.trim(), subtitulo: $('#c-subtitulo').value.trim(), autor: $('#c-autor').value.trim(),
              carpeta: $('#c-carpeta').value.trim(), ejemplo: $('#c-ejemplo').checked, idioma: $('#c-idioma').value || 'es',
+             lenguaje: $('#c-lenguaje').value,
              latex: $('#c-latex').checked ? $('#c-latex-carpeta').value.trim() : ''};
   if (!d.titulo || !d.autor) { aviso('#c-aviso', 'error', t('Hace falta al menos el título y el autor.')); return; }
   if ($('#c-latex').checked && !d.latex) { aviso('#c-aviso', 'error', t('Escribe la carpeta de las fuentes en LaTeX.')); return; }

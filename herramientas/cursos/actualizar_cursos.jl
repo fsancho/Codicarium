@@ -54,7 +54,9 @@ function cifras(raiz, mapa)
         bloques += length(bloques_de_pagina(read(p, String)))
     end
     dir = joinpath(raiz, carpeta_relativa(raiz, "practicas"))
-    practicas = isdir(dir) ? count(f -> endswith(f, ".jl"), (f for (_, _, fs) in walkdir(dir) for f in fs)) : 0
+    # (las del lenguaje principal del códice)
+    extension = get(Dict("python" => ".py", "javascript" => ".js"), first(first(lenguajes_codigo(raiz))), ".jl")
+    practicas = isdir(dir) ? count(f -> endswith(f, extension), (f for (_, _, fs) in walkdir(dir) for f in fs)) : 0
     creditos = joinpath(raiz, "img", "creditos.json")
     return objeto("capitulos" => length(mapa["unidades"]), "conceptos" => length(get(mapa, "conceptos", Any[])),
                   "bloques_ejecutables" => bloques, "practicas" => practicas,

@@ -34,7 +34,7 @@ Idioma.cargar_autor!(RAIZ)
 # Las librerías que se CARGAN (las del primer nivel: en un libro con librerías en subcarpetas, sus ficheros de entrada)
 # y TODOS los ficheros de código (también los de las subcarpetas), por su ruta desde CARPETA_LIBRERIAS («Ejemplo.jl»,
 # «Paquete/src/parte.jl»): de estos se recogen las definiciones, la cabecera y lo que incluyen
-librerias() = sort(filter(f -> endswith(f, ".jl") && isfile(joinpath(CARPETA_LIBRERIAS, f)), readdir(CARPETA_LIBRERIAS)))
+librerias() = !isdir(CARPETA_LIBRERIAS) ? String[] : sort(filter(f -> endswith(f, ".jl") && isfile(joinpath(CARPETA_LIBRERIAS, f)), readdir(CARPETA_LIBRERIAS)))
 todos() = [ruta_libreria(f, CARPETA_LIBRERIAS) for f in ficheros_julia(CARPETA_LIBRERIAS)]
 
 # Las prácticas (y los proyectos): fichero => ruta desde la raíz. Con ellas, un `Busquedas.jl`
@@ -309,14 +309,18 @@ function leer_javascript(fichero)
     m = match(r"^\s*/\*\*?(.*?)\*/"s, texto)
     cab = m !== nothing ? sin_sangria(replace(m.captures[1], r"(?m)^[ \t]*\* ?" => "")) :
           join([replace(l, r"^\s*//\s?" => "") for l in split(texto, '\n')[1:min(end, 45)] if startswith(lstrip(l), "//")], "\n")
-    patron = r"(?m)(?:/\*\*((?:[^*]|\*(?!/))*)\*/\s*)?^(?:export\s+)?(?:(?:async\s+)?function\s*\*?\s+([A-Za-z_$][\w$]*)\s*(\([^)]*\))|class\s+([A-Za-z_$][\w$]*)|(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:function\s*\*?\s*(\([^)]*\))|(\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>))"
+    # (los nombres, en cualquier alfabeto: Π, μ…; y las constantes, por si su JSDoc dice que son funciones)
+    patron = r"(?m)(?:/\*\*((?:[^*]|\*(?!/))*)\*/\s*)?^(?:export\s+)?(?:(?:async\s+)?function\s*\*?\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*(\([^)]*\))|class\s+([\p{L}_$][\p{L}\p{N}_$]*)|(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=(?:\s*(?:async\s+)?(?:function\s*\*?\s*(\([^)]*\))|(\([^)]*\)|[\p{L}_$][\p{L}\p{N}_$]*)\s*=>))?)"
     for d in eachmatch(patron, texto)
         nombre = something(d.captures[2], d.captures[4], d.captures[5])
         es_clase = d.captures[4] !== nothing
         args = something(d.captures[3], d.captures[6], d.captures[7], "")
         args = startswith(args, "(") ? args : "(" * args * ")"
         if d.captures[5] !== nothing && d.captures[6] === nothing && d.captures[7] === nothing
-            continue                                   # (una constante que no es una función)
+            # (una constante: solo si su JSDoc dice que es una función, con @type {Function} o con sus @param)
+            (d.captures[1] !== nothing && occursin(r"@type\s+\{\s*Function\b|@param\b", d.captures[1])) || continue
+            ps = [strip(p.captures[1], ['[', ']']) for p in eachmatch(r"@param\s+(?:\{[^}]*\}\s*)?(\[?[\w.$]+\]?)", d.captures[1])]
+            args = "(" * (isempty(ps) ? "…" : join(ps, ", ")) * ")"
         end
         k = d.captures[2] !== nothing ? 2 : d.captures[4] !== nothing ? 4 : 5
         linea = count(==('\n'), texto[1:d.offsets[k]]) + 1          # (la del nombre, no la de su comentario)
