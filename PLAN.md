@@ -1237,8 +1237,8 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       mover su deslizador, así que los botones tenían que ser de la página). En `md/ejecutor_javascript.js` (con
       botones, la caja del control es un `<span>`: en una `<label>`, un clic en el nombre pulsaba ◀), su estilo en
       `md/ejecutable.css` y sus textos en `md/idiomas/en.js`; contado en la skill de figuras (los dos idiomas), en el
-      tutorial y en el esqueleto. FALTA la frase en el tutorial inglés (`HowACodexIsMade`, «Runnable Code»), que es
-      otro códice.
+      tutorial y en el esqueleto. La frase del tutorial inglés (`HowACodexIsMade`, «Runnable Code», con
+      `buttons: true`), añadida el 23-12-2026.
 - [x] (23-12-2026, Teoría de la Computabilidad) En un bloque de JavaScript, una declaración `function` FINAL precedida
       de un comentario no queda definida para los bloques siguientes. `partir()` de `md/ejecutor_javascript.js` busca
       la última expresión probando trozos desde cada corte; el trozo «// comentario\nfunction f(…) {…}» empieza por
