@@ -377,11 +377,14 @@ function mirarAplicacion() {
   }).catch(() => aviso('#aplicacion'));
 }
 
-// ── El icono (de momento, en Windows; biblioteca/ventana.jl): abierto con él, ya no hace falta ofrecerlo ──
-$('#icono').hidden = !__WINDOWS__ || !!__VENTANA__;
+// ── El icono (biblioteca/ventana.jl): abierto con él, ya no hace falta ofrecerlo ──
+$('#icono').hidden = !!__VENTANA__;
 $('#b-icono').onclick = () => {
   $('#b-icono').disabled = true;
-  api('/api/icono', {}).then(() => aviso('#icono-aviso', 'ok', t('Hecho: «Scriptorium» está en el escritorio y en el menú de inicio. Cierra este (la ventana negra) y ábrelo con el icono.')))
+  api('/api/icono', {}).then(r => aviso('#icono-aviso', 'ok',
+      r.sistema === 'mac' ? t('Hecho: «Scriptorium» está en el escritorio y en Aplicaciones (la de tu carpeta personal). Cierra este (la ventana de la terminal) y ábrelo con el icono.')
+      : r.sistema === 'linux' ? t('Hecho: «Scriptorium» está en el menú de aplicaciones y, si tienes, en el escritorio. Cierra este (la ventana de la terminal) y ábrelo con el icono.')
+      : t('Hecho: «Scriptorium» está en el escritorio y en el menú de inicio. Cierra este (la ventana negra) y ábrelo con el icono.')))
     .catch(e => aviso('#icono-aviso', 'error', t('No se ha podido crear el icono: {error}', {error: esc(e.message)})))
     .finally(() => { $('#b-icono').disabled = false; });
 };

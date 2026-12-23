@@ -24,6 +24,8 @@
 "Ya puedes cerrar esta ventana. Para volver a abrirlo, usa su icono.": "You can close this window now. To open it again, use its icon.",
 "¿Quieres abrir el Scriptorium como un programa más, en su propia ventana y sin la ventana negra?": "Would you like to open the Scriptorium like any other program, in its own window and without the black window?",
 "Crear el icono": "Create the icon",
+"Hecho: «Scriptorium» está en el escritorio y en Aplicaciones (la de tu carpeta personal). Cierra este (la ventana de la terminal) y ábrelo con el icono.": "Done: “Scriptorium” is on the desktop and in Applications (the one in your home folder). Close this one (the terminal window) and open it with the icon.",
+"Hecho: «Scriptorium» está en el menú de aplicaciones y, si tienes, en el escritorio. Cierra este (la ventana de la terminal) y ábrelo con el icono.": "Done: “Scriptorium” is in the applications menu and, if you have one, on the desktop. Close this one (the terminal window) and open it with the icon.",
 "Hecho: «Scriptorium» está en el escritorio y en el menú de inicio. Cierra este (la ventana negra) y ábrelo con el icono.": "Done: “Scriptorium” is on the desktop and in the Start menu. Close this one (the black window) and open it with the icon.",
 "No se ha podido crear el icono: {error}": "The icon could not be created: {error}",
 "Aplicación al día ({antes} → {commit}). Para usarla, pulsa <b>Cerrar</b> (arriba a la derecha) y vuelve a abrir el Scriptorium con su icono; después, pon al día el sistema de cada códice con su botón.": "Application up to date ({antes} → {commit}). To use it, press <b>Close</b> (top right) and open the Scriptorium again with its icon; then bring each codex's system up to date with its button.",

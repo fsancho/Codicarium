@@ -814,8 +814,9 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       «Todo el códice» (en el orden del manifiesto, libro.js), editar, borrar (queda la marca: no revive al juntar
       copias), descargar y copiar en Markdown (con enlaces a la web del códice). En el almacén (módulo 'notas'), así
       que viajan con el cuaderno: la importación es la del cuaderno, no un Markdown. Sección «Mis notas» en el
-      tutorial. FALTA: el asistente con las notas («pregúntame sobre mis notas», «¿qué me falta para entender
-      esto?»), que necesita el modelo del lector; por ahora, copiarlas a un chat.
+      tutorial. HECHO (24-12-2026) el asistente con las notas: en «Mis notas», «Pregunta sobre estas notas», «¿Qué me falta para
+      entenderlas?» (requisitos del mapa) y «Ponme a prueba», con el modelo del lector (`/api/notas`, instrucciones
+      «notas») o copiando la petición para un chat (`prepararNotas` y `preguntarNotas` de `md/asistente.js`).
 - [x] 10.2 **Subrayados privados** sobre el texto, con las notas de 10.1. Lo delicado: que sigan en su sitio cuando el
       autor cambie el texto (anclar por la cita y su contexto, como el estándar Web Annotation del W3C, no por la
       posición); el subrayado que ya no se encuentra queda en «Mis notas» como huérfano, sin perderse.
@@ -900,7 +901,8 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       con uno de JS que se resuelve allí) y «Ejercicios que se corrigen solos» (El código ejecutable). Un ejercicio resuelto
       cuenta en el avance y en el mapa: domina los conceptos de su sección (`md/avance.js`, 16-12-2026). La pista («🛟 ¿Por qué no pasa?»),
       PROBADA CON LLAMUS (20-12-2026, DeepSeek 1214: 11 s; dice qué hace mal el código y por dónde ir, sin la solución).
-      PENDIENTE: un recuento por curso para el profesor. (19-12-2026) Hecho: las soluciones de Python (con su núcleo, si hay uv) y de JavaScript
+      HECHO (24-12-2026) el recuento por curso para el profesor: «Ejercicios del curso», en la página «Cursos» del panel
+      (`ejercicios_por_unidad` de `editar_curso.jl`). (19-12-2026) Hecho: las soluciones de Python (con su núcleo, si hay uv) y de JavaScript
       (con Node, `Julia/Servidor/src/ejercicios_javascript.js`) las comprueba `guardar_resultados.jl`, como las de
       Julia (`ejercicios.jl` traduce sus pruebas como `md/ejercicios.js`).
 - [x] 10.8 **Presentaciones** sacadas del códice (no un PowerPoint aparte): una por capítulo o por sección, con sus
@@ -980,8 +982,10 @@ que aprovechan lo que hay (10.5–10.7) y, como proyecto grande, las presentacio
       clave, las de `[portal]`), así que el panel lo vigila con la pieza «Configuración»; «❝ Cómo citar» al pie de
       las páginas (`md/citar.js`): la cita del códice y, en un capítulo, la del capítulo, en texto y en BibTeX. El DOI
       lo da Zenodo (su integración con GitHub archiva cada versión, *release*, del repositorio público): los pasos,
-      en el tutorial («Publicar» → «Citar el códice»); se hacen a mano (una cuenta en Zenodo). PENDIENTE: que
-      «Publicar» del panel cree la versión de GitHub (con permiso del autor), y probar el ciclo con Zenodo de verdad.
+      en el tutorial («Publicar» → «Citar el códice»); se hacen a mano (una cuenta en Zenodo). HECHO
+      (24-12-2026): en «Publicar» del panel, «Una versión para citar» abre en GitHub la versión ya rellena
+      (`PaginasGitHub.version`); el último clic es del autor, porque un DOI no se puede borrar. PENDIENTE: probar el
+      ciclo con Zenodo de verdad (con la cuenta del autor).
 - [x] 10.11 **PDF o EPUB** de un capítulo o del códice entero (imprimir, lector de libros electrónicos).
       HECHO (16-12-2026): herramientas/edicion/edicion.jl (tarea «Preparar el PDF y el EPUB del códice»): Chrome sin
       ventana (edicion/navegador.mjs) abre cada capítulo del índice y se queda con lo que IMPRIMIRÍA (su estilo de
@@ -1305,8 +1309,9 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       modo aplicación) y sin ventana negra: `biblioteca/ventana.jl`, `scriptorium.bat ventana`, `biblioteca/icono.svg` e
       `icono.ico`. Se cierra con «Cerrar» o al cerrar su ventana (a los 20 s), salvo que haya un panel abierto desde él o un
       trabajo en marcha: sigue, y el icono vuelve a abrir su ventana. `scriptorium.bat` a secas, como siempre. Probado con
-      un perfil y una carpeta personal aparte. El autor lo ha usado y va bien. Falta: Mac y Linux;
-      un instalador, solo si otros autores se atascan (se habló de Inno Setup).
+      un perfil y una carpeta personal aparte. El autor lo ha usado y va bien. HECHO (24-12-2026) en
+      LINUX (`.desktop` en el menú y en el escritorio; probado en Ubuntu, con un Chrome fingido) y en MAC (`Scriptorium.app` en
+      ~/Applications, con un enlace en el escritorio; generado y revisado, SIN PROBAR en un Mac de verdad). Falta: un instalador, solo si otros autores se atascan (se habló de Inno Setup).
 - [x] (23-12-2026, lo pidió el autor: al abrir un panel se saltaba al navegador) La ventana del Scriptorium, con PESTAÑAS:
       la suya, fija, y una por cada panel abierto (`biblioteca/ventana.html`; lo del panel, en `herramientas/panel/nav.js`).
       Cambiar de una a otra no recarga; al cerrar una se elige si también el panel, y avisa si hay cambios sin guardar.

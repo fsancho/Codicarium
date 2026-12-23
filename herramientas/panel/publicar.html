@@ -114,6 +114,13 @@
     </div>
   </div>
 
+  <h2 id="version" data-t>Además: una versión para citar, con su DOI</h2>
+  <div class="caja">
+    <p data-t>Un DOI es un enlace que no caduca, para citar el códice. Lo da gratis <a href="https://zenodo.org" target="_blank">Zenodo</a>, que
+    archiva cada VERSIÓN que se crea en GitHub. No hace falta en cada publicación: una por edición, o cuando alguien vaya a citarlo.</p>
+    <div id="version-pasos"><p class="nota" data-t>Mirando el repositorio…</p></div>
+  </div>
+
   <h2 id="usb" data-t>Además: el códice en un USB</h2>
   <div class="caja">
     <p data-t>Para usar el códice en un ordenador ajeno (el de una sala de clase) sin instalar nada en él: el paquete de prácticas
@@ -386,6 +393,33 @@ function cargarPortal() {
   }).catch(e => { $('portal').innerHTML = `<div class="avisito">${t('No se ha podido mirar: {error}', {error: esc(e.message)})}</div>`; });
 }
 
+// ── Una versión para citar (github_pages.jl, `version`): la crea el autor en GitHub, con todo ya relleno ──
+function cargarVersion() {
+  return api('version_citable').then(v => {
+    const caja = $('version-pasos'), fuera = (u, texto) => `<a href="${esc(u)}" target="_blank">${texto}</a>`;
+    if (v.error) { caja.innerHTML = `<div class="avisito">${t('No se ha podido mirar: {error}', {error: esc(v.error)})}</div>`; return; }
+    if (!v.posible) {
+      caja.innerHTML = `<p class="nota">${v.sin_conexion ? t('No se ha podido preguntar a GitHub (¿sin internet?).')
+        : t('Hace falta que el códice se publique en un repositorio de GitHub (el códice de ejemplo del sistema no tiene uno propio). Sin GitHub, se puede subir a mano a Zenodo el zip de «En tu propio servidor».')}</p>`;
+      return;
+    }
+    const doi = v.doi.replace(/^https?:\/\/doi\.org\//, '');
+    caja.innerHTML = `
+      ${v.aparte && v.publicado !== true ? `<div class="avisito">! ${t('Se archiva la web, y aún no está publicada: publícala antes (paso 3).')}</div>` : ''}
+      <ol>
+        <li>${t('Una sola vez, y ANTES de crear la versión: entra en {zenodo} con tu cuenta de GitHub y activa el repositorio {repo}.',
+            {zenodo: fuera(v.activar, 'Zenodo ↗'), repo: '<b>' + esc(v.repositorio) + '</b>'})}</li>
+        <li>${t('Guarda y publica lo último (pasos 2 y 3): se archiva lo que haya en GitHub en ese momento.')}</li>
+        <li>${t('Crea la versión {version}: se abre en GitHub ya rellena; revísala y pulsa allí «Publish release».', {version: '<b>' + esc(v.propuesta) + '</b>'})}
+          ${v.etiquetas.length ? `<span class="nota">${t('(ya hay: {versiones})', {versiones: fuera(v.versiones, v.etiquetas.map(esc).join(', '))})}</span>` : ''}
+          <div class="acciones"><a class="boton" href="${esc(v.nueva)}" target="_blank">${t('Crear la versión en GitHub ↗')}</a>
+          <span class="nota">${t('Lo archivado en Zenodo no se puede borrar.')}</span></div></li>
+        <li>${doi ? t('El códice ya tiene su DOI, {doi}: vale para todas las versiones y no hay que tocar nada más.', {doi: fuera('https://doi.org/' + doi, esc(doi))})
+          : t('A los pocos minutos, copia de Zenodo el DOI que vale para TODAS las versiones («Cite all versions») en <a href="/configuracion">Configuración</a>, «DOI del códice», y vuelve a publicar.')}</li>
+      </ol>`;
+  }).catch(e => { $('version-pasos').innerHTML = `<div class="avisito">${t('No se ha podido mirar: {error}', {error: esc(e.message)})}</div>`; });
+}
+
 // En tu propio servidor (la tarea «publicar»: publicar/ y, con la casilla, publicar.zip, que se descarga desde aquí)
 function cargarPublicacion() {
   return api('publicacion').then(p => {
@@ -446,7 +480,7 @@ function seguir(despues) {
 cargar();
 cargarGitHub();
 cargarPublicacion();
-cargarPortal();
+cargarPortal(); cargarVersion();
 </script>
 </body>
 </html>

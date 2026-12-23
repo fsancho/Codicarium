@@ -82,7 +82,7 @@ Los datos, en la página Configuración del panel, «Cómo se cita»: los **apel
 Un DOI es un enlace que no caduca, y es lo que piden muchas revistas y repositorios para citar. Lo da gratis [Zenodo](https://zenodo.org), el archivo del CERN, que guarda una copia de cada versión publicada:
 
 1. Entrar en Zenodo con la cuenta de GitHub y, en «GitHub», activar el repositorio PÚBLICO del códice (si sus fuentes son privadas, el de su web, que también lleva `CITATION.cff`).
-2. En GitHub, crear una **versión** (*release*) del repositorio, con su etiqueta (por ejemplo, la edición). Zenodo la archiva y le da un DOI.
+2. Crear una **versión** (*release*) del repositorio, con su etiqueta: en la página Publicar del panel, «Una versión para citar», **Crear la versión en GitHub** la abre en GitHub ya rellena (la etiqueta sale de la edición) y allí se pulsa «Publish release». Zenodo la archiva y le da un DOI. Tiene que ser después de activar el repositorio, y lo archivado no se puede borrar.
 3. Copiar en «DOI del códice» el que vale para TODAS sus versiones (en Zenodo, «Cite all versions»), aplicar la configuración y publicar.
 
 Desde entonces, cada versión nueva que se cree en GitHub tiene su propio DOI, y la cita del códice lleva siempre al último. Sin GitHub, se puede subir a Zenodo el `publicar.zip` que prepara «Preparar la publicación del códice» (con `--zip`), y cada versión nueva, con «New version».

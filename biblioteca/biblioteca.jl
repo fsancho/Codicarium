@@ -1,7 +1,7 @@
 #=
 biblioteca.jl — EL SCRIPTORIUM: la puerta de entrada de la aplicación (PLAN.md §3, fase 1)
 
-    el icono «Scriptorium» (en Windows; se crea con un botón de la portada: ventana.jl)      o
+    el icono «Scriptorium» (se crea con un botón de la portada: ventana.jl)      o
     scriptorium.bat (doble clic, en la raíz del repositorio del sistema; scriptorium.sh en Mac y Linux)      o      julia biblioteca/biblioteca.jl
 
 Una página local con los códices de este ordenador: abrir el panel de cada uno, ver el códice, crear uno nuevo con un
@@ -1203,7 +1203,7 @@ function salir(seguro)
     @async (sleep(0.7); exit(0))         # (que la respuesta llegue antes)
     return Dict("ok" => true)
 end
-crear_icono() = Dict("ok" => true, "cuantos" => Ventana.crear_icono(RAIZ))
+crear_icono() = Dict("ok" => true, "sistema" => Ventana.crear_icono(RAIZ))
 
 # ── El servidor ─────────────────────────────────────────────────────────────────────────────────────────────────────
 json(x; estado = 200) = HTTP.Response(estado, ["Content-Type" => "application/json; charset=utf-8"], JSON.json(Comun.json_llano(x)))

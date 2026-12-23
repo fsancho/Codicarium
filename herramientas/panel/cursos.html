@@ -67,6 +67,11 @@
   .catalogo { columns: 2; column-gap: 2em; font-size: .9em; }
   .catalogo label { display: block; break-inside: avoid; margin: .15em 0; }
   .catalogo h4 { margin: .4em 0 .2em; font-size: .85em; color: var(--gris); font-variant: small-caps; }
+  table.ejercicios { border-collapse: collapse; font-size: .92em; }
+  table.ejercicios :is(th, td) { padding: .25em .9em .25em 0; text-align: left; border-bottom: 1px solid var(--borde); }
+  table.ejercicios th { font-weight: normal; color: var(--gris); }
+  table.ejercicios .n { text-align: right; padding-right: 2em; }
+  table.ejercicios .total td { border-bottom: none; font-weight: bold; }
   #consola { position: fixed; left: 0; right: 0; bottom: 0; background: #1e2430; color: #dfe6ee; font-size: .8em; z-index: 25; }
   #consola .barra-c { display: flex; gap: 1em; align-items: center; padding: .3em .9em; background: #2a3242; }
   #consola pre { margin: 0; padding: .5em .9em; height: 8em; overflow: auto; white-space: pre-wrap; font-family: Consolas, monospace; }
@@ -206,6 +211,31 @@ function comprobarSin() {
   }, 250);
 }
 
+// ── Los ejercicios de lo que entra en el curso (editar_curso.jl, `ejercicios_por_unidad`) ──
+const LENGUAJES = {julia: 'Julia', python: 'Python', javascript: 'JavaScript'};
+function ejerciciosDe(u) {
+  const q = quitadasDe(u), todos = (D.ejercicios || {})[u] || [];
+  const dentro = todos.filter(e => { const a = comparable(e.seccion || ''); return !q.some(x => a === x || a.startsWith(x + '/')); });
+  return {dentro, fuera: todos.length - dentro.length};
+}
+function pintarEjercicios() {
+  const us = C.itinerario.flatMap(g => g.unidades).filter(u => UNI[u]);
+  const filas = us.map(u => ({u, ...ejerciciosDe(u)}));
+  const total = {todos: 0, corrige: 0, fuera: 0};
+  filas.forEach(f => { f.corrige = f.dentro.filter(e => e.corrige); total.todos += f.dentro.length; total.corrige += f.corrige.length; total.fuera += f.fuera; });
+  if (!total.todos && !total.fuera) return '<p class="nota">' + t('Los capítulos del itinerario no tienen ejercicios.') + '</p>';
+  const lenguajes = es => [...new Set(es.map(e => LENGUAJES[e.lenguaje] || e.lenguaje))].join(', ');
+  const sin = filas.filter(f => !f.dentro.length);
+  return `<p class="nota">${t('Los de las secciones que entran en el curso, en sus capítulos (no cuentan los de las páginas de «Recursos»). «Se corrigen solos»: los que el lector comprueba en la página, con sus pruebas.')}</p>
+    <table class="ejercicios"><tr><th>${t('Capítulo')}</th><th>${t('Ejercicios')}</th><th>${t('Se corrigen solos')}</th><th></th></tr>
+    ${filas.filter(f => f.dentro.length || f.fuera).map(f => `<tr><td>${esc(UNI[f.u].numero)} ${esc(UNI[f.u].titulo)}</td><td class="n">${f.dentro.length}</td>
+      <td class="n">${f.corrige.length || '—'}</td><td class="nota">${[f.corrige.length ? lenguajes(f.corrige) : '',
+        f.corrige.some(e => !e.solucion) ? t('{n} sin solución', {n: f.corrige.filter(e => !e.solucion).length}) : '',
+        f.fuera ? t('{n} en secciones quitadas', {n: f.fuera}) : ''].filter(Boolean).join(' · ')}</td></tr>`).join('')}
+    <tr class="total"><td>${t('En todo el curso')}</td><td class="n">${total.todos}</td><td class="n">${total.corrige || '—'}</td><td class="nota">${total.fuera ? t('{n} en secciones quitadas', {n: total.fuera}) : ''}</td></tr></table>
+    ${sin.length && total.todos ? `<p class="nota">${t('Sin ejercicios: {capitulos}.', {capitulos: sin.map(f => esc(UNI[f.u].titulo)).join(', ')})}</p>` : ''}`;
+}
+
 // ── Pintar el editor ──
 function pintar() {
   limpiarSin();
@@ -262,6 +292,8 @@ function pintar() {
           || '<div class="vacia">' + t('Todos los capítulos están en el itinerario.') + '</div>'}
       </div>
     </div>
+    <h2>${t('Ejercicios del curso')}</h2>
+    <div id="ejercicios-curso">${pintarEjercicios()}</div>
     <h2>${t('Itinerarios recomendados')}</h2>
     <p class="nota">${t('Del catálogo del mapa: la página del curso los lista bajo su itinerario, cada uno con su curso montado.')}</p>
     ${[['', t('Temáticos')], ['proyectos', t('Para los proyectos')]].map(([g, tit]) => { const its = D.catalogo.filter(i => (i.grupo || '') === g);

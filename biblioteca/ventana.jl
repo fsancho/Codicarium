@@ -1,9 +1,11 @@
 #=
-ventana.jl — EL SCRIPTORIUM COMO UN PROGRAMA MÁS: su icono, su ventana propia y sin ventana negra (de momento, en Windows).
+ventana.jl — EL SCRIPTORIUM COMO UN PROGRAMA MÁS: su icono, su ventana propia y sin ventana negra (ni terminal).
 
   · El ICONO: un acceso directo (en el escritorio y en el menú de inicio) que lanza `scriptorium.bat ventana` sin consola
     (`conhost --headless`) y con la carpeta de trabajo en la aplicación (la ruta no va en la orden: con espacios o acentos
-    no arrancaba). Lo crea el botón «Crear el icono» de la portada: `crear_icono`.
+    no arrancaba). Lo crea el botón «Crear el icono» de la portada: `crear_icono`. En LINUX, un `.desktop` (en el menú de
+    aplicaciones y en el escritorio) y en MAC, una aplicación mínima (`Scriptorium.app`, en ~/Aplicaciones, con un enlace
+    en el escritorio): los dos lanzan `scriptorium.sh ventana`; la imagen, la de icono.ico.
   · La VENTANA: Chrome, Edge o Brave en «modo aplicación» (`--app=`: sin pestañas ni barra de direcciones), con el perfil
     de siempre del autor. Sin ninguno de los tres, el navegador que tenga.
   · Las PESTAÑAS: esa ventana no las tiene; las pone `ventana.html` (una para el Scriptorium y una por panel abierto).
@@ -14,23 +16,43 @@ ventana.jl — EL SCRIPTORIUM COMO UN PROGRAMA MÁS: su icono, su ventana propia
     marcha): cortarlo perdería lo que el autor tenga a medias. El icono, entonces, vuelve a abrir la ventana del que
     sigue en marcha. También hay un botón «Cerrar».
 
-Con `scriptorium.bat` a secas (la ventana negra), nada de esto actúa. Lo que se escribiría en la consola queda en
+Con `scriptorium.bat` o `scriptorium.sh` a secas (la ventana negra), nada de esto actúa. Lo que se escribiría en la consola queda en
 ~/.libros-vivos/scriptorium-<puerto>.log. Solo usa lo que trae Julia de serie: se carga antes que los paquetes.
 =#
 module Ventana
 
 using Sockets
 
-"¿Se ha abierto con el icono? (scriptorium.bat ventana)"
+"¿Se ha abierto con el icono? (scriptorium.bat ventana, o scriptorium.sh ventana)"
 const ACTIVA = get(ENV, "SCRIPTORIUM_VENTANA", "") == "1"
 
 # ── La ventana ──
 const NAVEGADORES = [("Chrome", ["Google", "Chrome", "Application", "chrome.exe"]),
                      ("MSEdge", ["Microsoft", "Edge", "Application", "msedge.exe"]),
                      ("Brave", ["BraveSoftware", "Brave-Browser", "Application", "brave.exe"])]
+# (en Mac, su programa dentro de la aplicación; en Linux, su orden)
+const NAVEGADORES_MAC = [("Google Chrome.app", "Google Chrome"), ("Microsoft Edge.app", "Microsoft Edge"),
+                         ("Brave Browser.app", "Brave Browser"), ("Chromium.app", "Chromium")]
+const NAVEGADORES_LINUX = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge",
+                           "microsoft-edge-stable", "brave-browser", "brave"]
+function navegador_mac()
+    for d in ("/Applications", joinpath(homedir(), "Applications")), (app, exe) in NAVEGADORES_MAC
+        p = joinpath(d, app, "Contents", "MacOS", exe)
+        isfile(p) && return p
+    end
+    return nothing
+end
+function navegador_linux()
+    hay = filter(n -> Sys.which(n) !== nothing, NAVEGADORES_LINUX)
+    isempty(hay) && return nothing
+    suyo = try read(pipeline(ignorestatus(`xdg-settings get default-web-browser`); stderr = devnull), String) catch; "" end
+    i = findfirst(n -> startswith(suyo, n * "."), hay)         # («google-chrome.desktop»)
+    return Sys.which(hay[something(i, 1)])
+end
 "El navegador para el modo aplicación: el del autor, si es uno de ellos; si no, el primero que haya. O nothing."
 function navegador()
-    Sys.iswindows() || return nothing
+    Sys.isapple() && return navegador_mac()
+    Sys.iswindows() || return navegador_linux()
     bases = [ENV[v] for v in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA") if haskey(ENV, v)]
     hay = [(n, joinpath(b, r...)) for (n, r) in NAVEGADORES for b in bases if isfile(joinpath(b, r...))]
     isempty(hay) && return nothing
@@ -142,9 +164,108 @@ function carpetas_icono()
     orden = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; [Environment]::GetFolderPath('Desktop'); [Environment]::GetFolderPath('Programs')"
     return filter(isdir, strip.(split(read(`powershell -NoProfile -Command $orden`, String), '\n'; keepempty = false)))
 end
-"Crea (o rehace, si la aplicación ha cambiado de carpeta) los accesos directos. Devuelve cuántos."
+"Crea (o rehace, si la aplicación ha cambiado de carpeta) el icono en este sistema. Devuelve cuál es: windows, mac o linux."
 function crear_icono(raiz)
-    Sys.iswindows() || error("solo en Windows")
+    Sys.iswindows() && (icono_windows(raiz); return "windows")
+    Sys.isapple() && (icono_mac(raiz, haskey(ENV, "SCRIPTORIUM_ICONOS") ? ENV["SCRIPTORIUM_ICONOS"] : joinpath(homedir(), "Applications"),
+                                joinpath(homedir(), "Desktop")); return "mac")
+    datos = get(ENV, "XDG_DATA_HOME", "")
+    icono_linux(raiz, haskey(ENV, "SCRIPTORIUM_ICONOS") ? ENV["SCRIPTORIUM_ICONOS"] :
+                      joinpath(isempty(datos) ? joinpath(homedir(), ".local", "share") : datos, "applications"), escritorio_linux())
+    return "linux"
+end
+
+"Las imágenes PNG de un .ico: ancho → bytes."
+function imagenes_ico(fichero)
+    b = read(fichero)
+    entero(i, n) = sum(Int(b[i + k]) << 8k for k in 0:n-1)
+    sale = Dict{Int, Vector{UInt8}}()
+    for k in 0:entero(5, 2)-1
+        e = 7 + 16k
+        ancho = b[e] == 0 ? 256 : Int(b[e])
+        ini = entero(e + 12, 4) + 1
+        datos = b[ini:ini + entero(e + 8, 4) - 1]
+        datos[1:4] == UInt8[0x89, 0x50, 0x4e, 0x47] && (sale[ancho] = datos)
+    end
+    return sale
+end
+
+"El escritorio en Linux (en el idioma del sistema), o nothing."
+function escritorio_linux()
+    d = try strip(read(pipeline(`xdg-user-dir DESKTOP`; stderr = devnull), String)) catch; joinpath(homedir(), "Desktop") end
+    return isdir(d) && rstrip(d, '/') != rstrip(homedir(), '/') ? String(d) : nothing     # (sin escritorio, xdg-user-dir da la carpeta personal)
+end
+"""
+En Linux: `Scriptorium.desktop` en `menu` (las aplicaciones del usuario) y, si hay `escritorio`, también en él.
+"""
+function icono_linux(raiz, menu, escritorio)
+    imagen = joinpath(mkpath(joinpath(homedir(), ".libros-vivos")), "scriptorium.png")
+    pngs = imagenes_ico(joinpath(raiz, "biblioteca", "icono.ico"))
+    write(imagen, pngs[maximum(keys(pngs))])
+    # (en Exec, entre comillas y con lo especial escapado; la barra, dos veces: el valor es además una cadena; un % se dobla)
+    entre_comillas(s) = "\"" * replace(replace(s, r"([\"`$\\])" => s"\\\1"), "\\" => "\\\\", "%" => "%%") * "\""
+    texto = """
+        [Desktop Entry]
+        Type=Application
+        Name=Scriptorium
+        Exec=/bin/sh $(entre_comillas(joinpath(raiz, "scriptorium.sh"))) ventana
+        Icon=$imagen
+        Terminal=false
+        Categories=Office;Education;
+        """
+    for d in (menu, escritorio)
+        d === nothing && continue
+        f = joinpath(mkpath(d), "Scriptorium.desktop")
+        write(f, texto)
+        chmod(f, 0o755)
+        # (GNOME no deja abrir uno del escritorio sin marcarlo como de confianza; donde no exista `gio`, no hace falta)
+        d === escritorio && try run(pipeline(`gio set $f metadata::trusted true`; stdout = devnull, stderr = devnull)) catch end
+    end
+end
+
+"""
+En Mac: una aplicación mínima en `carpeta` (la de aplicaciones del usuario) y, si se puede, un enlace en `escritorio`.
+Su programa lanza `scriptorium.sh ventana` y termina: así otra pulsación lo vuelve a lanzar, y abre la ventana del que
+esté en marcha.
+"""
+function icono_mac(raiz, carpeta, escritorio)
+    app = joinpath(carpeta, "Scriptorium.app")
+    mkpath(joinpath(app, "Contents", "MacOS")); mkpath(joinpath(app, "Contents", "Resources"))
+    # el .icns: cada imagen PNG con su tipo (los tamaños que admite)
+    pngs = imagenes_ico(joinpath(raiz, "biblioteca", "icono.ico"))
+    trozos = [(tipo, pngs[n]) for (tipo, n) in (("ic07", 128), ("ic08", 256), ("ic09", 512)) if haskey(pngs, n)]
+    open(joinpath(app, "Contents", "Resources", "icono.icns"), "w") do io
+        write(io, "icns", hton(UInt32(8 + sum(8 + length(d) for (_, d) in trozos))))
+        for (tipo, d) in trozos
+            write(io, tipo, hton(UInt32(8 + length(d))), d)
+        end
+    end
+    write(joinpath(app, "Contents", "Info.plist"), """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0"><dict>
+        <key>CFBundleName</key><string>Scriptorium</string>
+        <key>CFBundleIdentifier</key><string>local.scriptorium</string>
+        <key>CFBundleExecutable</key><string>Scriptorium</string>
+        <key>CFBundleIconFile</key><string>icono</string>
+        <key>CFBundlePackageType</key><string>APPL</string>
+        <key>CFBundleShortVersionString</key><string>1.0</string>
+        <key>LSUIElement</key><true/>
+        </dict></plist>
+        """)
+    programa = joinpath(app, "Contents", "MacOS", "Scriptorium")
+    write(programa, "#!/bin/sh\nnohup /bin/sh '" * replace(joinpath(raiz, "scriptorium.sh"), "'" => "'\\''") * "' ventana >/dev/null 2>&1 &\n")
+    chmod(programa, 0o755)
+    enlace = joinpath(escritorio, "Scriptorium.app")
+    try
+        islink(enlace) && rm(enlace)
+        ispath(enlace) || symlink(app, enlace)
+    catch                         # (sin permiso para el escritorio: queda el de las aplicaciones)
+    end
+end
+
+"En Windows: los accesos directos."
+function icono_windows(raiz)
     orden = raw"""
         $ErrorActionPreference = 'Stop'
         $s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:ICONO_LNK)

@@ -84,6 +84,55 @@ function estado(raiz = RAIZ_SISTEMA)
                   "publicado" => c == 0 ? !isempty(s) : nothing, "web_libro" => web_libro)
 end
 
+"""
+    version_propuesta(edicion, etiquetas) -> String
+
+La etiqueta de la próxima versión: la edición de libro.toml («2026», «2026-27 (…)» → «2026-27») o, si ya existe, con un
+número detrás: 2026.2, 2026.3…
+"""
+function version_propuesta(edicion, etiquetas)
+    m = match(r"[A-Za-z0-9][A-Za-z0-9._-]*", string(edicion))
+    base = m === nothing ? string(year(today())) : String(rstrip(m.match, ['.', '-', '_']))
+    base in etiquetas || return base
+    n = 2
+    while "$base.$n" in etiquetas; n += 1; end
+    return "$base.$n"
+end
+
+"""
+    version(raiz) -> Objeto
+
+UNA VERSIÓN PARA CITAR (página «Publicar»; PLAN.md §10.10): Zenodo archiva cada versión (*release*) del repositorio
+público de GitHub y le da un DOI. Aquí, lo que hace falta para crearla: {posible, repositorio, etiquetas (las que ya
+hay), propuesta, nueva (la página de GitHub que la crea, YA RELLENA), activar (dónde se activa en Zenodo), doi}. La crea
+el autor allí, con su último clic: un DOI no se puede borrar. Del repositorio donde se publica la web (`publicar_en`),
+su rama gh-pages; si no hay otro, del códice, su rama principal.
+"""
+function version(raiz = RAIZ_SISTEMA)
+    e = estado(raiz)
+    (get(e, "es_sistema", false) || !get(e, "github", false)) && return objeto("posible" => false)
+    c, s = git("ls-remote", "--tags", "--refs", e["remoto"]; raiz)
+    c == 0 || return objeto("posible" => false, "sin_conexion" => true)
+    etiquetas = String[m[1] for m in eachmatch(r"refs/tags/(\S+)", s)]
+    conf = configuracion_libro(raiz)
+    rama = RAMA
+    if !e["aparte"]
+        r, sal = git("ls-remote", "--symref", e["remoto"], "HEAD"; raiz)
+        m = match(r"ref: refs/heads/(\S+)", sal)
+        rama = m === nothing ? "main" : String(m[1])
+    end
+    etiqueta = version_propuesta(dato(conf, "libro", "edicion", ""), etiquetas)
+    titulo = string(dato(conf, "libro", "titulo", ""))
+    codificar(x) = join(c in UInt8('A'):UInt8('Z') || c in UInt8('a'):UInt8('z') || c in UInt8('0'):UInt8('9') || c in codeunits("-_.~") ?
+                        string(Char(c)) : "%" * uppercase(string(c; base = 16, pad = 2)) for c in codeunits(x))
+    repo = "https://github.com/$(e["usuario"])/$(e["repositorio"])"
+    return objeto("posible" => true, "repositorio" => "$(e["usuario"])/$(e["repositorio"])", "publicado" => e["publicado"], "aparte" => e["aparte"],
+                  "etiquetas" => etiquetas, "propuesta" => etiqueta,
+                  "nueva" => "$repo/releases/new?tag=$(codificar(etiqueta))&target=$(codificar(rama))&title=$(codificar("$titulo ($etiqueta)"))",
+                  "versiones" => "$repo/releases", "activar" => "https://zenodo.org/account/settings/github/",
+                  "doi" => strip(string(dato(conf, "cita", "doi", ""))))
+end
+
 "Si git no sabe quién es el autor, los del códice (libro.toml), para que el commit no falle."
 function identidad(raiz)
     tiene(clave) = git("config", clave; raiz)[1] == 0

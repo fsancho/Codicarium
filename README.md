@@ -42,14 +42,14 @@ system is tested here before it is taken to the codices.
 
 Double-clicking `scriptorium.bat` (Windows; `scriptorium.sh` on Mac and Linux) opens your list of codices in the
 browser: create a new one with a form, open its panel, view it, bring it up to date with the system. No terminal and no
-VS Code. On Windows, the button «Create the icon» puts it on the desktop and in the Start menu: with it, it opens in its
-own window, with each panel in a tab, and without the black window (`biblioteca/ventana.jl`,
-`biblioteca/ventana.html`). While a panel starts (the first time, minutes: Julia downloads and compiles), its tab shows what it is doing
-(`biblioteca/esperando.html`: the steps the panel announces, what Pkg does inside each of them, the time and some tips)
-and turns into the panel when it answers. Julia and git are needed: if they are missing, the launcher offers to install
-them (on Windows with `winget`; on Mac and Linux, Julia with juliaup and, for git, it says how). The list is yours,
-outside git: `~/.libros-vivos/biblioteca.json`. From the panel of each codex you write («Write»), order its chapters
-(«Contents») and publish («Publish»: GitHub Pages or a server of your own).
+VS Code. The button «Create the icon» puts it on the desktop and in the Start menu (or in the Mac or Linux
+applications): with it, it opens in its own window, with each panel in a tab, and without the black window
+(`biblioteca/ventana.jl`, `biblioteca/ventana.html`). While a panel starts (the first time, minutes: Julia downloads and
+compiles), its tab shows what it is doing (`biblioteca/esperando.html`: the steps the panel announces, what Pkg does
+inside each of them, the time and some tips) and turns into the panel when it answers. Julia and git are needed: if they
+are missing, the launcher offers to install them (on Windows with `winget`; on Mac and Linux, Julia with juliaup and,
+for git, it says how). The list is yours, outside git: `~/.libros-vivos/biblioteca.json`. From the panel of each codex
+you write («Write»), order its chapters («Contents») and publish («Publish»: GitHub Pages or a server of your own).
 
 ## Installing and trying it
 

@@ -1036,6 +1036,8 @@ function atender(req::HTTP.Request)
             return json(herramienta(() -> PortalLibros.estado(RAIZ)))
         elseif ruta == "/api/github_pages"                        # «Publicar»: el repositorio de GitHub y la dirección de su web
             return json(herramienta(() -> PaginasGitHub.estado(RAIZ)))
+        elseif ruta == "/api/version_citable"                     # «Publicar»: la versión de GitHub que archiva Zenodo
+            return json(herramienta(() -> PaginasGitHub.version(RAIZ)))
         elseif ruta == "/api/publicacion"                         # «Publicar»: ¿hay publicar/ y publicar.zip, y de cuándo?
             z, d = joinpath(RAIZ, "publicar.zip"), joinpath(RAIZ, "publicar", Publicar.MARCA)
             return json(Dict("carpeta" => isfile(d) ? fecha(mtime(d)) : nothing, "zip" => isfile(z) ? fecha(mtime(z)) : nothing,

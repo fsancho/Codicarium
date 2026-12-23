@@ -47,6 +47,7 @@ function leer(raiz = RAIZ_SISTEMA)
     libro = leer_o(raiz, "libro.json", Objeto())
     catalogo = get(leer_o(raiz, joinpath("Mapa", "itinerarios.json"), Objeto()), "itinerarios", [])
     return objeto("cursos" => cursos, "estados" => ESTADOS, "secciones" => secciones_por_unidad(raiz),
+                  "ejercicios" => ejercicios_por_unidad(raiz),
                   "unidades" => [objeto([k => get(u, k, "") for k in ("id", "titulo", "numero", "bloque")]...) for u in get(libro, "unidades", [])],
                   "bloques" => get(libro, "bloques", []),
                   "catalogo" => [objeto("id" => i["id"], "titulo" => get(i, "titulo", i["id"]), "grupo" => get(i, "grupo", "")) for i in catalogo])
@@ -65,6 +66,76 @@ function secciones_por_unidad(raiz)
         sale[u["id"]] = [objeto("ancla" => s["ancla"], "titulo" => s["titulo"], "nivel" => s["nivel"],
                                 "avanzada" => get(s, "avanzada", false))
                          for s in get(secciones, u["pagina"], []) if s["ancla"] !== nothing && get(s, "nivel", 0) in (2, 3)]
+    end
+    return sale
+end
+
+"""
+    ejercicios_por_unidad(raiz) -> Objeto
+
+Los EJERCICIOS de cada unidad, para el recuento por curso del profesor (PLAN.md §10.7): {unidad: [{seccion, titulo,
+corrige, lenguaje, solucion}]}. Son los recuadros `!!!ejercicio` y los bloques que se corrigen solos (`live ejercicio`):
+uno de estos DENTRO del recuadro de su enunciado, o justo después, es el mismo ejercicio. `seccion`: el ancla de su sección o
+subsección (como en `secciones_por_unidad`), o nothing si va antes de la primera.
+"""
+function ejercicios_por_unidad(raiz)
+    secciones = leer_o(raiz, joinpath("Mapa", "secciones.json"), Objeto())
+    sale = Objeto()
+    for u in get(leer_o(raiz, joinpath("Mapa", "conceptos.json"), Objeto()), "unidades", [])
+        f = joinpath(raiz, "Temas", u["pagina"])
+        isfile(f) || continue
+        lista = ejercicios_de_pagina(read(f, String), get(secciones, u["pagina"], []))
+        isempty(lista) || (sale[u["id"]] = lista)
+    end
+    return sale
+end
+"El título de una sección, para compararlo: sin marcas ({avanzado}…), notas ni signos."
+titulo_comparable(s) = replace(lowercase(replace(string(s), r"\{[a-záéíóú]+\}\s*$" => "", r"\^\[[^\]]*\]" => "")), r"[^\p{L}\p{N}]" => "")
+function ejercicios_de_pagina(texto, secciones)
+    lineas = split(replace(texto, "\r\n" => "\n"), '\n')
+    corrigen = Dict(b.linea => b for b in bloques_de_pagina(texto) if b.ejercicio && !isempty(b.pruebas))
+    sale = Any[]
+    ancla, desde = nothing, 1               # (la sección en que se está, y por dónde va la búsqueda en `secciones`)
+    recuadro, vacio = 0, false              # (el último !!!ejercicio, por su sitio en `sale`, y si aún espera su bloque)
+    valla = nothing
+    for (i, l) in enumerate(lineas)
+        m = match(r"^([ \t]*)(~{3,}|`{3,})(.*)$", l)
+        if m !== nothing
+            if valla === nothing
+                valla = m[2]
+                b = get(corrigen, i, nothing)
+                if b !== nothing
+                    dato = objeto("corrige" => true, "lenguaje" => b.lenguaje, "solucion" => !isempty(b.solucion))
+                    if recuadro > 0 && vacio
+                        merge!(sale[recuadro], dato); vacio = false
+                    else
+                        push!(sale, merge!(objeto("seccion" => ancla, "titulo" => ""), dato))
+                    end
+                end
+            elseif m[2][1] == valla[1] && length(m[2]) >= length(valla) && isempty(strip(m[3]))
+                valla = nothing
+            end
+            continue
+        end
+        valla === nothing || continue
+        s = match(r"^(#{2,3})\s+(.*?)\s*#*\s*$", l)
+        if s !== nothing
+            recuadro = 0
+            buscado = titulo_comparable(s[2])
+            k = findnext(x -> get(x, "nivel", 0) == length(s[1]) && titulo_comparable(x["titulo"]) == buscado, secciones, desde)
+            k === nothing || (ancla = secciones[k]["ancla"]; desde = k + 1)
+            continue
+        end
+        e = match(r"^\s*!!!\s*(\w+)\s*(?::(#\S*)?\s*(.*))?$", l)
+        if e !== nothing
+            recuadro = 0
+            if lowercase(e[1]) in ("ejercicio", "exercise")
+                push!(sale, objeto("seccion" => ancla, "titulo" => strip(something(e[3], "")), "corrige" => false, "lenguaje" => "", "solucion" => false))
+                recuadro, vacio = length(sale), true
+            end
+        elseif recuadro > 0 && !isempty(strip(l)) && !startswith(l, r"[ \t]")
+            recuadro = 0                    # (texto tras el recuadro: lo que venga después es otro)
+        end
     end
     return sale
 end

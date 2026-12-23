@@ -2,6 +2,7 @@
 # SCRIPTORIUM: abre la biblioteca en el navegador (biblioteca/biblioteca.jl). En Mac, con doble clic, como scriptorium.command
 # (es el mismo fichero: cópialo con ese nombre). Para cerrarla, cierra la ventana de la terminal o pulsa Ctrl+C.
 # Si falta Julia, ofrece instalarla (con juliaup, el instalador oficial); si falta git, dice cómo instalarlo.
+# Con "ventana" (así lo abre su icono, que se crea desde el Scriptorium): en su ventana, sin terminal (biblioteca/ventana.jl).
 # (BIBLIOTECA_SOLO_COMPROBAR=1: solo dice dónde están Julia y git, sin abrir nada; para probar este fichero)
 cd "$(dirname "$0")" || exit 1
 [ -t 1 ] && printf '\033]0;Scriptorium\007'      # (el título de la ventana: cuál cerrar si hay varias)
@@ -11,6 +12,24 @@ buscar_julia() {
   JULIA=$(command -v julia 2>/dev/null)
   [ -z "$JULIA" ] && [ -x "$HOME/.juliaup/bin/julia" ] && JULIA="$HOME/.juliaup/bin/julia"
 }
+
+# Abierto con su icono (en Mac, sin el PATH de la terminal: se añade el de Homebrew). Si falta algo, no se podría preguntar
+# nada: se abre en una terminal, que ofrece instalarlo
+if [ "$1" = "ventana" ]; then
+  PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"; export PATH
+  buscar_julia
+  if [ -n "$JULIA" ] && command -v git >/dev/null 2>&1; then
+    SCRIPTORIUM_VENTANA=1; export SCRIPTORIUM_VENTANA
+    exec "$JULIA" --startup-file=no biblioteca/biblioteca.jl
+  fi
+  if [ "$(uname)" = "Darwin" ]; then exec open -a Terminal ./scriptorium.sh; fi
+  for terminal in x-terminal-emulator gnome-terminal konsole xterm; do
+    command -v "$terminal" >/dev/null 2>&1 || continue
+    if [ "$terminal" = gnome-terminal ]; then exec gnome-terminal -- sh ./scriptorium.sh; fi
+    exec "$terminal" -e sh ./scriptorium.sh
+  done
+  exit 1
+fi
 buscar_julia
 if [ -z "$JULIA" ]; then
   echo "Hace falta Julia (el lenguaje con el que funcionan los códices), y no está en este ordenador."
