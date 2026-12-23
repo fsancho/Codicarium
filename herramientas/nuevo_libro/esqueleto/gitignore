@@ -24,3 +24,6 @@ llm.toml.*
 # Cachés de Python
 __pycache__/
 *.pyc
+
+# Las huellas del panel (qué está al día en esta máquina)
+herramientas/panel/huellas.json

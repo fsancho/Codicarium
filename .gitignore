@@ -25,3 +25,9 @@ __pycache__/
 
 # El portal generado (portal/generar.jl): se rehace entero
 /portal/web/
+
+# Las huellas del panel (qué está al día en esta máquina)
+herramientas/panel/huellas.json
+
+# Volcados de los programas de Git Bash cuando fallan
+*.stackdump
