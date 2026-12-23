@@ -42,7 +42,8 @@ system is tested here before it is taken to the codices.
 
 Double-clicking `scriptorium.bat` (Windows; `scriptorium.sh` on Mac and Linux) opens your list of codices in the
 browser: create a new one with a form, open its panel, view it, bring it up to date with the system. No terminal and no
-VS Code. While a panel starts (the first time, minutes: Julia downloads and compiles), its tab shows what it is doing
+VS Code. On Windows, the button «Create the icon» puts it on the desktop and in the Start menu: with it, it opens in its
+own window and without the black window (`biblioteca/ventana.jl`). While a panel starts (the first time, minutes: Julia downloads and compiles), its tab shows what it is doing
 (`biblioteca/esperando.html`: the steps the panel announces, what Pkg does inside each of them, the time and some tips)
 and turns into the panel when it answers. Julia and git are needed: if they are missing, the launcher offers to install
 them (on Windows with `winget`; on Mac and Linux, Julia with juliaup and, for git, it says how). The list is yours,

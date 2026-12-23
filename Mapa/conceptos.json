@@ -1855,7 +1855,7 @@
    "nombre": "Scriptorium",
    "tipo": "herramienta",
    "unidad": "crear_un_codice",
-   "descripcion": "Aplicación del autor: una página en su ordenador (scriptorium.bat o scriptorium.sh) con la lista de sus códices, desde la que se crean, se añaden, se abren (panel, carpeta, VS Code) y se ponen al día; la lista se guarda en ~/.libros-vivos/.",
+   "descripcion": "Aplicación del autor: una página en su ordenador (se abre con scriptorium.bat o scriptorium.sh y, en Windows, también con su icono, en una ventana propia) con la lista de sus códices, desde la que se crean, se añaden, se abren (panel, carpeta, VS Code) y se ponen al día; la lista se guarda en ~/.libros-vivos/.",
    "alias": [
     "aplicación del autor",
     "lista de códices",

@@ -43,7 +43,7 @@ const SCRIPTORIUM = Ref(0)                             # (su puerto, cuando est�
 
 # nombre => (capítulo donde va, dirección —:servidor, :panel, :scriptorium o :servidor_modelo— y ruta, ancho y alto de la ventana)
 const CAPTURAS = [
-    "scriptorium"        => ("Crear_un_Codice",        :scriptorium, "/", 1000, 700),
+    "scriptorium"        => ("Crear_un_Codice",        :scriptorium, "/", 1100, 700),
     "portada"            => ("Leer_un_Codice",         :servidor, "/index.html", 1200, 3200),
     "mapa"               => ("Leer_un_Codice",         :servidor, "/Mapa/index.html#c=librerias_y_practicas.media", 1200, 640),
     "cascada"            => ("Ejecutar_el_Codigo",     :servidor, "/Temas/Ejecutar_el_Codigo/index.html", 1100, 3200),
