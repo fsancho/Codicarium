@@ -129,16 +129,18 @@ function html_contenido(indice, nl = "\n")
         partes = partes[2:end]
     end
     final = nothing                                     # una franja al final (p. ej. el epílogo y los apéndices)
-    if length(partes) > 1 && verdadero(get(partes[end], "banda", false))
+    if !isempty(partes) && verdadero(get(partes[end], "banda", false))   # (también si es la única que queda tras la primera)
         final = partes[end]
         partes = partes[1:end-1]
     end
-    push!(lineas, "<div class=\"temario\">")
-    for p in partes
-        push!(lineas, "<div class=\"bloque\"><div class=\"bloque-tit\">$(p["titulo"])</div>")
-        append!(lineas, [tarjeta(c) for c in p["capitulos"]]); push!(lineas, "</div>")
+    if !isempty(partes)                                 # (si todas son franjas, no hay columnas)
+        push!(lineas, "<div class=\"temario\">")
+        for p in partes
+            push!(lineas, "<div class=\"bloque\"><div class=\"bloque-tit\">$(p["titulo"])</div>")
+            append!(lineas, [tarjeta(c) for c in p["capitulos"]]); push!(lineas, "</div>")
+        end
+        push!(lineas, "</div>")
     end
-    push!(lineas, "</div>")
     if final !== nothing
         append!(lineas, ["<div class=\"intro-banda final-banda\">", "<div class=\"bloque-tit\">$(final["titulo"])</div>", "<div class=\"intro-tarjetas\">"])
         append!(lineas, [tarjeta(c) for c in final["capitulos"]]); append!(lineas, ["</div>", "</div>"])

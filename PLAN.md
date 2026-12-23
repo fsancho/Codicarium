@@ -1260,3 +1260,10 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       escollo: `eachline(fichero)` deja el fichero ABIERTO si se sale del bucle antes del final, y en Windows no se
       puede reemplazar al guardar (se lee con `open(…) do`). Probado en el códice de ejemplo (portada, «Empieza
       aquí», el curso, un capítulo, una imagen) y la lista en IA y Lógica.
+- [x] (23-12-2026, Teoría de la Computabilidad; lo encontró el autor) En «Contenido», la casilla «franja a todo el
+      ancho» de la última parte no hacía nada si la primera también era franja y no había más partes: se guardaba en
+      `indice.json`, pero `html_contenido` (`herramientas/indice/indice.jl`) exigía que quedara más de una parte.
+      Ahora vale siempre, y si todas son franjas no se escriben las columnas. Probado con las cuatro combinaciones en
+      una copia de ese códice; la portada de los demás no cambia.
+      Y, sin marcar nada (lo pidió el autor), la rejilla de las partes se ajusta a cuántas hay (`md/index.css`): una
+      sola, a todo el ancho con sus tarjetas en filas; dos, dos columnas; de tres en adelante, de tres en tres.
