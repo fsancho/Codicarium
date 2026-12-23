@@ -111,7 +111,7 @@
   },
   "las_referencias": {
    "titulo": "Las referencias",
-   "huella": "6564a08a7c04",
+   "huella": "2bcaff037d0b",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -119,11 +119,17 @@
     "leer_un_codice.referencias"
    ],
    "conceptos": [],
-   "apariciones": []
+   "apariciones": [
+    {
+     "id": "publicar.citar_el_codice",
+     "revisado": true,
+     "rol": "se anticipa"
+    }
+   ]
   },
   "el_mapa_de_conceptos": {
    "titulo": "El mapa de conceptos",
-   "huella": "75fd7d7988d5",
+   "huella": "5152f40d881b",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -136,7 +142,7 @@
   },
   "itinerarios_y_cursos": {
    "titulo": "Itinerarios y cursos",
-   "huella": "c48ac3f17f5d",
+   "huella": "a34331533219",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -149,7 +155,7 @@
   },
   "autoevaluaci%C3%B3n": {
    "titulo": "Autoevaluación",
-   "huella": "bef97ba64dfa",
+   "huella": "5d82feb0d5fd",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -161,7 +167,7 @@
   },
   "el_asistente": {
    "titulo": "El asistente",
-   "huella": "808d56a4c333",
+   "huella": "c9728e278711",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -174,7 +180,7 @@
   },
   "mi_cuaderno": {
    "titulo": "Mi cuaderno",
-   "huella": "9f2a3c18479b",
+   "huella": "c77187d3d818",
    "estado": "aceptada",
    "fecha": "2026-12-15 20:29",
    "modelo": "importado (mapa ya existente)",
@@ -186,7 +192,7 @@
   },
   "mis_notas": {
    "titulo": "Mis notas",
-   "huella": "e0e1bfa9ae75",
+   "huella": "709a56bf23d8",
    "estado": "aceptada",
    "fecha": "2026-12-15 20:59",
    "modelo": "importado (mapa ya existente)",
@@ -198,7 +204,7 @@
   },
   "anotaciones_con_otros_lectores": {
    "titulo": "Anotaciones con otros lectores",
-   "huella": "dae9bd9f8f1c",
+   "huella": "90d08292eed2",
    "estado": "aceptada",
    "fecha": "2026-12-15 22:13",
    "modelo": "importado (mapa ya existente)",
@@ -210,7 +216,7 @@
   },
   "el_mapa_de_conceptos/el_glosario_emergente": {
    "titulo": "El glosario emergente",
-   "huella": "0ca5b0445621",
+   "huella": "3e20fdccdad1",
    "estado": "aceptada",
    "fecha": "2026-12-15 22:37",
    "modelo": "importado (mapa ya existente)",
@@ -222,7 +228,7 @@
   },
   "el_repaso": {
    "titulo": "El repaso",
-   "huella": "c4f5b6e79fc9",
+   "huella": "3a2d7dd7f675",
    "estado": "aceptada",
    "fecha": "2026-12-15 23:48",
    "modelo": "importado (mapa ya existente)",
@@ -234,7 +240,7 @@
   },
   "tu_avance": {
    "titulo": "Tu avance",
-   "huella": "43772a313297",
+   "huella": "7218fff66229",
    "estado": "aceptada",
    "fecha": "2026-12-16 00:18",
    "modelo": "importado (mapa ya existente)",

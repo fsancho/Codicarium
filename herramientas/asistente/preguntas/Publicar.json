@@ -126,68 +126,6 @@
    ],
    "titulo": "El paquete de prácticas"
   },
-  "el_c%C3%B3dice_en_pdf_y_en_epub": {
-   "fecha": "2026-12-18 23:15",
-   "huella": "10d6a96c0627",
-   "juez": "claude-opus-5-5",
-   "modelo": "claude-opus-5-5",
-   "nivel": 2,
-   "preguntas": [
-    {
-     "comprobacion_estado": "ok",
-     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
-     "conceptos": [
-      "publicar.codice_en_pdf_y_epub"
-     ],
-     "correcta": 2,
-     "enunciado": "Un capítulo tiene un bloque ejecutable de Julia y un bloque de pestañas. ¿Cómo aparecen en el PDF del códice?",
-     "errores": [
-      "Los resultados guardados se conservan, y todas las pestañas aparecen desplegadas.",
-      "",
-      "Ejecutar el código no está en el PDF, y las pestañas van desplegadas, no reducidas a la primera.",
-      "El bloque se conserva, con su resultado guardado; solo la portada de la copia lleva a la web."
-     ],
-     "explicacion": "El PDF y el EPUB salen como se ven los capítulos en la web, con lo que Chrome imprimiría: las pestañas desplegadas y los resultados guardados de los bloques ejecutables, sin los botones. Ejecutar el código solo vive en la página.",
-     "id": "84f0830f4e",
-     "nivel": "analizar",
-     "opciones": [
-      "El código del bloque sin ningún resultado, y solo la pestaña que eligió el autor",
-      "El bloque con su resultado guardado y sin botones, y las pestañas desplegadas",
-      "El bloque con su botón Ejecutar funcionando, y solo la primera pestaña de cada bloque",
-      "Un enlace a la web en lugar del bloque, y las pestañas desplegadas"
-     ],
-     "revisado": true,
-     "tipo": "opcion"
-    },
-    {
-     "comprobacion_estado": "ok",
-     "comprobacion_nota": "el juez (claude-opus-5-5) la responde bien",
-     "conceptos": [
-      "publicar.codice_en_pdf_y_epub"
-     ],
-     "correcta": 2,
-     "enunciado": "Un códice tiene `edicion = [\"pdf\", \"epub\"]`. Después de hacer el PDF y el EPUB, la autora edita un capítulo y prepara la publicación. ¿Qué pasa con esos ficheros?",
-     "errores": [
-      "No hace falta rehacerlos a mano: publicar lo hace cuando están desfasados.",
-      "",
-      "La portada los sigue ofreciendo; simplemente se rehacen.",
-      "Los dos formatos se tratan igual: los dos se rehacen cuando están desfasados."
-     ],
-     "explicacion": "La pieza «PDF y EPUB» del panel sabe cuándo un capítulo es más reciente que los ficheros, y preparar la publicación los rehace cuando están desfasados, así que no hace falta rehacerlos a mano.",
-     "id": "23a6121edf",
-     "nivel": "aplicar",
-     "opciones": [
-      "Se publican los antiguos, salvo que antes ejecute a mano «Preparar el PDF y el EPUB»",
-      "Preparar la publicación los rehace, porque un capítulo es más reciente que ellos",
-      "Desaparecen de «Recursos» hasta que vuelva a pedirlos en Configuración",
-      "Solo se rehace el PDF; el EPUB se rehace solo cuando se añade un capítulo nuevo"
-     ],
-     "revisado": true,
-     "tipo": "opcion"
-    }
-   ],
-   "titulo": "El códice en PDF y en EPUB"
-  },
   "en_una_biblioteca_de_c%C3%B3dices": {
    "fecha": "2026-12-18 23:15",
    "huella": "2d39368ec5b7",

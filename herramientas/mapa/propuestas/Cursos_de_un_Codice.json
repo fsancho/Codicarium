@@ -30,7 +30,7 @@
   },
   "lo_que_ve_el_alumno": {
    "titulo": "Lo que ve el alumno",
-   "huella": "a55b2acabb2d",
+   "huella": "de221438c5ec",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -38,7 +38,13 @@
     "cursos_de_un_codice.navegacion_desde_un_curso"
    ],
    "conceptos": [],
-   "apariciones": []
+   "apariciones": [
+    {
+     "id": "leer_un_codice.anotaciones_hypothesis",
+     "revisado": true,
+     "rol": "amplía"
+    }
+   ]
   },
   "quitar_secciones": {
    "titulo": "Quitar secciones",

@@ -36,6 +36,8 @@ const FUENTES = ["md/*.js", "Julia/Servidor/*.jl", "Julia/Servidor/paginas/*.htm
                  "herramientas/imagenes/generar_creditos.jl", "herramientas/edicion/edicion.jl", "herramientas/practicas/proponer_practica.jl",
                  ESQUELETO * "/*"]   # («*» vale también «/»)
 const SIN_TEXTOS = ["md/*.min.js", "md/asistente_indice.js", "md/ayuda_julia.js", "md/idiomas/*",
+                    # (lo propio de cada códice: si está en varios idiomas, con su propio catálogo)
+                    "md/libro/*",
                     # (los datos del mapa de cada códice, que se generan)
                     "Mapa/conceptos.js", "Mapa/secciones.js", "Mapa/itinerarios.js", "Mapa/fuentes.js",
                     "Mapa/otros_codices.js", "Mapa/pegamentos.js", "Mapa/resumenes.js", "Mapa/glosario.js",

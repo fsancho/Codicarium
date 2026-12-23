@@ -127,7 +127,7 @@
   },
   "las_referencias": {
    "fecha": "2026-12-18 23:14",
-   "huella": "3070ec9963aa",
+   "huella": "2bcaff037d0b",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -182,7 +182,8 @@
       "El EPUB de «Recursos», en la portada, si el códice lo ofrece."
      ],
      "revisado": true,
-     "tipo": "opcion"
+     "tipo": "opcion",
+     "quitada": true
     }
    ],
    "titulo": "Las referencias"

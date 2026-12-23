@@ -750,7 +750,7 @@
    "nombre": "Tu avance",
    "tipo": "herramienta",
    "unidad": "leer_un_codice",
-   "descripcion": "Las secciones leídas (al llegar a su final tras un rato en ella; ✓ en el índice, cuenta al final del capítulo y barrita en la portada) y, en el mapa, «Mi avance»: cada concepto dominado (una pregunta suya acertada o su tarjeta del repaso recordada), leído o sin leer, y en su ficha lo que falta para entenderlo (sus requisitos necesarios aún no dominados). En el cuaderno del lector, descargable en Markdown.",
+   "descripcion": "Las secciones leídas (al llegar a su final tras un rato en ella; ✓ en el índice, cuenta al final del capítulo y barrita en la portada) y, en el mapa, «Mi avance»: cada concepto dominado (una pregunta suya acertada, su tarjeta del repaso recordada o un ejercicio de su sección resuelto), leído o sin leer, y en su ficha lo que falta para entenderlo (sus requisitos necesarios aún no dominados). En el cuaderno del lector, descargable en Markdown.",
    "alias": [
     "Mi avance",
     "secciones leídas",
@@ -823,7 +823,14 @@
      "por_que": "Se entienden mejor por contraste con las notas propias, que no salen del ordenador del lector."
     }
    ],
-   "aparece_en": []
+   "aparece_en": [
+    {
+     "unidad": "cursos_de_un_codice",
+     "seccion": "Lo que ve el alumno",
+     "ancla": "lo_que_ve_el_alumno",
+     "rol": "amplía"
+    }
+   ]
   },
   {
    "id": "leer_un_codice.mi_cuaderno",
@@ -1215,7 +1222,7 @@
    "nombre": "Pyodide",
    "tipo": "herramienta",
    "unidad": "ejecutar_el_codigo",
-   "descripcion": "Python compilado para el navegador: la primera vez descarga Python y los paquetes que se usen (con conexión) y después quedan guardados; valen los paquetes habituales y los de PyPI escritos solo en Python, no los que tienen código compilado sin versión para el navegador.",
+   "descripcion": "Python compilado para el navegador: la primera vez descarga Python y los paquetes que se usen (con conexión) y después quedan guardados; valen los paquetes habituales y los de PyPI escritos solo en Python, no los que tienen código compilado sin versión para el navegador (esos, con uv, en el servidor del códice).",
    "alias": [
     "Python en el navegador",
     "Pyodide",
@@ -1337,7 +1344,7 @@
    "nombre": "Resultado guardado",
    "tipo": "definicion",
    "unidad": "ejecutar_el_codigo",
-   "descripcion": "Lo que muestra un bloque de Julia cuando no está en marcha el servidor: la salida obtenida al preparar la página; se ve qué hace, pero no se puede cambiar ni volver a ejecutar.",
+   "descripcion": "Lo que muestra un bloque de Julia (o de Python, si sus paquetes no caben en el navegador) cuando no está en marcha el servidor: la salida obtenida al preparar la página; se ve qué hace, pero no se puede cambiar ni volver a ejecutar.",
    "alias": [
     "salida pregrabada"
    ],
@@ -1374,7 +1381,7 @@
    "nombre": "Servidor del códice",
    "tipo": "herramienta",
    "unidad": "ejecutar_el_codigo",
-   "descripcion": "Pequeño programa de Julia que el lector arranca en su ordenador (arrancar.bat o arrancar.sh, en el paquete de prácticas; los pasos, en «Empieza aquí») y que ejecuta los bloques de Julia de todas las páginas mientras su ventana está abierta; la primera vez instala los paquetes; solo escucha en el propio ordenador y acepta código de sus páginas.",
+   "descripcion": "Pequeño programa de Julia que el lector arranca en su ordenador (arrancar.bat o arrancar.sh, en el paquete de prácticas; los pasos, en «Empieza aquí») y que ejecuta los bloques de Julia de todas las páginas (y los de Python, si el ordenador tiene uv) mientras su ventana está abierta; la primera vez instala los paquetes; solo escucha en el propio ordenador y acepta código de sus páginas.",
    "alias": [
     "servidor",
     "arrancar.bat",
@@ -2440,10 +2447,11 @@
    "nombre": "Crear, renombrar y retirar capítulos (página Contenido)",
    "tipo": "tecnica",
    "unidad": "escribir_un_capitulo",
-   "descripcion": "Un capítulo nuevo se crea en la página «Contenido» del panel, con «＋ Capítulo nuevo», que pone la carpeta, la cabecera y su sitio en el índice; renombrarlo o retirarlo, también ahí (menú «⋯»), nunca a mano, para que sus rutas cambien en todo el códice.",
+   "descripcion": "Un capítulo nuevo se crea en la página «Contenido» del panel, con «＋ Capítulo nuevo», que pone la carpeta, la cabecera y su sitio en el índice; renombrarlo o retirarlo, también ahí (menú «⋯»), nunca a mano, para que sus rutas cambien en todo el códice. Debajo, «Otras páginas del códice» lista las que no son capítulos (la portada, las de «Recursos», las de los cursos).",
    "alias": [
     "＋ Capítulo nuevo",
-    "página Contenido del panel"
+    "página Contenido del panel",
+    "Otras páginas del códice"
    ],
    "codigo": [],
    "definido_en": {
@@ -2745,7 +2753,7 @@
    "nombre": "Pieza interactiva",
    "tipo": "herramienta",
    "unidad": "escribir_un_capitulo",
-   "descripcion": "Una figura con la que el lector juega, de la librería del sistema, que se pone sin programar con una línea sola (:::pieza funcion f=\"a*sin(b*x)\" a=0..2): las fórmulas van entre comillas, como en matemáticas; cada rango mín..máx es un deslizador, y un número, una constante. Hoy, funcion y sucesion; vale en un capítulo y en una diapositiva, sin servidor.",
+   "descripcion": "Una figura con la que el lector juega, de la librería del sistema, que se pone sin programar con una línea sola (:::pieza funcion f=\"a*sin(b*x)\" a=0..2): las fórmulas van entre comillas, como en matemáticas; cada rango mín..máx es un deslizador, y un número, una constante. Las hay para funciones, sucesiones, tangentes, curvas, campos de pendientes, geometría, grafos, ordenación, tablas y escenas que se mueven solas; vale en un capítulo y en una diapositiva, sin servidor.",
    "alias": [
     "piezas interactivas"
    ],
@@ -2937,7 +2945,7 @@
    "nombre": "Presentación de un códice",
    "tipo": "herramienta",
    "unidad": "escribir_un_capitulo",
-   "descripcion": "Una página del códice escrita como un capítulo (presentacion = true en su primera línea, junto a su capítulo) que se ve como diapositivas: la portada es el título, cada sección (##) una diapositiva, una raya empieza otra; !!!notas es para la vista del ponente; una línea . . . es una pausa y {pasos} en el título hace aparecer los puntos de uno en uno; lo que no cabe se encoge solo, y se imprime una diapositiva por hoja.",
+   "descripcion": "Una página del códice escrita como un capítulo (presentacion = true en su primera línea, junto a su capítulo) que se ve como diapositivas: la portada es el título, cada sección (##) una diapositiva, una raya empieza otra; !!!notas es para la vista del ponente; una línea . . . es una pausa y {pasos} en el título hace aparecer los puntos de uno en uno; [[> #etiqueta]] trae un bloque, una figura o una tabla del capítulo sin copiarlo; lo que no cabe se encoge solo, y se imprime una diapositiva por hoja.",
    "alias": [
     "diapositivas",
     "vista del ponente"
@@ -3131,7 +3139,7 @@
    "nombre": "Lenguaje y ejecutor de un bloque",
    "tipo": "definicion",
    "unidad": "julia_y_javascript",
-   "descripcion": "El lenguaje es la primera palabra de la valla (Julia, Python, JS); cada uno tiene su propia sesión y su ejecutor: Julia, el servidor del códice (sin él, resultado guardado); Python y JavaScript, el propio navegador (funcionan también en la web publicada). Un bloque de un lenguaje sin ejecutor se ve con su código, su resultado guardado si lo tiene y un aviso.",
+   "descripcion": "El lenguaje es la primera palabra de la valla (Julia, Python, JS); cada uno tiene su propia sesión y su ejecutor: Julia, el servidor del códice (sin él, resultado guardado); Python, el navegador con Pyodide o, si el ordenador tiene uv, el servidor; JavaScript, siempre el navegador (los dos funcionan también en la web publicada). Un bloque de un lenguaje sin ejecutor se ve con su código, su resultado guardado si lo tiene y un aviso.",
    "alias": [
     "ejecutor",
     "sesión por lenguaje"
@@ -3348,7 +3356,7 @@
    "nombre": "Guardar los resultados (index.salidas.js)",
    "tipo": "herramienta",
    "unidad": "julia_y_javascript",
-   "descripcion": "Sin servidor, los bloques de Julia muestran el resultado de la última vez que el autor los ejecutó, guardado junto a la página en index.salidas.js por guardar_resultados.jl, que ejecuta la página entera, en orden y desde cero. El panel sabe cuándo ha quedado viejo (cambió el bloque o el código de una librería que usa; un comentario no cuenta) y lo rehace con «Poner al día». Python y JavaScript no guardan resultado.",
+   "descripcion": "Sin servidor, los bloques de Julia muestran el resultado de la última vez que el autor los ejecutó, guardado junto a la página en index.salidas.js por guardar_resultados.jl, que ejecuta la página entera, en orden y desde cero. El panel sabe cuándo ha quedado viejo (cambió el bloque o el código de una librería que usa; un comentario no cuenta) y lo rehace con «Poner al día». Python también guarda el suyo si el autor lo ejecuta en el servidor (con uv); JavaScript no guarda resultado.",
    "alias": [
     "index.salidas.js",
     "Poner al día",
@@ -3832,7 +3840,7 @@
    "nombre": "Controles del lienzo: deslizador y botón",
    "tipo": "herramienta",
    "unidad": "julia_y_javascript",
-   "descripcion": "deslizador(nombre, {min, max, valor, paso}, alCambiar) y boton(nombre, alPulsar) ponen controles sobre el lienzo de un bloque: pequeñas aplicaciones en las que JavaScript atiende al lector y dibuja, y Julia calcula. Mientras Julia calcula, los cambios que llegan se juntan en uno.",
+   "descripcion": "deslizador(nombre, {min, max, valor, paso}, alCambiar) y boton(nombre, alPulsar) ponen controles sobre el lienzo de un bloque: pequeñas aplicaciones en las que JavaScript atiende al lector y dibuja, y Julia calcula. Con botones: true, el deslizador lleva ◀ y ▶ para ir paso a paso. Mientras Julia calcula, los cambios que llegan se juntan en uno.",
    "alias": [
     "deslizadores",
     "slider",
@@ -3993,7 +4001,7 @@
    "nombre": "Lo que no cabe en el navegador",
    "tipo": "problema",
    "unidad": "julia_y_javascript",
-   "descripcion": "Límites de ejecutar en el navegador: los paquetes de Python con código nativo sin versión para WebAssembly (PyTorch, TensorFlow, numba, cvxpy…) no se instalan en Pyodide (un Python en el servidor está previsto); JavaScript no tiene npm ni acceso a los ficheros del lector; julia(…) necesita el servidor del códice.",
+   "descripcion": "Límites de ejecutar en el navegador: los paquetes de Python con código nativo sin versión para WebAssembly (PyTorch, TensorFlow, numba, cvxpy…) no se instalan en Pyodide: los ejecuta el Python del servidor (con uv), y en la web publicada se ve su resultado guardado; JavaScript no tiene npm ni acceso a los ficheros del lector; julia(…) necesita el servidor del códice.",
    "alias": [
     "límites de Pyodide"
    ],
@@ -6288,7 +6296,7 @@
    "nombre": "Bandeja de revisiones",
    "tipo": "herramienta",
    "unidad": "modelos_de_lenguaje",
-   "descripcion": "La página Revisiones del panel: una cola con todo lo que espera al autor, de todos los registros (conceptos propuestos, preguntas, resúmenes, textos de enlace, referencias e imágenes sin revisar). Para cada elemento, «✓ Revisado», «Quitar» o «Editar →»; se puede deshacer lo último.",
+   "descripcion": "La página Revisiones del panel: una cola con todo lo que espera al autor, de todos los registros (conceptos propuestos, preguntas, resúmenes, textos de enlace, ejercicios, docstrings, prácticas, observaciones de la revisión crítica, referencias e imágenes sin revisar). Para cada elemento, «✓ Revisado», «Quitar» o «Editar →»; se puede deshacer lo último.",
    "alias": [
     "Revisiones",
     "cola de revisiones",
@@ -6879,7 +6887,7 @@
    "nombre": "Las páginas del panel",
    "tipo": "herramienta",
    "unidad": "panel_y_mantenimiento",
-   "descripcion": "Las zonas de trabajo de la barra del panel: Estado, Contenido (y Escribir), Revisiones, Cursos, Publicar, Configuración, Herramientas (Tareas y los editores de los registros), Ayuda y Ver, que abre el códice como lo vería el lector.",
+   "descripcion": "Las zonas de trabajo de la barra del panel: Estado, Contenido (y Escribir), Buscar, Revisiones, Cursos, Publicar, Configuración, Herramientas (Tareas y los editores de los registros), Ayuda y Ver, que abre el códice como lo vería el lector.",
    "alias": [],
    "codigo": [],
    "definido_en": {
@@ -7443,37 +7451,6 @@
    ]
   },
   {
-   "id": "publicar.codice_en_pdf_y_epub",
-   "nombre": "El códice en PDF y en EPUB",
-   "tipo": "herramienta",
-   "unidad": "publicar",
-   "descripcion": "El códice entero en un PDF para imprimirlo y en un EPUB para un lector de libros electrónicos, sacados de los capítulos tal como se ven en la web; se piden en libro.toml, la portada los ofrece y publicar los rehace si están desfasados.",
-   "alias": [
-    "PDF del códice",
-    "EPUB del códice",
-    "Imprimir un capítulo"
-   ],
-   "codigo": [],
-   "definido_en": {
-    "unidad": "publicar",
-    "seccion": "El códice en PDF y en EPUB",
-    "ancla": "el_c%C3%B3dice_en_pdf_y_en_epub"
-   },
-   "aparece_en": [],
-   "requisitos": [
-    {
-     "id": "publicar.web_estatica",
-     "fuerza": "recomendable",
-     "por_que": "El PDF y el EPUB son una copia de la web, sin lo que solo funciona en ella."
-    },
-    {
-     "id": "crear_un_codice.libro_toml",
-     "fuerza": "necesario",
-     "por_que": "Se piden en libro.toml ([web] edicion)."
-    }
-   ]
-  },
-  {
    "id": "publicar.biblioteca_de_codices",
    "nombre": "Biblioteca de códices",
    "tipo": "definicion",
@@ -7609,7 +7586,14 @@
     "seccion": "Citar el códice",
     "ancla": "citar_el_c%C3%B3dice"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "leer_un_codice",
+     "seccion": "Las referencias",
+     "ancla": "las_referencias",
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": [
     {
      "id": "crear_un_codice.libro_toml",
@@ -7736,7 +7720,7 @@
    "nombre": "La sintaxis en inglés",
    "tipo": "tecnica",
    "unidad": "idiomas",
-   "descripcion": "Lo que el autor escribe en las páginas y el código tiene su versión inglesa (!!!definition, {advanced}, :::tabs synced, share/shared, canvas, slider, JuliaError, Figure…); las dos formas valen en cualquier códice y se ven en su idioma. Los ficheros de configuración y los registros mantienen sus claves en español.",
+   "descripcion": "Lo que el autor escribe en las páginas y el código tiene su versión inglesa (!!!definition, {advanced}, :::tabs synced, :::widget, share/shared, canvas, slider, JuliaError, Figure…); las dos formas valen en cualquier códice y se ven en su idioma. Los ficheros de configuración y los registros mantienen sus claves en español.",
    "alias": [
     "!!!definition",
     "share",

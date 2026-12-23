@@ -226,7 +226,7 @@ Sin el servidor del códice (en la web publicada, o si el lector no lo ha arranc
 julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Capítulo>/index.html
 ~~~~
 
-No hace falta recordarlo: el panel sabe cuándo un resultado ha quedado viejo (ha cambiado el bloque, o el código de una librería que usa; un comentario no cuenta) y lo rehace con «Poner al día». Los bloques de Python y JavaScript no guardan resultado: se ejecutan siempre en el navegador del lector.
+No hace falta recordarlo: el panel sabe cuándo un resultado ha quedado viejo (ha cambiado el bloque, o el código de una librería que usa; un comentario no cuenta) y lo rehace con «Poner al día». Los bloques de Python también guardan el suyo cuando el autor los ejecuta en el servidor del códice (con [uv](https://docs.astral.sh/uv/)), y el lector puede volver a ejecutarlos en su navegador. Los de JavaScript no guardan resultado: se ejecutan siempre en el navegador del lector.
 
 Algunos criterios para que un bloque funcione bien en todas partes:
 

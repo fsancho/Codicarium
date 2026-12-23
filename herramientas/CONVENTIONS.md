@@ -41,7 +41,8 @@ propagated to the codices.
 - `CITATION.cff` is written by «Apply the codex settings» from `[cita]` of `libro.toml` (the DOI, Zenodo's one that is
   valid for all versions): it is not edited by hand.
 - The PDF and EPUB (`[web] edicion`, in `descargas/`, outside git) come from the chapters with their PRINT style: what
-  a page does not want on paper, it hides with `@media print`.
+  a page does not want on paper, it hides with `@media print`. By default they are neither made nor offered
+  (`edicion = []`): they lose what makes a codex a codex. They are not suggested; only if its author asks for them.
 - `llm.toml` (server and KEY of the language model) belongs to each person: never into git, never shown or copied.
 
 ## 2. The pages: markdeep 2 + markdeep-plus

@@ -37,7 +37,8 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
 - `CITATION.cff` lo escribe «Aplicar la configuración del códice» desde `[cita]` de `libro.toml` (el DOI, el de Zenodo
   que vale para todas las versiones): no se edita a mano.
 - El PDF y el EPUB (`[web] edicion`, en `descargas/`, fuera de git) salen de los capítulos con su estilo de IMPRESIÓN:
-  lo que una página no quiera en papel, lo esconde con `@media print`.
+  lo que una página no quiera en papel, lo esconde con `@media print`. Por defecto no se hacen ni se ofrecen
+  (`edicion = []`): pierden lo que hace códice a un códice. No se proponen; solo si su autor los pide.
 - `llm.toml` (servidor y CLAVE del modelo de lenguaje) es de cada persona: nunca a git, nunca se muestra ni se copia.
 
 ## 2. Las páginas: markdeep 2 + markdeep-plus

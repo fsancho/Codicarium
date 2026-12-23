@@ -4,7 +4,7 @@
  "secciones": {
   "_introduccion": {
    "titulo": "Julia y JavaScript juntos",
-   "huella": "0eb3dd30a9a9",
+   "huella": "92135bce6a47",
    "estado": "aceptada",
    "fecha": "2026-12-11 18:26",
    "modelo": "importado (mapa ya existente)",
@@ -77,7 +77,7 @@
   },
   "los_lenguajes": {
    "titulo": "Los lenguajes",
-   "huella": "eab7f6dab100",
+   "huella": "c7214f9ee353",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -89,7 +89,7 @@
   },
   "los_lenguajes/julia": {
    "titulo": "Julia",
-   "huella": "34ae0d2d5fb0",
+   "huella": "22de364c5916",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -101,7 +101,7 @@
   },
   "los_lenguajes/python": {
    "titulo": "Python",
-   "huella": "8f73aafa4729",
+   "huella": "8d82cc35656c",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -111,7 +111,7 @@
   },
   "los_lenguajes/javascript": {
    "titulo": "JavaScript",
-   "huella": "c52b76ac1f1b",
+   "huella": "aeb7f5db85c6",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -136,7 +136,7 @@
   },
   "los_resultados_guardados": {
    "titulo": "Los resultados guardados",
-   "huella": "959bb6f2ec9d",
+   "huella": "3047a4875df9",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -240,7 +240,7 @@
   },
   "de_javascript_y_python_julia": {
    "titulo": "De JavaScript (y Python) a Julia",
-   "huella": "cf64c893bcd6",
+   "huella": "16b71c7fd0ed",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -263,7 +263,7 @@
   },
   "de_javascript_y_python_julia/un_ajuste_con_el_rat%C3%B3n": {
    "titulo": "Un ajuste con el ratón",
-   "huella": "6cf900e23dbe",
+   "huella": "1e460d2e1b17",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -299,7 +299,7 @@
   },
   "lo_que_no_cabe_en_el_navegador": {
    "titulo": "Lo que no cabe en el navegador",
-   "huella": "9f70e074e41c",
+   "huella": "b4817ea96409",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -326,7 +326,7 @@
    "definidos": [],
    "estado": "aceptada",
    "fecha": "2026-12-18 23:29",
-   "huella": "9f9ecb11ce3e",
+   "huella": "917ecd32db1e",
    "modelo": "claude-opus-5-5",
    "titulo": "Ejercicios que se corrigen solos",
    "ya_no_estan": []

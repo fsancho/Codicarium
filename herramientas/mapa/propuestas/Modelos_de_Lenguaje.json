@@ -72,7 +72,7 @@
    ],
    "estado": "aceptada",
    "fecha": "2026-12-20 10:59",
-   "huella": "c93d160294c1",
+   "huella": "586f4bfa1ec7",
    "modelo": "claude-opus-5-5",
    "titulo": "Lo que propone",
    "ya_no_estan": []
@@ -93,7 +93,7 @@
   },
   "revisar": {
    "titulo": "Revisar",
-   "huella": "aa686f5f5cbf",
+   "huella": "abb2ae1c301c",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",

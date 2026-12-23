@@ -94,24 +94,12 @@
   },
   "citar_el_c%C3%B3dice": {
    "titulo": "Citar el códice",
-   "huella": "6e722179046c",
+   "huella": "0b9987689e9d",
    "estado": "aceptada",
    "fecha": "2026-12-16 17:36",
    "modelo": "importado (mapa ya existente)",
    "definidos": [
     "publicar.citar_el_codice"
-   ],
-   "conceptos": [],
-   "apariciones": []
-  },
-  "el_c%C3%B3dice_en_pdf_y_en_epub": {
-   "titulo": "El códice en PDF y en EPUB",
-   "huella": "b469ba76e5c1",
-   "estado": "aceptada",
-   "fecha": "2026-12-16 18:36",
-   "modelo": "importado (mapa ya existente)",
-   "definidos": [
-    "publicar.codice_en_pdf_y_epub"
    ],
    "conceptos": [],
    "apariciones": []

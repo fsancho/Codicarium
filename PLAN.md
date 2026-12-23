@@ -1312,3 +1312,13 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
 - [x] (23-12-2026, lo pidió el autor) La consola del panel, PLEGADA de entrada (es técnica y quitaba sitio): solo una línea
       con la tarea y cómo va, y «Ver la salida». Se recuerda si se deja abierta (una cookie: vale para todos los paneles)
       y se abre sola si una tarea falla. En un solo sitio para las nueve páginas: `ponerConsola`, en `panel/nav.js`.
+- [x] (23-12-2026) La pieza «Traducciones» daba en Lógica 229 textos sin traducir que no lo eran: miraba también lo
+      propio del códice (`md/libro/`, donde los widgets de JuLIus tienen su catálogo). `traducciones.jl` ya no lo mira.
+- [x] (23-12-2026, lo decidió el autor) El PDF y el EPUB del códice entero (§10.11), APARCADOS: un códice es más que un libro, y
+      en ellos se pierde lo que lo distingue (ejecutar, jugar con las piezas, preguntar, el mapa, los cursos). Las funciones
+      siguen (`[web] edicion`, la tarea y su pieza), pero ningún códice los pide (`edicion = []`: ni se hacen, ni se publican,
+      ni salen en la portada) y los tutoriales ya no los cuentan (la sección, en `_antiguos/Temas/`). «Imprimir», al pie de
+      cada capítulo, sigue.
+- [x] (23-12-2026) Repaso de los conceptos «quizá» de los ocho códices (175 secciones cuyo texto había cambiado): 13 fichas de
+      los tutoriales, el argumento diagonal de Computabilidad y un alias de IA corregidos; el resto seguía valiendo. Y la
+      frase de «Los resultados guardados»: Python también guarda su resultado.
