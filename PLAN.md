@@ -1239,3 +1239,11 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       `md/ejecutable.css` y sus textos en `md/idiomas/en.js`; contado en la skill de figuras (los dos idiomas), en el
       tutorial y en el esqueleto. FALTA la frase en el tutorial inglés (`HowACodexIsMade`, «Runnable Code»), que es
       otro códice.
+- [ ] (23-12-2026, Teoría de la Computabilidad) En un bloque de JavaScript, una declaración `function` FINAL precedida
+      de un comentario no queda definida para los bloques siguientes. `partir()` de `md/ejecutor_javascript.js` busca
+      la última expresión probando trozos desde cada corte; el trozo «// comentario\nfunction f(…) {…}» empieza por
+      `//`, así que la expresión regular que descarta `function`, `const`… no lo ve, y como función con nombre ES una
+      expresión: se muestra como valor (`[Function: f]`) y no se declara. Se vio en la página de Ejercicios
+      Propuestos (un bloque `cargar(…)` + comentario + `function noPara`: «noPara is not defined» en las pruebas);
+      arreglado en el códice cambiando el orden del bloque. Para el sistema: quitar los comentarios del principio del
+      trozo antes de mirar la palabra con que empieza.
