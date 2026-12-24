@@ -1,0 +1,63 @@
+# portal/itinerarios/del-dato-a-la-causa.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Del dato a la causa"
+descripcion = "Que dos cosas vayan juntas no dice que una cause la otra. Qué hace falta para poder decirlo: de la probabilidad a los modelos causales, y a preguntar qué habría pasado."
+para = "Quien trabaja con datos, o los lee, y quiere saber cuándo se puede hablar de causas."
+trae = "Lo básico de probabilidad: aquí se repasa, pero deprisa."
+orden = 2
+[en]
+titulo = "From data to cause"
+descripcion = "Two things going together does not mean that one causes the other. What it takes to be able to say so: from probability to causal models, and to asking what would have happened."
+para = "Anyone who works with data, or reads about it, and wants to know when it is fair to speak of causes."
+trae = "The basics of probability: they are reviewed here, but quickly."
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Cuánto creer lo que no es seguro"
+porque = "La probabilidad mide cuánto creemos algo, y cambia con lo que observamos. Condicionar es eso, y que algo no cambie nada es la independencia."
+conceptos = ["probabilidad.incertidumbre", "probabilidad.variable_aleatoria", "probabilidad.probabilidad_condicionada", "probabilidad.independencia_condicional"]
+en = {titulo = "How much to believe what is not certain", porque = "Probability measures how much we believe something, and it changes with what we observe. That is conditioning; and when nothing changes, it is independence."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un dibujo con flechas"
+porque = "Una red bayesiana dice qué depende de qué. Las flechas todavía no son causas, pero lo parecen: de ahí sale todo lo demás."
+conceptos = ["probabilidad.red_bayesiana"]
+en = {titulo = "A drawing with arrows", porque = "A Bayesian network says what depends on what. The arrows are not causes yet, but they look like them: everything else starts here."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Observar no es intervenir"
+porque = "Un hospital en el que los pacientes tratados se curan menos, y el tratamiento funciona. Ver qué les pasa a los tratados no es lo mismo que tratar."
+conceptos = ["probabilidad.red_causal", "probabilidad.intervencion", "probabilidad.confusor"]
+en = {titulo = "Observing is not intervening", porque = "A hospital where treated patients recover less, and yet the treatment works. Seeing what happens to those treated is not the same as treating."}
+
+[[parada]]
+codice = "Introducción a la Inferencia Causal"
+titulo = "Los mismos datos, dos respuestas"
+porque = "Cambio de códice: aquí las causas son el tema, y no un ejemplo. La paradoja de Simpson, con datos de verdad, enseña que los datos solos no bastan."
+conceptos = ["motivacion.correlacion_y_causalidad", "motivacion.paradoja_de_simpson", "motivacion.escalera_de_la_causalidad"]
+en = {titulo = "The same data, two answers", porque = "A change of codex: here causes are the subject, not an example. Simpson’s paradox, with real data, shows that data alone is not enough."}
+
+[[parada]]
+codice = "Introducción a la Inferencia Causal"
+titulo = "Escribir las causas"
+porque = "Las flechas pasan a ser ecuaciones: cada una dice cómo se produce una variable a partir de sus causas. Es más de lo que dice una red bayesiana."
+conceptos = ["modelos_causales_basados_en_grafos.dag", "modelos_causales_basados_en_grafos.scm"]
+recordar = ["motivacion.modelos_predictivos_y_causales", "supuestos_de_la_inferencia_causal.mecanismos_independientes"]
+en = {titulo = "Writing the causes down", porque = "The arrows become equations: each one says how a variable is produced from its causes. It is more than a Bayesian network says."}
+
+[[parada]]
+codice = "Introducción a la Inferencia Causal"
+titulo = "Intervenir, con las ecuaciones"
+porque = "Vuelve la idea del hospital, ahora con toda su precisión: intervenir es cambiar una ecuación y dejar las demás como están."
+conceptos = ["modelos_causales_basados_en_grafos.intervencion", "modelos_causales_basados_en_grafos.confusion"]
+otra_vez = ["modelos_causales_basados_en_grafos.intervencion", "modelos_causales_basados_en_grafos.confusion"]
+en = {titulo = "Intervening, with the equations", porque = "The idea of the hospital returns, now with full precision: to intervene is to change one equation and leave the others as they are."}
+
+[[parada]]
+codice = "Introducción a la Inferencia Causal"
+titulo = "Qué habría pasado"
+porque = "La pregunta más difícil: a esta persona, que no se trató, ¿le habría ido mejor? Los datos no lo dicen nunca; un modelo causal, sí."
+conceptos = ["modelos_causales_basados_en_grafos.contrafactual"]
+en = {titulo = "What would have happened", porque = "The hardest question: this person, who was not treated, would they have done better? Data never says; a causal model does."}

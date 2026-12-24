@@ -1,0 +1,90 @@
+# portal/itinerarios/logica-para-la-ia.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Lógica para la IA"
+descripcion = "Qué es razonar, cómo se le deja a una máquina y qué hace la Inteligencia Artificial con ello: de las fórmulas a un programa que deduce, un agente que decide y un plan."
+para = "Quien va a estudiar Inteligencia Artificial y quiere saber de dónde sale su lógica, o quien estudia Lógica y se pregunta para qué se usa."
+trae = "Nada de lógica: se empieza desde cero. Ayuda haber programado un poco."
+orden = 1
+[en]
+titulo = "Logic for AI"
+descripcion = "What reasoning is, how it is handed over to a machine and what Artificial Intelligence does with it: from formulas to a program that deduces, an agent that decides and a plan."
+para = "Anyone about to study Artificial Intelligence who wants to know where its logic comes from, or who studies Logic and wonders what it is used for."
+trae = "No logic: it starts from scratch. Having programmed a little helps."
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Decir las cosas con fórmulas"
+porque = "Antes de razonar hay que saber qué se afirma. Una fórmula lo dice sin ambigüedad, y se puede calcular si es verdadera."
+conceptos = ["lp.formula", "lp.valor_verdad", "lp.formalizacion"]
+en = {titulo = "Saying things with formulas", porque = "Before reasoning you need to know what is being claimed. A formula says it without ambiguity, and whether it is true can be computed."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Qué se sigue de qué"
+porque = "Deducir es esto: si unas fórmulas son verdaderas, otra tiene que serlo también. Y se reduce a preguntar si un conjunto de fórmulas puede ser verdadero a la vez."
+conceptos = ["lp.satisfactibilidad", "lp.consistencia", "lp.consecuencia_logica"]
+en = {titulo = "What follows from what", porque = "This is what deducing means: if some formulas are true, another one must be true as well. And it comes down to asking whether a set of formulas can all be true at once."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Que lo decida una máquina"
+porque = "Mirar todos los casos no es viable. Escritas todas las fórmulas de la misma forma, como cláusulas, un algoritmo, DPLL, suele responder mucho antes."
+conceptos = ["lp.equivalencia", "lp.clausula", "lp.fnc_fnd", "lp.forma_clausal", "lp.dpll", "lp.clausulas_horn"]
+en = {titulo = "Letting a machine decide", porque = "Checking every case is not feasible. Once all the formulas are written in the same shape, as clauses, an algorithm, DPLL, usually answers much sooner."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "DPLL era una búsqueda"
+porque = "Primer salto a la IA: el algoritmo que acabas de ver es un caso de una idea más general, probar valores, descartar pronto y volver atrás. Con ella se colorean mapas y se hacen horarios."
+conceptos = ["csp.sat_como_csp", "csp.csp", "csp.dpll_como_backtracking"]
+en = {titulo = "DPLL was a search", porque = "First jump into AI: the algorithm you have just seen is one case of a more general idea, trying values, discarding early and going back. It also colours maps and builds timetables."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Hablar de objetos y relaciones"
+porque = "Con proposiciones no se puede decir «todos» ni «alguno». La lógica de primer orden añade objetos, relaciones y cuantificadores."
+conceptos = ["lpo.lenguaje", "lpo.termino", "lpo.formula", "lpo.arbol_formacion", "lpo.variables_libres"]
+en = {titulo = "Talking about objects and relations", porque = "Propositions cannot say “all” or “some”. First-order logic adds objects, relations and quantifiers."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "De qué mundo se habla"
+porque = "La misma fórmula puede ser verdadera en un mundo y falsa en otro. Aquí se ve cómo se le da significado, y cómo se escribe con ella lo que dice una frase."
+conceptos = ["lpo.l_estructura", "lpo.interpretacion", "lpo.formalizacion"]
+en = {titulo = "Which world we are talking about", porque = "The same formula can be true in one world and false in another. Here you see how it is given a meaning, and how to write with it what a sentence says."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Hacer que dos fórmulas encajen"
+porque = "Para aplicar una regla general a un caso hay que encontrar qué poner en sus variables. Eso es unificar, y es la pieza que falta para deducir con objetos."
+conceptos = ["lpo.sustitucion", "lpo.unificacion"]
+en = {titulo = "Making two formulas match", porque = "To apply a general rule to a case you have to find what to put in its variables. That is unification, the missing piece for deducing with objects."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un programa que deduce"
+porque = "Las cláusulas de Horn y la unificación, juntas, son un lenguaje de programación: se escribe lo que se sabe, se pregunta, y el programa busca la demostración."
+conceptos = ["logica.encadenamiento_atras", "lpo.programa_logico", "lpo.resolucion_sld"]
+recordar = ["lpo.terminos_formulas"]
+en = {titulo = "A program that deduces", porque = "Horn clauses and unification, together, are a programming language: you write what you know, you ask, and the program looks for the proof."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un agente que razona"
+porque = "La lógica deja de ser un ejercicio: un agente explora un sitio que no conoce, apunta lo que percibe y deduce dónde puede pisar."
+conceptos = ["logica.dpll_inferencia", "logica.agente_logico", "logica.mundo_wumpus"]
+en = {titulo = "An agent that reasons", porque = "Logic stops being an exercise: an agent explores a place it does not know, writes down what it perceives and deduces where it can step."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Ordenar lo que se sabe"
+porque = "La lógica de primer orden dice casi todo, pero no siempre se puede decidir. Si se renuncia a una parte, un programa puede responder siempre: así se organiza el conocimiento en categorías."
+conceptos = ["conocimiento.categoria", "conocimiento.logica_descriptiva", "conocimiento.tbox_abox", "conocimiento.tableaux"]
+en = {titulo = "Putting knowledge in order", porque = "First-order logic can say almost anything, but it cannot always be decided. Give up a part of it and a program can always answer: that is how knowledge is organised in categories."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Lógica para actuar"
+porque = "Un estado es lo que es verdad ahora; una acción, lo que cambia. Con eso, buscar un plan es encontrar el camino entre dos conjuntos de hechos."
+conceptos = ["planificacion.strips", "planificacion.semantica_strips", "planificacion.fluente"]
+en = {titulo = "Logic for acting", porque = "A state is what is true now; an action, what changes. With that, looking for a plan is finding the way between two sets of facts."}

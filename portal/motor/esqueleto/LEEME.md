@@ -16,6 +16,7 @@ la acción de GitHub de este repositorio se lo trae cada vez, así que sus mejor
 | `paginas.toml` y `paginas/` | Las pestañas; las que no estén en `paginas/` son las del motor |
 | `portada.toml` | Los textos de la portada, los grupos de códices y la frase de cada uno (todo es opcional) |
 | `pruebalo.toml` (opcional) | La colección «Pruébalo» de la portada: la crea el Scriptorium («Portal y referencias») al cambiar algo; sin ella, la del motor |
+| `itinerarios/` (opcional) | Los itinerarios que cruzan códices, uno por fichero (`<id>.toml`; cómo se escriben, en `portal/motor/itinerarios.jl` del sistema). La pestaña *Itinera* sale en cuanto hay uno |
 | `idiomas/` (opcional) | Cambios a los textos del motor en otro idioma (`en.toml`…); una web en varios idiomas se pide con `idiomas` en `biblioteca.toml` |
 | `estilo.css` (opcional) | Una hoja de estilo propia, que se carga después de la común |
 | `cabecera/` (opcional) | La imagen de la cabecera (se dice en `biblioteca.toml`) |

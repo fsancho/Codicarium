@@ -215,7 +215,7 @@ end
 
 Los huecos de bibliotheca.html: los textos, el estante ({{estante}}), «Haz el tuyo» ({{tuyo}}) y los datos ({{datos_portada}}).
 """
-function portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar, version)
+function portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar, version, hay_itinerarios = false)
     f = joinpath(carpeta, "portada.toml")
     conf = isfile(f) ? TOML.parsefile(f) : Dict{String, Any}()
     p = en_idioma(get(conf, "portada", Dict{String, Any}()), idioma)
@@ -278,7 +278,7 @@ function portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar, versio
     isempty(get(conf, "ejemplo", Any[])) && (ejemplos = first(destinos_del_motor(campo, indice), 4))
     en_estante = length(libros) - length(aparte)
     datos = Dict("raiz" => raiz, "version" => version, "colores" => PALETA, "libros" => [merge(l, Dict("aparte" => k in aparte)) for (k, l) in enumerate(libros)],
-                 "ejemplos" => ejemplos, "piezas" => piezas_portada(carpeta, idioma, campo, indice, avisar), "cuantas" => get(Pruebalo.leer(carpeta), "cuantas", 3))
+                 "ejemplos" => ejemplos, "piezas" => piezas_portada(carpeta, idioma, campo, indice, avisar), "cuantas" => get(Pruebalo.leer(carpeta), "cuantas", 3), "itinerarios" => hay_itinerarios)
     return Dict{String, String}(
         "pregunta" => esc(get(p, "pregunta", T("¿Qué quieres entender?"))),
         "lema" => string(get(p, "lema", T("Un códice es un libro abierto que responde cuando lo tocas: sus figuras se mueven, su código se ejecuta y cada idea lleva a las que necesita. En el navegador, y sin registrarse."))),

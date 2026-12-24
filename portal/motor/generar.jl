@@ -7,6 +7,7 @@ GitHub se trae este repositorio y lo ejecuta sobre su carpeta, así que las mejo
     julia --project=Julia/Servidor portal/motor/generar.jl                    (la biblioteca portal/)
     julia --project=Julia/Servidor portal/motor/generar.jl <carpeta>          (otra biblioteca)
     julia --project=Julia/Servidor portal/motor/generar.jl [<carpeta>] --lista=otra.toml   (otra lista, para probar)
+    julia --project=Julia/Servidor portal/motor/generar.jl [<carpeta>] --itinerarios       (solo comprobar los itinerarios)
 
 Lee de la carpeta de la biblioteca: biblioteca.toml (título, descripción, web, repositorio, cabecera; sin título, web ni
 repositorio, los del sistema: [portal] de sistema.toml), libros.toml (los códices), paginas.toml (las pestañas; si no
@@ -22,6 +23,8 @@ entera), que es lo que se publica:
     biblioteca, en [biblioteca.<código>], en portada.toml y en las variantes paginas/<nombre>.<código>.html;
   · la PORTADA (portada.jl): portada.json y definiciones.json (el campo de conceptos y los capítulos de cada códice),
     portada.js y las figuras de la colección «Pruébalo» (pruebalo.jl), y las hojas de estilo de recursos/;
+  · los ITINERARIOS entre códices (itinerarios.jl): la pestaña Itinera y una página por cada itinerarios/<id>.toml de la
+    biblioteca, comprobados con los mapas; sin ninguno, la pestaña no sale;
   · libros.json (qué libros hay: el panel de cada libro lo mira para saber si ya está), biblioteca.json (su título, su
     web y su repositorio, donde se pide entrar: el panel de cada libro lo lee para rellenar la solicitud), la imagen
     de la cabecera y las carpetas que diga `copiar` de biblioteca.toml (las capturas de pantalla de la nuestra);
@@ -253,6 +256,7 @@ function matriz_conceptos(indice, T = identity)
 end
 
 include(joinpath(@__DIR__, "portada.jl"))                   # (el campo de conceptos, el estante y los textos de la portada)
+include(joinpath(@__DIR__, "itinerarios.jl"))               # (los itinerarios entre códices: la pestaña Itinera)
 
 # (sin los comentarios de instrucciones —los que empiezan por «portal/», «paginas/» o «plantilla»—: no son para la web)
 sin_instrucciones(t) = replace(t, r"<!--\s*(?:portal/|paginas/|plantilla).*?-->\s*"s => "")
@@ -291,13 +295,26 @@ end
 """
     generar(carpeta = portal/; lista = <carpeta>/libros.toml, io = stdout) -> Int
 
-Hace la web de la biblioteca de `carpeta` en `<carpeta>/web/`. Devuelve cuántos libros tiene.
+Hace la web de la biblioteca de `carpeta` en `<carpeta>/web/`. Devuelve cuántos libros tiene. Con `solo_itinerarios`, no
+hace nada más que comprobarlos y decir sus paradas (para escribirlos).
 """
-function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io = stdout)
+function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io = stdout, solo_itinerarios = false)
     carpeta = normpath(abspath(carpeta))
     b = datos_biblioteca(carpeta)
     SALIDA = joinpath(carpeta, "web")
     entradas = isfile(lista) ? get(TOML.parsefile(lista), "libro", Any[]) : Any[]
+    # (lo de cada códice, de internet, todos a la vez)
+    de_cada_uno = asyncmap(entradas) do e
+        try
+            f, base, en_carpeta = leer_ficha(e)
+            # (`conceptos = false` en su [[libro]]: sus conceptos no van al índice, p. ej. los de un tutorial, que son del
+            #  sistema y no del saber de su autor)
+            (f, base, en_carpeta, cursos_de(f, base, en_carpeta), get(e, "conceptos", true) === false ? nothing : mapa_de(f, base, en_carpeta))
+        catch err
+            err
+        end
+    end
+    solo_itinerarios && return decir_itinerarios(io, carpeta, de_cada_uno)
     isdir(SALIDA) && rm(SALIDA; recursive = true)
     mkpath(joinpath(SALIDA, "portadas"))
     # (el grafo de Index rerum y las carpetas que la biblioteca quiere tal cual: en la raíz, para todos los idiomas)
@@ -312,13 +329,13 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
     leidos = Any[]           # (ficha, portada, cursos) de cada libro: sus tarjetas, en cada idioma
     en_portal = Any[]        # (libros.json: qué libros hay, para que el panel de cada libro sepa si ya está)
     mapas = Any[]            # (título, web, mapa de conceptos) de cada libro: el índice de conceptos
+    fuentes = Dict{String, Any}()   # (título → de dónde leer sus secciones: solo las piden los itinerarios)
     for (i, e) in enumerate(entradas)
-        f, base, en_carpeta = try
-            leer_ficha(e)
-        catch err
-            println(io, "  ✗ libro $i: ", sprint(showerror, err), " (se salta)")
+        if de_cada_uno[i] isa Exception
+            println(io, "  ✗ libro $i: ", sprint(showerror, de_cada_uno[i]), " (se salta)")
             continue
         end
+        f, base, en_carpeta, cursos, m = de_cada_uno[i]
         # la portada: copiada (libro local) o enlazada (ficha en internet)
         portada = nothing
         pr = string(get(get(f, "portal", Dict()), "portada", ""))
@@ -331,13 +348,11 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
                 portada = base * pr
             end
         end
-        push!(leidos, (f, portada, cursos_de(f, base, en_carpeta)))
+        push!(leidos, (f, portada, cursos))
         haskey(e, "ficha") && push!(en_portal, Dict("ficha" => String(e["ficha"]), "titulo" => string(get(f, "titulo", "")),
                                                     "autor" => string(get(f, "autor", "")), "web" => string(get(f, "web", ""))))
-        # (`conceptos = false` en su [[libro]]: sus conceptos no van al índice, p. ej. los de un tutorial, que son del
-        #  sistema y no del saber de su autor)
-        m = get(e, "conceptos", true) === false ? nothing : mapa_de(f, base, en_carpeta)
         m === nothing || push!(mapas, (string(get(f, "titulo", "")), string(get(f, "web", "")), m))
+        fuentes[string(get(f, "titulo", ""))] = (f, base, en_carpeta)
         println(io, "  ✓ ", get(f, "titulo", "?"))
     end
     n = length(leidos)
@@ -359,8 +374,11 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
                            [read(x, String) for (_, x) in figuras])); base = 16)
     dichos = Set{String}()
     avisar(x) = x in dichos || (push!(dichos, x); println(io, "  ! ", x))
+    # (los itinerarios entre códices, comprobados con los mapas)
+    rutas = itinerarios(carpeta, indice, fuentes, avisar)
     marco = sin_instrucciones(read(de_la_biblioteca(carpeta, "plantilla.html"), String))
     paginas = TOML.parsefile(de_la_biblioteca(carpeta, "paginas.toml"))["pagina"]
+    isempty(rutas) && filter!(p -> p["fichero"] != "itinera.html", paginas)      # (sin itinerarios, sin pestaña)
     idiomas = idiomas_de(b)
     # Cada IDIOMA, su web: el primero en la raíz, los demás en su carpeta (web/en/…), con las mismas pestañas
     for (k, idioma) in enumerate(idiomas)
@@ -381,14 +399,14 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
                        "fecha" => Dates.format(today(), idioma == "es" ? "dd-mm-yyyy" : "yyyy-mm-dd"),
                        "n_libros" => cifra(n, "libro", "libros", T))
         # (la descripción, la cabecera y el pie llevan huecos: se rellenan antes)
-        merge!(comunes, portada(carpeta, leidos, del_campo, indice, idioma, T, raiz, avisar, version))
+        merge!(comunes, portada(carpeta, leidos, del_campo, indice, idioma, T, raiz, avisar, version, !isempty(rutas)))
         for h in ("lema", "ademas", "entradilla_codices", "tuyo")
             comunes[h] = rellenar(con_textos(comunes[h], T), comunes)
         end
         comunes["descripcion"] = rellenar(con_textos(string(get(textos, "descripcion", comunes["lema"])), T), comunes)
         comunes["descripcion_llana"] = replace(strip(replace(comunes["descripcion"], r"<a .*?</a>"s => "", r"<[^>]*>" => "", r"\s+" => " ")), "\"" => "&quot;")
         # (los guiones de la portada, con sus textos en el idioma)
-        write(joinpath(salida, "portada.js"), con_textos(sin_cabecera(read(joinpath(recursos, "portada.js"), String)), T))
+        for x in filter(endswith(".js"), readdir(recursos)); write(joinpath(salida, x), con_textos(sin_cabecera(read(joinpath(recursos, x), String)), T)); end
         isempty(figuras) || mkpath(joinpath(salida, "pruebalo"))
         for (x, de) in figuras; write(joinpath(salida, "pruebalo", x * ".js"), con_textos(sin_cabecera(read(de, String)), T)); end
         comunes["pie"] = rellenar(pie(b, T), comunes)
@@ -398,23 +416,38 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
         nombre_pestana(q) = del_idioma(q, "pestana", q["pestana"])
         que_es(q) = haskey(q, "que") ? del_idioma(q, "que", q["que"]) : ""
         # Las PÁGINAS: el marco (plantilla.html) con el contenido de cada pestaña (paginas/), según paginas.toml
-        for p in paginas
-            pestanas = join(["<a href=\"$(esc(q["salida"]))\"$(q === p ? " aria-current=\"page\"" : "")><b>$(esc(nombre_pestana(q)))</b>$(isempty(que_es(q)) ? "" : "<span>$(esc(que_es(q)))</span>")</a>" for q in paginas], "\n   ")
+        cortos = Dict(string(get(f, "titulo", "")) => (string(get(f, "titulo", "")), string(get(f, "idioma", ""))) for (f, _, _) in leidos)
+        for c in get(isfile(joinpath(carpeta, "portada.toml")) ? TOML.parsefile(joinpath(carpeta, "portada.toml")) : Dict(), "codice", Any[])
+            t = string(get(c, "titulo", ""))
+            haskey(cortos, t) && (cortos[t] = (string(get(en_idioma(c, idioma), "corto", t)), cortos[t][2]))
+        end
+        comunes["itinerarios"], de_itinerarios = paginas_itinerarios(rutas, indice, cortos, idioma, T;
+            web = isempty(b["web"]) ? "" : b["web"] * (k == 1 ? "" : idioma * "/"), biblioteca = string(get(textos, "titulo", b["titulo"])))
+        # (los datos de cada uno, para la barra que lo acompaña en los códices)
+        for p in de_itinerarios; write(joinpath(salida, replace(p["salida"], r"html$" => "json")), JSON.json(p["datos"])); end
+        # (y la de cada itinerario, dentro de la pestaña `de`, con su contenido ya hecho)
+        for p in vcat(paginas, any(p -> p["fichero"] == "itinera.html", paginas) ? de_itinerarios : Any[])
+            pestanas = join(["<a href=\"$(esc(q["salida"]))\"$(q["salida"] == get(p, "de", p["salida"]) ? " aria-current=\"page\"" : "")><b>$(esc(nombre_pestana(q)))</b>$(isempty(que_es(q)) ? "" : "<span>$(esc(que_es(q)))</span>")</a>" for q in paginas], "\n   ")
             # (el enlace a esta misma página en los otros idiomas)
             otros = join(["<a class=\"idioma\" href=\"$(raiz)$(j == 1 ? "" : o * "/")$(esc(p["salida"]))\" hreflang=\"$o\" lang=\"$o\">$(esc(get(NOMBRES_IDIOMA, o, uppercase(o))))</a>"
                           for (j, o) in enumerate(idiomas) if o != idioma], "")
-            base_p, ext = splitext(p["fichero"])
-            variante = joinpath(carpeta, "paginas", "$base_p.$idioma$ext")
-            fuente = k > 1 && isfile(variante) ? variante : de_la_biblioteca(carpeta, "paginas", p["fichero"])
-            k > 1 && fuente != variante && !occursin(r"\{\{tj?s?:", read(fuente, String)) &&
-                println(io, "  ! $(p["fichero"]): sin versión en «$idioma» ($(basename(variante))): sale la de siempre")
-            contenido = rellenar(con_textos(sin_instrucciones(read(fuente, String)), T), comunes)
-            titulo_p = del_idioma(p, "titulo", string(get(p, "titulo", p["pestana"])))
+            if haskey(p, "contenido")
+                contenido, titulo_p = rellenar(p["contenido"], comunes), p["titulo"]
+            else
+                base_p, ext = splitext(p["fichero"])
+                variante = joinpath(carpeta, "paginas", "$base_p.$idioma$ext")
+                fuente = k > 1 && isfile(variante) ? variante : de_la_biblioteca(carpeta, "paginas", p["fichero"])
+                k > 1 && fuente != variante && !occursin(r"\{\{tj?s?:", read(fuente, String)) &&
+                    println(io, "  ! $(p["fichero"]): sin versión en «$idioma» ($(basename(variante))): sale la de siempre")
+                contenido = rellenar(con_textos(sin_instrucciones(read(fuente, String)), T), comunes)
+                titulo_p = del_idioma(p, "titulo", string(get(p, "titulo", p["pestana"])))
+            end
             huecos = merge(comunes, Dict("contenido" => contenido, "pestanas" => pestanas, "idiomas" => otros, "titulo_pagina" => esc(titulo_p),
+                                         "descripcion_llana" => haskey(p, "descripcion") ? esc(p["descripcion"]) : comunes["descripcion_llana"],
                                          "clase" => occursin("id=\"entrada\"", contenido) ? "completa" : "ancho"))
             html = rellenar(con_textos(marco, T), huecos)
             sobran = unique(m.match for m in eachmatch(r"\{\{\w+\}\}", html))
-            isempty(sobran) || println(io, "  ! $(p["fichero"]): huecos que no conoce generar.jl (se quedan tal cual): ", join(sobran, ", "))
+            isempty(sobran) || println(io, "  ! $(get(p, "fichero", p["salida"])): huecos que no conoce generar.jl (se quedan tal cual): ", join(sobran, ", "))
             write(joinpath(salida, p["salida"]), html)
             # (las direcciones que tuvo antes llevan a ella, con su ancla)
             for x in get(p, "antes", Any[])
@@ -443,12 +476,13 @@ end
 
 if abspath(PROGRAM_FILE) == (@__FILE__)
     otra = filter(a -> startswith(a, "--lista="), ARGS)
+    solo_itinerarios = "--itinerarios" in ARGS
     carpetas = filter(a -> !startswith(a, "--"), ARGS)
     # (antes se le daba solo la lista, «generar.jl otra.toml»: se sigue entendiendo)
     if length(carpetas) == 1 && endswith(carpetas[1], ".toml")
         generar(; lista = carpetas[1])
     else
         c = isempty(carpetas) ? NUESTRA : carpetas[1]
-        isempty(otra) ? generar(c) : generar(c; lista = otra[1][9:end])
+        isempty(otra) ? generar(c; solo_itinerarios) : generar(c; lista = otra[1][9:end], solo_itinerarios)
     end
 end

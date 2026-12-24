@@ -22,3 +22,10 @@ salida = "index-rerum.html"
 pestana = "Index rerum"
 que = "todos los conceptos"
 titulo = "Index rerum: los conceptos de los códices"
+
+[[pagina]]
+fichero = "itinera.html"
+salida = "itinera.html"
+pestana = "Itinera"
+que = "caminos entre códices"
+titulo = "Itinera: caminos entre códices"

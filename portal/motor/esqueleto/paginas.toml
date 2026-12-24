@@ -26,6 +26,13 @@ que = "todos los conceptos"
 titulo = "Index rerum: los conceptos de los códices"
 
 [[pagina]]
+fichero = "itinera.html"
+salida = "itinera.html"
+pestana = "Itinera"
+que = "caminos entre códices"
+titulo = "Itinera: caminos entre códices"
+
+[[pagina]]
 fichero = "acerca.html"
 salida = "acerca.html"
 pestana = "Acerca de"

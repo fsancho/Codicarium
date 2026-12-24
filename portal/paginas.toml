@@ -26,6 +26,14 @@ titulo = "Index rerum: los conceptos de los códices"
 en = {que = "all the concepts", titulo = "Index rerum: the concepts of the codices"}
 
 [[pagina]]
+fichero = "itinera.html"
+salida = "itinera.html"
+pestana = "Itinera"
+que = "caminos entre códices"
+titulo = "Itinera: caminos entre códices"
+en = {que = "paths across codices", titulo = "Itinera: paths across codices"}
+
+[[pagina]]
 fichero = "de-codicibus.html"
 salida = "de-codicibus.html"
 pestana = "De codicibus"

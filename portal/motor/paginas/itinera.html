@@ -1,0 +1,10 @@
+<!-- portal/motor/paginas/itinera.html — la pestaña ITINERA: los itinerarios que cruzan códices (itinerarios/<id>.toml de
+     la biblioteca; motor/itinerarios.jl). Aquí, la lista; cada uno tiene su página, itinera-<id>.html. Sin ninguno, la
+     pestaña no sale. -->
+<link rel="stylesheet" href="{{raiz}}itinera.css?v={{version}}">
+<h1>Itinera</h1>
+<p class="intro">{{t:Hay ideas que se entienden mejor pasando de un códice a otro. Cada itinerario es una lista corta de paradas: qué leer en cada una, en qué códice y por qué. Se lee en los propios códices.}}</p>
+<div class="rutas">
+{{itinerarios}}
+</div>
+<script src="itinera.js?v={{version}}"></script>

@@ -26,6 +26,7 @@ module Aplicar
 using Main.Comun
 using Main.Comun.Idioma: t
 import Main.Comun.Idioma
+import Main.Comun: TOML
 
 js(s) = replace(string(s), "\\" => "\\\\", "'" => "\\'")
 
@@ -168,9 +169,18 @@ function lineas_esperadas(raiz)
                                         # ([web] glosario = "no": sin el glosario emergente, md/glosario.js)
                                         "glosario" => lowercase(d("web", "glosario")) in ("no", "false") ? "no" : "")
                   if !isempty(v)]
+    # ([portal] bibliotecas —sin ella, la del sistema—: de cuáles se acepta la barra de un itinerario, md/itinera.js)
+    bibliotecas = [startswith(b, "https://") ? rstrip(b, '/') * "/" : "" for b in string.(verdadero(dato(c, "portal", "bibliotecas")) ? dato(c, "portal", "bibliotecas") : [])]
+    filter!(!isempty, bibliotecas)
+    if isempty(bibliotecas)
+        s = joinpath(raiz, "sistema.toml")
+        b = isfile(s) ? string(get(get(TOML.parsefile(s), "portal", Dict()), "web", "")) : ""
+        startswith(b, "https://") && push!(bibliotecas, rstrip(b, '/') * "/")
+    end
     linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *
                   (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") *
+                  (isempty(bibliotecas) ? "" : ", bibliotecas: [" * join(["'$(js(b))'" for b in bibliotecas], ", ") * "]") *
                   (isempty(descargas) ? "" : ", descargas: [" * join(["'$f'" for f in descargas], ", ") * "]") *
                   # (los LENGUAJES del código, solo si hay más de uno o el principal no es Julia: el de cada bloque ejecutable y la carpeta de sus
                   #  librerías —md/ejecutable.js—; el primero es el principal)

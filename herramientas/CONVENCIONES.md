@@ -205,6 +205,9 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
   `<span class="sin-glosario">…</span>` (en «Escribir», botón derecho → «No es del glosario»): no se marca ahí ni
   después en esa sección.
 - **Cursos**: un itinerario sobre el códice por asignatura (`Cursos/<id>/curso.json`), en la página «Cursos» del panel.
+- **Itinerarios entre códices**: no son del códice, sino de una biblioteca (su pestaña Itinera). A quien llega desde uno,
+  `md/itinera.js` le pone una barra al pie, solo si la biblioteca es de las del códice (`[portal] bibliotecas`; sin ella,
+  la del sistema). Enlazan los conceptos del mapa: si se retira uno, la biblioteca lo avisa.
 
 ## 7. El panel y el mantenimiento
 

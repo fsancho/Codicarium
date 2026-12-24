@@ -208,6 +208,9 @@ propagated to the codices.
   meaning, `<span class="sin-glosario">…</span>` (in «Write», right click → «Not the glossary term»): it is not marked
   there, nor later in that section.
 - **Courses**: one itinerary over the codex per subject (`Cursos/<id>/curso.json`), in the panel's «Courses» page.
+- **Itineraries across codices**: they belong not to the codex but to a library (its Itinera tab). `md/itinera.js` gives
+  whoever arrives from one a bar at the foot of the page, only if the library is one of the codex's (`[portal]
+  bibliotecas`; without it, the system's). They link the concepts of the map: if one is removed, the library warns.
 
 ## 7. The panel and maintenance
 

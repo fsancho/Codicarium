@@ -218,7 +218,7 @@ async function camino(caja, p) {
   const meta = azar(quedan.length ? quedan : p.destinos), destino = meta.i, l = LIB[C[destino][L]];
   try { localStorage.setItem('biblioteca-caminos', JSON.stringify([...vistas, meta.texto])); } catch {}
   let sabidos = new Set(), abierto = destino;
-  caja.innerHTML = `<p class="meta">${ {{tjs:Quiero llegar a}} } <strong>${esc(meta.texto)}</strong> <span lang="${esc(l.idioma)}">${esc(l.titulo)}</span></p><p class="nota"></p><ol class="camino"></ol>`;
+  caja.innerHTML = `<p class="meta">${ {{tjs:Quiero llegar a}} } <strong>${esc(meta.texto)}</strong> <span lang="${esc(l.idioma)}">${esc(l.titulo)}</span></p><p class="nota"></p><ol class="camino"></ol>${Q.itinerarios ? `<p class="nota"><a href="itinera.html">${ {{tjs:Itinerarios preparados, de un códice a otro}} }</a></p>` : ''}`;
   const nota = caja.querySelector('.nota'), lista = caja.querySelector('ol');
   const hasta = i => { const o = [], v = new Set(); (function ir(k) { if (v.has(k) || (sabidos.has(k) && k !== i)) return; v.add(k); D.req[k].filter(r => r[1]).forEach(r => ir(r[0])); o.push(k); })(i); return o; };
   function pintarlo() {

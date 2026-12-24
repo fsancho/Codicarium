@@ -1,0 +1,25 @@
+/* portal/motor/recursos/itinera.css — la pestaña Itinera: la lista de itinerarios y la página de cada uno (itinerarios.jl) */
+.ruta{border-top:1px solid #cfd3da;padding:1.3rem 0 1.5rem;max-width:44rem}
+main.ancho .ruta h2{margin:0 0 .3rem;font-size:clamp(1.4rem,2.6vw,1.75rem)}
+.ruta p{margin:.3rem 0}
+.tira{display:flex;gap:3px;max-width:44rem;margin:.9rem 0 .6rem}
+.tira i{height:9px;min-width:7px;flex:1 1 0;background:var(--c);opacity:.38}
+.tira i.hecha{opacity:1}
+.codice{white-space:nowrap;margin-right:.8em}
+.itinerario dl{max-width:44rem;margin:1.2rem 0}
+.itinerario dl div{display:grid;grid-template-columns:12.5rem 1fr;gap:.2rem 1rem;padding:.3rem 0}
+.itinerario dt{color:var(--gris)}.itinerario dd{margin:0}
+#seguir{margin-right:.8em}
+.paradas{list-style:none;counter-reset:parada;margin:2.4rem 0 1rem;padding:0;max-width:47rem}
+.paradas>li{position:relative;padding:0 0 2.2rem 3.4rem;scroll-margin-top:1.2rem;max-width:none!important}
+.paradas>li::before{counter-increment:parada;content:counter(parada);position:absolute;left:0;top:0;width:2.2rem;height:2.2rem;line-height:2.05rem;text-align:center;border:1.5px solid var(--c);border-radius:50%;color:var(--c);background:#fff;z-index:1}
+.paradas>li.hecha::before{background:var(--c);color:#fff}
+.paradas>li:not(:last-child)::after{content:'';position:absolute;left:1.1rem;top:2.2rem;bottom:0;width:1px;background:#a9b4c4}
+main.ancho .paradas h2{margin:0;font-size:1.45rem;line-height:1.35;padding-top:.1rem}
+.paradas p{margin:.35rem 0}
+.paradas ul{margin:.6rem 0;padding-left:1.1rem}.paradas ul li{padding:.12rem 0}
+.paradas small{color:var(--gris);font-size:.9rem}
+.recuerda{font-size:.97rem;color:var(--gris)}
+.hecha input{width:1.05rem;height:1.05rem;accent-color:var(--acento);vertical-align:-.12em;margin:0 .35em 0 0}
+label.hecha{display:inline-block;margin-top:.3rem;padding:.25rem 0;cursor:pointer}
+@media (max-width:760px){.itinerario dl div{grid-template-columns:1fr}.paradas>li{padding-left:2.9rem}}
