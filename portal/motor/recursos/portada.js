@@ -201,7 +201,7 @@ function codigo(caja, p) {
     obrero.onmessage = ({data: {F, error}}) => { clearTimeout(fin); const an = Math.max(1, ...F.map(x => x.length)), k = Math.max(1, Math.floor(482 / an));
       cv.width = an * k; cv.height = Math.max(1, F.length) * k; h.fillStyle = '#fff'; h.fillRect(0, 0, cv.width, cv.height); h.fillStyle = '#1d3a5f';
       F.forEach((x, y) => x.forEach((v, j) => { if (v) h.fillRect(j * k, y * k, k, k); }));
-      dice.textContent = error ? {{tjs:Error:}} + ' ' + error : fmt({{tjs:{n} filas, de arriba abajo.}}, {n: F.length}); };
+      dice.textContent = error ? {{tjs:Error:}} + ' ' + error : F.length === 1 ? {{tjs:1 fila.}} : fmt({{tjs:{n} filas, de arriba abajo.}}, {n: F.length}); };
     obrero.postMessage(f.value);
   }
   caja.querySelector('.boton').onclick = ejecutar; f.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); ejecutar(); } };

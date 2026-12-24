@@ -156,3 +156,80 @@ for (let t = 0; t < steps; t++) {
   y = (y + dy + 90) % 90
 }
 paint(floor)'''
+
+[[pieza]]
+id = "simpson"
+tipo = "figura"
+activa = true
+figura = "simpson"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "En estos datos inventados, hacer ejercicio baja el colesterol a cualquier edad. Si los juntas sin mirar la edad, parece que lo sube. También pasa con datos de verdad."
+codice = "Introducción a la Inferencia Causal"
+concepto = "motivacion.paradoja_de_simpson"
+enlace = "La paradoja de Simpson, en <i>Introducción a la Inferencia Causal</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "In these made-up data, exercise lowers cholesterol at any age. Put them together without looking at age and it seems to raise it. It happens with real data too."
+enlace = "Simpson’s paradox, in <i>Introducción a la Inferencia Causal</i> (in Spanish)"
+
+[[pieza]]
+id = "castor"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Una máquina de Turing: una cinta y diez reglas (A0: '1RB', en el estado A, si lee 0, escribe 1, va a la derecha y pasa a B). Esta se para, pero tras 47 176 870 pasos. Cambia una regla: si el dibujo se corta, la tuya se ha parado (o se ha salido de la cinta)."
+codice = "Teoría de la Computabilidad"
+concepto = "maquinas_de_turing.castor_afanoso"
+enlace = "El castor afanoso, en <i>Teoría de la Computabilidad</i>"
+grupo_botones = "Pasos"
+botones = [{texto = "500", busca = 'pasos = \d+', pon = "pasos = 500"}, {texto = "3000", busca = 'pasos = \d+', pon = "pasos = 3000"}, {texto = "12000", busca = 'pasos = \d+', pon = "pasos = 12000"}]
+fuente = '''
+const pasos = 12000
+const reglas = {
+  A0: '1RB', A1: '1LC',
+  B0: '1RC', B1: '1RB',
+  C0: '1RD', C1: '0LE',
+  D0: '1LA', D1: '1LD',
+  E0: '1RH', E1: '0LA'}   // H: parar
+const cinta = Array(241).fill(0)
+let estado = 'A', x = 215
+
+for (let t = 0; t < pasos; t++) {
+  if (t % (pasos / 150) < 1) pinta(cinta)
+  if (estado == 'H' || !(x in cinta)) break
+  const regla = reglas[estado + cinta[x]]
+  const [s, lado, otro] = regla
+  cinta[x] = Number(s)
+  x += lado == 'R' ? 1 : -1
+  estado = otro
+}'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "A Turing machine: a tape and ten rules (A0: '1RB', in state A, if it reads 0, it writes 1, goes right and moves on to B). This one stops, but after 47,176,870 steps. Change a rule: if the drawing is cut short, yours has stopped (or run off the tape)."
+enlace = "The busy beaver, in <i>Teoría de la Computabilidad</i> (in Spanish)"
+grupo_botones = "Steps"
+botones = [{texto = "500", busca = 'steps = \d+', pon = "steps = 500"}, {texto = "3000", busca = 'steps = \d+', pon = "steps = 3000"}, {texto = "12000", busca = 'steps = \d+', pon = "steps = 12000"}]
+fuente = '''
+const steps = 12000
+const rules = {
+  A0: '1RB', A1: '1LC',
+  B0: '1RC', B1: '1RB',
+  C0: '1RD', C1: '0LE',
+  D0: '1LA', D1: '1LD',
+  E0: '1RH', E1: '0LA'}   // H: halt
+const tape = Array(241).fill(0)
+let state = 'A', x = 215
+
+for (let t = 0; t < steps; t++) {
+  if (t % (steps / 150) < 1) paint(tape)
+  if (state == 'H' || !(x in tape)) break
+  const rule = rules[state + tape[x]]
+  const [s, side, next] = rule
+  tape[x] = Number(s)
+  x += side == 'R' ? 1 : -1
+  state = next
+}'''
