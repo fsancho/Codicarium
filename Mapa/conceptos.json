@@ -616,6 +616,44 @@
    ]
   },
   {
+   "id": "leer_un_codice.itinerario_entre_codices",
+   "nombre": "Itinerario entre códices",
+   "tipo": "definicion",
+   "unidad": "leer_un_codice",
+   "descripcion": "Lista corta de paradas, preparada por una persona, que sigue una idea por varios códices: qué leer en cada una, en cuál y por qué. Es de una biblioteca (su pestaña Itinera), y al recorrerlo una barra al pie de la página lleva de un códice a otro.",
+   "alias": [
+    "itinerarios entre códices",
+    "Itinera"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "leer_un_codice",
+    "seccion": "Itinerarios entre códices",
+    "ancla": "itinerarios_y_cursos/itinerarios_entre_c%C3%B3dices"
+   },
+   "aparece_en": [
+    {
+     "unidad": "biblioteca_de_codices",
+     "seccion": "Qué es una biblioteca",
+     "ancla": "qu%C3%A9_es_una_biblioteca",
+     "rol": "usa"
+    },
+    {
+     "unidad": "biblioteca_de_codices",
+     "seccion": "Los itinerarios entre códices",
+     "ancla": "los_itinerarios_entre_c%C3%B3dices",
+     "rol": "amplía"
+    }
+   ],
+   "requisitos": [
+    {
+     "id": "leer_un_codice.codice",
+     "fuerza": "necesario",
+     "por_que": "Cada parada se lee en un códice."
+    }
+   ]
+  },
+  {
    "id": "leer_un_codice.curso",
    "nombre": "Curso",
    "tipo": "definicion",

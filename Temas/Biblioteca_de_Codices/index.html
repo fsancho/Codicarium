@@ -3,7 +3,8 @@
 
 Los códices se pueden reunir en una BIBLIOTECA: una web que los presenta juntos, con la ficha de cada uno, y que
 enlaza los conceptos que comparten. Este capítulo es para quien la monta y la cuida, el **bibliotecario**: qué es, cómo
-entra en ella un códice, cómo se deciden los conceptos comunes y cómo se monta una biblioteca nueva. La del sistema,
+entra en ella un códice, cómo se deciden los conceptos comunes, cómo se escriben itinerarios que pasen de un códice a
+otro y cómo se monta una biblioteca nueva. La del sistema,
 [codicarium.eu](https://codicarium.eu), es una más: cualquiera puede montar la suya (la de un departamento, la de una
 asignatura, la de un grupo de autores), y un códice puede estar en varias a la vez.
 
@@ -24,6 +25,9 @@ Su web tiene unas **pestañas**. Dos las tiene toda biblioteca:
   uno se abre para ver sus capítulos, sus cursos y por dónde empezar.
 - *Index rerum*, el índice de los conceptos de todos sus códices: se busca uno y se ve en qué códices se explica, y su
   vecindario en el grafo de todos ellos (lo de antes y lo de después, aunque esté en otro códice).
+
+La tercera, *Itinera*, sale en cuanto la biblioteca tiene algún [itinerario entre códices](#los_itinerarios_entre_c%C3%B3dices):
+una lista corta de paradas, cada una en un códice, para seguir una idea que pasa por varios.
 
 Y cada biblioteca puede añadir las suyas: la del sistema tiene *De codicibus* (qué es un códice) y *Scriptorium* (para
 autores).
@@ -97,6 +101,53 @@ Scriptorium). El orden importa: primero se publica la biblioteca y después se t
 
 ![Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar cada biblioteca, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.](img/scriptorium_portal.png)
 
+## Los itinerarios entre códices
+
+Un itinerario lleva al lector por varios códices siguiendo una idea (cómo se ve y cómo se recorre,
+en [Leer un códice](../Leer_un_Codice/index.html)). No es de ningún códice, sino de la biblioteca, y no lo calcula el
+mapa: lo escribe el bibliotecario. Cada uno es un fichero de su carpeta, `itinerarios/<id>.toml`:
+
+```none
+titulo      = "Sudokus y reinas: tres maneras de resolverlos"
+descripcion = "El mismo rompecabezas, contado de tres maneras."
+para        = "Quien disfruta con un sudoku y quiere que lo resuelva un programa."
+trae        = "Saber qué dicen «y», «o» y «no» en una fórmula."
+orden       = 6
+
+[[parada]]
+codice    = "Lógica Informática"
+titulo    = "Quién las resuelve"
+porque    = "DPLL deduce lo que puede y, cuando no puede, prueba."
+conceptos = ["lp.dpll", "lp.cdcl"]
+recordar  = ["lp.forma_clausal"]
+```
+
+De una parada se dicen los **conceptos**, con el identificador que tienen en el mapa de su códice, y el motor encuentra
+la sección donde se explica cada uno. Lo que no tiene concepto se pide por su sitio, con `secciones` (un capítulo, `"Capitulo"`,
+o una de sus secciones, `"Capitulo#ancla"`). Lo más importante es el `porque`: qué aporta esa parada a la idea que se
+sigue.
+
+Lo demás sale solo de los códices: los enlaces, los minutos de lectura, el mapa del camino y la barra que acompaña al
+lector. Y al generar la biblioteca se comprueba con los mapas y los conceptos comunes. Se avisa:
+
+- de lo que **ya no existe** (un concepto retirado, una sección con otro nombre): se quita, y lo demás se publica;
+- de lo que **hace falta** directamente y no se ha leído en ninguna parada anterior. En la página sale como «Se da por
+  sabido», con su enlace. Si está bien así, se pone en `recordar` y no se vuelve a avisar;
+- de lo que **se explica más tarde**, en una parada posterior: suele pedir otro orden;
+- de lo que **se repite**, porque ya se ha leído en otro códice, en una parada anterior. Si es a propósito, se pone en `otra_vez`.
+
+Para comprobarlos sin generar la web entera:
+
+```none
+julia --project=Julia/Servidor portal/motor/generar.jl <carpeta> --itinerarios
+```
+
+Mientras se escribe, `borrador = true` hace que se compruebe pero no se publique. Y si la biblioteca tiene su web en
+otro idioma, los textos traducidos van en `en = {titulo = "…", porque = "…"}`, en el itinerario y en cada parada.
+
+La barra solo sale en los códices que tienen a esa biblioteca entre las suyas (`[portal] bibliotecas` de su
+`libro.toml`; si no dicen ninguna, la del sistema). En los demás, los enlaces de la parada funcionan igual, sin la barra.
+
 ## Montar otra biblioteca
 
 En el Scriptorium, página «Portal y referencias», «**＋ Nueva biblioteca**»: su título, su repositorio de GitHub (si
@@ -114,9 +165,10 @@ Lo que hay en su carpeta:
 |---|---|
 | `biblioteca.toml` | Su título, su descripción (la que enseñan los buscadores), su web, su repositorio y su cabecera |
 | `libros.toml` | La lista de sus códices |
-| `paginas.toml` y `paginas/` | Sus pestañas: las del motor (*Bibliotheca*, *Index rerum*) y las propias, en HTML (de ejemplo, «Acerca de») |
+| `paginas.toml` y `paginas/` | Sus pestañas: las del motor (*Bibliotheca*, *Index rerum*, *Itinera*) y las propias, en HTML (de ejemplo, «Acerca de») |
 | `portada.toml` | Opcional: los textos y los grupos de la portada |
 | `pruebalo.toml` | Opcional: su colección «Pruébalo» (sin ella, la del motor) |
+| `itinerarios/` | Opcional: sus itinerarios entre códices, uno por fichero (sin ninguno, la pestaña *Itinera* no sale) |
 | `estilo.css` | Opcional: una hoja de estilo propia, que se carga después de la común |
 | `cabecera/` | Opcional: la imagen de la cabecera (sin ella, el título) |
 | `conceptos_comunes.json` | Sus conceptos comunes |

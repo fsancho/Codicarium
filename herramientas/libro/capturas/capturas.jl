@@ -74,6 +74,7 @@ const CAPTURAS = [
     "scriptorium_mantenimiento" => ("Crear_un_Codice", :scriptorium, "/todos", 1200, 900),
     "scriptorium_portal" => ("Biblioteca_de_Codices",  :scriptorium, "/comun", 1200, 900),
     "portal"             => ("Biblioteca_de_Codices",  :servidor, "/portal/web/index.html", 1200, 800),
+    "itinera"            => ("Leer_un_Codice",         :servidor, "/portal/web/itinera-sudokus-y-reinas.html", 1200, 800),
 ]
 
 using Sockets, JSON, TOML

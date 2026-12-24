@@ -4,7 +4,7 @@
  "secciones": {
   "_introduccion": {
    "titulo": "Una biblioteca de códices",
-   "huella": "0fcb67b2e2c0",
+   "huella": "e7d0e0181981",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -16,7 +16,7 @@
   },
   "qu%C3%A9_es_una_biblioteca": {
    "titulo": "Qué es una biblioteca",
-   "huella": "20c54f89c94e",
+   "huella": "60f662e6390f",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -62,7 +62,7 @@
   },
   "montar_otra_biblioteca": {
    "titulo": "Montar otra biblioteca",
-   "huella": "72c2340de5e7",
+   "huella": "f1ff1928b779",
    "estado": "aceptada",
    "fecha": "2026-12-15 00:35",
    "modelo": "importado (mapa ya existente)",
@@ -113,6 +113,16 @@
    "modelo": "claude-opus-5-6",
    "titulo": "La portada, a tu gusto",
    "ya_no_estan": []
+  },
+  "los_itinerarios_entre_c%C3%B3dices": {
+   "titulo": "Los itinerarios entre códices",
+   "huella": "fbf3b4742299",
+   "estado": "aceptada",
+   "fecha": "2026-12-24 18:00",
+   "modelo": "claude-opus-5-6",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

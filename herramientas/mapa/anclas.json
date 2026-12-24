@@ -71,6 +71,11 @@
    "ancla": "itinerarios_y_cursos"
   },
   {
+   "nivel": 3,
+   "texto": "Itinerarios entre códices",
+   "ancla": "itinerarios_y_cursos/itinerarios_entre_c%C3%B3dices"
+  },
+  {
    "nivel": 2,
    "texto": "Autoevaluación",
    "ancla": "autoevaluaci%C3%B3n"
@@ -790,6 +795,11 @@
    "nivel": 2,
    "texto": "Los conceptos comunes",
    "ancla": "los_conceptos_comunes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Los itinerarios entre códices",
+   "ancla": "los_itinerarios_entre_c%C3%B3dices"
   },
   {
    "nivel": 2,

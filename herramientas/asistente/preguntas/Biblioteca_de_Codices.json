@@ -3,7 +3,7 @@
  "secciones": {
   "qu%C3%A9_es_una_biblioteca": {
    "fecha": "2026-12-18 23:17",
-   "huella": "600237993d12",
+   "huella": "60f662e6390f",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -190,7 +190,7 @@
   },
   "montar_otra_biblioteca": {
    "fecha": "2026-12-18 23:17",
-   "huella": "c67ddddc775d",
+   "huella": "f1ff1928b779",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -249,6 +249,68 @@
     }
    ],
    "titulo": "Montar otra biblioteca"
+  },
+  "los_itinerarios_entre_c%C3%B3dices": {
+   "fecha": "2026-12-24 18:00",
+   "huella": "fbf3b4742299",
+   "juez": "claude-opus-5-6",
+   "modelo": "claude-opus-5-6",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada con el texto por claude-opus-5-6",
+     "conceptos": [
+      "leer_un_codice.itinerario_entre_codices"
+     ],
+     "correcta": 1,
+     "enunciado": "Al comprobar un itinerario, se avisa de que en una parada hace falta un concepto que no se ha leído. Al bibliotecario le parece que basta con recordárselo al lector. ¿Qué hace?",
+     "errores": [
+      "",
+      "`otra_vez` es para lo que ya se ha leído en otro códice y se repite a propósito.",
+      "Un borrador se comprueba igual, y además no se publica.",
+      "El requisito es cierto: quitarlo estropearía el mapa del códice para no ver un aviso."
+     ],
+     "explicacion": "La página ya lo pone como «Se da por sabido», con su enlace; al escribirlo en `recordar`, se deja dicho que está bien así y no se vuelve a avisar.",
+     "id": "4686a48995",
+     "nivel": "aplicar",
+     "opciones": [
+      "Pone el concepto en `recordar`",
+      "Pone el concepto en `otra_vez`",
+      "Pone `borrador = true` en el itinerario",
+      "Quita ese requisito del mapa del códice"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada con el texto por claude-opus-5-6",
+     "conceptos": [
+      "leer_un_codice.itinerario_entre_codices"
+     ],
+     "correcta": 4,
+     "enunciado": "El autor de un códice retira un concepto que usaba una parada de un itinerario. ¿Qué pasa la próxima vez que se genera la biblioteca?",
+     "errores": [
+      "Un cambio en un códice no deja la biblioteca sin web.",
+      "Solo se quita lo que ya no existe; el resto del itinerario sigue.",
+      "Los itinerarios no copian nada: enlazan las secciones de los códices.",
+      ""
+     ],
+     "explicacion": "Los itinerarios se comprueban con los mapas de los códices cada vez que se genera la biblioteca. Lo que ya no existe se quita con un aviso, para que el bibliotecario lo revise, y lo demás se publica.",
+     "id": "c6062b6800",
+     "nivel": "analizar",
+     "opciones": [
+      "La web no se genera hasta que el bibliotecario arregla el itinerario",
+      "El itinerario entero deja de publicarse",
+      "Nada: el itinerario guarda una copia de lo que se leía",
+      "Se avisa, se quita ese concepto y lo demás se publica"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Los itinerarios entre códices"
   }
  }
 }

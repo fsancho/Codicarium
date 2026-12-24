@@ -48,7 +48,7 @@
    "Temas/Biblioteca_de_Codices/index.html"
   ],
   "contexto": [
-   "Scriptorium). El orden importa: primero se publica la biblioteca y después se traen los enlaces. ![Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar cada biblioteca, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.](img/scriptorium_portal.png) ## Montar otra biblioteca"
+   "Scriptorium). El orden importa: primero se publica la biblioteca y después se traen los enlaces. ![Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar cada biblioteca, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.](img/scriptorium_portal.png) ## Los itinerarios entre códices"
   ],
   "alt": "Figura [fig-scriptorium-portal]: La pestaña «Portal y referencias» del Scriptorium: generar y publicar cada biblioteca, traer a cada códice los enlaces a los demás y revisar las referencias que comparten.",
   "existe": true
@@ -393,6 +393,24 @@
    "* bajo un error de un bloque de código, el asistente mostrará **¿Por qué falla?** (en [Ejecutar el código](../Ejecutar_el_Codigo/index.html)). ![Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su núme"
   ],
   "alt": "Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su número los fragmentos del libro en que se apoya (abajo, en «Fuentes», con su enlace) y pone aparte lo que no sale de él; al final, quién la ha redactado y cuánto ha tardado, y los botones para seguir.",
+  "existe": true
+ },
+ "Temas/Leer_un_Codice/img/itinera.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Captura de pantalla de este códice; se rehace con herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Leer_un_Codice/index.html"
+  ],
+  "contexto": [
+   "Los anteriores no salen del códice. Pero hay ideas que se entienden mejor pasando de uno a otro, y para eso las [bibliotecas de códices](../Biblioteca_de_Codices/index.html) tienen la pestaña *Itinera* (la del sistema, en [codicarium.eu](https://codicarium.eu/itinera.html)): **itinerarios entre códices**, que ha preparado una persona. Cada uno es una lista corta de **paradas**, y cada parada dice "
+  ],
+  "alt": "Figura [fig-itinera]: Un itinerario entre códices: su mapa, con una región por códice y un pueblo por parada, y para quién es, qué hay que saber antes y cuánto se tarda.",
   "existe": true
  },
  "Temas/Leer_un_Codice/img/mapa.png": {

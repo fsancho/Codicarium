@@ -87,7 +87,7 @@
   },
   "dentro_de_un_cap%C3%ADtulo/f%C3%B3rmulas_figuras_y_p%C3%A1ginas_incrustadas": {
    "titulo": "Fórmulas, figuras y páginas incrustadas",
-   "huella": "b1ed27fc5a1e",
+   "huella": "fdba0c24e49d",
    "estado": "aceptada",
    "fecha": "2026-12-14 22:32",
    "modelo": "importado (mapa ya existente)",
@@ -192,7 +192,7 @@
   },
   "mis_notas": {
    "titulo": "Mis notas",
-   "huella": "709a56bf23d8",
+   "huella": "4803ee805fa6",
    "estado": "aceptada",
    "fecha": "2026-12-15 20:59",
    "modelo": "importado (mapa ya existente)",
@@ -246,6 +246,18 @@
    "modelo": "importado (mapa ya existente)",
    "definidos": [
     "leer_un_codice.tu_avance"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "itinerarios_y_cursos/itinerarios_entre_c%C3%B3dices": {
+   "titulo": "Itinerarios entre códices",
+   "huella": "1b9d42d37bf8",
+   "estado": "aceptada",
+   "fecha": "2026-12-24 18:00",
+   "modelo": "claude-opus-5-6",
+   "definidos": [
+    "leer_un_codice.itinerario_entre_codices"
    ],
    "conceptos": [],
    "apariciones": []

@@ -773,6 +773,42 @@
     }
    ],
    "titulo": "El asistente"
+  },
+  "itinerarios_y_cursos/itinerarios_entre_c%C3%B3dices": {
+   "fecha": "2026-12-24 18:00",
+   "huella": "1b9d42d37bf8",
+   "juez": "claude-opus-5-6",
+   "modelo": "claude-opus-5-6",
+   "nivel": 3,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada con el texto por claude-opus-5-6",
+     "conceptos": [
+      "leer_un_codice.itinerario_entre_codices"
+     ],
+     "correcta": 3,
+     "enunciado": "Quieres llegar a un concepto concreto de un códice y saber qué tienes que leer antes en ese mismo códice. ¿Qué te sirve mejor?",
+     "errores": [
+      "Ese sigue una idea por varios códices, con paradas elegidas por una persona; no calcula los requisitos de un concepto.",
+      "Un curso es el recorrido de una asignatura, no el camino hasta un concepto.",
+      "",
+      "La barra acompaña a quien ya sigue un itinerario entre códices."
+     ],
+     "explicacion": "El mapa calcula los requisitos de los objetivos que elijas y los pone en orden de estudio, dentro del códice. Los itinerarios entre códices los prepara una persona para seguir una idea que pasa por varios.",
+     "id": "7801f708c1",
+     "nivel": "analizar",
+     "opciones": [
+      "Un itinerario entre códices, de la pestaña *Itinera* de la biblioteca",
+      "El catálogo de cursos de la portada",
+      "Un itinerario del mapa de conceptos, con ese concepto como objetivo",
+      "La barra al pie de la página"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Itinerarios entre códices"
   }
  }
 }
