@@ -1,16 +1,17 @@
 <!doctype html>
 <!--
   portal/motor/plantilla.html — EL MARCO COMÚN de las páginas de una BIBLIOTECA DE CÓDICES: la cabecera, las pestañas,
-  el estilo y el pie. Es del MOTOR (PLAN.md §9): vale para todas las bibliotecas (la de este repositorio, portal/, y las
+  y el pie; su estilo, en recursos/comun.css. Es del MOTOR (PLAN.md §9): vale para todas las bibliotecas (la de este repositorio, portal/, y las
   que se creen con nueva_biblioteca.jl); una biblioteca puede traer la suya (plantilla.html en su carpeta) o, mejor,
   solo una hoja de estilo (estilo.css en su carpeta, que se carga después de este estilo). El CONTENIDO de cada
   pestaña está en paginas/ de la biblioteca (o, si no lo tiene, en las del motor, portal/motor/paginas/) y la lista
   de pestañas, en su paginas.toml. generar.jl junta cada página. Los HUECOS, entre dobles llaves:
     {{contenido}}     el contenido de la pestaña
-    {{pestanas}}      los enlaces de las pestañas (la actual, marcada)
+    {{pestanas}}      los enlaces de las pestañas (la actual, marcada; debajo de cada nombre, qué es: `que` de paginas.toml)
+    {{clase}}         «completa» (la portada, a todo el ancho) o «ancho»; {{version}}, la de los ficheros que pide la página
     {{titulo_pagina}} el título de la pestaña (paginas.toml), para la pestaña del navegador
     {{biblioteca}}    el título de la biblioteca (biblioteca.toml; sin él, el nombre del sistema)
-    {{descripcion}}   su descripción (biblioteca.toml), la entrada de la pestaña de los códices
+    {{descripcion}}   su descripción (biblioteca.toml); {{descripcion_llana}}, sin HTML: la que enseñan los buscadores
     {{cabecera}}      la imagen de la cabecera (o, si no tiene, el título)
     {{estilos}}       la hoja de estilo propia de la biblioteca, si la tiene
     {{pie}}           el pie (la biblioteca, su repositorio, el sistema con el que está hecha, la fecha)
@@ -24,8 +25,8 @@
   LOS TEXTOS del motor se escriben en español entre {{t:…}} (y, dentro de JavaScript, {{tjs:…}}, que da una cadena
   entre comillas): generar.jl los pone en el idioma de cada página con portal/motor/idiomas/<código>.toml (y el
   idiomas/<código>.toml de la biblioteca, si quiere cambiar alguno). Dentro, los huecos van con UNA llave: {n_libros}.
-  En los contenidos valen además {{catalogo}} (las tarjetas de los libros), {{filtros}} (los botones de las áreas),
-  {{n_conceptos}}, {{matriz_conceptos}} y {{version_conceptos}} (el Index rerum).
+  En los contenidos valen además {{n_conceptos}}, {{matriz_conceptos}} y {{version_conceptos}} (el Index rerum) y los de
+  la portada (portada.jl): {{pregunta}}, {{lema}}, {{ademas}}, {{entradilla_codices}}, {{estante}}, {{tuyo}} y {{datos_portada}}.
   Para verlo al cambiarlo: julia --project=Julia/Servidor portal/motor/generar.jl [carpeta]  →  <carpeta>/web/index.html
 -->
 <html lang="{{lang}}">
@@ -33,95 +34,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{titulo_pagina}} · {{biblioteca}}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap">
-<style>
-  :root { --acento: #1d3a5f; --rojo: #8b1e1e; --oro: #b8862b; --gris: #6b7280; --borde: #e1e3e8; --suave: #f6f8fb; --papel: #f3f3f2; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; color: #2b2b2b; background: #fff; line-height: 1.55; }
-  a { color: #1d5a8e; }
-  /* la cabecera: la imagen (portal/cabecera/cabecera.jpg; su original, cabecera.png) */
-  header.portada-sitio { background: var(--papel); text-align: center; }
-  header.portada-sitio h1.titulo-sitio { font-family: 'Uncial Antiqua', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 2.6em; margin: 0; padding: .7em 16px .5em; }
-  header.portada-sitio img.cabecera { display: block; width: 100%; max-width: 1600px; height: auto; margin: 0 auto; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  /* las pestañas */
-  nav.secciones { display: flex; justify-content: center; gap: .3em; flex-wrap: wrap; padding: 0 16px; background: var(--papel);
-                  border-bottom: 2px solid var(--acento); position: sticky; top: 0; z-index: 10; }
-  nav.secciones a { font-family: 'Uncial Antiqua', Georgia, serif; font-size: 1.15em; color: var(--acento); text-decoration: none;
-                    padding: .55em 1.2em .45em; border-radius: 8px 8px 0 0; }
-  nav.secciones a:hover { background: #e4e4e2; }
-  nav.secciones a[aria-current] { background: var(--acento); color: #fff; }
-  nav.secciones a:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
-  nav.secciones a.idioma { font-family: inherit; font-size: .85em; align-self: center; padding: .3em .8em; margin-left: .8em;
-                           border: 1px solid var(--acento); border-radius: 14px; }
-  main { max-width: 1100px; margin: 0 auto; padding: 1em 16px 3em; }
-  h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.6em 0 .5em; font-size: 1.7em; }
-  h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); margin: 1.4em 0 .4em; font-size: 1.25em; }
-  main > p, main section > p { max-width: 48em; }
-  .intro { font-size: 1.08em; max-width: 48em; }
-  .nota { color: var(--gris); font-size: .92em; }
-  code { font-family: Consolas, monospace; font-size: .88em; background: #f0f0ef; padding: 0 .25em; border-radius: 3px; }
-  /* la Bibliotheca: buscador, filtros y tarjetas */
-  .buscador { display: flex; gap: .8em; flex-wrap: wrap; align-items: center; margin: .8em 0 1.2em; }
-  #buscar, #buscar-concepto { flex: 1; min-width: 16em; max-width: 30em; font: inherit; padding: .5em .8em; border: 1px solid #ccd; border-radius: 6px; }
-  .filtros { display: flex; gap: .4em; flex-wrap: wrap; }
-  .filtros button { font: inherit; font-size: .9em; padding: .3em .8em; border: 1px solid var(--acento); border-radius: 16px; background: #fff;
-                    color: var(--acento); cursor: pointer; }
-  .filtros button span { opacity: .65; font-size: .85em; }
-  .filtros button[aria-pressed="true"] { background: var(--acento); color: #fff; }
-  .libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 32em), 1fr)); gap: 1.2em; }
-  .libro { display: grid; grid-template-columns: 9rem 1fr; gap: 1.1em; border: 1px solid var(--borde); border-radius: 10px; padding: 1.1em;
-           background: #fff; box-shadow: 0 2px 8px rgba(40, 30, 10, .05); }
-  .portada { width: 9rem; height: 12rem; object-fit: cover; border-radius: 4px; border: 1px solid var(--borde);
-             box-shadow: 2px 3px 8px rgba(40, 30, 10, .25); }
-  .portada.vacia { display: flex; align-items: center; justify-content: center; background: var(--suave); color: var(--acento);
-                   font-family: 'Playfair Display', Georgia, serif; font-size: 3em; }
-  .libro h3 { margin: 0; font-size: 1.35em; }
-  .libro h3 a { color: var(--acento); text-decoration: none; }
-  .libro h3 a:hover { text-decoration: underline; }
-  .libro .autor { color: var(--gris); font-size: .92em; }
-  .libro p { margin: .45em 0; font-size: .95em; }
-  .etiquetas { margin-top: .3em; }
-  .area-etq { display: inline-block; font: inherit; font-size: .75em; padding: .05em .6em; margin: 0 .3em .2em 0; border-radius: 10px; border: 0;
-              background: #ebedf1; color: #1d3a5f; cursor: pointer; }
-  .area-etq:hover { background: #dde1e8; }
-  .libro .cifras { font-size: .85em; color: #374151; }
-  .acciones { display: flex; gap: .4em; flex-wrap: wrap; margin: .6em 0 .2em; }
-  a.boton { display: inline-block; font-size: .85em; padding: .3em .8em; border: 1px solid var(--acento); border-radius: 5px; text-decoration: none;
-            background: var(--acento); color: #fff; }
-  a.boton.sec { background: #fff; color: var(--acento); }
-  a.boton:hover { filter: brightness(1.15); }
-  details.cursos { font-size: .88em; margin: .4em 0; }
-  details.cursos summary { cursor: pointer; color: var(--acento); }
-  details.cursos ul { margin: .3em 0; padding-left: 1.2em; }
-  .palabras { margin-top: .4em; }
-  .palabras button { display: inline-block; font: inherit; font-size: .72em; color: var(--gris); margin-right: .6em; padding: 0;
-                     border: 0; background: none; cursor: pointer; }
-  .palabras button:hover { color: var(--acento); text-decoration: underline; }
-  .palabras button::before { content: '# '; opacity: .6; }
-  .libro .pie { font-size: .8em; color: var(--gris); margin-top: .3em; }
-  /* Codicarium y De codicibus: pasos, tarjetas de partes, capturas y dos columnas */
-  .pasos { counter-reset: paso; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: .8em; }
-  .pasos li { border: 1px solid var(--borde); border-radius: 10px; padding: .8em 1em; background: var(--suave); }
-  .pasos li::before { counter-increment: paso; content: counter(paso); display: inline-block; width: 1.6em; height: 1.6em; line-height: 1.6em;
-                      text-align: center; border-radius: 50%; background: var(--acento); color: #fff; margin-right: .4em; font-size: .85em; }
-  .partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr)); gap: .9em; margin: .8em 0; }
-  .parte { border: 1px solid var(--borde); border-left: 4px solid var(--oro); border-radius: 8px; padding: .7em 1em; background: #fff; }
-  .parte b { color: var(--acento); }
-  .parte p { margin: .3em 0 0; font-size: .93em; }
-  .parte code { white-space: nowrap; }
-  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24em), 1fr)); gap: 1.4em; }
-  figure.captura { margin: 1em 0; }
-  figure.captura img { width: 100%; height: auto; border: 1px solid #d6d0c2; border-radius: 6px; box-shadow: 0 4px 14px rgba(40, 30, 10, .12); }
-  figure.captura figcaption { font-size: .88em; color: var(--gris); margin-top: .4em; }
-  .indice-pagina { background: var(--suave); border-radius: 8px; padding: .6em 1em; font-size: .93em; }
-  .indice-pagina a { margin-right: 1em; white-space: nowrap; }
-  footer { text-align: center; color: var(--gris); font-size: .85em; padding: 2em 1em; border-top: 1px solid var(--borde); background: var(--papel); }
-  @media (max-width: 560px) { .libro { grid-template-columns: 1fr; } .portada { width: 100%; height: 14em; } nav.secciones a { padding: .5em .7em .4em; } }
-</style>{{estilos}}
+<meta name="description" content="{{descripcion_llana}}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Uncial+Antiqua&display=swap">
+<link rel="stylesheet" href="{{raiz}}comun.css?v={{version}}">{{estilos}}
 </head>
 <body>
+<a class="saltar" href="#contenido">{{t:Ir al contenido}}</a>
 <header class="portada-sitio">
 {{cabecera}}
 </header>
@@ -130,7 +49,7 @@
    {{pestanas}}{{idiomas}}
 </nav>
 
-<main>
+<main id="contenido" class="{{clase}}">
 {{contenido}}
 </main>
 

@@ -71,6 +71,48 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "montar_otra_biblioteca/la_portada_tu_gusto": {
+   "apariciones": [
+    {
+     "id": "biblioteca_de_codices.motor_de_las_bibliotecas",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [
+    {
+     "alias": [
+      "pruebalo.toml"
+     ],
+     "avisos": [],
+     "codigo": [],
+     "descripcion": "Las piezas que la portada de una biblioteca enseña para tocarlas sin abrir ningún códice (figuras que se mueven, código que se cambia, caminos hasta una idea): cada visita saca unas pocas al azar entre las activas, que el bibliotecario elige en el Scriptorium.",
+     "id": "biblioteca_de_codices.coleccion_pruebalo",
+     "nombre": "Colección «Pruébalo»",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "biblioteca_de_codices.portal_de_la_biblioteca",
+       "por_que": "Es una parte de la portada de ese portal."
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "biblioteca_de_codices.bibliotecario",
+       "por_que": "Es quien decide qué piezas pueden salir."
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    }
+   ],
+   "definidos": [],
+   "estado": "aceptada",
+   "fecha": "2026-12-24 12:45",
+   "huella": "fb29be5cfc0d",
+   "modelo": "claude-opus-5-6",
+   "titulo": "La portada, a tu gusto",
+   "ya_no_estan": []
   }
  }
 }

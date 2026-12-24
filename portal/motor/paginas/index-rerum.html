@@ -2,7 +2,7 @@
      VECINDARIO en el grafo unido de los códices. Lee conceptos.json (lo escribe generar.jl: los conceptos de los mapas de
      los libros, con sus requisitos, y los enlaces entre libros que el autor ha decidido en conceptos_comunes.json, de la biblioteca).
      {{matriz_conceptos}} es la tabla de lo que comparten. -->
-<h2>Index rerum</h2>
+<h1>Index rerum</h1>
 <p class="intro">{{t:Los {n_conceptos} conceptos que explican los códices de la biblioteca, en un solo índice: escribe uno y verás en
 qué códices se explica, en qué capítulo y con qué otros conceptos de otros códices está relacionado. Con «Ver su
 vecindario», qué hay que saber antes y qué se puede estudiar después, aunque esté en otro códice.}}</p>
@@ -14,7 +14,7 @@ vecindario», qué hay que saber antes y qué se puede estudiar después, aunque
 
 <section id="vecindario" hidden>
   <div class="vec-cabecera">
-    <h3 id="vec-titulo"></h3>
+    <h2 id="vec-titulo"></h2>
     <span class="vec-controles">
       <label>{{t:antes}} <select id="vec-antes"><option>1</option><option selected>2</option><option>3</option></select></label>
       <label>{{t:después}} <select id="vec-despues"><option>0</option><option selected>1</option><option>2</option></select></label>
@@ -31,7 +31,7 @@ vecindario», qué hay que saber antes y qué se puede estudiar después, aunque
 
 <div id="resultados"></div>
 
-<h3>{{t:Lo que comparten los códices}}</h3>
+<h2>{{t:Lo que comparten los códices}}</h2>
 <p class="nota">{{t:Cuántos conceptos explica cada pareja de códices (en negrita, los mismos conceptos; entre paréntesis, los
 relacionados). Los ha revisado el autor a partir de los mapas de conceptos de cada uno. Pulsa una casilla para ver esos
 puentes en el mapa.}}</p>
@@ -39,7 +39,7 @@ puentes en el mapa.}}</p>
 
 <section id="puentes">
   <div class="vec-cabecera">
-    <h3 id="pue-titulo">{{t:El mapa de los puentes}}</h3>
+    <h2 id="pue-titulo">{{t:El mapa de los puentes}}</h2>
     <span class="vec-controles">
       <label><input type="checkbox" id="pue-vecinos"> {{t:con sus requisitos y lo que los necesita}}</label>
       <button type="button" id="pue-todos" hidden>{{t:Todos los códices}}</button>
@@ -57,9 +57,9 @@ puentes en el mapa.}}</p>
 
 <style>
   .grupo-c { border: 1px solid var(--borde); border-radius: 6px; padding: .6em .9em; margin: .6em 0; background: #fff; }
-  .grupo-c h4 { margin: 0 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.15em;
+  .grupo-c h3 { margin: 0 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.15em;
                 display: flex; gap: .8em; align-items: baseline; flex-wrap: wrap; }
-  .grupo-c h4 button, .vec-info-c button { font: inherit; font-size: .62em; padding: .2em .7em; border: 1px solid var(--acento); border-radius: 12px;
+  .grupo-c h3 button, .vec-info-c button { font: inherit; font-size: .62em; padding: .2em .7em; border: 1px solid var(--acento); border-radius: 12px;
                         background: #fff; color: var(--acento); cursor: pointer; }
   .grupo-c ul { margin: .2em 0; padding-left: 1.2em; }
   .grupo-c li { margin: .25em 0; }
@@ -69,14 +69,14 @@ puentes en el mapa.}}</p>
   .grupo-c .rel a { color: var(--acento); }
   #vecindario { border: 1px solid var(--borde); border-radius: 6px; background: #fff; padding: .4em .9em .7em; margin: .6em 0 1.2em; }
   .vec-cabecera { display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
-  .vec-cabecera h3 { margin: .3em 0; flex: 1; }
+  main.ancho .vec-cabecera h2 { margin: .3em 0; flex: 1; font-size: 1.5rem; }
   .vec-controles { font-size: .9em; color: var(--gris); display: flex; gap: .8em; align-items: center; }
   .vec-controles select { font: inherit; }
   #vec-cerrar { font: inherit; font-size: 1.2em; border: none; background: none; color: var(--gris); cursor: pointer; }
   .vec-cuerpo { display: grid; grid-template-columns: 1fr 19em; gap: 1em; }
   #vec-grafo { height: 30em; border: 1px solid var(--borde); border-radius: 4px; background: var(--suave); }
   #vec-info { font-size: .92em; max-height: 30em; overflow: auto; }
-  #vec-info h4 { margin: .2em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
+  #vec-info h3 { margin: .2em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
   #vec-info ul { padding-left: 1.1em; margin: .3em 0; }
   #vec-info li { margin: .3em 0; }
   .muestra { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: middle; margin: 0 .25em 0 .8em; }
@@ -90,11 +90,11 @@ puentes en el mapa.}}</p>
   #puentes { margin: .4em 0 1.5em; }
   #pue-grafo { height: 34em; border: 1px solid var(--borde); border-radius: 4px; background: var(--suave); }
   #pue-info { font-size: .92em; max-height: 34em; overflow: auto; }
-  #pue-info h4 { margin: .2em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
+  #pue-info h3 { margin: .2em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
   #pue-info ul { padding-left: 1.1em; margin: .3em 0; }
   #pue-todos { font: inherit; font-size: .9em; padding: .15em .7em; border: 1px solid var(--acento); border-radius: 12px;
                                       background: #fff; color: var(--acento); cursor: pointer; }
-  @media (max-width: 800px) { .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } }
+  @media (max-width: 800px) { table.matriz { display: block; overflow-x: auto; max-width: 100%; font-size: .85em; } .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } }
 </style>
 <script src="{{raiz}}cytoscape.min.js"></script>
 <script>
@@ -108,7 +108,7 @@ puentes en el mapa.}}</p>
     const $ = id => document.getElementById(id);
     const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-    const COLORES = ['#1d3a5f', '#8b1e1e', '#2e7d32', '#b8862b', '#6a4c93', '#00838f', '#c2185b', '#5d4037'];
+    const COLORES = ['#1d3a5f', '#8b1e1e', '#a87415', '#3f6b4f', '#6d4a73', '#2f7486', '#8a4b2f', '#5b6470']   /* (los de la portada: PALETA, portada.jl) */;
     const clave = (l, id) => l + '|' + id;
     const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);     // (los huecos de los textos: {n})
     let I = null, puentesVisto = false;
@@ -181,7 +181,7 @@ puentes en el mapa.}}</p>
         const rel = [];
         const vistos = new Set(miembros.map(c => clave(c.l, c.id)));
         miembros.forEach(c => (I.rel[clave(c.l, c.id)] || []).forEach(r => { const k = clave(r.l, r.id); if (!vistos.has(k)) { vistos.add(k); rel.push(r); } }));
-        return `<div class="grupo-c"><h4>${esc(miembros[0].n)} <button type="button" data-vecindario="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></h4>` +
+        return `<div class="grupo-c"><h3>${esc(miembros[0].n)} <button type="button" data-vecindario="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></h3>` +
           (miembros.length > 1 ? `<div class="nota">${fmt({{tjs:Se explica en {n} códices:}}, {n: miembros.length})}</div>` : '') +
           `<ul>${miembros.map(c => `<li>${enlace(c)}<div class="desc">${esc(c.d)}</div></li>`).join('')}</ul>` +
           (rel.length ? `<div class="rel">${ {{tjs:Relacionado:}} } ${rel.map(enlace).join('; ')}</div>` : '') + '</div>';
@@ -213,7 +213,7 @@ puentes en el mapa.}}</p>
       .map(l => `<span class="muestra" style="background:${COLORES[l % COLORES.length]}"></span>${esc(I.libros[l].titulo)}`).join('');
     function fichaNodo(n, botones) {
       const req = Object.keys(G.req[n] || {}).length, dep = Object.keys(G.dep[n] || {}).length;
-      return `<div class="vec-info-c"><h4>${esc(nombre(n))}</h4>` +
+      return `<div class="vec-info-c"><h3>${esc(nombre(n))}</h3>` +
         `<ul>${G.miembros[n].map(c => `<li>${enlace(c)}<div class="desc nota">${esc(c.d)}</div></li>`).join('')}</ul>` +
         `<div class="nota">${fmt({{tjs:Necesita {req} · lo necesitan {dep}}}, {req, dep})}${G.rel[n] ? ' · ' + fmt({{tjs:relacionados {n}}}, {n: G.rel[n].size}) : ''}</div>` + botones + '</div>';
     }

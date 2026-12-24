@@ -68,6 +68,7 @@ try
     include(joinpath(RAIZ, "herramientas", "nuevo_libro", "actualizar_sistema.jl"))
     include(joinpath(RAIZ, "portal", "motor", "conceptos_comunes.jl"))                      # (el motor de «Conceptos comunes»)
     include(joinpath(RAIZ, "portal", "motor", "nueva_biblioteca.jl"))                       # (el esqueleto de una biblioteca)
+    include(joinpath(RAIZ, "portal", "motor", "pruebalo.jl"))                               # (la colección «Pruébalo» de la portada)
 catch e
     Arranque.fallo(e)
     rethrow()
@@ -1003,7 +1004,41 @@ function una_biblioteca_estado(b)
     end
     indice = joinpath(b["ruta"], "web", "index.html")
     generado = isfile(indice) ? Dates.format(unix2datetime(mtime(indice)) + (now() - now(UTC)), "dd-mm-yyyy HH:MM") : ""
-    return merge(b, Dict("fichas" => fichas, "codices" => codices, "generado" => generado, "gh" => gh() !== nothing))
+    return merge(b, Dict("fichas" => fichas, "codices" => codices, "generado" => generado, "gh" => gh() !== nothing, "pruebalo" => pruebalo_estado(b["ruta"])))
+end
+
+"La colección «Pruébalo» de una biblioteca (portal/motor/pruebalo.jl), para la página: cada pieza y si está activa."
+function pruebalo_estado(ruta)
+    try
+        c = Pruebalo.leer(ruta)
+        return Dict("cuantas" => get(c, "cuantas", 3), "piezas" => [Dict("id" => p["id"], "tipo" => get(p, "tipo", ""), "activa" => get(p, "activa", true) === true,
+            "titulo" => get(p, "pestana", p["id"]), "texto" => get(p, "texto", ""), "destinos" => get(p, "destinos", Any[])) for p in get(c, "pieza", Any[])])
+    catch e
+        return Dict("error" => sprint(showerror, e), "piezas" => Any[])
+    end
+end
+
+"Las ideas a las que puede llevar un camino: las del índice de la biblioteca generada aquí ([códice, id, nombre])."
+function pruebalo_ideas(ruta)
+    f = joinpath(ruta, "web", "conceptos.json")
+    isfile(f) || error(ta("Para elegir una idea, primero genera la biblioteca aquí."))
+    d = JSON.parsefile(f)
+    return Dict("ideas" => [[d["libros"][c["l"] + 1]["titulo"], c["id"], c["n"]] for c in d["conceptos"]])
+end
+const AVISOS_PRUEBALO = [ta_luego("tiene que quedar alguna activa"), ta_luego("tiene que quedar algún destino"), ta_luego("ese destino ya está"),
+                         ta_luego("ese destino no está"), ta_luego("falta el códice, la idea o su texto")]
+"Cambia la colección «Pruébalo» de una biblioteca (su pruebalo.toml)."
+function pruebalo_accion(d)
+    ruta, id, que = biblioteca_de(d["biblioteca"])["ruta"], String(get(d, "pieza", "")), String(d["que"])
+    que == "ideas" && return pruebalo_ideas(ruta)
+    try
+        que == "activar" ? Pruebalo.activar!(ruta, id, d["si"] === true) :
+        que == "anadir" ? Pruebalo.anadir_destino!(ruta, id, d["codice"], d["concepto"], d["texto"]) :
+        que == "quitar" ? Pruebalo.quitar_destino!(ruta, id, d["codice"], d["concepto"]) : error(que)
+    catch e
+        error(e isa ErrorException ? ta_dato(e.msg) : sprint(showerror, e))
+    end
+    return Dict("ok" => true)
 end
 portal_estado() = [una_biblioteca_estado(b) for b in bibliotecas_locales()]
 
@@ -1178,6 +1213,8 @@ function comun_accion(d)
         return anadir_biblioteca(d)
     elseif accion == "quitar_biblioteca"
         return quitar_biblioteca(String(d["biblioteca"]))
+    elseif accion == "pruebalo"
+        return pruebalo_accion(d)
     elseif accion == "enlaces"
         return trabajo!(a -> enlaces_todos(a, elegidos(d)), ta("Trayendo los enlaces a otros códices"))
     elseif accion == "parar"

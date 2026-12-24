@@ -3,34 +3,41 @@
 #              (las del motor, comunes a todas las bibliotecas: bibliotheca.html e index-rerum.html)
 #   salida   = la página que se publica (la primera, index.html: la portada)
 #   pestana  = el nombre en la barra de pestañas
+#   que      = qué es, en pocas palabras (sale debajo del nombre)
 #   titulo   = el título en la pestaña del navegador
-#   en       = {pestana = "…", titulo = "…"}: los mismos en otro idioma de la biblioteca (biblioteca.toml, idiomas); sin
+#   antes    = (opcional) direcciones que tuvo antes, ["vieja.html"]: se deja en ellas una página que lleva a la nueva
+#   en       = {pestana = "…", que = "…", titulo = "…"}: los mismos en otro idioma de la biblioteca (biblioteca.toml, idiomas); sin
 #              ellos, los de arriba pasados por el catálogo del motor (portal/motor/idiomas/<código>.toml)
 
 [[pagina]]
 fichero = "bibliotheca.html"
 salida = "index.html"
 pestana = "Bibliotheca"
+que = "los códices"
 titulo = "Bibliotheca: los códices"
-en = {pestana = "Bibliotheca", titulo = "Bibliotheca: the codices"}
+en = {que = "the codices", titulo = "Bibliotheca: the codices"}
 
 [[pagina]]
 fichero = "index-rerum.html"
 salida = "index-rerum.html"
 pestana = "Index rerum"
+que = "todos los conceptos"
 titulo = "Index rerum: los conceptos de los códices"
-en = {pestana = "Index rerum", titulo = "Index rerum: the concepts of the codices"}
-
-[[pagina]]
-fichero = "codicarium.html"
-salida = "codicarium.html"
-pestana = "Codicarium"
-titulo = "Codicarium: hacer un códice"
-en = {pestana = "Codicarium", titulo = "Codicarium: making a codex"}
+en = {que = "all the concepts", titulo = "Index rerum: the concepts of the codices"}
 
 [[pagina]]
 fichero = "de-codicibus.html"
 salida = "de-codicibus.html"
 pestana = "De codicibus"
+que = "qué es un códice"
 titulo = "De codicibus: qué es un códice"
-en = {pestana = "De codicibus", titulo = "De codicibus: what a codex is"}
+en = {que = "what a codex is", titulo = "De codicibus: what a codex is"}
+
+[[pagina]]
+fichero = "scriptorium.html"
+salida = "scriptorium.html"
+antes = ["codicarium.html"]
+pestana = "Scriptorium"
+que = "haz el tuyo"
+titulo = "Scriptorium: el taller de los códices"
+en = {que = "make your own", titulo = "Scriptorium: the workshop of the codices"}

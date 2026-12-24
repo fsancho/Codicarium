@@ -1,0 +1,96 @@
+# portal/portada.toml — LOS TEXTOS Y LOS GRUPOS DE LA PORTADA de esta biblioteca (la pestaña Bibliotheca). Todo es
+# opcional: lo que falte lo pone el motor (portal/motor/portada.jl). Lo de otro idioma, en su tabla (.en). Los códices se
+# nombran por su título, y los conceptos, por su identificador en el mapa de su códice. Al generar se avisa de lo que no exista.
+
+[portada]
+# pregunta = "¿Qué quieres entender?"      (el título; sin decirlo, este)
+# lema, codices                            (la entrada, y la frase del estante; sin decirlos, los del motor)
+ademas = "<p>Con más detalle y con imágenes, en <a href=\"de-codicibus.html#lector\">De codicibus</a>.</p>"
+[portada.en]
+lema = "A codex is an open book that answers when you touch it: its figures move, its code runs and each idea leads to the ones it needs. In the browser, with nothing to sign up for. Most of them are in Spanish."
+ademas = "<p>In more detail, with pictures, in <a href=\"de-codicibus.html#lector\">De codicibus</a>.</p>"
+
+# las ideas de ejemplo, debajo del buscador
+[[ejemplo]]
+texto = "¿Por qué se rompe un fractal?"
+en = "Why does a fractal break apart?"
+codice = "Fractales y Procesos Iterados"
+concepto = "jul.conjunto_mandelbrot"
+[[ejemplo]]
+texto = "Paradoja de Simpson"
+en = "Simpson’s paradox"
+codice = "Introducción a la Inferencia Causal"
+concepto = "motivacion.paradoja_de_simpson"
+[[ejemplo]]
+texto = "Bandadas de pájaros"
+en = "Flocks of birds"
+codice = "Inteligencia Artificial en Julia"
+concepto = "complejos.boids"
+[[ejemplo]]
+texto = "Lo que no se puede calcular"
+en = "What cannot be computed"
+codice = "Teoría de la Computabilidad"
+concepto = "conjuntos_re.problema_parada"
+[[ejemplo]]
+texto = "Entropía"
+en = "Entropy"
+codice = "Inteligencia Artificial en Julia"
+concepto = "arboles.entropia"
+
+# el estante: los códices, por la pregunta que responden (los que no estén en ningún grupo salen al final)
+[[grupo]]
+titulo = "¿Cómo aprende y decide una máquina?"
+codices = ["Inteligencia Artificial en Julia", "Introducción a la Inferencia Causal"]
+en = {titulo = "How does a machine learn and decide?"}
+[[grupo]]
+titulo = "¿Cómo sale lo complejo de lo simple?"
+codices = ["Fractales y Procesos Iterados", "NetLogo"]
+en = {titulo = "How does the complex come out of the simple?"}
+[[grupo]]
+titulo = "¿Hasta dónde llega un razonamiento?"
+codices = ["Lógica Informática", "Teoría de la Computabilidad"]
+en = {titulo = "How far can reasoning go?"}
+
+# cada códice: su nombre corto (en el campo de conceptos) y una frase para quien no lo conoce
+[[codice]]
+titulo = "Inteligencia Artificial en Julia"
+corto = "Inteligencia Artificial"
+frase = "De los primeros algoritmos de búsqueda a los agentes con modelos de lenguaje."
+en = {corto = "Artificial Intelligence", frase = "From the first search algorithms to agents with language models."}
+[[codice]]
+titulo = "Lógica Informática"
+corto = "Lógica"
+frase = "Qué es una demostración, y cómo se le enseña a un ordenador."
+en = {corto = "Logic", frase = "What a proof is, and how to teach it to a computer."}
+[[codice]]
+titulo = "Fractales y Procesos Iterados"
+corto = "Fractales"
+frase = "Figuras infinitas que nacen de repetir una regla."
+en = {corto = "Fractals", frase = "Infinite shapes born from repeating one rule."}
+[[codice]]
+titulo = "NetLogo"
+frase = "Hormigas, bandadas y mercados simulados, agente a agente."
+en = {frase = "Ants, flocks and markets, simulated agent by agent."}
+[[codice]]
+titulo = "Introducción a la Inferencia Causal"
+corto = "Inferencia Causal"
+frase = "Cuándo se puede decir que una cosa causa otra."
+en = {corto = "Causal Inference", frase = "When you can say that one thing causes another."}
+[[codice]]
+titulo = "Teoría de la Computabilidad"
+corto = "Computabilidad"
+frase = "Por qué hay problemas que ningún programa resolverá."
+en = {corto = "Computability", frase = "Why there are problems no program will ever solve."}
+
+# «Haz el tuyo»: la franja del final (sin esta tabla, no sale). codices: los que enseñan a hacer un códice, que salen aquí
+# y no en el estante
+[tuyo]
+texto = "Los códices se escriben en el Scriptorium, el taller de {{sistema}}: libre, gratuito y en tu ordenador. Su tutorial es, a su vez, un códice."
+boton = "Entrar en el Scriptorium"
+enlace = "scriptorium.html"
+codices = ["Cómo se hace un códice", "How a codex is made"]
+[tuyo.en]
+titulo = "Make your own"
+texto = "Codices are written in the Scriptorium, the workshop of {{sistema}}: free, open source and on your own computer. Its tutorial is a codex too."
+boton = "Enter the Scriptorium"
+codices = ["How a codex is made", "Cómo se hace un códice"]

@@ -6,7 +6,8 @@
 
 [biblioteca]
 titulo = "{{nueva:titulo_toml}}"
-# La entrada de la pestaña de los códices (puede llevar HTML; {{sistema}} es el nombre del sistema)
+# Qué es, en una o dos frases: lo que enseñan los buscadores ({{sistema}} es el nombre del sistema). La entrada de la
+# portada, en portada.toml
 descripcion = """Los códices de {{biblioteca}}: libros abiertos que se leen en el navegador, de principio a fin o
 saltando por su mapa de conceptos, con código que se ejecuta en la propia página."""
 # Dónde se publica (GitHub Pages: https://usuario.github.io/repositorio/, o un dominio propio) y su repositorio, donde

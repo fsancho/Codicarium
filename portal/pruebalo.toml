@@ -1,0 +1,158 @@
+# portal/pruebalo.toml — LA COLECCIÓN «PRUÉBALO» de esta biblioteca: lo que se puede tocar en la portada sin abrir ningún
+# códice. Cada visita saca unas pocas al azar entre las ACTIVAS (una de cada tipo, si puede ser). Activar o parar una
+# pieza y cambiar los destinos de un camino se puede hacer también en el Scriptorium, «Portal y referencias». Los tipos y
+# lo que lleva cada uno, en portal/motor/pruebalo.jl. `codice` y `concepto`, dónde se explica (sale como enlace).
+
+# cuántas se enseñan cada vez
+cuantas = 3
+
+[[pieza]]
+id = "julia"
+tipo = "figura"
+activa = true
+figura = "julia"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "Con el punto dentro de la mancha azul, la figura es de una pieza; fuera, se rompe en polvo."
+codice = "Fractales y Procesos Iterados"
+concepto = "jul.teorema_fundamental"
+enlace = "Por qué ocurre, en <i>Fractales y Procesos Iterados</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "With the point inside the blue shape, the figure is all in one piece; outside, it crumbles into dust."
+enlace = "Why it happens, in <i>Fractales y Procesos Iterados</i> (in Spanish)"
+
+[[pieza]]
+id = "regla30"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Cada fila sale de la anterior con una sola regla. En los códices, el código es de Julia, Python o JavaScript, y también se cambia."
+codice = "Inteligencia Artificial en Julia"
+concepto = "complejos.automata_elemental"
+enlace = "Más, en <i>Inteligencia Artificial en Julia</i>"
+grupo_botones = "Regla"
+botones = [{texto = "30", busca = 'regla = \d+', pon = "regla = 30"}, {texto = "90", busca = 'regla = \d+', pon = "regla = 90"}, {texto = "110", busca = 'regla = \d+', pon = "regla = 110"}, {texto = "73", busca = 'regla = \d+', pon = "regla = 73"}]
+fuente = '''
+const regla = 30
+let fila = Array(241).fill(0)
+fila[120] = 1
+
+for (let t = 0; t < 150; t++) {
+  pinta(fila)
+  fila = fila.map((yo, i) => {
+    const izq = fila[i-1] || 0
+    const der = fila[i+1] || 0
+    const caso = 4*izq + 2*yo + der
+    return (regla >> caso) & 1
+  })
+}'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "Each row comes from the one before with a single rule. In the codices the code is in Julia, Python or JavaScript, and you can change it too."
+enlace = "More, in <i>Inteligencia Artificial en Julia</i> (in Spanish)"
+grupo_botones = "Rule"
+botones = [{texto = "30", busca = 'rule = \d+', pon = "rule = 30"}, {texto = "90", busca = 'rule = \d+', pon = "rule = 90"}, {texto = "110", busca = 'rule = \d+', pon = "rule = 110"}, {texto = "73", busca = 'rule = \d+', pon = "rule = 73"}]
+fuente = '''
+const rule = 30
+let row = Array(241).fill(0)
+row[120] = 1
+
+for (let t = 0; t < 150; t++) {
+  paint(row)
+  row = row.map((me, i) => {
+    const left = row[i-1] || 0
+    const right = row[i+1] || 0
+    const pattern = 4*left + 2*me + right
+    return (rule >> pattern) & 1
+  })
+}'''
+
+[[pieza]]
+id = "camino"
+tipo = "camino"
+activa = true
+pestana = "Sigue un camino"
+subtitulo = "hasta la idea que buscas"
+texto = "Cada códice sabe qué idea necesita cuál: lo que ya conoces, te lo saltas."
+destinos = [
+  {codice = "Inteligencia Artificial en Julia", concepto = "complejos.boids", texto = "Bandadas de pájaros", en = "Flocks of birds"},
+  {codice = "Inteligencia Artificial en Julia", concepto = "probabilidad.regla_bayes", texto = "La regla de Bayes", en = "Bayes’ rule"},
+  {codice = "Inteligencia Artificial en Julia", concepto = "optimizacion.algoritmo_genetico", texto = "Un algoritmo genético", en = "A genetic algorithm"},
+]
+[pieza.en]
+pestana = "Follow a path"
+subtitulo = "to the idea you are after"
+texto = "Each codex knows which idea needs which: what you already know, you skip."
+
+[[pieza]]
+id = "caos"
+tipo = "figura"
+activa = false
+figura = "caos"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "Un punto salta al azar hacia un vértice u otro, siempre hasta la mitad del camino. Nadie ha dibujado los triángulos: salen solos."
+codice = "Fractales y Procesos Iterados"
+concepto = "med.juego_del_caos_dibuja_el_atractor"
+enlace = "Por qué salen, en <i>Fractales y Procesos Iterados</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "A point jumps at random towards one corner or another, always half of the way. Nobody drew the triangles: they come out by themselves."
+enlace = "Why they appear, in <i>Fractales y Procesos Iterados</i> (in Spanish)"
+
+[[pieza]]
+id = "hormiga"
+tipo = "codigo"
+activa = false
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Una hormiga con dos reglas: gira, cambia el color de su casilla y avanza. Unos diez mil pasos de desorden y, de pronto, construye un camino."
+codice = "Inteligencia Artificial en Julia"
+concepto = "complejos.hormiga_langton"
+enlace = "Más, en <i>Inteligencia Artificial en Julia</i>"
+grupo_botones = "Pasos"
+botones = [{texto = "200", busca = 'pasos = \d+', pon = "pasos = 200"}, {texto = "5000", busca = 'pasos = \d+', pon = "pasos = 5000"}, {texto = "11000", busca = 'pasos = \d+', pon = "pasos = 11000"}]
+fuente = '''
+const pasos = 11000
+const suelo = Array.from({length: 90},
+  () => Array(145).fill(0))
+let x = 80, y = 40, dx = 0, dy = -1
+
+for (let t = 0; t < pasos; t++) {
+  const giro = suelo[y][x] ? -1 : 1
+  const antes = dx
+  dx = -giro * dy
+  dy = giro * antes
+  suelo[y][x] = 1 - suelo[y][x]
+  x = (x + dx + 145) % 145
+  y = (y + dy + 90) % 90
+}
+pinta(suelo)'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "An ant with two rules: turn, flip the colour of its cell and step forward. Some ten thousand steps of disorder and then, suddenly, it builds a road."
+enlace = "More, in <i>Inteligencia Artificial en Julia</i> (in Spanish)"
+grupo_botones = "Steps"
+botones = [{texto = "200", busca = 'steps = \d+', pon = "steps = 200"}, {texto = "5000", busca = 'steps = \d+', pon = "steps = 5000"}, {texto = "11000", busca = 'steps = \d+', pon = "steps = 11000"}]
+fuente = '''
+const steps = 11000
+const floor = Array.from({length: 90},
+  () => Array(145).fill(0))
+let x = 80, y = 40, dx = 0, dy = -1
+
+for (let t = 0; t < steps; t++) {
+  const turn = floor[y][x] ? -1 : 1
+  const before = dx
+  dx = -turn * dy
+  dy = turn * before
+  floor[y][x] = 1 - floor[y][x]
+  x = (x + dx + 145) % 145
+  y = (y + dy + 90) % 90
+}
+paint(floor)'''

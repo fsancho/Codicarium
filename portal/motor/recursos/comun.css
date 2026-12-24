@@ -1,0 +1,66 @@
+/* portal/motor/recursos/comun.css — EL ESTILO COMÚN de las páginas de una biblioteca de códices (plantilla.html): el marco
+   (cabecera, pestañas, pie) y las piezas de las páginas. El de la portada, en portada.css. Una biblioteca puede cambiar lo
+   que quiera, empezando por estas variables, con su estilo.css, que se carga después. */
+:root { --acento:#1d3a5f; --rojo:#8b1e1e; --oro:#b8862b; --tinta:#2b2b2b; --gris:#5d6470; --borde:#dfe1e6; --papel:#f3f3f2; --enlace:#1d5a8e;
+  --titulo:'Playfair Display',Georgia,serif; --uncial:'Uncial Antiqua',Georgia,serif; --margen:clamp(18px,4vw,48px); }
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;font:1.06rem/1.55 Palatino,'Palatino Linotype',Georgia,serif;color:var(--tinta);background:#fff}
+a{color:var(--enlace);text-underline-offset:.15em} button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+h1,h2,h3{font-family:var(--titulo);font-weight:normal;color:var(--acento);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.ancho{max-width:1180px;margin-inline:auto;padding-inline:var(--margen)}
+.saltar{position:absolute;left:-99em}.saltar:focus{left:1em;top:1em;background:#fff;padding:.5em 1em;z-index:20}
+.boton{display:inline-block;background:var(--acento);color:#fff;border:1px solid var(--acento);border-radius:4px;padding:.45em 1.1em;text-decoration:none;cursor:pointer}
+.boton:hover{background:#28507f}.nota{color:var(--gris);font-size:.94rem}
+:root{--suave:#f8f8f7}
+h3{font-size:1.32rem}
+code{font-family:Consolas,Menlo,monospace;font-size:.88em;background:#f0f0ef;padding:0 .25em;border-radius:3px}
+
+/* el marco: la cabecera, entera y baja (en el móvil, su centro), las pestañas y el pie */
+.portada-sitio{background:#f1ead9;text-align:center}
+.portada-sitio img.cabecera{display:block;height:clamp(96px,9.4vw,132px);width:auto;max-width:100%;object-fit:cover;margin:0 auto}
+.portada-sitio .titulo-sitio{font:normal 2.3rem/1.2 var(--uncial);color:var(--acento);margin:0;padding:1.1rem 1rem .9rem}
+.secciones{display:flex;justify-content:center;align-items:stretch;gap:.4rem;background:var(--papel);border-bottom:2px solid var(--acento)}
+.secciones a{color:var(--acento);text-decoration:none;padding:.45rem 1.5rem .4rem;text-align:center;line-height:1.2;display:flex;flex-direction:column;justify-content:center}
+.secciones b{font:normal 1.12rem/1.25 var(--uncial)}
+.secciones span{font-size:.82rem;color:var(--gris)}
+.secciones a:hover{background:#e6e6e4}
+.secciones a[aria-current]{background:var(--acento);color:#fff}.secciones a[aria-current] span{color:#d5deea}
+.secciones a.idioma{font-size:.95rem;color:var(--enlace);text-decoration:underline;padding-inline:1rem}
+footer{text-align:center;font-size:.92rem;color:var(--gris);background:var(--papel);padding:1.4rem var(--margen) 2rem;border-top:1px solid var(--borde)}
+
+/* las páginas: Index rerum, De codicibus, Scriptorium y las propias de cada biblioteca */
+main.ancho{padding-block:clamp(1.8rem,5vw,3.2rem) 4rem}
+main.ancho h1{font-size:clamp(1.95rem,8.2vw,2.75rem)}
+main.ancho h2{margin:3rem 0 .7rem;scroll-margin-top:1rem}
+main.ancho h3{margin:1.8rem 0 .4rem}
+main.ancho p,main.ancho li{max-width:44rem}
+.intro{font-size:1.13rem;margin:.9rem 0 1.4rem}
+.indice-pagina{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin:1.2rem 0 2rem;max-width:none!important}
+.buscador{margin:1.2rem 0 .8rem}
+.buscador input,#buscar{width:100%;max-width:34rem;padding:.75em 1em;font-size:1.12rem;border:1.5px solid var(--acento);border-radius:4px;background:#fff}
+input[type=search]::placeholder{color:#6b7280}
+.lazo{background:none;border:0;padding:0;color:var(--enlace);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer;text-align:left}
+.lazo:hover{color:var(--rojo)}
+.punto{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--c);margin-right:.45em}
+/* los pasos, en orden: como el camino de la portada */
+.pasos{list-style:none;counter-reset:paso;margin:1.2rem 0;padding:0}
+.pasos li{position:relative;padding:0 0 1.3rem 3rem}
+.pasos li::before{counter-increment:paso;content:counter(paso);position:absolute;left:0;top:-.1rem;width:2rem;height:2rem;line-height:1.9rem;text-align:center;border:1.5px solid var(--acento);border-radius:50%;color:var(--acento);background:#fff;z-index:1}
+.pasos li:not(:last-child)::after{content:'';position:absolute;left:1rem;top:1.9rem;bottom:.1rem;width:1px;background:#a9b4c4}
+/* las partes de algo: en columnas, sin cajas */
+.partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.4rem 2.6rem;margin:1.4rem 0}
+.parte{border-top:1px solid #cfd3da;padding-top:.7rem}
+.parte b{color:var(--acento);font-weight:normal;font-size:1.1rem}.parte p{margin:.25rem 0 0;font-size:1rem}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.4rem 3rem;align-items:center;margin:1.6rem 0}
+figure{margin:0}figcaption{font-size:.95rem;color:var(--gris);margin-top:.5rem}
+figure.captura{margin:1rem 0}figure.captura img{width:100%;height:auto;border:1px solid var(--borde);border-radius:4px;box-shadow:3px 5px 16px rgba(50,40,15,.13)}
+details.mas{margin:1.4rem 0;border-block:1px solid var(--borde)}
+details.mas>summary{cursor:pointer;color:var(--acento);font-size:1.08rem;padding:.6rem 0}
+@media (max-width:760px){
+  .portada-sitio img.cabecera{width:100%}
+  .secciones{gap:0;flex-wrap:wrap}.secciones a{padding:.6rem .2rem;flex:1 1 auto}.secciones b{font-size:.74rem}.secciones span{display:none}
+  .secciones a.idioma{padding-inline:.3rem;font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

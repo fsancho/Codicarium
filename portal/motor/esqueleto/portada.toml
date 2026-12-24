@@ -1,0 +1,32 @@
+# portada.toml — LOS TEXTOS Y LOS GRUPOS DE LA PORTADA (la pestaña Bibliotheca). Todo es opcional: lo que falte lo pone el
+# motor. Quita el # de lo que quieras cambiar. Los códices se nombran por su título; los conceptos, por su identificador en
+# el mapa de su códice. Al generar la web se avisa de lo que no exista. En otro idioma, la misma tabla con su código (.en).
+
+[portada]
+# pregunta = "¿Qué quieres entender?"
+# lema = "Un códice es un libro abierto que responde cuando lo tocas…"
+# codices = "Elige uno para ver qué hay dentro."
+
+# las ideas de ejemplo, debajo del buscador (sin ninguna, las elige el motor entre las más usadas)
+# [[ejemplo]]
+# texto = "Paradoja de Simpson"
+# codice = "El título del códice"
+# concepto = "capitulo.concepto"
+
+# el estante, por grupos (sin ninguno, por áreas si hay más de cuatro códices)
+# [[grupo]]
+# titulo = "¿Cómo aprende una máquina?"
+# codices = ["El título de un códice", "El de otro"]
+
+# de cada códice, su nombre corto y una frase para quien no lo conoce (sin ella, su descripción)
+# [[codice]]
+# titulo = "El título del códice"
+# corto = "Corto"
+# frase = "De qué va, en una frase."
+
+# la franja del final (sin esta tabla, no sale); codices, los que van aquí y no en el estante
+# [tuyo]
+# titulo = "Haz el tuyo"
+# texto = "Cómo se hace un códice."
+# boton = "Empezar"
+# enlace = "acerca.html"

@@ -1,10 +1,12 @@
 # paginas.toml — LAS PESTAÑAS DE ESTA BIBLIOTECA, en el orden en que salen. Cada una:
 #   fichero  = su contenido: paginas/<fichero> de esta carpeta (HTML; se edita a mano) o, si no está, el del motor
-#              (bibliotheca.html, el catálogo de los códices, e index-rerum.html, el índice de sus conceptos)
+#              (bibliotheca.html, la portada, e index-rerum.html, el índice de sus conceptos)
 #   salida   = la página que se publica (la primera, index.html: la portada)
 #   pestana  = el nombre en la barra de pestañas
+#   que      = qué es, en pocas palabras (sale debajo del nombre)
 #   titulo   = el título en la pestaña del navegador
-#   en       = {pestana = "…", titulo = "…"}: los mismos en otro idioma de la biblioteca (biblioteca.toml, idiomas); sin
+#   antes    = (opcional) direcciones que tuvo antes, ["vieja.html"]: se deja en ellas una página que lleva a la nueva
+#   en       = {pestana = "…", que = "…", titulo = "…"}: los mismos en otro idioma de la biblioteca (biblioteca.toml, idiomas); sin
 #              ellos, los de arriba pasados por el catálogo del motor (portal/motor/idiomas/<código>.toml)
 # Una pestaña propia: su HTML en paginas/ (sin <html> ni <head>: solo el contenido, que va dentro del marco común; puede
 # usar los huecos {{biblioteca}}, {{sistema}}, {{n_libros}}…), y su bloque aquí. La de ejemplo, paginas/acerca.html.
@@ -13,16 +15,19 @@
 fichero = "bibliotheca.html"
 salida = "index.html"
 pestana = "Bibliotheca"
+que = "los códices"
 titulo = "Bibliotheca: los códices"
 
 [[pagina]]
 fichero = "index-rerum.html"
 salida = "index-rerum.html"
 pestana = "Index rerum"
+que = "todos los conceptos"
 titulo = "Index rerum: los conceptos de los códices"
 
 [[pagina]]
 fichero = "acerca.html"
 salida = "acerca.html"
 pestana = "Acerca de"
+que = "esta biblioteca"
 titulo = "Acerca de esta biblioteca"

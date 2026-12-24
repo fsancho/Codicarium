@@ -1,7 +1,7 @@
-<!-- portal/paginas/codicarium.en.html — English version of codicarium.html (keep both in step): the CODICARIUM tab, for
+<!-- portal/paginas/scriptorium.en.html — English version of scriptorium.html (keep both in step): the SCRIPTORIUM tab, for
      authors. The steps, what you need, the workshop inside, how to publish and the technical documentation. -->
-<h2>Codicarium: the workshop of codices</h2>
-<p class="intro">{{sistema}} is the workshop where a codex is written and kept consistent as it grows. You don't need to
+<h1>Scriptorium</h1>
+<p class="intro">The Scriptorium is the workshop of {{sistema}}: where a codex is written and kept consistent as it grows. You don't need to
 know how to program or use the terminal: you write in the browser, on your own computer, and publish with a button. And if
 you do program, everything is open: plain text, Julia and git.</p>
 
@@ -9,7 +9,7 @@ you do program, everything is open: plain text, Julia and git.</p>
 <a href="#escribir">Writing</a> <a href="#codigo">Runnable code</a> <a href="#publicar">Publishing</a> <a href="#bibliotheca">Joining the Bibliotheca</a>
 <a href="#tecnico">Under the hood</a> <a href="#documentacion">Documentation</a></p>
 
-<h3 id="pasos">The steps</h3>
+<h2 id="pasos">The steps</h2>
 <ol class="pasos">
   <li><b>Install the application</b> (<a href="{{repositorio}}/archive/refs/heads/main.zip">download it as a zip</a> and unzip it wherever you like) and open the Scriptorium: double-click <code>scriptorium.bat</code> on Windows; on Mac and Linux, <code>scriptorium.sh</code> (from the terminal, <code>sh scriptorium.sh</code>). If Julia or git are missing, it offers to install them. On Windows, a button creates its icon, and from then on it opens like any other program, in its own window. You don't need to know git: the first time, the application sets itself up, and when there is a new version, the Scriptorium says so and updates itself with a button.</li>
   <li><b>Create your codex</b> with a form (title and author). You can start from the example codex, which comes with an appendix, the <i>Showcase</i>, with an example of each thing a chapter can contain.</li>
@@ -17,7 +17,7 @@ you do program, everything is open: plain text, Julia and git.</p>
   <li><b>Publish it</b> on GitHub Pages (free) or on your own server, and ask for it to join the <a href="index.html">Bibliotheca</a>: its card updates itself every time you publish.</li>
 </ol>
 
-<h3 id="necesitas">What you need</h3>
+<h2 id="necesitas">What you need</h2>
 <div class="partes">
   <div class="parte"><b>A computer</b><p>Windows, macOS or Linux, and a browser. Everything runs on your computer: the codex is yours, in your folders.</p></div>
   <div class="parte"><b>Julia and git</b><p>The language of the codex's code and the history of its versions. The Scriptorium installs them if they are missing (on Windows, with one click).</p></div>
@@ -25,7 +25,7 @@ you do program, everything is open: plain text, Julia and git.</p>
   <div class="parte"><b>A language model</b> <span class="nota">(optional)</span><p>Whichever you choose, local or from a service. It proposes concepts, summaries, questions and the assistant's answers; nothing it proposes is published without your review.</p></div>
 </div>
 
-<h3 id="panel">The panel of a codex</h3>
+<h2 id="panel">The panel of a codex</h2>
 <p>Each codex has its panel, which is opened from the Scriptorium. It makes sure that everything derived from the text (the
 results of the code blocks, the concept map, the home page, the credits, the assistant's index…) stays up to date, and
 rebuilds it in order with a button.</p>
@@ -38,7 +38,7 @@ rebuilds it in order with a button.</p>
   <div class="parte"><b>Settings</b><p>Title, author, licences, appearance, where it is published, its card in the Bibliotheca.</p></div>
 </div>
 
-<h3 id="escribir">Writing</h3>
+<h2 id="escribir">Writing</h2>
 <p>Chapters are written in <a href="https://casual-effects.com/markdeep/">markdeep</a>: text with simple marks (like
 Markdown) that the browser turns into the page. The panel's editor has two modes: <b>text and preview</b>, for writing new
 chapters with the page alongside, and <b>on the page</b>, for touching up with a double click on what the reader sees. A
@@ -46,7 +46,7 @@ toolbar inserts sections, numbered blocks (definitions, theorems, examples, exer
 citations, images and runnable code blocks. References are checked against Crossref, arXiv and OpenLibrary; images are
 recorded with their authorship and their licence.</p>
 
-<h3 id="codigo">Runnable code</h3>
+<h2 id="codigo">Runnable code</h2>
 <p>A code block with the word <code>live</code> after its language runs in the page: the reader changes it, runs it
 again and sees its output, its value and its figures. Today, in Julia, Python or JavaScript.</p>
 <div class="partes">
@@ -54,10 +54,10 @@ again and sees its output, its value and its figures. Today, in Julia, Python or
   <div class="parte"><b>Where it runs</b><p>Julia, on a server the reader starts on their computer; on the website, each block shows the result the panel saves. Python (with Pyodide) and JavaScript, in the reader's browser: nothing to install, on the published website too.</p></div>
   <div class="parte"><b>Your libraries</b><p>Each language has its folder of the codex's libraries, which blocks load without a path: <code>include("x.jl")</code>, <code>import x</code>, <code>load("x.js")</code>. In Python, packages load themselves when imported.</p></div>
   <div class="parte"><b>Several languages in a codex</b><p>A main one and the others, in the settings, each with its own session. In synced tabs, the same example in two languages: the reader picks theirs once. And they pass data: with <code>share</code>, Julia computes and JavaScript draws it in 3D, on the published website too; and the other way round, with <code>julia(…)</code> and a few sliders, JavaScript attends to the reader and Julia recomputes (from Python as well).</p></div>
-  <div class="parte"><b>What doesn't fit in the browser</b><p>Python packages with compiled code and no browser version (PyTorch, TensorFlow, numba…) don't work with Pyodide: those blocks stay, for now, as code to read.</p></div>
+  <div class="parte"><b>What doesn't fit in the browser</b><p>Python packages with compiled code and no browser version (PyTorch, TensorFlow, numba…) don't work with Pyodide: those blocks are run by the server of the codex on the reader's computer and, on the web, show their saved result.</p></div>
 </div>
 
-<h3 id="publicar">Publishing</h3>
+<h2 id="publicar">Publishing</h2>
 <div class="dos">
   <div><b>On GitHub Pages</b><p>Free, and with a button from the panel. If the codex's repository is private, its website is published in another repository, public and just for it: the sources stay private.</p></div>
   <div><b>On your own server</b><p>The panel prepares a folder (and a zip) with the website, ready to upload. Only what is meant for the reader: never your keys or your working notes.</p></div>
@@ -66,13 +66,13 @@ again and sees its output, its value and its figures. Today, in Julia, Python or
 codex's libraries, the examples and the server that runs the blocks of the pages). And, for a classroom without internet,
 the whole codex on a USB stick.</p>
 
-<h3 id="bibliotheca">Joining the Bibliotheca</h3>
+<h2 id="bibliotheca">Joining the Bibliotheca</h2>
 <p>No accounts, no uploads: the Bibliotheca reads the <b>card</b> each codex publishes with its website (title, author,
 description, areas, cover, figures, courses) and reads it again every day. To join, you ask once with a
 <a href="{{repositorio}}/issues/new?template=anadir-libro.yml">request</a> (the panel's «Publish» page fills it in for
 you). What is shown in the Bibliotheca is chosen in the codex's settings, «Portal card».</p>
 
-<h3 id="tecnico">Under the hood</h3>
+<h2 id="tecnico">Under the hood</h2>
 <div class="partes">
   <div class="parte"><b>System and content, kept apart</b><p>The workshop (the pages' style and scripts, server, panel and tools) lives in its own repository and is installed in each codex; the codex has only what is its own. A tool updates a codex's workshop without touching what its author has changed.</p></div>
   <div class="parte"><b>Plain text and git</b><p>Chapters in markdeep, records in JSON, settings in TOML: all readable and with history. «Save version» is a commit; «History», going back to any of them.</p></div>
@@ -82,7 +82,7 @@ you). What is shown in the Bibliotheca is chosen in the codex's settings, «Port
   <div class="parte"><b>Open</b><p>Code under the MIT licence; the texts, under the licence each author chooses. No servers of its own, no accounts: each codex is a static website.</p></div>
 </div>
 
-<h3 id="documentacion">Documentation</h3>
+<h2 id="documentacion">Documentation</h2>
 <ul>
   <li><a href="tutorial/"><b>The tutorial</b>: «How a codex is made»</a>, a codex that explains itself: for those who read it, for those who write their own and for those who set up a library.</li>
   <li lang="es"><a href="{{raiz}}tutorial/"><b>El tutorial en español</b>: «Cómo se hace un códice»</a>, the original in Spanish.</li>

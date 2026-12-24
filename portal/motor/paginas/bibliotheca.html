@@ -1,51 +1,52 @@
-<!-- portal/motor/paginas/bibliotheca.html — la pestaña BIBLIOTHECA (la portada): el catálogo de códices. {{descripcion}}
-     es la de biblioteca.toml. {{filtros}} son los
-     botones de las áreas (y de los idiomas, si hay códices en varios) y {{catalogo}}, las tarjetas de los códices (las hace generar.jl a partir de sus fichas). -->
-<h2>Bibliotheca</h2>
-<p class="intro">{{descripcion}}</p>
+<!-- portal/motor/paginas/bibliotheca.html — la pestaña BIBLIOTHECA (la PORTADA), para quien llega sin conocer los códices.
+     Tres capas: una pregunta con su buscador y todos los conceptos a la vista; «Pruébalo», unas piezas que se tocan
+     (pruebalo.toml); y los códices, que se abren para ver lo que tienen dentro. Lo propio de cada biblioteca, en su
+     portada.toml; los huecos los rellena portada.jl; lo que se mueve, recursos/portada.js y portada.css. -->
+<link rel="stylesheet" href="{{raiz}}portada.css?v={{version}}">
+<noscript><style>.entrada{min-height:0}.busca,.leyenda{display:none}</style></noscript>
+<section class="entrada" id="entrada" aria-labelledby="t-entrada">
+  <canvas id="campo" aria-hidden="true"></canvas>
+  <div class="entrada-texto">
+    <h1 id="t-entrada">{{pregunta}}</h1>
+    <p class="lema">{{lema}}</p>
+    <div class="busca">
+      <input id="buscar" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="resultados" aria-autocomplete="list"
+             placeholder="{{t:Un concepto, un tema, un códice…}}" aria-label="{{t:Busca un concepto, un capítulo o un códice}}">
+      <ul id="resultados" role="listbox" aria-label="{{t:Resultados}}" hidden></ul>
+    </div>
+    <div id="sugerencias" class="sugerencias" hidden><span>{{t:Por ejemplo:}}</span></div>
+    <article id="ficha" class="ficha" aria-live="polite" hidden></article>
+  </div>
+  <p class="leyenda"><span id="leyenda"></span> <button id="pausa" type="button" hidden>{{t:Parar el movimiento}}</button></p>
+</section>
 
-<div class="buscador">
-  <input type="search" id="buscar" placeholder="{{t:Buscar por título, autor, tema, curso…}}" aria-label="{{t:Buscar códices}}">
-  {{filtros}}
-</div>
+<section class="mesa" id="pruebalo" aria-labelledby="t-mesa" hidden>
+  <div class="ancho">
+    <h2 id="t-mesa">{{t:Pruébalo antes de abrir ninguno}}</h2>
+    <div class="mesa-rejilla">
+      <div class="modos" role="tablist" aria-label="{{t:Qué se puede hacer en un códice}}"></div>
+      <div class="tablero"></div>
+    </div>
+    <p class="otras"><button type="button" class="lazo" id="otras" hidden>{{t:Probar otras cosas}}</button></p>
+    <details class="ademas">
+      <summary>{{t:¿Qué más se puede hacer en un códice?}}</summary>
+      <dl>
+        <div><dt>{{t:Comprobar si lo has entendido}}</dt><dd>{{t:Preguntas al final de cada sección, que se corrigen al momento.}}</dd></div>
+        <div><dt>{{t:Preguntarle una duda}}</dt><dd>{{t:Busca en el propio códice y te lleva a donde se explica. Con un modelo de lenguaje, si quieres, redacta la respuesta.}}</dd></div>
+        <div><dt>{{t:Subrayar y tomar notas}}</dt><dd>{{t:Se quedan en tu navegador: nadie más las ve.}}</dd></div>
+        <div><dt>{{t:Seguir un curso}}</dt><dd>{{t:Un recorrido por algunos capítulos, preparado para una asignatura.}}</dd></div>
+      </dl>
+      {{ademas}}
+    </details>
+  </div>
+</section>
 
-{{catalogo}}
+<section class="estantes ancho" id="codices" aria-labelledby="t-codices">
+  <h2 id="t-codices">{{t:Los códices}}</h2>
+  <p class="entradilla">{{entradilla_codices}}</p>
+  {{estante}}
+</section>
 
-<script>
-  // el buscador y los filtros por área y por idioma, juntos: se ven los códices que tienen todas las palabras, el área
-  // elegida y el idioma elegido
-  (function () {
-    const buscar = document.getElementById('buscar'), botones = [...document.querySelectorAll('.filtros button[data-area]')];
-    const idiomas = [...document.querySelectorAll('.filtros button[data-idioma]')];
-    let area = '', idioma = '';
-    function filtrar() {
-      const palabras = buscar.value.toLowerCase().split(/\s+/).filter(Boolean);
-      let vistos = 0;
-      document.querySelectorAll('.libro').forEach(l => {
-        const si = palabras.every(p => l.dataset.buscar.includes(p)) && (!area || l.dataset.areas.includes('|' + area + '|'))
-                   && (!idioma || l.dataset.idioma === idioma);
-        l.hidden = !si; if (si) vistos++;
-      });
-      const ninguno = document.getElementById('ninguno'); if (ninguno) ninguno.hidden = vistos > 0;
-    }
-    function elegirArea(a) {
-      area = a;
-      botones.forEach(o => o.setAttribute('aria-pressed', o.dataset.area === a ? 'true' : 'false'));
-      filtrar();
-    }
-    buscar.addEventListener('input', filtrar);
-    idiomas.forEach(b => b.addEventListener('click', () => {
-      idioma = b.dataset.idioma;
-      idiomas.forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
-      filtrar();
-    }));
-    botones.forEach(b => b.addEventListener('click', () => elegirArea(b.dataset.area)));
-    // las etiquetas de cada tarjeta también filtran: su área, como el botón de arriba; una palabra clave, al buscador
-    document.querySelectorAll('.libro .area-etq').forEach(b => b.addEventListener('click', () => {
-      elegirArea(b.dataset.area); document.querySelector('.buscador').scrollIntoView({behavior: 'smooth'});
-    }));
-    document.querySelectorAll('.libro .palabras button').forEach(b => b.addEventListener('click', () => {
-      buscar.value = b.dataset.palabra; filtrar(); document.querySelector('.buscador').scrollIntoView({behavior: 'smooth'});
-    }));
-  })();
-</script>
+{{tuyo}}
+<script>window.PORTADA = {{datos_portada}};</script>
+<script src="portada.js?v={{version}}"></script>

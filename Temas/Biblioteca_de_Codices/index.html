@@ -19,15 +19,16 @@ Cada día, la biblioteca vuelve a leer las fichas: lo que cambia en un códice a
 
 Su web tiene unas **pestañas**. Dos las tiene toda biblioteca:
 
-- *Bibliotheca*, el catálogo: una tarjeta por códice (su portada, sus datos, «Leer», «Empieza aquí», su mapa de
-  conceptos, sus cursos), con un buscador y un filtro por áreas.
+- *Bibliotheca*, la portada, pensada para quien llega sin conocer los códices: un buscador de ideas, con todas las de los
+  códices a la vista; «Pruébalo», unas piezas que se tocan sin abrir ninguno; y el estante de los códices, donde cada
+  uno se abre para ver sus capítulos, sus cursos y por dónde empezar.
 - *Index rerum*, el índice de los conceptos de todos sus códices: se busca uno y se ve en qué códices se explica, y su
   vecindario en el grafo de todos ellos (lo de antes y lo de después, aunque esté en otro códice).
 
-Y cada biblioteca puede añadir las suyas: la del sistema tiene *Codicarium* (para autores) y *De codicibus* (qué es un
-códice).
+Y cada biblioteca puede añadir las suyas: la del sistema tiene *De codicibus* (qué es un códice) y *Scriptorium* (para
+autores).
 
-![Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas y las fichas de los códices, que se pueden filtrar por tema.](img/portal.png)
+![Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas, el buscador de ideas y «Pruébalo».](img/portal.png)
 
 Una biblioteca se hace en dos partes, como un códice con su sistema:
 
@@ -111,9 +112,11 @@ Lo que hay en su carpeta:
 
 | Fichero | Qué es |
 |---|---|
-| `biblioteca.toml` | Su título, su descripción (la entrada del catálogo), su web, su repositorio y su cabecera |
+| `biblioteca.toml` | Su título, su descripción (la que enseñan los buscadores), su web, su repositorio y su cabecera |
 | `libros.toml` | La lista de sus códices |
 | `paginas.toml` y `paginas/` | Sus pestañas: las del motor (*Bibliotheca*, *Index rerum*) y las propias, en HTML (de ejemplo, «Acerca de») |
+| `portada.toml` | Opcional: los textos y los grupos de la portada |
+| `pruebalo.toml` | Opcional: su colección «Pruébalo» (sin ella, la del motor) |
 | `estilo.css` | Opcional: una hoja de estilo propia, que se carga después de la común |
 | `cabecera/` | Opcional: la imagen de la cabecera (sin ella, el título) |
 | `conceptos_comunes.json` | Sus conceptos comunes |
@@ -132,6 +135,17 @@ Una biblioteca que ya existe (la de otro ordenador, un clon de su repositorio) s
     pie) lo pone el motor. Puede usar unos huecos que el motor rellena: `{{biblioteca}}`, `{{sistema}}`,
     `{{n_libros}}`, `{{repositorio_biblioteca}}`… (la lista, en la cabecera de `portal/motor/plantilla.html`). Si una
     pestaña de las del motor no le basta, la biblioteca pone la suya con el mismo nombre en `paginas/` y manda la suya.
+
+### La portada, a tu gusto
+
+La portada sale sola con los códices que haya. Lo que quieras decir de otra manera va en `portada.toml`: la pregunta del
+principio, las ideas de ejemplo del buscador, los grupos del estante y, de cada códice, un nombre corto y una frase para
+quien no lo conoce.
+
+«Pruébalo» saca en cada visita unas pocas piezas al azar de una **colección**: figuras que se mueven, código que se cambia
+y caminos hasta una idea. En el Scriptorium, página «Portal y referencias», cada biblioteca tiene su lista: se marca qué
+piezas pueden salir, se ve cada una y se añaden o quitan las ideas a las que llevan los caminos. Una pieza nueva se escribe
+en `pruebalo.toml`, con las que ya hay como ejemplo.
 
 ## Referencias
 

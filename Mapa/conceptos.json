@@ -8024,7 +8024,7 @@
    "nombre": "Portal de la biblioteca",
    "tipo": "herramienta",
    "unidad": "biblioteca_de_codices",
-   "descripcion": "La web estática de una biblioteca de códices, hecha a partir de las fichas que publica cada códice, sin guardar nada de nadie: el catálogo (Bibliotheca), el índice de conceptos (Index rerum) y sus pestañas propias. La del sistema es codicarium.eu; cualquiera puede montar otra.",
+   "descripcion": "La web estática de una biblioteca de códices, hecha a partir de las fichas que publica cada códice, sin guardar nada de nadie: la portada (Bibliotheca), el índice de conceptos (Index rerum) y sus pestañas propias. La del sistema es codicarium.eu; cualquiera puede montar otra.",
    "alias": [
     "codicarium.eu",
     "portal"
@@ -8134,6 +8134,12 @@
      "seccion": "Montar otra biblioteca",
      "ancla": "montar_otra_biblioteca",
      "rol": "usa"
+    },
+    {
+     "unidad": "biblioteca_de_codices",
+     "seccion": "La portada, a tu gusto",
+     "ancla": "montar_otra_biblioteca/la_portada_tu_gusto",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -8172,6 +8178,35 @@
      "id": "publicar.biblioteca_de_codices",
      "fuerza": "necesario",
      "por_que": "Es entrar en una biblioteca, varias veces."
+    }
+   ]
+  },
+  {
+   "id": "biblioteca_de_codices.coleccion_pruebalo",
+   "nombre": "Colección «Pruébalo»",
+   "tipo": "herramienta",
+   "unidad": "biblioteca_de_codices",
+   "descripcion": "Las piezas que la portada de una biblioteca enseña para tocarlas sin abrir ningún códice (figuras que se mueven, código que se cambia, caminos hasta una idea): cada visita saca unas pocas al azar entre las activas, que el bibliotecario elige en el Scriptorium.",
+   "alias": [
+    "pruebalo.toml"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "biblioteca_de_codices",
+    "seccion": "La portada, a tu gusto",
+    "ancla": "montar_otra_biblioteca/la_portada_tu_gusto"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "biblioteca_de_codices.portal_de_la_biblioteca",
+     "por_que": "Es una parte de la portada de ese portal."
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "biblioteca_de_codices.bibliotecario",
+     "por_que": "Es quien decide qué piezas pueden salir."
     }
    ]
   },

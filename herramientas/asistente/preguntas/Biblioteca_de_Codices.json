@@ -3,7 +3,7 @@
  "secciones": {
   "qu%C3%A9_es_una_biblioteca": {
    "fecha": "2026-12-18 23:17",
-   "huella": "20c54f89c94e",
+   "huella": "600237993d12",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -190,7 +190,7 @@
   },
   "montar_otra_biblioteca": {
    "fecha": "2026-12-18 23:17",
-   "huella": "72c2340de5e7",
+   "huella": "c67ddddc775d",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -233,7 +233,7 @@
       "La carpeta ya tiene todo lo que necesita; crearla de nuevo no configura GitHub Pages.",
       "",
       "La web la publica la acción de la biblioteca, no una rama hecha a mano.",
-      "La lista de códices dice qué sale en el catálogo, pero no es lo que permite publicar."
+      "La lista de códices dice cuáles salen en la web, pero no es lo que permite publicar."
      ],
      "explicacion": "Para publicarla, una vez: subir la carpeta a su repositorio público y, en GitHub, *Settings → Pages*, elegir como origen «GitHub Actions». Desde entonces, su acción hace la web con el motor y la publica.",
      "id": "3ae60b2431",

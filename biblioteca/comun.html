@@ -27,6 +27,10 @@
   ul.codices li { margin: .15em 0; }
   .biblioteca { border: 1px solid var(--borde); border-radius: 5px; padding: .5em .9em; margin: .6em 0; }
   .biblioteca h3 { margin: .1em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
+  .pruebalo { margin: .5em 0; font-size: .92em; } .pruebalo summary { cursor: pointer; color: var(--acento); }
+  .pruebalo .pieza { border-top: 1px solid var(--borde); padding: .45em 0; } .pruebalo .destinos { margin: .3em 0 .2em 1.6em; padding: 0; list-style: none; }
+  .pruebalo .destinos button { padding: 0 .5em; } .pruebalo form { display: flex; flex-wrap: wrap; gap: .4em; margin: .3em 0 0 1.6em; }
+  .pruebalo form input { font: inherit; padding: .25em .5em; border: 1px solid #ccd; border-radius: 4px; flex: 1 1 14em; }
   .formulario { display: grid; gap: .4em; max-width: 40em; margin: .5em 0; font-size: .92em; }
   .formulario[hidden] { display: none; }
   .formulario label { display: grid; gap: .15em; }
@@ -107,7 +111,46 @@ const api = (ruta, cuerpo) => fetch(ruta, {method: cuerpo ? 'POST' : 'GET',
   .then(r => r.json()).then(d => { if (d.error) throw new Error(d.error); return d; });
 const fallo = e => $('error').innerHTML = `<div class="aviso error">${esc(e.message)}</div>`;
 
+// «PRUÉBALO»: la colección de lo que se toca en la portada (pruebalo.toml, portal/motor/pruebalo.jl): qué piezas pueden
+// salir y, en los caminos, hasta qué ideas llevan.
+const ABIERTAS = new Set(), IDEAS = {};
+const TIPOS = {figura: t('figura'), codigo: t('código'), camino: t('camino')};
+function pruebalo(p) {
+  const c = p.pruebalo; if (!c) return '';
+  if (c.error) return `<p class="aviso error">pruebalo.toml: ${esc(c.error)}</p>`;
+  const n = c.piezas.filter(x => x.activa).length;
+  return `<details class="pruebalo" ${ABIERTAS.has(p.id) ? 'open' : ''}><summary>${t('«Pruébalo», en su portada: {n} de {total} piezas activas', {n, total: c.piezas.length})}</summary>
+    <p class="nota">${t('Cada visita saca {cuantas} al azar entre las activas, una de cada tipo si puede ser. Los cambios se guardan en su pruebalo.toml y se ven al generarla otra vez; para que lleguen a la web, guárdalos en su repositorio y publícala.', {cuantas: c.cuantas})}</p>
+    ${c.piezas.map(x => `<div class="pieza" data-pieza="${esc(x.id)}"><label><input type="checkbox" data-activa ${x.activa ? 'checked' : ''}> <b>${esc(x.id)}</b></label>
+      <span class="gris">${esc(TIPOS[x.tipo] || x.tipo)} ·</span> ${x.texto.replace(/<[^>]*>/g, '')} ${p.generado ? `<a href="/portal/${esc(p.id)}/?prueba=${encodeURIComponent(x.id)}#pruebalo" target="_blank">${t('Verla')}</a>` : ''}
+      ${x.tipo !== 'camino' ? '' : `${x.destinos.length ? `<ul class="destinos">${x.destinos.map((d, k) => `<li>${esc(d.texto)} <span class="gris">(${esc(d.codice)})</span> <button class="sec" data-quitar="${k}" title="${esc(t('Quitar este destino'))}">×</button></li>`).join('')}</ul>`
+          : `<p class="nota">${t('Sin destinos propios: los elige el motor entre las ideas más usadas.')}</p>`}
+        <form><input list="ideas-${esc(p.id)}" data-idea required placeholder="${esc(t('Una idea de los códices…'))}"><input data-texto placeholder="${esc(t('El texto de su botón (si no, su nombre)'))}"><button class="sec">${t('Añadir destino')}</button></form>`}</div>`).join('')}
+    <datalist id="ideas-${esc(p.id)}"></datalist></details>`;
+}
+function prepararPruebalo() {
+  document.querySelectorAll('details.pruebalo').forEach(z => {
+    const id = z.closest('.biblioteca').dataset.id, pedir = d => api('/api/comun', {accion: 'pruebalo', biblioteca: id, ...d});
+    const llenar = () => { if (!z.open || !z.querySelector('form') || IDEAS[id]) return poner(); pedir({que: 'ideas'}).then(r => { IDEAS[id] = r.ideas.map(([codice, concepto, nombre]) => ({codice, concepto, nombre, dice: `${nombre} — ${codice}`})); poner(); }).catch(fallo); };
+    const poner = () => { if (IDEAS[id]) z.querySelector('datalist').innerHTML = IDEAS[id].map(i => `<option value="${esc(i.dice)}">`).join(''); };
+    const cambiar = d => pedir(d).then(cargar).catch(e => cargar().then(() => fallo(e)));
+    z.ontoggle = () => { z.open ? ABIERTAS.add(id) : ABIERTAS.delete(id); llenar(); };
+    if (z.open) llenar();
+    z.querySelectorAll('.pieza').forEach(x => {
+      const pieza = x.dataset.pieza;
+      x.querySelector('[data-activa]').onchange = e => cambiar({que: 'activar', pieza, si: e.target.checked});
+      const de = BIBLIOTECAS.find(b => b.id === id).pruebalo.piezas.find(q => q.id === pieza).destinos;
+      x.querySelectorAll('[data-quitar]').forEach(b => b.onclick = () => { const d = de[+b.dataset.quitar]; cambiar({que: 'quitar', pieza, codice: d.codice, concepto: d.concepto}); });
+      const f = x.querySelector('form');
+      if (f) f.onsubmit = e => { e.preventDefault(); const i = (IDEAS[id] || []).find(q => q.dice === f.querySelector('[data-idea]').value);
+        if (!i) return fallo(new Error(t('Elige la idea en la lista que sale al escribir.')));
+        cambiar({que: 'anadir', pieza, codice: i.codice, concepto: i.concepto, texto: f.querySelector('[data-texto]').value.trim() || i.nombre}); };
+    });
+  });
+}
+let BIBLIOTECAS = [];
 function pintarBibliotecas(bs) {
+  BIBLIOTECAS = bs;
   $('bibliotecas').innerHTML = bs.map(p => {
     const dentro = p.codices.filter(c => c.en_portal).length, ajenas = p.fichas.length - dentro;
     return `<div class="biblioteca" data-id="${esc(p.id)}"><h3>${esc(p.titulo)}${p.del_sistema ? ' <span class="nota">' + t('(la del sistema)') + '</span>' : ''}</h3>
@@ -123,8 +166,9 @@ function pintarBibliotecas(bs) {
       <button class="sec" data-accion="publicar_portal" ${p.gh && p.repositorio ? '' : 'disabled'}
         title="${esc(!p.gh ? t('Falta el programa gh de GitHub: publícala desde GitHub (Actions → Run workflow)') : !p.repositorio ? t('Sin repositorio en su biblioteca.toml') : t('Lanza su acción de GitHub (gh workflow run)'))}">${t('Publicarla ahora')}</button>
       ${p.del_sistema ? '' : `<button class="sec" data-accion="quitar_biblioteca" title="${esc(t('Deja de verla aquí; su carpeta no se toca'))}">${t('Quitar de la lista')}</button>`}
-    </div></div>`;
+    </div>${pruebalo(p)}</div>`;
   }).join('');
+  prepararPruebalo();
   document.querySelectorAll('.biblioteca button[data-accion]').forEach(b => b.onclick = () => {
     const id = b.closest('.biblioteca').dataset.id, titulo = b.closest('.biblioteca').querySelector('h3').firstChild.textContent;
     const a = b.dataset.accion;
@@ -161,7 +205,7 @@ function trabajo(tr) {
     .forEach(b => { if (tr.activa) b.disabled = true; });
   $('parar').hidden = !tr.activa;
   clearTimeout(reloj);
-  if (tr.activa) { estabaActivo = true; reloj = setTimeout(() => api('/api/todos/trabajo').then(trabajo), 1500); }
+  if (tr.activa) { estabaActivo = true; for (const k in IDEAS) delete IDEAS[k]; reloj = setTimeout(() => api('/api/todos/trabajo').then(trabajo), 1500); }
   else if (estabaActivo) { estabaActivo = false; cargar(); }
 }
 function cargar() {

@@ -416,7 +416,7 @@ no entran en todos los cursos. Decidido con el autor:
       si la encuentra, corrige el `curso.json` y avisa; si no, avisa, y la página «Cursos» la muestra con «⚠ … ya no
       existe» y un botón «Olvidar». Probado renombrando una sección quitada (corregida) y cambiándola del todo (aviso).
 
-## 5. Bloques ejecutables en otros lenguajes (propuesta, 09-12-2026; sin decidir)
+## 5. Bloques ejecutables en otros lenguajes (propuesta, 09-12-2026; hechos Python y JavaScript)
 
 Que un códice pueda trabajar con librerías y bloques `live` en Python, JavaScript u otros lenguajes, como hoy en Julia.
 Estimación: Python y JS completos, unas 6–8 sesiones de trabajo; lo más rentable para empezar, las fases 1 y 2.
@@ -769,6 +769,13 @@ sin propagar nada.
       ha probado en este ordenador.
 - [x] (18-12-2026) Las pestañas y textos del motor, en el idioma de la biblioteca, o en varios (`idiomas` de
       `biblioteca.toml`; catálogos en `portal/motor/idiomas/`). Fase 4 de los idiomas (§8; `diseno/PLAN_IDIOMAS.md` §10).
+- [x] (24-12-2026, lo pidió el autor) La PORTADA nueva, para quien llega sin conocer los códices, en tres capas: «¿Qué
+      quieres entender?» (un buscador sobre el campo de todos los conceptos), «Pruébalo» y el estante de los códices, por
+      preguntas. En el motor (`portada.jl`, `recursos/`), así que vale para cualquier biblioteca; lo propio, en `portada.toml`.
+      «Pruébalo» es una COLECCIÓN (`pruebalo.toml`, `pruebalo.jl`): cada visita saca unas piezas al azar de las activas (de
+      momento, las tres del principio; hay dos más, paradas) y se cambia en el Scriptorium, «Portal y referencias». La
+      cabecera, más baja y entera; las demás pestañas, con el mismo estilo; y la de autores pasa a llamarse SCRIPTORIUM (el
+      sistema es el conjunto; `codicarium.html` lleva a ella).
 - [x] (15-12-2026) Rehecha la captura `scriptorium_portal` del capítulo, con las bibliotecas.
 
 ## 10. Herramientas nuevas para lectores y profesores (propuesta del 15-12-2026; le gustan al autor; empezadas el 15-12-2026)

@@ -1,0 +1,74 @@
+# portal/motor/pruebalo.toml — LA COLECCIÓN «PRUÉBALO» POR DEFECTO, para las bibliotecas que no tienen la suya (su
+# pruebalo.toml; el Scriptorium la crea a partir de esta al cambiar algo). Qué lleva cada pieza: portal/motor/pruebalo.jl.
+
+# cuántas se enseñan cada vez
+cuantas = 3
+
+[[pieza]]
+id = "julia"
+tipo = "figura"
+activa = true
+figura = "julia"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "Con el punto dentro de la mancha azul, la figura es de una pieza; fuera, se rompe en polvo."
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "With the point inside the blue shape, the figure is all in one piece; outside, it crumbles into dust."
+
+[[pieza]]
+id = "regla30"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Cada fila sale de la anterior con una sola regla. En los códices, el código es de Julia, Python o JavaScript, y también se cambia."
+grupo_botones = "Regla"
+botones = [{texto = "30", busca = 'regla = \d+', pon = "regla = 30"}, {texto = "90", busca = 'regla = \d+', pon = "regla = 90"}, {texto = "110", busca = 'regla = \d+', pon = "regla = 110"}, {texto = "73", busca = 'regla = \d+', pon = "regla = 73"}]
+fuente = '''
+const regla = 30
+let fila = Array(241).fill(0)
+fila[120] = 1
+
+for (let t = 0; t < 150; t++) {
+  pinta(fila)
+  fila = fila.map((yo, i) => {
+    const izq = fila[i-1] || 0
+    const der = fila[i+1] || 0
+    const caso = 4*izq + 2*yo + der
+    return (regla >> caso) & 1
+  })
+}'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "Each row comes from the one before with a single rule. In the codices the code is in Julia, Python or JavaScript, and you can change it too."
+grupo_botones = "Rule"
+botones = [{texto = "30", busca = 'rule = \d+', pon = "rule = 30"}, {texto = "90", busca = 'rule = \d+', pon = "rule = 90"}, {texto = "110", busca = 'rule = \d+', pon = "rule = 110"}, {texto = "73", busca = 'rule = \d+', pon = "rule = 73"}]
+fuente = '''
+const rule = 30
+let row = Array(241).fill(0)
+row[120] = 1
+
+for (let t = 0; t < 150; t++) {
+  paint(row)
+  row = row.map((me, i) => {
+    const left = row[i-1] || 0
+    const right = row[i+1] || 0
+    const pattern = 4*left + 2*me + right
+    return (rule >> pattern) & 1
+  })
+}'''
+
+[[pieza]]
+id = "camino"
+tipo = "camino"
+activa = true
+pestana = "Sigue un camino"
+subtitulo = "hasta la idea que buscas"
+texto = "Cada códice sabe qué idea necesita cuál: lo que ya conoces, te lo saltas."
+[pieza.en]
+pestana = "Follow a path"
+subtitulo = "to the idea you are after"
+texto = "Each codex knows which idea needs which: what you already know, you skip."
