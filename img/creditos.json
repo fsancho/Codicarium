@@ -30,9 +30,9 @@
    "Temas/Biblioteca_de_Codices/index.html"
   ],
   "contexto": [
-   "códice). ![Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas y las fichas de los códices, que se pueden filtrar por tema.](img/portal.png) Una biblioteca se hace en dos partes, como un códice con su sistema:"
+   "autores). ![Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas, el buscador de ideas y «Pruébalo».](img/portal.png) Una biblioteca se hace en dos partes, como un códice con su sistema:"
   ],
-  "alt": "Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas y las fichas de los códices, que se pueden filtrar por tema.",
+  "alt": "Figura [fig-portal]: El portal de la biblioteca del sistema, [codicarium.eu](https://codicarium.eu): sus pestañas, el buscador de ideas y «Pruébalo».",
   "existe": true
  },
  "Temas/Biblioteca_de_Codices/img/scriptorium_portal.png": {
@@ -120,7 +120,7 @@
    "Temas/Crear_un_Codice/index.html"
   ],
   "contexto": [
-   "El **Scriptorium** es la aplicación del autor: una página en tu ordenador con tus códices, desde la que se crean, se abren y se ponen al día. Para tenerlo se descarga el sistema (en un zip, desde el portal de códices) y se abre `scriptorium.bat` (en Windows) o `scriptorium.sh` (en macOS y Linux). La primera vez prepara su entorno de Julia, y tarda unos minutos. ![Figura [fig-scriptorium]: El Scrip"
+   "Puede abrirse como un programa más. Debajo de la lista, el botón **Crear el icono** pone «Scriptorium» en el escritorio y en el menú de inicio (en macOS, en las Aplicaciones de tu carpeta personal; en Linux, en el menú de aplicaciones); abierto con él, sale en su propia ventana (de Chrome, Edge o Brave, sin barra de direcciones) y sin la ventana negra de `scriptorium.bat` (o la terminal de `script"
   ],
   "alt": "Figura [fig-scriptorium]: El Scriptorium, con un códice en la lista (el de Inteligencia Artificial): su título, su descripción, su autor, su carpeta y los enlaces a su web y a sus repositorios; el estado de su sistema; y sus botones. «⋯» despliega los demás: abrir su carpeta, abrirlo en VS Code, leerlo con el código en marcha y quitarlo de la lista. Arriba, las pestañas del Scriptorium.",
   "existe": true
@@ -210,7 +210,7 @@
    "Temas/Cursos_de_un_Codice/index.html"
   ],
   "contexto": [
-   "* **Itinerarios recomendados**: itinerarios del catálogo del mapa que el curso sugiere; la página del curso los enlaza bajo su itinerario. ![Figura [fig-panel-cursos]: La página Cursos del panel, con el curso de ejemplo: sus datos y, debajo, su itinerario en tres grupos. A la derecha, los capítulos que no entran; en «Leer un códice», la etiqueta «sin 1 de 15 secciones».](img/panel_cursos.png) Al g"
+   "Debajo del itinerario, **Ejercicios del curso** cuenta los ejercicios de lo que entra en él, capítulo a capítulo: cuántos hay, cuántos se corrigen solos (y en qué lenguaje), cuántos de estos no tienen solución y cuántos quedan en las secciones quitadas. Se rehace al cambiar el itinerario: así se ve, antes de guardar, qué capítulos se quedan sin ejercicios. ![Figura [fig-panel-cursos]: La página Cu"
   ],
   "alt": "Figura [fig-panel-cursos]: La página Cursos del panel, con el curso de ejemplo: sus datos y, debajo, su itinerario en tres grupos. A la derecha, los capítulos que no entran; en «Leer un códice», la etiqueta «sin 1 de 15 secciones».",
   "existe": true
@@ -318,7 +318,7 @@
    "Temas/Escribir_un_Capitulo/index.html"
   ],
   "contexto": [
-   "Cada capítulo es una carpeta de `Temas/` con su `index.html` (y sus imágenes en `img/`). Se crea en la página «Contenido» del panel, con «＋ Capítulo nuevo», que pone la carpeta, la cabecera y su sitio en el índice. Renombrarlo o retirarlo, también desde ahí (menú «⋯»), nunca a mano: así cambian sus rutas en todo el códice. ![Figura [fig-contenido]: La página Contenido del panel, con las dos primer"
+   "Cada capítulo es una carpeta de `Temas/` con su `index.html` (y sus imágenes en `img/`). Se crea en la página «Contenido» del panel, con «＋ Capítulo nuevo», que pone la carpeta, la cabecera y su sitio en el índice. Renombrarlo o retirarlo, también desde ahí (menú «⋯»), nunca a mano: así cambian sus rutas en todo el códice. Debajo de los capítulos, «Otras páginas del códice» lista las que no son ca"
   ],
   "alt": "Figura [fig-contenido]: La página Contenido del panel, con las dos primeras partes de este códice. Cada fila es un capítulo: su carpeta, su título, su línea de la portada y, a la derecha, sus botones (✎ lo abre en Escribir; «⋯», para renombrarlo o retirarlo).",
   "existe": true
@@ -390,7 +390,7 @@
    "Temas/Leer_un_Codice/index.html"
   ],
   "contexto": [
-   "* bajo un error de un bloque de código, el asistente mostrará **¿Por qué falla?** (en [Ejecutar el código](../Ejecutar_el_Codigo/index.html)). ![Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su nú"
+   "* bajo un error de un bloque de código, el asistente mostrará **¿Por qué falla?** (en [Ejecutar el código](../Ejecutar_el_Codigo/index.html)). ![Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su núme"
   ],
   "alt": "Figura [fig-explicame]: «Explícame esto» sobre la definición de la media de [Librerías y prácticas](../Librerias_y_Practicas/index.html#una_funci%C3%B3n_que_usa_otra), con un modelo de verdad: arriba, el trozo seleccionado; la explicación cita por su número los fragmentos del libro en que se apoya (abajo, en «Fuentes», con su enlace) y pone aparte lo que no sale de él; al final, quién la ha redactado y cuánto ha tardado, y los botones para seguir.",
   "existe": true
@@ -426,7 +426,7 @@
    "Temas/Leer_un_Codice/index.html"
   ],
   "contexto": [
-   "* **Copiar enlace** lo comparte, y **Guardar** lo guarda en «Mis itinerarios» (solo en tu navegador, no afecta al códice original). ![Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.](img/mapa_itinerario."
+   "* **Copiar enlace** lo comparte, y **Guardar** lo guarda en «Mis itinerarios» (solo en tu navegador, no afecta al códice original). ![Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.](img/mapa_itinerario.png)"
   ],
   "alt": "Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.",
   "existe": true

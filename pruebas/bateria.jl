@@ -90,8 +90,9 @@ function prueba_sintaxis(copia)
             malo[] === nothing || push!(mal, rel * ": " * first(replace(string(malo[].args[end]), r"\s+" => " "), 160))
         elseif (endswith(f, ".js") || endswith(f, ".mjs")) && !occursin(r"(^|/)(img|Bibliografia)/|\.salidas\.js$|^md/(ayuda_julia|asistente_indice)\.js$", rel)
             # (los guiones de la portada de una biblioteca llevan sus textos en huecos {{tjs:…}}: se miran con ellos puestos)
-            startswith(rel, "portal/motor/") && write(ruta, replace(read(ruta, String), r"\{\{tjs:.*?\}\}(?!\})"s => "\"\"", r"\{\{\w+\}\}" => "0"))
-            c, s = orden(`node --check $ruta`, copia)
+            mirado = startswith(rel, "portal/motor/") ? joinpath(mktempdir(), f) : ruta
+            mirado == ruta || write(mirado, replace(read(ruta, String), r"\{\{tjs:.*?\}\}(?!\})"s => "\"\"", r"\{\{\w+\}\}" => "0"))
+            c, s = orden(`node --check $mirado`, copia)
             c == 0 || push!(mal, rel * ": " * first(replace(s, r"\s+" => " "), 200))
         end
     end
