@@ -87,7 +87,8 @@ function montar() {
   busca = C.map(c => [llano(c[N]), llano(c[ALIAS])]);
   centros = LIB.map((_, l) => { const m = [0, 0, 0]; let k = 0; C.forEach(c => { if (c[L] === l) { k++; for (let j = 0; j < 3; j++) m[j] += c[X + j]; } }); return m.map(v => v / (k || 1)); });
   $('#leyenda').textContent = fmt({{tjs:Cada punto, una de las {n} ideas que explican los códices; cada línea, una que necesita otra.}}, {n});
-  $('#pausa').hidden = quieto; $('#sugerencias').hidden = !Q.ejemplos.length;
+  $('#pausa').hidden = false; if (parado) $('#pausa').textContent = {{tjs:Mover el grafo}};   // (con las animaciones quitadas en el equipo, empieza quieto)
+  $('#sugerencias').hidden = !Q.ejemplos.length;
   medir(); pintar(); seguir(); if (caja.value) caja.dispatchEvent(new Event('input'));
 }
 function sinCampo() { $('#entrada').classList.add('sin-campo'); }
