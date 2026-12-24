@@ -233,3 +233,72 @@ for (let t = 0; t < steps; t++) {
   x += side == 'R' ? 1 : -1
   state = next
 }'''
+
+[[pieza]]
+id = "fuego"
+tipo = "figura"
+activa = true
+figura = "fuego"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "El fuego empieza en el centro y pasa de un árbol a los de al lado. Con medio terreno poblado se apaga enseguida; pasado el 60 %, de golpe, lo quema casi todo."
+codice = "NetLogo"
+concepto = "conjuntos_de_agentes.propagacion_de_fuego"
+enlace = "Cómo se hace este modelo, en <i>NetLogo</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "The fire starts in the middle and passes from one tree to the ones beside it. With half the land covered it soon dies out; past 60 %, all of a sudden, it burns almost everything."
+enlace = "How this model is made, in <i>NetLogo</i> (in Spanish)"
+
+[[pieza]]
+id = "tabla"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Una tabla de verdad entera, en un dibujo: cada punto es una forma de dar verdadero o falso a 14 variables, y se pinta si cada p, con su q, cumple la fórmula. Prueba a cambiar <code>every</code> (todas) por <code>some</code> (alguna)."
+codice = "Lógica Informática"
+concepto = "lp.tabla_verdad"
+enlace = "Las tablas de verdad, en <i>Lógica Informática</i>"
+grupo_botones = "Fórmula"
+botones = [{texto = "¬(p ∧ q)", busca = '\(p, q\) => .*', pon = "(p, q) => !(p && q)"}, {texto = "p → q", busca = '\(p, q\) => .*', pon = "(p, q) => !p || q"}, {texto = "p ∨ q", busca = '\(p, q\) => .*', pon = "(p, q) => p || q"}, {texto = "p ↔ q", busca = '\(p, q\) => .*', pon = "(p, q) => p === q"}]
+fuente = '''
+const formula = (p, q) => !(p && q)
+
+// los 7 valores que codifica un número
+const valores = n =>
+  [64, 32, 16, 8, 4, 2, 1].map(b => (n & b) > 0)
+
+for (let i = 0; i < 128; i++) {
+  const p = valores(i), fila = []
+  for (let j = 0; j < 128; j++) {
+    const q = valores(j)
+    fila.push(p.every((_, k) =>
+      formula(p[k], q[k])))
+  }
+  pinta(fila)
+}'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "A whole truth table in one drawing: each point is a way of giving true or false to 14 variables, and it is painted if every p, with its q, satisfies the formula. Try changing <code>every</code> to <code>some</code>."
+enlace = "Truth tables, in <i>Lógica Informática</i> (in Spanish)"
+grupo_botones = "Formula"
+botones = [{texto = "¬(p ∧ q)", busca = '\(p, q\) => .*', pon = "(p, q) => !(p && q)"}, {texto = "p → q", busca = '\(p, q\) => .*', pon = "(p, q) => !p || q"}, {texto = "p ∨ q", busca = '\(p, q\) => .*', pon = "(p, q) => p || q"}, {texto = "p ↔ q", busca = '\(p, q\) => .*', pon = "(p, q) => p === q"}]
+fuente = '''
+const formula = (p, q) => !(p && q)
+
+// the 7 values a number stands for
+const values = n =>
+  [64, 32, 16, 8, 4, 2, 1].map(b => (n & b) > 0)
+
+for (let i = 0; i < 128; i++) {
+  const p = values(i), row = []
+  for (let j = 0; j < 128; j++) {
+    const q = values(j)
+    row.push(p.every((_, k) =>
+      formula(p[k], q[k])))
+  }
+  paint(row)
+}'''
