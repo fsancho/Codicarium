@@ -1,0 +1,64 @@
+# portal/itinerarios/cooperar-o-traicionar.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Cooperar o traicionar"
+descripcion = "A cada uno le conviene traicionar, y si los dos lo hacen, los dos pierden. Cuándo compensa cooperar, qué pasó cuando se enfrentaron programas y quién queda al cabo de muchas generaciones."
+para = "Quien se ha preguntado por qué cooperamos, venga de la informática, de la economía o de la biología."
+trae = "Nada: basta con leer una tabla de puntos."
+orden = 7
+[en]
+titulo = "To cooperate or to betray"
+descripcion = "Each one is better off betraying, and if both do, both lose. When it pays to cooperate, what happened when programs played against each other and who is left after many generations."
+para = "Anyone who has wondered why we cooperate, whether they come from computing, economics or biology."
+trae = "Nothing: being able to read a table of scores is enough."
+
+[[parada]]
+codice = "NetLogo"
+titulo = "El dilema"
+porque = "Dos detenidos, dos opciones, una tabla. Aquí está contado despacio, con lo que tiene de incómodo: lo razonable para cada uno es malo para los dos. Al final hay un proyecto, para quien quiera programarlo con vecinos."
+conceptos = ["proyectos.dilema_del_prisionero", "proyectos.dilema_del_prisionero_iterado"]
+recordar = ["conjuntos_de_agentes.vecindad"]
+en = {titulo = "The dilemma", porque = "Two prisoners, two options, one table. Here it is told slowly, with what makes it uncomfortable: what is reasonable for each is bad for both. It ends with a project, for those who want to program it with neighbours."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Por qué nadie se mueve"
+porque = "La teoría que explica el dilema: hay situaciones de las que a nadie le conviene salir por su cuenta, aunque a todos les fuera mejor en otra."
+conceptos = ["sma.juego_forma_normal", "sma.equilibrio_nash", "sma.pareto", "sma.estable_frente_optimo"]
+en = {titulo = "Why nobody moves", porque = "The theory behind the dilemma: there are situations nobody gains by leaving on their own, even if everyone would be better off in another."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Si nos vamos a volver a ver"
+porque = "Todo cambia cuando el juego se repite: lo que hagas hoy se te puede devolver mañana. Aparecen las estrategias, de la confiada a la rencorosa."
+conceptos = ["sma.juego_repetido", "sma.estrategias_dilema"]
+en = {titulo = "If we are going to meet again", porque = "Everything changes when the game is repeated: what you do today may be paid back tomorrow. Strategies appear, from the trusting one to the grudging one."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "El torneo"
+porque = "Axelrod pidió programas para jugar unos contra otros. Ganó el más corto. Aquí se repite el torneo, y se ve que quién gana depende de quién se presenta."
+conceptos = ["sma.torneo_axelrod", "sma.rasgos_axelrod"]
+en = {titulo = "The tournament", porque = "Axelrod asked for programs to play against each other. The shortest one won. Here the tournament is run again, and you see that who wins depends on who takes part."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un malentendido"
+porque = "Basta que una jugada salga mal para que dos que cooperaban se enzarcen en venganzas. Perdonar de vez en cuando deja de ser ingenuo."
+conceptos = ["sma.ruido_represalias"]
+en = {titulo = "A misunderstanding", porque = "One move going wrong is enough for two who were cooperating to get caught in revenge. Forgiving now and then stops being naive."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Lo que cunde"
+porque = "Una población de estrategias: las que sacan más puntos crecen y las demás se van apagando. Generación tras generación cambia quién hay enfrente, y con ello qué conviene."
+conceptos = ["sma.replicadores", "sma.dinamica_ecologica"]
+recordar = ["sma.estrategia_mixta"]
+en = {titulo = "What spreads", porque = "A population of strategies: those that score more grow and the others fade away. Generation after generation the opponents change, and with them what pays off."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Y con vecinos"
+porque = "Hasta aquí todos se cruzaban con todos. En una red, cada cual solo se encuentra con los suyos: este proyecto propone ver si así cambia quién acaba quedándose con todo."
+conceptos = ["proyectos.dinamica_evolutiva_en_grafos"]
+recordar = ["grafos_y_redes.vecinos_en_el_grafo", "familiarizandonos.numeros_pseudoaleatorios"]
+en = {titulo = "And with neighbours", porque = "So far everyone met everyone. In a network, each one only meets their own: this project suggests seeing whether that changes who ends up with everything."}

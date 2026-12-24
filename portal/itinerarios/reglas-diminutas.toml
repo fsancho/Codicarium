@@ -1,0 +1,73 @@
+# portal/itinerarios/reglas-diminutas.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Reglas diminutas, mundos enormes"
+descripcion = "Una regla que cabe en una línea, repetida muchas veces. A veces no pasa nada, a veces sale un dibujo, y a veces cabe dentro un ordenador entero."
+para = "Quien disfruta viendo cómo de casi nada sale algo que no se esperaba."
+trae = "Nada para empezar. La última parte usa números complejos."
+orden = 9
+[en]
+titulo = "Tiny rules, huge worlds"
+descripcion = "A rule that fits on one line, repeated many times. Sometimes nothing happens, sometimes a drawing comes out, and sometimes a whole computer fits inside."
+para = "Anyone who enjoys seeing something unexpected come out of almost nothing."
+trae = "Nothing to begin with. The last part uses complex numbers."
+
+[[parada]]
+codice = "NetLogo"
+titulo = "El juego de la vida"
+porque = "Un tablero, células vivas y muertas, y nadie que juegue. Aquí se programa en NetLogo; con eso basta para quedarse un rato mirándolo."
+conceptos = ["conjuntos_de_agentes.juego_de_la_vida"]
+recordar = ["conjuntos_de_agentes.vecindad"]
+en = {titulo = "The game of life", porque = "A board, living and dead cells, and nobody playing. Here it is programmed in NetLogo; that is enough to spend a while watching it."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Más pequeño todavía"
+porque = "Una sola fila de casillas y 256 reglas posibles. Unas se apagan, otras se repiten, otras parecen puro azar. Y la 110 hace algo más: calcular."
+conceptos = ["complejos.automata_elemental", "complejos.clases_wolfram", "complejos.regla_110"]
+en = {titulo = "Smaller still", porque = "A single row of cells and 256 possible rules. Some die out, some repeat, some look like pure chance. And rule 110 does something else: it computes."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "La máquina con la que se comparan"
+porque = "De la regla 110 se dice que es «Turing-completa». Esta es la máquina del nombre: una cinta, una cabeza y una tabla; hasta donde se sabe, con ella se calcula todo lo que se puede calcular."
+conceptos = ["maquinas_de_turing.maquina_turing"]
+recordar = ["preliminares.alfabeto"]
+en = {titulo = "The machine they are compared with", porque = "Rule 110 is said to be “Turing complete”. This is the machine in the name: a tape, a head and a table; as far as anyone knows, it computes everything that can be computed."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un ordenador hecho de vida"
+porque = "De vuelta al primer juego, con otros ojos: hay dibujos que viajan, y con ellos se hacen señales, puertas y, al final, un ordenador."
+conceptos = ["complejos.juego_vida", "complejos.planeador", "complejos.vida_turing"]
+otra_vez = ["complejos.juego_vida"]
+en = {titulo = "A computer made of life", porque = "Back to the first game, with new eyes: there are patterns that travel, and with them you make signals, gates and, in the end, a computer."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Una hormiga sola"
+porque = "Una hormiga, dos colores y una regla. Durante miles de pasos, un desorden; y luego, sin aviso, una autopista. Nadie ha demostrado que siempre ocurra."
+conceptos = ["complejos.hormiga_langton"]
+en = {titulo = "A lone ant", porque = "One ant, two colours and one rule. For thousands of steps, a mess; and then, without warning, a highway. Nobody has proved that it always happens."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "Pequeñas que no paran de trabajar"
+porque = "De todas las máquinas de cierto tamaño que acaban parando, la que más escribe. Con muy pocos estados, los números ya se disparan."
+conceptos = ["maquinas_de_turing.castor_afanoso"]
+en = {titulo = "Small ones that work non-stop", porque = "Of all the machines of a certain size that eventually stop, the one that writes most. With very few states, the numbers already shoot up."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Elevar al cuadrado y sumar"
+porque = "Otra regla de una línea, ahora con números: z² + c. Se repite, y se mira si el resultado se escapa. Primero, el caso más sencillo; luego, todos."
+conceptos = ["jul.ejemplo_z2", "jul.familia_cuadratica"]
+recordar = ["jul.conjugacion", "jul.julia_conjugacion"]
+en = {titulo = "Square and add", porque = "Another one-line rule, now with numbers: z² + c. You repeat it, and see whether the result escapes. First the simplest case; then all of them."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "El conjunto de Mandelbrot"
+porque = "Se pinta cada c según lo que pase con su regla, y sale una de las figuras más famosas de las matemáticas, con copias pequeñas de sí misma dentro."
+conceptos = ["jul.conjunto_mandelbrot", "jul.algoritmo_escape"]
+recordar = ["jul.teorema_fundamental", "jul.julia_cantor_ifs"]
+en = {titulo = "The Mandelbrot set", porque = "Colour each c according to what happens with its rule, and out comes one of the most famous figures in mathematics, with small copies of itself inside."}

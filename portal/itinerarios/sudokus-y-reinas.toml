@@ -1,0 +1,80 @@
+# portal/itinerarios/sudokus-y-reinas.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Sudokus y reinas: tres maneras de resolverlos"
+descripcion = "El mismo rompecabezas, contado como fórmulas, como restricciones y como una búsqueda a tientas. Cambia cómo se cuenta y cambia quién lo resuelve, y lo que tarda."
+para = "Quien disfruta con un sudoku y quiere que lo resuelva un programa, o quien tiene un horario imposible por delante."
+trae = "Saber qué dicen «y», «o» y «no» en una fórmula. Ayuda haber programado."
+orden = 6
+[en]
+titulo = "Sudokus and queens: three ways to solve them"
+descripcion = "The same puzzle, told as formulas, as constraints and as a search by trial. Change the way you tell it and you change who solves it, and how long it takes."
+para = "Anyone who enjoys a sudoku and wants a program to solve it, or who has an impossible timetable ahead."
+trae = "Knowing what “and”, “or” and “not” say in a formula. Having programmed helps."
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Contar el problema con fórmulas"
+porque = "Una variable por cada cosa que puede pasar, y unas fórmulas que dicen lo que está permitido. «Exactamente uno» es la pieza que más se repite."
+conceptos = ["app.modelado", "app.exactamente_uno"]
+recordar = ["lp.formalizacion", "app.parametrizacion"]
+en = {titulo = "Telling the problem with formulas", porque = "One variable for each thing that may happen, and some formulas that say what is allowed. “Exactly one” is the piece that comes up most often."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Las reinas y el sudoku"
+porque = "Los dos rompecabezas, escritos así. Resolverlos pasa a ser encontrar una manera de que todas las fórmulas sean verdaderas a la vez."
+conceptos = ["app.n_reinas", "app.sudoku"]
+en = {titulo = "The queens and the sudoku", porque = "Both puzzles, written that way. Solving them becomes finding a way for all the formulas to be true at once."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Quién las resuelve"
+porque = "DPLL deduce lo que puede y, cuando no puede, prueba. Sus descendientes, además, aprenden de cada error, y pueden con millones de variables."
+conceptos = ["lp.dpll", "lp.cdcl"]
+recordar = ["lp.forma_clausal"]
+en = {titulo = "Who solves them", porque = "DPLL deduces what it can and, when it cannot, it tries. Its descendants also learn from every mistake, and can cope with millions of variables."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Dónde está lo difícil"
+porque = "Nadie sabe si hay un método que sea siempre rápido. Y un experimento sorprende: con pocas reglas o con muchas es fácil; lo difícil se concentra en medio."
+conceptos = ["lp.transicion_fase"]
+recordar = ["lp.problema_sat"]
+en = {titulo = "Where the hard part is", porque = "Nobody knows whether there is a method that is always fast. And an experiment surprises: with few rules or with many it is easy; the hard part is concentrated in the middle."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Contarlo con variables y valores"
+porque = "Segunda manera: cada columna elige una fila para su reina, sin pasar por fórmulas. Se escribe con menos, y se ve mejor qué estorba a qué."
+conceptos = ["csp.csp", "csp.n_reinas"]
+otra_vez = ["csp.n_reinas"]
+en = {titulo = "Telling it with variables and values", porque = "Second way: each column picks a row for its queen, without going through formulas. It takes less writing, and you see better what gets in the way of what."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Probar, y volver atrás a tiempo"
+porque = "La idea de DPLL, con otro traje: poner una pieza, mirar qué deja imposible y rectificar cuanto antes. Elegir bien la siguiente ahorra mucho trabajo."
+conceptos = ["csp.backtracking", "csp.mrv"]
+recordar = ["csp.fuerza_bruta"]
+en = {titulo = "Trying, and turning back in time", porque = "The idea of DPLL in different clothes: place a piece, see what it makes impossible and correct as soon as you can. Choosing the next one well saves a lot of work."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Pensar antes de probar"
+porque = "Lo que hace una persona con un sudoku: tachar lo que ya no puede ser. Un algoritmo lo hace sin descanso, y solo prueba cuando no queda más que tachar."
+conceptos = ["csp.ac3", "csp.sudoku"]
+en = {titulo = "Thinking before trying", porque = "What a person does with a sudoku: cross out what can no longer be. An algorithm does it tirelessly, and only tries when there is nothing left to cross out."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Empezar mal y arreglarlo"
+porque = "Tercera manera: colocar todas las reinas de cualquier modo e ir moviendo las que se atacan. Es muy rápido, pero si no hay solución no lo dirá nunca."
+conceptos = ["csp.busqueda_local"]
+en = {titulo = "Starting badly and fixing it", porque = "Third way: place all the queens anyhow and keep moving those that attack each other. It is very fast, but if there is no solution it will never say so."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Empeorar a propósito"
+porque = "Arreglando solo se llega a veces a un callejón. El templado acepta de vez en cuando un paso a peor, cada vez menos. Vuelven las reinas, por última vez."
+conceptos = ["optimizacion.optimos_locales", "optimizacion.templado_simulado"]
+en = {titulo = "Getting worse on purpose", porque = "Fixing alone sometimes leads to a dead end. Annealing now and then accepts a step for the worse, less and less often. The queens return, for the last time."}

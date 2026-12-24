@@ -1,0 +1,72 @@
+# portal/itinerarios/el-mundo-es-un-panuelo.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "El mundo es un pañuelo"
+descripcion = "Por qué dos desconocidos están tan cerca, por qué unos pocos lo conectan casi todo y por qué eso importa cuando llega una epidemia. Las redes, dibujadas, medidas y contagiadas."
+para = "Quien usa redes a diario, de las sociales a las de transporte, y quiere saber qué forma tienen."
+trae = "Nada: un grafo son puntos y líneas. Ayuda haber visto algo de NetLogo para leer el código."
+orden = 8
+[en]
+titulo = "It’s a small world"
+descripcion = "Why two strangers are so close, why a few connect almost everything and why that matters when an epidemic comes. Networks, drawn, measured and infected."
+para = "Anyone who uses networks every day, from social to transport ones, and wants to know what shape they have."
+trae = "Nothing: a graph is points and lines. Having seen some NetLogo helps to read the code."
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Importa quién con quién"
+porque = "A veces lo que cuenta no son las cosas, sino cómo están unidas. Qué es una red y por qué las grandes son difíciles de predecir."
+conceptos = ["grafos_y_redes.red_compleja"]
+en = {titulo = "Who with whom matters", porque = "Sometimes what counts is not the things but how they are joined. What a network is, and why large ones are hard to predict."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Puntos, líneas y distancias"
+porque = "El vocabulario, que es poco: cuántas líneas salen de un punto y cuántos pasos hay hasta otro. Con eso se dice todo lo demás."
+conceptos = ["grafos_y_redes.grafo", "grafos_y_redes.grado", "grafos_y_redes.camino_y_distancia"]
+en = {titulo = "Points, lines and distances", porque = "The vocabulary, which is small: how many lines leave a point and how many steps there are to another. Everything else is said with that."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Una red al azar"
+porque = "La más sencilla: se reparten las líneas a suertes. Sirve de vara de medir, para ver en qué se diferencian las de verdad."
+conceptos = ["grafos_y_redes.grafo_aleatorio"]
+recordar = ["grafos_y_redes.creacion_de_enlaces", "conjuntos_de_agentes.seleccion_al_azar"]
+en = {titulo = "A network at random", porque = "The simplest one: the lines are drawn by lot. It serves as a yardstick, to see how real ones differ."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Medir una red"
+porque = "¿Se conocen entre sí tus conocidos? ¿A cuántos saltos está cualquiera? Dos números que separan una red de personas de una hecha al azar."
+conceptos = ["complejos.medidas_red", "complejos.agrupamiento"]
+en = {titulo = "Measuring a network", porque = "Do the people you know know each other? How many hops away is anyone? Two numbers that tell a network of people from one made at random."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Unos pocos atajos"
+porque = "Las cartas de Milgram llegaron con unos cinco intermediarios. La explicación es sencilla: basta con que unos pocos conozcan a alguien de lejos."
+conceptos = ["complejos.mundo_pequeno"]
+en = {titulo = "A few shortcuts", porque = "Milgram’s letters arrived through some five intermediaries. The explanation is simple: it is enough for a few to know someone far away."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Los que conocen a todos"
+porque = "Quien ya tiene muchas conexiones gana más. De ahí salen redes con unos pocos nodos enormes, que resisten los fallos al azar y no un ataque a esos pocos."
+conceptos = ["complejos.apego_preferente", "complejos.red_libre_escala"]
+recordar = ["complejos.ley_potencias"]
+en = {titulo = "Those who know everyone", porque = "Whoever already has many connections gains more. That gives networks with a few huge nodes, which withstand random failures but not an attack on those few."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Fabricarlas y buscar a los importantes"
+porque = "Una extensión de NetLogo hace en una línea las redes que has visto, y calcula quién está en medio y qué grupos hay. Para jugar con ellas."
+conceptos = ["extensiones.nw", "extensiones.centralidad", "extensiones.comunidades"]
+recordar = ["extensiones.extension"]
+en = {titulo = "Building them and finding who matters", porque = "A NetLogo extension makes in one line the networks you have seen, and works out who is in the middle and what groups there are. To play with them."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Lo que corre por ellas"
+porque = "Una enfermedad se extiende o se apaga según lo contagiosa que sea, y también según la forma de la red: los más conectados la llevan a todas partes."
+conceptos = ["complejos.sir", "complejos.umbral_epidemico"]
+recordar = ["complejos.abm", "complejos.umbral_percolacion"]
+en = {titulo = "What runs through them", porque = "A disease spreads or dies out depending on how contagious it is, and also on the shape of the network: the best connected take it everywhere."}

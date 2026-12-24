@@ -22,7 +22,7 @@ en un códice, con lo que se lee allí y por qué. Está en itinerarios/<id>.tom
 
 Al generar se COMPRUEBA con los mapas de los códices y los conceptos comunes («mismo»: leído en uno, sabido en todos). Se
 avisa de lo que ya no existe (se quita, y lo demás se publica: un cambio en un códice no deja la biblioteca sin web), de
-lo que hace falta y no se ha leído (sale en la parada como recordatorio, con su enlace; en `recordar`, ya no se avisa), de lo
+lo que hace falta DIRECTAMENTE y no se ha leído (sale en la parada como recordatorio, con su enlace; en `recordar`, ya no se avisa), de lo
 que se explica más tarde y de lo que se repite (en `otra_vez`, tampoco se avisa). Los minutos salen de las palabras de cada sección (Mapa/secciones.js).
 =#
 
@@ -139,6 +139,9 @@ function comprobar_itinerario(conf, avisar, C, donde, libro, en_seccion, indice,
         end
         foreach(ir, q["objetivos"])
         recordar = Set(string.(get(q["conf"], "recordar", Any[])))
+        # (se dicen solo los requisitos DIRECTOS: la cadena entera, a mitad de un códice, son decenas; el resto está tras cada enlace)
+        directos = Set(string(x) for i in q["objetivos"] for x in C[i]["r"])
+        cadena, falta = falta, [j for j in falta if string(C[j]["id"]) in directos]
         for j in falta
             m = findfirst(z -> grupo(j) in aprende[z], k+1:length(paradas))
             m === nothing || avisar("$(q["aqui"]): «$(C[j]["n"])» hace falta aquí y se explica después, en la parada $(paradas[k + m]["n"])")
@@ -146,9 +149,9 @@ function comprobar_itinerario(conf, avisar, C, donde, libro, en_seccion, indice,
         nuevos = [j for j in falta if !(string(C[j]["id"]) in recordar)]
         isempty(nuevos) || avisar("$(q["aqui"]): hace falta y no se ha leído: " * join(["«$(C[j]["n"])» ($(C[j]["id"]))" for j in nuevos], ", "))
         for c in recordar
-            any(j -> string(C[j]["id"]) == c, falta) || avisar("$(q["aqui"]): `recordar` $c sobra (no hace falta, ya se ha leído o no existe)")
+            any(j -> string(C[j]["id"]) == c, cadena) || avisar("$(q["aqui"]): `recordar` $c sobra (no hace falta, ya se ha leído o no existe)")
         end
-        union!(sabido, grupo.(falta))
+        union!(sabido, grupo.(cadena))
         q["falta"] = falta
         q["minutos"] = max(1, round(Int, sum(r["palabras"] for r in q["lecturas"]) / PALABRAS_POR_MINUTO))
         q["clave"] = string(q["l"] + 1, "|", isempty(q["objetivos"]) ? q["lecturas"][1]["u"] : C[q["objetivos"][1]]["id"])

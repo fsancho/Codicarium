@@ -1,0 +1,97 @@
+# portal/itinerarios/lo-que-ningun-programa-puede-hacer.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Lo que ningún programa puede hacer"
+descripcion = "Hilbert quería un procedimiento que decidiera cualquier pregunta matemática. No lo hay, y se puede demostrar. La historia, la demostración y los sitios inesperados donde vuelve a aparecer."
+para = "Quien programa y se ha preguntado si, con tiempo y memoria de sobra, un ordenador podría con todo."
+trae = "Haber programado algo y no asustarse ante una demostración corta."
+orden = 5
+[en]
+titulo = "What no program can do"
+descripcion = "Hilbert wanted a procedure that would decide any mathematical question. There is none, and that can be proved. The story, the proof and the unexpected places where it turns up again."
+para = "Anyone who programs and has wondered whether, with time and memory to spare, a computer could do everything."
+trae = "Having programmed a little and not being scared of a short proof."
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "El sueño de Hilbert"
+porque = "Un único sistema del que saliera toda la verdad matemática. Aquí se cuenta el sueño, las paradojas que lo hicieron necesario y los tres resultados que acabaron con él."
+conceptos = ["hist.programa_hilbert", "hist.incompletitud", "hist.indecidibilidad"]
+en = {titulo = "Hilbert’s dream", porque = "A single system from which all mathematical truth would follow. Here you find the dream, the paradoxes that made it necessary and the three results that ended it."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "La pregunta, en serio"
+porque = "¿Hay un programa que diga si otro va a acabar? Parece un encargo razonable. Esta introducción cuenta por qué es la misma pregunta que se hacía Hilbert."
+conceptos = ["introduccion.entscheidungsproblem"]
+en = {titulo = "The question, in earnest", porque = "Is there a program that says whether another one will finish? It sounds like a reasonable job. This introduction tells why it is the same question Hilbert was asking."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "El truco de la diagonal"
+porque = "Dada cualquier lista infinita, construir algo que no está en ella. Es un argumento de unas pocas líneas, de Cantor, y sostiene casi todo lo que sigue."
+conceptos = ["preliminares.argumento_diagonal"]
+recordar = ["preliminares.conjunto_partes", "preliminares.reduccion_absurdo"]
+en = {titulo = "The diagonal trick", porque = "Given any infinite list, build something that is not on it. It is an argument of a few lines, by Cantor, and it holds up almost everything that follows."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "Qué es un ordenador, en el fondo"
+porque = "Para demostrar que algo no se puede calcular hay que decir antes qué es calcular. Una cinta, una cabeza y unas pocas instrucciones: a Turing le bastó."
+conceptos = ["maquinas_de_turing.maquina_turing"]
+recordar = ["preliminares.alfabeto"]
+en = {titulo = "What a computer is, deep down", porque = "To prove that something cannot be computed you must first say what computing is. A tape, a head and a few instructions: that was enough for Turing."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "Una máquina para todas"
+porque = "Todas las definiciones de «calcular» que se conocen dan lo mismo. Y hay una máquina que puede hacer de cualquier otra, si se le da su descripción: los programas también son datos."
+conceptos = ["funciones_recursivas.tesis_church", "maquinas_de_turing.maquina_universal"]
+recordar = ["funciones_recursivas.funcion_recursiva", "preliminares.algoritmo", "funciones_recursivas.programa_universal", "maquinas_de_turing.goto_turing"]
+en = {titulo = "One machine for them all", porque = "Every known definition of “computing” gives the same thing. And there is a machine that can act as any other, if given its description: programs are data too."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "El problema de la parada"
+porque = "Las piezas encajan: si los programas son datos, se pueden poner en una lista, y a una lista se le aplica la diagonal. El programa que se pedía al principio no existe."
+conceptos = ["conjuntos_re.problema_parada"]
+recordar = ["funciones_recursivas.indice"]
+en = {titulo = "The halting problem", porque = "The pieces fit: if programs are data, they can be put in a list, and a list can be given the diagonal treatment. The program asked for at the beginning does not exist."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "El castor afanoso"
+porque = "Otro imposible, sin diagonal: cuántos unos puede escribir una máquina pequeña antes de parar. Es un número concreto, y ningún programa sabe calcularlo para todos los tamaños."
+conceptos = ["maquinas_de_turing.castor_afanoso", "maquinas_de_turing.teorema_rado"]
+en = {titulo = "The busy beaver", porque = "Another impossibility, without a diagonal: how many ones can a small machine write before it stops? It is a definite number, and no program can compute it for every size."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "Imposible, también con baldosas"
+porque = "Un imposible sirve para encontrar otros: basta traducir uno en el otro. Así se sabe que ningún programa puede decir siempre si unas baldosas de colores cubren el plano."
+conceptos = ["reducciones.reduccion", "reducciones.baldosas_wang"]
+recordar = ["conjuntos_re.conjunto_re"]
+en = {titulo = "Impossible with tiles, too", porque = "One impossibility helps to find others: you only have to translate one into the other. That is how we know that no program can always tell whether some coloured tiles cover the plane."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un juego que no se deja predecir"
+porque = "El juego de la vida tiene dos reglas, y con ellas se puede construir un ordenador. Por eso tampoco hay modo general de saber si un dibujo acabará muriendo."
+conceptos = ["complejos.juego_vida", "complejos.vida_turing"]
+recordar = ["complejos.automata_celular", "complejos.turing_completitud"]
+en = {titulo = "A game that will not be predicted", porque = "The game of life has two rules, and with them you can build a computer. That is why there is no general way either of knowing whether a pattern will end up dying."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Y la lógica"
+porque = "La respuesta a Hilbert, en su terreno: si algo se deduce, acabaremos sabiéndolo; si no se deduce, puede que esperemos siempre."
+conceptos = ["lpo.completitud_semidecidibilidad"]
+recordar = ["lpo.indecidibilidad", "lpo.resolucion_no_restringida"]
+en = {titulo = "And logic", porque = "The answer to Hilbert, on his own ground: if something can be deduced, we will find out in the end; if it cannot, we may wait forever."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "Verdades sin demostración"
+porque = "El final de la historia: el teorema de Gödel, contado con programas. Si toda verdad se pudiera demostrar, sabríamos resolver el problema de la parada."
+conceptos = ["reducciones.teorema_incompletitud"]
+recordar = ["conjuntos_re.k_re_no_recursivo"]
+en = {titulo = "Truths without a proof", porque = "The end of the story: Gödel’s theorem, told with programs. If every truth could be proved, we would know how to solve the halting problem."}

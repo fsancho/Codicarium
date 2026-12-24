@@ -1,0 +1,64 @@
+# portal/itinerarios/muchos-haciendo-poco.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Muchos haciendo poco"
+descripcion = "Un incendio, una bandada, un hormiguero, un atasco: nadie dirige y, sin embargo, el conjunto hace algo. Primero se programa; después se entiende; y al final se le saca partido."
+para = "Quien siente curiosidad por lo que hacen muchos individuos sencillos juntos, y quiere verlo moverse."
+trae = "Nada: los primeros modelos se pueden seguir sin haber programado."
+orden = 3
+[en]
+titulo = "Many doing little"
+descripcion = "A fire, a flock, an ant colony, a traffic jam: nobody is in charge and yet the whole does something. First you program it; then you understand it; and in the end you put it to use."
+para = "Anyone curious about what many simple individuals do together, who wants to see it move."
+trae = "Nothing: the first models can be followed without having programmed."
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Un mundo de agentes"
+porque = "Un modelo es una versión simplificada de algo real. Aquí, la versión se hace con individuos: a cada uno se le dice qué hacer, y se mira qué pasa."
+conceptos = ["un_paseo_por_netlogo.modelo", "un_paseo_por_netlogo.modelado_multiagente"]
+en = {titulo = "A world of agents", porque = "A model is a simplified version of something real. Here the version is made of individuals: you tell each one what to do, and watch what happens."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Un fuego que se extiende"
+porque = "El primer modelo entero, con su código: cada trozo de terreno solo mira a sus vecinos. La pregunta es cuánta madera hace falta para que arda todo."
+conceptos = ["multiples_agentes.ask", "conjuntos_de_agentes.propagacion_de_fuego"]
+recordar = ["familiarizandonos.contexto_de_ejecucion", "conjuntos_de_agentes.vecindad"]
+en = {titulo = "A fire that spreads", porque = "The first whole model, with its code: each patch of land only looks at its neighbours. The question is how much wood it takes for everything to burn."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Lo que nadie ha programado"
+porque = "Un reloj es complicado; un hormiguero es complejo. Aquí se le pone nombre a lo que has visto: la emergencia. Y un ejemplo que inquieta: vecinos tolerantes que acaban en una ciudad dividida."
+conceptos = ["complejos.emergencia", "complejos.abm", "complejos.schelling"]
+en = {titulo = "What nobody has programmed", porque = "A clock is complicated; an ant colony is complex. Here what you have seen gets its name: emergence. And an unsettling example: tolerant neighbours who end up in a divided city."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "El atasco sin culpable"
+porque = "Dos clases de coches y una regla mínima. Con pocos, casi todos circulan; al pasar de cierta densidad, el tráfico se para de golpe. A ese cambio brusco se le llama transición de fase."
+conceptos = ["proyectos.modelo_bml", "proyectos.transicion_de_fase"]
+recordar = ["familiarizandonos.topologia_del_mundo", "conjuntos_de_agentes.actualizacion_sincrona", "herramientas_adicionales.espacio_de_parametros"]
+en = {titulo = "The jam that is nobody’s fault", porque = "Two kinds of cars and a minimal rule. With few of them almost everyone moves; past a certain density, traffic suddenly stops. That abrupt change is called a phase transition."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "El fuego tenía un umbral"
+porque = "Con lo del tráfico en la cabeza, vuelve la pregunta del bosque, ahora con su respuesta: hay una cantidad de madera a partir de la cual, casi de golpe, el fuego lo cruza."
+conceptos = ["complejos.percolacion", "complejos.umbral_percolacion"]
+en = {titulo = "The fire had a threshold", porque = "With traffic fresh in mind, the question of the forest returns, now with its answer: there is an amount of wood beyond which, almost at once, the fire crosses it."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Volar juntos, encontrar el camino"
+porque = "Tres reglas bastan para una bandada, sin líder. Y las hormigas encuentran el camino corto sin que ninguna haya comparado los dos: se lo dicen dejando rastro en el suelo."
+conceptos = ["complejos.boids", "complejos.estigmergia"]
+en = {titulo = "Flying together, finding the way", porque = "Three rules are enough for a flock, with no leader. And ants find the short path without any of them having compared the two: they tell each other by leaving a trail on the ground."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Ponerlos a trabajar"
+porque = "Si las hormigas encuentran caminos, que busquen los nuestros. Dos algoritmos que resuelven problemas difíciles imitando a un hormiguero y a un enjambre."
+conceptos = ["complejos.aco", "complejos.pso"]
+recordar = ["optimizacion.problema_optimizacion", "optimizacion.problema_viajante"]
+en = {titulo = "Putting them to work", porque = "If ants find paths, let them look for ours. Two algorithms that solve hard problems by imitating an ant colony and a swarm."}

@@ -1,0 +1,74 @@
+# portal/itinerarios/el-azar-que-dibuja.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "El azar que dibuja"
+descripcion = "Se tira un dado, se marca un punto, y otra vez. En vez de una mancha sale un triángulo lleno de triángulos. Por qué ocurre, y cómo se mide una figura así."
+para = "Quien se ha quedado mirando un fractal y quiere saber qué hay detrás."
+trae = "Matemáticas de un primer curso universitario: hay demostraciones, pero la idea de cada parada se sigue sin ellas."
+orden = 4
+[en]
+titulo = "Chance that draws"
+descripcion = "Roll a die, mark a point, and again. Instead of a blot you get a triangle full of triangles. Why it happens, and how to measure such a figure."
+para = "Anyone who has ever stared at a fractal and wants to know what is behind it."
+trae = "First-year university mathematics: there are proofs, but the idea of each stop can be followed without them."
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Figuras que no caben en la regla"
+porque = "Líneas que no se pueden derivar en ningún punto, copias dentro de copias. De dónde salen los fractales y por qué hizo falta un nombre para ellos."
+conceptos = ["ifs.fractal"]
+en = {titulo = "Figures that do not fit the ruler", porque = "Curves with no derivative at any point, copies inside copies. Where fractals come from and why they needed a name."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Hecho de copias de sí mismo"
+porque = "El triángulo de Sierpinski es tres copias suyas, a la mitad de tamaño. Esa frase, escrita con funciones, basta para definirlo."
+conceptos = ["ifs.ifs", "ifs.triangulo_sierpinski"]
+recordar = ["met.contraccion"]
+en = {titulo = "Made of copies of itself", porque = "The Sierpinski triangle is three copies of itself at half the size. That sentence, written with functions, is enough to define it."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "El juego del caos"
+porque = "Aquí entra el dado: ir una y otra vez a medio camino de un vértice elegido al azar. El azar no estropea el dibujo; es quien lo hace."
+conceptos = ["med.juego_del_caos_sierpinski", "med.juego_del_caos"]
+en = {titulo = "The chaos game", porque = "This is where the die comes in: going again and again halfway to a corner chosen at random. Chance does not spoil the drawing; it is what makes it."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Olvidar de dónde se viene"
+porque = "En el juego, el punto siguiente solo depende del actual. Eso es una cadena de Markov, la misma idea que está detrás del primer Google. Y muchas de ellas, a la larga, olvidan dónde empezaron."
+conceptos = ["probabilidad.cadena_markov", "probabilidad.distribucion_estacionaria"]
+recordar = ["probabilidad.marginalizacion"]
+en = {titulo = "Forgetting where you came from", porque = "In the game, the next point depends only on the current one. That is a Markov chain, the same idea that is behind the first Google. And many of them, in the long run, forget where they started."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "El dibujo es lo que no cambia"
+porque = "Las dos ideas se juntan: el juego del caos es una cadena de Markov, y hay una manera de repartir los puntos que ya no cambia al seguir jugando. Es la parada más técnica; lo que importa es esa idea."
+conceptos = ["med.medida_invariante", "med.ley_del_juego_del_caos"]
+recordar = ["med.medida_imagen"]
+en = {titulo = "The drawing is what does not change", porque = "The two ideas meet: the chaos game is a Markov chain, and there is a way of spreading the points that no longer changes as you keep playing. It is the most technical stop; that idea is what matters."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Trucar el dado"
+porque = "Con las probabilidades se decide qué partes se llenan antes. Es lo que hace falta para que un helecho salga bien pintado."
+conceptos = ["ifs.helecho_barnsley", "med.eleccion_de_las_probabilidades"]
+recordar = ["med.convergencia_del_juego_del_caos_a_la_medida"]
+en = {titulo = "Loading the die", porque = "The probabilities decide which parts fill up sooner. It is what it takes for a fern to come out well painted."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Más que una línea, menos que un plano"
+porque = "¿Cuánto mide algo así? Se cuenta cuántas piezas hacen falta para taparlo, cada vez más pequeñas. Lo que sale es una dimensión que no tiene por qué ser un número entero."
+conceptos = ["dim.medir_a_escalas", "dim.dimension_cajas", "dim.dimension_semejanza"]
+recordar = ["ifs.proyeccion_codigos"]
+en = {titulo = "More than a line, less than a plane", porque = "How big is something like this? You count how many pieces it takes to cover it, smaller and smaller ones. What comes out is a dimension that need not be a whole number."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Sin tamaño típico"
+porque = "La misma forma de contar, fuera de la geometría: en una pila de arena hay avalanchas de todos los tamaños, y ninguno es el normal."
+conceptos = ["complejos.ley_potencias", "complejos.pila_arena"]
+recordar = ["complejos.automata_celular"]
+en = {titulo = "No typical size", porque = "The same way of counting, outside geometry: in a sandpile there are avalanches of every size, and none of them is the normal one."}

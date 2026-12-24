@@ -144,6 +144,10 @@ conceptos comunes en el Scriptorium, donde aún no ha entrado.
 - [x] (24-12-2026) **Formato**: paradas a mano, comprobadas con el mapa (opción C).
 - [x] (24-12-2026) **Dónde se ven**: en una pestaña propia, **Itinera** («caminos entre códices»); «Sigue un camino», en la portada, enlaza a ella.
 - [x] (24-12-2026) **Los primeros**: «Lógica para la IA» y «Del dato a la causa».
+- [x] (24-12-2026) **Siete más**, para que haya dónde elegir: «Muchos haciendo poco», «El azar que dibuja», «Lo que ningún programa
+  puede hacer», «Sudokus y reinas», «Cooperar o traicionar», «El mundo es un pañuelo» y «Reglas diminutas, mundos enormes». Entre todos
+  pasan por los seis códices. Al escribirlos se vio que recordar la cadena entera de requisitos daba listas de decenas: ahora se dicen
+  solo los directos.
 - [x] (24-12-2026) **La barra en los códices**: sí, y siempre a la vista.
 - [ ] **Quién los escribe**: propuesta, quien lleva la biblioteca; los autores pueden proponerlos.
-- [~] **Idiomas**: la lectura, en el idioma de sus códices; los textos del itinerario, también en inglés (hechos los dos primeros).
+- [~] **Idiomas**: la lectura, en el idioma de sus códices; los textos del itinerario, también en inglés (hechos los nueve).
