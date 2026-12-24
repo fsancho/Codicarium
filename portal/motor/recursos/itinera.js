@@ -6,6 +6,7 @@
   function pintar(caja) {
     const hechas = new Set(leer()[caja.dataset.ruta] || []), tramos = [...caja.querySelectorAll('.tira i')];
     tramos.forEach(i => i.classList.toggle('hecha', hechas.has(i.dataset.k)));
+    caja.querySelectorAll('.pueblo').forEach(g => g.classList.toggle('hecha', hechas.has(g.dataset.k)));
     const n = tramos.filter(i => hechas.has(i.dataset.k)).length, todas = n === tramos.length;
     caja.querySelector('.hechas').textContent = !n ? '' : todas ? {{tjs:Hecho entero.}} : fmt({{tjs:Llevas {n} de {total}.}}, {n, total: tramos.length});
     const paradas = [...caja.querySelectorAll('.paradas > li')];
@@ -39,6 +40,12 @@
       if (n) u.searchParams.set('hechas', n); else u.searchParams.delete('hechas');
       a.href = u.href;
     }, true);
+  }
+  // el mapa de cada itinerario recorre su camino la primera vez que se ve
+  if ('IntersectionObserver' in window) {
+    const ver = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+      ver.unobserve(e.target); e.target.classList.replace('espera', 'anda'); }), {threshold: .5});
+    document.querySelectorAll('.mapa').forEach(m => { m.classList.add('espera'); ver.observe(m); });
   }
   todo(); addEventListener('storage', todo); addEventListener('pageshow', todo);
 })();

@@ -1,5 +1,7 @@
 /* portal/motor/recursos/itinera.css — la pestaña Itinera: la lista de itinerarios y la página de cada uno (itinerarios.jl) */
-.ruta{border-top:1px solid #cfd3da;padding:1.3rem 0 1.5rem;max-width:44rem}
+.ruta{border-top:1px solid #cfd3da;padding:1.3rem 0 1.5rem}
+.ruta,.arriba{display:grid;grid-template-columns:minmax(0,44rem) minmax(0,1fr);gap:0 2.6rem;align-items:center}
+.arriba{align-items:start}
 main.ancho .ruta h2{margin:0 0 .3rem;font-size:clamp(1.4rem,2.6vw,1.75rem)}
 .ruta p{margin:.3rem 0}
 .tira{display:flex;gap:3px;max-width:44rem;margin:.9rem 0 .6rem}
@@ -22,4 +24,23 @@ main.ancho .paradas h2{margin:0;font-size:1.45rem;line-height:1.35;padding-top:.
 .recuerda{font-size:.97rem;color:var(--gris)}
 .hecha input{width:1.05rem;height:1.05rem;accent-color:var(--acento);vertical-align:-.12em;margin:0 .35em 0 0}
 label.hecha{display:inline-block;margin-top:.3rem;padding:.25rem 0;cursor:pointer}
+/* el mapa: los códices, regiones; las paradas, pueblos; el camino, la carretera que los une (mapa_ruta.jl) */
+.mapa{display:block;width:100%;max-width:27rem;height:auto;justify-self:end}
+.mapa .region{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-opacity:.45;stroke-width:.8}
+.mapa .nombre{fill:var(--c);font-size:10px;font-style:italic;text-anchor:middle;opacity:.9}
+.mapa .arcen,.mapa .carretera{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mapa .arcen{stroke:#fff;stroke-width:5}
+.mapa .carretera{stroke:#4b5563;stroke-width:1.7}
+.mapa .pueblo circle{fill:#fff;stroke:var(--c);stroke-width:1.5}
+.mapa .pueblo text{fill:var(--c);font-size:9.5px;text-anchor:middle}
+.mapa .pueblo.hecha circle{fill:var(--c)}.mapa .pueblo.hecha text{fill:#fff}
+/* (al verlo por primera vez, el camino se recorre: itinera.js pone .espera, y .anda cuando está a la vista) */
+@media (prefers-reduced-motion:no-preference){
+.mapa.espera .arcen,.mapa.espera .carretera{stroke-dasharray:1 1;stroke-dashoffset:1;visibility:hidden}
+.mapa.espera .pueblo{opacity:0}
+.mapa.anda .arcen,.mapa.anda .carretera{stroke-dasharray:1 1;animation:camino 2.6s linear both}
+.mapa.anda .pueblo{animation:llegar .35s ease-out both;animation-delay:calc(var(--t)*2.6s);transform-box:fill-box;transform-origin:center}
+@keyframes camino{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes llegar{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}}
+@media (max-width:1000px){.ruta,.arriba{grid-template-columns:minmax(0,1fr)}.mapa{justify-self:start;margin-top:.8rem}}
 @media (max-width:760px){.itinerario dl div{grid-template-columns:1fr}.paradas>li{padding-left:2.9rem}}

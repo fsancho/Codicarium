@@ -26,6 +26,8 @@ lo que hace falta DIRECTAMENTE y no se ha leído (sale en la parada como recorda
 que se explica más tarde y de lo que se repite (en `otra_vez`, tampoco se avisa). Los minutos salen de las palabras de cada sección (Mapa/secciones.js).
 =#
 
+include(joinpath(@__DIR__, "mapa_ruta.jl"))                   # (el mapa de cada itinerario)
+
 const PALABRAS_POR_MINUTO = 150        # (texto con fórmulas, leído para entenderlo)
 
 "Las secciones de un códice (página → sus secciones, con su texto), de su Mapa/secciones.js; vacío si no se pueden leer."
@@ -211,13 +213,19 @@ function paginas_itinerarios(rutas, indice, libros, idioma, T; web = "", bibliot
         t(k) = strip(string(get(conf, k, "")))
         total = tiempo(sum(q["minutos"] for q in ps))
         pagina = "itinera-$(r["id"]).html"
+        codices = [q["l"] for q in ps]
+        sitios = get!(() -> colocar_pueblos(codices), r, "sitios")   # (los mismos en todos los idiomas)
+        mapa = mapa_ruta(codices, sitios, color, l -> nombre(l)[1], [string(get(en_idioma(q["conf"], idioma), "titulo", "")) for q in ps], [q["clave"] for q in ps])
         quienes = join(codice.(unique(q["l"] for q in ps)), " ")
         push!(lista, """
             <article class="ruta" data-ruta="$(r["id"])">
+              <div>
               <h2><a href="$pagina">$(esc(t("titulo")))</a></h2>
               <p>$(esc(t("descripcion")))</p>
               $(tira(ps))
               <p class="nota">$quienes <span>$(cifra(length(ps), "parada", "paradas", T)) · $total</span> <span class="hechas"></span></p>
+              </div>
+              $mapa
             </article>""")
         dato(titulo, x) = isempty(x) ? "" : "<div><dt>$(T(titulo))</dt><dd>$(esc(x))</dd></div>"
         trozos = map(enumerate(ps)) do (k, q)
@@ -245,9 +253,14 @@ function paginas_itinerarios(rutas, indice, libros, idioma, T; web = "", bibliot
             <link rel="stylesheet" href="{{raiz}}itinera.css?v={{version}}">
             <div class="itinerario" data-ruta="$(r["id"])">
             <p class="nota"><a href="itinera.html">$(T("Todos los itinerarios"))</a></p>
+            <div class="arriba">
+            <div>
             <h1>$(esc(t("titulo")))</h1>
             <p class="intro">$(esc(t("descripcion")))</p>
             <dl>$(dato("Para quién", t("para")))$(dato("Qué hay que saber antes", t("trae")))$(dato("Cuánto se tarda", total * ". " * T("Es solo leer: sin los ejercicios ni el código.")))</dl>
+            </div>
+            $mapa
+            </div>
             $(tira(ps))
             <p class="nota">$quienes</p>
             <p><a class="boton" id="seguir" href="#parada-1">$(T("Empezar por la primera parada"))</a> <span class="hechas nota"></span></p>
