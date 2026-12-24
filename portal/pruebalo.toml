@@ -91,7 +91,7 @@ texto = "Each codex knows which idea needs which: what you already know, you ski
 [[pieza]]
 id = "caos"
 tipo = "figura"
-activa = false
+activa = true
 figura = "caos"
 pestana = "Mueve una figura"
 subtitulo = "y mira qué cambia"
@@ -108,7 +108,7 @@ enlace = "Why they appear, in <i>Fractales y Procesos Iterados</i> (in Spanish)"
 [[pieza]]
 id = "hormiga"
 tipo = "codigo"
-activa = false
+activa = true
 pestana = "Cambia el código"
 subtitulo = "y vuelve a ejecutarlo"
 texto = "Una hormiga con dos reglas: gira, cambia el color de su casilla y avanza. Unos diez mil pasos de desorden y, de pronto, construye un camino."
