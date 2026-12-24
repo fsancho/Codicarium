@@ -79,9 +79,18 @@ pestana = "Sigue un camino"
 subtitulo = "hasta la idea que buscas"
 texto = "Cada códice sabe qué idea necesita cuál: lo que ya conoces, te lo saltas."
 destinos = [
-  {codice = "Inteligencia Artificial en Julia", concepto = "complejos.boids", texto = "Bandadas de pájaros", en = "Flocks of birds"},
   {codice = "Inteligencia Artificial en Julia", concepto = "probabilidad.regla_bayes", texto = "La regla de Bayes", en = "Bayes’ rule"},
   {codice = "Inteligencia Artificial en Julia", concepto = "optimizacion.algoritmo_genetico", texto = "Un algoritmo genético", en = "A genetic algorithm"},
+  {codice = "Lógica Informática", concepto = "app.sudoku", texto = "Resolver un sudoku con lógica", en = "Solving a sudoku with logic"},
+  {codice = "Lógica Informática", concepto = "lp.dpll", texto = "El algoritmo DPLL", en = "The DPLL algorithm"},
+  {codice = "Fractales y Procesos Iterados", concepto = "dim.dimension_hausdorff", texto = "Dimensiones que no son enteras", en = "Dimensions that are not whole numbers"},
+  {codice = "Fractales y Procesos Iterados", concepto = "jul.teorema_fundamental", texto = "Cuándo se rompe un conjunto de Julia", en = "When a Julia set breaks apart"},
+  {codice = "NetLogo", concepto = "proyectos.sistema_l", texto = "Plantas que crecen con unas reglas", en = "Plants that grow from a few rules"},
+  {codice = "NetLogo", concepto = "extensiones.red_de_mundo_pequeno", texto = "Las redes de mundo pequeño", en = "Small-world networks"},
+  {codice = "Introducción a la Inferencia Causal", concepto = "modelos_causales_basados_en_grafos.contrafactual", texto = "Qué habría pasado si…", en = "What would have happened if…"},
+  {codice = "Introducción a la Inferencia Causal", concepto = "modelos_causales_basados_en_grafos.d_separacion", texto = "Leer en un grafo qué depende de qué", en = "Reading in a graph what depends on what"},
+  {codice = "Teoría de la Computabilidad", concepto = "maquinas_de_turing.castor_afanoso", texto = "El castor afanoso", en = "The busy beaver"},
+  {codice = "Teoría de la Computabilidad", concepto = "preliminares.argumento_diagonal", texto = "Infinitos más grandes que otros", en = "Infinities bigger than others"},
 ]
 [pieza.en]
 pestana = "Follow a path"

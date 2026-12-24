@@ -773,7 +773,7 @@ sin propagar nada.
       quieres entender?» (un buscador sobre el campo de todos los conceptos), «Pruébalo» y el estante de los códices, por
       preguntas. En el motor (`portada.jl`, `recursos/`), así que vale para cualquier biblioteca; lo propio, en `portada.toml`.
       «Pruébalo» es una COLECCIÓN (`pruebalo.toml`, `pruebalo.jl`): cada visita saca unas piezas al azar de las activas (nueve:
-      cuatro figuras, cuatro códigos y el camino) y se cambia en el Scriptorium, «Portal y referencias». La
+      cuatro figuras, cuatro códigos y el camino, que saca una idea de una lista de doce) y se cambia en el Scriptorium, «Portal y referencias». La
       cabecera, más baja y entera; las demás pestañas, con el mismo estilo; y la de autores pasa a llamarse SCRIPTORIUM (el
       sistema es el conjunto; `codicarium.html` lleva a ella).
 - [x] (15-12-2026) Rehecha la captura `scriptorium_portal` del capítulo, con las bibliotecas.

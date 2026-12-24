@@ -18,14 +18,26 @@ const GRIEGAS = Dict("Delta" => "Δ", "lambda" => "λ", "mu" => "μ", "alpha" =>
                      "varphi" => "φ", "Phi" => "Φ", "theta" => "θ", "rho" => "ρ", "tau" => "τ", "to" => "→", "rightarrow" => "→", "leq" => "≤", "le" => "≤",
                      "geq" => "≥", "ge" => "≥", "neq" => "≠", "infty" => "∞", "ldots" => "…", "dots" => "…", "cdots" => "…", "cdot" => "·", "times" => "×",
                      "in" => "∈", "circ" => "∘", "cup" => "∪", "cap" => "∩", "subset" => "⊂", "sum" => "Σ", "models" => "⊨", "vdash" => "⊢", "neg" => "¬",
-                     "land" => "∧", "wedge" => "∧", "lor" => "∨", "vee" => "∨", "forall" => "∀", "exists" => "∃", "mid" => "|", "sqrt" => "√")
+                     "land" => "∧", "wedge" => "∧", "lor" => "∨", "vee" => "∨", "forall" => "∀", "exists" => "∃", "mid" => "|", "sqrt" => "√", "nu" => "ν", "int" => "∫", "iint" => "∬", "bigcup" => "⋃", "bigcap" => "⋂",
+                     "setminus" => "∖", "emptyset" => "∅", "ne" => "≠", "partial" => "∂", "sim" => "∼", "notin" => "∉", "pm" => "±", "ell" => "ℓ", "mapsto" => "↦",
+                     "Lambda" => "Λ", "Gamma" => "Γ", "psi" => "ψ", "Psi" => "Ψ", "eta" => "η", "chi" => "χ", "zeta" => "ζ", "approx" => "≈", "supset" => "⊃",
+                     "subsetneq" => "⊊", "subseteq" => "⊆", "colon" => ":", "sharp" => "♯", "langle" => "⟨", "rangle" => "⟩", "Rightarrow" => "⇒", "asymp" => "≍",
+                     "downarrow" => "↓", "equiv" => "≡", "nabla" => "∇", "simeq" => "≃", "leftrightarrow" => "↔")
+const FUNCIONES = Set(["dim", "log", "ln", "exp", "lim", "max", "min", "sup", "inf", "limsup", "liminf", "sin", "cos", "tan", "det", "arg", "gcd"])   # (con su nombre)
 
+const FRACCION = r"\\[dt]?frac\s*(\{[^{}]*\}|\\[a-zA-Z]+|\w)\s*(\{[^{}]*\}|\\[a-zA-Z]+|\w)"
 "Un texto con fórmulas de LaTeX, legible sin dibujarlas (`\$f_c(z)=z^2\$` → f_c(z)=z^2)."
 function sin_latex(s)
     f = function (m)
         x = replace(chop(m; head = 1, tail = 1), "\\{" => "\u27e6", "\\}" => "\u27e7", r"\\[,;:! ]" => " ")   # (las llaves que se ven)
         x = replace(x, r"\\(?:mathcal|mathbb|mathbf|text|mathrm|operatorname)\s*\{?(\w+)\}?" => s"\1")
-        x = replace(x, r"\\([a-zA-Z]+)" => w -> get(GRIEGAS, w[2:end], ""))
+        fraccion(w) = (p = match(FRACCION, w); en(q) = (q = strip(q, ['{', '}']); occursin(r"[-+ /]", q) ? "(" * q * ")" : q); en(p[1]) * "/" * en(p[2]))
+        for _ in 1:3; x = replace(x, FRACCION => fraccion); end                                   # (también unas dentro de otras)
+        x = replace(x, r"\\[a-zA-Z]+" => function (w)
+            n = w[2:end]
+            n in FUNCIONES ? n * " " : get(GRIEGAS, n, "")
+        end)
+        x = replace(x, r"\b(dim|lim|limsup|liminf|max|min|sup|inf|log) (?=[_^({⟦])" => s"\1", r" {2,}" => " ")
         return strip(replace(x, r"[{}\\]" => "", "\u27e6" => "{", "\u27e7" => "}"))
     end
     return strip(replace(replace(string(s), r"\$[^$]+\$" => f), "`" => "", "**" => ""))

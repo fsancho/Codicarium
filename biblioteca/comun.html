@@ -125,7 +125,7 @@ function pruebalo(p) {
       <span class="gris">${esc(TIPOS[x.tipo] || x.tipo)} ·</span> ${x.texto.replace(/<[^>]*>/g, '')} ${p.generado ? `<a href="/portal/${esc(p.id)}/?prueba=${encodeURIComponent(x.id)}#pruebalo" target="_blank">${t('Verla')}</a>` : ''}
       ${x.tipo !== 'camino' ? '' : `${x.destinos.length ? `<ul class="destinos">${x.destinos.map((d, k) => `<li>${esc(d.texto)} <span class="gris">(${esc(d.codice)})</span> <button class="sec" data-quitar="${k}" title="${esc(t('Quitar este destino'))}">×</button></li>`).join('')}</ul>`
           : `<p class="nota">${t('Sin destinos propios: los elige el motor entre las ideas más usadas.')}</p>`}
-        <form><input list="ideas-${esc(p.id)}" data-idea required placeholder="${esc(t('Una idea de los códices…'))}"><input data-texto placeholder="${esc(t('El texto de su botón (si no, su nombre)'))}"><button class="sec">${t('Añadir destino')}</button></form>`}</div>`).join('')}
+        <form><input list="ideas-${esc(p.id)}" data-idea required placeholder="${esc(t('Una idea de los códices…'))}"><input data-texto placeholder="${esc(t('Cómo se presenta (si no, su nombre)'))}"><button class="sec">${t('Añadir destino')}</button></form>`}</div>`).join('')}
     <datalist id="ideas-${esc(p.id)}"></datalist></details>`;
 }
 function prepararPruebalo() {

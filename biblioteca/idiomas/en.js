@@ -474,7 +474,7 @@
 "Quitar este destino": "Remove this destination",
 "Sin destinos propios: los elige el motor entre las ideas más usadas.": "No destinations of its own: the engine picks them from the most used ideas.",
 "Una idea de los códices…": "An idea from the codices…",
-"El texto de su botón (si no, su nombre)": "The text of its button (its name if empty)",
+"Cómo se presenta (si no, su nombre)": "How it is introduced (its name if empty)",
 "Añadir destino": "Add destination",
 "Elige la idea en la lista que sale al escribir.": "Choose the idea from the list that appears as you type.",
 "Para elegir una idea, primero genera la biblioteca aquí.": "To choose an idea, generate the library here first.",

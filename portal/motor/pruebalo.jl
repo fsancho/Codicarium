@@ -7,8 +7,9 @@ si puede ser). La colección está en pruebalo.toml de la biblioteca (o, si no l
              registra window.PRUEBALO['julia'] = (caja, U) => {…}, que dibuja en `caja`;
   · codigo — código de JavaScript (`fuente`) que se cambia y se ejecuta: pinta(fila), una fila de ceros y unos, o
              pinta(rejilla), todas a la vez; `botones` = [{texto, busca, pon}], cambios rápidos (busca: expresión regular);
-  · camino — hasta una idea, con lo que hace falta antes según el mapa de conceptos: `destinos`, uno por línea. Sin
-             `destinos`, los elige el motor.
+  · camino — hasta una idea, con lo que hace falta antes según el mapa de conceptos: `destinos`, una lista de ideas, una
+             por línea; cada visita saca una (ninguna se repite hasta que han salido todas). Sin `destinos`, las elige el
+             motor. Mejor ideas con 5 a 12 pasos: con menos no hay camino, y con más, no se acaba.
 
 Aquí, leerla y cambiarla (lo usa el Scriptorium, «Portal y referencias»): activar una pieza, y añadir o quitar destinos.
 Se cambian solo esas líneas del fichero: los comentarios y lo demás se quedan como están.
@@ -65,7 +66,7 @@ end
 
 texto_toml(s) = replace(strip(replace(string(s), r"\s+" => " ")), "\\" => "\\\\", "\"" => "\\\"")
 
-"Añade a un camino la idea `concepto` (su id) del códice `codice` (su título), con el texto de su botón."
+"Añade a un camino la idea `concepto` (su id) del códice `codice` (su título), con el texto con que sale."
 function anadir_destino!(carpeta, id, codice, concepto, texto)
     any(strip(string(x)) == "" for x in (codice, concepto, texto)) && error("falta el códice, la idea o su texto")
     cambiar!(carpeta, id) do ls

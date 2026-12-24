@@ -164,7 +164,7 @@ function ponerMesa() {
     <p class="pasa">${p.texto} ${p.enlace ? `<a hidden data-i="${p.i}">${p.enlace}</a>` : ''}</p></div>`).join('');
   const bs = [...mesa.querySelectorAll('.modos button')];
   bs.forEach((b, k) => { b.onclick = () => modo(k); b.onkeydown = e => { const d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); modo((k + d + bs.length) % bs.length, true); } }; });
-  $('#otras').hidden = Q.piezas.filter(p => p.activa).length <= puestas.length && !puestas.some(p => p.destinos?.length > 3);
+  $('#otras').hidden = Q.piezas.filter(p => p.activa).length <= puestas.length && !puestas.some(p => p.destinos?.length > 1);
   def.then(() => mesa.querySelectorAll('.pasa a[data-i]').forEach(a => { const u = DEF[+a.dataset.i]?.[1]; if (u) { a.href = u; a.hidden = false; } })).catch(() => {});
   if (ponerMesa.cerca) modo(0);
 }
@@ -211,9 +211,13 @@ function codigo(caja, p) {
 // el camino mínimo hasta una idea, con los requisitos del mapa
 async function camino(caja, p) {
   try { await def; } catch { return; }
-  let destino = -1, sabidos = new Set(), abierto = -1;
-  const ds = [...p.destinos]; if (ds.length > 3) { ds.sort(() => Math.random() - .5); ds.length = 3; }
-  caja.innerHTML = `<div class="metas"><span>${ {{tjs:Quiero llegar a}} }</span>${ds.map(d => `<button type="button" data-d="${d.i}">${esc(d.texto)}</button>`).join('')}</div><p class="nota"></p><ol class="camino"></ol>`;
+  // (una idea de su lista, al azar: ninguna se repite hasta que han salido todas)
+  let vistas = []; try { vistas = JSON.parse(localStorage.getItem('biblioteca-caminos')) || []; } catch {}
+  let quedan = p.destinos.filter(d => !vistas.includes(d.texto)); if (!quedan.length) { quedan = p.destinos.filter(d => d.texto !== vistas[vistas.length - 1]); vistas = vistas.slice(-1); }
+  const meta = azar(quedan.length ? quedan : p.destinos), destino = meta.i, l = LIB[C[destino][L]];
+  try { localStorage.setItem('biblioteca-caminos', JSON.stringify([...vistas, meta.texto])); } catch {}
+  let sabidos = new Set(), abierto = destino;
+  caja.innerHTML = `<p class="meta">${ {{tjs:Quiero llegar a}} } <strong>${esc(meta.texto)}</strong> <span lang="${esc(l.idioma)}">${esc(l.titulo)}</span></p><p class="nota"></p><ol class="camino"></ol>`;
   const nota = caja.querySelector('.nota'), lista = caja.querySelector('ol');
   const hasta = i => { const o = [], v = new Set(); (function ir(k) { if (v.has(k) || (sabidos.has(k) && k !== i)) return; v.add(k); D.req[k].filter(r => r[1]).forEach(r => ir(r[0])); o.push(k); })(i); return o; };
   function pintarlo() {
@@ -224,8 +228,7 @@ async function camino(caja, p) {
       ${i === abierto ? `<p>${esc(DEF[i][0])} <a href="${esc(DEF[i][1])}">${ {{tjs:Leerlo}} }</a></p>` : ''}</li>`).join('');
   }
   lista.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.se) sabidos.add(+b.dataset.se); else abierto = abierto === +b.dataset.i ? -1 : +b.dataset.i; pintarlo(); };
-  const metas = [...caja.querySelectorAll('.metas button')];
-  metas.forEach(b => b.onclick = () => { destino = abierto = +b.dataset.d; sabidos.clear(); metas.forEach(x => x.setAttribute('aria-pressed', x === b)); pintarlo(); }); metas[0].click();
+  pintarlo();
 }
 $('#otras').onclick = () => { ponerMesa(); mesa.querySelector('.modos button').focus(); };
 // (la primera pieza se hace al acercarse a ella)
