@@ -13,7 +13,7 @@ los capítulos) y definiciones.json (las definiciones y sus direcciones, que se 
 van dos veces: en texto corriente (sin_latex), para el campo y el buscador, y con su LaTeX, para dibujarlas (recursos/formulas.js).
 =#
 
-const PALETA = ["#1d3a5f", "#8b1e1e", "#a87415", "#3f6b4f", "#6d4a73", "#2f7486", "#8a4b2f", "#6f7a1f", "#a8436f", "#5b6470"]   # (la misma de index-rerum.html)
+const PALETA = ["#1d3a5f", "#8b1e1e", "#a87415", "#3f6b4f", "#6d4a73", "#2f7486", "#8a4b2f", "#6f7a1f", "#a8436f", "#5b6470", "#5560b5"]   # (la misma de index-rerum.html)
 const GRIEGAS = Dict("Delta" => "Δ", "lambda" => "λ", "mu" => "μ", "alpha" => "α", "beta" => "β", "gamma" => "γ", "delta" => "δ", "sigma" => "σ",
                      "Sigma" => "Σ", "varepsilon" => "ε", "epsilon" => "ε", "omega" => "ω", "Omega" => "Ω", "pi" => "π", "Pi" => "Π", "phi" => "φ",
                      "varphi" => "φ", "Phi" => "Φ", "theta" => "θ", "rho" => "ρ", "tau" => "τ", "to" => "→", "rightarrow" => "→", "leq" => "≤", "le" => "≤",

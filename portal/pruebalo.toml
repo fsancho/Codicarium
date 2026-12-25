@@ -453,3 +453,68 @@ for (let n = from; n < from + 90; n += 2) {
     row.push(a % n > 0 && power(a, n-1, n) !== 1)
   paint(row)
 }'''
+
+[[pieza]]
+id = "mariposa"
+tipo = "figura"
+activa = true
+figura = "mariposa"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "Tres ecuaciones que imitan el tiempo que hará, y dos comienzos que se diferencian en una milésima. Durante un rato parecen el mismo. Mueve el tiempo y busca cuándo dejan de serlo."
+codice = "Sistemas dinámicos y caos"
+concepto = "el_tiempo_que_hara.lorenz"
+enlace = "Por qué ocurre, en <i>Sistemas dinámicos y caos</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "Three equations that imitate the weather, and two starts that differ by one thousandth. For a while they look the same. Move time along and find out when they stop being so."
+enlace = "Why it happens, in <i>Sistemas dinámicos y caos</i> (in Spanish)"
+
+[[pieza]]
+id = "cascada"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Una población que salta de un año a otro. Cada fila tiene algo más de crías que la de encima, y se pintan los tamaños por los que pasa: primero uno, luego dos, cuatro… y al final, casi todos. Acércate a un trozo."
+codice = "Sistemas dinámicos y caos"
+concepto = "una_poblacion_que_salta.duplicacion"
+enlace = "Qué está pasando, en <i>Sistemas dinámicos y caos</i>"
+grupo_botones = "Crías"
+botones = [{texto = "de 2,8 a 4", busca = 'desde = .+', pon = "desde = 2.8, hasta = 4"}, {texto = "de 3,4 a 3,6", busca = 'desde = .+', pon = "desde = 3.4, hasta = 3.6"}, {texto = "de 3,8 a 3,9", busca = 'desde = .+', pon = "desde = 3.8, hasta = 3.9"}]
+fuente = '''
+const desde = 2.8, hasta = 4
+
+for (let i = 0; i <= 150; i++) {
+  const r = desde + (hasta - desde) * i/150
+  let x = 0.4   // de 0 a 1: lleno
+  const fila = Array(240).fill(0)
+  for (let año = 0; año < 1200; año++) {
+    x = r * x * (1 - x)  // la regla
+    if (año > 1000)  // los últimos
+      fila[Math.floor(240 * x)] = 1
+  }
+  pinta(fila)
+}'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "A population that jumps from one year to the next. Each row has slightly more offspring than the one above, and the sizes it goes through are painted: first one, then two, four… and in the end, almost all of them. Zoom in on a piece."
+enlace = "What is going on, in <i>Sistemas dinámicos y caos</i> (in Spanish)"
+grupo_botones = "Offspring"
+botones = [{texto = "2.8 to 4", busca = 'from = .+', pon = "from = 2.8, to = 4"}, {texto = "3.4 to 3.6", busca = 'from = .+', pon = "from = 3.4, to = 3.6"}, {texto = "3.8 to 3.9", busca = 'from = .+', pon = "from = 3.8, to = 3.9"}]
+fuente = '''
+const from = 2.8, to = 4
+
+for (let i = 0; i <= 150; i++) {
+  const r = from + (to - from) * i/150
+  let x = 0.4   // from 0 to 1: full
+  const row = Array(240).fill(0)
+  for (let year = 0; year < 1200; year++) {
+    x = r * x * (1 - x)  // the rule
+    if (year > 1000)  // the last ones
+      row[Math.floor(240 * x)] = 1
+  }
+  paint(row)
+}'''

@@ -5,35 +5,35 @@
    "web": "https://fsancho.github.io/Inteligencia-Artificial/",
    "conceptos": 870,
    "huella": "9f94f38dcffb",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
   },
   {
    "titulo": "Lógica Informática",
    "web": "https://fsancho.github.io/Logica-Informatica/",
    "conceptos": 125,
    "huella": "f4b1bbfea7a6",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
   },
   {
    "titulo": "Fractales y Procesos Iterados",
    "web": "https://fsancho.github.io/Fractales-y-Procesos-Iterados/",
    "conceptos": 296,
    "huella": "0a07060fb15a",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
   },
   {
    "titulo": "NetLogo",
    "web": "https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/",
    "conceptos": 176,
    "huella": "aa20f9db8a4f",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
   },
   {
    "titulo": "Introducción a la Inferencia Causal",
    "web": "https://fsancho.github.io/Introduccion-a-la-Inferencia-Causal/",
    "conceptos": 69,
    "huella": "ce2b58915d20",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
   },
   {
    "titulo": "Teoría de la Computabilidad",
@@ -41,7 +41,7 @@
    "anadido": "2026-12-25",
    "conceptos": 92,
    "huella": "a2fc3d6f3371",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
   },
   {
    "titulo": "Probabilidad con simulación",
@@ -49,7 +49,7 @@
    "anadido": "2026-12-25",
    "conceptos": 119,
    "huella": "5229fb21db34",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
   },
   {
    "titulo": "Algoritmos y complejidad",
@@ -57,7 +57,15 @@
    "anadido": "2026-12-25",
    "conceptos": 90,
    "huella": "06bb7973acd5",
-   "buscado": "2026-12-25"
+   "buscado": "2026-12-26"
+  },
+  {
+   "titulo": "Sistemas dinámicos y caos",
+   "web": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/",
+   "anadido": "2026-12-26",
+   "conceptos": 88,
+   "huella": "0100b3506158",
+   "buscado": "2026-12-26"
   }
  ],
  "genericos": [
@@ -6022,6 +6030,450 @@
   },
   {
    "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.autovectores",
+    "nombre": "Autovalores y autovectores",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "Un autovector de una matriz cuadrada A es un vector v ≠ 0 que A solo estira: A v = λ v, con λ su autovalor. Una matriz simétrica tiene autovalores reales y autovectores perpendiculares; los de una matriz de covarianza son las direcciones principales de los datos (PCA), y la distribución estacionaria de una cadena de Markov es un autovector de autovalor 1.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "%C3%A1lgebra_lineal/autovalores_y_autovectores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "zorros_y_conejos.equilibrios_plano",
+    "nombre": "Clasificar un equilibrio del plano",
+    "capitulo": "Zorros y conejos",
+    "descripcion": "La traza y el determinante de la matriz de derivadas dicen si atrae, repele, da vueltas o es una silla.",
+    "pagina": "Zorros_y_Conejos/index.html",
+    "ancla": "la_teor%C3%ADa/cualquier_equilibrio_en_el_plano"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "lo que decide si se acerca o se va",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.clases_wolfram",
+    "nombre": "Clases de Wolfram",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Los autómatas celulares caen en cuatro clases: uniforme (250), estructuras estables o periódicas (108, 184), caos de aspecto aleatorio (30, 90) y complejidad, con estructuras que se mueven e interactúan (110), \"en el borde del caos\". Se distinguen por su sensibilidad a las condiciones iniciales; la regla 30 se ha usado como generador pseudoaleatorio.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales/las_cuatro_clases_de_wolfram"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.caos",
+    "nombre": "Caos",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Ciclos por todas partes, órbitas que lo visitan todo y dependencia sensible, a la vez.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_es_el_caos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "las reglas de clase 3, las que no se calman",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.clases_wolfram",
+    "nombre": "Clases de Wolfram",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Los autómatas celulares caen en cuatro clases: uniforme (250), estructuras estables o periódicas (108, 184), caos de aspecto aleatorio (30, 90) y complejidad, con estructuras que se mueven e interactúan (110), \"en el borde del caos\". Se distinguen por su sensibilidad a las condiciones iniciales; la regla 30 se ha usado como generador pseudoaleatorio.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales/las_cuatro_clases_de_wolfram"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_decimal_de_menos.sensibilidad",
+    "nombre": "Dependencia sensible de las condiciones iniciales",
+    "capitulo": "Un decimal de menos",
+    "descripcion": "Junto a cualquier comienzo hay otro, tan próximo como se quiera, cuya órbita acaba lejos de la suya.",
+    "pagina": "Un_Decimal_de_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_que_solo_separa"
+   },
+   "formas": [
+    "sensibilidad a las condiciones iniciales"
+   ],
+   "por_que": "en las de clase 3, un cambio en una célula se extiende a todas",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.consenso",
+    "nombre": "Consenso por promedios",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Coordinación sin negociar: cada agente, que solo habla con sus vecinos, sustituye en cada ronda su valor por la media del suyo y los de sus vecinos; si la red es conexa, todos acaban con el mismo valor.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "coordinaci%C3%B3n_sin_negociaci%C3%B3n_el_consenso"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "relojes_que_se_ponen_de_acuerdo.sincronizacion",
+    "nombre": "Sincronización de dos relojes",
+    "capitulo": "Relojes que se ponen de acuerdo",
+    "descripcion": "Dos relojes que se notan acaban al mismo ritmo si el tirón supera la diferencia de velocidades.",
+    "pagina": "Relojes_que_se_Ponen_de_Acuerdo/index.html",
+    "ancla": "la_teor%C3%ADa/dos_relojes_engancharse_o_no"
+   },
+   "formas": [
+    "sincronizacion"
+   ],
+   "por_que": "ponerse de acuerdo sin que nadie mande",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.criticidad_autoorganizada",
+    "nombre": "Criticidad autoorganizada",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Un sistema la presenta cuando su propia dinámica lo lleva, sin ajustar ningún parámetro, a un estado crítico en el que las respuestas a una perturbación tienen todos los tamaños, según una ley de potencias (terremotos, extinciones, incendios, según Bak).",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "fen%C3%B3menos_cr%C3%ADticos/la_pila_de_arena_criticidad_autoorganizada"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "relojes_que_se_ponen_de_acuerdo.acoplamiento_critico",
+    "nombre": "El acuerdo empieza de repente",
+    "capitulo": "Relojes que se ponen de acuerdo",
+    "descripcion": "Por debajo de K = 2/(πg(0)) no hay acuerdo; por encima, sí, y crece como una raíz.",
+    "pagina": "Relojes_que_se_Ponen_de_Acuerdo/index.html",
+    "ancla": "la_teor%C3%ADa/muchos_la_media_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un umbral; allí el sistema va solo hacia él",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.regla_cadena",
+    "nombre": "Derivada y regla de la cadena",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "La derivada de f en x es la pendiente de la recta que mejor aproxima f cerca de x (el límite de (f(x+h) − f(x))/h); es 0 en un mínimo o un máximo sin bordes. La de una función compuesta se obtiene con la regla de la cadena, (f(g(x)))' = f'(g(x)) g'(x), que es la base de la retropropagación y de la diferenciación automática.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "c%C3%A1lculo/derivadas_y_regla_de_la_cadena"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.estabilidad_pendiente",
+    "nombre": "La pendiente decide si atrae",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Un punto fijo atrae si la derivada en él tiene valor absoluto menor que 1, y repele si es mayor.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_decide_la_pendiente"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la pendiente de una regla repetida es un producto",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.descenso_gradiente",
+    "nombre": "Descenso del gradiente",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Método para minimizar una función diferenciable moviéndose iterativamente en la dirección opuesta al gradiente: θ ← θ − η∇J(θ). Se detiene cuando la norma del gradiente o la mejora son muy pequeñas o se agotan las iteraciones.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "descenso_del_gradiente/algoritmo_b%C3%A1sico"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_paso_demasiado_largo.paso_maximo",
+    "nombre": "El paso máximo de Euler",
+    "capitulo": "Un paso demasiado largo",
+    "descripcion": "Un equilibrio que atrae a ritmo k también atrae a Euler solo si el paso es menor que 2/k.",
+    "pagina": "Un_Paso_Demasiado_Largo/index.html",
+    "ancla": "la_teor%C3%ADa/euler_es_iterar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "con el paso demasiado largo, se aleja",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.descenso_gradiente",
+    "nombre": "Descenso del gradiente",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Método para minimizar una función diferenciable moviéndose iterativamente en la dirección opuesta al gradiente: θ ← θ − η∇J(θ). Se detiene cuando la norma del gradiente o la mejora son muy pequeñas o se agotan las iteraciones.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "descenso_del_gradiente/algoritmo_b%C3%A1sico"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_paso_demasiado_largo.metodo_euler",
+    "nombre": "Método de Euler",
+    "capitulo": "Un paso demasiado largo",
+    "descripcion": "Avanzar en línea recta, a trozos, con la velocidad que se lleva. Su error es proporcional al paso.",
+    "pagina": "Un_Paso_Demasiado_Largo/index.html",
+    "ancla": "la_teor%C3%ADa/euler_es_iterar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "también es dar pasos, y también tiene un paso máximo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.energia_hopfield",
+    "nombre": "Energía y atractores de Hopfield",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Con E(x) = −½ xᵀWx, W simétrica y diagonal nula, cada actualización asíncrona mantiene o baja la energía, así que la red acaba en un mínimo local (atractor). Sin temperatura, es un ascenso de colinas.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "del_aut%C3%B3mata_la_red_neuronal/redes_de_hopfield_memorias_que_son_atractores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "zorros_y_conejos.cantidad_conservada",
+    "nombre": "Cantidad conservada",
+    "capitulo": "Zorros y conejos",
+    "descripcion": "Una función del estado que no cambia con el tiempo: las soluciones no pueden salirse de sus curvas de nivel.",
+    "pagina": "Zorros_y_Conejos/index.html",
+    "ancla": "la_teor%C3%ADa/algo_que_no_cambia"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una función que ordena el movimiento: allí baja, aquí no cambia",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.energia_hopfield",
+    "nombre": "Energía y atractores de Hopfield",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Con E(x) = −½ xᵀWx, W simétrica y diagonal nula, cada actualización asíncrona mantiene o baja la energía, así que la red acaba en un mínimo local (atractor). Sin temperatura, es un ascenso de colinas.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "del_aut%C3%B3mata_la_red_neuronal/redes_de_hopfield_memorias_que_son_atractores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.punto_fijo",
+    "nombre": "Punto fijo",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Un valor que la regla deja donde está: f(p) = p. En la figura, donde la gráfica corta a la diagonal.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "recordar es caer en un punto fijo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arquitecturas.histeresis",
+    "nombre": "Histéresis en la reconsideración",
+    "capitulo": "Arquitecturas de Agentes",
+    "descripcion": "El agente BDI solo abandona su intención por otra opción si esta es mejor por un margen (la histéresis), como el termostato que no enciende y apaga sin parar cerca del umbral.",
+    "pagina": "Arquitecturas_de_Agentes/index.html",
+    "ancla": "la_arquitectura_bdi/el_ciclo_bdi"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "pescar_un_poco_mas.histeresis",
+    "nombre": "Histéresis: no basta con volver atrás",
+    "capitulo": "Pescar un poco más",
+    "descripcion": "Tras pasar un punto sin retorno, dejar el parámetro como estaba no devuelve al sistema a donde estaba.",
+    "pagina": "Pescar_un_Poco_Mas/index.html",
+    "ancla": "de_vuelta_al_caladero"
+   },
+   "formas": [
+    "histeresis"
+   ],
+   "por_que": "el umbral para ir no es el de volver",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "mdp.iteracion_valor",
+    "nombre": "Iteración del valor",
+    "capitulo": "Procesos de Decisión de Markov",
+    "descripcion": "Algoritmo que aplica repetidamente la actualización de Bellman U_{k+1}(s) = max_a (R(s,a) + γ Σ T(s'|s,a) U_k(s')) hasta converger a U*, de la que se extrae la política óptima.",
+    "pagina": "Procesos_Decision_Markov/index.html",
+    "ancla": "algoritmos_para_toma_de_decisiones/iteraci%C3%B3n_del_valor"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.contraccion",
+    "nombre": "Contracción y un solo punto fijo",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Una regla que acorta todas las distancias por un factor fijo menor que 1 tiene un solo punto fijo, y toda órbita va a él.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa/desde_cualquier_sitio"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "funciona porque es una contracción",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "modelos_basicos.knn",
+    "nombre": "k vecinos más cercanos (kNN)",
+    "capitulo": "Modelos Básicos",
+    "descripcion": "Clasificador supervisado que asigna a un nuevo ejemplo la clase mayoritaria entre sus k ejemplos de entrenamiento más cercanos según una distancia; los empates se resuelven por la menor distancia media.",
+    "pagina": "Modelos_Basicos/index.html",
+    "ancla": "knn_un_modelo_supervisado_basado_en_ejemplos"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "azar_o_regla.prediccion_vecinos",
+    "nombre": "Predecir con el pasado más parecido",
+    "capitulo": "¿Azar o regla?",
+    "descripcion": "Buscar en la serie el momento más parecido al de ahora, y decir que pasará lo que pasó entonces.",
+    "pagina": "Azar_o_Regla/index.html",
+    "ancla": "experimentar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "lo que ocurrió la vez que más se parecía",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.parametro_orden",
+    "nombre": "Parámetro de orden",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Módulo de la media de los vectores unitarios de dirección de los N individuos: 1 si todos van en la misma dirección, cerca de 0 si van al azar. El orden local hace lo mismo en el vecindario de cada uno.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "bandadas"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "relojes_que_se_ponen_de_acuerdo.parametro_orden",
+    "nombre": "Parámetro de orden",
+    "capitulo": "Relojes que se ponen de acuerdo",
+    "descripcion": "La media de las fases, puestas en un círculo: 1 si van todas juntas y casi 0 si están repartidas.",
+    "pagina": "Relojes_que_se_Ponen_de_Acuerdo/index.html",
+    "ancla": "la_teor%C3%ADa/muchos_la_media_de_todos"
+   },
+   "formas": [
+    "parametro de orden"
+   ],
+   "nombres": [
+    "parametro de orden"
+   ],
+   "por_que": "la misma media de flechas: allí, de pájaros",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.p_valor",
+    "nombre": "Prueba de hipótesis y p-valor",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "Se supone que no hay diferencia (hipótesis nula) y se calcula la probabilidad de un resultado al menos tan extremo como el observado: el p-valor. No es la probabilidad de que la hipótesis nula sea cierta; uno grande no demuestra igualdad y uno pequeño no dice que la diferencia sea importante.",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "comparar_dos_algoritmos"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "azar_o_regla.series_barajadas",
+    "nombre": "Comparar con la serie barajada",
+    "capitulo": "¿Azar o regla?",
+    "descripcion": "Barajar conserva los valores y destruye el orden: si la serie se predice mejor que todas las barajadas, el orden importaba.",
+    "pagina": "Azar_o_Regla/index.html",
+    "ancla": "verificar/cu%C3%A1nto_hay_que_fiarse"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una de cada veinte veces",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.prueba_permutacion",
+    "nombre": "Prueba de permutación",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "Si dos algoritmos fueran iguales, daría igual qué resultado es de cuál: se intercambian al azar (dentro de cada pareja, o mezclando todo si no hay parejas) muchas veces y el p-valor es la proporción de veces en que la diferencia es tan grande como la observada. No supone ninguna distribución.",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "comparar_dos_algoritmos/emparejar"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "azar_o_regla.series_barajadas",
+    "nombre": "Comparar con la serie barajada",
+    "capitulo": "¿Azar o regla?",
+    "descripcion": "Barajar conserva los valores y destruye el orden: si la serie se predice mejor que todas las barajadas, el orden importaba.",
+    "pagina": "Azar_o_Regla/index.html",
+    "ancla": "verificar/cu%C3%A1nto_hay_que_fiarse"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "barajar para saber si es casualidad",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "redes.saturacion",
+    "nombre": "Saturación y gradiente que se desvanece",
+    "capitulo": "RN Feed-Forward",
+    "descripcion": "Las activaciones como la sigmoide tienen derivada casi nula lejos del origen, de modo que la neurona se satura y aprende muy despacio; en redes profundas esas derivadas pequeñas se multiplican y el gradiente se hace diminuto. ReLU, con derivada 1 para entradas positivas, lo evita.",
+    "pagina": "Redes_Feed_Forward/index.html",
+    "ancla": "funcionamiento_b%C3%A1sico_y_representaci%C3%B3n_matricial/feed_forward"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_decimal_de_menos.exponente_lyapunov",
+    "nombre": "Exponente de Lyapunov",
+    "capitulo": "Un decimal de menos",
+    "descripcion": "La media del logaritmo de la pendiente a lo largo de una órbita: el ritmo al que crece un error pequeño.",
+    "pagina": "Un_Decimal_de_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/un_n%C3%BAmero_para_cada_regla"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un producto de muchas pendientes, que crece o se apaga",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "juegos.teorema_minimax",
+    "nombre": "Teorema minimax",
+    "capitulo": "Adversarios e Incertidumbre",
+    "descripcion": "Resultado de von Neumann (1928): en juegos bipersonales de suma cero, con estrategias mixtas, max min = min max; ese valor común es el valor del juego y las estrategias que lo alcanzan forman un punto de silla óptimo.",
+    "pagina": "Incertidumbre/index.html",
+    "ancla": "juegos_con_adversario"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "zorros_y_conejos.equilibrios_plano",
+    "nombre": "Clasificar un equilibrio del plano",
+    "capitulo": "Zorros y conejos",
+    "descripcion": "La traza y el determinante de la matriz de derivadas dicen si atrae, repele, da vueltas o es una silla.",
+    "pagina": "Zorros_y_Conejos/index.html",
+    "ancla": "la_teor%C3%ADa/cualquier_equilibrio_en_el_plano"
+   },
+   "formas": [
+    "punto de silla"
+   ],
+   "decision": "no",
+   "a_mano": true
+  },
+  {
+   "a": {
     "libro": "Lógica Informática",
     "id": "lpo.compacidad",
     "nombre": "Teorema de compacidad",
@@ -7625,6 +8077,724 @@
   },
   {
    "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.contraccion",
+    "nombre": "Aplicación contractiva",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "$f:X\\to X$ es $c$-contractiva si $d(f(x),f(y))\\le c\\,d(x,y)$ con $0\\le c < 1$ (constante de contractividad o de Lipschitz). Si hay igualdad, $f$ es una similitud de razón $c$.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "el_teorema_de_la_contracci%C3%B3n_de_banach"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.contraccion",
+    "nombre": "Contracción y un solo punto fijo",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Una regla que acorta todas las distancias por un factor fijo menor que 1 tiene un solo punto fijo, y toda órbita va a él.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa/desde_cualquier_sitio"
+   },
+   "formas": [
+    "contraccion"
+   ],
+   "por_que": "la regla que acerca todos los puntos",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.componentes_hiperbolicas",
+    "nombre": "Componentes hiperbólicas del conjunto de Mandelbrot",
+    "capitulo": "Polinomios cuadráticos: el conjunto de Mandelbrot",
+    "descripcion": "Para cada periodo $p$, los $c$ para los que $f_c$ tiene un ciclo atractor de periodo $p$ forman un abierto contenido en $\\mathcal M$; sus componentes conexas son las componentes hiperbólicas (el cardioide, los brotes), y el multiplicador del ciclo lleva cada una biyectivamente sobre $\\mathbb D$ (Douady-Hubbard).",
+    "pagina": "P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html",
+    "ancla": "el_conjunto_de_mandelbrot"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "una_poblacion_que_salta.ventana_periodica",
+    "nombre": "Ventanas de orden dentro del caos",
+    "capitulo": "Una población que salta",
+    "descripcion": "Tramos de r, entre los caóticos, en los que aparece un ciclo que atrae, como el de tres junto a 3.83.",
+    "pagina": "Una_Poblacion_que_Salta/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_isla/una_ventana"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "cada ventana es una mancha del conjunto de Mandelbrot",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.conjugacion",
+    "nombre": "Conjugación afín de polinomios",
+    "capitulo": "Dinámica de polinomios: primeras definiciones",
+    "descripcion": "Dos polinomios $f$ y $g$ son conjugados si $g=h^{-1}\\circ f\\circ h$ con $h(z)=\\alpha z+\\beta$; entonces $g^k=h^{-1}\\circ f^k\\circ h$, y la conjugación lleva órbitas en órbitas y conserva periodos y multiplicadores: es un cambio de coordenadas que no altera la dinámica.",
+    "pagina": "P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html",
+    "ancla": "%C3%B3rbitas_puntos_peri%C3%B3dicos_y_multiplicadores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.conjugacion",
+    "nombre": "Reglas conjugadas",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Dos reglas que son la misma con otro nombre para los puntos: hay una traducción continua en los dos sentidos.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "la_teor%C3%ADa/traducir_una_regla_en_otra"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma regla con otras coordenadas",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.conjunto_cantor",
+    "nombre": "Conjunto ternario de Cantor",
+    "capitulo": "Introducción",
+    "descripcion": "Puntos de $[0,1]$ que se escriben en base 3 sin el dígito 1. Es el único compacto con $\\mathbf C=\\frac13\\mathbf C\\cup(\\frac13\\mathbf C+\\frac23)$, atractor del IFS $\\{x/3,\\ x/3+2/3\\}$, y las iteradas de cualquier compacto convergen a él en la distancia de Hausdorff.",
+    "pagina": "Introduccion_IFS/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.cantor_escapes",
+    "nombre": "El conjunto de los que no escapan",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Con r mayor que 4 casi todos los puntos se van, y los que se quedan forman un conjunto de Cantor.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "verificar/romper_otra_por_encima_de_cuatro"
+   },
+   "formas": [
+    "conjunto de cantor"
+   ],
+   "por_que": "lo que queda al quitar siempre el trozo de en medio",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.dimension_semejanza",
+    "nombre": "Dimensión de semejanza y ecuación de Moran",
+    "capitulo": "Dimensión de atractores: el teorema de Moran",
+    "descripcion": "Para un IFS de semejanzas de razones $r_i$, la única solución $s$ de $\\sum_i r_i^s=1$ (ecuación de Moran); con razones iguales, $s=\\frac{\\log N}{\\log(1/r)}$. Además $\\sum_{\\omega\\in W_n}r_\\omega^s=1$. Si las piezas se solapan mucho, la dimensión del atractor puede ser menor.",
+    "pagina": "P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html",
+    "ancla": "la_dimensi%C3%B3n_de_semejanza"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "estirar_y_doblar.kaplan_yorke",
+    "nombre": "La dimensión, con los exponentes",
+    "capitulo": "Estirar y doblar",
+    "descripcion": "En los atractores típicos del plano, la dimensión es 1 más el exponente que estira entre el que encoge.",
+    "pagina": "Estirar_y_Doblar/index.html",
+    "ancla": "la_teor%C3%ADa/el_hojaldre"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "otra dimensión que se calcula sin contar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.dimension_cajas",
+    "nombre": "Dimensión por cajas",
+    "capitulo": "La dimensión por cajas",
+    "descripcion": "Para $X\\subset\\mathbb R^d$ acotado, $N_\\varepsilon(X)$ es el menor número de bolas de radio $\\varepsilon$ que lo recubren; $\\overline{\\dim}_B X$ y $\\underline{\\dim}_B X$ son el límite superior e inferior de $\\frac{\\log N_\\varepsilon(X)}{\\log(1/\\varepsilon)}$, y si coinciden, $\\dim_B X$.",
+    "pagina": "P3La_Dimension_por_Cajas/index.html",
+    "ancla": "definici%C3%B3n"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "estirar_y_doblar.dimension_cajas",
+    "nombre": "Dimensión de cajas",
+    "capitulo": "Estirar y doblar",
+    "descripcion": "El exponente con el que crece el número de cuadraditos necesarios para cubrir un conjunto, al hacerlos más pequeños.",
+    "pagina": "Estirar_y_Doblar/index.html",
+    "ancla": "la_teor%C3%ADa/el_hojaldre"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "contar cuadraditos cada vez más pequeños",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.caos_devaney",
+    "nombre": "Dinámica caótica sobre $\\mathcal J(f)$ (caos de Devaney)",
+    "capitulo": "Propiedades del conjunto de Julia",
+    "descripcion": "La restricción $f\\colon\\mathcal J\\to\\mathcal J$ es caótica en el sentido de Devaney: los puntos periódicos son densos, es topológicamente transitiva (hay órbitas densas, por Baire) y tiene dependencia sensible de las condiciones iniciales. Por eso no se pueden calcular con precisión órbitas largas en $\\mathcal J$.",
+    "pagina": "P4_Propiedades_del_Conjunto_de_Julia/index.html",
+    "ancla": "din%C3%A1mica_ca%C3%B3tica_sobre_mathcal_jf"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.caos",
+    "nombre": "Caos",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Ciclos por todas partes, órbitas que lo visitan todo y dependencia sensible, a la vez.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_es_el_caos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma definición, en un conjunto de Julia",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.caos_devaney",
+    "nombre": "Dinámica caótica sobre $\\mathcal J(f)$ (caos de Devaney)",
+    "capitulo": "Propiedades del conjunto de Julia",
+    "descripcion": "La restricción $f\\colon\\mathcal J\\to\\mathcal J$ es caótica en el sentido de Devaney: los puntos periódicos son densos, es topológicamente transitiva (hay órbitas densas, por Baire) y tiene dependencia sensible de las condiciones iniciales. Por eso no se pueden calcular con precisión órbitas largas en $\\mathcal J$.",
+    "pagina": "P4_Propiedades_del_Conjunto_de_Julia/index.html",
+    "ancla": "din%C3%A1mica_ca%C3%B3tica_sobre_mathcal_jf"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_decimal_de_menos.sensibilidad",
+    "nombre": "Dependencia sensible de las condiciones iniciales",
+    "capitulo": "Un decimal de menos",
+    "descripcion": "Junto a cualquier comienzo hay otro, tan próximo como se quiera, cuya órbita acaba lejos de la suya.",
+    "pagina": "Un_Decimal_de_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_que_solo_separa"
+   },
+   "formas": [
+    "dependencia sensible de las condiciones iniciales"
+   ],
+   "por_que": "una de las tres condiciones del caos",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.direcciones_atractor",
+    "nombre": "Direcciones de los puntos del atractor",
+    "capitulo": "El espacio de códigos y el atractor",
+    "descripcion": "Con $f_\\omega=f_{\\omega_1}\\circ\\cdots\\circ f_{\\omega_n}$ y $K_\\omega=f_\\omega(K)$: $\\operatorname{diam}K_{\\omega_1\\dots\\omega_n}\\to0$, $K_\\omega=\\bigcup_jK_{\\omega j}$, $\\bigcap_nK_{\\omega_1\\dots\\omega_n}=\\{x_\\omega\\}$, todo punto de $K$ es un $x_\\omega$, y si las piezas $f_j(K)$ son disjuntas $K$ es totalmente disconexo.",
+    "pagina": "El_Espacio_de_Codigos_y_el_Atractor/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.dinamica_simbolica",
+    "nombre": "Dinámica simbólica",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Apuntar solo en qué mitad está la órbita en cada paso: a cada palabra le toca un intervalo, y a cada sucesión, un punto.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_m%C3%A1s_f%C3%A1cil"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "nombrar un punto con una lista de letras",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.disco_periodo2",
+    "nombre": "Disco de periodo 2",
+    "capitulo": "Polinomios cuadráticos: el conjunto de Mandelbrot",
+    "descripcion": "$f_c$ tiene un ciclo atractor de periodo $2$ si y solo si $|c+1| < \\frac14$: el multiplicador del ciclo es $4(c+1)$. El disco toca al cardioide en $c=-\\frac34$.",
+    "pagina": "P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html",
+    "ancla": "el_conjunto_de_mandelbrot"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "una_poblacion_que_salta.duplicacion",
+    "nombre": "Duplicación del periodo",
+    "capitulo": "Una población que salta",
+    "descripcion": "Al subir r, un ciclo que atrae pierde la estabilidad y nace otro del doble de largo, y otra vez, infinitas veces antes de r = 3.57.",
+    "pagina": "Una_Poblacion_que_Salta/index.html",
+    "ancla": "la_teor%C3%ADa/la_cascada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma duplicación, en el mapa de Mandelbrot",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.ejemplo_z2",
+    "nombre": "El ejemplo de $z^2$ y sus perturbaciones $z^2+c$",
+    "capitulo": "Introducción",
+    "descripcion": "Para $f(z)=z^2$ las órbitas tienden a $0$ dentro del disco unidad y a $\\infty$ fuera; la circunferencia unidad, sobre la que $f$ actúa como la duplicación del ángulo (dinámica caótica), es el conjunto de Julia. Al perturbar a $z^2+c$ con $c$ pequeño la frontera sigue siendo una curva cerrada simple, pero fractal.",
+    "pagina": "P4_Introduccion/index.html",
+    "ancla": "motivaci%C3%B3n_el_ejemplo_de_z2_y_sus_perturbaciones"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_decimal_de_menos.regla_doblar",
+    "nombre": "La regla de doblar",
+    "capitulo": "Un decimal de menos",
+    "descripcion": "x ↦ 2x, quitando la parte entera: borra la primera cifra binaria y corre las demás.",
+    "pagina": "Un_Decimal_de_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_que_solo_separa"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "elevar al cuadrado es doblar el ángulo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.shift_de_bernoulli_es_mezclante",
+    "nombre": "El shift de Bernoulli es mezclante y ergódico",
+    "capitulo": "Convergencia del juego del caos a la medida invariante",
+    "descripcion": "$\\overline{\\mathbb P}(A\\cap T^{-n}B)\\to\\overline{\\mathbb P}(A)\\overline{\\mathbb P}(B)$ para todo par de medibles; en particular todo conjunto $T$-invariante tiene medida $0$ o $1$.",
+    "pagina": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html",
+    "ancla": "una_demostraci%C3%B3n_con_teor%C3%ADa_erg%C3%B3dica_el_teorema_de_elton"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "donde_pasa_el_tiempo.ergodico",
+    "nombre": "Sistema ergódico",
+    "capitulo": "Dónde pasa el tiempo",
+    "descripcion": "No se puede partir en dos trozos de los que no se salga: cada órbita típica los recorre todos.",
+    "pagina": "Donde_Pasa_el_Tiempo/index.html",
+    "ancla": "la_teor%C3%ADa/el_tiempo_de_una_%C3%B3rbita"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "recorrerlo todo sin partirse",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.shift_de_bernoulli_es_mezclante",
+    "nombre": "El shift de Bernoulli es mezclante y ergódico",
+    "capitulo": "Convergencia del juego del caos a la medida invariante",
+    "descripcion": "$\\overline{\\mathbb P}(A\\cap T^{-n}B)\\to\\overline{\\mathbb P}(A)\\overline{\\mathbb P}(B)$ para todo par de medibles; en particular todo conjunto $T$-invariante tiene medida $0$ o $1$.",
+    "pagina": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html",
+    "ancla": "una_demostraci%C3%B3n_con_teor%C3%ADa_erg%C3%B3dica_el_teorema_de_elton"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "el_gato_que_vuelve.mezcla",
+    "nombre": "Una regla que mezcla",
+    "capitulo": "El gato que vuelve",
+    "descripcion": "Tras muchos pasos, la parte de cualquier zona que está en otra es la que le toca por su tamaño.",
+    "pagina": "El_Gato_que_Vuelve/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_parece_ruido"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el ejemplo más limpio de regla que mezcla",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.estimacion_numerica_cajas",
+    "nombre": "Estimación numérica de la dimensión por conteo de cajas",
+    "capitulo": "La dimensión por cajas",
+    "descripcion": "Se cuenta el número $N_k$ de cuadrados de la malla de lado $2^{-k}$ que cortan a una aproximación del conjunto y se ajusta la pendiente de $\\log_2N_k$ frente a $k$. Es sensible a la elección de escalas; es el método de Richardson para las costas, que inspiró a Mandelbrot.",
+    "pagina": "P3La_Dimension_por_Cajas/index.html",
+    "ancla": "propiedades_de_la_dimensi%C3%B3n_por_cajas"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "estirar_y_doblar.dimension_cajas",
+    "nombre": "Dimensión de cajas",
+    "capitulo": "Estirar y doblar",
+    "descripcion": "El exponente con el que crece el número de cuadraditos necesarios para cubrir un conjunto, al hacerlos más pequeños.",
+    "pagina": "Estirar_y_Doblar/index.html",
+    "ancla": "la_teor%C3%ADa/el_hojaldre"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "medirla con el ordenador, y sus trampas",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.iteracion_punto_fijo",
+    "nombre": "Iteradas, órbitas y puntos fijos",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Las iteradas $f^{(0)}=\\mathrm{id}$, $f^{(n+1)}=f\\circ f^{(n)}$; la órbita de $x_0$ es la sucesión $(f^{(n)}(x_0))$, y $x_0$ es punto fijo si $f(x_0)=x_0$.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "el_teorema_de_la_contracci%C3%B3n_de_banach"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.orbita",
+    "nombre": "Órbita",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "La lista de valores que salen al aplicar una regla una y otra vez: x, f(x), f(f(x))…",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [
+    "orbita"
+   ],
+   "por_que": "repetir una regla y mirar adónde lleva",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.iteracion_punto_fijo",
+    "nombre": "Iteradas, órbitas y puntos fijos",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Las iteradas $f^{(0)}=\\mathrm{id}$, $f^{(n+1)}=f\\circ f^{(n)}$; la órbita de $x_0$ es la sucesión $(f^{(n)}(x_0))$, y $x_0$ es punto fijo si $f(x_0)=x_0$.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "el_teorema_de_la_contracci%C3%B3n_de_banach"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.punto_fijo",
+    "nombre": "Punto fijo",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Un valor que la regla deja donde está: f(p) = p. En la figura, donde la gráfica corta a la diagonal.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [
+    "punto fijo"
+   ],
+   "por_que": "lo que la regla deja quieto",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.julia_cantor_ifs",
+    "nombre": "$\\mathcal J(f_c)$ como atractor de un IFS cuando $c\\notin\\mathcal M$",
+    "capitulo": "Polinomios cuadráticos: el conjunto de Mandelbrot",
+    "descripcion": "Parte (2) del teorema fundamental: si la órbita de $0$ escapa, las dos ramas de $f_c^{-1}$ son contracciones de un dominio $W=U_{p-1}$ con su métrica hiperbólica, $K(f_c)=\\mathcal J(f_c)$ es el atractor de ese IFS, es homeomorfo al conjunto de Cantor y $f_c$ restringida a $\\mathcal J$ es conjugada al shift del espacio de códigos. Sus puntos periódicos son todos repulsores.",
+    "pagina": "P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html",
+    "ancla": "recordatorio_la_m%C3%A9trica_hiperb%C3%B3lica"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.cantor_escapes",
+    "nombre": "El conjunto de los que no escapan",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Con r mayor que 4 casi todos los puntos se van, y los que se quedan forman un conjunto de Cantor.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "verificar/romper_otra_por_encima_de_cuatro"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "con otro parámetro, los que se quedan también son polvo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.medida_invariante",
+    "nombre": "Medida invariante de un IFS probabilístico",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "$\\nu\\in\\mathcal M(X)$ es invariante (autosimilar) si $\\nu(B)=\\sum_j p_j\\,\\nu(f_j^{-1}(B))$ para todo Boreliano, es decir, $\\nu=\\sum_j p_j(f_j)_*\\nu$: la versión para medidas de $K=\\bigcup_j f_j(K)$.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "donde_pasa_el_tiempo.reparto_invariante",
+    "nombre": "Reparto invariante",
+    "capitulo": "Dónde pasa el tiempo",
+    "descripcion": "Un reparto de puntos que no cambia al aplicar la regla, aunque se muevan todos.",
+    "pagina": "Donde_Pasa_el_Tiempo/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto_que_no_se_mueve"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el reparto que un paso deja igual",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.palabras_codigos",
+    "nombre": "Palabras y espacio de códigos",
+    "capitulo": "El espacio de códigos y el atractor",
+    "descripcion": "Las palabras finitas $W_m=\\{1,\\dots,N\\}^m$, $W_*=\\bigcup_mW_m$, y el espacio shift $\\Sigma=\\{1,\\dots,N\\}^{\\mathbb N}$ de palabras infinitas, con las aplicaciones $\\sigma_k(\\omega)=k\\omega$ y el shift $\\sigma(\\omega_1\\omega_2\\cdots)=\\omega_2\\omega_3\\cdots$.",
+    "pagina": "El_Espacio_de_Codigos_y_el_Atractor/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.dinamica_simbolica",
+    "nombre": "Dinámica simbólica",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Apuntar solo en qué mitad está la órbita en cada paso: a cada palabra le toca un intervalo, y a cada sucesión, un punto.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_m%C3%A1s_f%C3%A1cil"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el espacio de todas las listas",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.picard",
+    "nombre": "Pequeño teorema de Picard",
+    "capitulo": "Los teoremas de Zalcman, Montel y Picard",
+    "descripcion": "Una función entera no constante toma todos los valores complejos salvo, a lo sumo, uno. Se deduce del teorema de Montel aplicado a la familia $g(z_1+nz)$ y del teorema de Weierstrass.",
+    "pagina": "P4_Los_Teoremas_de_Zalcman_Montel_y_Picard/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_paso_demasiado_largo.existencia_unicidad",
+    "nombre": "Existencia y unicidad de soluciones",
+    "capitulo": "Un paso demasiado largo",
+    "descripcion": "Si f no cambia más deprisa que L veces la distancia, desde cada estado sale una solución y solo una.",
+    "pagina": "Un_Paso_Demasiado_Largo/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_para_cada_instante"
+   },
+   "formas": [
+    "teorema de picard"
+   ],
+   "decision": "no",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.puntos_periodicos",
+    "nombre": "Puntos periódicos, ciclos y multiplicadores",
+    "capitulo": "Dinámica de polinomios: primeras definiciones",
+    "descripcion": "Un punto $w$ es periódico de periodo $p$ si $f^p(w)=w$ (punto fijo si $p=1$); su ciclo tiene multiplicador $\\lambda=(f^p)'(w)$, el mismo en todos sus puntos, y el ciclo es superatractor ($\\lambda=0$), atractor ($|\\lambda| < 1$), indiferente ($|\\lambda|=1$, parabólico si es raíz de la unidad) o repulsor ($|\\lambda| > 1$).",
+    "pagina": "P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html",
+    "ancla": "%C3%B3rbitas_puntos_peri%C3%B3dicos_y_multiplicadores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "una_poblacion_que_salta.ciclo",
+    "nombre": "Ciclo y multiplicador",
+    "capitulo": "Una población que salta",
+    "descripcion": "Un grupo de valores que se repiten por turno. Atrae si el producto de las pendientes en ellos es menor que 1.",
+    "pagina": "Una_Poblacion_que_Salta/index.html",
+    "ancla": "la_teor%C3%ADa/ciclos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los valores que se repiten por turno",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.puntos_periodicos",
+    "nombre": "Puntos periódicos, ciclos y multiplicadores",
+    "capitulo": "Dinámica de polinomios: primeras definiciones",
+    "descripcion": "Un punto $w$ es periódico de periodo $p$ si $f^p(w)=w$ (punto fijo si $p=1$); su ciclo tiene multiplicador $\\lambda=(f^p)'(w)$, el mismo en todos sus puntos, y el ciclo es superatractor ($\\lambda=0$), atractor ($|\\lambda| < 1$), indiferente ($|\\lambda|=1$, parabólico si es raíz de la unidad) o repulsor ($|\\lambda| > 1$).",
+    "pagina": "P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html",
+    "ancla": "%C3%B3rbitas_puntos_peri%C3%B3dicos_y_multiplicadores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.estabilidad_pendiente",
+    "nombre": "La pendiente decide si atrae",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Un punto fijo atrae si la derivada en él tiene valor absoluto menor que 1, y repele si es mayor.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_decide_la_pendiente"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "lo que decide si un ciclo atrae",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.puntos_periodicos",
+    "nombre": "Puntos periódicos, ciclos y multiplicadores",
+    "capitulo": "Dinámica de polinomios: primeras definiciones",
+    "descripcion": "Un punto $w$ es periódico de periodo $p$ si $f^p(w)=w$ (punto fijo si $p=1$); su ciclo tiene multiplicador $\\lambda=(f^p)'(w)$, el mismo en todos sus puntos, y el ciclo es superatractor ($\\lambda=0$), atractor ($|\\lambda| < 1$), indiferente ($|\\lambda|=1$, parabólico si es raíz de la unidad) o repulsor ($|\\lambda| > 1$).",
+    "pagina": "P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html",
+    "ancla": "%C3%B3rbitas_puntos_peri%C3%B3dicos_y_multiplicadores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.orbita",
+    "nombre": "Órbita",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "La lista de valores que salen al aplicar una regla una y otra vez: x, f(x), f(f(x))…",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [
+    "orbita"
+   ],
+   "por_que": "la que vuelve al principio",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.puntos_periodicos",
+    "nombre": "Puntos periódicos, ciclos y multiplicadores",
+    "capitulo": "Dinámica de polinomios: primeras definiciones",
+    "descripcion": "Un punto $w$ es periódico de periodo $p$ si $f^p(w)=w$ (punto fijo si $p=1$); su ciclo tiene multiplicador $\\lambda=(f^p)'(w)$, el mismo en todos sus puntos, y el ciclo es superatractor ($\\lambda=0$), atractor ($|\\lambda| < 1$), indiferente ($|\\lambda|=1$, parabólico si es raíz de la unidad) o repulsor ($|\\lambda| > 1$).",
+    "pagina": "P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html",
+    "ancla": "%C3%B3rbitas_puntos_peri%C3%B3dicos_y_multiplicadores"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.punto_fijo",
+    "nombre": "Punto fijo",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Un valor que la regla deja donde está: f(p) = p. En la figura, donde la gráfica corta a la diagonal.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [
+    "punto fijo"
+   ],
+   "por_que": "el ciclo de un solo valor",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.familia_cuadratica",
+    "nombre": "Reducción a la familia $f_c(z)=z^2+c$",
+    "capitulo": "Polinomios cuadráticos: el conjunto de Mandelbrot",
+    "descripcion": "Todo polinomio de grado $2$ es conjugado por una afinidad a un único $f_c(z)=z^2+c$, de modo que basta estudiar esta familia. El parámetro $c$ es el valor crítico (imagen del único punto crítico $0$), y la inversa tiene dos ramas $\\pm\\sqrt{z-c}$.",
+    "pagina": "P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html",
+    "ancla": "reducci%C3%B3n_la_familia_z2c"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "una_poblacion_que_salta.logistica",
+    "nombre": "La regla logística",
+    "capitulo": "Una población que salta",
+    "descripcion": "x ↦ r·x(1 − x): una población que se multiplica por r cuando sobra sitio y se frena al llenarse.",
+    "pagina": "Una_Poblacion_que_Salta/index.html",
+    "ancla": "el_problema"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma parábola, con números complejos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.teorema_hutchinson",
+    "nombre": "Teorema de Hutchinson",
+    "capitulo": "Sistemas de funciones iteradas: el teorema de  Hutchinson",
+    "descripcion": "Todo IFS tiene un único compacto $K$ con $K=\\bigcup_jf_j(K)$ (el atractor), $F^{(n)}(B)\\to K$ para todo $B\\in\\mathcal K(X)$ y $h(F^{(m)}(B),K)\\le\\frac{c^m}{1-c}h(B,F(B))$.",
+    "pagina": "Sistemas_de_Funciones_Iteradas_el_Teorema_de_Hutchinson/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "el_tiempo_que_hara.atractor_extrano",
+    "nombre": "Atractor extraño",
+    "capitulo": "El tiempo que hará",
+    "descripcion": "Un conjunto al que van las soluciones de alrededor y en el que hay sensibilidad: ni un punto ni un ciclo.",
+    "pagina": "El_Tiempo_que_Hara/index.html",
+    "ancla": "la_teor%C3%ADa/todo_acaba_en_el_mismo_sitio"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los dos se llaman atractores: allí llega una figura entera",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.teorema_hutchinson",
+    "nombre": "Teorema de Hutchinson",
+    "capitulo": "Sistemas de funciones iteradas: el teorema de  Hutchinson",
+    "descripcion": "Todo IFS tiene un único compacto $K$ con $K=\\bigcup_jf_j(K)$ (el atractor), $F^{(n)}(B)\\to K$ para todo $B\\in\\mathcal K(X)$ y $h(F^{(m)}(B),K)\\le\\frac{c^m}{1-c}h(B,F(B))$.",
+    "pagina": "Sistemas_de_Funciones_Iteradas_el_Teorema_de_Hutchinson/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.contraccion",
+    "nombre": "Contracción y un solo punto fijo",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Una regla que acorta todas las distancias por un factor fijo menor que 1 tiene un solo punto fijo, y toda órbita va a él.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa/desde_cualquier_sitio"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "allí, el punto fijo es una figura",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.banach",
+    "nombre": "Teorema de la contracción de Banach",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Si $(X,d)$ es completo y $f$ es $c$-contractiva, $f$ tiene un único punto fijo $x_*$, toda órbita converge a él y $d(f^{(m)}(x),x_*)\\le\\frac{c^m}{1-c}d(x,f(x))$.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "el_teorema_de_la_contracci%C3%B3n_de_banach"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.contraccion",
+    "nombre": "Contracción y un solo punto fijo",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Una regla que acorta todas las distancias por un factor fijo menor que 1 tiene un solo punto fijo, y toda órbita va a él.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "la_teor%C3%ADa/desde_cualquier_sitio"
+   },
+   "formas": [
+    "teorema del punto fijo de banach"
+   ],
+   "por_que": "el mismo teorema, aquí con la tecla del coseno",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.teorema_ergodico_de_birkhoff",
+    "nombre": "Teorema ergódico de Birkhoff",
+    "capitulo": "Convergencia del juego del caos a la medida invariante",
+    "descripcion": "Si $T$ preserva una medida de probabilidad $\\rho$ ($\\rho=T_*\\rho$) y es ergódica (los conjuntos $T$-invariantes tienen medida $0$ o $1$), las medias temporales $\\frac1n\\sum_{k < n}g(T^ky)$ convergen a $\\int g\\,d\\rho$ para casi todo $y$, para toda $g\\in L^1(\\rho)$.",
+    "pagina": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html",
+    "ancla": "una_demostraci%C3%B3n_con_teor%C3%ADa_erg%C3%B3dica_el_teorema_de_elton"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "donde_pasa_el_tiempo.birkhoff",
+    "nombre": "Teorema ergódico de Birkhoff",
+    "capitulo": "Dónde pasa el tiempo",
+    "descripcion": "Para casi todos los comienzos, la media en el tiempo de una cantidad es su media en el espacio.",
+    "pagina": "Donde_Pasa_el_Tiempo/index.html",
+    "ancla": "la_teor%C3%ADa/el_tiempo_de_una_%C3%B3rbita"
+   },
+   "formas": [
+    "teorema ergodico de birkhoff"
+   ],
+   "nombres": [
+    "teorema ergodico de birkhoff"
+   ],
+   "por_que": "el mismo teorema, allí para el juego del caos",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
     "libro": "NetLogo",
     "id": "grafos_y_redes.camino_y_distancia",
     "nombre": "Camino y distancia en un grafo",
@@ -8224,6 +9394,78 @@
   },
   {
    "a": {
+    "libro": "NetLogo",
+    "id": "herramientas_adicionales.dinamica_de_sistemas",
+    "nombre": "Dinámica de sistemas",
+    "capitulo": "Herramientas adicionales: NetLogo Web, BehaviorSpace y HubNet",
+    "descripcion": "Tipo de modelado que describe el comportamiento global de la población como un todo y las relaciones entre sus partes, en vez del de los agentes individuales; NetLogo incluye un modelador que dibuja el diagrama y genera el código equivalente.",
+    "pagina": "Herramientas_Adicionales/index.html",
+    "ancla": "otras_herramientas"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "zorros_y_conejos.lotka_volterra",
+    "nombre": "Ecuaciones de Lotka y Volterra",
+    "capitulo": "Zorros y conejos",
+    "descripcion": "Una población que crece y es comida, y otra que muere si no come. Sin límite de sitio, dan vueltas cerradas.",
+    "pagina": "Zorros_y_Conejos/index.html",
+    "ancla": "experimentar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "las poblaciones enteras, en vez de cada agente",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.numeros_pseudoaleatorios",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "Números generados por una función determinista a partir de una semilla, que parecen aleatorios; fijar la semilla hace reproducibles los experimentos. En NetLogo, random da un entero en [0,n) y random-float un decimal; un entero entre a y b es a + random (b - a + 1).",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "centro_de_comandos/trabajando_con_n%C3%BAmeros_n%C3%BAmeros_aleatorios"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_decimal_de_menos.redondeo_caos",
+    "nombre": "El redondeo, en un sistema caótico",
+    "capitulo": "Un decimal de menos",
+    "descripcion": "El ordenador guarda unas dieciséis cifras: a los pocos pasos, la órbita calculada ya no es la que se pidió.",
+    "pagina": "Un_Decimal_de_Menos/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_n%C3%BAmeros_con_infinitas_cifras"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una regla exacta cuyos números parecen azar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "proyectos.transicion_de_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Cambio brusco del comportamiento global de un sistema al pasar un parámetro por un valor crítico, que divide el espacio de parámetros en zonas claramente distintas; en el modelo BML la velocidad cae de casi 1 a casi 0 alrededor de la densidad 0,31.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "problemas_de_tr%C3%A1fico"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "relojes_que_se_ponen_de_acuerdo.acoplamiento_critico",
+    "nombre": "El acuerdo empieza de repente",
+    "capitulo": "Relojes que se ponen de acuerdo",
+    "descripcion": "Por debajo de K = 2/(πg(0)) no hay acuerdo; por encima, sí, y crece como una raíz.",
+    "pagina": "Relojes_que_se_Ponen_de_Acuerdo/index.html",
+    "ancla": "la_teor%C3%ADa/muchos_la_media_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un cambio brusco al pasar un valor",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
     "libro": "Introducción a la Inferencia Causal",
     "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
     "nombre": "Cadenas, bifurcaciones y colisionadores",
@@ -8319,6 +9561,55 @@
    "formas": [],
    "a_mano": true,
    "por_que": "mejorar un grafo paso a paso, sin garantía",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
+    "nombre": "Cadenas, bifurcaciones y colisionadores",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Las tres estructuras de tres nodos de un camino: cadena (A → B → C), bifurcación (A ← B → C, B causa común) y colisionador (A → B ← C). En las dos primeras A y C son dependientes, pero independientes dado B; en el colisionador, al revés: independientes, y dependientes al condicionar por B o un descendiente suyo.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "dseparaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "pescar_un_poco_mas.bifurcacion",
+    "nombre": "Bifurcación",
+    "capitulo": "Pescar un poco más",
+    "descripcion": "Un valor de un parámetro en el que cambia el número de puntos fijos o de ciclos, o su estabilidad.",
+    "pagina": "Pescar_un_Poco_Mas/index.html",
+    "ancla": "la_teor%C3%ADa/un_choque"
+   },
+   "formas": [
+    "bifurcacion"
+   ],
+   "decision": "no",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "motivacion.correlacion_y_causalidad",
+    "nombre": "Correlación no implica causalidad",
+    "capitulo": "Motivación",
+    "descripcion": "Una dependencia estadística entre dos variables no basta para afirmar que una causa la otra: puede deberse a una causa común no considerada (una variable de confusión), como la temperatura en el ejemplo de los helados y los hurtos.",
+    "pagina": "Motivacion/index.html",
+    "ancla": "correlaci%C3%B3n_no_implica_causalidad"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "azar_o_regla.sin_correlacion",
+    "nombre": "Sin correlación y sin azar",
+    "capitulo": "¿Azar o regla?",
+    "descripcion": "En la logística con r = 4 la correlación entre un valor y los siguientes es cero, aunque lo decida por completo.",
+    "pagina": "Azar_o_Regla/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_la_correlaci%C3%B3n_no_ve_nada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "ni correlación es causa, ni su falta es independencia",
    "decision": "relacionado"
   },
   {
@@ -8636,6 +9927,294 @@
    "formas": [],
    "a_mano": true,
    "por_que": "un uno por cada pareja que cuenta",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_markov",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una sucesión de estados en la que el siguiente depende solo del actual, según una matriz de probabilidades.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "donde_pasa_el_tiempo.metodo_ulam",
+    "nombre": "El reparto invariante, con una matriz",
+    "capitulo": "Dónde pasa el tiempo",
+    "descripcion": "Partir el intervalo en cajas, contar qué parte de cada una va a cada otra y buscar el reparto que la matriz deja igual.",
+    "pagina": "Donde_Pasa_el_Tiempo/index.html",
+    "ancla": "verificar/cuando_no_hay_f%C3%B3rmula"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una regla convertida en cadena de Márkov",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "elegir_una_cuerda_al_azar.densidad",
+    "nombre": "Densidad de una variable continua",
+    "capitulo": "Elegir una cuerda al azar",
+    "descripcion": "La curva cuya área entre a y b da la probabilidad de caer entre a y b.",
+    "pagina": "Elegir_una_Cuerda_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/cuando_ning%C3%BAn_valor_tiene_probabilidad"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "donde_pasa_el_tiempo.densidad_logistica",
+    "nombre": "La cuna: el reparto de la logística con r = 4",
+    "capitulo": "Dónde pasa el tiempo",
+    "descripcion": "La densidad 1/(π√(x(1−x))): mucho tiempo en los extremos. Sale traduciendo el reparto uniforme de la tienda.",
+    "pagina": "Donde_Pasa_el_Tiempo/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto_que_no_se_mueve"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la curva cuya área es la probabilidad",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "El reparto que un paso de la cadena deja igual: de cada estado salen tantos como entran.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto_que_no_cambia"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "donde_pasa_el_tiempo.reparto_invariante",
+    "nombre": "Reparto invariante",
+    "capitulo": "Dónde pasa el tiempo",
+    "descripcion": "Un reparto de puntos que no cambia al aplicar la regla, aunque se muevan todos.",
+    "pagina": "Donde_Pasa_el_Tiempo/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto_que_no_se_mueve"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "lo que un paso deja igual",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.convergencia_cadenas",
+    "nombre": "Las cadenas regulares olvidan",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una cadena regular tiende a su única distribución estacionaria, empiece donde empiece.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/olvidar"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "el_gato_que_vuelve.mezcla",
+    "nombre": "Una regla que mezcla",
+    "capitulo": "El gato que vuelve",
+    "descripcion": "Tras muchos pasos, la parte de cualquier zona que está en otra es la que le toca por su tamaño.",
+    "pagina": "El_Gato_que_Vuelve/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_parece_ruido"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "olvidar de dónde se viene",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "por_que_funciona_simular.frecuencias",
+    "nombre": "Las frecuencias se acercan a las probabilidades",
+    "capitulo": "Por qué funciona simular",
+    "descripcion": "La proporción de veces que ocurre un suceso converge a su probabilidad.",
+    "pagina": "Por_que_Funciona_Simular/index.html",
+    "ancla": "la_teor%C3%ADa/la_ley_d%C3%A9bil"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "dar_vueltas_sin_repetir.weyl",
+    "nombre": "Teorema de equidistribución de Weyl",
+    "capitulo": "Dar vueltas sin repetir",
+    "descripcion": "Con ángulo irracional, la parte del tiempo en un intervalo es su longitud, para todos los comienzos.",
+    "pagina": "Dar_Vueltas_sin_Repetir/index.html",
+    "ancla": "la_teor%C3%ADa/y_por_todas_lo_que_le_toca"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la parte de las veces que toca, sin azar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "por_que_funciona_simular.ley_fuerte",
+    "nombre": "Ley fuerte de los grandes números",
+    "capitulo": "Por qué funciona simular",
+    "descripcion": "Con probabilidad 1, cada serie de medias acaba acercándose a la esperanza y se queda.",
+    "pagina": "Por_que_Funciona_Simular/index.html",
+    "ancla": "la_teor%C3%ADa/la_ley_fuerte"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "donde_pasa_el_tiempo.birkhoff",
+    "nombre": "Teorema ergódico de Birkhoff",
+    "capitulo": "Dónde pasa el tiempo",
+    "descripcion": "Para casi todos los comienzos, la media en el tiempo de una cantidad es su media en el espacio.",
+    "pagina": "Donde_Pasa_el_Tiempo/index.html",
+    "ancla": "la_teor%C3%ADa/el_tiempo_de_una_%C3%B3rbita"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la ley de los grandes números, sin dados",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "fabricar_azar.pseudoaleatorios",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Fabricar azar",
+    "descripcion": "Números que salen de una cuenta exacta y que parecen elegidos al azar.",
+    "pagina": "Fabricar_Azar/index.html",
+    "ancla": "experimentar"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_decimal_de_menos.sensibilidad",
+    "nombre": "Dependencia sensible de las condiciones iniciales",
+    "capitulo": "Un decimal de menos",
+    "descripcion": "Junto a cualquier comienzo hay otro, tan próximo como se quiera, cuya órbita acaba lejos de la suya.",
+    "pagina": "Un_Decimal_de_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_que_solo_separa"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una cuenta exacta que parece azar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_ruina_del_jugador.paseo_azar",
+    "nombre": "Paseo al azar",
+    "capitulo": "La ruina del jugador",
+    "descripcion": "Moverse un paso en una dirección elegida al azar cada vez, en una calle, una ciudad o el espacio.",
+    "pagina": "La_Ruina_del_Jugador/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_casino/se_vuelve_siempre_casa"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "el_gato_que_vuelve.recurrencia_poincare",
+    "nombre": "Teorema de recurrencia de Poincaré",
+    "capitulo": "El gato que vuelve",
+    "descripcion": "Si se conserva una probabilidad, casi todos los puntos de una zona vuelven a ella infinitas veces.",
+    "pagina": "El_Gato_que_Vuelve/index.html",
+    "ancla": "la_teor%C3%ADa/con_infinitos_puntos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "volver siempre: aquí, porque no hay sitio",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.independencia",
+    "nombre": "Sucesos independientes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Saber que ha ocurrido uno no cambia la probabilidad del otro: P(A ∩ B) = P(A)·P(B).",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/independencia"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "azar_o_regla.sin_correlacion",
+    "nombre": "Sin correlación y sin azar",
+    "capitulo": "¿Azar o regla?",
+    "descripcion": "En la logística con r = 4 la correlación entre un valor y los siguientes es cero, aunque lo decida por completo.",
+    "pagina": "Azar_o_Regla/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_la_correlaci%C3%B3n_no_ve_nada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "no estar correlacionado no es ser independiente",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "adivinar_un_numero.busqueda_en_respuesta",
+    "nombre": "Buscar la respuesta por mitades",
+    "capitulo": "Adivinar un número",
+    "descripcion": "Si una propiedad pasa de falsa a verdadera una sola vez, el punto de cambio se encuentra partiendo por la mitad.",
+    "pagina": "Adivinar_un_Numero/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_juego/la_ra%C3%ADz_de_dos"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "la_tecla_del_coseno.newton_iterado",
+    "nombre": "El método de Newton, como regla que atrae mucho",
+    "capitulo": "La tecla del coseno",
+    "descripcion": "Buscar una raíz iterando una regla con pendiente cero en ella: las cifras correctas se doblan en cada paso.",
+    "pagina": "La_Tecla_del_Coseno/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_tecla/fabricar_una_regla_que_atraiga_mucho"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "otra manera de hallar una raíz: una cifra binaria por paso",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "adivinar_un_numero.busqueda_binaria",
+    "nombre": "Búsqueda binaria",
+    "capitulo": "Adivinar un número",
+    "descripcion": "Buscar en algo ordenado preguntando siempre por el de en medio, y descartando la mitad cada vez.",
+    "pagina": "Adivinar_un_Numero/index.html",
+    "ancla": "la_teor%C3%ADa/la_b%C3%BAsqueda_binaria"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "un_decimal_de_menos.horizonte",
+    "nombre": "Horizonte de predicción",
+    "capitulo": "Un decimal de menos",
+    "descripcion": "El tiempo que vale una previsión es ln(Δ/δ)/λ: crece con el logaritmo de la precisión.",
+    "pagina": "Un_Decimal_de_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/el_horizonte"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "mil veces más, y solo diez pasos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "multiplicar_con_menos.karatsuba",
+    "nombre": "Multiplicación de Karatsuba",
+    "capitulo": "Multiplicar con menos",
+    "descripcion": "Multiplica dos números con tres productos de la mitad de cifras en vez de cuatro.",
+    "pagina": "Multiplicar_con_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/tres_en_vez_de_cuatro"
+   },
+   "b": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "estirar_y_doblar.dimension_cajas",
+    "nombre": "Dimensión de cajas",
+    "capitulo": "Estirar y doblar",
+    "descripcion": "El exponente con el que crece el número de cuadraditos necesarios para cubrir un conjunto, al hacerlos más pequeños.",
+    "pagina": "Estirar_y_Doblar/index.html",
+    "ancla": "la_teor%C3%ADa/el_hojaldre"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el mismo log 3 entre log 2",
    "decision": "relacionado"
   }
  ]

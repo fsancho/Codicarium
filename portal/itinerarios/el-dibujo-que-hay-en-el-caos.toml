@@ -1,0 +1,76 @@
+# portal/itinerarios/el-dibujo-que-hay-en-el-caos.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "El dibujo que hay en el caos"
+descripcion = "Lo que no se puede predecir deja a su paso figuras muy ordenadas, con detalle a cualquier escala. Un recorrido de ida y vuelta entre los sistemas caóticos y los fractales."
+para = "Quien conoce el conjunto de Mandelbrot o la mariposa de Lorenz de haberlos visto, y quiere saber qué hacen juntos."
+trae = "Saber qué es una derivada. Un par de paradas usan números complejos."
+orden = 22
+[en]
+titulo = "The drawing inside chaos"
+descripcion = "What cannot be predicted leaves very orderly figures in its wake, with detail at every scale. A trip back and forth between chaotic systems and fractals."
+para = "Anyone who has seen the Mandelbrot set or the Lorenz butterfly, and wants to know what they are doing together."
+trae = "Knowing what a derivative is. A couple of stops use complex numbers."
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "De uno a dos, de dos a cuatro"
+porque = "Una población con una regla sencilla. Con pocas crías se queda quieta; con más, alterna entre dos tamaños, y luego entre cuatro, y ocho. Se dibuja todo junto y sale un árbol con ramas dentro de las ramas."
+conceptos = ["una_poblacion_que_salta.logistica", "una_poblacion_que_salta.duplicacion"]
+secciones = ["Una_Poblacion_que_Salta#el_problema", "Una_Poblacion_que_Salta#la_idea"]
+recordar = ["la_tecla_del_coseno.orbita", "una_poblacion_que_salta.ciclo", "pescar_un_poco_mas.bifurcacion"]
+en = {titulo = "From one to two, from two to four", porque = "A population with a simple rule. With few offspring it settles; with more, it alternates between two sizes, then four, then eight. Draw it all together and out comes a tree with branches inside its branches."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "La misma regla, con números complejos"
+porque = "Elevar al cuadrado y sumar es la regla de la población con otras letras. Con números complejos en vez de reales, el árbol pasa a ser solo una recta de un dibujo mucho mayor."
+conceptos = ["jul.familia_cuadratica"]
+recordar = ["jul.conjugacion", "jul.julia_conjugacion"]
+en = {titulo = "The same rule, with complex numbers", porque = "Squaring and adding is the population’s rule in different letters. With complex numbers instead of real ones, the tree turns out to be just one line of a much larger drawing."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Donde el uno se hace dos"
+porque = "Ese dibujo es el conjunto de Mandelbrot. La mancha grande son las reglas que se quedan quietas; el disco pegado a ella, las que alternan entre dos valores. El punto en el que se tocan es la primera rama del árbol."
+conceptos = ["jul.conjunto_mandelbrot", "jul.cardioide_principal", "jul.disco_periodo2"]
+recordar = ["jul.teorema_fundamental", "jul.julia_cantor_ifs", "jul.teorema_fatou_criticos"]
+en = {titulo = "Where one becomes two", porque = "That drawing is the Mandelbrot set. The big blob holds the rules that settle; the disc attached to it, those that alternate between two values. The point where they touch is the first branching of the tree."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Escribir con dos letras"
+porque = "En cada paso se apunta una letra: izquierda o derecha. Toda la historia de un punto es una palabra sin fin, y con palabras el caos se puede demostrar. Los puntos que nunca se escapan forman un polvo conocido."
+conceptos = ["escribirlo_con_dos_letras.dinamica_simbolica", "escribirlo_con_dos_letras.caos", "escribirlo_con_dos_letras.cantor_escapes"]
+recordar = ["un_decimal_de_menos.sensibilidad"]
+en = {titulo = "Writing with two letters", porque = "At each step you write down a letter: left or right. A point’s whole history is an endless word, and with words chaos can be proved. The points that never escape form a familiar dust."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Las mismas palabras, para dibujar"
+porque = "En un fractal hecho de copias, cada letra dice en qué copia se entra. Las palabras sin fin que contaban una historia son ahora direcciones."
+conceptos = ["ifs.palabras_codigos", "ifs.direcciones_atractor"]
+en = {titulo = "The same words, for drawing", porque = "In a fractal made of copies, each letter says which copy you go into. The endless words that told a story are now addresses."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Una mariposa"
+porque = "Tres ecuaciones para imitar el tiempo que hará. El recorrido no se repite y no se puede prever a la larga, pero nunca se sale de la misma figura."
+conceptos = ["el_tiempo_que_hara.lorenz", "el_tiempo_que_hara.atractor_extrano"]
+secciones = ["El_Tiempo_que_Hara#el_problema", "El_Tiempo_que_Hara#la_idea"]
+recordar = ["un_paso_demasiado_largo.ecuacion_diferencial"]
+en = {titulo = "A butterfly", porque = "Three equations to imitate the weather. The path never repeats and cannot be foreseen in the long run, but it never leaves the same figure."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Cómo se fabrica"
+porque = "Estirar, para que lo cercano se separe; doblar, para que quepa. Se repite, como quien hace hojaldre, y cada raya resulta ser un haz de rayas. Contando las casillas que toca, su dimensión no es un número entero: más que una línea, menos que una mancha."
+conceptos = ["estirar_y_doblar.henon", "estirar_y_doblar.estirar_doblar", "estirar_y_doblar.dimension_cajas"]
+en = {titulo = "How it is made", porque = "Stretch, so that what is close moves apart; fold, so that it fits. Repeat, as when making puff pastry, and each line turns out to be a bundle of lines. Count the squares it touches, and its dimension is not a whole number: more than a line, less than a blob."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Contar casillas sin engañarse"
+porque = "Contar parece fácil, y hay varias maneras de equivocarse. Aquí se prueba con fractales cuya dimensión se conoce exactamente, y se compara."
+conceptos = ["dim.estimacion_numerica_cajas"]
+recordar = ["dim.lema_sucesion_escalas", "dim.definiciones_equivalentes_cajas"]
+en = {titulo = "Counting squares without fooling yourself", porque = "Counting looks easy, and there are several ways to get it wrong. Here it is tried on fractals whose dimension is known exactly, and compared."}

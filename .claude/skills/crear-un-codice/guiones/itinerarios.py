@@ -5,7 +5,7 @@
   Q por qué se para aquí|why      C concepto;concepto     S Carpeta#ancla;…     M lo que se da por sabido     O otra vez
 """
 import sys,json
-B={'A':'Algoritmos y complejidad','T':'Teoría de la Computabilidad','L':'Lógica Informática','P':'Probabilidad con simulación','I':'Inteligencia Artificial en Julia','F':'Fractales y Procesos Iterados','N':'NetLogo','C':'Introducción a la Inferencia Causal'}   # (un códice nuevo, aquí)
+B={'A':'Algoritmos y complejidad','T':'Teoría de la Computabilidad','L':'Lógica Informática','P':'Probabilidad con simulación','I':'Inteligencia Artificial en Julia','F':'Fractales y Procesos Iterados','N':'NetLogo','C':'Introducción a la Inferencia Causal','D':'Sistemas dinámicos y caos'}   # (un códice nuevo, aquí)
 q=lambda s:json.dumps(s,ensure_ascii=False); ls=lambda s:'['+', '.join(q(x) for x in s.split(';'))+']'
 F={};cur=None
 for l in open(sys.argv[1],encoding='utf-8'):

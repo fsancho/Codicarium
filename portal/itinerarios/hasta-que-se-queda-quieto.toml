@@ -1,0 +1,75 @@
+# portal/itinerarios/hasta-que-se-queda-quieto.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Hasta que se queda quieto"
+descripcion = "Pulsar muchas veces la tecla del coseno lleva siempre al mismo número. Con esa idea, repetir hasta que nada cambie, se dibuja un fractal, se ordena la web, se enseña a una máquina y se recupera un recuerdo borroso."
+para = "Quien disfruta viendo la misma idea en sitios que no se parecen."
+trae = "Saber qué es una derivada. La parte de los fractales es la más abstracta."
+orden = 21
+[en]
+titulo = "Until it stays still"
+descripcion = "Press the cosine key many times and you always end up at the same number. With that idea, repeating until nothing changes, you can draw a fractal, rank the web, train a machine and recover a blurred memory."
+para = "Anyone who enjoys seeing one idea in places that look nothing alike."
+trae = "Knowing what a derivative is. The part about fractals is the most abstract."
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Una tecla, muchas veces"
+porque = "Basta una calculadora. Se empieza en cualquier número, se pulsa coseno una y otra vez, y las cifras dejan de moverse. Por qué se paran, y por qué ahí, lo dice una pendiente."
+conceptos = ["la_tecla_del_coseno.punto_fijo", "la_tecla_del_coseno.estabilidad_pendiente"]
+secciones = ["La_Tecla_del_Coseno#el_problema", "La_Tecla_del_Coseno#la_idea"]
+en = {titulo = "One key, many times", porque = "A calculator is enough. Start from any number, press cosine over and over, and the digits stop moving. Why they stop, and why there, is told by a slope."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "No hacen falta números"
+porque = "Para que todo acabe en un punto basta con que la regla acerque siempre las cosas entre sí, y con que haya alguna manera de medir distancias. Las cosas pueden ser cualquiera."
+conceptos = ["met.banach"]
+recordar = ["met.completitud"]
+en = {titulo = "You don’t need numbers", porque = "For everything to end up at one point, it is enough that the rule always brings things closer together, and that there is some way of measuring distances. The things can be anything."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Un punto que es un dibujo"
+porque = "Ahora las cosas son figuras. La regla hace unas copias pequeñas y las junta; se repite, y se empiece por la figura que se empiece, aparece siempre el mismo fractal."
+conceptos = ["ifs.teorema_hutchinson"]
+recordar = ["ifs.espacio_kx", "ifs.completitud_kx"]
+en = {titulo = "A point that is a drawing", porque = "Now the things are figures. The rule makes a few small copies and puts them together; repeat it and, whatever figure you begin with, the same fractal always appears."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Un reparto que no cambia"
+porque = "Mucha gente navega por la web pulsando enlaces al azar. Al cabo de un rato, la gente sigue moviéndose, pero cuánta hay en cada página ya no cambia. Eso ordena las páginas."
+conceptos = ["olvidar_el_principio.estacionaria", "olvidar_el_principio.convergencia_cadenas"]
+recordar = ["olvidar_el_principio.cadena_markov"]
+en = {titulo = "A distribution that does not change", porque = "Many people browse the web clicking links at random. After a while the people keep moving, but how many there are on each page no longer changes. That ranks the pages."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Fabricar la regla"
+porque = "Al revés: se quiere resolver una ecuación y se inventa una regla que se quede quieta justo en la solución. La de Newton atrae tanto que cada paso dobla, más o menos, las cifras buenas."
+conceptos = ["la_tecla_del_coseno.newton_iterado"]
+en = {titulo = "Making the rule", porque = "The other way round: you want to solve an equation, so you invent a rule that stays still exactly at the solution. Newton’s attracts so strongly that each step roughly doubles the correct digits."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Cuesta abajo"
+porque = "Así aprenden muchas máquinas: un paso cuesta abajo, y otro, y otro. Se para donde el suelo es llano, que es otra manera de decir que la regla deja las cosas donde están."
+conceptos = ["optimizacion.descenso_gradiente"]
+recordar = ["optimizacion.gradiente", "optimizacion.problema_optimizacion"]
+en = {titulo = "Downhill", porque = "This is how many machines learn: one step downhill, and another, and another. It stops where the ground is flat, which is another way of saying that the rule leaves things where they are."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Un paso demasiado largo"
+porque = "¿Y si el paso es muy grande? Se salta el sitio, y se vuelve a saltar, cada vez más lejos. Hay una longitud máxima, y se calcula con la misma pendiente de la primera parada."
+conceptos = ["un_paso_demasiado_largo.metodo_euler", "un_paso_demasiado_largo.paso_maximo"]
+recordar = ["un_paso_demasiado_largo.ecuacion_diferencial"]
+en = {titulo = "Too long a step", porque = "And if the step is too big? You jump over the place, and jump over it again, farther each time. There is a maximum length, and you find it with the same slope as at the first stop."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un recuerdo borroso"
+porque = "Una red que guarda dibujos. Se le da uno estropeado, cada neurona mira a las demás, y se repite hasta que ninguna cambia. Donde se queda quieta suele estar el dibujo original."
+conceptos = ["complejos.hopfield", "complejos.energia_hopfield"]
+recordar = ["redes.red_neuronal"]
+en = {titulo = "A blurred memory", porque = "A network that stores pictures. Give it a damaged one, each neuron looks at the others, and it repeats until none of them changes. Where it stays still, the original picture usually is."}

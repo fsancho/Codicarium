@@ -42,6 +42,11 @@ en = "The shortest route"
 codice = "Algoritmos y complejidad"
 concepto = "el_camino_mas_corto.dijkstra"
 [[ejemplo]]
+texto = "¿Por qué no se sabe el tiempo de dentro de un mes?"
+en = "Why can’t we forecast the weather a month ahead?"
+codice = "Sistemas dinámicos y caos"
+concepto = "un_decimal_de_menos.horizonte"
+[[ejemplo]]
 texto = "Entropía"
 en = "Entropy"
 codice = "Inteligencia Artificial en Julia"
@@ -68,6 +73,11 @@ en = {titulo = "How much does an answer cost?"}
 titulo = "¿Qué hay de cierto en el azar?"
 codices = ["Probabilidad con simulación"]
 en = {titulo = "What is certain about chance?"}
+
+[[grupo]]
+titulo = "¿Se puede saber lo que va a pasar?"
+codices = ["Sistemas dinámicos y caos"]
+en = {titulo = "Can we know what will happen?"}
 
 # cada códice: su nombre corto (en el campo de conceptos) y una frase para quien no lo conoce
 [[codice]]
@@ -109,6 +119,12 @@ titulo = "Algoritmos y complejidad"
 corto = "Algoritmos"
 frase = "Por qué unos programas acaban en un instante y otros no acabarán nunca."
 en = {corto = "Algorithms", frase = "Why some programs finish in an instant and others never will."}
+
+[[codice]]
+titulo = "Sistemas dinámicos y caos"
+corto = "Dinámica y caos"
+frase = "Una regla sencilla, repetida: por qué a veces se calma y a veces no se puede predecir."
+en = {corto = "Dynamics and chaos", frase = "One simple rule, repeated: why it sometimes settles down and sometimes cannot be predicted."}
 
 # «Haz el tuyo»: la franja del final (sin esta tabla, no sale). codices: los que enseñan a hacer un códice, que salen aquí
 # y no en el estante

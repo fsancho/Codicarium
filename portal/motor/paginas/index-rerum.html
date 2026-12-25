@@ -109,7 +109,7 @@ puentes en el mapa.}}</p>
     const $ = id => document.getElementById(id);
     const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-    const COLORES = ['#1d3a5f', '#8b1e1e', '#a87415', '#3f6b4f', '#6d4a73', '#2f7486', '#8a4b2f', '#6f7a1f', '#a8436f', '#5b6470']   /* (los de la portada: PALETA, portada.jl) */;
+    const COLORES = ['#1d3a5f', '#8b1e1e', '#a87415', '#3f6b4f', '#6d4a73', '#2f7486', '#8a4b2f', '#6f7a1f', '#a8436f', '#5b6470', '#5560b5']   /* (los de la portada: PALETA, portada.jl) */;
     const FORMULAS = window.FORMULAS || {html: (s, llano) => esc(llano ?? s), dibujar() {}};      // (formulas.js; sin él, en texto corriente)
     const clave = (l, id) => l + '|' + id;
     const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);     // (los huecos de los textos: {n})

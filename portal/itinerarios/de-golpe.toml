@@ -1,0 +1,83 @@
+# portal/itinerarios/de-golpe.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "De golpe"
+descripcion = "Se aumenta algo poco a poco y no pasa casi nada, hasta que pasa todo. Un banco de peces se hunde, una ciudad se atasca, una epidemia prende. Qué tienen en común los cambios bruscos, y si avisan."
+para = "Quien quiere entender por qué un cambio pequeño tiene a veces un efecto enorme."
+trae = "Saber leer una gráfica. Las cuentas se pueden saltar."
+orden = 20
+[en]
+titulo = "All at once"
+descripcion = "You increase something little by little and almost nothing happens, until everything does. A fish stock collapses, a city jams, an epidemic takes off. What sudden changes have in common, and whether they give any warning."
+para = "Anyone who wants to understand why a small change sometimes has a huge effect."
+trae = "Being able to read a graph. You can skip the calculations."
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Pescar un poco más"
+porque = "Un lago aguanta que se pesque más y más, con algo menos de peces cada vez. Y con una cuota apenas mayor que la anterior, se vacía. El estado en el que se estaba ha dejado de existir."
+conceptos = ["pescar_un_poco_mas.bifurcacion", "pescar_un_poco_mas.pliegue"]
+secciones = ["Pescar_un_Poco_Mas#el_problema", "Pescar_un_Poco_Mas#la_idea"]
+recordar = ["la_tecla_del_coseno.estabilidad_pendiente"]
+en = {titulo = "Fishing a little more", porque = "A lake puts up with more and more fishing, with slightly fewer fish each time. And with a quota barely larger than the last, it empties. The state it was in has ceased to exist."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Volver atrás no lo arregla"
+porque = "Después del desastre, se vuelve a la cuota de antes, y los peces no vuelven. El camino de ida y el de vuelta son distintos."
+conceptos = ["pescar_un_poco_mas.histeresis"]
+en = {titulo = "Going back does not fix it", porque = "After the disaster the quota goes back to what it was, and the fish do not. The way there and the way back are different."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "¿Avisa?"
+porque = "El número de peces no avisa. Lo que sí cambia es cuánto tardan en recuperarse de un mal año: cada vez más."
+conceptos = ["pescar_un_poco_mas.aviso_lento"]
+en = {titulo = "Does it give a warning?", porque = "The number of fish gives no warning. What does change is how long they take to recover from a bad year: longer and longer."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Una ciudad que se atasca"
+porque = "Ahora son muchos coches, cada uno con su regla. Con pocos, todos circulan; con unos cuantos más, no se mueve ninguno. Hay una densidad en la que se pasa de lo uno a lo otro."
+conceptos = ["proyectos.modelo_bml", "proyectos.transicion_de_fase"]
+recordar = ["familiarizandonos.topologia_del_mundo", "conjuntos_de_agentes.actualizacion_sincrona", "herramientas_adicionales.espacio_de_parametros"]
+en = {titulo = "A city that jams", porque = "Now there are many cars, each with its own rule. With few, they all flow; with a few more, none of them moves. There is a density at which one turns into the other."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Ponerse de acuerdo"
+porque = "Un cambio brusco también puede ser bueno. Muchos relojes distintos, que se empujan un poco unos a otros, van cada uno a lo suyo; al pasar de cierta fuerza, aparece un grupo que late a la vez."
+conceptos = ["relojes_que_se_ponen_de_acuerdo.kuramoto", "relojes_que_se_ponen_de_acuerdo.acoplamiento_critico"]
+recordar = ["relojes_que_se_ponen_de_acuerdo.sincronizacion"]
+en = {titulo = "Coming to an agreement", porque = "A sudden change can also be good. Many different clocks, nudging one another a little, go their own way; past a certain strength, a group appears that beats together."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Una bandada que se decide"
+porque = "La misma medida del acuerdo que con los relojes, ahora con pájaros que miran a sus vecinos. Con mucho ruido no hay bandada; al bajarlo, todos toman el mismo rumbo."
+conceptos = ["complejos.parametro_orden", "complejos.transicion_fase"]
+otra_vez = ["complejos.transicion_fase"]
+en = {titulo = "A flock that makes up its mind", porque = "The same measure of agreement as with the clocks, now with birds that watch their neighbours. With a lot of noise there is no flock; turn it down and they all take the same course."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Una epidemia que prende"
+porque = "Si cada enfermo contagia a menos de cierto número, el brote se apaga solo. Un poco más, y llega a una buena parte de la gente. La vacuna no tiene que llegar a todos: basta con quedar por debajo."
+conceptos = ["complejos.sir", "complejos.umbral_epidemico"]
+recordar = ["complejos.abm", "complejos.umbral_percolacion"]
+en = {titulo = "An epidemic that takes off", porque = "If each patient infects fewer than a certain number, the outbreak dies out by itself. A little more, and it reaches a good part of the people. A vaccine need not reach everyone: it is enough to stay below."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Hasta en la lógica"
+porque = "Se añaden condiciones al azar a un problema. Casi siempre tiene solución, hasta que casi nunca la tiene, y el paso de una cosa a la otra es muy corto. Allí están los problemas más difíciles."
+conceptos = ["lp.transicion_fase"]
+recordar = ["lp.problema_sat"]
+en = {titulo = "Even in logic", porque = "Add conditions at random to a problem. It almost always has a solution, until it almost never does, and the step from one to the other is very short. That is where the hardest problems are."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Quien va solo hasta el borde"
+porque = "En todas las paradas había que mover un mando hasta el punto justo. Una pila de arena llega sola: se echan granos, y ella se queda siempre a punto de caerse."
+conceptos = ["complejos.pila_arena", "complejos.criticidad_autoorganizada"]
+recordar = ["complejos.automata_celular", "complejos.autoorganizacion"]
+en = {titulo = "Going to the edge on its own", porque = "At every stop there was a knob to turn to just the right point. A sandpile gets there by itself: drop grains on it, and it always stays on the verge of toppling."}

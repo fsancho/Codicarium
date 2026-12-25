@@ -34,7 +34,7 @@ for i, x in enumerate(im): M.paste(x.resize((w, h), Image.LANCZOS), (i * w, 0))
 M.save(sys.argv[2])
 E2
 }
-k=0; Q=; for C in "$@"; do una $C & Q="$Q $!"; k=$((k+1)); [ $((k % 2)) = 0 ] && { wait $Q; Q=; }; done; wait $Q; kill $SP; cd "$D"
+k=0; Q=; for C in "$@"; do una $C & Q="$Q $!"; k=$((k+1)); [ $((k % 2)) = 0 ] && { wait $Q; Q=; }; done; [ -n "$Q" ] && wait $Q; kill $SP; cd "$D"
 if [ -z "$SOLO_PAGINA$SIN_DIA" ]; then $J --project=Julia/Servidor herramientas/panel/poner_al_dia.jl > $T/dia 2>&1; grep -E 'ERRORES \([1-9]|Hecho|rror:' $T/dia; fi
 for C in "$@"; do
   echo "######## $C"

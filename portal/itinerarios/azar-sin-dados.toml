@@ -1,0 +1,81 @@
+# portal/itinerarios/azar-sin-dados.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Azar sin dados"
+descripcion = "Una regla sin ningún azar puede dar una lista de números que parece echada a suertes. Los ordenadores fabrican así sus dados. Y hay maneras de descubrir, mirando solo los números, si detrás había un dado o una regla."
+para = "Quien se ha preguntado de dónde saca un ordenador sus números al azar, o si algo que parece azar lo es."
+trae = "Saber leer un programa corto y qué es una media."
+orden = 19
+[en]
+titulo = "Randomness without dice"
+descripcion = "A rule with no chance in it can produce a list of numbers that looks like the roll of dice. Computers make their dice this way. And there are ways to find out, from the numbers alone, whether there was a die behind them or a rule."
+para = "Anyone who has wondered where a computer gets its random numbers, or whether something that looks random really is."
+trae = "Being able to read a short program, and knowing what an average is."
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Una regla de una línea"
+porque = "La población de un año sale de la del anterior con una multiplicación. No hay nada escondido ni ningún dado, y aun así, con muchas crías, los números van de un lado a otro sin repetirse."
+conceptos = ["una_poblacion_que_salta.logistica"]
+secciones = ["Una_Poblacion_que_Salta#el_problema", "Una_Poblacion_que_Salta#la_idea"]
+recordar = ["la_tecla_del_coseno.orbita"]
+en = {titulo = "A one-line rule", porque = "One year’s population comes from the previous one with a multiplication. Nothing is hidden and there is no die, and yet, with many offspring, the numbers jump about without repeating."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Un decimal de menos"
+porque = "Se copia un número con una cifra menos, y al poco rato el resultado es otro. Por eso la regla parece azar: para saber adónde va habría que conocer el comienzo con todas sus cifras."
+conceptos = ["un_decimal_de_menos.sensibilidad", "un_decimal_de_menos.horizonte"]
+recordar = ["un_decimal_de_menos.exponente_lyapunov"]
+en = {titulo = "One decimal less", porque = "Copy a number with one digit less, and before long the result is a different one. That is why the rule looks random: to know where it goes you would need the start with all its digits."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "No se sabe dónde, pero sí cuánto"
+porque = "No se puede decir dónde estará la población dentro de cien años, pero sí qué parte del tiempo pasa en cada sitio. Es lo mismo que se sabe de un dado."
+conceptos = ["donde_pasa_el_tiempo.reparto_invariante", "donde_pasa_el_tiempo.densidad_logistica"]
+recordar = ["escribirlo_con_dos_letras.tienda_logistica"]
+en = {titulo = "Not where, but how often", porque = "You cannot say where the population will be in a hundred years, but you can say what part of the time it spends in each place. That is just what we know about a die."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Los dados del ordenador"
+porque = "Cada vez que un programa pide un número al azar, lo que recibe sale de una regla. Aquí se ve cómo es y por qué, tarde o temprano, se repite."
+conceptos = ["fabricar_azar.pseudoaleatorios", "fabricar_azar.periodo_generador"]
+recordar = ["elegir_una_cuerda_al_azar.uniforme"]
+en = {titulo = "The computer’s dice", porque = "Every time a program asks for a random number, what it gets comes from a rule. Here you see what it looks like and why, sooner or later, it repeats."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Uno que salió mal"
+porque = "RANDU se usó durante años. De uno en uno, sus números parecían perfectos; de tres en tres, caen todos en unos pocos planos. La regla estaba a la vista, para quien mirase los números juntos."
+conceptos = ["fabricar_azar.randu"]
+en = {titulo = "One that went wrong", porque = "RANDU was used for years. One at a time its numbers looked perfect; three at a time, they all fall on a few planes. The rule was in plain sight for anyone who looked at the numbers together."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Mirar cada número junto al siguiente"
+porque = "El mismo truco descubre a la población: la correlación dice que no hay nada, y el dibujo de cada valor frente al siguiente es una curva limpia."
+conceptos = ["azar_o_regla.retardos", "azar_o_regla.sin_correlacion"]
+en = {titulo = "Looking at each number next to the following one", porque = "The same trick gives the population away: the correlation says there is nothing there, and the plot of each value against the next is a clean curve."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "Intentar adivinar"
+porque = "Si no se conoce la regla, se busca en el pasado el momento más parecido y se dice que ahora pasará lo de entonces. Con un dado no sirve nunca; con una regla, al principio acierta y luego cada vez menos. Esa manera de fallar la delata."
+conceptos = ["azar_o_regla.prediccion_vecinos", "azar_o_regla.error_que_crece"]
+en = {titulo = "Trying to guess", porque = "If you do not know the rule, you look in the past for the most similar moment and say that what happened then will happen now. With a die it never works; with a rule, it is right at first and then less and less. That way of failing gives it away."}
+
+[[parada]]
+codice = "Sistemas dinámicos y caos"
+titulo = "¿Y si ha sido suerte?"
+porque = "Se barajan los números, que son los mismos en otro orden, y se intenta otra vez. Si barajados se predicen igual de bien, no había ninguna regla."
+conceptos = ["azar_o_regla.series_barajadas"]
+en = {titulo = "And what if it was luck?", porque = "Shuffle the numbers, which are the same ones in another order, and try again. If they can be predicted just as well once shuffled, there was no rule."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Barajar para no engañarse"
+porque = "La misma idea contesta otra pregunta: si un programa es mejor que otro o ha tenido suerte con los ejemplos. Se cambian las etiquetas al azar y se mira si la diferencia sigue ahí."
+conceptos = ["experimentos.prueba_permutacion"]
+recordar = ["experimentos.p_valor"]
+en = {titulo = "Shuffling so as not to fool yourself", porque = "The same idea answers another question: whether one program is better than another or was just lucky with the examples. Swap the labels at random and see whether the difference is still there."}
