@@ -1,0 +1,77 @@
+# portal/itinerarios/de-una-ciudad-a-otra.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "De una ciudad a otra, y a todas"
+descripcion = "Encontrar el camino más corto entre dos sitios es fácil: lo hace un teléfono en un instante. Pasar por todos y volver a casa es uno de los problemas más difíciles que hay. Por qué, y qué se hace en cada caso."
+para = "Quien usa un navegador para el coche y se pregunta qué hace por dentro."
+trae = "Saber leer un programa corto."
+orden = 16
+[en]
+titulo = "From one city to another, and to all of them"
+descripcion = "Finding the shortest way between two places is easy: a phone does it in an instant. Visiting them all and coming back home is one of the hardest problems there are. Why, and what is done in each case."
+para = "Anyone who uses a car navigator and wonders what it does inside."
+trae = "Being able to read a short program."
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Contar pasos"
+porque = "Una red y un punto de salida. Los vecinos están a un paso; los vecinos de los vecinos, a dos. Cada punto se lo dice a los de al lado, y la distancia se extiende como una mancha."
+conceptos = ["grafos_y_redes.camino_y_distancia", "grafos_y_redes.calculo_de_distancias"]
+recordar = ["grafos_y_redes.vecinos_en_el_grafo"]
+en = {titulo = "Counting steps", porque = "A network and a starting point. The neighbours are one step away; the neighbours’ neighbours, two. Each point tells the ones next to it, and the distance spreads like a stain."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Cuando los pasos no miden lo mismo"
+porque = "Con carreteras de distinta longitud la mancha se deforma. Dijkstra encontró el orden correcto: cerrar siempre el lugar más cercano de los que quedan."
+conceptos = ["el_camino_mas_corto.dijkstra"]
+secciones = ["El_Camino_mas_Corto#el_problema", "El_Camino_mas_Corto#la_idea"]
+recordar = ["coger_lo_mejor_ahora.algoritmo_voraz", "adivinar_un_numero.invariante"]
+en = {titulo = "When the steps are not the same length", porque = "With roads of different lengths the stain gets distorted. Dijkstra found the right order: always close the nearest of the places left."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Carreteras que te pagan"
+porque = "Si algún tramo devuelve dinero, la regla de antes se equivoca, y hay que repasarlo todo varias veces. Y si se puede ganar dando vueltas, no existe el mejor camino."
+conceptos = ["el_camino_mas_corto.bellman_ford"]
+recordar = ["no_calcular_dos_veces.programacion_dinamica"]
+en = {titulo = "Roads that pay you", porque = "If some stretch gives money back, the previous rule gets it wrong, and everything has to be gone over several times. And if you can win by going round and round, there is no best way."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Buscar hacia el destino"
+porque = "Dijkstra mira en todas direcciones. Con una estimación de lo que falta se mira sobre todo hacia el destino, y si la estimación nunca exagera, el camino sigue siendo el mejor."
+conceptos = ["busqueda.a_estrella", "busqueda.admisibilidad"]
+en = {titulo = "Searching towards the destination", porque = "Dijkstra looks in every direction. With an estimate of what is left you look mostly towards the destination, and if the estimate never exaggerates, the way is still the best."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Y ahora, todas"
+porque = "Veinte ciudades, y volver a casa. Parece el mismo problema y no lo es: nadie conoce un método que sea siempre rápido."
+conceptos = ["casi_lo_mejor.viajante"]
+secciones = ["Casi_lo_Mejor#el_problema", "Casi_lo_Mejor#la_idea"]
+recordar = ["el_mismo_problema_disfrazado.np_completo"]
+en = {titulo = "And now, all of them", porque = "Twenty cities, and back home. It looks like the same problem and it is not: nobody knows a method that is always fast."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Rodear el árbol"
+porque = "El árbol más barato que une las ciudades sí se encuentra deprisa. Rodeándolo sale una vuelta que nunca pasa del doble de la mejor, y se puede demostrar sin conocer la mejor."
+conceptos = ["casi_lo_mejor.vuelta_arbol"]
+recordar = ["unir_todos_los_pueblos.arbol_recubridor", "casi_lo_mejor.aproximacion"]
+en = {titulo = "Going round the tree", porque = "The cheapest tree joining the cities can be found quickly. Going round it gives a tour that is never more than twice the best, and you can prove it without knowing the best."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "La mejor de verdad"
+porque = "Con pocas ciudades se puede saber la respuesta exacta sin mirar todos los órdenes: basta con recordar, para cada grupo de ciudades, la mejor manera de haberlas visitado."
+conceptos = ["buscar_sin_mirarlo_todo.held_karp"]
+en = {titulo = "The real best", porque = "With few cities the exact answer can be found without looking at every order: it is enough to remember, for each group of cities, the best way of having visited them."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Mejorar poco a poco"
+porque = "Con cientos de ciudades se empieza por una vuelta cualquiera y se va retocando. Aceptar a veces un retoque a peor, cada vez menos, evita quedarse a medias."
+conceptos = ["optimizacion.templado_simulado", "optimizacion.problema_viajante"]
+otra_vez = ["optimizacion.problema_viajante"]
+recordar = ["optimizacion.optimos_locales", "optimizacion.problema_optimizacion"]
+en = {titulo = "Improving little by little", porque = "With hundreds of cities you start with any tour and keep adjusting it. Accepting a change for the worse now and then, less and less often, keeps you from getting stuck halfway."}

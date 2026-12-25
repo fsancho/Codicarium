@@ -43,3 +43,6 @@ ficha = "https://fsancho.github.io/Teoria-de-la-Computabilidad/libro.json"
 
 [[libro]]
 ficha = "https://fsancho.github.io/Probabilidad-con-simulacion/libro.json"
+
+[[libro]]
+ficha = "https://fsancho.github.io/Algoritmos-y-complejidad/libro.json"

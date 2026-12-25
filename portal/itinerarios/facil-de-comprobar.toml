@@ -1,0 +1,88 @@
+# portal/itinerarios/facil-de-comprobar.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Fácil de comprobar, difícil de encontrar"
+descripcion = "Un sudoku resuelto se comprueba en un minuto; resolverlo cuesta una tarde. Nadie sabe si esa diferencia es de verdad. La pregunta más famosa de la informática, por qué miles de problemas son el mismo y qué se hace con ellos mientras tanto."
+para = "Quien ha oído hablar de P y NP y quiere entender de verdad qué se pregunta."
+trae = "Haber programado un poco y saber qué es una fórmula con «y», «o» y «no»."
+orden = 15
+[en]
+titulo = "Easy to check, hard to find"
+descripcion = "You can check a finished sudoku in a minute; solving it takes an afternoon. Nobody knows whether that difference is real. The most famous question in computing, why thousands of problems are the same one, and what we do with them in the meantime."
+para = "Anyone who has heard of P and NP and wants to really understand what is being asked."
+trae = "Having programmed a little, and knowing what a formula with “and”, “or” and “not” is."
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Una herencia"
+porque = "Cincuenta objetos y dos personas que quieren lo mismo. Si alguien trae un reparto, se comprueba sumando. Encontrarlo es otra historia, y de esa diferencia salen dos clases de problemas."
+conceptos = ["facil_de_comprobar.clase_p", "facil_de_comprobar.certificado", "facil_de_comprobar.clase_np"]
+secciones = ["Facil_de_Comprobar#el_problema", "Facil_de_Comprobar#la_idea"]
+recordar = ["el_doble_de_datos.notacion_o", "el_doble_de_datos.escalera_ordenes"]
+en = {titulo = "An inheritance", porque = "Fifty objects and two people who want equal shares. If someone brings a split, you check it by adding up. Finding it is another story, and two classes of problems come out of that difference."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "La pregunta"
+porque = "¿Todo lo que se comprueba deprisa se puede encontrar deprisa? Hay un millón de dólares para quien lo demuestre, en un sentido o en otro."
+conceptos = ["facil_de_comprobar.p_np"]
+en = {titulo = "The question", porque = "Can everything that is quick to check be found quickly? There is a million dollars for whoever proves it, one way or the other."}
+
+[[parada]]
+codice = "Teoría de la Computabilidad"
+titulo = "Traducir un problema en otro"
+porque = "La herramienta viene de antes, de cuando se buscaba lo que no se puede calcular de ninguna manera. Si las preguntas de un problema se traducen a las de otro, el segundo es al menos tan difícil."
+conceptos = ["reducciones.reduccion"]
+recordar = ["funciones_recursivas.conjunto_recursivo", "funciones_recursivas.funcion_recursiva_total", "conjuntos_re.conjunto_re"]
+en = {titulo = "Translating one problem into another", porque = "The tool comes from earlier, from the search for what cannot be computed at all. If the questions of one problem translate into those of another, the second is at least as hard."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "La misma traducción, con reloj"
+porque = "Ahora la traducción tiene que ser rápida. Con eso basta para que una invitación a una fiesta y la vigilancia de un museo resulten ser la misma pregunta."
+conceptos = ["el_mismo_problema_disfrazado.reduccion", "el_mismo_problema_disfrazado.fiesta_museo", "el_mismo_problema_disfrazado.np_completo"]
+en = {titulo = "The same translation, against the clock", porque = "Now the translation has to be fast. That is enough for a party invitation and the guarding of a museum to turn out to be the same question."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Una fórmula que cumplir"
+porque = "El problema que está en el centro de todo: unas condiciones, y la pregunta de si se pueden cumplir a la vez. Es el pan de cada día de la lógica."
+conceptos = ["lp.problema_sat"]
+en = {titulo = "A formula to satisfy", porque = "The problem at the centre of it all: some conditions, and the question of whether they can all hold at once. It is the daily bread of logic."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Por qué está en el centro"
+porque = "Cualquier comprobador es un programa, y un programa se puede contar con condiciones. Por eso todos los problemas fáciles de comprobar caben en una fórmula."
+conceptos = ["el_mismo_problema_disfrazado.cook_levin"]
+en = {titulo = "Why it is at the centre", porque = "Any checker is a program, and a program can be told as a set of conditions. That is why every easy-to-check problem fits in a formula."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Resolverlo, a pesar de todo"
+porque = "Que sea difícil no impide intentarlo. Se deduce lo obligado y, cuando no queda nada que deducir, se supone algo y se sigue."
+conceptos = ["lp.dpll"]
+recordar = ["lp.forma_clausal"]
+en = {titulo = "Solving it, in spite of everything", porque = "Being hard does not stop anyone from trying. You deduce what is forced and, when there is nothing left to deduce, you suppose something and go on."}
+
+[[parada]]
+codice = "Lógica Informática"
+titulo = "Dónde está lo difícil"
+porque = "Un experimento con fórmulas al azar: con pocas condiciones es fácil, con muchas también, y lo peor se concentra en una franja estrecha."
+conceptos = ["lp.transicion_fase"]
+en = {titulo = "Where the hard part is", porque = "An experiment with random formulas: with few conditions it is easy, with many it is too, and the worst is packed into a narrow band."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Conformarse con casi"
+porque = "La otra salida es renunciar a lo mejor. Pero no a ciegas: a veces se puede demostrar que lo que se tiene no está a más del doble."
+conceptos = ["casi_lo_mejor.aproximacion", "casi_lo_mejor.vigilantes_doble"]
+recordar = ["casi_lo_mejor.suelo_optimo"]
+en = {titulo = "Settling for almost", porque = "The other way out is to give up on the best. But not blindly: sometimes you can prove that what you have is at most twice as bad."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Quien propone y quien comprueba"
+porque = "La misma diferencia, puesta a trabajar hoy: un modelo de lenguaje propone soluciones, que es lo difícil, y un programa de los de siempre las comprueba, que es lo fácil."
+conceptos = ["epilogo.generar_verificar"]
+recordar = ["epilogo.neurosimbolico"]
+en = {titulo = "One proposes, the other checks", porque = "The same difference, put to work today: a language model proposes solutions, which is the hard part, and an old-fashioned program checks them, which is the easy one."}

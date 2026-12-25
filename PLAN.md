@@ -1381,3 +1381,8 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
   en el orden de su capítulo (`diseno/PLAN_ITINERARIOS_ENTRE_CODICES.md`).
 - [x] (25-12-2026) Probabilidad, en «Pruébalo» de la portada: una figura (`positivo`: mil personas y una prueba médica) y un código (`casino`:
   de euro en euro o de golpe), y un ejemplo del buscador. Son ya once piezas, y todos los códices de contenido tienen alguna.
+- [x] (25-12-2026) *Algoritmos y complejidad*, hecho entero y publicado (noveno códice de la lista), con lo mismo que el anterior: 67
+      enlaces con los demás códices (17 mismo, 50 relacionado; con ellos, 333 parejas: 76, 186 y 71 no), cuatro itinerarios (son ya
+      dieciocho), una figura (`viajante`) y un código (`testigos`) en «Pruébalo», y un ejemplo del buscador. Revisado y aceptado por
+      Claude, por encargo del autor: falta su lectura.
+- [x] (25-12-2026) El plan de trabajo para hacer un códice entero, con sus guiones: la skill `crear-un-codice` (`.claude/skills/`).

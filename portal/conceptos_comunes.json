@@ -50,6 +50,14 @@
    "conceptos": 119,
    "huella": "5229fb21db34",
    "buscado": "2026-12-25"
+  },
+  {
+   "titulo": "Algoritmos y complejidad",
+   "web": "https://fsancho.github.io/Algoritmos-y-complejidad/",
+   "anadido": "2026-12-25",
+   "conceptos": 90,
+   "huella": "06bb7973acd5",
+   "buscado": "2026-12-25"
   }
  ],
  "genericos": [
@@ -5203,6 +5211,817 @@
   },
   {
    "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.a_estrella",
+    "nombre": "Algoritmo A*",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Búsqueda informada que expande siempre el estado de la frontera con menor f(s) = coste(s) + h(s), coste real recorrido más estimación de lo que falta; con heurística admisible (y consistente si no reabre cerrados) devuelve el camino de coste mínimo.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "algoritmos_de_b%C3%BAsqueda/b%C3%BAsqueda_informada_generaci%C3%B3n_con_informaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_camino_mas_corto.busqueda_con_brujula",
+    "nombre": "Mirar hacia el destino (A*)",
+    "capitulo": "El camino más corto",
+    "descripcion": "Dijkstra sumando a lo recorrido una estimación, nunca exagerada, de lo que falta.",
+    "pagina": "El_Camino_mas_Corto/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_mapa/mirar_hacia_el_destino"
+   },
+   "formas": [
+    "algoritmo a"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.viterbi",
+    "nombre": "Algoritmo de Viterbi",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Calcula por programación dinámica la secuencia de estados más probable dadas las observaciones, guardando para cada estado e instante el mejor camino que llega a él y reconstruyéndolo hacia atrás.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/modelos_ocultos_de_markov"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "no_calcular_dos_veces.programacion_dinamica",
+    "nombre": "Programación dinámica",
+    "capitulo": "No calcular dos veces",
+    "descripcion": "Escribir la solución en función de las de problemas menores, y guardar cada respuesta para no repetirla.",
+    "pagina": "No_Calcular_Dos_Veces/index.html",
+    "ancla": "la_teor%C3%ADa/lo_mejor_est%C3%A1_hecho_de_lo_mejor"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una tabla para el camino más probable",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.dpll",
+    "nombre": "Algoritmo DPLL",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Algoritmo que decide la satisfactibilidad de un conjunto de cláusulas alternando la propagación de unidades con la división (probar un literal y su complementario en ramas separadas); una rama sin cláusulas da un modelo y una cláusula vacía indica contradicción.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/dpll"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.dpll",
+    "nombre": "Suponer y deducir (DPLL)",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Resolver una fórmula deduciendo lo obligado y suponiendo solo cuando no queda más remedio.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "la_teor%C3%ADa/deducir_lo_obligado"
+   },
+   "formas": [
+    "algoritmo dpll",
+    "dpll"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "juegos.minimax",
+    "nombre": "Algoritmo minimax",
+    "capitulo": "Adversarios e Incertidumbre",
+    "descripcion": "Algoritmo que explora el árbol de jugadas desde la posición actual, evalúa las hojas y propaga hacia arriba el máximo en los niveles del jugador (MAX) y el mínimo en los del rival (MIN), eligiendo la jugada de mayor valor.",
+    "pagina": "Incertidumbre/index.html",
+    "ancla": "juegos_con_adversario/el_algoritmo_minimax"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "mas_alla_de_np.clase_pspace",
+    "nombre": "La clase PSPACE",
+    "capitulo": "Más allá de P y NP",
+    "descripcion": "Los problemas que se resuelven con una memoria polinómica, tarden lo que tarden.",
+    "pagina": "Mas_Alla_de_NP/index.html",
+    "ancla": "la_memoria"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los juegos, vistos por la memoria que piden",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "csp.backtracking",
+    "nombre": "Backtracking",
+    "capitulo": "Satisfacción de Restricciones",
+    "descripcion": "Búsqueda en profundidad sobre asignaciones parciales que extiende una variable cada vez solo si la asignación no viola ninguna restricción, y vuelve atrás cuando una variable se queda sin valores válidos.",
+    "pagina": "Satisfaccion_de_Restricciones/index.html",
+    "ancla": "m%C3%A9todos_de_resoluci%C3%B3n/b%C3%BAsquedas_con_backtracking"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.vuelta_atras",
+    "nombre": "Vuelta atrás",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Construir la solución paso a paso y deshacer el último en cuanto algo no se cumple.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_mochila/ocho_reinas"
+   },
+   "formas": [
+    "backtracking",
+    "vuelta atras"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.bidireccional",
+    "nombre": "Búsqueda bidireccional",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Dos búsquedas a la vez, una hacia delante desde el inicio y otra hacia atrás desde el objetivo (con los predecesores), hasta que se encuentran: con la solución a profundidad d, cada una llega a d/2, unos 2·b^(d/2) estados en lugar de b^d. Necesita un objetivo explícito y saber calcular predecesores; con costes iguales es óptima si termina el nivel en que se tocan.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de/b%C3%BAsqueda_bidireccional"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.encuentro_medio",
+    "nombre": "Partir en dos mitades",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Hacer las sumas de cada mitad y buscar las que se completan: 2^(n/2) en vez de 2ⁿ.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "la_teor%C3%ADa/partir_en_dos_mitades"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "dos mitades de un exponente cuestan mucho menos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.coste_uniforme",
+    "nombre": "Búsqueda de coste uniforme (Dijkstra)",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Caso de A* con h = 0: expande siempre el estado más barato de alcanzar; generaliza BFS a costes distintos y encuentra el camino de menor coste, pero explora en círculos alrededor del inicio.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "algoritmos_de_b%C3%BAsqueda/b%C3%BAsqueda_informada_generaci%C3%B3n_con_informaci%C3%B3n/coste_uniforme_y_b%C3%BAsqueda_voraz"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_camino_mas_corto.dijkstra",
+    "nombre": "Algoritmo de Dijkstra",
+    "capitulo": "El camino más corto",
+    "descripcion": "Encuentra los caminos más cortos cerrando siempre el lugar abierto más cercano a la salida.",
+    "pagina": "El_Camino_mas_Corto/index.html",
+    "ancla": "la_teor%C3%ADa/dijkstra"
+   },
+   "formas": [],
+   "a_mano": true,
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.bfs",
+    "nombre": "Búsqueda en anchura (BFS)",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Búsqueda ciega que expande primero los estados más antiguos de la frontera (cola FIFO), recorriendo el árbol por niveles; es completa y encuentra la solución con menos pasos, pero su memoria crece exponencialmente.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "algoritmos_de_b%C3%BAsqueda/b%C3%BAsqueda_ciega_generaci%C3%B3n_sin_informaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_camino_mas_corto.recorrido_anchura",
+    "nombre": "Recorrido en anchura",
+    "capitulo": "El camino más corto",
+    "descripcion": "Visita una red por capas, desde la salida: encuentra los caminos con menos tramos.",
+    "pagina": "El_Camino_mas_Corto/index.html",
+    "ancla": "la_teor%C3%ADa/si_todos_los_tramos_cuestan_lo_mismo"
+   },
+   "formas": [],
+   "a_mano": true,
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "csp.busqueda_local",
+    "nombre": "Búsqueda local con mínimos conflictos",
+    "capitulo": "Satisfacción de Restricciones",
+    "descripcion": "Parte de una asignación completa aleatoria y reasigna repetidamente una variable en conflicto al valor que viola menos restricciones; suele ser muy rápida, pero es incompleta.",
+    "pagina": "Satisfaccion_de_Restricciones/index.html",
+    "ancla": "m%C3%A9todos_de_resoluci%C3%B3n/m%C3%A1s_all%C3%A1_del_backtracking"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "casi_lo_mejor.busqueda_local",
+    "nombre": "Búsqueda local",
+    "capitulo": "Casi lo mejor",
+    "descripcion": "Mejorar una solución con cambios pequeños mientras se pueda: suele ir muy bien, sin garantías.",
+    "pagina": "Casi_lo_Mejor/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_vuelta/sin_garant%C3%ADa_y_mucha_honra"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma idea, con restricciones",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.busqueda_por_optimizacion",
+    "nombre": "Búsqueda por optimización",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Enfoque de resolución de problemas que, en lugar de buscar un camino en un espacio de estados, mejora sucesivamente propuestas de solución mediante una solución inicial, operadores de transformación y una función de calidad que guía la búsqueda.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "b%C3%BAsquedas_por_optimizaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "casi_lo_mejor.busqueda_local",
+    "nombre": "Búsqueda local",
+    "capitulo": "Casi lo mejor",
+    "descripcion": "Mejorar una solución con cambios pequeños mientras se pueda: suele ir muy bien, sin garantías.",
+    "pagina": "Casi_lo_Mejor/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_vuelta/sin_garant%C3%ADa_y_mucha_honra"
+   },
+   "formas": [
+    "busqueda local"
+   ],
+   "por_que": "la idea general: mejorar una solución entera",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.busqueda_voraz",
+    "nombre": "Búsqueda voraz (primero el mejor)",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Búsqueda que expande el estado con menor h(s), el que parece más cercano al objetivo, ignorando el coste recorrido; suele ser muy rápida pero no garantiza la solución óptima.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "algoritmos_de_b%C3%BAsqueda/b%C3%BAsqueda_informada_generaci%C3%B3n_con_informaci%C3%B3n/coste_uniforme_y_b%C3%BAsqueda_voraz"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "coger_lo_mejor_ahora.algoritmo_voraz",
+    "nombre": "Algoritmo voraz",
+    "capitulo": "Coger lo mejor ahora",
+    "descripcion": "El que construye la solución eligiendo en cada paso lo que mejor parece, sin volver atrás.",
+    "pagina": "Coger_lo_Mejor_Ahora/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [
+    "algoritmo voraz"
+   ],
+   "por_que": "elegir lo que mejor parece, en un grafo de estados",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "clustering.clustering_jerarquico",
+    "nombre": "Clustering jerárquico",
+    "capitulo": "Clusterización",
+    "descripcion": "Tipo de clustering en el que los clusters forman una jerarquía: los puntos de un cluster pertenecen también a su cluster padre. Puede construirse de abajo arriba (aglomerativo, como AGNES) o de arriba abajo (divisivo).",
+    "pagina": "Clustering/index.html",
+    "ancla": "clasificaci%C3%B3n_de_algoritmos_de_clustering"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "unir_todos_los_pueblos.agrupar_kruskal",
+    "nombre": "Encontrar grupos con el árbol",
+    "capitulo": "Unir todos los pueblos",
+    "descripcion": "Parar a Kruskal cuando quedan k grupos: los separa lo más posible.",
+    "pagina": "Unir_Todos_los_Pueblos/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_los_pueblos/encontrar_grupos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "juntar siempre los dos grupos más cercanos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.complejidad",
+    "nombre": "Complejidad en tiempo y espacio",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Medidas del coste de un algoritmo de búsqueda: el tiempo (número de expansiones o aplicaciones de T) y el espacio (estados que se mantienen en memoria), expresadas con el factor de ramificación b y las profundidades d y m.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "evaluaci%C3%B3n_y_rendimiento"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_doble_de_datos.notacion_o",
+    "nombre": "Notación O, Ω y Θ",
+    "capitulo": "El doble de datos",
+    "descripcion": "Compara cómo crecen dos funciones, sin mirar las constantes ni lo que pasa con pocos datos.",
+    "pagina": "El_Doble_de_Datos/index.html",
+    "ancla": "la_teor%C3%ADa/olvidar_lo_que_no_importa"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "cuánto cuesta cada búsqueda",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arboles.entropia",
+    "nombre": "Entropía de Shannon",
+    "capitulo": "Árboles de Decisión",
+    "descripcion": "Medida de la incertidumbre sobre la clase de una muestra: E(S) = −Σ p_c log₂ p_c, donde p_c es la proporción de ejemplos de la clase c. Vale 0 en una muestra homogénea y es máxima (log₂ k) cuando las k clases están equidistribuidas; con dos clases es la entropía binaria.",
+    "pagina": "Arboles_de_Decision/index.html",
+    "ancla": "el_algoritmo_id3/entrop%C3%ADa_de_shannon"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "coger_lo_mejor_ahora.codigo_huffman",
+    "nombre": "Código de Huffman",
+    "capitulo": "Coger lo mejor ahora",
+    "descripcion": "Codifica con menos bits las letras más frecuentes, uniendo siempre las dos menos frecuentes.",
+    "pagina": "Coger_lo_Mejor_Ahora/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_sala/escribir_con_menos_letras"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los bits que nadie puede bajar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "epilogo.generar_verificar",
+    "nombre": "Generar con un modelo, comprobar con un verificador",
+    "capitulo": "Epílogo",
+    "descripcion": "En muchos problemas es mucho más fácil comprobar una solución que encontrarla. Un modelo que aprende (un LLM, por ejemplo) propone soluciones de forma barata y un verificador simbólico (Prolog, un planificador, un compilador, unas pruebas) se queda con las correctas: el modelo aporta la flexibilidad y el verificador, las garantías.",
+    "pagina": "Epilogo/index.html",
+    "ancla": "aprender_y_razonar_la_vez/generar_con_un_modelo_comprobar_con_un_verificador"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.certificado",
+    "nombre": "Certificado y comprobador",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "Una prueba corta de que la respuesta es sí, y el programa que la comprueba en tiempo polinómico.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/las_que_se_comprueban"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "comprobar es más fácil que encontrar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.admisibilidad",
+    "nombre": "Heurística admisible",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Una heurística es admisible si nunca sobreestima el coste real que falta: 0 ≤ h(s) ≤ h*(s) para todo estado; es un estimador optimista.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "algoritmos_de_b%C3%BAsqueda/b%C3%BAsqueda_informada_generaci%C3%B3n_con_informaci%C3%B3n/condiciones_para_la_optimalidad"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_camino_mas_corto.busqueda_con_brujula",
+    "nombre": "Mirar hacia el destino (A*)",
+    "capitulo": "El camino más corto",
+    "descripcion": "Dijkstra sumando a lo recorrido una estimación, nunca exagerada, de lo que falta.",
+    "pagina": "El_Camino_mas_Corto/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_mapa/mirar_hacia_el_destino"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la condición para que acierte",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "mdp.iteracion_valor",
+    "nombre": "Iteración del valor",
+    "capitulo": "Procesos de Decisión de Markov",
+    "descripcion": "Algoritmo que aplica repetidamente la actualización de Bellman U_{k+1}(s) = max_a (R(s,a) + γ Σ T(s'|s,a) U_k(s')) hasta converger a U*, de la que se extrae la política óptima.",
+    "pagina": "Procesos_Decision_Markov/index.html",
+    "ancla": "algoritmos_para_toma_de_decisiones/iteraci%C3%B3n_del_valor"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "no_calcular_dos_veces.programacion_dinamica",
+    "nombre": "Programación dinámica",
+    "capitulo": "No calcular dos veces",
+    "descripcion": "Escribir la solución en función de las de problemas menores, y guardar cada respuesta para no repetirla.",
+    "pagina": "No_Calcular_Dos_Veces/index.html",
+    "ancla": "la_teor%C3%ADa/lo_mejor_est%C3%A1_hecho_de_lo_mejor"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma idea de Bellman, con azar y sin final fijo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.reproducibilidad",
+    "nombre": "Medir tiempos y reproducir",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "El tiempo se mide tras una primera llamada que no cuenta (en Julia, compila) y con la mediana de varias repeticiones; a menudo es mejor contar operaciones (estados expandidos, evaluaciones). Un experimento debe poder repetirse: semillas fijas y apuntadas, versiones exactas de los paquetes (Manifest.toml), código y datos guardados.",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "medir_tiempos_y_reproducir"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_doble_de_datos.prueba_doble",
+    "nombre": "La prueba del doble",
+    "capitulo": "El doble de datos",
+    "descripcion": "Medir con n y con 2n datos: el cociente de los costes dice con qué exponente crece.",
+    "pagina": "El_Doble_de_Datos/index.html",
+    "ancla": "la_teor%C3%ADa/la_prueba_del_doble"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "contar operaciones, mejor que cronometrar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arboles.optimalidad_np",
+    "nombre": "Optimalidad global NP-completa",
+    "capitulo": "Árboles de Decisión",
+    "descripcion": "Encontrar el árbol de decisión globalmente óptimo es un problema NP-completo, por lo que ID3 y sus variantes usan heurísticas voraces que no garantizan el mejor árbol.",
+    "pagina": "Arboles_de_Decision/index.html",
+    "ancla": "extensiones_de_id3/variantes_no_voraces"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.np_completo",
+    "nombre": "Problema NP-completo",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Un problema de NP al que se reducen todos los de NP: si uno se resolviera deprisa, todos.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "otro problema de la lista",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.optimos_locales",
+    "nombre": "Óptimos locales, mesetas y crestas",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Dificultades típicas de la búsqueda local: estados mejores que sus vecinos pero peores que el óptimo global, regiones planas sin dirección de mejora y secuencias de óptimos locales donde avanzar exige empeorar en cada dirección individual.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "ascenso_de_colinas"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "casi_lo_mejor.busqueda_local",
+    "nombre": "Búsqueda local",
+    "capitulo": "Casi lo mejor",
+    "descripcion": "Mejorar una solución con cambios pequeños mientras se pueda: suele ir muy bien, sin garantías.",
+    "pagina": "Casi_lo_Mejor/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_vuelta/sin_garant%C3%ADa_y_mucha_honra"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "por qué se atasca",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "csp.poda",
+    "nombre": "Poda",
+    "capitulo": "Satisfacción de Restricciones",
+    "descripcion": "Eliminación anticipada de zonas del espacio de búsqueda que se sabe que no contienen soluciones, como hace el backtracking al descartar asignaciones parciales inconsistentes.",
+    "pagina": "Satisfaccion_de_Restricciones/index.html",
+    "ancla": "m%C3%A9todos_de_resoluci%C3%B3n/b%C3%BAsquedas_con_backtracking"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.ramificar_acotar",
+    "nombre": "Ramificar y acotar",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Recorrer las decisiones abandonando cada rama que, ni en el mejor de los casos, mejora lo que ya se tiene.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "la_teor%C3%ADa/podar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "dejar de mirar donde no hay nada",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "juegos.poda_alfa_beta",
+    "nombre": "Poda alfa-beta",
+    "capitulo": "Adversarios e Incertidumbre",
+    "descripcion": "Mejora de minimax que mantiene un intervalo (α, β) de valores posibles y deja de explorar los sucesores de un nodo en cuanto α ≥ β, devolviendo la misma jugada que minimax con muchos menos nodos.",
+    "pagina": "Incertidumbre/index.html",
+    "ancla": "juegos_con_adversario/poda_alfabeta"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.ramificar_acotar",
+    "nombre": "Ramificar y acotar",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Recorrer las decisiones abandonando cada rama que, ni en el mejor de los casos, mejora lo que ya se tiene.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "la_teor%C3%ADa/podar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "abandonar una rama que ya no puede ganar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.problema_mochila",
+    "nombre": "Problema de la mochila",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Elegir, de un conjunto de objetos con peso y valor, los que dan más valor sin pasar de una capacidad. Con n objetos hay 2ⁿ subconjuntos. Se resuelve exactamente con programación dinámica cuando los pesos son enteros pequeños, y con metaheurísticas (templado, algoritmos genéticos) representando cada solución como una cadena de bits y la capacidad como una penalización.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "algoritmos_gen%C3%A9ticos"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "casi_lo_mejor.problema_mochila",
+    "nombre": "Problema de la mochila",
+    "capitulo": "Casi lo mejor",
+    "descripcion": "Elegir objetos que valgan lo más posible sin pasar de un peso.",
+    "pagina": "Casi_lo_Mejor/index.html",
+    "ancla": "la_teor%C3%ADa/tan_cerca_como_se_quiera"
+   },
+   "formas": [
+    "problema de la mochila"
+   ],
+   "nombres": [
+    "problema de la mochila"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.problema_viajante",
+    "nombre": "Problema del Viajante de Comercio",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Encontrar el recorrido cerrado de longitud mínima que visita una sola vez cada ciudad de un conjunto; en el capítulo se resuelve con templado simulado usando como vecino la inversión de un tramo de la ruta.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "templado_simulado/algoritmo"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "casi_lo_mejor.viajante",
+    "nombre": "Problema del viajante",
+    "capitulo": "Casi lo mejor",
+    "descripcion": "La vuelta más corta que pasa por todas las ciudades y regresa al principio.",
+    "pagina": "Casi_lo_Mejor/index.html",
+    "ancla": "el_problema"
+   },
+   "formas": [],
+   "a_mano": true,
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.p_vs_np",
+    "nombre": "Problema P = NP",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Pregunta abierta sobre si todo problema cuya solución se verifica en tiempo polinomial (NP) puede también resolverse en tiempo polinomial (P); se cree que P ≠ NP.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.clase_np",
+    "nombre": "La clase NP",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "Los problemas en los que un sí tiene un certificado corto que se comprueba en tiempo polinómico.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/las_que_se_comprueban"
+   },
+   "formas": [
+    "clase np"
+   ],
+   "por_que": "la clase, y la pregunta sobre ella",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.p_vs_np",
+    "nombre": "Problema P = NP",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Pregunta abierta sobre si todo problema cuya solución se verifica en tiempo polinomial (NP) puede también resolverse en tiempo polinomial (P); se cree que P ≠ NP.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.clase_p",
+    "nombre": "La clase P",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "Los problemas de sí o no que se resuelven con un coste polinómico en el tamaño del dato.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/preguntas_de_s%C3%AD_o_no"
+   },
+   "formas": [
+    "clase p"
+   ],
+   "por_que": "la clase, y la pregunta sobre ella",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.p_vs_np",
+    "nombre": "Problema P = NP",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Pregunta abierta sobre si todo problema cuya solución se verifica en tiempo polinomial (NP) puede también resolverse en tiempo polinomial (P); se cree que P ≠ NP.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.p_np",
+    "nombre": "La pregunta P = NP",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "¿Todo lo que se comprueba deprisa se puede resolver deprisa? No se sabe.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/la_pregunta"
+   },
+   "formas": [],
+   "a_mano": true,
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Decidir si una fórmula proposicional es satisfactible; es NP-completo, por lo que no se conoce un algoritmo polinomial que lo resuelva en todos los casos.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.sat",
+    "nombre": "Cumplir una fórmula (SAT)",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "¿Hay valores de verdad que cumplan a la vez todas las condiciones de una fórmula?",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [
+    "sat"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Decidir si una fórmula proposicional es satisfactible; es NP-completo, por lo que no se conoce un algoritmo polinomial que lo resuelva en todos los casos.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.np_completo",
+    "nombre": "Problema NP-completo",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Un problema de NP al que se reducen todos los de NP: si uno se resolviera deprisa, todos.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [
+    "np completo"
+   ],
+   "por_que": "el primer problema NP-completo",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.asignacion_voraz",
+    "nombre": "Reparto voraz centralizado",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Un agente que lo sabe todo da cada tarea, por orden, al robot con menor coste marginal; es la referencia con la que se compara Contract Net.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "reparto_de_tareas_contract_net"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "coger_lo_mejor_ahora.algoritmo_voraz",
+    "nombre": "Algoritmo voraz",
+    "capitulo": "Coger lo mejor ahora",
+    "descripcion": "El que construye la solución eligiendo en cada paso lo que mejor parece, sin volver atrás.",
+    "pagina": "Coger_lo_Mejor_Ahora/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "dar cada tarea a quien menos le cuesta",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.templado_simulado",
+    "nombre": "Templado simulado",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Algoritmo de optimización estocástico inspirado en el enfriamiento controlado de metales: genera un vecino al azar, lo acepta siempre si mejora y, si empeora, con una probabilidad que disminuye con el empeoramiento y con la temperatura, lo que le permite escapar de óptimos locales.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "templado_simulado/algoritmo"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "casi_lo_mejor.busqueda_local",
+    "nombre": "Búsqueda local",
+    "capitulo": "Casi lo mejor",
+    "descripcion": "Mejorar una solución con cambios pequeños mientras se pueda: suele ir muy bien, sin garantías.",
+    "pagina": "Casi_lo_Mejor/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_vuelta/sin_garant%C3%ADa_y_mucha_honra"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "empeorar a veces, para no atascarse",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.transicion_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Cambio brusco de una propiedad global (el parámetro de orden) al cruzar un valor crítico de un parámetro que varía poco a poco: de un lado el sistema está ordenado y del otro desordenado. En sistemas finitos el salto se suaviza.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "bandadas/el_modelo_de_vicsek_una_transici%C3%B3n_de_fase"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.transicion_fase_sat",
+    "nombre": "Dónde está lo difícil",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Las fórmulas al azar difíciles están en una franja estrecha, entre las que casi siempre se cumplen y las que casi nunca.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "verificar/romper_otra_ni_pocas_ni_muchas_condiciones"
+   },
+   "formas": [
+    "transicion de fase"
+   ],
+   "por_que": "el mismo salto brusco, en una red o en una fórmula",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.regla_110",
+    "nombre": "Universalidad de la regla 110",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Teorema de Cook (2004): el autómata elemental de la regla 110, de clase 4, es Turing-completo; sus estructuras móviles hacen de señales y sus choques, de operaciones lógicas. Es el sistema de cómputo más simple conocido.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales/las_cuatro_clases_de_wolfram"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.cook_levin",
+    "nombre": "Teorema de Cook y Levin",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Cumplir una fórmula es NP-completo: cualquier comprobador se puede escribir como una fórmula.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [
+    "teorema de cook"
+   ],
+   "decision": "no",
+   "a_mano": true
+  },
+  {
+   "a": {
     "libro": "Lógica Informática",
     "id": "lpo.compacidad",
     "nombre": "Teorema de compacidad",
@@ -5894,6 +6713,297 @@
   },
   {
    "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.dpll",
+    "nombre": "Algoritmo DPLL",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Decide la satisfactibilidad de un conjunto de cláusulas combinando la propagación de unidades con la división (dar a un literal sus dos valores).",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "algoritmo_dpll"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.dpll",
+    "nombre": "Suponer y deducir (DPLL)",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Resolver una fórmula deduciendo lo obligado y suponiendo solo cuando no queda más remedio.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "la_teor%C3%ADa/deducir_lo_obligado"
+   },
+   "formas": [
+    "algoritmo dpll"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "app.coloreado",
+    "nombre": "Coloreado de mapas",
+    "capitulo": "Aplicaciones de la LP",
+    "descripcion": "Asignar un color a cada región sin que dos regiones vecinas compartan color.",
+    "pagina": "Aplicaciones/index.html",
+    "ancla": "ejercicios_parametrizables/coloreado_de_mapas"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.reduccion",
+    "nombre": "Reducción",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Traducir en tiempo polinómico los casos de un problema a casos de otro, conservando la respuesta.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/reducir"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "pintar un mapa es cumplir una fórmula",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.equisatisfactibilidad",
+    "nombre": "Equisatisfactibilidad",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Dos fórmulas son equisatisfactibles si una es satisfactible exactamente cuando lo es la otra; es más débil que la equivalencia y basta para decidir SAT.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "forma_clausal/formas_clausales_equisatisfactibles_la_transformaci%C3%B3n_de_tseitin"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.reduccion",
+    "nombre": "Reducción",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Traducir en tiempo polinómico los casos de un problema a casos de otro, conservando la respuesta.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/reducir"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "otra fórmula, con la misma respuesta",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "hist.indecidibilidad",
+    "nombre": "Indecidibilidad (Church y Turing)",
+    "capitulo": "Historia de la Lógica",
+    "descripcion": "Hay problemas que ningún algoritmo puede resolver en general; en particular, la validez en lógica de primer orden no es decidible.",
+    "pagina": "Historia/index.html",
+    "ancla": "3%C2%AA_era_de_la_l%C3%B3gica_l%C3%B3gica_matem%C3%A1tica_finales_del_siglo_xix_y_mediados_del_siglo_xx"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "mas_alla_de_np.parada",
+    "nombre": "El problema de la parada",
+    "capitulo": "Más allá de P y NP",
+    "descripcion": "Ningún programa puede decir, para cualquier programa y cualquier dato, si termina.",
+    "pagina": "Mas_Alla_de_NP/index.html",
+    "ancla": "lo_que_no_se_puede_calcular"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "lo que ningún algoritmo decide",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.juego_evaluacion",
+    "nombre": "Juego de evaluación (Hintikka)",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "La verdad de una sentencia en una estructura como un juego entre un verificador y un falsador: es verdadera si y solo si el verificador tiene una estrategia ganadora.",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sem%C3%A1ntica_de_lpo/la_evaluaci%C3%B3n_como_un_juego"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "mas_alla_de_np.clase_pspace",
+    "nombre": "La clase PSPACE",
+    "capitulo": "Más allá de P y NP",
+    "descripcion": "Los problemas que se resuelven con una memoria polinómica, tarden lo que tarden.",
+    "pagina": "Mas_Alla_de_NP/index.html",
+    "ancla": "la_memoria"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "«para todo» y «existe», como dos jugadores",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "app.n_reinas",
+    "nombre": "Problema de las N reinas",
+    "capitulo": "Aplicaciones de la LP",
+    "descripcion": "Colocar N reinas en un tablero N×N sin que se ataquen: exactamente una por fila y columna, a lo sumo una por diagonal.",
+    "pagina": "Aplicaciones/index.html",
+    "ancla": "ejercicios_parametrizables/problema_de_las_n_reinas"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.vuelta_atras",
+    "nombre": "Vuelta atrás",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Construir la solución paso a paso y deshacer el último en cuanto algo no se cumple.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_mochila/ocho_reinas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "las reinas, con condiciones en vez de con vuelta atrás",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Decidir si una fórmula es satisfactible: el primer problema NP-completo; con tablas de verdad, el coste crece como 2ⁿ.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.sat",
+    "nombre": "Cumplir una fórmula (SAT)",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "¿Hay valores de verdad que cumplan a la vez todas las condiciones de una fórmula?",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Decidir si una fórmula es satisfactible: el primer problema NP-completo; con tablas de verdad, el coste crece como 2ⁿ.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.p_np",
+    "nombre": "La pregunta P = NP",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "¿Todo lo que se comprueba deprisa se puede resolver deprisa? No se sabe.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/la_pregunta"
+   },
+   "formas": [
+    "p np"
+   ],
+   "por_que": "si se resolviera deprisa, P sería NP",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Decidir si una fórmula es satisfactible: el primer problema NP-completo; con tablas de verdad, el coste crece como 2ⁿ.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.cook_levin",
+    "nombre": "Teorema de Cook y Levin",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Cumplir una fórmula es NP-completo: cualquier comprobador se puede escribir como una fórmula.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "por qué fue el primero de la lista",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.satisfactibilidad",
+    "nombre": "Satisfactibilidad",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Una fórmula es satisfactible si tiene algún modelo, e insatisfactible (contradicción) si no tiene ninguno.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.sat",
+    "nombre": "Cumplir una fórmula (SAT)",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "¿Hay valores de verdad que cumplan a la vez todas las condiciones de una fórmula?",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [
+    "sat"
+   ],
+   "por_que": "la propiedad, y el problema de decidirla",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.tseitin",
+    "nombre": "Transformación de Tseitin",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "Obtiene una forma clausal equisatisfactible de tamaño lineal añadiendo una variable nueva por cada subfórmula, en lugar de la FNC por distributividad, que puede crecer exponencialmente.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "forma_clausal/formas_clausales_equisatisfactibles_la_transformaci%C3%B3n_de_tseitin"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.cook_levin",
+    "nombre": "Teorema de Cook y Levin",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Cumplir una fórmula es NP-completo: cualquier comprobador se puede escribir como una fórmula.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una variable nueva por cada pieza",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.transicion_fase",
+    "nombre": "Transición de fase de SAT",
+    "capitulo": "Formas Clausales, DPLL y Resolución",
+    "descripcion": "En conjuntos aleatorios de cláusulas de 3 literales, la probabilidad de ser satisfactible cae bruscamente en torno a 4,26 cláusulas por variable, y ahí están los casos más difíciles.",
+    "pagina": "FormasClausalesDPLLResolucion/index.html",
+    "ancla": "algoritmo_dpll/la_complejidad_de_sat"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.transicion_fase_sat",
+    "nombre": "Dónde está lo difícil",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Las fórmulas al azar difíciles están en una franja estrecha, entre las que casi siempre se cumplen y las que casi nunca.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "verificar/romper_otra_ni_pocas_ni_muchas_condiciones"
+   },
+   "formas": [],
+   "a_mano": true,
+   "decision": "mismo"
+  },
+  {
+   "a": {
     "libro": "Fractales y Procesos Iterados",
     "id": "med.cilindros",
     "nombre": "Cilindros del espacio de códigos y la premedida $\\mu_0$",
@@ -6491,6 +7601,30 @@
   },
   {
    "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "dim.dimension_semejanza",
+    "nombre": "Dimensión de semejanza y ecuación de Moran",
+    "capitulo": "Dimensión de atractores: el teorema de Moran",
+    "descripcion": "Para un IFS de semejanzas de razones $r_i$, la única solución $s$ de $\\sum_i r_i^s=1$ (ecuación de Moran); con razones iguales, $s=\\frac{\\log N}{\\log(1/r)}$. Además $\\sum_{\\omega\\in W_n}r_\\omega^s=1$. Si las piezas se solapan mucho, la dimensión del atractor puede ser menor.",
+    "pagina": "P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html",
+    "ancla": "la_dimensi%C3%B3n_de_semejanza"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "multiplicar_con_menos.karatsuba",
+    "nombre": "Multiplicación de Karatsuba",
+    "capitulo": "Multiplicar con menos",
+    "descripcion": "Multiplica dos números con tres productos de la mitad de cifras en vez de cuatro.",
+    "pagina": "Multiplicar_con_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/tres_en_vez_de_cuatro"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el mismo número: log 3 entre log 2",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
     "libro": "NetLogo",
     "id": "grafos_y_redes.camino_y_distancia",
     "nombre": "Camino y distancia en un grafo",
@@ -6888,6 +8022,208 @@
   },
   {
    "a": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.calculo_de_distancias",
+    "nombre": "Cálculo de distancias desde un nodo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Algoritmo por niveles que etiqueta cada nodo con su distancia a un nodo inicial: los nodos de nivel i piden a sus vecinos sin etiquetar que se etiqueten con i+1 (procedimientos Distancia-desde y Distancia-desde2).",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "ejemplos_completos/distancias_en_grafos"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_camino_mas_corto.recorrido_anchura",
+    "nombre": "Recorrido en anchura",
+    "capitulo": "El camino más corto",
+    "descripcion": "Visita una red por capas, desde la salida: encuentra los caminos con menos tramos.",
+    "pagina": "El_Camino_mas_Corto/index.html",
+    "ancla": "la_teor%C3%ADa/si_todos_los_tramos_cuestan_lo_mismo"
+   },
+   "formas": [
+    "busqueda en anchura"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "grafos_y_redes.camino_y_distancia",
+    "nombre": "Camino y distancia en un grafo",
+    "capitulo": "Grafos/redes en NetLogo",
+    "descripcion": "Un camino es una sucesión alternante de nodos y lados que une dos nodos; su longitud es el número de lados, y la distancia entre dos nodos es la longitud del camino más corto (geodésica), infinita si no hay camino.",
+    "pagina": "Grafos_y_Redes/index.html",
+    "ancla": "introducci%C3%B3n_teor%C3%ADa_de_grafos"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_camino_mas_corto.recorrido_anchura",
+    "nombre": "Recorrido en anchura",
+    "capitulo": "El camino más corto",
+    "descripcion": "Visita una red por capas, desde la salida: encuentra los caminos con menos tramos.",
+    "pagina": "El_Camino_mas_Corto/index.html",
+    "ancla": "la_teor%C3%ADa/si_todos_los_tramos_cuestan_lo_mismo"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "cómo se calcula esa distancia",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "listas.ordenacion_por_insercion",
+    "nombre": "Ordenación por inserción",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Algoritmo de ordenación que ordena recursivamente el resto de la lista y después inserta el primer elemento en su lugar (reportes inserta y ordena).",
+    "pagina": "Listas/index.html",
+    "ancla": "recursi%C3%B3n_en_listas"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "ordenar_una_baraja.ordenar_insercion",
+    "nombre": "Ordenar por inserción",
+    "capitulo": "Ordenar una baraja",
+    "descripcion": "Se coge cada elemento y se lleva a su sitio entre los anteriores, ya ordenados.",
+    "pagina": "Ordenar_una_Baraja/index.html",
+    "ancla": "la_teor%C3%ADa/cartas_mal_colocadas"
+   },
+   "formas": [
+    "ordenacion por insercion"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "listas.quicksort",
+    "nombre": "Ordenación rápida (quicksort)",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Algoritmo de ordenación de Hoare, de tipo divide y vencerás: se elige un pivote, se separan los menores y los mayores que él y se ordenan recursivamente las dos sublistas (reporte ordena-rapido).",
+    "pagina": "Listas/index.html",
+    "ancla": "filtrado_de_listas"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "ordenar_una_baraja.divide_y_venceras",
+    "nombre": "Divide y vencerás",
+    "capitulo": "Ordenar una baraja",
+    "descripcion": "Partir un problema en trozos del mismo tipo, resolverlos por separado y juntar las soluciones.",
+    "pagina": "Ordenar_una_Baraja/index.html",
+    "ancla": "la_teor%C3%ADa/mitades"
+   },
+   "formas": [
+    "divide y venceras"
+   ],
+   "por_que": "el ejemplo más famoso",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "listas.quicksort",
+    "nombre": "Ordenación rápida (quicksort)",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Algoritmo de ordenación de Hoare, de tipo divide y vencerás: se elige un pivote, se separan los menores y los mayores que él y se ordenan recursivamente las dos sublistas (reporte ordena-rapido).",
+    "pagina": "Listas/index.html",
+    "ancla": "filtrado_de_listas"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "un_pivote_al_azar.ordenacion_rapida",
+    "nombre": "Ordenación rápida",
+    "capitulo": "Un pivote al azar",
+    "descripcion": "Separar los menores y los mayores que un pivote elegido al azar, y repetir en cada grupo.",
+    "pagina": "Un_Pivote_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/sumar_parejas"
+   },
+   "formas": [
+    "ordenacion rapida",
+    "quicksort"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "extensiones.profiler",
+    "nombre": "Profiler (medida del tiempo de ejecución)",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Extensión que mide cuántas veces se ejecuta cada procedimiento y cuánto tiempo tarda (inclusivo y exclusivo de las llamadas a otros), para saber qué partes del modelo conviene optimizar.",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/profiler"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_doble_de_datos.prueba_doble",
+    "nombre": "La prueba del doble",
+    "capitulo": "El doble de datos",
+    "descripcion": "Medir con n y con 2n datos: el cociente de los costes dice con qué exponente crece.",
+    "pagina": "El_Doble_de_Datos/index.html",
+    "ancla": "la_teor%C3%ADa/la_prueba_del_doble"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "medir para saber dónde se va el tiempo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "extensiones.tabla",
+    "nombre": "Tabla (diccionario clave-valor)",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Estructura mutable que asocia valores a claves, como un diccionario, rápida para guardar y recuperar por clave pero no para la búsqueda inversa; la añade la extensión table.",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/arrays_tablas_y_matrices"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "encontrar_sin_buscar.tabla_dispersion",
+    "nombre": "Tabla de dispersión",
+    "capitulo": "Encontrar sin buscar",
+    "descripcion": "Guarda cada clave en el cajón que dice una función, y así la encuentra casi a la primera.",
+    "pagina": "Encontrar_sin_Buscar/index.html",
+    "ancla": "la_idea"
+   },
+   "formas": [
+    "tabla hash"
+   ],
+   "por_que": "lo que hay dentro",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "proyectos.transicion_de_fase",
+    "nombre": "Transición de fase",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Cambio brusco del comportamiento global de un sistema al pasar un parámetro por un valor crítico, que divide el espacio de parámetros en zonas claramente distintas; en el modelo BML la velocidad cae de casi 1 a casi 0 alrededor de la densidad 0,31.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "problemas_de_tr%C3%A1fico"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.transicion_fase_sat",
+    "nombre": "Dónde está lo difícil",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Las fórmulas al azar difíciles están en una franja estrecha, entre las que casi siempre se cumplen y las que casi nunca.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "verificar/romper_otra_ni_pocas_ni_muchas_condiciones"
+   },
+   "formas": [
+    "transicion de fase"
+   ],
+   "por_que": "el mismo salto brusco, en un atasco o en una fórmula",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
     "libro": "Introducción a la Inferencia Causal",
     "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
     "nombre": "Cadenas, bifurcaciones y colisionadores",
@@ -6959,6 +8295,347 @@
    "formas": [],
    "a_mano": true,
    "por_que": "quién entra en la muestra",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "aprendizaje_de_modelos_causales.busqueda_voraz",
+    "nombre": "Búsqueda voraz de grafos",
+    "capitulo": "Aprendizaje de modelos causales",
+    "descripcion": "Como el número de DAGs crece superexponencialmente, se recorre su espacio pasando cada vez al grafo vecino (con una arista añadida, quitada o invertida) de mejor puntuación, hasta que ninguno mejora; puede quedarse en un óptimo local.",
+    "pagina": "Aprendizaje_de_Modelos_Causales/index.html",
+    "ancla": "m%C3%A9todos_de_descubrimiento_causal/m%C3%A9todos_basados_en_puntuaci%C3%B3n_y_b%C3%BAsqueda/t%C3%A9cnicas_de_b%C3%BAsqueda_voraz"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "coger_lo_mejor_ahora.algoritmo_voraz",
+    "nombre": "Algoritmo voraz",
+    "capitulo": "Coger lo mejor ahora",
+    "descripcion": "El que construye la solución eligiendo en cada paso lo que mejor parece, sin volver atrás.",
+    "pagina": "Coger_lo_Mejor_Ahora/index.html",
+    "ancla": "la_teor%C3%ADa"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "mejorar un grafo paso a paso, sin garantía",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.argumento_diagonal",
+    "nombre": "Argumento diagonal",
+    "capitulo": "Preliminares",
+    "descripcion": "Dada una lista infinita, se construye algo que difiere del elemento n-ésimo en el lugar n, y que por eso no puede estar en ella. Con D = {n : n ∉ f(n)}, Cantor probó que ninguna f: ℕ → 𝒫(ℕ) es sobreyectiva, así que 𝒫(ℕ) no es numerable. Con los algoritmos numerados, D(n) = An(n) + 1 muestra que no se puede exigir a la vez que todos paren siempre y que se puedan enumerar efectivamente.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "cardinalidad"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "mas_alla_de_np.parada",
+    "nombre": "El problema de la parada",
+    "capitulo": "Más allá de P y NP",
+    "descripcion": "Ningún programa puede decir, para cualquier programa y cualquier dato, si termina.",
+    "pagina": "Mas_Alla_de_NP/index.html",
+    "ancla": "lo_que_no_se_puede_calcular"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un programa que hace lo contrario de lo que se dice de él",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.argumento_diagonal",
+    "nombre": "Argumento diagonal",
+    "capitulo": "Preliminares",
+    "descripcion": "Dada una lista infinita, se construye algo que difiere del elemento n-ésimo en el lugar n, y que por eso no puede estar en ella. Con D = {n : n ∉ f(n)}, Cantor probó que ninguna f: ℕ → 𝒫(ℕ) es sobreyectiva, así que 𝒫(ℕ) no es numerable. Con los algoritmos numerados, D(n) = An(n) + 1 muestra que no se puede exigir a la vez que todos paren siempre y que se puedan enumerar efectivamente.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "cardinalidad"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "mas_alla_de_np.jerarquia_tiempo",
+    "nombre": "Jerarquía del tiempo",
+    "capitulo": "Más allá de P y NP",
+    "descripcion": "Con bastante más tiempo se resuelven problemas nuevos: los hay exponenciales que no están en P.",
+    "pagina": "Mas_Alla_de_NP/index.html",
+    "ancla": "con_m%C3%A1s_tiempo_se_puede_m%C3%A1s"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma diagonal, con reloj",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.conjunto_re",
+    "nombre": "Conjunto recursivamente enumerable",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "A ⊆ ℕ^n es r.e. si es el dominio de una función recursiva; equivale a que su función característica parcial χ*_A sea recursiva: hay un procedimiento de semidecisión para x ∈ A. Todo conjunto recursivo es r.e., y los r.e. son cerrados bajo unión e intersección.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "conjuntos_recursivamente_enumerables"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.clase_np",
+    "nombre": "La clase NP",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "Los problemas en los que un sí tiene un certificado corto que se comprueba en tiempo polinómico.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/las_que_se_comprueban"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un sí que se puede comprobar; aquí, deprisa",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "maquinas_de_turing.maquina_turing",
+    "nombre": "Máquina de Turing",
+    "capitulo": "Máquinas de Turing",
+    "descripcion": "Modelo de computación de Turing (1936): una cinta infinita de casillas con símbolos de un alfabeto finito (con el blanco B), una cabeza que lee una casilla y un número finito de estados. Formalmente, un conjunto finito de quíntuplas q s s' M q' («en el estado q, si lee s, escribe s', se mueve a la izquierda o a la derecha y pasa a q'») sin dos con el mismo estado y el mismo símbolo leído.",
+    "pagina": "Maquinas_de_Turing/index.html",
+    "ancla": "la_m%C3%A1quina"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.cook_levin",
+    "nombre": "Teorema de Cook y Levin",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Cumplir una fórmula es NP-completo: cualquier comprobador se puede escribir como una fórmula.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/el_primero_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la máquina, escrita como una fórmula",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.problema_parada",
+    "nombre": "Problema de la parada",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "HALT(x, y), que vale 1 si φ_y(x) está definida y 0 si no, no es computable: un programa que la usara para no parar justo cuando su propio índice para llega a una contradicción. Por tanto, el conjunto de la parada K = {n : φ_n(n)↓} no es recursivo.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "el_problema_de_la_parada"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "mas_alla_de_np.parada",
+    "nombre": "El problema de la parada",
+    "capitulo": "Más allá de P y NP",
+    "descripcion": "Ningún programa puede decir, para cualquier programa y cualquier dato, si termina.",
+    "pagina": "Mas_Alla_de_NP/index.html",
+    "ancla": "lo_que_no_se_puede_calcular"
+   },
+   "formas": [
+    "problema de la parada"
+   ],
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "reducciones.reduccion",
+    "nombre": "Reducción",
+    "capitulo": "Reducciones y Problemas Indecidibles",
+    "descripcion": "A se reduce a B (A ≤ B) si hay una función recursiva total f con x ∈ A ⇔ f(x) ∈ B: cada pregunta sobre A se traduce a una sobre B con la misma respuesta. Es transitiva, pasa a los complementarios, y si B es recursivo (o r.e.), también lo es A; leída al revés, si K ≤ B, B no es recursivo.",
+    "pagina": "Reducciones/index.html",
+    "ancla": "reducciones"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.reduccion",
+    "nombre": "Reducción",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Traducir en tiempo polinómico los casos de un problema a casos de otro, conservando la respuesta.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/reducir"
+   },
+   "formas": [
+    "reduccion"
+   ],
+   "nombres": [
+    "reduccion"
+   ],
+   "por_que": "la misma traducción; aquí, además, rápida",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_apuesta_de_mere.al_menos_una_vez",
+    "nombre": "Al menos una vez",
+    "capitulo": "La apuesta del caballero de Méré",
+    "descripcion": "En n intentos independientes de probabilidad p, se acierta alguna vez con probabilidad 1 − (1 − p)ⁿ.",
+    "pagina": "La_Apuesta_de_Mere/index.html",
+    "ancla": "la_teor%C3%ADa/contar_lo_contrario"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "dudar_un_poco.amplificacion",
+    "nombre": "Repetir para reducir el error",
+    "capitulo": "Dudar un poco",
+    "descripcion": "Repetir k veces una prueba con error por un lado p deja el error en pᵏ.",
+    "pagina": "Dudar_un_Poco/index.html",
+    "ancla": "la_teor%C3%ADa/repetir"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "repetir hasta que fallar siempre sea casi imposible",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "cumpleanos_repetidos.problema_cumpleanos",
+    "nombre": "El problema de los cumpleaños",
+    "capitulo": "Cumpleaños repetidos",
+    "descripcion": "La probabilidad de que coincidan al menos dos de n cumpleaños; con 23 personas pasa de la mitad.",
+    "pagina": "Cumpleanos_Repetidos/index.html",
+    "ancla": "la_teor%C3%ADa/el_teorema_de_los_cumplea%C3%B1os"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "encontrar_sin_buscar.familia_universal",
+    "nombre": "Familia universal",
+    "capitulo": "Encontrar sin buscar",
+    "descripcion": "Un conjunto de funciones de dispersión en el que dos claves distintas chocan con probabilidad 1/m como mucho.",
+    "pagina": "Encontrar_sin_Buscar/index.html",
+    "ancla": "la_teor%C3%ADa/elegir_al_azar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los choques llegan mucho antes de lo que parece",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "completar_el_album.esperanza",
+    "nombre": "Esperanza",
+    "capitulo": "Completar el álbum",
+    "descripcion": "La media de los valores de una variable, cada uno con el peso de su probabilidad.",
+    "pagina": "Completar_el_Album/index.html",
+    "ancla": "la_teor%C3%ADa/la_esperanza"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "un_pivote_al_azar.coste_esperado",
+    "nombre": "Coste esperado con azar propio",
+    "capitulo": "Un pivote al azar",
+    "descripcion": "La media del coste sobre las decisiones al azar del algoritmo, para el peor de los datos.",
+    "pagina": "Un_Pivote_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/sumar_parejas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una media, para el peor de los datos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "completar_el_album.linealidad",
+    "nombre": "Linealidad de la esperanza",
+    "capitulo": "Completar el álbum",
+    "descripcion": "La media de una suma es la suma de las medias, se influyan o no las variables.",
+    "pagina": "Completar_el_Album/index.html",
+    "ancla": "la_teor%C3%ADa/sumar_esperanzas"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "un_pivote_al_azar.suma_de_parejas",
+    "nombre": "Sumar parejas (linealidad de la esperanza)",
+    "capitulo": "Un pivote al azar",
+    "descripcion": "Contar algo aleatorio sumando, pareja a pareja, la probabilidad de que esa pareja cuente.",
+    "pagina": "Un_Pivote_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/sumar_parejas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "calcular_tirando_dados.montecarlo",
+    "nombre": "Método de Montecarlo",
+    "capitulo": "Calcular tirando dados",
+    "descripcion": "Calcular una integral como la media de la función en puntos al azar, con su margen de error.",
+    "pagina": "Calcular_Tirando_Dados/index.html",
+    "ancla": "la_teor%C3%ADa/una_integral_es_una_media"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "un_pivote_al_azar.dos_clases_azar",
+    "nombre": "Las Vegas y Montecarlo",
+    "capitulo": "Un pivote al azar",
+    "descripcion": "O el azar afecta solo al tiempo y el resultado es seguro, o el tiempo es fijo y el resultado puede fallar.",
+    "pagina": "Un_Pivote_al_Azar/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_mediana/dos_clases_de_azar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el mismo nombre: un resultado con margen de error",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "descifrar_un_mensaje_al_azar.recocido",
+    "nombre": "Recocido simulado",
+    "capitulo": "Descifrar un mensaje al azar",
+    "descripcion": "Bajar poco a poco la temperatura de un paseo de Metropolis para que se concentre en lo mejor.",
+    "pagina": "Descifrar_un_Mensaje_al_Azar/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_mensaje/de_los_%C3%A1tomos_los_horarios"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "casi_lo_mejor.busqueda_local",
+    "nombre": "Búsqueda local",
+    "capitulo": "Casi lo mejor",
+    "descripcion": "Mejorar una solución con cambios pequeños mientras se pueda: suele ir muy bien, sin garantías.",
+    "pagina": "Casi_lo_Mejor/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_vuelta/sin_garant%C3%ADa_y_mucha_honra"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "empeorar a veces, para no atascarse",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "completar_el_album.indicadoras",
+    "nombre": "Variables indicadoras",
+    "capitulo": "Completar el álbum",
+    "descripcion": "Escribir un recuento como suma de unos y ceros para calcular su media con la linealidad.",
+    "pagina": "Completar_el_Album/index.html",
+    "ancla": "la_teor%C3%ADa/contar_sin_ordenar"
+   },
+   "b": {
+    "libro": "Algoritmos y complejidad",
+    "id": "un_pivote_al_azar.suma_de_parejas",
+    "nombre": "Sumar parejas (linealidad de la esperanza)",
+    "capitulo": "Un pivote al azar",
+    "descripcion": "Contar algo aleatorio sumando, pareja a pareja, la probabilidad de que esa pareja cuente.",
+    "pagina": "Un_Pivote_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/sumar_parejas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un uno por cada pareja que cuenta",
    "decision": "relacionado"
   }
  ]

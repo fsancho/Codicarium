@@ -1,0 +1,81 @@
+# portal/itinerarios/un-dado-para-ir-mas-deprisa.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Un dado para ir más deprisa"
+descripcion = "Un programa que tira dados parece menos de fiar. Y es al revés: ordena sin que nadie pueda estropearlo, encuentra un dato a la primera y sabe si un número de trescientas cifras es primo."
+para = "Quien programa y piensa que el azar solo sirve para los juegos."
+trae = "Haber programado un poco. De probabilidad, lo justo: qué es y cómo se calcula con dados."
+orden = 17
+[en]
+titulo = "A die to go faster"
+descripcion = "A program that rolls dice seems less trustworthy. It is the other way round: it sorts without anyone being able to spoil it, finds a piece of data straight away and knows whether a three-hundred-digit number is prime."
+para = "Anyone who programs and thinks chance is only good for games."
+trae = "Having programmed a little. From probability, just the basics: what it is and how to work it out with dice."
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Ordenar partiendo en dos"
+porque = "Se elige un número, se separan los menores y los mayores, y se repite con cada parte. Son cuatro líneas, y todo depende de qué número se elija."
+conceptos = ["listas.quicksort"]
+recordar = ["listas.recursion_sobre_listas"]
+en = {titulo = "Sorting by splitting in two", porque = "Pick a number, separate the smaller and the larger ones, and repeat with each part. It takes four lines, and everything depends on which number you pick."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Que lo elija el azar"
+porque = "Con una regla fija siempre hay una lista que la estropea, y suele ser la más corriente: la que ya venía ordenada. Si se sortea, ninguna lista es mala."
+secciones = ["Un_Pivote_al_Azar#el_problema", "Un_Pivote_al_Azar#la_idea", "Un_Pivote_al_Azar#experimentar"]
+en = {titulo = "Let chance choose", porque = "With a fixed rule there is always a list that spoils it, and it is usually the most ordinary one: the one already sorted. If you draw lots, no list is bad."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Sumar medias sin miedo"
+porque = "Para saber cuánto cuesta hace falta una herramienta que parece demasiado buena: la media de una suma es la suma de las medias, aunque unas cosas dependan de otras."
+conceptos = ["completar_el_album.linealidad", "completar_el_album.indicadoras"]
+recordar = ["completar_el_album.esperanza"]
+en = {titulo = "Adding averages without fear", porque = "To know how much it costs you need a tool that seems too good: the average of a sum is the sum of the averages, even if some things depend on others."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "La cuenta, pareja a pareja"
+porque = "Con ella, la cuenta de ordenar cabe en media página: ¿con qué probabilidad se comparan estas dos cartas?"
+conceptos = ["un_pivote_al_azar.coste_esperado", "un_pivote_al_azar.ordenacion_rapida", "un_pivote_al_azar.suma_de_parejas"]
+otra_vez = ["un_pivote_al_azar.ordenacion_rapida", "un_pivote_al_azar.suma_de_parejas"]
+recordar = ["adivinar_un_numero.coste_peor_caso", "ordenar_una_baraja.divide_y_venceras"]
+en = {titulo = "The sum, pair by pair", porque = "With it, the cost of sorting fits in half a page: how likely are these two cards to be compared?"}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Veintitrés personas"
+porque = "Las coincidencias llegan mucho antes de lo que parece. Aquí se ve con cumpleaños; en la parada siguiente, con cajones."
+conceptos = ["cumpleanos_repetidos.problema_cumpleanos"]
+recordar = ["cumpleanos_repetidos.recuentos", "la_apuesta_de_mere.resultados_igual_probables", "la_apuesta_de_mere.reglas_probabilidad"]
+en = {titulo = "Twenty-three people", porque = "Coincidences arrive much sooner than you would think. Here you see it with birthdays; at the next stop, with drawers."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Encontrar sin buscar"
+porque = "Cada dato, al cajón que diga una función. Si la función se sortea, nadie puede preparar datos que caigan todos juntos, y encontrar uno cuesta un par de miradas."
+conceptos = ["encontrar_sin_buscar.tabla_dispersion", "encontrar_sin_buscar.familia_universal"]
+en = {titulo = "Finding without searching", porque = "Each piece of data goes into the drawer a function says. If the function is drawn at random, nobody can prepare data that all fall together, and finding one takes a couple of looks."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Dos maneras de usar un dado"
+porque = "Hasta aquí el azar solo cambiaba el tiempo: la respuesta era segura. En lo que queda, el tiempo es fijo y lo que puede fallar es la respuesta."
+conceptos = ["un_pivote_al_azar.dos_clases_azar"]
+en = {titulo = "Two ways of using a die", porque = "So far chance only changed the time: the answer was certain. From here on the time is fixed and what may fail is the answer."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Fallar siempre es muy difícil"
+porque = "La cuenta más antigua del azar: repetir un intento muchas veces. Lo que en cada tirada es probable, seguido, casi nunca ocurre."
+conceptos = ["la_apuesta_de_mere.al_menos_una_vez"]
+en = {titulo = "Failing every time is very hard", porque = "The oldest sum about chance: repeating an attempt many times. What is likely on each roll hardly ever happens every time."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Preguntar a testigos"
+porque = "Para saber si un número enorme es primo se pregunta a unos pocos números al azar. Si uno lo delata, no hay duda; si callan todos, equivocarse es más raro que un fallo del ordenador."
+conceptos = ["dudar_un_poco.prueba_fermat", "dudar_un_poco.miller_rabin", "dudar_un_poco.amplificacion"]
+recordar = ["multiplicar_con_menos.potencia_rapida", "dudar_un_poco.error_un_lado"]
+en = {titulo = "Asking witnesses", porque = "To know whether a huge number is prime, you ask a few numbers at random. If one gives it away, there is no doubt; if they all keep quiet, being wrong is rarer than a computer fault."}

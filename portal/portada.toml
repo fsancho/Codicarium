@@ -37,6 +37,11 @@ en = "What cannot be computed"
 codice = "Teoría de la Computabilidad"
 concepto = "conjuntos_re.problema_parada"
 [[ejemplo]]
+texto = "La ruta más corta"
+en = "The shortest route"
+codice = "Algoritmos y complejidad"
+concepto = "el_camino_mas_corto.dijkstra"
+[[ejemplo]]
 texto = "Entropía"
 en = "Entropy"
 codice = "Inteligencia Artificial en Julia"
@@ -55,6 +60,10 @@ en = {titulo = "How does the complex come out of the simple?"}
 titulo = "¿Hasta dónde llega un razonamiento?"
 codices = ["Lógica Informática", "Teoría de la Computabilidad"]
 en = {titulo = "How far can reasoning go?"}
+[[grupo]]
+titulo = "¿Cuánto cuesta encontrar una respuesta?"
+codices = ["Algoritmos y complejidad"]
+en = {titulo = "How much does an answer cost?"}
 [[grupo]]
 titulo = "¿Qué hay de cierto en el azar?"
 codices = ["Probabilidad con simulación"]
@@ -95,6 +104,11 @@ titulo = "Probabilidad con simulación"
 corto = "Probabilidad"
 frase = "Primero se tiran los dados; después se demuestra por qué salió eso."
 en = {corto = "Probability", frase = "First you roll the dice; then you prove why it came out that way."}
+[[codice]]
+titulo = "Algoritmos y complejidad"
+corto = "Algoritmos"
+frase = "Por qué unos programas acaban en un instante y otros no acabarán nunca."
+en = {corto = "Algorithms", frase = "Why some programs finish in an instant and others never will."}
 
 # «Haz el tuyo»: la franja del final (sin esta tabla, no sale). codices: los que enseñan a hacer un códice, que salen aquí
 # y no en el estante

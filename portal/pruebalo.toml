@@ -376,3 +376,80 @@ function night() {
 
 for (let i = 0; i < 30; i++)
   paint(Array.from({length: 48}, night))'''
+
+[[pieza]]
+id = "viajante"
+tipo = "figura"
+activa = true
+figura = "viajante"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "Pasar por todas las ciudades y volver a casa, con el camino más corto. Con diez se pueden mirar todas las vueltas; con treinta, ningún ordenador acabaría, y nadie conoce un método que sea siempre rápido."
+codice = "Algoritmos y complejidad"
+concepto = "casi_lo_mejor.viajante"
+enlace = "Qué se puede hacer, en <i>Algoritmos y complejidad</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "Visit every city and come back home, by the shortest route. With ten you can look at every tour; with thirty no computer would ever finish, and nobody knows a method that is always fast."
+enlace = "What can be done, in <i>Algoritmos y complejidad</i> (in Spanish)"
+
+[[pieza]]
+id = "testigos"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Cada fila es un número impar, y cada casilla pintada, un testigo que lo delata: no es primo. Las filas en blanco son los primos. Prueba desde el 501: la fila del 561 es la de un número que casi engaña a todos."
+codice = "Algoritmos y complejidad"
+concepto = "dudar_un_poco.prueba_fermat"
+enlace = "Cómo se sabe si un número es primo, en <i>Algoritmos y complejidad</i>"
+grupo_botones = "Desde"
+botones = [{texto = "3", busca = 'desde = \d+', pon = "desde = 3"}, {texto = "101", busca = 'desde = \d+', pon = "desde = 101"}, {texto = "501", busca = 'desde = \d+', pon = "desde = 501"}, {texto = "1001", busca = 'desde = \d+', pon = "desde = 1001"}]
+fuente = '''
+const desde = 3
+
+// el resto de a^e al dividir entre n
+function resto(a, e, n) {
+  let r = 1
+  for (; e > 0; e = Math.floor(e/2)) {
+    if (e % 2) r = r*a % n
+    a = a*a % n
+  }
+  return r
+}
+
+// ¿lo delatan los números 1, 2, 3…?
+for (let n = desde; n < desde + 90; n += 2) {
+  const fila = []
+  for (let a = 1; a <= 72; a++)
+    fila.push(a % n > 0 && resto(a, n-1, n) !== 1)
+  pinta(fila)
+}'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "Each row is an odd number, and each painted square, a witness that gives it away: it is not prime. The blank rows are the primes. Try from 501: the row of 561 belongs to a number that fools almost everyone."
+enlace = "How to tell whether a number is prime, in <i>Algoritmos y complejidad</i> (in Spanish)"
+grupo_botones = "From"
+botones = [{texto = "3", busca = 'from = \d+', pon = "from = 3"}, {texto = "101", busca = 'from = \d+', pon = "from = 101"}, {texto = "501", busca = 'from = \d+', pon = "from = 501"}, {texto = "1001", busca = 'from = \d+', pon = "from = 1001"}]
+fuente = '''
+const from = 3
+
+// the remainder of a^e divided by n
+function power(a, e, n) {
+  let r = 1
+  for (; e > 0; e = Math.floor(e/2)) {
+    if (e % 2) r = r*a % n
+    a = a*a % n
+  }
+  return r
+}
+
+// do the numbers 1, 2, 3… give it away?
+for (let n = from; n < from + 90; n += 2) {
+  const row = []
+  for (let a = 1; a <= 72; a++)
+    row.push(a % n > 0 && power(a, n-1, n) !== 1)
+  paint(row)
+}'''

@@ -1,0 +1,64 @@
+# portal/itinerarios/el-mismo-numero.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "El mismo número en dos sitios"
+descripcion = "Multiplicar dos números muy largos y medir un triángulo lleno de agujeros. En los dos aparece el mismo número, 1,585, y no es casualidad: las dos cosas están hechas de tres copias a mitad de tamaño."
+para = "Quien disfruta cuando dos temas que no se conocían resultan ser el mismo."
+trae = "Saber qué es un logaritmo."
+orden = 18
+[en]
+titulo = "The same number in two places"
+descripcion = "Multiplying two very long numbers and measuring a triangle full of holes. The same number, 1.585, turns up in both, and it is no accident: both are made of three copies at half the size."
+para = "Anyone who enjoys it when two topics that had never met turn out to be the same."
+trae = "Knowing what a logarithm is."
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Partir y juntar"
+porque = "Ordenar dos mitades y mezclarlas cuesta mucho menos que ordenarlo todo de una vez. Aquí se ve la forma que se va a repetir: un problema, hecho de copias suyas más pequeñas."
+conceptos = ["ordenar_una_baraja.divide_y_venceras", "ordenar_una_baraja.ordenar_mezcla"]
+en = {titulo = "Split and join", porque = "Sorting two halves and merging them costs far less than sorting everything at once. Here you see the shape that will repeat: a problem made of smaller copies of itself."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Tres en vez de cuatro"
+porque = "La multiplicación de la escuela, partida por la mitad, pide cuatro productos. En 1960 un estudiante vio que bastan tres. En la figura, los cuadrados que hay que rellenar van dejando huecos."
+conceptos = ["multiplicar_con_menos.karatsuba"]
+secciones = ["Multiplicar_con_Menos#el_problema", "Multiplicar_con_Menos#la_idea"]
+en = {titulo = "Three instead of four", porque = "School multiplication, split in half, asks for four products. In 1960 a student saw that three are enough. In the figure, the squares left to fill in keep leaving gaps."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "De dónde sale el exponente"
+porque = "Tres copias de la mitad de tamaño: al doblar las cifras, el trabajo se multiplica por tres. El exponente que hace eso es el logaritmo de 3 entre el de 2."
+conceptos = ["multiplicar_con_menos.teorema_maestro"]
+en = {titulo = "Where the exponent comes from", porque = "Three copies of half the size: when you double the digits, the work is multiplied by three. The exponent that does that is the logarithm of 3 over the logarithm of 2."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Un triángulo con agujeros"
+porque = "Y ahora, una figura: un triángulo hecho de tres copias suyas, a mitad de tamaño. No hay nada que multiplicar, pero la frase es la misma."
+conceptos = ["ifs.triangulo_sierpinski"]
+recordar = ["ifs.ifs", "ifs.atractor_interseccion"]
+en = {titulo = "A triangle with holes", porque = "And now a picture: a triangle made of three copies of itself, at half the size. There is nothing to multiply, but the sentence is the same."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Medir con reglas cada vez más pequeñas"
+porque = "¿Cuánto mide algo que es más que una línea y menos que una superficie? Se cuenta cuántas piezas hacen falta a cada escala, y se mira cómo crece el número. Es la prueba del doble, con otro nombre."
+conceptos = ["dim.medir_a_escalas"]
+en = {titulo = "Measuring with smaller and smaller rulers", porque = "How big is something that is more than a line and less than a surface? You count how many pieces are needed at each scale, and watch how the number grows. It is the doubling test, under another name."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "El mismo número"
+porque = "Tres copias a mitad de tamaño: la dimensión es el logaritmo de 3 entre el de 2. Allí contaba el trabajo; aquí, el espacio que ocupa. Es la parada más técnica: basta con mirar la fórmula y los ejemplos."
+conceptos = ["dim.dimension_semejanza", "dim.ejemplos_moran"]
+recordar = ["ifs.proyeccion_codigos"]
+en = {titulo = "The same number", porque = "Three copies at half the size: the dimension is the logarithm of 3 over the logarithm of 2. There it counted work; here, the room it takes up. This is the most technical stop: looking at the formula and the examples is enough."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Siete en vez de ocho"
+porque = "Con dos tablas de números se puede hacer lo mismo, y sale otro exponente. Nadie sabe cuál es el menor posible: ahí la historia sigue abierta."
+conceptos = ["multiplicar_con_menos.strassen"]
+en = {titulo = "Seven instead of eight", porque = "The same can be done with two tables of numbers, and another exponent comes out. Nobody knows what the smallest possible one is: there the story is still open."}
