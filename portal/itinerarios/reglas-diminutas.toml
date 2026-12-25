@@ -67,7 +67,7 @@ en = {titulo = "Square and add", porque = "Another one-line rule, now with numbe
 [[parada]]
 codice = "Fractales y Procesos Iterados"
 titulo = "El conjunto de Mandelbrot"
-porque = "Se pinta cada c según lo que pase con su regla, y sale una de las figuras más famosas de las matemáticas, con copias pequeñas de sí misma dentro."
+porque = "Se pinta cada c según lo que pase con su regla, y sale una de las figuras más famosas de las matemáticas, con copias pequeñas, casi iguales, de sí misma dentro."
 conceptos = ["jul.conjunto_mandelbrot", "jul.algoritmo_escape"]
 recordar = ["jul.teorema_fundamental", "jul.julia_cantor_ifs"]
-en = {titulo = "The Mandelbrot set", porque = "Colour each c according to what happens with its rule, and out comes one of the most famous figures in mathematics, with small copies of itself inside."}
+en = {titulo = "The Mandelbrot set", porque = "Colour each c according to what happens with its rule, and out comes one of the most famous figures in mathematics, with small, almost identical copies of itself inside."}

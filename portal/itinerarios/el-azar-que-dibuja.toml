@@ -21,10 +21,10 @@ en = {titulo = "Figures that do not fit the ruler", porque = "Curves with no der
 [[parada]]
 codice = "Fractales y Procesos Iterados"
 titulo = "Hecho de copias de sí mismo"
-porque = "El triángulo de Sierpinski es tres copias suyas, a la mitad de tamaño. Esa frase, escrita con funciones, basta para definirlo."
+porque = "El triángulo de Sierpinski es tres copias suyas, a la mitad de tamaño. Esa frase, escrita con funciones, casi basta para definirlo."
 conceptos = ["ifs.ifs", "ifs.triangulo_sierpinski"]
 recordar = ["met.contraccion"]
-en = {titulo = "Made of copies of itself", porque = "The Sierpinski triangle is three copies of itself at half the size. That sentence, written with functions, is enough to define it."}
+en = {titulo = "Made of copies of itself", porque = "The Sierpinski triangle is three copies of itself at half the size. That sentence, written with functions, is almost enough to define it."}
 
 [[parada]]
 codice = "Fractales y Procesos Iterados"
@@ -68,7 +68,7 @@ en = {titulo = "More than a line, less than a plane", porque = "How big is somet
 [[parada]]
 codice = "Inteligencia Artificial en Julia"
 titulo = "Sin tamaño típico"
-porque = "La misma forma de contar, fuera de la geometría: en una pila de arena hay avalanchas de todos los tamaños, y ninguno es el normal."
+porque = "Una ley parecida, fuera de la geometría: en una pila de arena hay avalanchas de todos los tamaños, y ninguno es el normal."
 conceptos = ["complejos.ley_potencias", "complejos.pila_arena"]
 recordar = ["complejos.automata_celular"]
-en = {titulo = "No typical size", porque = "The same way of counting, outside geometry: in a sandpile there are avalanches of every size, and none of them is the normal one."}
+en = {titulo = "No typical size", porque = "A similar law, outside geometry: in a sandpile there are avalanches of every size, and none of them is the normal one."}
