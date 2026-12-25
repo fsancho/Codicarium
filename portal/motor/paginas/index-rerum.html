@@ -97,6 +97,7 @@ puentes en el mapa.}}</p>
   @media (max-width: 800px) { table.matriz { display: block; overflow-x: auto; max-width: 100%; font-size: .85em; } .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } }
 </style>
 <script src="{{raiz}}cytoscape.min.js"></script>
+<script src="formulas.js?v={{version}}"></script>
 <script>
   // EL BUSCADOR: los conceptos cuyo nombre o algún alias contienen lo escrito (sin tildes ni mayúsculas), juntando en una
   // tarjeta los que son el MISMO concepto en varios códices, con los relacionados de otros códices debajo.
@@ -109,6 +110,7 @@ puentes en el mapa.}}</p>
     const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
     const COLORES = ['#1d3a5f', '#8b1e1e', '#a87415', '#3f6b4f', '#6d4a73', '#2f7486', '#8a4b2f', '#5b6470']   /* (los de la portada: PALETA, portada.jl) */;
+    const FORMULAS = window.FORMULAS || {html: (s, llano) => esc(llano ?? s), dibujar() {}};      // (formulas.js; sin él, en texto corriente)
     const clave = (l, id) => l + '|' + id;
     const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);     // (los huecos de los textos: {n})
     let I = null, puentesVisto = false;
@@ -117,7 +119,10 @@ puentes en el mapa.}}</p>
     fetch('{{raiz}}conceptos.json?v={{version_conceptos}}').then(r => r.json()).then(d => {
       I = d;
       I.por = {};
-      I.conceptos.forEach(c => { I.por[clave(c.l, c.id)] = c; c.formas = [norm(c.n), ...(c.a || []).map(norm)]; });
+      I.conceptos.forEach(c => { I.por[clave(c.l, c.id)] = c; 
+        // (con fórmulas: `t`, su nombre, su capítulo, su definición y sus alias en texto corriente, para buscar y para el grafo)
+        const t = c.t || {}; c.nt = t.n || c.n; c.ct = t.c || c.c; c.formas = [norm(c.nt), ...(t.a || c.a || []).map(norm)];
+        c.dibujado = FORMULAS.html(c.n, c.nt); c.definicion = FORMULAS.html(c.d, t.d); });
       I.rel = {};
       I.enlaces.filter(e => e.tipo === 'relacionado').forEach(e => {
         const a = I.por[clave(...e.a)], b = I.por[clave(...e.b)];
@@ -151,7 +156,7 @@ puentes en el mapa.}}</p>
         (G.rel[a] ||= new Set()).add(b); (G.rel[b] ||= new Set()).add(a);
       });
     }
-    const nombre = n => G.miembros[n][0].n;
+    const nombre = n => G.miembros[n][0].nt;
     const libros = n => [...new Set(G.miembros[n].map(c => c.l))];
 
     // ── el buscador ──
@@ -166,14 +171,14 @@ puentes en el mapa.}}</p>
     }
     function enlace(c) {
       const libro = esc(I.libros[c.l].titulo);
-      const nombre = c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a>` : esc(c.n);
-      return `${nombre} <span class="libro-c">· ${libro}${c.c ? ' › ' + esc(c.c) : ''}</span>`;
+      const nombre = c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${c.dibujado}</a>` : c.dibujado;
+      return `${nombre} <span class="libro-c">· ${libro}${c.c ? ' › ' + esc(c.ct) : ''}</span>`;
     }
     function buscar() {
       if (!I) return;
       const q = norm(caja.value);
       if (q.length < 2) { salida.innerHTML = ''; cuantos.textContent = ''; return; }
-      const halla = I.conceptos.map(c => [c, puntos(c, q)]).filter(x => x[1] >= 0).sort((x, y) => x[1] - y[1] || x[0].n.length - y[0].n.length);
+      const halla = I.conceptos.map(c => [c, puntos(c, q)]).filter(x => x[1] >= 0).sort((x, y) => x[1] - y[1] || x[0].nt.length - y[0].nt.length);
       const nodos = [...new Set(halla.map(([c]) => G.nodo[clave(c.l, c.id)]))];
       cuantos.textContent = nodos.length ? fmt(nodos.length === 1 ? {{tjs:{n} concepto}} : {{tjs:{n} conceptos}}, {n: nodos.length}) + (nodos.length > 40 ? ' ' + {{tjs:(los 40 primeros)}} : '') : {{tjs:Ningún concepto con eso.}};
       salida.innerHTML = nodos.slice(0, 40).map(n => {
@@ -181,11 +186,12 @@ puentes en el mapa.}}</p>
         const rel = [];
         const vistos = new Set(miembros.map(c => clave(c.l, c.id)));
         miembros.forEach(c => (I.rel[clave(c.l, c.id)] || []).forEach(r => { const k = clave(r.l, r.id); if (!vistos.has(k)) { vistos.add(k); rel.push(r); } }));
-        return `<div class="grupo-c"><h3>${esc(miembros[0].n)} <button type="button" data-vecindario="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></h3>` +
+        return `<div class="grupo-c"><h3><span>${miembros[0].dibujado}</span> <button type="button" data-vecindario="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></h3>` +
           (miembros.length > 1 ? `<div class="nota">${fmt({{tjs:Se explica en {n} códices:}}, {n: miembros.length})}</div>` : '') +
-          `<ul>${miembros.map(c => `<li>${enlace(c)}<div class="desc">${esc(c.d)}</div></li>`).join('')}</ul>` +
+          `<ul>${miembros.map(c => `<li>${enlace(c)}<div class="desc">${c.definicion}</div></li>`).join('')}</ul>` +
           (rel.length ? `<div class="rel">${ {{tjs:Relacionado:}} } ${rel.map(enlace).join('; ')}</div>` : '') + '</div>';
       }).join('');
+      FORMULAS.dibujar(salida);
     }
     let reloj = null;
     caja.addEventListener('input', () => { clearTimeout(reloj); reloj = setTimeout(buscar, 150); });
@@ -213,8 +219,8 @@ puentes en el mapa.}}</p>
       .map(l => `<span class="muestra" style="background:${COLORES[l % COLORES.length]}"></span>${esc(I.libros[l].titulo)}`).join('');
     function fichaNodo(n, botones) {
       const req = Object.keys(G.req[n] || {}).length, dep = Object.keys(G.dep[n] || {}).length;
-      return `<div class="vec-info-c"><h3>${esc(nombre(n))}</h3>` +
-        `<ul>${G.miembros[n].map(c => `<li>${enlace(c)}<div class="desc nota">${esc(c.d)}</div></li>`).join('')}</ul>` +
+      return `<div class="vec-info-c"><h3>${G.miembros[n][0].dibujado}</h3>` +
+        `<ul>${G.miembros[n].map(c => `<li>${enlace(c)}<div class="desc nota">${c.definicion}</div></li>`).join('')}</ul>` +
         `<div class="nota">${fmt({{tjs:Necesita {req} · lo necesitan {dep}}}, {req, dep})}${G.rel[n] ? ' · ' + fmt({{tjs:relacionados {n}}}, {n: G.rel[n].size}) : ''}</div>` + botones + '</div>';
     }
 
@@ -280,6 +286,7 @@ puentes en el mapa.}}</p>
     }
     function info(n) {
       $('vec-info').innerHTML = fichaNodo(n, n !== centro ? `<p><button type="button" data-centrar="${esc(n)}">${ {{tjs:Centrar aquí}} }</button></p>` : '');
+      FORMULAS.dibujar($('vec-info'));
     }
     $('vec-info').addEventListener('click', ev => { const n = ev.target.dataset.centrar; if (n) verVecindario(n, false); });
     ['vec-antes', 'vec-despues', 'vec-libre'].forEach(id => $(id).addEventListener('change', () => centro && verVecindario(centro, false)));
@@ -329,6 +336,7 @@ puentes en el mapa.}}</p>
       cyP.on('tap', 'node', e => {
         const n = e.target.id();
         $('pue-info').innerHTML = fichaNodo(n, `<p><button type="button" data-vecindario-p="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></p>`);
+        FORMULAS.dibujar($('pue-info'));
       });
       cyP.on('dbltap', 'node', e => verVecindario(e.target.id(), true));
       $('pue-titulo').textContent = par ? fmt({{tjs:Los puentes entre {a} y {b}}}, {a: I.libros[par[0]].titulo, b: I.libros[par[1]].titulo}) : {{tjs:El mapa de los puentes}};

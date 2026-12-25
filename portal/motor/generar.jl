@@ -22,7 +22,7 @@ entera), que es lo que se publica:
     motor ({{t:…}} en las páginas, T("…") aquí y en portada.jl), con su catálogo, portal/motor/idiomas/<código>.toml; los de la
     biblioteca, en [biblioteca.<código>], en portada.toml y en las variantes paginas/<nombre>.<código>.html;
   · la PORTADA (portada.jl): portada.json y definiciones.json (el campo de conceptos y los capítulos de cada códice),
-    portada.js y las figuras de la colección «Pruébalo» (pruebalo.jl), y las hojas de estilo de recursos/;
+    portada.js, formulas.js (las fórmulas de los conceptos) y las figuras de la colección «Pruébalo» (pruebalo.jl), y las hojas de estilo de recursos/;
   · los ITINERARIOS entre códices (itinerarios.jl): la pestaña Itinera y una página por cada itinerarios/<id>.toml de la
     biblioteca, comprobados con los mapas; sin ninguno, la pestaña no sale;
   · libros.json (qué libros hay: el panel de cada libro lo mira para saber si ya está), biblioteca.json (su título, su
@@ -179,13 +179,12 @@ function mapa_de(f, base, carpeta)
     base === nothing ? nothing : leer_url(base * rel)
 end
 
-recortar(s, n) = (s = replace(string(s), r"\s+" => " "); length(s) <= n ? s : first(s, n - 1) * "…")
-
 """
     indice_conceptos(mapas, registro) -> Dict
 
 Todos los conceptos de los libros (`l`: el libro, por su posición en `libros`; `n` nombre, `a` alias, `c` capítulo, `u`
-dirección de la sección donde se explica, `d` el principio de su descripción, `r` sus requisitos en su mapa —«~id», los
+dirección de la sección donde se explica, `d` el principio de su descripción, `t` los que llevan fórmulas (`n`, `a`, `c`, `d`),
+en texto corriente, `r` sus requisitos en su mapa —«~id», los
 recomendables—, `g` su grupo: los conceptos unidos por «mismo» comparten grupo) y los enlaces decididos entre libros (`tipo`, y sus dos extremos `[libro, id]`).
 """
 function indice_conceptos(mapas, reg)
@@ -206,10 +205,11 @@ function indice_conceptos(mapas, reg)
             ancla = string(something(get(d, "ancla", nothing), ""))
             url = isempty(web) || isempty(pagina) ? "" : raiz * pagina * (isempty(ancla) ? "" : "#" * ancla)
             push!(conceptos, Dict{String, Any}("l" => i - 1, "id" => c["id"], "n" => c["nombre"], "a" => something(get(c, "alias", nothing), Any[]),
-                                               "c" => string(get(u, "titulo", "")), "u" => url, "d" => recortar(get(c, "descripcion", ""), 150),
+                                               "c" => string(get(u, "titulo", "")), "u" => url, "d" => hasta_palabra(something(get(c, "descripcion", nothing), ""), 150),
                                                # (sus requisitos en su mapa: «id» si es necesario, «~id» si es recomendable)
                                                "r" => [(get(q, "fuerza", "necesario") == "recomendable" ? "~" : "") * string(q["id"])
                                                        for q in something(get(c, "requisitos", nothing), Any[])]))
+            llanos = en_llano(conceptos[end]); isempty(llanos) || (conceptos[end]["t"] = llanos)
             donde[(i - 1, c["id"])] = length(conceptos)
         end
     end
@@ -399,7 +399,8 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
                        "fecha" => Dates.format(today(), idioma == "es" ? "dd-mm-yyyy" : "yyyy-mm-dd"),
                        "n_libros" => cifra(n, "libro", "libros", T))
         # (la descripción, la cabecera y el pie llevan huecos: se rellenan antes)
-        merge!(comunes, portada(carpeta, leidos, del_campo, indice, idioma, T, raiz, avisar, version, !isempty(rutas)))
+        merge!(comunes, portada(carpeta, leidos, del_campo, indice, idioma, T, raiz, avisar, version, !isempty(rutas),
+                                  something(findfirst(p -> p["fichero"] == "index-rerum.html", paginas), 0) |> k -> k == 0 ? "" : string(paginas[k]["salida"])))
         for h in ("lema", "ademas", "entradilla_codices", "tuyo")
             comunes[h] = rellenar(con_textos(comunes[h], T), comunes)
         end

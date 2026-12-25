@@ -9,7 +9,8 @@ título y los conceptos por su id en el mapa de su códice; lo que ya no exista 
 tabla con su código en cada bloque ([portada.en], [grupo.en]…).
 
 Los datos van en dos ficheros, para que la página se vea enseguida: portada.json (los nombres, su sitio, los requisitos y
-los capítulos) y definiciones.json (las definiciones y sus direcciones, que se piden después).
+los capítulos) y definiciones.json (las definiciones y sus direcciones, que se piden después). Las fórmulas de los conceptos
+van dos veces: en texto corriente (sin_latex), para el campo y el buscador, y con su LaTeX, para dibujarlas (recursos/formulas.js).
 =#
 
 const PALETA = ["#1d3a5f", "#8b1e1e", "#a87415", "#3f6b4f", "#6d4a73", "#2f7486", "#8a4b2f", "#5b6470"]   # (la misma de index-rerum.html)
@@ -43,11 +44,29 @@ function sin_latex(s)
     return strip(replace(replace(string(s), r"\$[^$]+\$" => f), "`" => "", "**" => ""))
 end
 
-"`s` hasta `n` letras, cortado entre palabras."
+const FORMULA = r"\$[^$]+\$"
+"Lo que lleva fórmulas de un concepto del índice (`n`, `c`, `d`, `a`), en texto corriente; vacío si no lleva ninguna."
+function en_llano(c)
+    t = Dict{String, Any}(k => sin_latex(c[k]) for k in ("n", "c", "d") if occursin(FORMULA, c[k]))
+    any(a -> occursin(FORMULA, a), c["a"]) && (t["a"] = sin_latex.(c["a"]))
+    return t
+end
+
+"""
+`s` hasta `n` letras, cortado entre palabras y nunca dentro de una fórmula (que cuenta por lo que ocupa en texto corriente,
+no por su LaTeX).
+"""
 function hasta_palabra(s, n)
     s = strip(replace(string(s), r"\s+" => " "))
-    length(s) <= n && return s
-    return replace(first(s, n - 1), r"[\s,;:(]+\S*$" => "") * "…"
+    largo(x) = length(sin_latex(x))
+    largo(s) <= n && return s
+    salida, van = "", 0
+    for m in eachmatch(r"\s*(?:\$[^$]+\$|[^\s$]|\$)+", s)                 # (una palabra, con las fórmulas que lleve pegadas)
+        van += largo(m.match) + startswith(m.match, " ")
+        van > n - 1 && !isempty(salida) && break
+        salida *= m.match
+    end
+    return replace(salida, r"[\s,;:(]+$" => "") * "…"
 end
 
 """
@@ -131,8 +150,15 @@ function campo(indice, mapas)
     cap = Dict(k => i - 1 for (i, k) in enumerate(capitulos))
     r3(x) = round(x; digits = 3)
     puntos = [Any[sin_latex(c["n"]), c["l"], cap[(c["l"], c["c"])], join(sin_latex.(c["a"]), "|"), r3.(sitio[i])...] for (i, c) in enumerate(C)]
-    definiciones = [Any[hasta_palabra(sin_latex(get(enteras, (c["l"], string(c["id"])), c["d"])), 300), c["u"],
-                        haskey(c, "g") ? "g$(c["g"])" : "c$(c["l"])|$(c["id"])"] for c in C]
+    # (la definición en texto corriente y, si ella o el nombre llevan fórmulas, los dos con ellas: los dibuja formulas.js)
+    definiciones = map(C) do c
+        d = hasta_palabra(replace(get(enteras, (c["l"], string(c["id"])), c["d"]), "`" => "", "**" => ""), 300)
+        x = Any[sin_latex(d), c["u"], haskey(c, "g") ? "g$(c["g"])" : "c$(c["l"])|$(c["id"])"]
+        fd, fn = occursin(FORMULA, d), occursin(FORMULA, c["n"])
+        (fd || fn) && push!(x, fd ? d : "")
+        fn && push!(x, c["n"])
+        return x
+    end
     return (; posicion = Dict((titulos[l + 1], id) => i - 1 for ((l, id), i) in donde), req,
               puntos = Dict("c" => puntos, "caps" => [sin_latex(k[2]) for k in capitulos], "req" => [[[j - 1, Int(f)] for (j, f) in r] for r in req],
                             "pu" => [[a - 1, b - 1] for (a, b, _) in puentes]),
@@ -211,11 +237,12 @@ function tomo(k, l, idioma, T)
 end
 
 """
-    portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar) -> Dict de huecos
+    portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar, version, …) -> Dict de huecos
 
-Los huecos de bibliotheca.html: los textos, el estante ({{estante}}), «Haz el tuyo» ({{tuyo}}) y los datos ({{datos_portada}}).
+Los huecos de bibliotheca.html: los textos, el estante ({{estante}}), «Haz el tuyo» ({{tuyo}}) y los datos ({{datos_portada}}). `pagina_indice`, la
+de los conceptos, a la que lleva la ficha de cada idea.
 """
-function portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar, version, hay_itinerarios = false)
+function portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar, version, hay_itinerarios = false, pagina_indice = "")
     f = joinpath(carpeta, "portada.toml")
     conf = isfile(f) ? TOML.parsefile(f) : Dict{String, Any}()
     p = en_idioma(get(conf, "portada", Dict{String, Any}()), idioma)
@@ -278,7 +305,8 @@ function portada(carpeta, leidos, campo, indice, idioma, T, raiz, avisar, versio
     isempty(get(conf, "ejemplo", Any[])) && (ejemplos = first(destinos_del_motor(campo, indice), 4))
     en_estante = length(libros) - length(aparte)
     datos = Dict("raiz" => raiz, "version" => version, "colores" => PALETA, "libros" => [merge(l, Dict("aparte" => k in aparte)) for (k, l) in enumerate(libros)],
-                 "ejemplos" => ejemplos, "piezas" => piezas_portada(carpeta, idioma, campo, indice, avisar), "cuantas" => get(Pruebalo.leer(carpeta), "cuantas", 3), "itinerarios" => hay_itinerarios)
+                 "ejemplos" => ejemplos, "piezas" => piezas_portada(carpeta, idioma, campo, indice, avisar), "cuantas" => get(Pruebalo.leer(carpeta), "cuantas", 3), "itinerarios" => hay_itinerarios,
+                 "indice" => pagina_indice)                          # (la página del Index rerum, para «Ver su vecindario»; vacía si no la tiene)
     return Dict{String, String}(
         "pregunta" => esc(get(p, "pregunta", T("¿Qué quieres entender?"))),
         "lema" => string(get(p, "lema", T("Un códice es un libro abierto que responde cuando lo tocas: sus figuras se mueven, su código se ejecuta y cada idea lleva a las que necesita. En el navegador, y sin registrarse."))),

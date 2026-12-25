@@ -14,6 +14,9 @@ const N = 0, L = 1, CAP = 2, ALIAS = 3, X = 4;                      // (un conce
 let D = null, C = [], n = 0, DEF = null, usan = [], otros = [], busca = [], centros = [], P = new Float32Array(0);
 const def = pide('portada.json').then(d => { D = d; montar(); return pide('definiciones.json'); }).then(d => { DEF = d; });
 def.catch(() => { if (!D) sinCampo(); });
+// (el nombre y la definición de una idea, con sus fórmulas si las tiene: formulas.js; DEF, la definición en texto corriente, su
+//  dirección, su nodo y, si llevan fórmulas, la definición y el nombre con ellas)
+const conFormulas = window.FORMULAS || {html: (s, llano) => esc(llano ?? s), dibujar() {}}, nombre = i => conFormulas.html(DEF?.[i]?.[4] || C[i][N], C[i][N]), definicion = i => conFormulas.html(DEF[i]?.[3] || DEF[i]?.[0], DEF[i]?.[0]);
 const donde = i => LIB[C[i][L]].corto + ' › ' + D.caps[C[i][CAP]];
 const grado = i => usan[i].length;
 
@@ -103,13 +106,13 @@ async function elegir(i) {
   if (!D) return;
   elegido = i; marcados = null; encima = -1; Object.assign(meta, {x: C[i][X], y: C[i][X + 1], z: C[i][X + 2], zoom: 2.5});
   seguir(); try { await def; } catch { DEF ||= []; } if (elegido !== i) return;
-  const c = C[i], [texto, url, nodo] = DEF[i] || ['', ''], lazos = js => js.map(j => `<button class="lazo" type="button" data-i="${j}">${esc(C[j][N])}</button>`).join('');
+  const c = C[i], [, url, nodo] = DEF[i] || ['', ''], lazos = js => js.map(j => `<button class="lazo" type="button" data-i="${j}">${nombre(j)}</button>`).join('');
   const antes = D.req[i].map(r => r[0]).slice(0, 4), luego = [...usan[i]].sort((a, b) => grado(b) - grado(a)).slice(0, 4), tb = otros[i].slice(0, 3);
-  $('#ficha').innerHTML = `<h3>${esc(c[N])}</h3><p class="donde"><span class="punto" style="--c:${COLOR[c[L]]}"></span>${esc(donde(i))}</p><p>${esc(texto)}</p>
+  $('#ficha').innerHTML = `<h3>${nombre(i)}</h3><p class="donde"><span class="punto" style="--c:${COLOR[c[L]]}"></span>${esc(donde(i))}</p><p>${definicion(i)}</p>
     ${antes.length ? `<p class="rel"><b>${ {{tjs:Se apoya en}} }</b> ${lazos(antes)}</p>` : ''}${luego.length ? `<p class="rel"><b>${ {{tjs:Lleva a}} }</b> ${lazos(luego)}</p>` : ''}
-    ${tb.length ? `<p class="rel"><b>${ {{tjs:En otro códice:}} }</b> ${tb.map(j => `<button class="lazo" type="button" data-i="${j}">${esc(C[j][N])} (${esc(LIB[C[j][L]].corto)})</button>`).join('')}</p>` : ''}
+    ${tb.length ? `<p class="rel"><b>${ {{tjs:En otro códice:}} }</b> ${tb.map(j => `<button class="lazo" type="button" data-i="${j}">${nombre(j)} (${esc(LIB[C[j][L]].corto)})</button>`).join('')}</p>` : ''}
     <p class="pie">${url ? `<a class="boton" href="${esc(url)}">${ {{tjs:Leer la explicación}} }</a>` : ''}${nodo && Q.indice ? `<a href="${esc(Q.indice)}?v=${encodeURIComponent(nodo)}">${ {{tjs:Ver su vecindario}} }</a>` : ''}<button class="lazo" type="button" data-cerrar>${ {{tjs:Volver a verlo todo}} }</button></p>`;
-  $('#ficha').hidden = false; $('#sugerencias').hidden = $('.lema').hidden = true; cerrarLista(); seguir();
+  $('#ficha').hidden = false; conFormulas.dibujar($('#ficha')); $('#sugerencias').hidden = $('.lema').hidden = true; cerrarLista(); seguir();
 }
 function soltar() { elegido = -1; marcados = null; $('#ficha').hidden = true; $('#sugerencias').hidden = $('.lema').hidden = false; $('#buscar').value = ''; Object.assign(meta, {x: 0, y: 0, z: 0, zoom: 1}); seguir(); }
 $('#ficha').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('cerrar' in b.dataset) { soltar(); $('#buscar').focus(); } else elegir(+b.dataset.i); });
@@ -225,8 +228,9 @@ async function camino(caja, p) {
     const pasos = hasta(destino), k = pasos.length - 1;
     nota.textContent = (k > 1 ? fmt({{tjs:Antes hacen falta {n} ideas, en este orden.}}, {n: k}) : k ? {{tjs:Antes hace falta una idea.}} : {{tjs:Ya puedes ir directamente.}}) + ' ';
     if (sabidos.size) { const b = document.createElement('button'); b.className = 'lazo'; b.textContent = {{tjs:Empezar de nuevo}}; b.onclick = () => { sabidos.clear(); pintarlo(); }; nota.append(b); }
-    lista.innerHTML = pasos.map(i => `<li><button type="button" class="paso" data-i="${i}" aria-expanded="${i === abierto}">${esc(C[i][N])}</button>${i === destino ? '' : `<button type="button" class="se" data-se="${i}" aria-label="${esc(fmt({{tjs:Ya sé: {idea}}}, {idea: C[i][N]}))}">${ {{tjs:ya lo sé}} }</button>`}
-      ${i === abierto ? `<p>${esc(DEF[i][0])} <a href="${esc(DEF[i][1])}">${ {{tjs:Leerlo}} }</a></p>` : ''}</li>`).join('');
+    lista.innerHTML = pasos.map(i => `<li><button type="button" class="paso" data-i="${i}" aria-expanded="${i === abierto}">${nombre(i)}</button>${i === destino ? '' : `<button type="button" class="se" data-se="${i}" aria-label="${esc(fmt({{tjs:Ya sé: {idea}}}, {idea: C[i][N]}))}">${ {{tjs:ya lo sé}} }</button>`}
+      ${i === abierto ? `<p>${definicion(i)} <a href="${esc(DEF[i][1])}">${ {{tjs:Leerlo}} }</a></p>` : ''}</li>`).join('');
+    conFormulas.dibujar(lista);
   }
   lista.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.se) sabidos.add(+b.dataset.se); else abierto = abierto === +b.dataset.i ? -1 : +b.dataset.i; pintarlo(); };
   pintarlo();

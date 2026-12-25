@@ -64,3 +64,6 @@ details.mas>summary{cursor:pointer;color:var(--acento);font-size:1.08rem;padding
   .secciones a.idioma{padding-inline:.3rem;font-size:.78rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* un texto con fórmulas (formulas.js): no se ve hasta que están dibujadas */
+.con-formulas{opacity:0}.con-formulas .junto{white-space:nowrap}.con-formulas .ancha{display:block;overflow-x:auto;overflow-y:hidden;padding:.15em 0}.con-formulas.lista{opacity:1;transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){.con-formulas.lista{transition:none}}
