@@ -132,7 +132,7 @@
 "El mapa de los puentes" = "The map of bridges"
 "con sus requisitos y lo que los necesita" = "with their prerequisites and what needs them"
 "Todos los códices" = "All the codices"
-"Los conceptos que unen unos códices con otros: los que explican varios (un nodo con borde de otro color) y los relacionados entre códices (línea de puntos), con los requisitos que hay entre ellos. Clic: sus datos; doble clic: su vecindario. Acércate (rueda del ratón) para leer los nombres." = "The concepts that join some codices with others: those explained by several (a node with a border of another colour) and those related across codices (dotted line), with the prerequisites between them. Click: its details; double click: its neighbourhood. Zoom in (mouse wheel) to read the names."
+"Los conceptos que unen unos códices con otros: los que explican varios (un nodo con borde de otro color) y los relacionados entre códices (línea de puntos), con los requisitos que hay entre ellos. Clic: sus datos; doble clic: su vecindario. Se leen los nombres de los que tienen más enlaces: acércate (rueda del ratón) y salen los demás." = "The concepts that join some codices with others: those explained by several (a node with a border of another colour) and those related across codices (dotted line), with the prerequisites between them. Click: its details; double click: its neighbourhood. The names of those with the most links are shown: zoom in (mouse wheel) and the rest appear."
 "Los conceptos que comparten los códices" = "The concepts the codices share"
 "Pulsa un concepto para ver dónde se explica." = "Click a concept to see where it is explained."
 "No se ha podido leer el índice de conceptos." = "The concept index could not be read."

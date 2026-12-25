@@ -47,7 +47,7 @@ puentes en el mapa.}}</p>
   </div>
   <p class="nota">{{t:Los conceptos que unen unos códices con otros: los que explican varios (un nodo con borde de otro color) y
   los relacionados entre códices (línea de puntos), con los requisitos que hay entre ellos. Clic: sus datos; doble clic:
-  su vecindario. Acércate (rueda del ratón) para leer los nombres.}}</p>
+  su vecindario. Se leen los nombres de los que tienen más enlaces: acércate (rueda del ratón) y salen los demás.}}</p>
   <div class="vec-cuerpo">
     <div id="pue-grafo" aria-label="{{t:Los conceptos que comparten los códices}}"></div>
     <div id="pue-info"><p class="nota">{{t:Pulsa un concepto para ver dónde se explica.}}</p></div>
@@ -88,13 +88,13 @@ puentes en el mapa.}}</p>
   table.matriz td[data-par] { cursor: pointer; }
   table.matriz td[data-par]:hover, table.matriz td.elegida { background: #fdf3e0; }
   #puentes { margin: .4em 0 1.5em; }
-  #pue-grafo { height: 34em; border: 1px solid var(--borde); border-radius: 4px; background: var(--suave); }
-  #pue-info { font-size: .92em; max-height: 34em; overflow: auto; }
+  #pue-grafo { height: 42em; border: 1px solid var(--borde); border-radius: 4px; background: var(--suave); }
+  #pue-info { font-size: .92em; max-height: 42em; overflow: auto; }
   #pue-info h3 { margin: .2em 0 .3em; font-family: 'Playfair Display', Georgia, serif; font-weight: normal; color: var(--acento); font-size: 1.1em; }
   #pue-info ul { padding-left: 1.1em; margin: .3em 0; }
   #pue-todos { font: inherit; font-size: .9em; padding: .15em .7em; border: 1px solid var(--acento); border-radius: 12px;
                                       background: #fff; color: var(--acento); cursor: pointer; }
-  @media (max-width: 800px) { table.matriz { display: block; overflow-x: auto; max-width: 100%; font-size: .85em; } .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } }
+  @media (max-width: 800px) { table.matriz { display: block; overflow-x: auto; max-width: 100%; font-size: .85em; } .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } #pue-grafo { height: 32em; } }
 </style>
 <script src="{{raiz}}cytoscape.min.js"></script>
 <script src="formulas.js?v={{version}}"></script>
@@ -297,6 +297,155 @@ puentes en el mapa.}}</p>
 
     // ── el mapa de los puentes: los conceptos que unen códices (los que explican varios y los relacionados entre
     //    códices), con los requisitos que hay entre ellos; una casilla de la tabla lo reduce a esa pareja de códices ──
+    // La forma de un grupo, por fuerzas (los nodos se repelen y las aristas tiran), partiendo de una espiral con el que más
+    // enlaza en el centro: sin azar, el mapa sale siempre igual (y tarda décimas, no los segundos de «cose»)
+    function fuerzas(grupo) {
+      const L = 70, ns = grupo.nodes().toArray(), en = {}, orden = [ns.reduce((a, b) => b.degree(false) > a.degree(false) ? b : a)];
+      for (let i = 0; i < orden.length; i++) { en[orden[i].id()] = i; orden[i].neighborhood('node').forEach(m => { if (!orden.includes(m) ) orden.push(m); }); }
+      const p = orden.map((n, i) => ({n, x: L * .8 * Math.sqrt(i) * Math.cos(i * 2.39996), y: L * .8 * Math.sqrt(i) * Math.sin(i * 2.39996), fx: 0, fy: 0}));
+      const tiran = grupo.edges().toArray().map(e => [p[en[e.data('source')]], p[en[e.data('target')]]]);
+      const VUELTAS = 400;
+      for (let v = 0; v < VUELTAS; v++) {
+        const paso = L * .9 * Math.pow(1 - v / VUELTAS, 1.5) + .5;
+        for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) {
+          const a = p[i], b = p[j], dx = a.x - b.x || .01, dy = a.y - b.y || .01, f = L * L / (dx * dx + dy * dy);
+          a.fx += dx * f; a.fy += dy * f; b.fx -= dx * f; b.fy -= dy * f;
+        }
+        tiran.forEach(([a, b]) => { const dx = a.x - b.x, dy = a.y - b.y, f = Math.hypot(dx, dy) / L; a.fx -= dx * f; a.fy -= dy * f; b.fx += dx * f; b.fy += dy * f; });
+        p.forEach(q => { q.fx -= q.x * .25; q.fy -= q.y * .25; const d = Math.hypot(q.fx, q.fy) || 1, m = Math.min(d, paso) / d; q.x += q.fx * m; q.y += q.fy * m; q.fx = q.fy = 0; });
+      }
+      return p.map(({n, x, y}) => ({n, x, y}));
+    }
+    // Los grupos sueltos, JUNTOS: cada uno se coloca lo más cerca del centro que puede, también en los huecos que dejan los
+    // demás (se mira por dónde pasan sus nodos y sus aristas, no su rectángulo), y el mayor, girado como mejor aprovecha la caja
+    function empaquetar(cy, W, H) {
+      const CELDA = 14, AIRE = 42, SEPARA = 62, aspecto = W / H, ocupado = new Set();
+      const grupos = cy.elements().components().map(c => {
+        const p = fuerzas(c);
+        // (los que están muy juntos se apartan: donde se apiñan es donde están los que más enlazan, y no cabría su nombre)
+        for (let v = 0; v < 80; v++) p.forEach((a, i) => { for (let j = i + 1; j < p.length; j++) {
+          const b = p[j], dx = b.x - a.x || .1, dy = b.y - a.y || .1, d = Math.hypot(dx, dy);
+          if (d < SEPARA) { const f = (SEPARA - d) / d * .25; a.x -= dx * f; a.y -= dy * f; b.x += dx * f; b.y += dy * f; }
+        } });
+        const mx = p.reduce((s, q) => s + q.x, 0) / p.length, my = p.reduce((s, q) => s + q.y, 0) / p.length;
+        p.forEach(q => { q.x -= mx; q.y -= my; });
+        let mejor = null;
+        for (let g = 0; g < 180; g += 10) {
+          const a = g * Math.PI / 180, r = p.map(q => [q.x * Math.cos(a) - q.y * Math.sin(a), q.x * Math.sin(a) + q.y * Math.cos(a)]);
+          const xs = r.map(q => q[0]), ys = r.map(q => q[1]);
+          const lado = Math.max((Math.max(...xs) - Math.min(...xs)) / aspecto, Math.max(...ys) - Math.min(...ys));
+          if (!mejor || lado < mejor.lado - 1) mejor = {lado, r, cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2};
+        }
+        const donde = {};
+        p.forEach((q, i) => { q.x = mejor.r[i][0] - mejor.cx; q.y = mejor.r[i][1] - mejor.cy; donde[q.n.id()] = q; });
+        const traza = p.map(q => [q.x, q.y]);
+        c.edges().forEach(e => {
+          const a = donde[e.data('source')], b = donde[e.data('target')], k = Math.ceil(Math.hypot(a.x - b.x, a.y - b.y) / CELDA);
+          for (let i = 1; i < k; i++) traza.push([a.x + (b.x - a.x) * i / k, a.y + (b.y - a.y) * i / k]);
+        });
+        return {p, traza};
+      }).sort((a, b) => b.p.length - a.p.length);
+      const celda = (x, y) => Math.round(x / CELDA) + ',' + Math.round(y / CELDA);
+      const R = Math.ceil(AIRE / CELDA);
+      cy.batch(() => grupos.forEach(({p, traza}) => {
+        let dx = 0, dy = 0;
+        for (let k = 0; k < 20000; k++) {                    // (en espiral, con la forma de la caja)
+          const r = 4 * Math.sqrt(k), a = k * 2.39996;
+          dx = r * Math.cos(a) * aspecto; dy = r * Math.sin(a);
+          if (traza.every(([x, y]) => !ocupado.has(celda(x + dx, y + dy)))) break;
+        }
+        traza.forEach(([x, y]) => { for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++)
+          if (i * i + j * j <= R * R) ocupado.add(celda(x + dx + i * CELDA, y + dy + j * CELDA)); });
+        p.forEach(q => q.n.position({x: q.x + dx, y: q.y + dy}));
+      }));
+    }
+
+    // Ajustado a la caja, un poco estirado a lo ancho o a lo alto si hace falta, y a escala 1 (un punto, un píxel)
+    function llenar(cy, W, H) {
+      const xs = cy.nodes().map(n => n.position('x')), ys = cy.nodes().map(n => n.position('y')), M = 34;
+      const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(1, Math.max(...xs) - x0), h = Math.max(1, Math.max(...ys) - y0);
+      const ex = (W - 2 * M) / w, ey = (H - 2 * M) / h, e = Math.min(ex, ey, 2.2), fx = Math.min(ex, e * 1.35), fy = Math.min(ey, e * 1.35);
+      cy.nodes().positions(n => ({x: W / 2 + (n.position('x') - x0 - w / 2) * fx, y: H / 2 + (n.position('y') - y0 - h / 2) * fy}));
+    }
+
+    // LOS NOMBRES, siempre del mismo tamaño en la pantalla: primero los de los conceptos con más enlaces y, después, los
+    // demás que caben sin pisarse (a un lado u otro de su nodo). Al acercarse hay más sitio y salen más
+    const pincel = document.createElement('canvas').getContext('2d');
+    function partir(texto, letra, ancho) {
+      pincel.font = letra + 'px Georgia, serif';
+      const lineas = [''];
+      texto.split(/\s+/).forEach(p => {
+        const junta = (lineas[lineas.length - 1] + ' ' + p).trim();
+        if (pincel.measureText(junta).width <= ancho || !lineas[lineas.length - 1]) lineas[lineas.length - 1] = junta; else lineas.push(p);
+      });
+      return {texto: lineas.join('\n'), w: Math.max(...lineas.map(l => pincel.measureText(l).width)) + 4, h: lineas.length * letra * 1.18 + 2};
+    }
+    const abreviar = s => s.length <= 46 ? s : s.slice(0, 46).replace(/\s+\S*$/, '') + '…';
+    const esHub = n => n.degree(false) >= 5 && !n.data('vecino'), LETRA_HUB = 12.5, ANCHO_ROTULO = 125;
+    const diametro = n => n.data('vecino') ? 6 : 8 + 2.6 * Math.sqrt(n.degree(false));
+    // Los que más enlazan RESERVAN el sitio de su nombre, debajo: los demás nodos, y los nombres de otros, se apartan
+    function reservar(cy) {
+      const hubs = new Set(cy.nodes().toArray().filter(esHub).sort((a, b) => b.degree(false) - a.degree(false)).slice(0, 26));
+      const ns = cy.nodes().toArray().map(n => {
+        const d = diametro(n) / 2 + 6, t = hubs.has(n) ? partir(abreviar(n.data('corto')), LETRA_HUB, ANCHO_ROTULO) : null;
+        return {n, x: n.position('x'), y: n.position('y'), w: t ? Math.max(d, t.w / 2 + 2) : d, a: d, b: t ? d + t.h + 4 : d, hub: !!t};
+      });
+      let vueltas = 0;
+      for (let v = 0; v < 70; v++) {
+        let mueve = false; vueltas = v;
+        for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+          const p = ns[i], q = ns[j];
+          if (!p.hub && !q.hub) {
+            const dx = q.x - p.x || .01, dy = q.y - p.y || .01, d = Math.hypot(dx, dy), falta = p.w + q.w - d;
+            if (falta > 0) { mueve = true; const g = falta / d * .3; q.x += dx * g; q.y += dy * g; p.x -= dx * g; p.y -= dy * g; }
+            continue;
+          }
+          const sx = p.w + q.w - Math.abs(q.x - p.x), sy = q.y > p.y ? p.b + q.a - (q.y - p.y) : q.b + p.a - (p.y - q.y);
+          if (sx <= 0 || sy <= 0) continue;
+          mueve = true;
+          const f = .3;
+          if (sx / (p.w + q.w) < sy / (q.y > p.y ? p.b + q.a : q.b + p.a)) { const s = (q.x < p.x ? -1 : 1) * sx * f; q.x += s; p.x -= s; } else { const s = (q.y < p.y ? -1 : 1) * sy * f; q.y += s; p.y -= s; }
+        }
+        if (!mueve) break;
+      }
+      cy.batch(() => ns.forEach(p => p.n.position({x: p.x, y: p.y})));
+      return vueltas > 0;
+    }
+    function rotular(cy, z0) {
+      const z = cy.zoom(), k = 1 / z, crece = Math.min(1.7, Math.max(.75, Math.pow(z / z0, .45)));
+      const caja = Math.abs(z / z0 - 1) < .01 ? cy.extent() : null;      // (al principio, que ninguno se salga)
+      const ns = cy.nodes().toArray().map(n => {
+        const g = n.degree(false), v = n.data('vecino');
+        return {n, g, v, d: diametro(n) * crece, x: n.position('x') * z, y: n.position('y') * z};
+      }).sort((a, b) => a.v - b.v || b.g - a.g || a.n.data('nombre').length - b.n.data('nombre').length);
+      const puestos = [], chocan = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+      const circulos = ns.map(o => [o.x - o.d / 2 - 1, o.y - o.d / 2 - 1, o.x + o.d / 2 + 1, o.y + o.d / 2 + 1]);
+      cy.batch(() => {
+        ns.forEach((o, i) => {
+          const letra = o.v ? 10 : esHub(o.n) ? LETRA_HUB : 11;
+          const t = partir(abreviar(o.n.data('corto')), letra, ANCHO_ROTULO), s = o.d / 2 + 3, e = o.d * .36 + 2;
+          const lados = {bottom: [o.x - t.w / 2, o.y + s], top: [o.x - t.w / 2, o.y - s - t.h], right: [o.x + s, o.y - t.h / 2], left: [o.x - s - t.w, o.y - t.h / 2],
+                         'bottom right': [o.x + e, o.y + e], 'top right': [o.x + e, o.y - e - t.h], 'bottom left': [o.x - e - t.w, o.y + e], 'top left': [o.x - e - t.w, o.y - e - t.h]};
+          let lado = null;
+          for (const l in lados) {
+            const [x, y] = lados[l], r = [x, y, x + t.w, y + t.h];
+            if (caja && (r[0] < caja.x1 * z + 2 || r[2] > caja.x2 * z - 2 || r[1] < caja.y1 * z + 2 || r[3] > caja.y2 * z - 2)) continue;
+            if (puestos.some(q => chocan(q, r)) || circulos.some((q, j) => j !== i && chocan(q, r))) continue;
+            lado = l; puestos.push(r); break;
+          }
+          const v = (lado || 'bottom').match(/bottom|top/)?.[0] || 'center', h = (lado || '').match(/left|right/)?.[0] || 'center';
+          const m = v !== 'center' && h !== 'center' ? e - o.d / 2 : 3;          // (en diagonal, pegado al círculo)
+          o.n.data('rotulo', lado ? t.texto : '');
+          o.n.style({width: o.d * k, height: o.d * k, 'border-width': (o.n.data('varios') ? Math.max(2, o.d * .17) : 1) * k, 'font-size': letra * k,
+                     'font-weight': 'normal', 'text-valign': v, 'text-halign': h,
+                     'text-margin-x': {left: -m, right: m, center: 0}[h] * k, 'text-margin-y': {top: -m, bottom: m, center: 0}[v] * k,
+                     'text-outline-width': 2 * k});
+        });
+        const linea = {recomendable: .8, relacionado: 1.5, necesario: 1};
+        cy.edges().forEach(e => { e.style({width: linea[e.data('tipo')] * crece * k, 'arrow-scale': .6}); });
+      });
+    }
+
     let cyP = null, par = null;
     function puentes() {
       if (!window.cytoscape || !I) return;
@@ -319,20 +468,30 @@ puentes en el mapa.}}</p>
           if (quedan.size < 400 && enPar(libros(m))) quedan.add(m);
         }));
       }
-      const els = [...quedan].map(n => nodoEl(n, {vecino: puente.has(n) ? 0 : 1}));
+      const els = [...quedan].map(n => nodoEl(n, {vecino: puente.has(n) ? 0 : 1, corto: nombre(n), rotulo: ''}));
       quedan.forEach(b => Object.entries(G.req[b] || {}).forEach(([a, rec]) => {
         if (quedan.has(a)) els.push({data: {id: a + '>' + b, source: a, target: b, tipo: rec ? 'recomendable' : 'necesario'}});
       }));
       rels.forEach(([a, b]) => els.push({data: {id: a + '~' + b, source: a, target: b, tipo: 'relacionado'}}));
       if (cyP) cyP.destroy();
-      // (las etiquetas, solo cuando se leen: al alejarse se esconden; con la rueda o los dedos se acerca)
-      cyP = cytoscape({container: $('pue-grafo'), elements: els, wheelSensitivity: .3,
-                       style: ESTILO.concat([{selector: 'node', style: {'min-zoomed-font-size': 6}}]),
-                       // (más separación cuanto más grande es el grafo: con pocos nodos, juntos y legibles)
-                       layout: {name: 'cose', animate: false, nodeDimensionsIncludeLabels: quedan.size <= 120,
-                                nodeRepulsion: () => quedan.size > 60 ? 40000 : 6000,
-                                idealEdgeLength: () => quedan.size > 60 ? 110 : 60, nodeOverlap: 30, componentSpacing: quedan.size > 60 ? 80 : 40,
-                                gravity: quedan.size > 60 ? .6 : 1.2, numIter: 2500, padding: 20}});
+      const caja = $('pue-grafo');
+      cyP = cytoscape({container: caja, elements: els, wheelSensitivity: .3,
+                       style: ESTILO.concat([{selector: 'node', style: {label: 'data(rotulo)', 'text-max-width': 1000, 'text-outline-color': '#f8f8f6', 'text-outline-opacity': .9}},
+                                             {selector: 'edge', style: {opacity: .75}},
+                                             {selector: 'node.encima', style: {label: 'data(corto)', 'text-wrap': 'wrap', 'z-index': 99}}]),
+                       layout: {name: 'preset'}});
+      empaquetar(cyP, caja.clientWidth, caja.clientHeight);
+      const W = caja.clientWidth, H = caja.clientHeight, z0 = 1;
+      for (let i = 0, pasadas = quedan.size > 200 ? 6 : 30; i < pasadas; i++) { llenar(cyP, W, H); if (!reservar(cyP)) break; }
+      llenar(cyP, W, H);
+      cyP.viewport({zoom: z0, pan: {x: 0, y: 0}});
+      cyP.minZoom(z0 * .6); cyP.maxZoom(z0 * 12);
+      rotular(cyP, z0);
+      let turno = 0;
+      cyP.on('zoom', () => { cancelAnimationFrame(turno); turno = requestAnimationFrame(() => cyP && !cyP.destroyed() && rotular(cyP, z0)); });
+      // (el nombre que no cabe, al pasar por su nodo)
+      cyP.on('mouseover', 'node', e => { if (!e.target.data('rotulo')) e.target.addClass('encima'); });
+      cyP.on('mouseout', 'node', e => e.target.removeClass('encima'));
       cyP.on('tap', 'node', e => {
         const n = e.target.id();
         $('pue-info').innerHTML = fichaNodo(n, `<p><button type="button" data-vecindario-p="${esc(n)}">${ {{tjs:Ver su vecindario}} }</button></p>`);
