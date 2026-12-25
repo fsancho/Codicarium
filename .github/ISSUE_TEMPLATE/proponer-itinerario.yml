@@ -1,0 +1,45 @@
+name: Proponer un itinerario entre códices (Propose an itinerary)
+description: Una idea que se entienda mejor pasando por varios códices de esta biblioteca. (An idea best followed through several codices.)
+title: "Itinerario: "
+labels: ["portal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Un itinerario es una lista corta de paradas que sigue **una idea** por varios códices. No hace falta que esté
+        acabado: con la idea y unas paradas basta. Quien lleva la biblioteca lo revisa, lo escribe y lo publica.
+
+        *An itinerary is a short list of stops that follows **one idea** through several codices. It need not be finished:
+        the idea and a few stops are enough. Whoever looks after the library reviews it, writes it and publishes it.*
+  - type: input
+    id: titulo
+    attributes:
+      label: Título (Title)
+      placeholder: "Sudokus y reinas: tres maneras de resolverlos"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: La idea que lo une (The idea it follows)
+      description: Qué se entiende al final que no se entiende leyendo un solo códice. (What the reader gains by going through several.)
+    validations:
+      required: true
+  - type: textarea
+    id: paradas
+    attributes:
+      label: Las paradas, en orden (The stops, in order)
+      description: "En cada una: el códice, la sección (mejor, con su enlace) y para qué se lee. (For each one: the codex, the section, preferably with its link, and why it is read.)"
+      placeholder: |
+        1. Lógica Informática, «El algoritmo DPLL»: deduce lo que puede y, cuando no puede, prueba.
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: para
+    attributes:
+      label: Para quién es y qué hay que saber antes (Who it is for and what to know beforehand)
+  - type: input
+    id: firma
+    attributes:
+      label: Cómo quieres que se te cite, si quieres (How to credit you, if you wish)

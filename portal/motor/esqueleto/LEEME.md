@@ -23,6 +23,7 @@ la acción de GitHub de este repositorio se lo trae cada vez, así que sus mejor
 | `conceptos_comunes.json` | Los conceptos que comparten los códices: se deciden en el Scriptorium, página «Conceptos comunes» |
 | `.github/workflows/biblioteca.yml` | La acción que hace la web y la publica en GitHub Pages |
 | `.github/ISSUE_TEMPLATE/anadir-libro.yml` | El formulario con el que un autor pide que su códice entre |
+| `.github/ISSUE_TEMPLATE/proponer-itinerario.yml` | El formulario con el que cualquiera propone un itinerario |
 
 ## Publicarla
 

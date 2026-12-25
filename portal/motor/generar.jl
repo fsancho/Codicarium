@@ -424,6 +424,11 @@ function generar(carpeta = NUESTRA; lista = joinpath(carpeta, "libros.toml"), io
         end
         comunes["itinerarios"], de_itinerarios = paginas_itinerarios(rutas, indice, cortos, idioma, T;
             web = isempty(b["web"]) ? "" : b["web"] * (k == 1 ? "" : idioma * "/"), biblioteca = string(get(textos, "titulo", b["titulo"])))
+        # (al pie de la lista, dónde proponer uno: el formulario proponer-itinerario.yml del repositorio de la biblioteca)
+        comunes["proponer_itinerario"] = isempty(b["repositorio"]) ? "" :
+            "<p class=\"proponer\">" * T("¿Se te ocurre otro? Los escribe quien lleva la biblioteca, y cualquiera puede proponerlos:") *
+            " <a href=\"$(esc(b["repositorio"]))/issues/new?template=proponer-itinerario.yml\">$(T("proponer un itinerario"))</a> " *
+            T("(en GitHub, con una cuenta).") * "</p>"
         # (los datos de cada uno, para la barra que lo acompaña en los códices)
         for p in de_itinerarios; write(joinpath(salida, replace(p["salida"], r"html$" => "json")), JSON.json(p["datos"])); end
         # (y la de cada itinerario, dentro de la pestaña `de`, con su contenido ya hecho)

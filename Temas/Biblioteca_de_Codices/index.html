@@ -142,6 +142,11 @@ Para comprobarlos sin generar la web entera:
 julia --project=Julia/Servidor portal/motor/generar.jl <carpeta> --itinerarios
 ```
 
+Los itinerarios los escribe quien lleva la biblioteca, pero cualquiera puede **proponerlos**, y quien mejor conoce un códice
+es su autor. Al pie de la pestaña *Itinera*, un enlace abre un formulario en el repositorio de la biblioteca: el título, la
+idea que lo une y las paradas, cada una con su códice, su sección y para qué se lee. El bibliotecario lo revisa, lo
+convierte en un fichero como el de arriba y lo publica.
+
 Mientras se escribe, `borrador = true` hace que se compruebe pero no se publique. Y si la biblioteca tiene su web en
 otro idioma, los textos traducidos van en `en = {titulo = "…", porque = "…"}`, en el itinerario y en cada parada.
 
@@ -174,6 +179,7 @@ Lo que hay en su carpeta:
 | `conceptos_comunes.json` | Sus conceptos comunes |
 | `.github/workflows/biblioteca.yml` | La acción que hace la web con el motor y la publica en GitHub Pages |
 | `.github/ISSUE_TEMPLATE/anadir-libro.yml` | El formulario con el que un autor pide entrar |
+| `.github/ISSUE_TEMPLATE/proponer-itinerario.yml` | El formulario con el que cualquiera propone un itinerario |
 | `LEEME.md` | Lo que sigue, paso a paso |
 
 Para publicarla, una vez: subir la carpeta a su repositorio de GitHub (público) y, en GitHub, *Settings → Pages*,

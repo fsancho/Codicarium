@@ -4,6 +4,7 @@
 .arriba{align-items:start}
 main.ancho .ruta h2{margin:0 0 .3rem;font-size:clamp(1.4rem,2.6vw,1.75rem)}
 .ruta p{margin:.3rem 0}
+.proponer{border-top:1px solid #cfd3da;padding-top:1.1rem;color:var(--gris)}
 .tira{display:flex;gap:3px;max-width:44rem;margin:.9rem 0 .6rem}
 .tira i{height:9px;min-width:7px;flex:1 1 0;background:var(--c);opacity:.38}
 .tira i.hecha{opacity:1}

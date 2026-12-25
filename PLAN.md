@@ -338,8 +338,8 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       Propuesta y decisiones (24-12-2026): `diseno/PLAN_ITINERARIOS_ENTRE_CODICES.md`. Hechas la fase 1, la pestaña
       Itinera de la biblioteca (`portal/motor/itinerarios.jl`, `portal/itinerarios/*.toml`), con «Lógica para la IA» y «Del
       dato a la causa», y la 2, la barra que acompaña al lector en los códices (`md/itinera.js`). Después, siete itinerarios
-      más (nueve), el mapa de cada uno y su sección en los tutoriales. Queda usarlos, que el autor revise los porqués de los
-      siete últimos y decidir quién los escribe.
+      más (nueve), el mapa de cada uno y su sección en los tutoriales. Los escribe quien lleva la biblioteca, y los autores
+      pueden proponerlos (decidido el 25-12-2026). Queda usarlos y que el autor revise los porqués de los siete últimos.
 
 **Fase 5. Herramientas globales en «Mis códices»** (decidido el 10-12-2026)
 
