@@ -42,6 +42,14 @@
    "conceptos": 92,
    "huella": "a2fc3d6f3371",
    "buscado": "2026-12-25"
+  },
+  {
+   "titulo": "Probabilidad con simulación",
+   "web": "https://fsancho.github.io/Probabilidad-con-simulacion/",
+   "anadido": "2026-12-25",
+   "conceptos": 119,
+   "huella": "5229fb21db34",
+   "buscado": "2026-12-25"
   }
  ],
  "genericos": [
@@ -4148,6 +4156,1053 @@
   },
   {
    "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.cadena_markov",
+    "nombre": "Cadena de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Sucesión de estados que cumple la propiedad de Markov; si es estacionaria, se describe con una matriz de transición T y una distribución inicial, y la distribución tras t pasos es p₀ Tᵗ.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_markov",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una sucesión de estados en la que el siguiente depende solo del actual, según una matriz de probabilidades.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   "formas": [
+    "cadena de markov",
+    "matriz de transicion"
+   ],
+   "nombres": [
+    "cadena de markov"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.comparaciones_multiples",
+    "nombre": "Comparaciones múltiples y corrección de Holm",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "Con muchas pruebas, alguna sale significativa por azar (20 pruebas al 5 % entre algoritmos idénticos dan, de media, una). La corrección de Holm ordena los p-valores y multiplica el i-ésimo por m - i + 1, de modo que la probabilidad de declarar alguna diferencia falsa sigue siendo como mucho el nivel elegido.",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "comparar_varios_algoritmos/comparaciones_m%C3%BAltiples"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_apuesta_de_mere.al_menos_una_vez",
+    "nombre": "Al menos una vez",
+    "capitulo": "La apuesta del caballero de Méré",
+    "descripcion": "En n intentos independientes de probabilidad p, se acierta alguna vez con probabilidad 1 − (1 − p)ⁿ.",
+    "pagina": "La_Apuesta_de_Mere/index.html",
+    "ancla": "la_teor%C3%ADa/contar_lo_contrario"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "con muchas pruebas, alguna acierta por azar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.correlacion",
+    "nombre": "Covarianza y correlación",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "La covarianza mide si dos variables tienden a estar a la vez por encima o por debajo de su media; dividida por sus desviaciones típicas es la correlación, entre −1 y 1, que mide cuánto se parece su relación a una recta. Una correlación nula no implica independencia, y una correlación alta no implica causalidad.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/covarianza_y_correlaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_misma_media_distinto_riesgo.covarianza",
+    "nombre": "Covarianza",
+    "capitulo": "La misma media, distinto riesgo",
+    "descripcion": "Mide si dos variables se apartan de sus medias hacia el mismo lado.",
+    "pagina": "La_Misma_Media_Distinto_Riesgo/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_pasa_al_sumar"
+   },
+   "formas": [
+    "covarianza"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "fundamentos_ml.sesgo_varianza",
+    "nombre": "Descomposición y compromiso sesgo-varianza",
+    "capitulo": "Fundamentos Teóricos",
+    "descripcion": "El error cuadrático esperado de un modelo se descompone en sesgo² (error de la predicción media, alto en modelos simples), varianza (cuánto cambia la predicción con los datos de entrenamiento, alta en modelos complejos) y ruido irreducible; al aumentar la complejidad, el sesgo baja y la varianza sube.",
+    "pagina": "Fundamentos_de_ML/index.html",
+    "ancla": "evaluaci%C3%B3n_de_modelos_y_generalizaci%C3%B3n/sobreajuste_sesgo_y_varianza"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_misma_media_distinto_riesgo.varianza",
+    "nombre": "Varianza y desviación típica",
+    "capitulo": "La misma media, distinto riesgo",
+    "descripcion": "La media del cuadrado de la distancia a la media; su raíz es la desviación típica.",
+    "pagina": "La_Misma_Media_Distinto_Riesgo/index.html",
+    "ancla": "la_teor%C3%ADa/medir_la_distancia_la_media"
+   },
+   "formas": [
+    "varianza"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.distribucion",
+    "nombre": "Distribución de probabilidad",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Asigna a cada valor de una variable una probabilidad entre 0 y 1, con suma 1 (axiomas de Kolmogorov); P(X) en negrita denota el vector de todas ellas.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/variables_aleatorias_y_distribuciones"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_apuesta_de_mere.probabilidad",
+    "nombre": "Probabilidad (axiomas de Kolmogórov)",
+    "capitulo": "La apuesta del caballero de Méré",
+    "descripcion": "Asigna a cada suceso un número no negativo, vale 1 en el total y se suma en sucesos incompatibles.",
+    "pagina": "La_Apuesta_de_Mere/index.html",
+    "ancla": "la_teor%C3%ADa/decir_qu%C3%A9_puede_pasar"
+   },
+   "formas": [
+    "axiomas de kolmogorov"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.distribucion_estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "En una cadena irreducible y aperiódica existe una única distribución π con π = π T, y la cadena tiende a ella desde cualquier distribución inicial (es la idea de PageRank).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_regular",
+    "nombre": "Cadena regular",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "La que permite ir de cualquier estado a cualquier otro en un mismo número de pasos.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/olvidar"
+   },
+   "formas": [
+    "aperiodica",
+    "irreducible"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.distribucion_estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "En una cadena irreducible y aperiódica existe una única distribución π con π = π T, y la cadena tiende a ella desde cualquier distribución inicial (es la idea de PageRank).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "El reparto que un paso de la cadena deja igual: de cada estado salen tantos como entran.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto_que_no_cambia"
+   },
+   "formas": [
+    "distribucion estacionaria"
+   ],
+   "nombres": [
+    "distribucion estacionaria"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.distribucion_estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "En una cadena irreducible y aperiódica existe una única distribución π con π = π T, y la cadena tiende a ella desde cualquier distribución inicial (es la idea de PageRank).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.pagerank",
+    "nombre": "PageRank",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "La importancia de una página: su peso estacionario para quien navega al azar y, a veces, salta a cualquier parte.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_trampas_y_relojes"
+   },
+   "formas": [
+    "pagerank"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.distribuciones",
+    "nombre": "Distribuciones de Bernoulli, binomial, uniforme y normal",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "Las distribuciones más frecuentes en el libro: Bernoulli (dos resultados, 1 con probabilidad p), binomial (número de éxitos en n experimentos de Bernoulli independientes), uniforme (todos los valores igual de probables) y normal o gaussiana N(μ, σ²), la campana de densidad e^(−(x−μ)²/2σ²)/(σ√(2π)).",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/variables_aleatorias_esperanza_y_varianza"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_campana_aparece_sola.normal",
+    "nombre": "Distribución normal",
+    "capitulo": "La campana aparece sola",
+    "descripcion": "La de densidad en forma de campana, que queda descrita por su media y su desviación típica.",
+    "pagina": "La_Campana_Aparece_Sola/index.html",
+    "ancla": "la_teor%C3%ADa/la_campana"
+   },
+   "formas": [
+    "distribucion normal"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.consenso_votante",
+    "nombre": "El votante llega al consenso",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "En una red finita y conexa, el modelo del votante alcanza el consenso con probabilidad 1 (los estados de consenso son absorbentes de una cadena de Markov finita), y cada opinión gana con probabilidad igual a su proporción inicial (es una martingala). El tiempo de consenso crece algo más deprisa que el número de agentes.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "modelos_basados_en_agentes/el_modelo_del_votante"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "no_hay_sistema_que_gane.martingala",
+    "nombre": "Martingala",
+    "capitulo": "No hay sistema que gane",
+    "descripcion": "Una sucesión en la que, estés como estés, la media de lo que viene es lo que ya tienes: un juego justo.",
+    "pagina": "No_Hay_Sistema_que_Gane/index.html",
+    "ancla": "la_teor%C3%ADa/un_juego_justo"
+   },
+   "formas": [
+    "martingala"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "juegos.ucb1",
+    "nombre": "Estrategia UCB1",
+    "capitulo": "Adversarios e Incertidumbre",
+    "descripcion": "Estrategia para las tragaperras que elige la máquina con mayor cota superior de confianza, media observada + √(2 ln n / Ti(n)); su pérdida esperada crece solo como O(ln n).",
+    "pagina": "Incertidumbre/index.html",
+    "ancla": "monte_carlo_tree_search/problema_de_las_tragaperras_m%C3%BAltiples"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "preguntar_a_mil.hoeffding",
+    "nombre": "Desigualdad de Hoeffding",
+    "capitulo": "Preguntar a mil para saber de millones",
+    "descripcion": "La media de n variables entre 0 y 1 se aparta ε de la suya con probabilidad 2e^(−2nε²) como mucho.",
+    "pagina": "Preguntar_a_Mil/index.html",
+    "ancla": "la_teor%C3%ADa/una_garant%C3%ADa_sin_para_n_grande"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "sus garantías se apoyan en ella",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.falacia_tasa_base",
+    "nombre": "Falacia de la tasa base",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Error de ignorar la probabilidad a priori: con una enfermedad rara, aunque la prueba sea buena, casi todos los positivos son falsos positivos (P(enfermo | +) ≈ 0,019 en el ejemplo).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/la_regla_de_bayes"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.trampa_fiscal",
+    "nombre": "La trampa del fiscal",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Tomar la probabilidad de la pista si es inocente por la de que sea inocente dada la pista.",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_consulta/la_trampa_del_fiscal"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "dos errores hermanos: olvidar de dónde se parte",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.falacia_tasa_base",
+    "nombre": "Falacia de la tasa base",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Error de ignorar la probabilidad a priori: con una enfermedad rara, aunque la prueba sea buena, casi todos los positivos son falsos positivos (P(enfermo | +) ≈ 0,019 en el ejemplo).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/la_regla_de_bayes"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.bayes",
+    "nombre": "Teorema de Bayes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Da la vuelta a una probabilidad condicionada: de cómo producen pistas las causas a qué causa hay tras una pista.",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/partir_y_volver_juntar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el test bueno y la enfermedad rara",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.idempotencia",
+    "nombre": "Idempotencia",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Una operación es idempotente si hacerla varias veces tiene el mismo efecto que hacerla una vez. Un agente que trata los mensajes de forma idempotente no vuelve a ejecutar una petición repetida (identificada por su número), aunque vuelve a responder. Con reintentos, permite acercarse a la entrega \"exactamente una vez\", que la red sola no puede garantizar: los reintentos cambian tareas olvidadas por duplicadas, y la idempotencia reduce las duplicadas.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "reparto_de_tareas_contract_net/reintentar_sin_duplicar_la_idempotencia"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_apuesta_de_mere.al_menos_una_vez",
+    "nombre": "Al menos una vez",
+    "capitulo": "La apuesta del caballero de Méré",
+    "descripcion": "En n intentos independientes de probabilidad p, se acierta alguna vez con probabilidad 1 − (1 − p)ⁿ.",
+    "pagina": "La_Apuesta_de_Mere/index.html",
+    "ancla": "la_teor%C3%ADa/contar_lo_contrario"
+   },
+   "formas": [
+    "al menos una vez"
+   ],
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.independencia",
+    "nombre": "Independencia",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "X e Y son independientes si conocer una no cambia la creencia en la otra: P(X | Y) = P(X), o P(X, Y) = P(X) P(Y); permite descomponer la conjunta en tablas más pequeñas, pero es rara.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/independencia"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.independencia",
+    "nombre": "Sucesos independientes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Saber que ha ocurrido uno no cambia la probabilidad del otro: P(A ∩ B) = P(A)·P(B).",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/independencia"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "de sucesos aquí, de variables allí",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.intervalo_confianza",
+    "nombre": "Intervalo de confianza",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "Un intervalo calculado con un procedimiento que, si se repitiera el experimento muchas veces, contendría el valor verdadero en una proporción fijada (el 95 %). Para la media: media ± t·s/√n, con t el cuantil de la t de Student de n - 1 grados de libertad.",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "cu%C3%A1nta_incertidumbre_intervalos_de_confianza"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "preguntar_a_mil.intervalo_confianza",
+    "nombre": "Intervalo de confianza",
+    "capitulo": "Preguntar a mil para saber de millones",
+    "descripcion": "Un intervalo calculado con los datos que contiene el valor desconocido en una proporción fijada de las veces.",
+    "pagina": "Preguntar_a_Mil/index.html",
+    "ancla": "la_teor%C3%ADa/estimar_con_margen"
+   },
+   "formas": [
+    "intervalo de confianza"
+   ],
+   "nombres": [
+    "intervalo de confianza"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.intervalo_wilson",
+    "nombre": "Intervalo de Wilson",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "Intervalo de confianza (del 95 % con z = 1,96) para una proporción de aciertos a/n que, a diferencia del intervalo «de libro» p̂ ± z√(p̂(1−p̂)/n), funciona bien con pocas repeticiones y con p̂ cerca de 0 o de 1 (con 10 de 10 no da la certeza absurda [1, 1]).",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "cu%C3%A1nta_incertidumbre_intervalos_de_confianza"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "preguntar_a_mil.intervalo_confianza",
+    "nombre": "Intervalo de confianza",
+    "capitulo": "Preguntar a mil para saber de millones",
+    "descripcion": "Un intervalo calculado con los datos que contiene el valor desconocido en una proporción fijada de las veces.",
+    "pagina": "Preguntar_a_Mil/index.html",
+    "ancla": "la_teor%C3%ADa/estimar_con_margen"
+   },
+   "formas": [
+    "intervalo de confianza"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.limite_central",
+    "nombre": "Ley de los grandes números y teorema central del límite",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "La media de n repeticiones independientes de una variable se acerca a su esperanza al crecer n (ley de los grandes números) y se distribuye aproximadamente como una normal de desviación típica σ/√n, sea cual sea la distribución de la variable (teorema central del límite). Explica por qué funcionan las estimaciones por muestreo y por qué su error baja como 1/√n.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/la_ley_de_los_grandes_n%C3%BAmeros_y_el_teorema_central_del_l%C3%ADmite"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "por_que_funciona_simular.ley_debil",
+    "nombre": "Ley débil de los grandes números",
+    "capitulo": "Por qué funciona simular",
+    "descripcion": "La media de muchas repeticiones independientes está cerca de la esperanza, con probabilidad tan alta como se quiera.",
+    "pagina": "Por_que_Funciona_Simular/index.html",
+    "ancla": "la_teor%C3%ADa/la_ley_d%C3%A9bil"
+   },
+   "formas": [
+    "ley de los grandes numeros"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.limite_central",
+    "nombre": "Ley de los grandes números y teorema central del límite",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "La media de n repeticiones independientes de una variable se acerca a su esperanza al crecer n (ley de los grandes números) y se distribuye aproximadamente como una normal de desviación típica σ/√n, sea cual sea la distribución de la variable (teorema central del límite). Explica por qué funcionan las estimaciones por muestreo y por qué su error baja como 1/√n.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/la_ley_de_los_grandes_n%C3%BAmeros_y_el_teorema_central_del_l%C3%ADmite"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_campana_aparece_sola.tcl",
+    "nombre": "Teorema central del límite",
+    "capitulo": "La campana aparece sola",
+    "descripcion": "La suma tipificada de muchas variables independientes se reparte como una normal, se sume lo que se sume.",
+    "pagina": "La_Campana_Aparece_Sola/index.html",
+    "ancla": "la_teor%C3%ADa/el_teorema_central_del_l%C3%ADmite"
+   },
+   "formas": [
+    "teorema central del limite"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "agentes_llm.modelo_markov_lenguaje",
+    "nombre": "LLM de juguete: cadena de Markov de orden k",
+    "capitulo": "Agentes basados en LLM",
+    "descripcion": "Modelo de lenguaje en el que el estado son las últimas k palabras: p(x_t | x_<t) ≈ p(x_t | x_{t−k}, …, x_{t−1}), estimada contando en un texto qué palabra sigue a cada secuencia de k palabras (los n-gramas de Shannon). Con k pequeño genera texto sin sentido más allá de unas palabras; con k grande casi todos los contextos tienen una sola continuación y el modelo recita el texto de entrenamiento: contar no generaliza.",
+    "pagina": "Agentes_basados_en_LLM/index.html",
+    "ancla": "un_llm_visto_desde_fuera/un_llm_de_juguete"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_markov",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una sucesión de estados en la que el siguiente depende solo del actual, según una matriz de probabilidades.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una cadena que escribe texto",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "reduccion.maldicion_dimensionalidad",
+    "nombre": "Maldición de la dimensionalidad",
+    "capitulo": "Reducción de Dimensionalidad",
+    "descripcion": "Conjunto de fenómenos poco intuitivos de los espacios de muchas dimensiones: hacen falta exponencialmente más datos para cubrirlos, el volumen se concentra lejos del centro y las distancias pierden su capacidad de discriminar. Hace fallar a métodos que funcionan bien en pocas dimensiones.",
+    "pagina": "Reduccion_Dimensionalidad/index.html",
+    "ancla": "la_maldici%C3%B3n_de_la_dimensionalidad"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "calcular_tirando_dados.volumen_bola",
+    "nombre": "El volumen de la bola",
+    "capitulo": "Calcular tirando dados",
+    "descripcion": "El volumen de la bola de radio 1 en cada dimensión, que crece al principio y después tiende a cero.",
+    "pagina": "Calcular_Tirando_Dados/index.html",
+    "ancla": "la_teor%C3%ADa/el_volumen_exacto"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "dónde está el volumen",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "reduccion.maldicion_dimensionalidad",
+    "nombre": "Maldición de la dimensionalidad",
+    "capitulo": "Reducción de Dimensionalidad",
+    "descripcion": "Conjunto de fenómenos poco intuitivos de los espacios de muchas dimensiones: hacen falta exponencialmente más datos para cubrirlos, el volumen se concentra lejos del centro y las distancias pierden su capacidad de discriminar. Hace fallar a métodos que funcionan bien en pocas dimensiones.",
+    "pagina": "Reduccion_Dimensionalidad/index.html",
+    "ancla": "la_maldici%C3%B3n_de_la_dimensionalidad"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "calcular_tirando_dados.maldicion_dimension",
+    "nombre": "La maldición de la dimensión",
+    "capitulo": "Calcular tirando dados",
+    "descripcion": "En una cuadrícula, reducir el error a la mitad cuesta más puntos cuanto mayor es la dimensión.",
+    "pagina": "Calcular_Tirando_Dados/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_le_pasa_una_cuadr%C3%ADcula"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la cuadrícula, y todo lo demás",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.marginalizacion",
+    "nombre": "Marginalización",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Para quitar una variable de una distribución se suman las probabilidades de todos sus valores: P(x) = Σ_y P(x, y); en general, la probabilidad de un hecho es la suma de la de los mundos en que es cierto.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/inferencia_con_la_distribuci%C3%B3n_conjunta"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.probabilidad_total",
+    "nombre": "Probabilidad total",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "La probabilidad de B sumando, causa a causa, lo que cada una pesa por lo que la produce.",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/partir_y_volver_juntar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "sumar sobre todas las causas",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "reduccion.matriz_covarianza",
+    "nombre": "Matriz de covarianza",
+    "capitulo": "Reducción de Dimensionalidad",
+    "descripcion": "Matriz d × d Σ = X_cᵀX_c/(m − 1), donde X_c son los datos centrados (restada la media); su diagonal contiene la varianza de cada característica y el resto, las covarianzas entre pares. La varianza de los datos proyectados sobre una dirección unitaria w es wᵀΣw.",
+    "pagina": "Reduccion_Dimensionalidad/index.html",
+    "ancla": "an%C3%A1lisis_de_componentes_principales/formalizaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_misma_media_distinto_riesgo.covarianza",
+    "nombre": "Covarianza",
+    "capitulo": "La misma media, distinto riesgo",
+    "descripcion": "Mide si dos variables se apartan de sus medias hacia el mismo lado.",
+    "pagina": "La_Misma_Media_Distinto_Riesgo/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_pasa_al_sumar"
+   },
+   "formas": [
+    "covarianza"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "fundamentos_ml.media_varianza_muestral",
+    "nombre": "Media y varianza muestrales",
+    "capitulo": "Fundamentos Teóricos",
+    "descripcion": "Estimadores del valor esperado y la varianza de una distribución calculados a partir de una muestra: el promedio de los datos y el promedio de sus desviaciones cuadráticas respecto a la media.",
+    "pagina": "Fundamentos_de_ML/index.html",
+    "ancla": "componentes_del_ml/datos/aproximaci%C3%B3n_probabil%C3%ADstica"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "completar_el_album.esperanza",
+    "nombre": "Esperanza",
+    "capitulo": "Completar el álbum",
+    "descripcion": "La media de los valores de una variable, cada uno con el peso de su probabilidad.",
+    "pagina": "Completar_el_Album/index.html",
+    "ancla": "la_teor%C3%ADa/la_esperanza"
+   },
+   "formas": [
+    "esperanza",
+    "valor esperado"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "fundamentos_ml.media_varianza_muestral",
+    "nombre": "Media y varianza muestrales",
+    "capitulo": "Fundamentos Teóricos",
+    "descripcion": "Estimadores del valor esperado y la varianza de una distribución calculados a partir de una muestra: el promedio de los datos y el promedio de sus desviaciones cuadráticas respecto a la media.",
+    "pagina": "Fundamentos_de_ML/index.html",
+    "ancla": "componentes_del_ml/datos/aproximaci%C3%B3n_probabil%C3%ADstica"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_misma_media_distinto_riesgo.varianza",
+    "nombre": "Varianza y desviación típica",
+    "capitulo": "La misma media, distinto riesgo",
+    "descripcion": "La media del cuadrado de la distancia a la media; su raíz es la desviación típica.",
+    "pagina": "La_Misma_Media_Distinto_Riesgo/index.html",
+    "ancla": "la_teor%C3%ADa/medir_la_distancia_la_media"
+   },
+   "formas": [
+    "varianza"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.reproducibilidad",
+    "nombre": "Medir tiempos y reproducir",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "El tiempo se mide tras una primera llamada que no cuenta (en Julia, compila) y con la mediana de varias repeticiones; a menudo es mejor contar operaciones (estados expandidos, evaluaciones). Un experimento debe poder repetirse: semillas fijas y apuntadas, versiones exactas de los paquetes (Manifest.toml), código y datos guardados.",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "medir_tiempos_y_reproducir"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "simular_en_julia.semilla",
+    "nombre": "Semilla del azar",
+    "capitulo": "Simular en Julia",
+    "descripcion": "El número en que empieza el generador: con la misma semilla, todo se repite igual.",
+    "pagina": "Simular_en_Julia/index.html",
+    "ancla": "la_semilla"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "repetir el mismo experimento",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "juegos.metodo_montecarlo",
+    "nombre": "Método de Monte Carlo",
+    "capitulo": "Adversarios e Incertidumbre",
+    "descripcion": "Técnica de muestreo aleatorio que aproxima una magnitud o distribución a partir de muchas simulaciones; en juegos, estima la calidad de una jugada simulando partidas al azar.",
+    "pagina": "Incertidumbre/index.html",
+    "ancla": "monte_carlo_tree_search"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "calcular_tirando_dados.montecarlo",
+    "nombre": "Método de Montecarlo",
+    "capitulo": "Calcular tirando dados",
+    "descripcion": "Calcular una integral como la media de la función en puntos al azar, con su margen de error.",
+    "pagina": "Calcular_Tirando_Dados/index.html",
+    "ancla": "la_teor%C3%ADa/una_integral_es_una_media"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el mismo método, en juegos y en integrales",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.muestreo_rechazo",
+    "nombre": "Muestreo con rechazo",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Estima P(X | e) con muestras directas, descartando las que no coinciden con la evidencia; desperdicia casi todas cuando la evidencia es poco probable.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "inferencia_aproximada_por_muestreo/muestreo_directo_y_con_rechazo"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "fabricar_azar.rechazo",
+    "nombre": "Aceptación y rechazo",
+    "capitulo": "Fabricar azar",
+    "descripcion": "Lanzar puntos a un rectángulo y quedarse con los que caen bajo la curva, sin conocer el área.",
+    "pagina": "Fabricar_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/lanzar_y_descartar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "tirar lo que no sirve",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.gibbs",
+    "nombre": "Muestreo de Gibbs (MCMC)",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Parte de una asignación con la evidencia fijada y, en cada paso, vuelve a muestrear una variable no observada dado su manto de Markov; tras el quemado, la proporción de pasos en cada valor estima P(X | e). Es un método de Monte Carlo por cadenas de Markov.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "inferencia_aproximada_por_muestreo/muestreo_de_gibbs"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "descifrar_un_mensaje_al_azar.metropolis",
+    "nombre": "Algoritmo de Metropolis",
+    "capitulo": "Descifrar un mensaje al azar",
+    "descripcion": "Un paseo que visita cada estado en proporción a su peso, comparando solo el peso del siguiente con el del actual.",
+    "pagina": "Descifrar_un_Mensaje_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/el_m%C3%A9todo_de_metropolis"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "dos paseos con una estacionaria dada",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.ponderacion_verosimilitud",
+    "nombre": "Ponderación de la verosimilitud",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Muestreo en el que las variables de la evidencia se fijan a su valor y cada muestra pesa el producto de las probabilidades de la evidencia dados sus padres; no desperdicia muestras, pero funciona mal si la evidencia está al final de la red y las causas son raras.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "inferencia_aproximada_por_muestreo/ponderaci%C3%B3n_de_la_verosimilitud"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "calcular_tirando_dados.importancia",
+    "nombre": "Muestreo por importancia",
+    "capitulo": "Calcular tirando dados",
+    "descripcion": "Echar más puntos donde la función importa, y corregirlo dividiendo entre su densidad.",
+    "pagina": "Calcular_Tirando_Dados/index.html",
+    "ancla": "la_teor%C3%ADa/elegir_mejor_los_puntos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "muestras con peso",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.probabilidad_condicionada",
+    "nombre": "Probabilidad condicionada",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "P(a | b) = P(a ∧ b) / P(b): la proporción de probabilidad de los mundos en que se cumple b en los que también se cumple a; frente a la probabilidad a priori, recoge la creencia tras saber algo más.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/probabilidad_condicionada"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.condicionada",
+    "nombre": "Probabilidad condicionada",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "La probabilidad de A mirando solo los casos en que ocurre B: P(A ∩ B)/P(B).",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/cambiar_de_grupo"
+   },
+   "formas": [
+    "probabilidad condicionada"
+   ],
+   "nombres": [
+    "probabilidad condicionada"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.probabilidad_aceptacion",
+    "nombre": "Probabilidad de aceptación de Boltzmann",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Un estado que empeora la energía en ΔE se acepta con probabilidad e^(−ΔE/T): tanto menor cuanto mayor es el empeoramiento y tanto más improbable cuanto más baja la temperatura (tiende a 0 cuando T → 0).",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "templado_simulado/algoritmo"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "descifrar_un_mensaje_al_azar.metropolis",
+    "nombre": "Algoritmo de Metropolis",
+    "capitulo": "Descifrar un mensaje al azar",
+    "descripcion": "Un paseo que visita cada estado en proporción a su peso, comparando solo el peso del siguiente con el del actual.",
+    "pagina": "Descifrar_un_Mensaje_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/el_m%C3%A9todo_de_metropolis"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma regla para aceptar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "mdp.mdp",
+    "nombre": "Proceso de decisión de Markov (MDP)",
+    "capitulo": "Procesos de Decisión de Markov",
+    "descripcion": "Modelo de decisión secuencial en un entorno estocástico definido por estados S, acciones A, probabilidades de transición T(s'|s,a), una función de recompensa R y un factor de descuento γ.",
+    "pagina": "Procesos_Decision_Markov/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_markov",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una sucesión de estados en la que el siguiente depende solo del actual, según una matriz de probabilidades.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una cadena en la que además se decide",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.propiedad_markov",
+    "nombre": "Propiedad de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "El estado siguiente solo depende del actual, no de cómo se llegó a él: P(X_{t+1} | X_0,…,X_t) = P(X_{t+1} | X_t).",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_markov",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una sucesión de estados en la que el siguiente depende solo del actual, según una matriz de probabilidades.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la condición que la define",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.regla_bayes",
+    "nombre": "Regla de Bayes",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "P(a | b) = P(b | a) P(a) / P(b): invierte el sentido del razonamiento y calcula probabilidades de diagnóstico, P(causa | efecto), a partir de las causales y de la probabilidad a priori de la causa.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/la_regla_de_bayes"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.bayes",
+    "nombre": "Teorema de Bayes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Da la vuelta a una probabilidad condicionada: de cómo producen pistas las causas a qué causa hay tras una pista.",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/partir_y_volver_juntar"
+   },
+   "formas": [
+    "teorema de bayes"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.regla_cadena",
+    "nombre": "Regla del producto y regla de la cadena",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "P(a ∧ b) = P(a | b) P(b) y, aplicándola repetidamente, P(x₁,…,xₙ) = Π P(xᵢ | x₁,…,xᵢ₋₁) para cualquier orden de las variables.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/probabilidad_condicionada"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "cumpleanos_repetidos.regla_producto",
+    "nombre": "Regla del producto",
+    "capitulo": "Cumpleaños repetidos",
+    "descripcion": "Si una elección se hace en pasos con un número fijo de opciones en cada uno, los resultados se multiplican.",
+    "pagina": "Cumpleanos_Repetidos/index.html",
+    "ancla": "la_teor%C3%ADa/contar_sin_hacer_la_lista"
+   },
+   "formas": [
+    "regla del producto"
+   ],
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.templado_simulado",
+    "nombre": "Templado simulado",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Algoritmo de optimización estocástico inspirado en el enfriamiento controlado de metales: genera un vecino al azar, lo acepta siempre si mejora y, si empeora, con una probabilidad que disminuye con el empeoramiento y con la temperatura, lo que le permite escapar de óptimos locales.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": "templado_simulado/algoritmo"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "descifrar_un_mensaje_al_azar.recocido",
+    "nombre": "Recocido simulado",
+    "capitulo": "Descifrar un mensaje al azar",
+    "descripcion": "Bajar poco a poco la temperatura de un paseo de Metropolis para que se concentre en lo mejor.",
+    "pagina": "Descifrar_un_Mensaje_al_Azar/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_mensaje/de_los_%C3%A1tomos_los_horarios"
+   },
+   "formas": [
+    "recocido simulado"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.umbral_epidemico",
+    "nombre": "Umbral epidémico",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Una epidemia alcanza una fracción apreciable de una red grande solo si la transmisibilidad T supera T_c = ⟨k⟩/(⟨k²⟩ − ⟨k⟩) (Newman, como percolación de aristas). Cuanto más variados los grados, menor el umbral: en una red libre de escala infinita es cero; vacunar a los hubs es eficaz (paradoja de la amistad).",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "redes_complejas/epidemias_en_redes"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "el_autobus_que_siempre_tarda.paradoja_amistad",
+    "nombre": "La paradoja de la amistad",
+    "capitulo": "El autobús que siempre tarda",
+    "descripcion": "De media, tus amigos tienen más amigos que tú, porque quien tiene muchos sale más veces.",
+    "pagina": "El_Autobus_que_Siempre_Tarda/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_parada/tus_amigos_tienen_m%C3%A1s_amigos_que_t%C3%BA"
+   },
+   "formas": [
+    "paradoja de la amistad"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "experimentos.resultado_aleatorio",
+    "nombre": "Un resultado experimental es una variable aleatoria",
+    "capitulo": "Metodología Experimental",
+    "descripcion": "El resultado de un experimento (el acierto de un clasificador, la longitud que encuentra un algoritmo aleatorio, un tiempo) depende de la semilla, de la partición de los datos, de la instancia y del instrumento de medida: es una muestra de una variable aleatoria, y una sola ejecución dice muy poco.",
+    "pagina": "Metodologia_Experimental/index.html",
+    "ancla": "un_resultado_es_una_variable_aleatoria"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_misma_media_distinto_riesgo.error_simulacion",
+    "nombre": "Error de una simulación",
+    "capitulo": "La misma media, distinto riesgo",
+    "descripcion": "Una media de N repeticiones se equivoca en unos σ/√N: para la mitad de error, cuatro veces más repeticiones.",
+    "pagina": "La_Misma_Media_Distinto_Riesgo/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_apuesta/cu%C3%A1nto_fiarse_de_una_simulaci%C3%B3n"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una sola ejecución dice poco",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.variable_aleatoria",
+    "nombre": "Variable aleatoria",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Representa un aspecto del mundo cuyo valor se desconoce; tiene un dominio de valores posibles, que puede ser booleano, discreto o continuo.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/variables_aleatorias_y_distribuciones"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "completar_el_album.variable_aleatoria",
+    "nombre": "Variable aleatoria discreta",
+    "capitulo": "Completar el álbum",
+    "descripcion": "Una regla que asigna un número a cada resultado del experimento; su distribución dice con qué probabilidad toma cada valor.",
+    "pagina": "Completar_el_Album/index.html",
+    "ancla": "la_teor%C3%ADa/variables_aleatorias"
+   },
+   "formas": [
+    "variable aleatoria"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.esperanza_varianza",
+    "nombre": "Variable aleatoria, esperanza y varianza",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "Una variable aleatoria es un número que depende del azar. Su esperanza E[X] = Σ x P(X = x) es el valor medio que tomaría repitiendo el experimento muchas veces, y su varianza E[(X − E[X])²], cuánto se aparta de él en promedio; la desviación típica es la raíz de la varianza.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/variables_aleatorias_esperanza_y_varianza"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "completar_el_album.esperanza",
+    "nombre": "Esperanza",
+    "capitulo": "Completar el álbum",
+    "descripcion": "La media de los valores de una variable, cada uno con el peso de su probabilidad.",
+    "pagina": "Completar_el_Album/index.html",
+    "ancla": "la_teor%C3%ADa/la_esperanza"
+   },
+   "formas": [
+    "valor esperado"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.esperanza_varianza",
+    "nombre": "Variable aleatoria, esperanza y varianza",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "Una variable aleatoria es un número que depende del azar. Su esperanza E[X] = Σ x P(X = x) es el valor medio que tomaría repitiendo el experimento muchas veces, y su varianza E[(X − E[X])²], cuánto se aparta de él en promedio; la desviación típica es la raíz de la varianza.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/variables_aleatorias_esperanza_y_varianza"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_misma_media_distinto_riesgo.varianza",
+    "nombre": "Varianza y desviación típica",
+    "capitulo": "La misma media, distinto riesgo",
+    "descripcion": "La media del cuadrado de la distancia a la media; su raíz es la desviación típica.",
+    "pagina": "La_Misma_Media_Distinto_Riesgo/index.html",
+    "ancla": "la_teor%C3%ADa/medir_la_distancia_la_media"
+   },
+   "formas": [
+    "desviacion tipica"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
     "libro": "Lógica Informática",
     "id": "lpo.compacidad",
     "nombre": "Teorema de compacidad",
@@ -5172,6 +6227,270 @@
   },
   {
    "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.sucesiones_disyuntivas",
+    "nombre": "Casi toda sucesión contiene todas las palabras finitas",
+    "capitulo": "El juego del caos: un algoritmo para generar el atractor de un IFS",
+    "descripcion": "Con probabilidad $1$, un código $\\gamma\\in\\Sigma$ contiene todas las palabras finitas, y cada una arbitrariamente lejos (sucesión *disyuntiva*): intersección numerable de sucesos de probabilidad $1$.",
+    "pagina": "El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "no_hay_sistema_que_gane.esperar_patron",
+    "nombre": "Espera de un patrón",
+    "capitulo": "No hay sistema que gane",
+    "descripcion": "Cuántas tiradas hacen falta para ver una secuencia: más cuanto más se parece a sí misma.",
+    "pagina": "No_Hay_Sistema_que_Gane/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_casino/esperar_una_palabra"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "todas las palabras aparecen; aquí, cuándo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.conjuntos_elementales_independencia",
+    "nombre": "Conjuntos elementales e independencia en el espacio de códigos",
+    "capitulo": "El juego del caos: un algoritmo para generar el atractor de un IFS",
+    "descripcion": "Los conjuntos elementales $C_k(\\alpha)=\\{\\gamma:\\gamma_{k+j}=\\alpha_j\\}$ fijan un bloque de símbolos; $\\mathbb P(C_k(\\alpha))=p_\\alpha$, y conjuntos elementales con soportes disjuntos son sucesos independientes. La palabra $\\alpha$ *ocurre* en $\\gamma$ si $\\gamma\\in C_k(\\alpha)$ para algún $k$.",
+    "pagina": "El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.independencia",
+    "nombre": "Sucesos independientes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Saber que ha ocurrido uno no cambia la probabilidad del otro: P(A ∩ B) = P(A)·P(B).",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/independencia"
+   },
+   "formas": [
+    "sucesos independientes"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.distancia_de_wasserstein",
+    "nombre": "Distancia de Kantorovich–Rubinstein (Wasserstein $W_1$)",
+    "capitulo": "El espacio $\\mathcal M(X)$ de las medidas de probabilidad sobre $(X,d)$",
+    "descripcion": "$W_1(\\mu,\\nu)=\\inf_\\gamma\\int d(x,y)\\,d\\gamma$ sobre los acoplamientos $\\gamma$ de $\\mu$ y $\\nu$: el coste mínimo de transporte. Siempre $d_H\\leq W_1$, y el teorema de dualidad de Kantorovich–Rubinstein da $d_H=W_1$.",
+    "pagina": "El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html",
+    "ancla": "una_distancia_sobre_mathcal_mx"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.acoplamiento",
+    "nombre": "Acoplamiento",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Poner a andar dos cadenas a la vez hasta que coinciden, para comparar sus repartos.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/olvidar"
+   },
+   "formas": [
+    "acoplamiento"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.ley_del_juego_del_caos",
+    "nombre": "El operador de Markov hace evolucionar la ley del juego del caos",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "La ley de $x_n$ en el juego del caos es $M^{(n)}(\\delta_{x_0})$; si $x_0$ tiene ley $\\mu$, $x_1$ tiene ley $M(\\mu)$. El juego del caos es una cadena de Markov y una medida invariante es una distribución estacionaria.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": "el_operador_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_markov",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una sucesión de estados en la que el siguiente depende solo del actual, según una matriz de probabilidades.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   "formas": [
+    "cadena de markov"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.ley_del_juego_del_caos",
+    "nombre": "El operador de Markov hace evolucionar la ley del juego del caos",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "La ley de $x_n$ en el juego del caos es $M^{(n)}(\\delta_{x_0})$; si $x_0$ tiene ley $\\mu$, $x_1$ tiene ley $M(\\mu)$. El juego del caos es una cadena de Markov y una medida invariante es una distribución estacionaria.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": "el_operador_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "El reparto que un paso de la cadena deja igual: de cada estado salen tantos como entran.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto_que_no_cambia"
+   },
+   "formas": [
+    "distribucion estacionaria"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.existencia_y_unicidad_medida_invariante",
+    "nombre": "Existencia y unicidad de la medida invariante",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "Todo IFS probabilístico en un compacto tiene una única medida invariante $\\nu$, y $M^{(n)}(\\mu)\\to\\nu$ para toda $\\mu$, con $d_H(M^{(n)}(\\mu),\\nu)\\leq c^n\\operatorname{diam}X$. Se extiende a $X$ completo trabajando en una bola invariante.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": "primera_demostraci%C3%B3n_el_operador_de_markov_es_contractivo"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.convergencia_cadenas",
+    "nombre": "Las cadenas regulares olvidan",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una cadena regular tiende a su única distribución estacionaria, empiece donde empiece.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/olvidar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "convergen desde cualquier comienzo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.dh_en_el_intervalo",
+    "nombre": "La distancia $d_H$ en $[0,1]$ como área entre funciones de distribución",
+    "capitulo": "El espacio $\\mathcal M(X)$ de las medidas de probabilidad sobre $(X,d)$",
+    "descripcion": "En $[0,1]$, $d_H(\\mu,\\nu)=\\int_0^1|F_\\mu(t)-F_\\nu(t)|\\,dt$, con $F_\\mu(t)=\\mu([0,t])$ la función de distribución (ejercicio). Permite calcular $d_H$ explícitamente, p. ej. $d_H(\\mu_n,\\mathcal L)=\\frac1{4n}$.",
+    "pagina": "El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html",
+    "ancla": "ejercicios"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "elegir_una_cuerda_al_azar.densidad",
+    "nombre": "Densidad de una variable continua",
+    "capitulo": "Elegir una cuerda al azar",
+    "descripcion": "La curva cuya área entre a y b da la probabilidad de caer entre a y b.",
+    "pagina": "Elegir_una_Cuerda_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/cuando_ning%C3%BAn_valor_tiene_probabilidad"
+   },
+   "formas": [
+    "funcion de distribucion"
+   ],
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.lema_de_borel_cantelli",
+    "nombre": "Lema de Borel–Cantelli",
+    "capitulo": "El juego del caos: un algoritmo para generar el atractor de un IFS",
+    "descripcion": "Si $(A_n)$ son sucesos independientes con $\\sum_n\\mathbb P(A_n)=+\\infty$, entonces $\\mathbb P(\\limsup_n A_n)=1$: casi seguro ocurren infinitos $A_n$. Se prueba con $1-x\\leq e^{-x}$.",
+    "pagina": "El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "que_anade_la_medida.borel_cantelli",
+    "nombre": "Lema de Borel y Cantelli",
+    "capitulo": "Qué añade la teoría de la medida",
+    "descripcion": "Si las probabilidades de unos sucesos suman una cantidad finita, solo ocurren unos cuantos.",
+    "pagina": "Que_Anade_la_Medida/index.html",
+    "ancla": "con_probabilidad_uno"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "cada libro demuestra una mitad",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.ley_fuerte_k_independientes",
+    "nombre": "Ley fuerte de los grandes números para variables $k$-independientes",
+    "capitulo": "Convergencia del juego del caos a la medida invariante",
+    "descripcion": "Las variables $(X_n)$ son $k$-independientes si cada subsucesión $(X_{i+jk})_j$ es independiente. Si además son idénticamente distribuidas e integrables, $\\frac1n\\sum_{j\\leq n}X_j\\to\\mathbb E[X_1]$ casi seguro (se reduce a la ley fuerte de Kolmogorov).",
+    "pagina": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html",
+    "ancla": "una_demostraci%C3%B3n_con_la_ley_fuerte_de_los_grandes_n%C3%BAmeros"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "por_que_funciona_simular.ley_fuerte",
+    "nombre": "Ley fuerte de los grandes números",
+    "capitulo": "Por qué funciona simular",
+    "descripcion": "Con probabilidad 1, cada serie de medias acaba acercándose a la esperanza y se queda.",
+    "pagina": "Por_que_Funciona_Simular/index.html",
+    "ancla": "la_teor%C3%ADa/la_ley_fuerte"
+   },
+   "formas": [
+    "ley fuerte de los grandes numeros"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.medida_invariante",
+    "nombre": "Medida invariante de un IFS probabilístico",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "$\\nu\\in\\mathcal M(X)$ es invariante (autosimilar) si $\\nu(B)=\\sum_j p_j\\,\\nu(f_j^{-1}(B))$ para todo Boreliano, es decir, $\\nu=\\sum_j p_j(f_j)_*\\nu$: la versión para medidas de $K=\\bigcup_j f_j(K)$.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.estacionaria",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "El reparto que un paso de la cadena deja igual: de cada estado salen tantos como entran.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto_que_no_cambia"
+   },
+   "formas": [
+    "distribucion estacionaria"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.teorema_ergodico_de_birkhoff",
+    "nombre": "Teorema ergódico de Birkhoff",
+    "capitulo": "Convergencia del juego del caos a la medida invariante",
+    "descripcion": "Si $T$ preserva una medida de probabilidad $\\rho$ ($\\rho=T_*\\rho$) y es ergódica (los conjuntos $T$-invariantes tienen medida $0$ o $1$), las medias temporales $\\frac1n\\sum_{k < n}g(T^ky)$ convergen a $\\int g\\,d\\rho$ para casi todo $y$, para toda $g\\in L^1(\\rho)$.",
+    "pagina": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html",
+    "ancla": "una_demostraci%C3%B3n_con_teor%C3%ADa_erg%C3%B3dica_el_teorema_de_elton"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "por_que_funciona_simular.ley_fuerte",
+    "nombre": "Ley fuerte de los grandes números",
+    "capitulo": "Por qué funciona simular",
+    "descripcion": "Con probabilidad 1, cada serie de medias acaba acercándose a la esperanza y se queda.",
+    "pagina": "Por_que_Funciona_Simular/index.html",
+    "ancla": "la_teor%C3%ADa/la_ley_fuerte"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la generaliza",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
     "libro": "NetLogo",
     "id": "grafos_y_redes.camino_y_distancia",
     "nombre": "Camino y distancia en un grafo",
@@ -5446,6 +6765,129 @@
   },
   {
    "a": {
+    "libro": "NetLogo",
+    "id": "listas.camino_aleatorio",
+    "nombre": "Camino aleatorio",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Movimiento en el que en cada paso el agente gira a una dirección al azar y avanza una distancia fija; versión discreta del movimiento browniano, con la que se estudia cuánto se aleja una población de tortugas del origen.",
+    "pagina": "Listas/index.html",
+    "ancla": "obteniendo_informaci%C3%B3n_de_agentes"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_ruina_del_jugador.paseo_azar",
+    "nombre": "Paseo al azar",
+    "capitulo": "La ruina del jugador",
+    "descripcion": "Moverse un paso en una dirección elegida al azar cada vez, en una calle, una ciudad o el espacio.",
+    "pagina": "La_Ruina_del_Jugador/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_del_casino/se_vuelve_siempre_casa"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "en una calle o en cualquier dirección",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "extensiones.centralidad",
+    "nombre": "Centralidad de un nodo",
+    "capitulo": "Extendiendo el lenguaje: Profiler, Sonido, SIG, Arrays y Tablas,...",
+    "descripcion": "Medida de la importancia de un nodo en la red: intermediación (betweenness, proporción de caminos mínimos que pasan por él), cercanía (closeness, inverso de la distancia media al resto) y de autovector (tiempo que un caminante aleatorio pasa en él).",
+    "pagina": "Extensiones/index.html",
+    "ancla": "algunas_extensiones_desarrolladas_por_el_equipo_de_netlogo/new_netlogo_network_extension_nw"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.pagerank",
+    "nombre": "PageRank",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "La importancia de una página: su peso estacionario para quien navega al azar y, a veces, salta a cualquier parte.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_trampas_y_relojes"
+   },
+   "formas": [
+    "pagerank"
+   ],
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "proyectos.dinamica_evolutiva_en_grafos",
+    "nombre": "Dinámica evolutiva en grafos (proceso de Moran)",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Dos especies con distinta capacidad de reproducción (fitness) ocupan los nodos de un grafo; en cada paso se elige un individuo con probabilidad proporcional a su fitness y reemplaza a un vecino por su descendencia, hasta llegar a un estado absorbente (fijación). Generaliza el proceso de Moran, que es el caso del grafo completo.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "procesos_de_evoluci%C3%B3n_sobre_redes"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_ruina_del_jugador.ruina",
+    "nombre": "La ruina del jugador",
+    "capitulo": "La ruina del jugador",
+    "descripcion": "La probabilidad de llegar a N antes que a cero apostando de uno en uno, en un juego justo o desfavorable.",
+    "pagina": "La_Ruina_del_Jugador/index.html",
+    "ancla": "la_teor%C3%ADa/el_m%C3%A9todo_del_primer_paso"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un gen que se impone o desaparece",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.numeros_pseudoaleatorios",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "Números generados por una función determinista a partir de una semilla, que parecen aleatorios; fijar la semilla hace reproducibles los experimentos. En NetLogo, random da un entero en [0,n) y random-float un decimal; un entero entre a y b es a + random (b - a + 1).",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "centro_de_comandos/trabajando_con_n%C3%BAmeros_n%C3%BAmeros_aleatorios"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "fabricar_azar.pseudoaleatorios",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Fabricar azar",
+    "descripcion": "Números que salen de una cuenta exacta y que parecen elegidos al azar.",
+    "pagina": "Fabricar_Azar/index.html",
+    "ancla": "experimentar"
+   },
+   "formas": [
+    "numeros pseudoaleatorios"
+   ],
+   "nombres": [
+    "numeros pseudoaleatorios"
+   ],
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.numeros_pseudoaleatorios",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "Números generados por una función determinista a partir de una semilla, que parecen aleatorios; fijar la semilla hace reproducibles los experimentos. En NetLogo, random da un entero en [0,n) y random-float un decimal; un entero entre a y b es a + random (b - a + 1).",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "centro_de_comandos/trabajando_con_n%C3%BAmeros_n%C3%BAmeros_aleatorios"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "simular_en_julia.semilla",
+    "nombre": "Semilla del azar",
+    "capitulo": "Simular en Julia",
+    "descripcion": "El número en que empieza el generador: con la misma semilla, todo se repite igual.",
+    "pagina": "Simular_en_Julia/index.html",
+    "ancla": "la_semilla"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la semilla los fija",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
     "libro": "Introducción a la Inferencia Causal",
     "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
     "nombre": "Cadenas, bifurcaciones y colisionadores",
@@ -5470,6 +6912,54 @@
    "propuesta_de": "Claude (Opus 5.6)",
    "por_que": "cadena de tres nodos de un grafo y cadena de símbolos",
    "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "motivacion.correlacion_y_causalidad",
+    "nombre": "Correlación no implica causalidad",
+    "capitulo": "Motivación",
+    "descripcion": "Una dependencia estadística entre dos variables no basta para afirmar que una causa la otra: puede deberse a una causa común no considerada (una variable de confusión), como la temperatura en el ejemplo de los helados y los hurtos.",
+    "pagina": "Motivacion/index.html",
+    "ancla": "correlaci%C3%B3n_no_implica_causalidad"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "la_misma_media_distinto_riesgo.covarianza",
+    "nombre": "Covarianza",
+    "capitulo": "La misma media, distinto riesgo",
+    "descripcion": "Mide si dos variables se apartan de sus medias hacia el mismo lado.",
+    "pagina": "La_Misma_Media_Distinto_Riesgo/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_pasa_al_sumar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "ir juntas no es causar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.sesgo_de_seleccion",
+    "nombre": "Sesgo de selección",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Las dependencias espurias que aparecen al condicionar, explícita o implícitamente, por una variable que decide qué individuos entran en la muestra: si es un colisionador de dos variables independientes, en la muestra parecen relacionadas. El ejemplo clásico es la paradoja de Berkson.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "propiedades_de_los_modelos_basados_en_grafos/propiedad_de_markov"
+   },
+   "b": {
+    "libro": "Probabilidad con simulación",
+    "id": "preguntar_a_mil.sesgo_respuesta",
+    "nombre": "Sesgo de quien contesta",
+    "capitulo": "Preguntar a mil para saber de millones",
+    "descripcion": "Si contestar depende de lo que se opina, más respuestas dan más precisión en un número equivocado.",
+    "pagina": "Preguntar_a_Mil/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_quien_quiere_contesta"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "quién entra en la muestra",
+   "decision": "relacionado"
   }
  ]
 }

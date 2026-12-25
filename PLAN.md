@@ -1374,5 +1374,6 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       índices como en el teclado (`A^n`, `χ_A`).
 - [ ] Sin probar en aparatos de verdad lo de estos días (la espera de las fórmulas, el portal, el mapa de los puentes): un
       teléfono, Firefox y un Mac.
-- [~] (25-12-2026) *Probabilidad con simulación*, publicado y en la biblioteca (octavo códice de la lista). Falta: sus conceptos
-      comunes con los demás (proponerlos y que el autor los decida), y «En otros códices» en su mapa.
+- [x] (25-12-2026) *Probabilidad con simulación*, publicado y en la biblioteca (octavo códice de la lista), y sus conceptos comunes
+      con los demás: 61 parejas (13 mismo, 45 relacionado, 3 no), 27 de ellas de nombre distinto, propuestas por Claude y
+      aceptadas por el autor. Con ellas, 265: 59 mismo, 136 relacionado, 70 no.
