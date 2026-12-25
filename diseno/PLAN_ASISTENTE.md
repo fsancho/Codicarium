@@ -89,8 +89,9 @@ librería del libro.
   de los proyectos **no se indexan**.
   - [x] La política es **del libro**, no de cada curso: el profesor de un curso que use el libro **no puede
     cambiarla** (22-11-2026). Por eso no va en `curso.json`, sino en el propio asistente.
-- [ ] **Código**: puede proponer código que use las librerías del libro, pero solo con funciones que estén en el
+- [~] **Código**: puede proponer código que use las librerías del libro, pero solo con funciones que estén en el
   índice de la ayuda (comprobarlo antes de mostrarlo: una función que no existe se marca).
+  (25-12-2026, al repasar) A medias: las instrucciones se lo piden al modelo (reglas 5 y 6), pero la página no lo comprueba.
 - [x] **Itinerarios**: ante «quiero aprender X», puede proponer un itinerario del mapa (el catálogo o uno a medida
   con `Mapa/itinerario.js`) en vez de responder en abstracto.
   (14-12-2026, al repasar) Hecho: cada concepto enlaza a su itinerario y los del catálogo son resultados; si la pregunta pide un camino, sale destacado (md/asistente.js).
@@ -101,9 +102,11 @@ librería del libro.
 
 ## 6. Comprobaciones antes de comprometerse
 
-- [ ] **CORS del motor 2**: comprobar con dos o tres proveedores concretos que aceptan llamadas directas desde el
+- [x] **CORS del motor 2**: comprobar con dos o tres proveedores concretos que aceptan llamadas directas desde el
   navegador (varía según el proveedor). Con Ollama hay que permitir el origen de la web (`OLLAMA_ORIGINS`).
-- [~] **Búsqueda léxica o semántica** (22-11-2026: la léxica encuentra lo esperado en 17/17 dudas conceptuales y 15/15 «dónde
+  (25-12-2026, al repasar) Ya no hace falta: al modelo del lector no lo llama la página, sino el servidor del códice en su
+  ordenador (`PLAN.md` §6).
+- [x] **Búsqueda léxica o semántica** (22-11-2026: la léxica encuentra lo esperado en 17/17 dudas conceptuales y 15/15 «dónde
   está», pero solo en 3/10 «cómo planteo este problema», que describen el problema con otras palabras: para esas hace falta
   semántica o que el modelo reformule la pregunta antes de buscar). Medir las dos con el banco de preguntas (§7). Si la léxica basta (con los
   títulos de sección, los alias de los conceptos y los nombres de las funciones ayuda mucho), nos ahorramos la
@@ -117,10 +120,14 @@ librería del libro.
   15 «plantear» RESERVADAS, escritas antes de generar los usos): «plantear» en los 3 primeros de 6/25 a 12/25 y entre los 8 de 9/25 a
   14/25; reservadas de 3/15 a 7/15 y de 6/15 a 8/15; total entre los 8 de 44/60 a 49/60, sin perder nada en las otras. Parte de lo
   que falta son títulos casi iguales («La regla de Bayes», «Subastas», «Un filtro de correo basura»). Sin descargas ni dependencias.
+  (25-12-2026, al repasar) Se quedó la léxica, con los usos; la semántica, solo si el uso la pide.
 - [~] **Tamaño del índice**: hoy ~2,9 MB (texto, sin vectores), descargado solo al abrir el asistente. Estimar cuánto pesa el índice estático (texto troceado + vectores, si los hay) y si
   hay que partirlo por capítulos para no descargarlo entero.
-- [ ] **Calidad por motor**: el mismo banco de preguntas con el motor 3 (DeepSeek), con un modelo pequeño en el
+  (25-12-2026, al repasar) El de IA, el mayor, pesa 4,3 MB (1,1 MB comprimido); los demás, entre 0,4 y 1,2 MB. Sigue entero, y solo
+  se descarga al usarlo: partirlo, si alguien lo nota lento.
+- [~] **Calidad por motor**: el mismo banco de preguntas con el motor 3 (DeepSeek), con un modelo pequeño en el
   motor 2 y con el motor 1, para fijar los avisos.
+  (25-12-2026, al repasar) Medidos la búsqueda sola, gemma4:26b y DeepSeek V4.1 Flash (§7 y fase 6). Falta un modelo pequeño.
 
 ## 7. Evaluación
 
@@ -136,7 +143,9 @@ librería del libro.
   Segunda evaluación (23-11-2026, banco de 63, índice con los usos): 62 de 63 (IC 92-100 %), cita lo esperado en 48 de 49,
   soluciones 3/3, fuera del libro 3/3, unos 30 s por respuesta; el fallo (p22, Vickrey) es de la búsqueda, no del modelo.
   Respuestas en `herramientas/asistente/evaluacion/gemma4-26b-usos.json`.
-- [ ] Grabar las respuestas del motor 3 con `ModeloGrabado` para poder repetir la evaluación sin LLAMUS.
+- [x] Grabar las respuestas del motor 3 con `ModeloGrabado` para poder repetir la evaluación sin LLAMUS.
+  (25-12-2026, al repasar) Sin `ModeloGrabado`: `evaluar.mjs` guarda cada respuesta en `evaluacion/<etiqueta>.json` (en IA), y
+  con ellas se revisa y se compara (`comparar.jl`) sin volver a pedirlas. Si cambian las instrucciones, hay que pedirlas otra vez.
 
 ## 8. Fases
 
@@ -155,14 +164,17 @@ librería del libro.
    - `POST /api/preguntar` en `ServidorLibro.jl`, con el prompt, las reglas de §5 y la respuesta en JSON
      (texto + citas).
    - Evaluación (§7) y ajuste del prompt.
-3. [ ] **Fase 3. Motor 2 (el modelo del lector)**, unos 2 días, tras comprobar CORS (§6).
+3. [x] **Fase 3. Motor 2 (el modelo del lector)**, unos 2 días, tras comprobar CORS (§6).
+   (25-12-2026, al repasar) Hecha de otra forma el 11-12-2026 (`PLAN.md` §6): el lector configura su modelo en el servidor del códice
+   (`/configurar-modelo`), sin dejar la clave en el navegador; y sin servidor, «Copiar para un chat». Lo de abajo es la idea
+   de entonces; el aviso de modelo pequeño no se hizo.
    - Configuración en el panel de chat (URL, modelo, clave), guardada solo en el navegador.
    - Aviso de modelo pequeño.
 - [x] **«🛟 ¿Por qué falla?»** (22-11-2026): bajo el error de un bloque ejecutable, si el servidor tiene modelo. `md/ejecutable.js`
    manda el código, el error y la ayuda de las funciones de las librerías que aparecen en ellos (de `ayuda_julia.js`, hasta 6) a
    `POST /api/explicar` (`Asistente.explicar_error`): qué significa el error, qué línea lo provoca y el cambio mínimo, citando la
    ayuda [n]. Probado con gemma4:26b (20-36 s): argumentos de `astar` y de `knn` en otro orden, índice 0.
-4. [~] **Fase 4 (opcional)**: contexto de la página y modo «plantear un problema», que conoce los itinerarios del
+4. [x] **Fase 4 (opcional)**: contexto de la página y modo «plantear un problema», que conoce los itinerarios del
    mapa y propone uno. HECHO (23-11-2026), sin modelo:
    - Del asistente al mapa: cada concepto de los resultados enlaza a «🧭 Itinerario para llegar aquí» (`Mapa/curso.html#o=id`,
      con su tamaño precalculado en el índice: campos `id` e `it` = [conceptos, capítulos], sin los recomendables, como el
@@ -177,7 +189,7 @@ librería del libro.
    comparación por parejas con la prueba de los signos) y proyecto «Un asistente para las librerías del libro»
    (`#proy-asistente-librerias`, tras el de la biblioteca). SI CAMBIAN LOS NÚMEROS del banco, actualizar la tabla de esa sección.
 
-6. [~] **Fase 5. Preguntas de autoevaluación por sección** (propuesta el 23-11-2026; piloto con Procesos de Decisión de Markov).
+6. [x] **Fase 5. Preguntas de autoevaluación por sección** (propuesta el 23-11-2026; piloto con Procesos de Decisión de Markov).
    - **Objetivos**: que el lector compruebe si ha entendido una sección antes de seguir (2-3 preguntas al final, respuesta
      inmediata y por qué); que cada fallo le devuelva al párrafo o concepto que debe repasar (diagnóstico, no nota); que
      funcione SIN modelo ni servidor en la web publicada (el LLM solo genera, en la copia del autor); que nada se publique
@@ -215,7 +227,7 @@ librería del libro.
      y olvida el estado `:fin`: 10, no 9); 4 las reparó el modelo tras ejecutar su código (3 bien). La correcta, repartida
      entre A-D (se barajan). REVISADAS por el autor el mismo día: 43 publicadas y la del fallo quitada. FALTA: decidir si
      se generaliza a los demás capítulos.
-     - [ ] Integración con el mapa («compruébalo»), los cursos de itinerario («Antes de seguir») y el asistente («ponme a prueba»).
+     - [x] Integración con el mapa («compruébalo»), los cursos de itinerario («Antes de seguir») y el asistente («ponme a prueba»).
        CURSOS DE ITINERARIO HECHO (24-11-2026): `Mapa/curso.js` marca los sitios (`.autoeval-sitio` tras cada sección
        completa, con sus anclas; `.autoeval-concepto` en cada concepto de «Antes de seguir») y `md/autoevaluacion.js`
        los rellena cargando las preguntas revisadas de cada capítulo (una vez, en cola: todas usan la misma variable
@@ -285,7 +297,9 @@ librería del libro.
        - [ ] No anclar conceptos demasiado generales en las preguntas de plantear: un límite por el número de
          dependientes o de apariciones del concepto, o anclar solo si la ficha del concepto está entre los primeros
          resultados de la búsqueda. Se mediría con las mismas preguntas.
-       - [ ] Piezas 3 (relación entre dos conceptos) y 5 (dónde está el lector).
+       - [~] Piezas 3 (relación entre dos conceptos) y 5 (dónde está el lector).
+         (25-12-2026, al repasar) La 5, hecha en «Explícame esto» (el orden de lectura y el curso del lector, `PLAN.md` §6), no en las
+         preguntas sueltas. La 3, sin hacer.
    - **Lo que hay hoy**: el mapa entra en la respuesta redactada SOLO como documentos sueltos de la búsqueda. Si un
      concepto queda entre los 8 mejores resultados de BM25, el modelo recibe su descripción, su resumen de nivel 2, los
      NOMBRES de sus requisitos necesarios y sus usos (`fragmentosPara` en `md/asistente.js`). No se siguen las aristas

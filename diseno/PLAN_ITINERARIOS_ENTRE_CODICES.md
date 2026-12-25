@@ -136,7 +136,9 @@ conceptos comunes en el Scriptorium, donde aún no ha entrado.
 - **Cada códice tiene su notación.** El porqué de la parada puede avisarlo («aquí las cláusulas se escriben como
   conjuntos»). El sistema no lo detecta.
 - **Las paradas son desiguales** (de 6 a 41 minutos). Conviene mostrar el tiempo de cada una y partir las largas.
-- **Faltan enlaces «mismo»**, y entonces la comprobación avisa de más. Es también una forma de encontrarlos.
+- **Faltan enlaces «mismo»**, y entonces la comprobación avisa de más. Es también una forma de encontrarlos. (25-12-2026) Con
+  los de Teoría de la Computabilidad y más de Fractales, 46 «mismo» y 91 «relacionado». Al revés también pasa: un «mismo» nuevo puede
+  avisar de una repetición que es a propósito; se dice en la parada con `otra_vez`.
 - **Un códice ajeno puede cambiar o desaparecer.** Se ve al regenerar la web, no antes.
 
 ## 8. Decisiones

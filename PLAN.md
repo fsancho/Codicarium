@@ -299,8 +299,13 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
 - [x] (10-12-2026) Revisados los conceptos comunes: el autor decidió las 153 parejas (43 mismo, 57 relacionado, 53 no;
       cambió dos propuestas de Claude) y marcó 23 formas genéricas («modelo», «red», «frontera»…; la regla no vale
       cuando la forma es el nombre de los dos conceptos).
-- [ ] Parecidos de NOMBRE DISTINTO: la búsqueda solo empareja nombres o alias iguales; que un modelo (o incrustaciones)
+- [~] Parecidos de NOMBRE DISTINTO: la búsqueda solo empareja nombres o alias iguales; que un modelo (o incrustaciones)
       proponga también parejas que se llaman distinto («medida invariante» / «distribución estacionaria» sin alias común).
+      (25-12-2026) El registro ya las admite: `[[pareja]]` en la lista de `portal/motor/conceptos_comunes.jl` las pone A MANO, y
+      se conservan al volver a buscar mientras existan sus dos conceptos. Propuestas por Claude leyendo los mapas y aceptadas por
+      el autor: 31 (30 puentes y un «no»), con Teoría de la Computabilidad (que entra en el registro) y Fractales. Con otras 20 por
+      nombre, 204 parejas: 46 mismo, 91 relacionado, 67 no. Falta: que las proponga un modelo desde el Scriptorium, y mirar así
+      los demás códices entre sí.
 - [x] La página «Conceptos comunes» tarda unos 5 s en cargar (lee los mapas de todos los códices). (NetLogo, que el
       10-12 faltaba en «Mis códices» de este ordenador, ya está: comprobado el 11-12-2026.)
       (14-12-2026) Medido: leer los mapas cuesta 0,3 s; la primera llamada tardaba 1,9 s por la compilación. El
@@ -322,13 +327,19 @@ web estática y la propuesta de conceptos comunes; el portal sin cuentas en GitH
       2. MAPA DE LOS PUENTES (debajo de la tabla): los 96 conceptos que unen códices (los que explican varios y los
          relacionados entre códices) con los requisitos entre ellos; una casilla de la tabla lo reduce a esa pareja de
          códices; con «sus requisitos y lo que los necesita», 323 nodos (los nombres, al acercarse).
+         (25-12-2026, lo pidió el autor) Más compacto y con nombres: los grupos sueltos se encajan en los huecos, los conceptos
+         con más enlaces reservan sitio para su nombre (22 de los 26 mayores se leen de entrada) y al acercarse salen los demás,
+         siempre del mismo tamaño. La disposición es propia, sin azar: siempre sale igual y tarda menos (con 400 nodos, 2,5 s;
+         antes, casi 6). Hoy, 166 conceptos puente.
       Prepara el 3: un itinerario entre libros es el de siempre, calculado sobre el grafo unido.
 - [~] Itinerarios que crucen libros (el uso 3 del mapa común): p. ej. «Lógica para la IA», capítulos de Lógica
       Informática y luego de IA; «mismo» deja que un concepto de un libro cumpla el requisito de otro. Decidir con el
       autor el formato de un itinerario entre libros, dónde vive y cómo lo recorre el lector.
       Propuesta y decisiones (24-12-2026): `diseno/PLAN_ITINERARIOS_ENTRE_CODICES.md`. Hechas la fase 1, la pestaña
       Itinera de la biblioteca (`portal/motor/itinerarios.jl`, `portal/itinerarios/*.toml`), con «Lógica para la IA» y «Del
-      dato a la causa», y la 2, la barra que acompaña al lector en los códices (`md/itinera.js`). Queda usarlas.
+      dato a la causa», y la 2, la barra que acompaña al lector en los códices (`md/itinera.js`). Después, siete itinerarios
+      más (nueve), el mapa de cada uno y su sección en los tutoriales. Queda usarlos, que el autor revise los porqués de los
+      siete últimos y decidir quién los escribe.
 
 **Fase 5. Herramientas globales en «Mis códices»** (decidido el 10-12-2026)
 
@@ -1352,3 +1363,14 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
 - [x] (23-12-2026) Repaso de los conceptos «quizá» de los ocho códices (175 secciones cuyo texto había cambiado): 13 fichas de
       los tutoriales, el argumento diagonal de Computabilidad y un alias de IA corregidos; el resto seguía valiendo. Y la
       frase de «Los resultados guardados»: Python también guarda su resultado.
+- [x] (24-12-2026, lo encontró el autor) Una página podía quedarse con las fórmulas en TeX: MathJax son seis ficheros y bastaba
+      que fallara la descarga de uno. Ahora se vuelve a pedir, de otro servidor. Y (lo pidió el autor: se veía recolocarse) la
+      página no se enseña hasta que las fórmulas están dibujadas: una rueda y un fundido (`md/tema.js`).
+- [x] (24-12-2026) Un enlace a una sección cae en su título: la página vuelve a él mientras crece (fórmulas, imágenes), hasta
+      que el lector toca algo, y la cabecera ya no lo tapa.
+- [x] (25-12-2026, lo vio el autor) El portal enseñaba el LaTeX de los conceptos: ahora dibuja las fórmulas en la portada y en
+      Index rerum (`portal/motor/recursos/formulas.js`, que pide MathJax solo si hay alguna; sin él, en texto corriente). La ficha de
+      una idea, en la portada, lleva a su vecindario. Queda: los códices que no escriben sus conceptos en LaTeX enseñan los
+      índices como en el teclado (`A^n`, `χ_A`).
+- [ ] Sin probar en aparatos de verdad lo de estos días (la espera de las fórmulas, el portal, el mapa de los puentes): un
+      teléfono, Firefox y un Mac.

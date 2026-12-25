@@ -10,7 +10,9 @@ El material es un **libro online compartido** (temas, librerías de Julia, prác
 
 Consecuencias para el diseño:
 - [x] **Separar las dos capas** (hecho el 17-11-2026, ver `Cursos/README.md`): portada del libro + `Cursos/<id>/` por curso, registro `Cursos/cursos.json` y manifiesto `libro.json` (API estática, en git), libro vivo con etiqueta de git por curso académico. Antes: una portada del LIBRO (temario completo, recursos, mapa) y una página por CURSO (su itinerario sobre el mapa, su información práctica). Hoy la portada mezcla ambas, y la barra superior, algunos textos de los temas, el paquete de prácticas y el servidor llevan el nombre de IAIC (lista completa en `PROPUESTA_LIBRO.md`, «Razón de ser»).
-- [~] **Un curso = un fichero de datos**: hecho para itinerarios por TEMAS (`Cursos/<id>/curso.json`, que `md/cursos.js` convierte en el itinerario de la página del curso). Falta: itinerarios por CONCEPTOS (objetivos del mapa, qué se resume), que es la fase 2 de este documento.
+- [x] **Un curso = un fichero de datos**: hecho para itinerarios por TEMAS (`Cursos/<id>/curso.json`, que `md/cursos.js` convierte en el itinerario de la página del curso). Falta: itinerarios por CONCEPTOS (objetivos del mapa, qué se resume), que es la fase 2 de este documento.
+  (25-12-2026, al repasar) Hecho: un curso va por capítulos, con secciones excluidas (`PLAN.md` §4), y recomienda itinerarios del
+  catálogo, por conceptos (`itinerarios` en su `curso.json`).
 - [x] El **nombre del libro** no debe ser el de ninguna asignatura (propuesta: *IA sin cajas negras*).
   (14-12-2026, al repasar) El libro es *Inteligencia Artificial en Julia*, que no es el nombre de ninguna asignatura.
 
@@ -97,7 +99,11 @@ El resultado: una **página markdeep montada** con las piezas, con el mismo aspe
   (14-12-2026, al repasar) Hecho: Mapa/resumenes.json (herramientas/mapa/resumenes.jl).
 - [ ] Ejercicios (`Compl/Ejercicios`, 187) y proyectos (`Julia/Proyectos`, 32) etiquetados con conceptos: el curso
   generado podría incluir sus ejercicios, y el mapa mostrarlos en el panel de cada concepto.
+  (25-12-2026, al repasar) Sin hacer. Lo más cercano: las preguntas de autoevaluación, que sí llevan sus conceptos y salen en el mapa
+  y en el curso generado, y el itinerario de los proyectos integradores (§12).
 - [ ] Opcional: tiempo de estudio estimado por concepto o sección (para itinerarios con límite de horas).
+  (25-12-2026, al repasar) Solo en los itinerarios entre códices: minutos por parada, según las palabras de sus secciones. Los de dentro de
+  un códice no lo dicen.
 
 ## 6. Decisiones abiertas
 
@@ -115,7 +121,9 @@ El resultado: una **página markdeep montada** con las piezas, con el mismo aspe
 - [x] **Criterio de la frontera** (19-11-2026): COMPLETOS los objetivos y sus requisitos `necesario` directos; el resto
   de la cadena, en RESUMEN. El usuario lo cambia concepto a concepto en el panel de itinerario del mapa (marca
   «completo / resumen»). Está en `Mapa/itinerario.js` (lo usan el mapa y el curso).
-- [ ] **Qué incluye el "curso completo"**: solo teoría, o también ejercicios, proyectos y bloques ejecutables.
+- [x] **Qué incluye el "curso completo"**: solo teoría, o también ejercicios, proyectos y bloques ejecutables.
+  (25-12-2026, al repasar) Así ha quedado: la teoría y las preguntas de autoevaluación; los bloques de código se ven, pero no se
+  ejecutan (§4). Ejercicios y proyectos, si se etiquetan (§5).
 - [x] **Formato del resultado** (19-11-2026): página markdeep montada EN EL NAVEGADOR con el estilo del libro
   (`Mapa/curso.html#o=…`): se puede compartir con el enlace e imprimir como PDF.
 - [x] **Dónde vive** (19-11-2026): dentro de `Mapa/`: botón «📖 Ver como curso» del panel de itinerario. Una herramienta
@@ -151,18 +159,20 @@ Prohibido: introducir conceptos que no estén en la entrada, dar definiciones nu
 
 ## 9. Fases
 
-- [~] **F0. Enriquecer los datos** (§5). HECHO (19-11-2026): el texto de cada sección, `Mapa/secciones.json/.js`
+- [x] **F0. Enriquecer los datos** (§5). HECHO (19-11-2026): el texto de cada sección, `Mapa/secciones.json/.js`
   (`herramientas/mapa/secciones.py`, lo llama `actualizar_mapa.py`; 435 secciones, «cuerpo» propio de cada una +
   huella). FALTA: resúmenes de nivel 2 (decidido: más adelante; mientras, la descripción de una frase), ejercicios y
   proyectos etiquetados, dependencias entre bloques de código.
+  (25-12-2026, al repasar) Hechos los resúmenes y descartadas las dependencias (§5); los ejercicios etiquetados, como casilla en §5.
 - [x] **F1. Ensamblador sin LLM** (19-11-2026, `Mapa/curso.html` + `curso.js` + `itinerario.js`; ver §11): itinerario → página con las secciones originales, los resúmenes precalculados y
   enlaces a las páginas originales. Ya es un curso usable, y sirve para ver los problemas de montaje (§4) sin
   depender de ningún modelo.
-- [~] **F2. Pegamento generado** (capa 3) y evaluación de modelos (§7). EN CURSO (19-11-2026): `Mapa/plan_curso.js`
+- [x] **F2. Pegamento generado** (capa 3) y evaluación de modelos (§7). EN CURSO (19-11-2026): `Mapa/plan_curso.js`
   (plan del curso, compartido por la página y Node), `herramientas/mapa/plan_curso.mjs` (entrada del LLM),
   `herramientas/mapa/pegamento.jl` (genera y guarda, una versión por modelo) y `curso.js` lo intercala marcado como
   «texto generado» (`&m=modelo` elige versión). Evaluación en tres rondas cerrada: modelo gemma4:31b (ver «Qué modelo»).
   Siguiente: generar el pegamento de los itinerarios «oficiales» que se quieran publicar y revisarlo.
+  (25-12-2026, al repasar) Generado: en IA lo tienen los 41 itinerarios de su catálogo.
 - [x] **F3. Generalización** a otros cursos: ampliar el esquema del JSON del mapa (resúmenes, puentes, ejercicios)
   y documentar cómo se construye el mapa de un curso nuevo (el proceso usado aquí está en
   `herramientas/mapa/README.md`).
@@ -210,6 +220,8 @@ PROYECTOS (21-11-2026): los 20 proyectos INTEGRADORES de `Julia/Proyectos` tiene
 - [ ] **¿Itinerario también para los proyectos NO integradores?** (38 de los 58; apuntado el 24-11-2026, para decidir más
   adelante). A favor: el mismo «Antes de empezar» en todos. En contra: muchos son de un solo capítulo, y su itinerario sería
   casi el capítulo entero; quizá solo para los que cruzan dos o más capítulos.
+  (25-12-2026, al repasar) Sigue por decidir; es del códice de IA, no del sistema. Hoy su catálogo tiene 41 itinerarios, 30 de ellos
+  para proyectos.
 
 ## 13. Resúmenes de nivel 2 (20-11-2026)
 
