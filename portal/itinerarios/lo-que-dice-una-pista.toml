@@ -1,0 +1,80 @@
+# portal/itinerarios/lo-que-dice-una-pista.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Qué dice una pista"
+descripcion = "Un positivo, una coincidencia de huellas, la palabra «gratis» en un correo. Cuánto debe cambiar lo que creías, por qué casi todo el mundo se equivoca y cómo lo hace una máquina."
+para = "Quien lee análisis médicos, noticias o informes, y quiere saber cuánto pesa cada dato."
+trae = "Saber qué es una probabilidad. Lo demás se hace contando personas."
+orden = 11
+[en]
+titulo = "What a clue tells you"
+descripcion = "A positive test, a fingerprint match, the word “free” in an email. How much what you believed should change, why almost everyone gets it wrong and how a machine does it."
+para = "Anyone who reads medical results, news or reports, and wants to know how much each piece of data weighs."
+trae = "Knowing what a probability is. The rest is done by counting people."
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una prueba muy buena"
+porque = "Acierta casi siempre, da positivo y, aun así, lo más probable es que no tengas nada. Conviene apostar un número antes de leer la respuesta: mucha gente de medicina falló."
+conceptos = ["un_positivo_que_casi_nunca_lo_es.condicionada"]
+secciones = ["Un_Positivo_que_Casi_Nunca_lo_Es#el_problema", "Un_Positivo_que_Casi_Nunca_lo_Es#la_idea"]
+recordar = ["la_apuesta_de_mere.probabilidad"]
+en = {titulo = "A very good test", porque = "It is almost always right, it comes back positive and, even so, you most likely have nothing. Guess a number before reading the answer: many people in medicine got it wrong."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Dar la vuelta a la pregunta"
+porque = "Se sabe con qué frecuencia una persona enferma da positivo. Lo que se quiere saber es lo contrario. El teorema de Bayes es la manera correcta de darle la vuelta."
+conceptos = ["un_positivo_que_casi_nunca_lo_es.probabilidad_total", "un_positivo_que_casi_nunca_lo_es.bayes"]
+en = {titulo = "Turning the question around", porque = "We know how often an ill person tests positive. What we want to know is the opposite. Bayes’ theorem is the right way to turn it around."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "De cabeza"
+porque = "La misma cuenta, sin fracciones difíciles: cada pista multiplica lo que creías por un número. Se ve de un vistazo por qué un positivo no basta, y cuántos harían falta."
+conceptos = ["un_positivo_que_casi_nunca_lo_es.ventajas"]
+en = {titulo = "In your head", porque = "The same sum, without awkward fractions: each clue multiplies what you believed by a number. You see at a glance why one positive is not enough, and how many you would need."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Tres puertas"
+porque = "Te enseñan una puerta vacía y te dejan cambiar. Lo que importa no es solo lo que ves, sino por qué te lo han enseñado."
+conceptos = ["un_positivo_que_casi_nunca_lo_es.tres_puertas"]
+en = {titulo = "Three doors", porque = "They show you an empty door and let you switch. What matters is not only what you see, but why you have been shown it."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una entre un millón"
+porque = "Es el error del principio, en un juicio y con alguien en el banquillo. Unas líneas que conviene recordar al leer la próxima estadística contundente."
+conceptos = ["un_positivo_que_casi_nunca_lo_es.trampa_fiscal"]
+en = {titulo = "One in a million", porque = "The mistake from the beginning, in a courtroom and with someone in the dock. A few lines worth remembering when you read the next striking statistic."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Muchas pistas a la vez"
+porque = "Suena la alarma y llaman dos vecinos: ¿ha entrado alguien? Cuando las pistas dependen unas de otras, no vale multiplicar sin más. Un dibujo con flechas dice qué depende de qué."
+conceptos = ["probabilidad.red_bayesiana"]
+recordar = ["probabilidad.independencia_condicional"]
+en = {titulo = "Many clues at once", porque = "The alarm goes off and two neighbours call: has someone broken in? When clues depend on each other, you cannot simply multiply. A drawing with arrows says what depends on what."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Una explicación quita la otra"
+porque = "Si te dicen que hubo un terremoto, el robo se vuelve menos creíble, aunque una cosa no tenga que ver con la otra. Así razonamos sin darnos cuenta, y la red lo calcula."
+conceptos = ["probabilidad.explicacion_alternativa"]
+en = {titulo = "One explanation removes the other", porque = "If you are told there was an earthquake, the burglary becomes less believable, although one has nothing to do with the other. We reason like this without noticing, and the network works it out."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Una máquina que lee correos"
+porque = "Cada palabra es una pista, y el filtro las multiplica como si no tuvieran relación. Es falso, y funciona. Puedes escribirle tus propios mensajes."
+conceptos = ["probabilidad.naive_bayes", "probabilidad.bolsa_palabras"]
+recordar = ["probabilidad.aprendizaje_parametros"]
+en = {titulo = "A machine that reads emails", porque = "Each word is a clue, and the filter multiplies them as if they were unrelated. That is false, and it works. You can write your own messages to it."}
+
+[[parada]]
+codice = "Introducción a la Inferencia Causal"
+titulo = "Cuando los datos dicen lo contrario"
+porque = "Un tratamiento gana en los casos leves y en los graves, y pierde en el total. Aquí las pistas están bien contadas y aun así engañan: falta saber qué causa qué. De eso trata el itinerario «Del dato a la causa»."
+conceptos = ["motivacion.paradoja_de_simpson"]
+recordar = ["motivacion.correlacion_y_causalidad"]
+en = {titulo = "When the data say the opposite", porque = "One treatment wins in the mild cases and in the severe ones, and loses in the total. Here the clues are correctly counted and still mislead: we need to know what causes what. That is what the itinerary “From data to causes” is about."}

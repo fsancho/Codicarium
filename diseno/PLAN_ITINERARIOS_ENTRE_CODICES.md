@@ -150,9 +150,12 @@ conceptos comunes en el Scriptorium, donde aún no ha entrado.
   puede hacer», «Sudokus y reinas», «Cooperar o traicionar», «El mundo es un pañuelo» y «Reglas diminutas, mundos enormes». Entre todos
   pasan por los seis códices. Al escribirlos se vio que recordar la cadena entera de requisitos daba listas de decenas: ahora se dicen
   solo los directos.
+- [x] (25-12-2026) **Cinco que pasan por «Probabilidad con simulación»**: «Olvidar de dónde se viene», «Qué dice una pista», «¿Es mejor, o
+  ha tenido suerte?», «Desaparecer o quedarse con todo» y «Contestar tirando dados». Al verlos se arregló el orden: dentro de una parada,
+  las lecturas de un mismo capítulo salen en el orden del capítulo (antes, las secciones sueltas iban detrás de los conceptos).
 - [x] (24-12-2026) **La barra en los códices**: sí, y siempre a la vista.
 - [x] (25-12-2026) **Quién los escribe**: quien lleva la biblioteca; los autores pueden proponerlos, con un formulario en el
   repositorio de la biblioteca (`proponer-itinerario.yml`) que se enlaza al pie de Itinera.
 - [x] (24-12-2026) **El mapa de cada itinerario** (`portal/motor/mapa_ruta.jl`), en la lista y arriba a la derecha de su página: los códices, regiones
   de su color; las paradas, pueblos numerados (llenos, los hechos); el camino, una carretera que se dibuja al verla. Sale solo de las paradas.
-- [~] **Idiomas**: la lectura, en el idioma de sus códices; los textos del itinerario, también en inglés (hechos los nueve).
+- [~] **Idiomas**: la lectura, en el idioma de sus códices; los textos del itinerario, también en inglés (hechos los catorce).

@@ -17,6 +17,7 @@ en un códice, con lo que se lee allí y por qué. Está en itinerarios/<id>.tom
     porque    = "…"
     conceptos = ["lp.clausula", "lp.dpll"]     (del mapa de ese códice: se lee la sección donde se explica cada uno)
     secciones = ["Capitulo", "Capitulo#ancla"] (opcional: capítulos enteros, o secciones que no tienen concepto)
+                                               (las lecturas de un mismo capítulo salen en el orden del capítulo)
     recordar  = ["lp.equivalencia"]            (opcional: lo que se usa sin haberlo leído y basta con recordarlo)
     otra_vez  = ["csp.csp"]                    (opcional: lo ya leído en otro códice que aquí se lee otra vez, a propósito)
 
@@ -95,8 +96,8 @@ function comprobar_itinerario(conf, avisar, C, donde, libro, en_seccion, indice,
             return ss, findfirst(s -> sin_codigo(something(get(s, "ancla", nothing), "")) == sin_codigo(ancla), ss)
         end
         palabras(s) = length(split(string(get(s, "cuerpo", ""))))
-        function leer!(u, capitulo, titulo, w)
-            any(r -> r["u"] == u, lecturas) || push!(lecturas, Dict{String, Any}("u" => u, "capitulo" => capitulo, "titulo" => titulo, "palabras" => w))
+        function leer!(u, capitulo, titulo, w, sitio)
+            any(r -> r["u"] == u, lecturas) || push!(lecturas, Dict{String, Any}("u" => u, "capitulo" => capitulo, "titulo" => titulo, "palabras" => w, "sitio" => something(sitio, 0)))
         end
         for c in string.(get(p, "conceptos", Any[]))
             i = get(donde, (l, c), nothing)
@@ -105,7 +106,7 @@ function comprobar_itinerario(conf, avisar, C, donde, libro, en_seccion, indice,
             u = C[i]["u"]; isempty(u) && continue
             ss, k = de_la_pagina(u)
             !isempty(ss) && k === nothing && avisar("$aqui: la sección de $c no está en su capítulo (hay que poner al día el mapa de ese códice)")
-            leer!(u, sin_latex(C[i]["c"]), k === nothing ? sin_latex(C[i]["n"]) : sin_latex(ss[k]["titulo"]), k === nothing ? 0 : palabras(ss[k]))
+            leer!(u, sin_latex(C[i]["c"]), k === nothing ? sin_latex(C[i]["n"]) : sin_latex(ss[k]["titulo"]), k === nothing ? 0 : palabras(ss[k]), k)
         end
         web = string(indice["libros"][l + 1]["web"]); endswith(web, "/") || (web *= "/")
         for s in string.(get(p, "secciones", Any[]))
@@ -114,11 +115,15 @@ function comprobar_itinerario(conf, avisar, C, donde, libro, en_seccion, indice,
             ss, k = de_la_pagina(u)
             k === nothing && (avisar("$aqui: no existe la sección $s (se quita)"); continue)
             entero = isempty(ancla)
-            leer!(u, sin_latex(ss[1]["titulo"]), sin_latex(ss[k]["titulo"]), entero ? sum(palabras, ss) : palabras(ss[k]))
+            leer!(u, sin_latex(ss[1]["titulo"]), sin_latex(ss[k]["titulo"]), entero ? sum(palabras, ss) : palabras(ss[k]), k)
             lecturas[end]["entero"] = entero
             for (v, is) in en_seccion; (v == u || (entero && startswith(v, u * "#"))) && append!(objetivos, is); end
         end
         isempty(lecturas) && (avisar("$aqui: no queda nada que leer (se salta)"); continue)
+        # (las de un mismo capítulo, en su orden: «El problema» antes de lo que lo resuelve; los capítulos, en el de la parada)
+        pagina(r) = first(split(r["u"], "#"))
+        paginas = unique(pagina.(lecturas))
+        sort!(lecturas; by = r -> (findfirst(==(pagina(r)), paginas), r["sitio"]), alg = MergeSort)
         push!(paradas, Dict{String, Any}("conf" => p, "l" => l, "n" => n, "aqui" => aqui, "lecturas" => lecturas, "objetivos" => objetivos))
     end
     # lo que se aprende en cada parada: lo que se busca en ella y lo demás que se explica en sus secciones

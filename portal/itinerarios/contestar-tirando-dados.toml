@@ -1,0 +1,86 @@
+# portal/itinerarios/contestar-tirando-dados.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Contestar tirando dados"
+descripcion = "Hay preguntas con respuesta exacta que nadie puede calcular. Se tiran dados, se cuenta, y sale. De dónde se sacan los dados, por qué funciona y hasta dónde llega: del volumen de una bola a un programa que juega."
+para = "Quien programa y tiene delante una cuenta imposible."
+trae = "Haber programado un poco y saber qué es una integral."
+orden = 14
+[en]
+titulo = "Answering by rolling dice"
+descripcion = "There are questions with an exact answer that nobody can compute. You roll dice, you count, and out it comes. Where the dice come from, why it works and how far it goes: from the volume of a ball to a program that plays games."
+para = "Anyone who programs and is facing an impossible calculation."
+trae = "Having programmed a little and knowing what an integral is."
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Dados que no son dados"
+porque = "Un ordenador solo sabe hacer cuentas, y una cuenta siempre da lo mismo. Aun así, multiplicar y quedarse con el resto da números que parecen salidos de un bombo."
+conceptos = ["fabricar_azar.pseudoaleatorios"]
+secciones = ["Fabricar_Azar#el_problema", "Fabricar_Azar#la_idea"]
+recordar = ["elegir_una_cuerda_al_azar.uniforme"]
+en = {titulo = "Dice that are not dice", porque = "A computer can only do sums, and a sum always gives the same result. Even so, multiplying and keeping the remainder gives numbers that look drawn from a lottery drum."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Dados con la forma que se quiera"
+porque = "Un número entre cero y uno contiene cualquier otro azar. Dos maneras de sacarlo: leer una curva al revés, o lanzar puntos y tirar los que no valen."
+conceptos = ["fabricar_azar.transformada_inversa", "fabricar_azar.rechazo"]
+recordar = ["completar_el_album.geometrica"]
+en = {titulo = "Dice of whatever shape you like", porque = "A number between zero and one contains any other kind of chance. Two ways to get it out: reading a curve backwards, or throwing points and discarding the ones that are no good."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Por qué contar funciona"
+porque = "Todo este camino se apoya en que la proporción se acerca a la probabilidad. Aquí se demuestra, y el azar no compensa sus errores: los diluye."
+conceptos = ["por_que_funciona_simular.ley_debil", "por_que_funciona_simular.frecuencias"]
+recordar = ["la_misma_media_distinto_riesgo.ley_raiz", "la_misma_media_distinto_riesgo.chebyshev", "completar_el_album.indicadoras"]
+en = {titulo = "Why counting works", porque = "This whole route rests on proportions getting close to probabilities. Here it is proved, and chance does not make up for its errors: it dilutes them."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una integral es una media"
+porque = "¿Cuánto ocupa una bola en dimensión diez? Con una cuadrícula harían falta miles de años. Con puntos al azar, un momento, y el resultado trae su propio margen de error."
+conceptos = ["calcular_tirando_dados.montecarlo"]
+secciones = ["Calcular_Tirando_Dados#el_problema"]
+recordar = ["elegir_una_cuerda_al_azar.media_funcion", "la_campana_aparece_sola.tcl"]
+en = {titulo = "An integral is an average", porque = "How much room does a ball take up in dimension ten? With a grid it would take thousands of years. With random points, a moment, and the result brings its own margin of error."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Por qué fallan las cuadrículas"
+porque = "Cada dimensión nueva multiplica los puntos que hacen falta. Y la bola casi desaparece dentro de su cubo."
+conceptos = ["calcular_tirando_dados.maldicion_dimension", "calcular_tirando_dados.volumen_bola"]
+recordar = ["la_campana_aparece_sola.area_campana"]
+en = {titulo = "Why grids fail", porque = "Each new dimension multiplies the points you need. And the ball almost disappears inside its cube."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Lo mismo les pasa a los datos"
+porque = "Un cliente descrito con cien números es un punto en dimensión cien, y con tantas medidas todos pueden acabar casi igual de lejos. Por eso fallan muchos métodos que buscan «lo más parecido»."
+conceptos = ["reduccion.concentracion_distancias", "reduccion.maldicion_dimensionalidad"]
+otra_vez = ["reduccion.maldicion_dimensionalidad"]
+recordar = ["modelos_basicos.distancia_similitud"]
+en = {titulo = "The same happens to data", porque = "A customer described by a hundred numbers is a point in dimension one hundred, and with so many measurements everyone can end up almost equally far away. That is why many methods that look for “the most similar” fail."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Apuntar mejor"
+porque = "En lugar de tirar más, tirar donde importa, y descontarlo después con un peso. Bien hecho, el error baja sin gastar más puntos."
+conceptos = ["calcular_tirando_dados.importancia"]
+en = {titulo = "Aiming better", porque = "Instead of throwing more, throw where it matters, and allow for it afterwards with a weight. Done well, the error drops without spending more points."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Preguntar a una red tirando dados"
+porque = "¿Ha entrado alguien, si han llamado dos vecinos? Se inventan miles de noches y se cuentan. Primero se tiran las que no encajan, como antes; después se usan pesos, como antes. Las mismas dos ideas."
+conceptos = ["probabilidad.muestreo_directo", "probabilidad.muestreo_rechazo", "probabilidad.ponderacion_verosimilitud"]
+recordar = ["probabilidad.red_bayesiana", "probabilidad.factorizacion", "probabilidad.inferencia_probabilistica"]
+en = {titulo = "Questioning a network by rolling dice", porque = "Has someone broken in, if two neighbours have called? You make up thousands of nights and count them. First the ones that do not fit are discarded, as before; then weights are used, as before. The same two ideas."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Jugar bien sin saber jugar"
+porque = "Para saber si una jugada es buena, se termina la partida al azar muchas veces y se cuenta cuántas se ganan. Es un modo de plantar cara a juegos tan enormes como el Go."
+conceptos = ["juegos.mcts", "juegos.fases_mcts", "juegos.metodo_montecarlo"]
+otra_vez = ["juegos.metodo_montecarlo"]
+en = {titulo = "Playing well without knowing how to play", porque = "To know whether a move is good, finish the game at random many times and count how many you win. It is a way of standing up to games as huge as Go."}

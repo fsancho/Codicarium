@@ -1,0 +1,95 @@
+# portal/itinerarios/mejor-o-con-suerte.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "¿Es mejor, o ha tenido suerte?"
+descripcion = "Una encuesta, un programa que acierta más que otro, una máquina que paga mejor. Cuántas veces hay que probar para poder decirlo, y qué hacer si probar cuesta dinero."
+para = "Quien compara cosas con datos: en un laboratorio, en una empresa o en un trabajo de clase."
+trae = "Saber qué son una media y una desviación típica."
+orden = 12
+[en]
+titulo = "Is it better, or was it lucky?"
+descripcion = "A poll, a program that is right more often than another, a machine that pays better. How many times you have to try before you can say so, and what to do if trying costs money."
+para = "Anyone who compares things using data: in a laboratory, in a company or in coursework."
+trae = "Knowing what a mean and a standard deviation are."
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Cuatro veces más para la mitad de error"
+porque = "Repetir reduce el azar, pero despacio: con la raíz. Aquí está el porqué, que se parece mucho al teorema de Pitágoras, y lo que supone para fiarse de una simulación."
+conceptos = ["la_misma_media_distinto_riesgo.ley_raiz", "la_misma_media_distinto_riesgo.error_simulacion"]
+recordar = ["la_misma_media_distinto_riesgo.varianza_suma"]
+en = {titulo = "Four times more for half the error", porque = "Repeating reduces chance, but slowly: with the square root. Here is the reason, which looks a lot like Pythagoras’ theorem, and what it means for trusting a simulation."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "La misma forma, venga de donde venga"
+porque = "Las medias no solo se acercan: se reparten siempre en forma de campana. Por eso se puede decir cuánto es «demasiado lejos para ser casualidad»."
+conceptos = ["la_campana_aparece_sola.tcl"]
+recordar = ["la_campana_aparece_sola.suma_normales", "la_campana_aparece_sola.tipificar"]
+en = {titulo = "The same shape, wherever it comes from", porque = "Averages do not only get closer: they always spread out in the shape of a bell. That is why we can say how far is “too far to be a coincidence”."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Mil personas para saber de millones"
+porque = "De dónde sale el «más o menos tres puntos» de las encuestas, y por qué no importa que el país sea grande."
+conceptos = ["preguntar_a_mil.intervalo_confianza", "preguntar_a_mil.margen_encuesta"]
+secciones = ["Preguntar_a_Mil#el_problema"]
+en = {titulo = "A thousand people to learn about millions", porque = "Where the “plus or minus three points” of polls comes from, and why it does not matter that the country is large."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Lo que ningún margen arregla"
+porque = "Dos millones de respuestas y la predicción equivocada: pasó en 1936. Si no contesta cualquiera, tener más datos solo da más seguridad en el error."
+conceptos = ["preguntar_a_mil.sesgo_respuesta"]
+en = {titulo = "What no margin can fix", porque = "Two million answers and the wrong prediction: it happened in 1936. If not just anyone answers, more data only make you surer of the mistake."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un acierto también es azar"
+porque = "El mismo programa, con los mismos datos repartidos de otra manera, acierta más o menos. Comparar dos con una sola prueba es como buscar el dado cargado tirando cada uno una vez."
+conceptos = ["experimentos.resultado_aleatorio"]
+en = {titulo = "A good score is chance too", porque = "The same program, with the same data split another way, does better or worse. Comparing two with a single test is like looking for the loaded die by rolling each one once."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Un margen para lo que haga falta"
+porque = "El intervalo de las encuestas, retocado para que valga también con pocas pruebas. Y una idea que sirve cuando no hay fórmula: volver a sacar muestras de la propia muestra."
+conceptos = ["experimentos.bootstrap", "experimentos.intervalo_wilson"]
+en = {titulo = "A margin for whatever you need", porque = "The interval used in polls, adjusted so that it also works with few trials. And an idea for when there is no formula: drawing samples again from your own sample."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "¿Podría ser casualidad?"
+porque = "La pregunta se contesta con un número, el p-valor, que casi siempre se lee mal. Aquí se dice qué es y, sobre todo, qué no es."
+conceptos = ["experimentos.p_valor"]
+en = {titulo = "Could it be a coincidence?", porque = "The question is answered with a number, the p-value, which is nearly always misread. Here you find what it is and, above all, what it is not."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Si pruebas mucho, algo sale"
+porque = "Lo improbable deja de serlo cuando se intenta muchas veces. Es una cuenta de una línea, la del caballero de Méré, y explica muchos descubrimientos que luego no se repiten."
+conceptos = ["la_apuesta_de_mere.al_menos_una_vez"]
+recordar = ["la_apuesta_de_mere.reglas_probabilidad"]
+en = {titulo = "Try enough times and something turns up", porque = "The unlikely stops being so when you try many times. It is a one-line sum, the Chevalier de Méré’s, and it explains many discoveries that are never repeated."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Y cómo se corrige"
+porque = "Veinte comparaciones entre programas idénticos, y una saldrá «mejor» de media. Hay un arreglo sencillo, y conviene saberlo antes de creerse una tabla de resultados."
+conceptos = ["experimentos.comparaciones_multiples"]
+en = {titulo = "And how to correct for it", porque = "Twenty comparisons between identical programs, and on average one will come out “better”. There is a simple fix, worth knowing before you believe a table of results."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una garantía, desde la primera prueba"
+porque = "La campana vale cuando los datos son muchos. Hoeffding da un límite que vale siempre, con diez o con diez mil. Es la pieza que falta para la última parada."
+conceptos = ["preguntar_a_mil.hoeffding"]
+recordar = ["la_misma_media_distinto_riesgo.markov_desigualdad"]
+en = {titulo = "A guarantee, from the first trial", porque = "The bell holds when there are plenty of data. Hoeffding gives a bound that always holds, with ten or with ten thousand. It is the piece missing for the last stop."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Probar sin dejar de ganar"
+porque = "Varias máquinas, y cada prueba cuesta. ¿Se insiste en la que parece mejor o se da otra oportunidad a las demás? La respuesta es sumarle a cada una su margen: a la que menos se conoce, más."
+conceptos = ["juegos.tragaperras_multiples", "juegos.ucb1"]
+recordar = ["juegos.exploracion_explotacion"]
+en = {titulo = "Trying without giving up winning", porque = "Several machines, and every trial costs money. Do you stick with the one that looks best or give the others another chance? The answer is to add its margin to each: the less you know a machine, the more you add."}

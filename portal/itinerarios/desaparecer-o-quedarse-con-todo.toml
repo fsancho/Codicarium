@@ -1,0 +1,85 @@
+# portal/itinerarios/desaparecer-o-quedarse-con-todo.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Desaparecer o quedarse con todo"
+descripcion = "Quien juega, un gen nuevo, una opinión. Suben y bajan al azar entre dos paredes, y al final solo queda una cosa. Con qué probabilidad gana quien empieza con poco."
+para = "Quien siente curiosidad por la biología, los juegos o las opiniones, y quiere ver que por debajo hay las mismas cuentas."
+trae = "Saber qué es una probabilidad y qué es una media. Ayuda haber visto algo de NetLogo."
+orden = 13
+[en]
+titulo = "Vanish or take it all"
+descripcion = "Someone gambling, a new gene, an opinion. They go up and down at random between two walls, and in the end only one thing remains. How likely the one that starts small is to win."
+para = "Anyone curious about biology, games or opinions who wants to see that the same sums lie underneath."
+trae = "Knowing what a probability and a mean are. Having seen some NetLogo helps."
+
+[[parada]]
+codice = "NetLogo"
+titulo = "Mil tortugas sin rumbo"
+porque = "Cada una gira al azar y da un paso, una y otra vez. ¿Se alejan? Es el movimiento más sencillo que existe, y todo lo que sigue es una versión suya."
+conceptos = ["listas.camino_aleatorio"]
+recordar = ["familiarizandonos.movimiento_de_la_tortuga", "familiarizandonos.numeros_pseudoaleatorios"]
+en = {titulo = "A thousand aimless turtles", porque = "Each one turns at random and takes a step, again and again. Do they get far? It is the simplest movement there is, and everything that follows is a version of it."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "De golpe, o de euro en euro"
+porque = "El mismo paseo, en una recta y con dos paredes: el doble o nada. Para saber quién gana no hace falta seguir la partida, basta con mirar un paso."
+conceptos = ["la_ruina_del_jugador.primer_paso", "la_ruina_del_jugador.ruina"]
+secciones = ["La_Ruina_del_Jugador#el_problema"]
+recordar = ["un_positivo_que_casi_nunca_lo_es.probabilidad_total"]
+en = {titulo = "All at once, or one euro at a time", porque = "The same walk, on a line and with two walls: double or nothing. To know who wins you do not need to follow the game; looking one step ahead is enough."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una pared, y ninguna al otro lado"
+porque = "Contra alguien con dinero sin límite, se acaba perdiendo todo incluso en un juego justo. Y unas pocas reservas protegen mucho si se tiene ventaja."
+conceptos = ["la_ruina_del_jugador.ruina_segura"]
+en = {titulo = "One wall, and none on the other side", porque = "Against someone with unlimited money, you end up losing everything even in a fair game. And a few reserves protect you a lot if you have the edge."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una aseguradora, un gen y un partido"
+porque = "Tres historias que no se parecen en nada y que son la misma. La del gen sigue en la parada siguiente."
+secciones = ["La_Ruina_del_Jugador#m%C3%A1s_all%C3%A1_del_casino/aseguradoras_genes_y_tenis"]
+en = {titulo = "An insurer, a gene and a match", porque = "Three stories that look nothing alike and are the same one. The gene’s continues at the next stop."}
+
+[[parada]]
+codice = "NetLogo"
+titulo = "El gen, en una red"
+porque = "Un solo individuo rojo entre los azules, quizá con algo de ventaja. ¿Se impondrá o desaparecerá? Es un proyecto para simularlo, y además importa quién es vecino de quién."
+conceptos = ["proyectos.dinamica_evolutiva_en_grafos"]
+recordar = ["grafos_y_redes.vecinos_en_el_grafo"]
+en = {titulo = "The gene, on a network", porque = "A single red individual among the blue ones, perhaps with some advantage. Will it take over or vanish? It is a project for you to simulate, and it also matters who is whose neighbour."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "De media, te quedas igual"
+porque = "Un juego justo tiene nombre, martingala, y una propiedad: estés como estés, la media de lo que viene es lo que ya tienes. Parece poca cosa, y da la respuesta de la parada siguiente."
+conceptos = ["no_hay_sistema_que_gane.esperanza_condicionada", "no_hay_sistema_que_gane.martingala"]
+recordar = ["completar_el_album.esperanza"]
+en = {titulo = "On average, you stay the same", porque = "A fair game has a name, martingale, and a property: however you stand, the average of what comes next is what you already have. It does not look like much, and it gives the answer at the next stop."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Copiar a quien tienes al lado"
+porque = "Nadie convence a nadie: cada cual copia a un vecino. Y siempre se acaba en una sola opinión. Gana cada una con la probabilidad que dice la martingala: su parte al empezar."
+conceptos = ["complejos.votante", "complejos.consenso_votante"]
+recordar = ["complejos.abm"]
+en = {titulo = "Copying whoever is next to you", porque = "Nobody convinces anybody: each one copies a neighbour. And it always ends in a single opinion. Each one wins with the probability the martingale gives: its share at the start."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "La ruina, en dos líneas"
+porque = "Lo que antes costó una página sale ahora casi sin cuentas, porque retirarse a tiempo no cambia la media. Hay condiciones, y en un casino siempre se cumple alguna: por eso irse a tiempo tampoco sirve."
+conceptos = ["no_hay_sistema_que_gane.sistema_justo", "no_hay_sistema_que_gane.parada_opcional"]
+secciones = ["No_Hay_Sistema_que_Gane#m%C3%A1s_all%C3%A1_del_casino/la_ruina_en_dos_l%C3%ADneas"]
+recordar = ["un_positivo_que_casi_nunca_lo_es.independencia"]
+en = {titulo = "Ruin, in two lines", porque = "What took a page before now comes out with hardly any sums, because quitting while you are ahead does not change the average. There are conditions, and in a casino one of them always holds: that is why leaving in time does not work either."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "¿Se vuelve siempre a casa?"
+porque = "Volvemos a las tortugas, y sin paredes. Quien pasea al azar por una ciudad infinita vuelve siempre a su casa; quien vuela al azar por el espacio, quizá no. Es la parada más difícil."
+conceptos = ["la_ruina_del_jugador.polya", "la_ruina_del_jugador.paseo_azar"]
+otra_vez = ["la_ruina_del_jugador.paseo_azar"]
+recordar = ["completar_el_album.geometrica", "cumpleanos_repetidos.recuentos"]
+en = {titulo = "Do you always get back home?", porque = "Back to the turtles, now without walls. Whoever wanders at random through an infinite city always gets back home; whoever flies at random through space may not. This is the hardest stop."}

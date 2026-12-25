@@ -1377,3 +1377,5 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
 - [x] (25-12-2026) *Probabilidad con simulación*, publicado y en la biblioteca (octavo códice de la lista), y sus conceptos comunes
       con los demás: 61 parejas (13 mismo, 45 relacionado, 3 no), 27 de ellas de nombre distinto, propuestas por Claude y
       aceptadas por el autor. Con ellas, 265: 59 mismo, 136 relacionado, 70 no.
+- [x] (25-12-2026) Cinco itinerarios que pasan por Probabilidad (son ya catorce), en español y en inglés, y las lecturas de cada parada
+  en el orden de su capítulo (`diseno/PLAN_ITINERARIOS_ENTRE_CODICES.md`).

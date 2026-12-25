@@ -1,0 +1,83 @@
+# portal/itinerarios/olvidar-de-donde-se-viene.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Olvidar de dónde se viene"
+descripcion = "Lo que viene depende de dónde estás, y no de cómo llegaste. Con esa sola regla se ordena la web, se dibuja un fractal, se imita un texto y se descifra un mensaje secreto."
+para = "Quien quiera ver cuánto da de sí una idea que cabe en una frase."
+trae = "Saber qué es una probabilidad condicionada y multiplicar un vector por una matriz."
+orden = 10
+[en]
+titulo = "Forgetting where you came from"
+descripcion = "What comes next depends on where you are, not on how you got there. With that one rule you can rank the web, draw a fractal, imitate a text and crack a secret message."
+para = "Anyone who wants to see how far an idea that fits in one sentence can go."
+trae = "Knowing what a conditional probability is and how to multiply a vector by a matrix."
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "La página más importante"
+porque = "Seis páginas con enlaces, y alguien que navega pulsando al azar. Contar por dónde pasa más es una manera de medir la importancia, y para eso basta mirar el presente: eso es una cadena de Márkov."
+conceptos = ["olvidar_el_principio.cadena_markov", "olvidar_el_principio.estacionaria"]
+secciones = ["Olvidar_el_Principio#el_problema", "Olvidar_el_Principio#la_idea"]
+recordar = ["un_positivo_que_casi_nunca_lo_es.condicionada", "un_positivo_que_casi_nunca_lo_es.probabilidad_total"]
+en = {titulo = "The most important page", porque = "Six linked pages, and someone browsing by clicking at random. Counting where they pass most often is a way to measure importance, and for that you only need to look at the present: that is a Markov chain."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "El comienzo se olvida"
+porque = "Dos personas salen de páginas distintas. En cuanto coinciden, ya no hay forma de distinguirlas. Con esa imagen se demuestra que, a la larga, da igual dónde se empezó."
+conceptos = ["olvidar_el_principio.acoplamiento", "olvidar_el_principio.convergencia_cadenas"]
+en = {titulo = "The beginning is forgotten", porque = "Two people start from different pages. As soon as they meet, there is no way to tell them apart. That picture proves that, in the long run, it does not matter where you began."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Trampas, y cómo salió Google de ellas"
+porque = "Hay webs de las que no se sale, y en ellas el teorema falla. El arreglo es dejar que quien navega se aburra de vez en cuando y salte a cualquier parte."
+conceptos = ["olvidar_el_principio.pagerank"]
+en = {titulo = "Traps, and how Google got out of them", porque = "There are webs you cannot leave, and in them the theorem fails. The fix is to let the person browsing get bored now and then and jump anywhere."}
+
+[[parada]]
+codice = "Fractales y Procesos Iterados"
+titulo = "Una cadena que dibuja"
+porque = "En el juego del caos, un punto salta una y otra vez según lo que salga en un dado. También es una cadena de Márkov, y lo que dibuja es su distribución estacionaria. Es la parada más técnica: basta con quedarse con esa idea."
+conceptos = ["med.ley_del_juego_del_caos"]
+recordar = ["med.juego_del_caos"]
+en = {titulo = "A chain that draws", porque = "In the chaos game, a point jumps again and again according to the roll of a die. It is a Markov chain too, and what it draws is its stationary distribution. This is the most technical stop: it is enough to take that idea with you."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Una cadena que escribe"
+porque = "Si el estado son las dos últimas palabras, la cadena escribe. Aprende contando en un texto qué palabra sigue a cuál, y es el antepasado más sencillo de los modelos de lenguaje."
+conceptos = ["agentes_llm.modelo_markov_lenguaje"]
+recordar = ["generativas.modelo_lenguaje"]
+en = {titulo = "A chain that writes", porque = "If the state is the last two words, the chain writes. It learns by counting, in a text, which word follows which, and it is the simplest ancestor of language models."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Más o menos atrevida"
+porque = "La misma cadena puede repetirse siempre o decir disparates. Lo decide un número, la temperatura, que volverá a salir en la última parada."
+conceptos = ["agentes_llm.temperatura"]
+recordar = ["generativas.generacion_autorregresiva"]
+en = {titulo = "More or less daring", porque = "The same chain can always repeat itself or talk nonsense. One number decides, the temperature, and it will come back at the last stop."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una cadena hecha a medida"
+porque = "Hasta aquí la cadena venía dada. Ahora se construye una para que pase más tiempo donde interesa: en las claves que dan un texto con sentido. Así se descifró de verdad un mensaje de una prisión."
+conceptos = ["descifrar_un_mensaje_al_azar.constante_desconocida", "descifrar_un_mensaje_al_azar.equilibrio_detallado", "descifrar_un_mensaje_al_azar.metropolis"]
+secciones = ["Descifrar_un_Mensaje_al_Azar#el_problema"]
+recordar = ["un_positivo_que_casi_nunca_lo_es.bayes"]
+en = {titulo = "A chain made to measure", porque = "So far the chain was given. Now one is built so that it spends more time where it matters: on the keys that give a text that makes sense. This is how a message from a prison was really deciphered."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Cuando no olvida a tiempo"
+porque = "El teorema dice que se llega, pero no cuándo. Un paseo puede quedarse en una colina sin saber que hay otra, y desde dentro no se nota."
+conceptos = ["descifrar_un_mensaje_al_azar.paseo_atascado"]
+en = {titulo = "When it does not forget in time", porque = "The theorem says you get there, but not when. A walk can stay on one hill without knowing there is another, and from the inside you cannot tell."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Enfriar para encontrar"
+porque = "La salida: empezar con la temperatura alta, para moverse por todas partes, y bajarla poco a poco. El paseo que descifraba mensajes sirve ahora para buscar la mejor solución de un problema."
+conceptos = ["optimizacion.templado_simulado", "optimizacion.probabilidad_aceptacion"]
+recordar = ["optimizacion.optimos_locales", "optimizacion.funcion_energia"]
+en = {titulo = "Cooling down to find", porque = "The way out: start at a high temperature, to move around everywhere, and lower it little by little. The walk that deciphered messages now serves to look for the best solution to a problem."}
