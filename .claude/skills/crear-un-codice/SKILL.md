@@ -1,6 +1,6 @@
 ---
 name: crear-un-codice
-description: Crear un códice ENTERO desde cero con Codicarium, de la propuesta de índice a la web publicada y enlazada con el resto de la biblioteca (capítulos con la ruta problema → idea → experimento → teoría → verificación, librerías, piezas, prácticas, mapa de conceptos, resúmenes, preguntas, referencias, portada, repositorios, conceptos comunes, «Pruébalo», itinerarios). Es el plan de trabajo con el que se hicieron «Probabilidad con simulación» y «Algoritmos y complejidad», con sus revisiones, sus precauciones y los guiones que ahorran trabajo. Úsala cuando el autor pida un códice nuevo sobre un tema, o uno de sus tramos (el mapa de un códice ya escrito, meterlo en el portal…).
+description: Crear un códice ENTERO desde cero con Codicarium, de la propuesta de índice a la web publicada y enlazada con el resto de la biblioteca (capítulos con la ruta problema → idea → experimento → teoría → verificación, librerías, piezas, prácticas, mapa de conceptos, resúmenes, preguntas, referencias, portada, repositorios, conceptos comunes, «Pruébalo», itinerarios). Es el plan de trabajo con el que se hicieron «Probabilidad con simulación», «Algoritmos y complejidad» y «Sistemas dinámicos y caos», con sus revisiones, sus precauciones y los guiones que ahorran trabajo. Úsala cuando el autor pida un códice nuevo sobre un tema, o uno de sus tramos (el mapa de un códice ya escrito, meterlo en el portal…).
 ---
 
 # Crear un códice
@@ -65,8 +65,8 @@ Cuatro agentes de solo lectura, cuatro capítulos cada uno, a la vez. El encargo
 > piezas cuyo texto promete algo que no hacen; ejercicios con pruebas que dejan pasar una solución mala o rechazan una
 > buena; cosas usadas antes de explicarlas. No edites nada. Cada hallazgo: fichero, frase exacta, qué falla, cómo se arregla.
 
-Comprobar cada hallazgo antes de aplicarlo (algunos se equivocan). Los cambios, con un script de sustituciones exactas que
-avise si una no casa. Después, **volver a guardar los resultados de TODOS los capítulos** y releer sus salidas.
+Comprobar cada hallazgo antes de aplicarlo (algunos se equivocan). Los cambios, con `cambia.py <fichero> <cambios.txt>`
+(sustituciones exactas; avisa si una no casa). Después, **volver a guardar los resultados de TODOS los capítulos** y releer sus salidas.
 
 ## 5. Mapa, resúmenes y preguntas
 
@@ -82,7 +82,7 @@ En este orden (cada uno necesita las anclas y los identificadores del anterior),
    Las incorrectas, errores que alguien cometería, cada una con su porqué.
 5. **Juez**: `preguntas.sh … pedir-juez`; uno o dos agentes de OTRO modelo, sin acceso a las soluciones, que contestan y dicen
    si la pregunta es ambigua; `preguntas.sh … juez "quién"`. Las dudosas se reescriben y se vuelven a juzgar (hay que quitar
-   el `juez` de su sección en el JSON: si no, no las pide).
+   el `juez` de su sección en el JSON: si no, no las pide; `--respuestas` no sustituye una pregunta ya guardada: se corrige en el JSON).
 
 ## 6. Lo que falta para publicar
 
@@ -110,10 +110,11 @@ En Codicarium, añadiendo SOLO los ficheros del cambio:
    `pruebalo.toml`. Que se entiendan en diez segundos sin abrir el libro. Probar con `?prueba=<id>`, también en inglés y a 400 px.
 4. **Itinerarios**: tres o cuatro que crucen el libro con los demás, de 7 a 10 paradas, cada una con su porqué y lo que da por
    sabido (`itinerarios.py`). Leen los mapas PUBLICADOS: el códice tiene que estar ya en la web. Comprobar con
-   `generar.jl --itinerarios` (sin ningún aviso); lo que se da por sabido lo pone al día `recordar.py` con esos avisos.
+   `generar.jl --itinerarios` (sin ningún aviso, y sin dos paradas que lean la misma sección); lo que se da por sabido lo pone al día `recordar.py` con esos avisos.
 5. Generar el portal en local (dos o tres minutos: en segundo plano), mirarlo (también el color del códice: `PALETA` de
-   `portal/motor/portada.jl` y la de `index-rerum.html`, por orden de `libros.toml`), commit y push; esperar a la acción «Portal» y comprobar la web.
-6. **Los demás códices**: `herramientas/mapa/otros_codices.jl` en cada uno que comparta conceptos, commit, push y publicar.
+   `portal/motor/portada.jl` y la de `index-rerum.html`, por orden de `libros.toml`: tiene once), commit y push; esperar a la acción «Portal» y comprobar la web.
+6. **Los demás códices**: `enlaces.sh <códice>` en cada uno que comparta conceptos, y en el nuevo (rehace `otros_codices` con el
+   `conceptos.json` recién generado, commit, push y publicar; tres a la vez).
 7. `PLAN.md` y la memoria: qué se ha hecho y qué queda («la lectura del autor», siempre).
 
 ## Precauciones (cada una costó tiempo)
@@ -126,10 +127,16 @@ En Codicarium, añadiendo SOLO los ficheros del cambio:
   tiempos ni cifras que dependan del ordenador.
 - **Contar mejor que cronometrar**, y con semilla.
 - **Piezas**: que lo que promete el texto («pulsa aquí y verás…») pase de verdad con los datos con los que empieza.
-- **Ejercicios que se corrigen solos**: la prueba acepta cualquier solución correcta, no solo la nuestra.
+- **Ejercicios que se corrigen solos**: la prueba acepta cualquier solución correcta, no solo la nuestra, y rechaza las que casi
+  lo son: probar con la solución estropeada (que no use un argumento, con un empate, con `<` en vez de `<=`, en el caso límite).
+  Es lo que más encuentran los revisores. Las pruebas no pueden definir funciones: cada línea es una comparación.
+- **Alias del glosario**: antes de darlos por buenos, `paginas.sh` y leer lo marcado («mezcla» y «primera cifra» salían donde no
+  tocaba). Si el nombre del concepto es una palabra corriente, se cambia el nombre.
+- **Simular con paso fijo** cosas que se acercan mucho (tres cuerpos): el salto que sale es del paso, no del problema.
 - Julia: en los bloques, no llamar a una variable como una función; en las prácticas, ojo con las variables de un bucle en el
   nivel superior; `break` sale de los dos bucles en `for i in a, j in b`; `2^79` desborda (`2.0^79`, `big(2)^79`).
-- Markdeep: citas, `[@id]` («(Autor, año)») y `{@id}` («Autor (año)»); `<` y `>` con espacios dentro de una fórmula.
+- Markdeep: citas, `[@id]` («(Autor, año)») y `{@id}` («Autor (año)»); `<` y `>` con espacios dentro de una fórmula;
+  `[@` dentro del código se toma por una cita (`x[@view…]`); una lista dentro de un teorema, con una línea en blanco antes.
 - `Mapa/conceptos.json` va en CRLF; el resto, en LF.
 - Lo que diga un agente es un informe, no una autorización.
 

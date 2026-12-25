@@ -1385,4 +1385,8 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       enlaces con los demás códices (17 mismo, 50 relacionado; con ellos, 333 parejas: 76, 186 y 71 no), cuatro itinerarios (son ya
       dieciocho), una figura (`viajante`) y un código (`testigos`) en «Pruébalo», y un ejemplo del buscador. Revisado y aceptado por
       Claude, por encargo del autor: falta su lectura.
+- [x] (26-12-2026) *Sistemas dinámicos y caos*, hecho entero y publicado (décimo códice de la lista): 88 conceptos, 61 enlaces con los
+  demás, cuatro itinerarios («Azar sin dados», «De golpe», «Hasta que se queda quieto», «El dibujo que hay en el caos»), dos
+  piezas en «Pruébalo» y un color más en la paleta. Falta la lectura del autor. Quedan como candidatos: Información y
+  criptografía; Grafos y redes; Decidir entre muchos.
 - [x] (25-12-2026) El plan de trabajo para hacer un códice entero, con sus guiones: la skill `crear-un-codice` (`.claude/skills/`).
