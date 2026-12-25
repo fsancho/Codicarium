@@ -311,3 +311,68 @@ for (let i = 0; i < 128; i++) {
   }
   paint(row)
 }'''
+
+[[pieza]]
+id = "positivo"
+tipo = "figura"
+activa = true
+figura = "positivo"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "Una prueba médica que falla poco, y mil personas. Si la enfermedad es rara, casi todas las que dan positivo están sanas."
+codice = "Probabilidad con simulación"
+concepto = "un_positivo_que_casi_nunca_lo_es.bayes"
+enlace = "Cómo se calcula, en <i>Probabilidad con simulación</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "A medical test that is seldom wrong, and a thousand people. If the illness is rare, almost everyone who tests positive is healthy."
+enlace = "How to work it out, in <i>Probabilidad con simulación</i> (in Spanish)"
+
+[[pieza]]
+id = "casino"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Llegas al casino con 50 € y juegas al rojo hasta tener 100 o quedarte sin nada. Cada casilla es una noche, y se pinta si lo consigues. ¿Qué conviene más, ir de euro en euro o apostarlo todo de golpe?"
+codice = "Probabilidad con simulación"
+concepto = "la_ruina_del_jugador.ruina"
+enlace = "Por qué ocurre, en <i>Probabilidad con simulación</i>"
+grupo_botones = "Apuesta"
+botones = [{texto = "1 €", busca = 'apuesta = \d+', pon = "apuesta = 1"}, {texto = "5 €", busca = 'apuesta = \d+', pon = "apuesta = 5"}, {texto = "10 €", busca = 'apuesta = \d+', pon = "apuesta = 10"}, {texto = "50 €", busca = 'apuesta = \d+', pon = "apuesta = 50"}]
+fuente = '''
+const apuesta = 1      // euros cada vez
+
+function noche() {
+  let dinero = 50
+  while (dinero > 0 && dinero < 100) {
+    const gana = Math.random() < 18/37
+    dinero += gana ? apuesta : -apuesta
+  }
+  return dinero >= 100
+}
+
+for (let i = 0; i < 30; i++)
+  pinta(Array.from({length: 48}, noche))'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "You walk into the casino with €50 and bet on red until you have 100 or nothing left. Each square is one night, and it is painted if you make it. Which is better, going one euro at a time or betting it all at once?"
+enlace = "Why it happens, in <i>Probabilidad con simulación</i> (in Spanish)"
+grupo_botones = "Bet"
+botones = [{texto = "1 €", busca = 'bet = \d+', pon = "bet = 1"}, {texto = "5 €", busca = 'bet = \d+', pon = "bet = 5"}, {texto = "10 €", busca = 'bet = \d+', pon = "bet = 10"}, {texto = "50 €", busca = 'bet = \d+', pon = "bet = 50"}]
+fuente = '''
+const bet = 1      // euros each time
+
+function night() {
+  let money = 50
+  while (money > 0 && money < 100) {
+    const wins = Math.random() < 18/37
+    money += wins ? bet : -bet
+  }
+  return money >= 100
+}
+
+for (let i = 0; i < 30; i++)
+  paint(Array.from({length: 48}, night))'''

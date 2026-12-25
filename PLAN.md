@@ -1379,3 +1379,5 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       aceptadas por el autor. Con ellas, 265: 59 mismo, 136 relacionado, 70 no.
 - [x] (25-12-2026) Cinco itinerarios que pasan por Probabilidad (son ya catorce), en español y en inglés, y las lecturas de cada parada
   en el orden de su capítulo (`diseno/PLAN_ITINERARIOS_ENTRE_CODICES.md`).
+- [x] (25-12-2026) Probabilidad, en «Pruébalo» de la portada: una figura (`positivo`: mil personas y una prueba médica) y un código (`casino`:
+  de euro en euro o de golpe), y un ejemplo del buscador. Son ya once piezas, y todos los códices de contenido tienen alguna.

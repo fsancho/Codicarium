@@ -22,6 +22,11 @@ en = "Simpson’s paradox"
 codice = "Introducción a la Inferencia Causal"
 concepto = "motivacion.paradoja_de_simpson"
 [[ejemplo]]
+texto = "¿Y si la prueba da positivo?"
+en = "What if the test is positive?"
+codice = "Probabilidad con simulación"
+concepto = "un_positivo_que_casi_nunca_lo_es.bayes"
+[[ejemplo]]
 texto = "Bandadas de pájaros"
 en = "Flocks of birds"
 codice = "Inteligencia Artificial en Julia"
