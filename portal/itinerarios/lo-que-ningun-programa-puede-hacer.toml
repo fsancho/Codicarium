@@ -93,5 +93,6 @@ codice = "Teoría de la Computabilidad"
 titulo = "Verdades sin demostración"
 porque = "El final de la historia: el teorema de Gödel, contado con programas. Si toda verdad se pudiera demostrar, sabríamos resolver el problema de la parada."
 conceptos = ["reducciones.teorema_incompletitud"]
+otra_vez = ["reducciones.teorema_incompletitud"]
 recordar = ["conjuntos_re.k_re_no_recursivo"]
 en = {titulo = "Truths without a proof", porque = "The end of the story: Gödel’s theorem, told with programs. If every truth could be proved, we would know how to solve the halting problem."}

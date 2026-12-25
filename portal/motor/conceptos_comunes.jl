@@ -7,7 +7,8 @@ mapa de conceptos entre libros (PLAN.md §3 y §9). Es el MOTOR de la página «
     julia --project=Julia/Servidor portal/motor/conceptos_comunes.jl [--biblioteca=<carpeta>] lista.toml  (añade y busca)
 
 (en lista.toml, `[[libro]]` con `carpeta = "…"` o `ficha = "https://…/libro.json"`, como en libros.toml; sin
---biblioteca, la de este repositorio, portal/).
+--biblioteca, la de este repositorio, portal/). Para enlazar conceptos que NO se llaman igual, `[[pareja]]` en la misma
+lista, con `a` y `b` (`["<título del códice>", "<id del concepto>"]`), `decision` y `por_que`.
 
 Cómo funciona. Cada biblioteca tiene su registro, <carpeta>/conceptos_comunes.json (en su repositorio, PÚBLICO: solo
 nombres, descripciones y anclas de los conceptos, que ya están en la web de cada libro); `usar!(carpeta)` elige la
@@ -20,7 +21,8 @@ biblioteca con la que se trabaja. El registro guarda:
       - `propuesta` (con `propuesta_de` y `por_que`): lo que propone Claude, un modelo de lenguaje o una regla;
       - `decision`: lo que decide el autor. «mismo» (el mismo concepto en los dos libros), «relacionado» (conceptos
         distintos que conviene enlazar) o «no» (coincidencia falsa).
-    La revisión se conserva al volver a buscar. Una pareja revisada que ya no sale (cambió un nombre) se guarda, con
+    Una pareja puesta A MANO (`a_mano`: sus nombres no coinciden) se conserva al volver a buscar mientras existan sus dos
+    conceptos, y sus datos se ponen al día. La revisión se conserva al volver a buscar. Una pareja revisada que ya no sale (cambió un nombre) se guarda, con
     `ya_no`, para que el autor la vea y la quite;
   · `genericos`: las formas (alias normalizados) que el autor ha marcado como GENÉRICAS («modelo», «red»…). Una pareja
     sin decidir que solo coincide por formas genéricas recibe la propuesta «no» por regla, salvo si la forma es el
@@ -116,6 +118,37 @@ function ficha_concepto(titulo, mapa, c)
                   "pagina" => get(u, "pagina", ""), "ancla" => get(d, "ancla", ""))
 end
 
+"La ficha del concepto `id` del códice `titulo` en `fuentes` (`nothing`, si no está)."
+function ficha_de(fuentes, titulo, id)
+    haskey(fuentes, titulo) || return nothing
+    mapa = fuentes[titulo][2]
+    i = findfirst(c -> c["id"] == id, get(mapa, "conceptos", Any[]))
+    return i === nothing ? nothing : ficha_concepto(titulo, mapa, mapa["conceptos"][i])
+end
+
+"""
+    emparejar!(r, fuentes, a, b; decision, por_que = "") -> Bool
+
+Pone A MANO la pareja de los conceptos `a` y `b` (cada uno, `(título del códice, id)`), que no hace falta que se llamen
+igual. Si la pareja ya estaba, solo se le pone la decisión. Devuelve si es nueva.
+"""
+function emparejar!(r, fuentes, a, b; decision, por_que = "")
+    decision in DECISIONES || error("decisión desconocida: $decision")
+    titulos = [l["titulo"] for l in r["libros"]]
+    a[1] == b[1] && error("los dos conceptos son del mismo códice: $(a[1])")
+    for (t, id) in (a, b)
+        t in titulos || error("«$t» no está en el mapa común")
+        ficha_de(fuentes, t, id) === nothing && error("«$t» no tiene el concepto $id")
+    end
+    findfirst(==(a[1]), titulos) > findfirst(==(b[1]), titulos) && ((a, b) = (b, a))
+    p = objeto("a" => ficha_de(fuentes, a...), "b" => ficha_de(fuentes, b...), "formas" => String[], "a_mano" => true)
+    i = findfirst(q -> clave(q) == clave(p), r["coincidencias"])
+    i === nothing ? push!(r["coincidencias"], p) : (p = r["coincidencias"][i])
+    isempty(por_que) || (p["por_que"] = por_que)
+    p["decision"] = decision
+    return i === nothing
+end
+
 """
     buscar!(r, fuentes) -> (nuevas, ya_no)
 
@@ -158,7 +191,7 @@ function buscar!(r, fuentes)
         if viejo === nothing
             nuevas += 1
         else
-            for campo in ("propuesta", "propuesta_de", "por_que", "propuesta_previa", "decision")
+            for campo in ("propuesta", "propuesta_de", "por_que", "propuesta_previa", "decision", "a_mano")
                 haskey(viejo, campo) && (p[campo] = viejo[campo])
             end
         end
@@ -169,7 +202,16 @@ function buscar!(r, fuentes)
         haskey(parejas, k) && continue
         (haskey(p, "decision") || haskey(p, "propuesta")) || continue
         p["a"]["libro"] in titulos && p["b"]["libro"] in titulos || continue
-        if p["a"]["libro"] in buscados && p["b"]["libro"] in buscados
+        if get(p, "a_mano", false)          # (sus nombres no coinciden: vale mientras existan los dos conceptos)
+            fichas = [ficha_de(fuentes, p[x]["libro"], p[x]["id"]) for x in ("a", "b")]
+            for (x, ficha) in zip(("a", "b"), fichas)
+                ficha === nothing || (p[x] = ficha)
+            end
+            delete!(p, "ya_no")
+            if any(((x, ficha),) -> ficha === nothing && p[x]["libro"] in buscados, zip(("a", "b"), fichas))
+                p["ya_no"] = true; ya_no += 1
+            end
+        elseif p["a"]["libro"] in buscados && p["b"]["libro"] in buscados
             p["ya_no"] = true; ya_no += 1
         end
         parejas[k] = p
@@ -400,8 +442,9 @@ function main(args)
     lock(CERROJO) do
         r = leer()
         fuentes, errores = fuentes_de(r, carpetas_registradas())
-        if !isempty(args)
-            for e in get(TOML.parsefile(args[1]), "libro", Any[])
+        lista = isempty(args) ? Dict{String, Any}() : TOML.parsefile(args[1])
+        if !isempty(lista)
+            for e in get(lista, "libro", Any[])
                 try
                     t, w, m = haskey(e, "carpeta") ? mapa_de_carpeta(String(e["carpeta"])) : mapa_de_ficha(String(e["ficha"]))
                     fuentes[t] = (w, m)
@@ -414,6 +457,10 @@ function main(args)
         end
         # (un libro que no se encontró al principio puede venir en la lista)
         foreach(e -> println("  ✗ ", e, " (se salta)"), filter(e -> !any(t -> startswith(e, "«$t»"), keys(fuentes)), errores))
+        for p in get(lista, "pareja", Any[])         # (un error aquí para antes de guardar nada)
+            emparejar!(r, fuentes, Tuple(String.(p["a"])), Tuple(String.(p["b"]));
+                       decision = String(p["decision"]), por_que = String(get(p, "por_que", "")))
+        end
         res = buscar!(r, fuentes)
         guardar(r)
         n = length(r["coincidencias"])

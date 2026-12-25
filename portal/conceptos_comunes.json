@@ -4,36 +4,44 @@
    "titulo": "Inteligencia Artificial en Julia",
    "web": "https://fsancho.github.io/Inteligencia-Artificial/",
    "conceptos": 870,
-   "huella": "8037e56d2e79",
-   "buscado": "2026-12-10"
+   "huella": "9f94f38dcffb",
+   "buscado": "2026-12-25"
   },
   {
    "titulo": "Lógica Informática",
    "web": "https://fsancho.github.io/Logica-Informatica/",
    "conceptos": 125,
    "huella": "f4b1bbfea7a6",
-   "buscado": "2026-12-10"
+   "buscado": "2026-12-25"
   },
   {
    "titulo": "Fractales y Procesos Iterados",
    "web": "https://fsancho.github.io/Fractales-y-Procesos-Iterados/",
    "conceptos": 296,
    "huella": "0a07060fb15a",
-   "buscado": "2026-12-10"
+   "buscado": "2026-12-25"
   },
   {
    "titulo": "NetLogo",
    "web": "https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/",
    "conceptos": 176,
    "huella": "aa20f9db8a4f",
-   "buscado": "2026-12-10"
+   "buscado": "2026-12-25"
   },
   {
    "titulo": "Introducción a la Inferencia Causal",
-   "web": "",
+   "web": "https://fsancho.github.io/Introduccion-a-la-Inferencia-Causal/",
    "conceptos": 69,
    "huella": "ce2b58915d20",
-   "buscado": "2026-12-10"
+   "buscado": "2026-12-25"
+  },
+  {
+   "titulo": "Teoría de la Computabilidad",
+   "web": "https://fsancho.github.io/Teoria-de-la-Computabilidad/",
+   "anadido": "2026-12-25",
+   "conceptos": 92,
+   "huella": "a2fc3d6f3371",
+   "buscado": "2026-12-25"
   }
  ],
  "genericos": [
@@ -1614,6 +1622,30 @@
   {
    "a": {
     "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.automata_elemental",
+    "nombre": "Autómata celular elemental",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Autómata de una fila de células con dos estados y vecindario formado por la célula y sus dos vecinas: 8 configuraciones y 256 reglas posibles, que Wolfram estudió sistemáticamente. Su historia se dibuja con el tiempo hacia abajo.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.triangulo_sierpinski",
+    "nombre": "Triángulo de Sierpinski",
+    "capitulo": "Ejemplos de IFS. Conjuntos autosimilares y autoafines",
+    "descripcion": "Atractor de las tres homotecias de razón $\\frac12$ centradas en los vértices de un triángulo equilátero $T$; como $F(T)\\subset T$, es $\\bigcap_nF^{(n)}(T)$ (se quita el triángulo central en cada paso). Es el hilo conductor del curso.",
+    "pagina": "Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html",
+    "ancla": "conjuntos_autosimilares"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la regla 90 dibuja el triángulo de Sierpinski",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
     "id": "busqueda.busqueda_selectiva",
     "nombre": "Búsqueda con selección en la frontera",
     "capitulo": "Espacios de Estados",
@@ -1661,6 +1693,54 @@
    ],
    "propuesta": "relacionado",
    "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.cadena_markov",
+    "nombre": "Cadena de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Sucesión de estados que cumple la propiedad de Markov; si es estacionaria, se describe con una matriz de transición T y una distribución inicial, y la distribución tras t pasos es p₀ Tᵗ.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.operador_de_markov",
+    "nombre": "Operador de Markov",
+    "capitulo": "Medida invariante asociada a un IFS probabilístico",
+    "descripcion": "$M:\\mathcal M(X)\\to\\mathcal M(X)$, $M(\\mu)(B)=\\sum_j p_j\\,\\mu(f_j^{-1}(B))$, es decir, $M(\\mu)=\\sum_jp_j(f_j)_*\\mu$. Las medidas invariantes son sus puntos fijos.",
+    "pagina": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html",
+    "ancla": "el_operador_de_markov"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "hace con medidas lo que la matriz de transición con distribuciones",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.consenso",
+    "nombre": "Consenso por promedios",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Coordinación sin negociar: cada agente, que solo habla con sus vecinos, sustituye en cada ronda su valor por la media del suyo y los de sus vecinos; si la red es conexa, todos acaban con el mismo valor.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "coordinaci%C3%B3n_sin_negociaci%C3%B3n_el_consenso"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "lap.laplaciano_discreto_media",
+    "nombre": "Laplaciano discreto Δ_m y propiedad de la media discreta",
+    "capitulo": "Funciones armónicas en el triángulo de Sierpinski",
+    "descripcion": "Con $\\Delta_mu(x)=\\sum_{y\\sim_mx}(u(y)-u(x))$, $u$ minimiza $\\mathcal E_m$ con valores dados en $V_0$ si y solo si $\\Delta_mu=0$ en $V_m\\setminus V_0$; $h$ es armónica si y solo si $h(x)=\\frac14\\sum_{y\\sim_mx}h(y)$ en todos los niveles.",
+    "pagina": "P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html",
+    "ancla": "funciones_arm%C3%B3nicas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "en los dos, cada nodo se compara con la media de sus vecinos",
    "decision": "relacionado"
   },
   {
@@ -1796,6 +1876,30 @@
   {
    "a": {
     "libro": "Inteligencia Artificial en Julia",
+    "id": "mdp.iteracion_valor",
+    "nombre": "Iteración del valor",
+    "capitulo": "Procesos de Decisión de Markov",
+    "descripcion": "Algoritmo que aplica repetidamente la actualización de Bellman U_{k+1}(s) = max_a (R(s,a) + γ Σ T(s'|s,a) U_k(s')) hasta converger a U*, de la que se extrae la política óptima.",
+    "pagina": "Procesos_Decision_Markov/index.html",
+    "ancla": "algoritmos_para_toma_de_decisiones/iteraci%C3%B3n_del_valor"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.banach",
+    "nombre": "Teorema de la contracción de Banach",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Si $(X,d)$ es completo y $f$ es $c$-contractiva, $f$ tiene un único punto fijo $x_*$, toda órbita converge a él y $d(f^{(m)}(x),x_*)\\le\\frac{c^m}{1-c}d(x,f(x))$.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "el_teorema_de_la_contracci%C3%B3n_de_banach"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la iteración del valor converge porque la actualización de Bellman es contractiva",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
     "id": "clustering.k_clustering",
     "nombre": "k-Clustering",
     "capitulo": "Clusterización",
@@ -1818,6 +1922,30 @@
    "propuesta": "no",
    "propuesta_de": "Claude (Opus 5.5)",
    "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.limite_central",
+    "nombre": "Ley de los grandes números y teorema central del límite",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "La media de n repeticiones independientes de una variable se acerca a su esperanza al crecer n (ley de los grandes números) y se distribuye aproximadamente como una normal de desviación típica σ/√n, sea cual sea la distribución de la variable (teorema central del límite). Explica por qué funcionan las estimaciones por muestreo y por qué su error baja como 1/√n.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/la_ley_de_los_grandes_n%C3%BAmeros_y_el_teorema_central_del_l%C3%ADmite"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.ley_fuerte_k_independientes",
+    "nombre": "Ley fuerte de los grandes números para variables $k$-independientes",
+    "capitulo": "Convergencia del juego del caos a la medida invariante",
+    "descripcion": "Las variables $(X_n)$ son $k$-independientes si cada subsucesión $(X_{i+jk})_j$ es independiente. Si además son idénticamente distribuidas e integrables, $\\frac1n\\sum_{j\\leq n}X_j\\to\\mathbb E[X_1]$ casi seguro (se reduce a la ley fuerte de Kolmogorov).",
+    "pagina": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html",
+    "ancla": "una_demostraci%C3%B3n_con_la_ley_fuerte_de_los_grandes_n%C3%BAmeros"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "generaliza la ley de los grandes números habitual",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -1870,6 +1998,54 @@
    "propuesta": "no",
    "propuesta_de": "Claude (Opus 5.5)",
    "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.memoria_asociativa",
+    "nombre": "Memoria asociativa",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Memoria que recuerda por el contenido: dado un patrón incompleto o con ruido, la red de Hopfield rueda hasta el patrón memorizado más parecido. Hay estados espurios y patrones invertidos, y la capacidad es de unos 0,14 n patrones (más allá, la memoria se hunde de golpe: otra transición de fase).",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "del_aut%C3%B3mata_la_red_neuronal/redes_de_hopfield_memorias_que_son_atractores"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "jul.cuenca_atraccion",
+    "nombre": "Cuenca de atracción de un punto fijo o de un ciclo atractor",
+    "capitulo": "Propiedades del conjunto de Julia",
+    "descripcion": "Si $w$ es un punto fijo atractor, $A(w)=\\{z: f^k(z)\\to w\\}=\\bigcup_kf^{-k}(D(w,\\delta))$ es abierto y completamente invariante, y $D(w,\\delta)\\subset\\mathcal F(f)$. Para un ciclo atractor, la cuenca es la unión de las cuencas de sus puntos para $f^p$. La componente que contiene a $w$ es la cuenca inmediata.",
+    "pagina": "P4_Propiedades_del_Conjunto_de_Julia/index.html",
+    "ancla": "cuencas_de_atracci%C3%B3n"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "cada recuerdo de una red de Hopfield es un atractor con su cuenca",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.gibbs",
+    "nombre": "Muestreo de Gibbs (MCMC)",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Parte de una asignación con la evidencia fijada y, en cada paso, vuelve a muestrear una variable no observada dado su manto de Markov; tras el quemado, la proporción de pasos en cada valor estima P(X | e). Es un método de Monte Carlo por cadenas de Markov.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "inferencia_aproximada_por_muestreo/muestreo_de_gibbs"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "med.convergencia_del_juego_del_caos_a_la_medida",
+    "nombre": "Convergencia del juego del caos a la medida invariante",
+    "capitulo": "Convergencia del juego del caos a la medida invariante",
+    "descripcion": "Con probabilidad $1$, para todo $x_0$, las medidas empíricas $\\frac1n\\sum_{k\\leq n}\\delta_{x_k}$ convergen a $\\nu$: $\\frac1n\\sum h(x_k)\\to\\int h\\,d\\nu$ para toda $h$ continua y $\\frac1n|\\{k\\leq n:x_k\\in B\\}|\\to\\nu(B)$ si $\\nu(\\partial B)=0$. La demostración con la ley fuerte para variables $k$-independientes usa que $x_n$ sólo «recuerda» los últimos $k$ símbolos.",
+    "pagina": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html",
+    "ancla": null
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "en ambos, la frecuencia de visitas de una cadena estima una distribución",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -3554,6 +3730,448 @@
   },
   {
    "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sistemas_llm.analisis_estatico",
+    "nombre": "Análisis estático del código y sus límites",
+    "capitulo": "Sistemas de Agentes LLM",
+    "descripcion": "Antes de ejecutar, se convierte el código en su árbol sintáctico (Meta.parseall) y se buscan nombres peligrosos (run, rm, ENV, download, cd, exit, eval, include, ccall, comillas invertidas, open para escribir); CodeAct bloquea el código sospechoso y explica al modelo por qué. Ve lo escrito, no lo que el programa hará: construir el nombre de una función en tiempo de ejecución o usar otra función de borrar se cuelan. Por eso va además del aislamiento, no en su lugar.",
+    "pagina": "Sistemas_de_Agentes_LLM/index.html",
+    "ancla": "codeact_el_c%C3%B3digo_como_acci%C3%B3n/analizar_antes_de_ejecutar"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.teorema_rice",
+    "nombre": "Teorema de Rice",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "Si Γ es una clase de funciones recursivas unarias no vacía y distinta de todas, R_Γ = {e : φ_e ∈ Γ} no es recursivo: ninguna propiedad no trivial de la función que calcula un programa es decidible. Por ejemplo, no lo son «φ_e es primitiva recursiva» ni «φ_e es total».",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "el_teorema_de_rice"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "Rice explica por qué ningún análisis puede predecir en general qué hará un programa",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.reduccion_absurdo",
+    "nombre": "Consecuencia lógica por reducción al absurdo",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "{F1,…,Fn} ⊨ F si y solo si el conjunto {F1,…,Fn, ¬F} es insatisfactible; así cualquier método para decidir satisfactibilidad sirve para decidir la inferencia.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.reduccion_absurdo",
+    "nombre": "Reducción al absurdo",
+    "capitulo": "Preliminares",
+    "descripcion": "Método de demostración que supone falsa la proposición que se quiere probar y llega a una contradicción; el ejemplo clásico es la irracionalidad de √2.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "pruebas_matem%C3%A1ticas/reducci%C3%B3n_al_absurdo"
+   },
+   "formas": [
+    "reduccion al absurdo"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "la consecuencia lógica por refutación es ese método de demostración, convertido en teorema",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.d_separacion",
+    "nombre": "d-separación",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "Criterio gráfico para leer independencias: un camino está bloqueado por la evidencia si pasa por una cadena o causa común observada, o por un efecto común no observado (ni sus descendientes); X e Y están d-separadas si todos sus caminos lo están.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "redes_bayesianas/independencias_en_una_red"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.cadena",
+    "nombre": "Cadena",
+    "capitulo": "Preliminares",
+    "descripcion": "Una tupla de símbolos de Σ, escrita a1…an, con su longitud |u|, la palabra vacía λ, el conjunto Σ* de todas las palabras y la concatenación uv; también subcadena, prefijo y sufijo.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "alfabetos_cadenas_y_lenguajes"
+   },
+   "formas": [
+    "cadena"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "cadena de tres nodos de un grafo y cadena de símbolos",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "busqueda.estado",
+    "nombre": "Estado",
+    "capitulo": "Espacios de Estados",
+    "descripcion": "Representación de los elementos que describen el problema en un instante dado de un proceso dinámico de búsqueda o construcción; qué se incluye en él debe equilibrar memoria e información suficiente para resolver el problema.",
+    "pagina": "Espacios_de_Estados/index.html",
+    "ancla": "estados_y_transiciones"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "programas.estado",
+    "nombre": "Estado de un programa",
+    "capitulo": "Programas y Funciones Computables",
+    "descripcion": "Un conjunto finito σ de pares (V, m) con un único par para cada variable V de var(P); se ve como una función σ: Var ⇢ ℕ que da el valor de cada variable, y se escribe {X=3, Y=0, Z=0}.",
+    "pagina": "Programas/index.html",
+    "ancla": "sintaxis_de_goto"
+   },
+   "formas": [
+    "estado"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "estado de un problema de búsqueda y valores de las variables de un programa",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "fundamentos_ml.etiquetas",
+    "nombre": "Etiquetas y espacio de etiquetas",
+    "capitulo": "Fundamentos Teóricos",
+    "descripcion": "La etiqueta y es la información de un dato que se quiere predecir (variable de salida u objetivo); el conjunto Y de sus posibles valores es el espacio de etiquetas, cuya estructura determina si el problema es de regresión o de clasificación.",
+    "pagina": "Fundamentos_de_ML/index.html",
+    "ancla": "componentes_del_ml/datos/etiquetas"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "funciones_recursivas.funcion_recursiva",
+    "nombre": "Función recursiva",
+    "capitulo": "Funciones Recursivas",
+    "descripcion": "La clase 𝒫 de las funciones recursivas es la menor que contiene a las funciones básicas y es cerrada bajo composición, recursión primitiva y μ-recursión; por ser la menor, sus propiedades se prueban por inducción sobre funciones recursivas, y cada una se construye con una sucesión finita de pasos.",
+    "pagina": "Funciones_Recursivas/index.html",
+    "ancla": "la_clase_de_las_funciones_recursivas"
+   },
+   "formas": [
+    "clase"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "solo comparten la palabra «clase»",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.formulas_equivalentes",
+    "nombre": "Fórmulas equivalentes",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Dos fórmulas son equivalentes si tienen la misma tabla de verdad, es decir, si su doble implicación es una tautología; leyes como las de De Morgan permiten reescribir fórmulas sin cambiar su significado.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/f%C3%B3rmulas_equivalentes"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.operaciones_conjuntos",
+    "nombre": "Operaciones con conjuntos",
+    "capitulo": "Preliminares",
+    "descripcion": "La unión A ∪ B, la intersección A ∩ B, la diferencia A − B y el complementario de A en C, con las leyes de De Morgan.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "conjuntos"
+   },
+   "formas": [
+    "leyes de de morgan"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "las leyes de De Morgan, de las conectivas y de los conjuntos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "sma.juego_coalicion",
+    "nombre": "Juego de coalición",
+    "capitulo": "Sistemas Multiagente",
+    "descripcion": "Juego cooperativo con utilidad transferible: jugadores N y una función característica v(S) con el valor que cada coalición consigue y puede repartir; si es superaditivo, lo mejor es la gran coalición, y la cuestión es cómo repartir v(N).",
+    "pagina": "Sistemas_Multiagente/index.html",
+    "ancla": "coaliciones"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.funcion_caracteristica",
+    "nombre": "Función característica",
+    "capitulo": "Preliminares",
+    "descripcion": "χ_A, el predicado que vale 1 en los elementos de A y 0 fuera; recíprocamente, cada predicado P define el conjunto A_P = {x : P(x) = 1}, y las operaciones de conjuntos corresponden a las conectivas.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "predicados"
+   },
+   "formas": [
+    "funcion caracteristica"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "el valor de cada coalición y el indicador de un conjunto: el mismo nombre para funciones distintas",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.lenguaje_primer_orden",
+    "nombre": "Lenguaje de primer orden",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Lenguaje formado por constantes, símbolos de función y de predicado (con su aridad), variables, conectivas, igualdad y los cuantificadores ∀ y ∃; permite hablar de objetos, sus propiedades y relaciones, superando la falta de expresividad de la LP.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sintaxis"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.predicado",
+    "nombre": "Predicado",
+    "capitulo": "Preliminares",
+    "descripcion": "Una función total P: A → {0, 1}, con 1 como verdadero y 0 como falso; se combinan con ¬, ∧ y ∨, que también se pueden ver como composiciones de funciones.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "predicados"
+   },
+   "formas": [
+    "predicado"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "regla",
+   "por_que": "solo coinciden por «predicado», marcado como genérico",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "historia.maquina_turing",
+    "nombre": "Máquina de Turing",
+    "capitulo": "Historia de la IA",
+    "descripcion": "Modelo abstracto y minimalista de computación propuesto por Turing (1936) para estudiar los límites de la automatización; la tesis de Church-Turing afirma que simula cualquier algoritmo, y la máquina universal puede simular cualquier otra.",
+    "pagina": "Historia_de_la_IA/index.html",
+    "ancla": "antecedentes"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "maquinas_de_turing.maquina_turing",
+    "nombre": "Máquina de Turing",
+    "capitulo": "Máquinas de Turing",
+    "descripcion": "Modelo de computación de Turing (1936): una cinta infinita de casillas con símbolos de un alfabeto finito (con el blanco B), una cabeza que lee una casilla y un número finito de estados. Formalmente, un conjunto finito de quíntuplas q s s' M q' («en el estado q, si lee s, escribe s', se mueve a la izquierda o a la derecha y pasa a q'») sin dos con el mismo estado y el mismo símbolo leído.",
+    "pagina": "Maquinas_de_Turing/index.html",
+    "ancla": "la_m%C3%A1quina"
+   },
+   "formas": [
+    "maquina de turing"
+   ],
+   "nombres": [
+    "maquina de turing"
+   ],
+   "por_que": "el mismo modelo de 1936: uno lo define y el otro lo presenta",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "historia.maquina_turing",
+    "nombre": "Máquina de Turing",
+    "capitulo": "Historia de la IA",
+    "descripcion": "Modelo abstracto y minimalista de computación propuesto por Turing (1936) para estudiar los límites de la automatización; la tesis de Church-Turing afirma que simula cualquier algoritmo, y la máquina universal puede simular cualquier otra.",
+    "pagina": "Historia_de_la_IA/index.html",
+    "ancla": "antecedentes"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "funciones_recursivas.tesis_church",
+    "nombre": "Tesis de Church",
+    "capitulo": "Funciones Recursivas",
+    "descripcion": "Una función es algorítmicamente computable si y solo si es recursiva: la clase 𝒫 se identifica con las funciones computables, y todos los modelos de computación conocidos dan esa misma clase.",
+    "pagina": "Funciones_Recursivas/index.html",
+    "ancla": "funciones_recursivas_totales_y_primitivas_recursivas"
+   },
+   "formas": [
+    "tesis de church turing"
+   ],
+   "por_que": "la tesis se enuncia allí en ese concepto",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "optimizacion.problema_optimizacion",
+    "nombre": "Problema de optimización (minimización)",
+    "capitulo": "Búsqueda por Optimización",
+    "descripcion": "Encontrar los parámetros θ* de un conjunto X que minimizan una función objetivo f: X → ℝ, es decir, θ* = argmin f(θ). Maximizar f equivale a minimizar −f.",
+    "pagina": "Optimizacion/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "funciones_recursivas.mu_recursion",
+    "nombre": "μ-recursión",
+    "capitulo": "Funciones Recursivas",
+    "descripcion": "f_μ(x) = (μy)(f(x, y) = 0): el menor y con f(x, y) = 0 y f(x, z) definida para todo z < y, si existe; si no, no está definida. Es una búsqueda que puede no acabar.",
+    "pagina": "Funciones_Recursivas/index.html",
+    "ancla": "la_clase_de_las_funciones_recursivas"
+   },
+   "formas": [
+    "minimizacion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "minimizar una función objetivo y buscar el menor cero de una función",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.p_vs_np",
+    "nombre": "Problema P = NP",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Pregunta abierta sobre si todo problema cuya solución se verifica en tiempo polinomial (NP) puede también resolverse en tiempo polinomial (P); se cree que P ≠ NP.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "reducciones.reduccion",
+    "nombre": "Reducción",
+    "capitulo": "Reducciones y Problemas Indecidibles",
+    "descripcion": "A se reduce a B (A ≤ B) si hay una función recursiva total f con x ∈ A ⇔ f(x) ∈ B: cada pregunta sobre A se traduce a una sobre B con la misma respuesta. Es transitiva, pasa a los complementarios, y si B es recursivo (o r.e.), también lo es A; leída al revés, si K ≤ B, B no es recursivo.",
+    "pagina": "Reducciones/index.html",
+    "ancla": "reducciones"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la NP-completitud usa reducciones, pero en tiempo polinomial",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.semidecidibilidad",
+    "nombre": "Semidecidibilidad de la LPO",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "La consecuencia lógica en primer orden no es decidible sino semidecidible: hay procedimientos que confirman en tiempo finito toda consecuencia verdadera, pero ninguno que termine siempre cuando no lo es.",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.conjunto_re",
+    "nombre": "Conjunto recursivamente enumerable",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "A ⊆ ℕ^n es r.e. si es el dominio de una función recursiva; equivale a que su función característica parcial χ*_A sea recursiva: hay un procedimiento de semidecisión para x ∈ A. Todo conjunto recursivo es r.e., y los r.e. son cerrados bajo unión e intersección.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "conjuntos_recursivamente_enumerables"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "las consecuencias lógicas en primer orden son un ejemplo de conjunto r.e. no recursivo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.turing_completitud",
+    "nombre": "Turing-completitud",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Un sistema es Turing-completo (universal) si puede simular cualquier máquina de Turing y, por tanto, calcular cualquier cosa que calcule un ordenador; entonces hay preguntas sobre su evolución que son indecidibles.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales/las_cuatro_clases_de_wolfram"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "maquinas_de_turing.maquina_universal",
+    "nombre": "Máquina universal de Turing",
+    "capitulo": "Máquinas de Turing",
+    "descripcion": "Una sola máquina de Turing 𝒰 que, con la descripción (el número) de otra y unos datos, hace lo que haría esa otra con esos datos: ψ_𝒰(x, e) ≃ φ_e(x). Existe porque la función universal es recursiva y toda función recursiva la calcula una máquina; es la idea del programa almacenado.",
+    "pagina": "Maquinas_de_Turing/index.html",
+    "ancla": "la_m%C3%A1quina_universal"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un sistema es universal si puede simular cualquier máquina de Turing",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.vida_turing",
+    "nombre": "Universalidad del juego de la vida",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Hay configuraciones finitas del juego de la vida que simulan una máquina de Turing universal (planeadores como señales, cañones y comedores como piezas); por eso preguntas como \"¿morirá este patrón?\" son indecidibles: la versión extrema de la emergencia débil.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "el_juego_de_la_vida"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.problema_parada",
+    "nombre": "Problema de la parada",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "HALT(x, y), que vale 1 si φ_y(x) está definida y 0 si no, no es computable: un programa que la usara para no parar justo cuando su propio índice para llega a una contradicción. Por tanto, el conjunto de la parada K = {n : φ_n(n)↓} no es recursivo.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "el_problema_de_la_parada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "«¿morirá este patrón?» es indecidible por la misma razón",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.valoracion",
+    "nombre": "Valoración y evaluación",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Una valoración asigna verdadero o falso a cada variable proposicional; aplicando recursivamente las tablas de las conectivas se obtiene el valor de verdad de cualquier fórmula.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/sintaxis_y_sem%C3%A1ntica"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "programas.macro",
+    "nombre": "Macro",
+    "capitulo": "Programas y Funciones Computables",
+    "descripcion": "Una abreviatura de un bloque de instrucciones de GOTO, que no añade nada al lenguaje: GOTO L, V ← 0, la asignación V ← V', la suma V ← V1 + V2 y el producto V ← V1 · V2. Al sustituirla, sus variables de trabajo y sus etiquetas han de ser nuevas en el programa.",
+    "pagina": "Programas/index.html",
+    "ancla": "el_lenguaje_de_programaci%C3%B3n_goto/ejemplos"
+   },
+   "formas": [
+    "asignacion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "solo comparten la palabra «asignación»",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.compacidad",
+    "nombre": "Teorema de compacidad",
+    "capitulo": "Formas Normales: Prenex y Skolem",
+    "descripcion": "Si la extensión de Herbrand es inconsistente, ya lo es algún subconjunto finito suyo.",
+    "pagina": "PrenexSkolemLPO/index.html",
+    "ancla": "teorema_de_herbrand"
+   },
+   "b": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "met.compacidad",
+    "nombre": "Conjunto compacto",
+    "capitulo": "Previo sobre Espacios Métricos",
+    "descripcion": "Un conjunto es compacto si todo recubrimiento por abiertos tiene un subrecubrimiento finito. Todo compacto es cerrado y acotado, y todo cerrado contenido en un compacto es compacto; en $\\mathbb R^d$ compacto equivale a cerrado y acotado.",
+    "pagina": "Previo_Sobre_Espacios_Metricos/index.html",
+    "ancla": "compacidad_en_espacios_m%C3%A9tricos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "solo coinciden en el nombre",
+   "decision": "no"
+  },
+  {
+   "a": {
     "libro": "Lógica Informática",
     "id": "jl.orden_superior",
     "nombre": "Funciones de orden superior",
@@ -3840,6 +4458,387 @@
   },
   {
    "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.algoritmo_decision",
+    "nombre": "Algoritmo de decisión",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Procedimiento que, para cualquier entrada, termina y responde sí o no; en LP, para SAT, la validez y la consecuencia.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "algoritmos_de_decisi%C3%B3n_en_lp"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "funciones_recursivas.conjunto_recursivo",
+    "nombre": "Conjunto recursivo",
+    "capitulo": "Funciones Recursivas",
+    "descripcion": "A ⊆ ℕ^n es (primitivo) recursivo si su función característica χ_A es (primitiva) recursiva; los predicados se identifican con conjuntos (ℛ_* y 𝒫ℛ_*). Equivale a que A sea el conjunto de ceros de una función recursiva total, y la clase es cerrada bajo ∨, ∧ y ¬.",
+    "pagina": "Funciones_Recursivas/index.html",
+    "ancla": "predicados_y_conjuntos_recursivos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un conjunto es recursivo si hay un algoritmo que siempre termina y decide",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.completitud_semidecidibilidad",
+    "nombre": "Completitud y semidecidibilidad de la LPO",
+    "capitulo": "Resolución",
+    "descripcion": "La LPO es completa (Gödel): toda consecuencia lógica tiene demostración; pero es indecidible (Church y Turing): la consecuencia es semidecidible y la satisfactibilidad no lo es.",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "los_l%C3%ADmites_de_la_lpo_completitud_e_indecidibilidad"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.conjunto_re",
+    "nombre": "Conjunto recursivamente enumerable",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "A ⊆ ℕ^n es r.e. si es el dominio de una función recursiva; equivale a que su función característica parcial χ*_A sea recursiva: hay un procedimiento de semidecisión para x ∈ A. Todo conjunto recursivo es r.e., y los r.e. son cerrados bajo unión e intersección.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "conjuntos_recursivamente_enumerables"
+   },
+   "formas": [
+    "semidecidible"
+   ],
+   "por_que": "las fórmulas válidas son un ejemplo de conjunto r.e. no recursivo",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.completitud_semidecidibilidad",
+    "nombre": "Completitud y semidecidibilidad de la LPO",
+    "capitulo": "Resolución",
+    "descripcion": "La LPO es completa (Gödel): toda consecuencia lógica tiene demostración; pero es indecidible (Church y Turing): la consecuencia es semidecidible y la satisfactibilidad no lo es.",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "los_l%C3%ADmites_de_la_lpo_completitud_e_indecidibilidad"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "introduccion.entscheidungsproblem",
+    "nombre": "Entscheidungsproblem",
+    "capitulo": "Introducción",
+    "descripcion": "El problema de la decisión del programa de Hilbert: encontrar un algoritmo que determine la verdad o falsedad de cualquier proposición de un sistema formal (en la forma de Hilbert y Ackermann, 1928, la decidibilidad de la lógica de predicados). Fue lo que llevó a formalizar la noción de función computable.",
+    "pagina": "Introduccion/index.html",
+    "ancla": null
+   },
+   "formas": [
+    "entscheidungsproblem"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "la respuesta al problema: la validez es semidecidible, pero no decidible",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "hist.indecidibilidad",
+    "nombre": "Indecidibilidad (Church y Turing)",
+    "capitulo": "Historia de la Lógica",
+    "descripcion": "Hay problemas que ningún algoritmo puede resolver en general; en particular, la validez en lógica de primer orden no es decidible.",
+    "pagina": "Historia/index.html",
+    "ancla": "3%C2%AA_era_de_la_l%C3%B3gica_l%C3%B3gica_matem%C3%A1tica_finales_del_siglo_xix_y_mediados_del_siglo_xx"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "introduccion.entscheidungsproblem",
+    "nombre": "Entscheidungsproblem",
+    "capitulo": "Introducción",
+    "descripcion": "El problema de la decisión del programa de Hilbert: encontrar un algoritmo que determine la verdad o falsedad de cualquier proposición de un sistema formal (en la forma de Hilbert y Ackermann, 1928, la decidibilidad de la lógica de predicados). Fue lo que llevó a formalizar la noción de función computable.",
+    "pagina": "Introduccion/index.html",
+    "ancla": null
+   },
+   "formas": [
+    "entscheidungsproblem",
+    "problema de la decision"
+   ],
+   "por_que": "es su respuesta: no existe tal algoritmo",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.indecidibilidad",
+    "nombre": "Indecidibilidad de la LPO",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "En LPO, SAT, la validez y la consecuencia no son decidibles: no hay un algoritmo que termine siempre (aunque la validez es semidecidible).",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sem%C3%A1ntica_de_lpo/modelos_satisfactibilidad_y_validez"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.conjunto_re",
+    "nombre": "Conjunto recursivamente enumerable",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "A ⊆ ℕ^n es r.e. si es el dominio de una función recursiva; equivale a que su función característica parcial χ*_A sea recursiva: hay un procedimiento de semidecisión para x ∈ A. Todo conjunto recursivo es r.e., y los r.e. son cerrados bajo unión e intersección.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "conjuntos_recursivamente_enumerables"
+   },
+   "formas": [
+    "semidecidible"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "la validez en LPO es semidecidible, es decir, un conjunto r.e.",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.indecidibilidad",
+    "nombre": "Indecidibilidad de la LPO",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "En LPO, SAT, la validez y la consecuencia no son decidibles: no hay un algoritmo que termine siempre (aunque la validez es semidecidible).",
+    "pagina": "SintaxisSemanticaLPO/index.html",
+    "ancla": "sem%C3%A1ntica_de_lpo/modelos_satisfactibilidad_y_validez"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.problema_parada",
+    "nombre": "Problema de la parada",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "HALT(x, y), que vale 1 si φ_y(x) está definida y 0 si no, no es computable: un programa que la usara para no parar justo cuando su propio índice para llega a una contradicción. Por tanto, el conjunto de la parada K = {n : φ_n(n)↓} no es recursivo.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "el_problema_de_la_parada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los dos problemas indecidibles clásicos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.leyes_algebra",
+    "nombre": "Leyes del álgebra proposicional",
+    "capitulo": "Equivalencias y Formas Normales",
+    "descripcion": "Equivalencias básicas: conmutativa, asociativa, distributivas, De Morgan, doble negación, absorción, eliminación de → y ↔…",
+    "pagina": "FormasNormalesLP/index.html",
+    "ancla": "equivalencias"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.operaciones_conjuntos",
+    "nombre": "Operaciones con conjuntos",
+    "capitulo": "Preliminares",
+    "descripcion": "La unión A ∪ B, la intersección A ∩ B, la diferencia A − B y el complementario de A en C, con las leyes de De Morgan.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "conjuntos"
+   },
+   "formas": [
+    "leyes de de morgan"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "las leyes de De Morgan, de las conectivas y de los conjuntos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "hist.diagonal_cantor",
+    "nombre": "Método diagonal de Cantor",
+    "capitulo": "Historia de la Lógica",
+    "descripcion": "Argumento por reducción al absurdo que prueba que el conjunto de subconjuntos de ℕ no es numerable: hay infinitos de distinto tamaño.",
+    "pagina": "Historia/index.html",
+    "ancla": "3%C2%AA_era_de_la_l%C3%B3gica_l%C3%B3gica_matem%C3%A1tica_finales_del_siglo_xix_y_mediados_del_siglo_xx"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.argumento_diagonal",
+    "nombre": "Argumento diagonal",
+    "capitulo": "Preliminares",
+    "descripcion": "Dada una lista infinita, se construye algo que difiere del elemento n-ésimo en el lugar n, y que por eso no puede estar en ella. Con D = {n : n ∉ f(n)}, Cantor probó que ninguna f: ℕ → 𝒫(ℕ) es sobreyectiva, así que 𝒫(ℕ) no es numerable. Con los algoritmos numerados, D(n) = An(n) + 1 muestra que no se puede exigir a la vez que todos paren siempre y que se puedan enumerar efectivamente.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "cardinalidad"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los dos prueban que 𝒫(ℕ) no es numerable; Computabilidad lo aplica también a los algoritmos",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "hist.paradoja_russell",
+    "nombre": "Paradoja de Russell",
+    "capitulo": "Historia de la Lógica",
+    "descripcion": "El conjunto de todos los conjuntos que no se pertenecen a sí mismos lleva a contradicción (T ∈ T ⇔ T ∉ T): la teoría ingenua de conjuntos es inconsistente.",
+    "pagina": "Historia/index.html",
+    "ancla": "3%C2%AA_era_de_la_l%C3%B3gica_l%C3%B3gica_matem%C3%A1tica_finales_del_siglo_xix_y_mediados_del_siglo_xx"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.argumento_diagonal",
+    "nombre": "Argumento diagonal",
+    "capitulo": "Preliminares",
+    "descripcion": "Dada una lista infinita, se construye algo que difiere del elemento n-ésimo en el lugar n, y que por eso no puede estar en ella. Con D = {n : n ∉ f(n)}, Cantor probó que ninguna f: ℕ → 𝒫(ℕ) es sobreyectiva, así que 𝒫(ℕ) no es numerable. Con los algoritmos numerados, D(n) = An(n) + 1 muestra que no se puede exigir a la vez que todos paren siempre y que se puedan enumerar efectivamente.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "cardinalidad"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "«los que no se pertenecen a sí mismos» es una diagonal",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.induccion",
+    "nombre": "Principio de inducción sobre fórmulas",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Para probar que todas las fórmulas cumplen una propiedad basta probarlo para las variables y ver que se conserva al aplicar cada conectiva.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sintaxis_de_lp/principio_de_inducci%C3%B3n_sobre_f%C3%B3rmulas"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.induccion_debil",
+    "nombre": "Principio de inducción débil",
+    "capitulo": "Preliminares",
+    "descripcion": "Si un predicado P sobre ℕ cumple P(0) y, para cada n, P(n) implica P(n+1), entonces se cumple para todo n (empezando en a, para todo n ≥ a).",
+    "pagina": "Preliminares/index.html",
+    "ancla": "pruebas_matem%C3%A1ticas/principio_de_inducci%C3%B3n_d%C3%A9bil"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una es sobre los naturales y la otra sobre la estructura de la fórmula",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.problema_sat",
+    "nombre": "Problema SAT",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Decidir si una fórmula es satisfactible: el primer problema NP-completo; con tablas de verdad, el coste crece como 2ⁿ.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/modelos_satisfactibilidad_y_validez"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "reducciones.conjunto_completo",
+    "nombre": "Conjunto r.e. completo",
+    "capitulo": "Reducciones y Problemas Indecidibles",
+    "descripcion": "Un conjunto r.e. al que se reduce todo conjunto r.e.: el más difícil de los r.e. K lo es, y por la transitividad un conjunto r.e. A es completo si y solo si K ≤ A; lo son también H y el de los índices de dominio no vacío.",
+    "pagina": "Reducciones/index.html",
+    "ancla": "conjuntos_completos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el más difícil de su clase: uno entre los r.e. y otro en NP",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "hist.programa_hilbert",
+    "nombre": "Programa de Hilbert",
+    "capitulo": "Historia de la Lógica",
+    "descripcion": "Proyecto de fundamentar toda la matemática en un sistema formal (axiomas y reglas de manipulación simbólica) cuya consistencia se pudiera demostrar.",
+    "pagina": "Historia/index.html",
+    "ancla": "3%C2%AA_era_de_la_l%C3%B3gica_l%C3%B3gica_matem%C3%A1tica_finales_del_siglo_xix_y_mediados_del_siglo_xx"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "introduccion.entscheidungsproblem",
+    "nombre": "Entscheidungsproblem",
+    "capitulo": "Introducción",
+    "descripcion": "El problema de la decisión del programa de Hilbert: encontrar un algoritmo que determine la verdad o falsedad de cualquier proposición de un sistema formal (en la forma de Hilbert y Ackermann, 1928, la decidibilidad de la lógica de predicados). Fue lo que llevó a formalizar la noción de función computable.",
+    "pagina": "Introduccion/index.html",
+    "ancla": null
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "es el problema de la decisión de ese programa",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.teorema_consecuencia",
+    "nombre": "Teorema de la consecuencia",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "U ⊨ F si y solo si U ∪ {¬F} es inconsistente (reducción al absurdo) si y solo si ⋀U → F es tautología.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/consecuencia_l%C3%B3gica"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.reduccion_absurdo",
+    "nombre": "Reducción al absurdo",
+    "capitulo": "Preliminares",
+    "descripcion": "Método de demostración que supone falsa la proposición que se quiere probar y llega a una contradicción; el ejemplo clásico es la irracionalidad de √2.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "pruebas_matem%C3%A1ticas/reducci%C3%B3n_al_absurdo"
+   },
+   "formas": [
+    "reduccion al absurdo"
+   ],
+   "por_que": "el mismo razonamiento, convertido en teorema lógico",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "hist.incompletitud",
+    "nombre": "Teoremas de incompletitud de Gödel",
+    "capitulo": "Historia de la Lógica",
+    "descripcion": "En todo sistema formal consistente capaz de expresar la aritmética hay afirmaciones verdaderas que no se pueden demostrar, y el sistema no puede probar su propia consistencia.",
+    "pagina": "Historia/index.html",
+    "ancla": "3%C2%AA_era_de_la_l%C3%B3gica_l%C3%B3gica_matem%C3%A1tica_finales_del_siglo_xix_y_mediados_del_siglo_xx"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "reducciones.teorema_incompletitud",
+    "nombre": "Teorema de incompletitud",
+    "capitulo": "Reducciones y Problemas Indecidibles",
+    "descripcion": "En una teoría formal correcta en la que se escriben los enunciados N_x («φ_x(x)↑»), hay un d con N_d verdadero y no demostrable: los teoremas de una teoría formal forman un conjunto r.e., y la verdad sobre qué programas paran, ℕ − K, no lo es. Es una versión con programas del teorema de Gödel (1931).",
+    "pagina": "Reducciones/index.html",
+    "ancla": "la_incompletitud"
+   },
+   "formas": [
+    "teorema de incompletitud"
+   ],
+   "por_que": "el primer teorema de Gödel, aquí en una versión con programas",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lp.valoracion",
+    "nombre": "Valoración",
+    "capitulo": "Sintaxis y Semántica",
+    "descripcion": "Asignación de un valor de verdad (0 o 1) a cada variable proposicional.",
+    "pagina": "SintaxisSemanticaLP/index.html",
+    "ancla": "sem%C3%A1ntica_de_lp/valoraciones_y_valores_de_verdad"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "programas.macro",
+    "nombre": "Macro",
+    "capitulo": "Programas y Funciones Computables",
+    "descripcion": "Una abreviatura de un bloque de instrucciones de GOTO, que no añade nada al lenguaje: GOTO L, V ← 0, la asignación V ← V', la suma V ← V1 + V2 y el producto V ← V1 · V2. Al sustituirla, sus variables de trabajo y sus etiquetas han de ser nuevas en el programa.",
+    "pagina": "Programas/index.html",
+    "ancla": "el_lenguaje_de_programaci%C3%B3n_goto/ejemplos"
+   },
+   "formas": [
+    "asignacion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "solo comparten la palabra «asignación»",
+   "decision": "no"
+  },
+  {
+   "a": {
     "libro": "Fractales y Procesos Iterados",
     "id": "med.cilindros",
     "nombre": "Cilindros del espacio de códigos y la premedida $\\mu_0$",
@@ -3919,6 +4918,30 @@
   {
    "a": {
     "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.curva_koch",
+    "nombre": "Curva de Koch",
+    "capitulo": "Ejemplos de IFS. Conjuntos autosimilares y autoafines",
+    "descripcion": "Atractor de cuatro semejanzas de razón $\\frac13$ que llevan $[0,1]$ a los lados de la poligonal $0,\\frac13,\\frac12+\\frac{\\sqrt3}6i,\\frac23,1$; las iteradas desde $[0,1]$ son las poligonales de la construcción clásica.",
+    "pagina": "Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html",
+    "ancla": "conjuntos_autosimilares"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.sistema_l",
+    "nombre": "Sistema de Lindenmayer (sistema-L)",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Gramática formal SL = {V, Ax, P} (alfabeto, axioma y reglas de producción) que reescribe en paralelo todos los símbolos de una cadena; al interpretar los símbolos como movimientos de la tortuga (avanzar, girar, ramificar con corchetes) genera formas como la curva de Koch o plantas.",
+    "pagina": "Proyectos/index.html",
+    "ancla": "sistemas_de_lindenmayer_o_sistemasl"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un sistema-L la genera con la tortuga; aquí es el atractor de un IFS",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
     "id": "met.espacio_metrico",
     "nombre": "Espacio métrico",
     "capitulo": "Previo sobre Espacios Métricos",
@@ -3941,6 +4964,30 @@
    "propuesta": "no",
    "propuesta_de": "Claude (Opus 5.5)",
    "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.fractal",
+    "nombre": "Fractal",
+    "capitulo": "Introducción",
+    "descripcion": "Término de Mandelbrot (1975) para conjuntos que la geometría euclídea no describe bien. No hay una definición única: se llama fractal a un conjunto con estructura fina a todas las escalas, forma muy irregular, algún tipo de autosemejanza y dimensión «fraccionaria» (para Mandelbrot, dimensión de Hausdorff mayor que la topológica).",
+    "pagina": "Introduccion/index.html",
+    "ancla": "un_poco_de_historia"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "netlogo_3d.fractales_3d",
+    "nombre": "Fractales 3D por iteración",
+    "capitulo": "Saltando a la 3ª dimensión: NetLogo 3D",
+    "descripcion": "Modelo que genera figuras fractales en el espacio: en cada nivel, cada tortuga no desarrollada crea dos hijas giradas en guiñada, alabeo y cabeceo, más pequeñas y desplazadas, y se repite recursivamente.",
+    "pagina": "NetLogo_3D/index.html",
+    "ancla": "geometr%C3%ADa_fractal_3d"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "ejemplos construidos en el espacio",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -4049,6 +5096,30 @@
   {
    "a": {
     "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.triangulo_sierpinski",
+    "nombre": "Triángulo de Sierpinski",
+    "capitulo": "Ejemplos de IFS. Conjuntos autosimilares y autoafines",
+    "descripcion": "Atractor de las tres homotecias de razón $\\frac12$ centradas en los vértices de un triángulo equilátero $T$; como $F(T)\\subset T$, es $\\bigcap_nF^{(n)}(T)$ (se quita el triángulo central en cada paso). Es el hilo conductor del curso.",
+    "pagina": "Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html",
+    "ancla": "conjuntos_autosimilares"
+   },
+   "b": {
+    "libro": "NetLogo",
+    "id": "proyectos.automata_celular_elemental",
+    "nombre": "Autómata celular unidimensional (reglas elementales)",
+    "capitulo": "Propuesta de proyectos",
+    "descripcion": "Fila de celdas iguales con dos estados que se actualizan a la vez según una regla de transición que depende de su estado y el de sus dos vecinas; las 256 reglas elementales se numeran por el número binario de su tabla (p. ej. 30, 90, 150, 184, 232).",
+    "pagina": "Proyectos/index.html",
+    "ancla": "aut%C3%B3matas_celulares"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la regla 90 dibuja el triángulo de Sierpinski",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
     "id": "lap.forma_dirichlet_finita",
     "nombre": "Formas de Dirichlet en un conjunto finito",
     "capitulo": "El laplaciano en los conjuntos postcríticamente finitos",
@@ -4071,6 +5142,33 @@
    "propuesta": "no",
    "propuesta_de": "Claude (Opus 5.5)",
    "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "Fractales y Procesos Iterados",
+    "id": "ifs.palabras_codigos",
+    "nombre": "Palabras y espacio de códigos",
+    "capitulo": "El espacio de códigos y el atractor",
+    "descripcion": "Las palabras finitas $W_m=\\{1,\\dots,N\\}^m$, $W_*=\\bigcup_mW_m$, y el espacio shift $\\Sigma=\\{1,\\dots,N\\}^{\\mathbb N}$ de palabras infinitas, con las aplicaciones $\\sigma_k(\\omega)=k\\omega$ y el shift $\\sigma(\\omega_1\\omega_2\\cdots)=\\omega_2\\omega_3\\cdots$.",
+    "pagina": "El_Espacio_de_Codigos_y_el_Atractor/index.html",
+    "ancla": null
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.alfabeto",
+    "nombre": "Alfabeto",
+    "capitulo": "Preliminares",
+    "descripcion": "Un conjunto no vacío Σ cuyos elementos se llaman símbolos.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "alfabetos_cadenas_y_lenguajes"
+   },
+   "formas": [
+    "alfabeto"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "las palabras del espacio de códigos lo son sobre el alfabeto {1,…,N}",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -4151,6 +5249,226 @@
    ],
    "propuesta": "no",
    "propuesta_de": "Claude (Opus 5.5)",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "una_sola_tortuga.bucle_infinito",
+    "nombre": "Bucle sin fin (loop) y stop",
+    "capitulo": "Usando NetLogo como un Logo clásico. El caso de una sola tortuga",
+    "descripcion": "Estructura loop [ acciones ], que repite un bloque indefinidamente y solo se detiene con stop (normalmente dentro de un condicional), que acaba el bloque o procedimiento en curso; desde el menú, Tools > Halt detiene todo.",
+    "pagina": "Una_Sola_Tortuga/index.html",
+    "ancla": "algunas_estructuras_b%C3%A1sicas_de_programaci%C3%B3n/repeticiones_sin_parada"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.problema_parada",
+    "nombre": "Problema de la parada",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "HALT(x, y), que vale 1 si φ_y(x) está definida y 0 si no, no es computable: un programa que la usara para no parar justo cuando su propio índice para llega a una contradicción. Por tanto, el conjunto de la parada K = {n : φ_n(n)↓} no es recursivo.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "el_problema_de_la_parada"
+   },
+   "formas": [
+    "halt"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "una orden del menú que detiene el modelo y la función HALT",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "conjuntos_de_agentes.consultas_sobre_conjuntos",
+    "nombre": "Consultas sobre conjuntos de agentes (any?, all?, count)",
+    "capitulo": "Descubriendo la potencia de NetLogo: Los Conjuntos de Agentes",
+    "descripcion": "Reportes que inspeccionan un conjunto de agentes: si tiene algún agente (any?), si todos sus agentes cumplen una condición (all?), cuántos tiene (count), si un agente pertenece a él (member?) y si un dato es un conjunto de agentes (is-agentset?).",
+    "pagina": "Conjuntos_de_Agentes/index.html",
+    "ancla": "inspeccionando_conjuntos_de_agentes"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.conjunto",
+    "nombre": "Conjunto",
+    "capitulo": "Preliminares",
+    "descripcion": "Colección de elementos, con la pertenencia (x ∈ A), la igualdad (mismos elementos) y la inclusión A ⊆ B (todo elemento de A lo es de B); la igualdad equivale a la doble inclusión. Conjuntos especiales: ℕ y el vacío ∅.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "conjuntos"
+   },
+   "formas": [
+    "conjunto vacio"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "solo coinciden por «conjunto vacío»",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "listas.filter",
+    "nombre": "Filtrado de listas (filter)",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Reporte filter [ x -> condición ] lista, que devuelve los elementos de la lista que verifican un predicado, escrito como un procedimiento anónimo de una entrada; es el análogo para listas de with.",
+    "pagina": "Listas/index.html",
+    "ancla": "filtrado_de_listas"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.predicado",
+    "nombre": "Predicado",
+    "capitulo": "Preliminares",
+    "descripcion": "Una función total P: A → {0, 1}, con 1 como verdadero y 0 como falso; se combinan con ¬, ∧ y ∨, que también se pueden ver como composiciones de funciones.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "predicados"
+   },
+   "formas": [
+    "predicado"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "regla",
+   "por_que": "solo coinciden por «predicado», marcado como genérico",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.lista",
+    "nombre": "Lista",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "Estructura ordenada, no necesariamente homogénea, que almacena muchos datos (incluso otras listas) entre corchetes; se construye con list, n-values o range, se manipula con las mismas operaciones que las cadenas (también insert-item) y con fput, lput y sentence, y admite funciones numéricas como sum o mean.",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "centro_de_comandos/trabajando_con_listas_datos_compuestos"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "listas.lista",
+    "nombre": "Lista",
+    "capitulo": "Programas sobre Listas",
+    "descripcion": "Los datos de GOTO-L: el menor conjunto 𝔻 que contiene la lista vacía nil y, con a y b, cons(a, b) (un árbol binario finito); hd y tl dan su cabeza y su cola, con hd(nil) = tl(nil) = nil. Toda lista es [a1, …, ak] de una única manera.",
+    "pagina": "Listas/index.html",
+    "ancla": "listas"
+   },
+   "formas": [
+    "lista",
+    "lista vacia",
+    "listas"
+   ],
+   "nombres": [
+    "lista"
+   ],
+   "por_que": "una es la codificación con números y la otra, la estructura de datos",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "una_sola_tortuga.recursion",
+    "nombre": "Recursión",
+    "capitulo": "Usando NetLogo como un Logo clásico. El caso de una sola tortuga",
+    "descripcion": "Técnica en la que un procedimiento se llama a sí mismo (procedimiento recursivo), normalmente variando sus datos de entrada; necesita una condición de parada antes de la llamada o que controle cuándo se hace.",
+    "pagina": "Una_Sola_Tortuga/index.html",
+    "ancla": "algunas_estructuras_b%C3%A1sicas_de_programaci%C3%B3n/llamadas_recursivas"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "funciones_recursivas.mu_recursion",
+    "nombre": "μ-recursión",
+    "capitulo": "Funciones Recursivas",
+    "descripcion": "f_μ(x) = (μy)(f(x, y) = 0): el menor y con f(x, y) = 0 y f(x, z) definida para todo z < y, si existe; si no, no está definida. Es una búsqueda que puede no acabar.",
+    "pagina": "Funciones_Recursivas/index.html",
+    "ancla": "la_clase_de_las_funciones_recursivas"
+   },
+   "formas": [
+    "recursion"
+   ],
+   "nombres": [
+    "recursion"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "la μ-recursión es una búsqueda, no una llamada a sí misma; ya se enlaza con la recursión primitiva",
+   "decision": "no"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "una_sola_tortuga.recursion",
+    "nombre": "Recursión",
+    "capitulo": "Usando NetLogo como un Logo clásico. El caso de una sola tortuga",
+    "descripcion": "Técnica en la que un procedimiento se llama a sí mismo (procedimiento recursivo), normalmente variando sus datos de entrada; necesita una condición de parada antes de la llamada o que controle cuándo se hace.",
+    "pagina": "Una_Sola_Tortuga/index.html",
+    "ancla": "algunas_estructuras_b%C3%A1sicas_de_programaci%C3%B3n/llamadas_recursivas"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "funciones_recursivas.recursion_primitiva",
+    "nombre": "Recursión primitiva",
+    "capitulo": "Funciones Recursivas",
+    "descripcion": "f = R(g, h) es la única función con f(x, 0) ≃ g(x) y f(x, y+1) ≃ h(x, y, f(x, y)); con n = 0, R(a, h) parte de una constante a.",
+    "pagina": "Funciones_Recursivas/index.html",
+    "ancla": "la_clase_de_las_funciones_recursivas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la versión formal del procedimiento que se llama a sí mismo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "NetLogo",
+    "id": "listas.recursion_sobre_listas",
+    "nombre": "Recursión sobre listas",
+    "capitulo": "Uso avanzado de listas",
+    "descripcion": "Forma de definir reportes sobre listas aprovechando su definición constructiva: un caso base para la lista vacía y un caso recursivo que descompone la lista en su primer elemento y el resto (first y but-first), como en longitud o suma.",
+    "pagina": "Listas/index.html",
+    "ancla": "recursi%C3%B3n_en_listas"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "listas.lista",
+    "nombre": "Lista",
+    "capitulo": "Programas sobre Listas",
+    "descripcion": "Los datos de GOTO-L: el menor conjunto 𝔻 que contiene la lista vacía nil y, con a y b, cons(a, b) (un árbol binario finito); hd y tl dan su cabeza y su cola, con hd(nil) = tl(nil) = nil. Toda lista es [a1, …, ak] de una única manera.",
+    "pagina": "Listas/index.html",
+    "ancla": "listas"
+   },
+   "formas": [
+    "lista vacia"
+   ],
+   "propuesta": "relacionado",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "la definición recursiva de las listas es la que se recorre con esa recursión",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
+    "nombre": "Cadenas, bifurcaciones y colisionadores",
+    "capitulo": "Modelos causales basados en grafos",
+    "descripcion": "Las tres estructuras de tres nodos de un camino: cadena (A → B → C), bifurcación (A ← B → C, B causa común) y colisionador (A → B ← C). En las dos primeras A y C son dependientes, pero independientes dado B; en el colisionador, al revés: independientes, y dependientes al condicionar por B o un descendiente suyo.",
+    "pagina": "Modelos_Causales_Basados_en_Grafos/index.html",
+    "ancla": "dseparaci%C3%B3n"
+   },
+   "b": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "preliminares.cadena",
+    "nombre": "Cadena",
+    "capitulo": "Preliminares",
+    "descripcion": "Una tupla de símbolos de Σ, escrita a1…an, con su longitud |u|, la palabra vacía λ, el conjunto Σ* de todas las palabras y la concatenación uv; también subcadena, prefijo y sufijo.",
+    "pagina": "Preliminares/index.html",
+    "ancla": "alfabetos_cadenas_y_lenguajes"
+   },
+   "formas": [
+    "cadena"
+   ],
+   "propuesta": "no",
+   "propuesta_de": "Claude (Opus 5.6)",
+   "por_que": "cadena de tres nodos de un grafo y cadena de símbolos",
    "decision": "no"
   }
  ]

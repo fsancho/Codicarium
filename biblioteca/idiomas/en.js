@@ -328,6 +328,7 @@
 "Coinciden por esta forma. Pulsa para marcarla como genérica": "They match on this form. Click to mark it as generic",
 "Propuesta:": "Proposal:",
 "ya no coinciden": "no longer match",
+"Puesta a mano": "Added by hand",
 "Volver a «sin decidir»": "Back to “undecided”",
 "{n} de {total} · {decididas} decididas": "{n} of {total} · {decididas} decided",
 "Ninguna pareja con estos filtros.": "No pairs with these filters.",

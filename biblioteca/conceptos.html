@@ -277,7 +277,7 @@ function tarjeta(p) {
   const formas = (p.formas || []).map(f => `<span class="forma${gen.has(f) ? ' generica' : ''}" data-forma="${esc(f)}"
       title="${gen.has(f) ? t('Genérica: pulsa para que vuelva a contar') : t('Coinciden por esta forma. Pulsa para marcarla como genérica')}">${esc(f)}</span>`).join('');
   const prop = p.propuesta ? `<span class="propuesta">${t('Propuesta:')} <span class="que">${esc(NOMBRE_DECISION[p.propuesta] || p.propuesta)}</span>
-      <span class="de">(${esc(p.propuesta_de || '')})</span>${p.por_que ? ' — ' + esc(p.por_que) : ''}</span>` : '<span class="nota">' + t('sin propuesta') + '</span>';
+      <span class="de">(${esc(p.propuesta_de || '')})</span>${p.por_que ? ' — ' + esc(p.por_que) : ''}</span>` : p.a_mano ? '<span class="nota">' + t('Puesta a mano') + (p.por_que ? ' — ' + esc(p.por_que) : '') + '</span>' : '<span class="nota">' + t('sin propuesta') + '</span>';
   const bot = d => `<button class="d-${d}${p.decision === d ? ' activo' : ''}" data-decidir="${d}">${NOMBRE_DECISION[d]}</button>`;
   return `<div class="pareja${p.decision ? ' d-' + p.decision : ''}" data-clave="${esc(p.clave)}">
     <div class="lados">${lado(p.a)}${lado(p.b)}</div>
