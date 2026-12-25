@@ -17,8 +17,8 @@ que el autor lo haya pedido en esta conversación («súbelo», «propágalo», 
    con `../HowACodexIsMade`, el tutorial inglés con el sistema de aquí; `--rapida` se salta los resultados, las
    prácticas y las páginas en Chrome, que son lo lento: unos 5 min en total). Sus avisos pueden ser esperados (un
    registro que el sistema nuevo escribe distinto): mirarlos antes de seguir.
-2. **Los códices**: los de la lista de `CLAUDE.md` (hoy IA, Lógica, FYPI, NetLogo, Inferencia Causal y el
-   tutorial en inglés, HowACodexIsMade; carpetas hermanas de esta). Un códice sin remoto recibe el commit sin push
+2. **Los códices**: los de la lista de `CLAUDE.md`, que es la misma de `CODICES` en `propagar.sh`
+   (carpetas hermanas de esta). Un códice sin remoto recibe el commit sin push
    y no se publica (tampoco uno sin `[web] url`). Mira si en `C:\Users\fsancho\Proyectos` ha aparecido otro códice (tiene `libro.toml` y
    `sistema.toml`): si es así, pregunta al autor si se añade a la lista (de `CLAUDE.md` y de `propagar.sh`).
 3. **`git status` en Codicarium**: hay sesiones en paralelo. Añade solo los ficheros de ESTE cambio (nunca
