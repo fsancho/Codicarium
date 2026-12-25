@@ -72,6 +72,9 @@ node pruebas/navegador.mjs "http://127.0.0.1:8117/Temas/Librerias_y_Practicas/in
   --espera=5000 --foto=<scratch>/x.png --elemento=".asis-redactar"
 ```
 
+Una página ENTERA, con `--tira=<scratch>/x.png` (`--trozos=5`): varias capturas seguidas con una sola carga. Con otros
+Chromes a la vez la página tarda en salir del velo de carga: navegador.mjs la espera (hasta 40 s más); no más de 2 o 3 a la vez.
+
 La ventana mide 1300 × 3200 (casi toda la página cabe sin desplazarse); `--ancho=` y `--alto=` la cambian (un alto
 normal, p. ej. `--alto=700`, para las páginas que ocupan la ventana, como el mapa). Las capturas que se quedan en el
 códice de ejemplo (las figuras del tutorial) no se sacan a mano: `herramientas/libro/capturas/capturas.jl`

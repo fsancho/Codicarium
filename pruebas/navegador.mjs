@@ -4,6 +4,7 @@
 //
 //   --espera=ms        cuánto esperar tras cargar antes de evaluar (4000; markdeep y MathJax tardan)
 //   --foto=x.png       captura de la página (o de --elemento) en ese fichero
+//   --tira=x           la página entera en trozos, con una sola carga: x_0.png, x_1.png… (--trozos=5)
 //   --elemento=css     el elemento que se captura (si no, la ventana entera)
 //   --ancho=px         ancho de la ventana (1300)
 //   --alto=px          alto de la ventana (3200: casi toda la página cabe; menos, para las páginas que ocupan la ventana)
@@ -54,6 +55,12 @@ ws.onmessage = m => {
 await cmd('Runtime.enable'); await cmd('Page.enable');
 await cmd('Page.navigate', { url: URL_ });
 await espera(Number(op.espera || 4000));
+// (con el ordenador ocupado la página puede seguir detrás del velo de carga: se la espera, hasta 40 s más)
+for (let i = 0; i < 80; i++) {
+  const q = await cmd('Runtime.evaluate', { returnByValue: true, expression: "document.readyState !== 'complete' || document.documentElement.classList.contains('libro-cargando')" });
+  if (!q.result?.value) { if (i) await espera(1500); break; }
+  await espera(500);
+}
 
 const r = await cmd('Runtime.evaluate', { expression: EXPR, returnByValue: true, awaitPromise: true });
 if (r.exceptionDetails) console.log('EXCEPCIÓN:', r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -75,6 +82,15 @@ if (op.foto) {
   const s = await cmd('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!clip && !clip.cabe, ...(clip ? { clip: {x: clip.x, y: clip.y, width: clip.width, height: clip.height, scale: 1} } : {}) });
   writeFileSync(op.foto, Buffer.from(s.data, 'base64'));
   console.log('captura:', op.foto);
+}
+// la página entera, a trozos y en una sola carga: --tira=x (x_0.png, x_1.png…)
+if (op.tira) {
+  const paso = Number(op.alto || 3200) - 100;
+  for (let k = 0; k < Number(op.trozos || 5); k++) {
+    await cmd('Runtime.evaluate', { awaitPromise: true, expression: `new Promise(r => { scrollTo(0, ${k * paso}); setTimeout(r, 900); })` });
+    const s = await cmd('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(`${op.tira}_${k}.png`, Buffer.from(s.data, 'base64'));
+  }
 }
 if (errores.length) console.log('ERRORES:', errores);
 acabar(0);
