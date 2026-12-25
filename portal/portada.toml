@@ -50,6 +50,10 @@ en = {titulo = "How does the complex come out of the simple?"}
 titulo = "¿Hasta dónde llega un razonamiento?"
 codices = ["Lógica Informática", "Teoría de la Computabilidad"]
 en = {titulo = "How far can reasoning go?"}
+[[grupo]]
+titulo = "¿Qué hay de cierto en el azar?"
+codices = ["Probabilidad con simulación"]
+en = {titulo = "What is certain about chance?"}
 
 # cada códice: su nombre corto (en el campo de conceptos) y una frase para quien no lo conoce
 [[codice]]
@@ -81,6 +85,11 @@ titulo = "Teoría de la Computabilidad"
 corto = "Computabilidad"
 frase = "Por qué hay problemas que ningún programa resolverá."
 en = {corto = "Computability", frase = "Why there are problems no program will ever solve."}
+[[codice]]
+titulo = "Probabilidad con simulación"
+corto = "Probabilidad"
+frase = "Primero se tiran los dados; después se demuestra por qué salió eso."
+en = {corto = "Probability", frase = "First you roll the dice; then you prove why it came out that way."}
 
 # «Haz el tuyo»: la franja del final (sin esta tabla, no sale). codices: los que enseñan a hacer un códice, que salen aquí
 # y no en el estante

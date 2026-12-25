@@ -40,3 +40,6 @@ ficha = "https://fsancho.github.io/Introduccion-a-la-Inferencia-Causal/libro.jso
 
 [[libro]]
 ficha = "https://fsancho.github.io/Teoria-de-la-Computabilidad/libro.json"
+
+[[libro]]
+ficha = "https://fsancho.github.io/Probabilidad-con-simulacion/libro.json"

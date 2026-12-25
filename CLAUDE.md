@@ -45,6 +45,9 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
   - *Teoría de la Computabilidad*: `C:\Users\fsancho\Proyectos\TeoriaDeLaComputabilidad` (de cuatro entradas en
     markdeep 1, desde el 21-12-2026; su código es SOLO JavaScript, sin Julia; fuentes en un repositorio privado y la web
     en otro público, `https://fsancho.github.io/Teoria-de-la-Computabilidad/`).
+  - *Probabilidad con simulación*: `C:\Users\fsancho\Proyectos\ProbabilidadConSimulacion` (escrito como códice desde el
+    principio, sin LaTeX de origen; en la lista desde el 25-12-2026; fuentes en un repositorio privado y la web en otro
+    público, `https://fsancho.github.io/Probabilidad-con-simulacion/`).
   Al propagar, SIEMPRE a todos los de esta lista.
   Al cambiar el sistema: probarlo aquí, `actualizar_sistema.jl <libro>` (la lista) en cada libro y, con permiso del
   autor, `--aplicar` (exige git limpio en el libro: si tiene trabajo a medias, se deja para más tarde).

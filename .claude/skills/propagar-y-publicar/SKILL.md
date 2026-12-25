@@ -1,6 +1,6 @@
 ---
 name: propagar-y-publicar
-description: Llevar un cambio del sistema Codicarium a los seis códices (actualizar_sistema.jl --aplicar, commit y push en cada uno) y volver a publicar sus webs en GitHub Pages, comprobando que la web publicada ya sirve el cambio. Úsala cuando el autor pida «súbelo», «propágalo», «publica las webs» o el ciclo habitual tras un cambio del sistema; también para publicar solo la web de un códice tras cambiar su contenido o su libro.toml.
+description: Llevar un cambio del sistema Codicarium a todos los códices de la lista (actualizar_sistema.jl --aplicar, commit y push en cada uno) y volver a publicar sus webs en GitHub Pages, comprobando que la web publicada ya sirve el cambio. Úsala cuando el autor pida «súbelo», «propágalo», «publica las webs» o el ciclo habitual tras un cambio del sistema; también para publicar solo la web de un códice tras cambiar su contenido o su libro.toml.
 ---
 
 # Propagar el sistema y publicar las webs
