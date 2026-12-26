@@ -1,0 +1,75 @@
+# portal/itinerarios/leer-lo-que-no-es-para-ti.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Leer lo que no es para ti"
+descripcion = "Una carta cifrada habla más de lo que parece: las letras tienen costumbres. De ahí salen maneras muy distintas de leerla. Y hay una sola forma de que no diga nada, que cuesta cara."
+para = "Quien disfruta con los mensajes en clave y quiere saber por qué unos se rompen y otros no."
+trae = "Contar, y probabilidades sencillas."
+orden = 25
+[en]
+titulo = "Reading what is not meant for you"
+descripcion = "A letter in cipher says more than it seems to: letters have habits. That leads to very different ways of reading it. And there is only one way to make it say nothing, and it is expensive."
+para = "Anyone who enjoys coded messages and wants to know why some break and others do not."
+trae = "Counting, and simple probabilities."
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Qué es una pista"
+porque = "La regla de Bayes dice cuánto cambia una creencia al ver algo. De eso vive quien descifra: un texto cifrado le sirve si, al verlo, unos mensajes le parecen más probables que otros."
+conceptos = ["un_positivo_que_casi_nunca_lo_es.bayes"]
+recordar = ["un_positivo_que_casi_nunca_lo_es.condicionada"]
+en = {titulo = "What a clue is", porque = "Bayes’ rule says how much a belief changes when you see something. Codebreakers live off that: a ciphertext helps them if, once seen, some messages look likelier than others."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "Una palabra que se repite"
+porque = "Se suma al mensaje una palabra secreta, una y otra vez. Durante siglos pareció imposible de romper. La propia repetición la delata: el cifrado dice cuánto mide la palabra."
+conceptos = ["la_clave_que_se_repite.vigenere", "la_clave_que_se_repite.coincidencias_longitud"]
+recordar = ["la_clave_que_se_repite.indice_coincidencia", "la_letra_del_dni.congruencia"]
+en = {titulo = "A word that repeats", porque = "A secret word is added to the message, over and over. For centuries it seemed unbreakable. The repetition itself gives it away: the ciphertext tells you how long the word is."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Una letra detrás de otra"
+porque = "Para saber si un texto suena a idioma basta mirar qué letra sigue a cuál. Una lista donde lo siguiente depende solo de lo último se llama cadena de Márkov, y nació precisamente contando letras."
+conceptos = ["olvidar_el_principio.cadena_markov"]
+en = {titulo = "One letter after another", porque = "To tell whether a text sounds like a language, it is enough to look at which letter follows which. A list where the next item depends only on the last one is called a Markov chain, and it was born counting letters."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Descifrar dando palos de ciego"
+porque = "Se prueba una clave cualquiera y se hacen cambios al azar. Si el texto suena mejor, se acepta casi siempre; si no, casi nunca. Al rato se puede leer."
+conceptos = ["descifrar_un_mensaje_al_azar.metropolis"]
+recordar = ["descifrar_un_mensaje_al_azar.equilibrio_detallado", "descifrar_un_mensaje_al_azar.equilibrio_estacionaria", "olvidar_el_principio.convergencia_cadenas", "descifrar_un_mensaje_al_azar.constante_desconocida"]
+en = {titulo = "Deciphering by groping about", porque = "Try any key and make random changes. If the text sounds better, the change is nearly always accepted; if not, hardly ever. After a while, you can read it."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "El secreto perfecto"
+porque = "Si la clave es tan larga como el mensaje, se sortea y no se vuelve a usar, no hay nada que leer: el cifrado no es ninguna pista. Se demuestra en unas líneas."
+conceptos = ["un_secreto_perfecto.secreto_perfecto", "un_secreto_perfecto.cuaderno_perfecto"]
+recordar = ["la_letra_que_sigue.informacion_mutua"]
+en = {titulo = "The perfect secret", porque = "If the key is as long as the message, drawn at random and never used again, there is nothing to read: the ciphertext is no clue at all. The proof takes a few lines."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "El precio, y lo que pasa por no pagarlo"
+porque = "Hacen falta tantas claves como mensajes. Cuando se quiere ahorrar y se usa la misma dos veces, el secreto se deshace entero."
+conceptos = ["un_secreto_perfecto.precio_secreto", "un_secreto_perfecto.reuso_cuaderno"]
+recordar = ["la_letra_que_sigue.regla_cadena"]
+en = {titulo = "The price, and what happens if you do not pay it", porque = "You need as many keys as messages. Try to save by using the same one twice, and the whole secret comes undone."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Fabricar números que parecen sorteados"
+porque = "La tentación es fabricar la clave con una regla, como hacen los ordenadores con sus dados. Para simular sirve de sobra."
+conceptos = ["fabricar_azar.pseudoaleatorios"]
+recordar = ["elegir_una_cuerda_al_azar.uniforme"]
+en = {titulo = "Making numbers that look random", porque = "The temptation is to make the key with a rule, as computers do with their dice. For simulating, that is more than enough."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "Que nadie los distinga"
+porque = "Para un secreto no basta con que lo parezcan. Con ocho letras conocidas se adivina todo lo demás, salvo que la regla sea de otra clase. Qué habría que pedirle, y por qué no se sabe si existe."
+conceptos = ["una_maquina_de_fabricar_claves.complejidad_lineal", "una_maquina_de_fabricar_claves.pseudoaleatorio"]
+recordar = ["una_maquina_de_fabricar_claves.registro"]
+en = {titulo = "So that nobody can tell", porque = "For a secret, looking random is not enough. Eight known letters are enough to guess all the rest, unless the rule is of another kind. What we would have to ask of it, and why nobody knows whether it exists."}

@@ -66,6 +66,14 @@
    "conceptos": 88,
    "huella": "0100b3506158",
    "buscado": "2026-12-26"
+  },
+  {
+   "titulo": "Información y criptografía",
+   "web": "https://fsancho.github.io/Informacion-y-criptografia/",
+   "anadido": "2026-12-26",
+   "conceptos": 98,
+   "huella": "60fadc16dab5",
+   "buscado": "2026-12-26"
   }
  ],
  "genericos": [
@@ -6474,6 +6482,470 @@
   },
   {
    "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "complejos.clases_wolfram",
+    "nombre": "Clases de Wolfram",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "descripcion": "Los autómatas celulares caen en cuatro clases: uniforme (250), estructuras estables o periódicas (108, 184), caos de aspecto aleatorio (30, 90) y complejidad, con estructuras que se mueven e interactúan (110), \"en el borde del caos\". Se distinguen por su sensibilidad a las condiciones iniciales; la regla 30 se ha usado como generador pseudoaleatorio.",
+    "pagina": "Sistemas_Complejos/index.html",
+    "ancla": "aut%C3%B3matas_celulares_elementales/las_cuatro_clases_de_wolfram"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "una_maquina_de_fabricar_claves.pseudoaleatorio",
+    "nombre": "Generador pseudoaleatorio",
+    "capitulo": "Una máquina de fabricar claves",
+    "descripcion": "Una función que estira una clave corta en una lista que ningún programa rápido distingue de una sorteada.",
+    "pagina": "Una_Maquina_de_Fabricar_Claves/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_deber%C3%ADa_querer_decir_parecer_sorteado"
+   },
+   "formas": [
+    "generador pseudoaleatorio"
+   ],
+   "por_que": "la regla 30 se usó para fabricar azar; aquí, qué hay que exigirle",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "lpo.completitud_refutacion",
+    "nombre": "Completitud de la refutación por resolución",
+    "capitulo": "Lógica de Primer Orden",
+    "descripcion": "Un conjunto de cláusulas es insatisfactible si y solo si de él se puede deducir la cláusula vacía por resolución (con factorización), resultado de Robinson (1965).",
+    "pagina": "Logica_Primer_Orden/index.html",
+    "ancla": "resoluci%C3%B3n_en_primer_orden"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_candado_abierto.factorizar",
+    "nombre": "Separar un producto de primos",
+    "capitulo": "Un candado abierto",
+    "descripcion": "Encontrar los dos primos a partir de su producto. Quien lo haga abre el candado, y nadie sabe hacerlo deprisa.",
+    "pagina": "Un_Candado_Abierto/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_guarda_la_llave"
+   },
+   "formas": [
+    "factorizacion"
+   ],
+   "por_que": "allí se factoriza una cláusula, no un número",
+   "decision": "no",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "redes.entropia_cruzada",
+    "nombre": "Coste de entropía cruzada",
+    "capitulo": "RN Feed-Forward",
+    "descripcion": "Función de coste C = −(1/|T|) Σ [y ln a + (1 − y) ln(1 − a)], adecuada para salidas sigmoide interpretadas como probabilidades; penaliza mucho las predicciones seguras y equivocadas.",
+    "pagina": "Redes_Feed_Forward/index.html",
+    "ancla": "funciones_de_coste"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.gibbs",
+    "nombre": "Lema de Gibbs",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "Contar con unas probabilidades que no son las verdaderas sale siempre más caro que contar con las buenas.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "la_teor%C3%ADa/el_lema_que_lo_sostiene_todo"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "con dos clases, lo que se paga por creer otra cosa",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "reduccion.divergencia_kl",
+    "nombre": "Divergencia de Kullback-Leibler",
+    "capitulo": "Reducción de Dimensionalidad",
+    "descripcion": "Medida KL(P‖Q) = Σ p log(p/q) de lo distinta que es una distribución Q de otra P; vale 0 cuando son iguales y no es simétrica. t-SNE la minimiza, penalizando sobre todo que vecinos del espacio original queden lejos en el plano.",
+    "pagina": "Reduccion_Dimensionalidad/index.html",
+    "ancla": "m%C3%A9todos_no_lineales/tsne"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.divergencia",
+    "nombre": "Divergencia",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "Los bits de más que se pagan por creer unas probabilidades cuando las verdaderas son otras.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_creer_otras_probabilidades"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma medida, allí para dibujar datos en el plano",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "generativas.kl_gaussianas",
+    "nombre": "Divergencia KL entre gaussianas",
+    "capitulo": "RN Generativas",
+    "descripcion": "La divergencia KL entre una gaussiana diagonal N(μ, σ²I) y N(0, I) tiene la forma cerrada −(1/2) Σ (1 + log σ_i² − μ_i² − σ_i²), lo que permite calcular y derivar explícitamente ese término del coste del VAE.",
+    "pagina": "Redes_Generativas/index.html",
+    "ancla": "hacia_modelos_generativos_m%C3%A1s_complejos/variational_autoencoder_vae"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.divergencia",
+    "nombre": "Divergencia",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "Los bits de más que se pagan por creer unas probabilidades cuando las verdaderas son otras.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_creer_otras_probabilidades"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la divergencia entre dos campanas",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "redes.entropia_cruzada_categorica",
+    "nombre": "Entropía cruzada categórica",
+    "capitulo": "RN Feed-Forward",
+    "descripcion": "Coste para clasificación con k clases y salida softmax: C = −(1/|T|) Σ Σ_i y_i ln a_i; con etiquetas one-hot se reduce a −ln de la probabilidad asignada a la clase correcta.",
+    "pagina": "Redes_Feed_Forward/index.html",
+    "ancla": "funciones_de_coste/varias_clases_softmax_y_entrop%C3%ADa_cruzada"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.gibbs",
+    "nombre": "Lema de Gibbs",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "Contar con unas probabilidades que no son las verdaderas sale siempre más caro que contar con las buenas.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "la_teor%C3%ADa/el_lema_que_lo_sostiene_todo"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la suma que se hace pequeña al entrenar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arboles.entropia",
+    "nombre": "Entropía de Shannon",
+    "capitulo": "Árboles de Decisión",
+    "descripcion": "Medida de la incertidumbre sobre la clase de una muestra: E(S) = −Σ p_c log₂ p_c, donde p_c es la proporción de ejemplos de la clase c. Vale 0 en una muestra homogénea y es máxima (log₂ k) cuando las k clases están equidistribuidas; con dos clases es la entropía binaria.",
+    "pagina": "Arboles_de_Decision/index.html",
+    "ancla": "el_algoritmo_id3/entrop%C3%ADa_de_shannon"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.entropia",
+    "nombre": "Entropía",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "La sorpresa media de una fuente: cuántas preguntas de sí o no hacen falta, de media, para salir de dudas.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "la_teor%C3%ADa/cu%C3%A1nto_vale_una_respuesta"
+   },
+   "formas": [
+    "entropia"
+   ],
+   "por_que": "la misma fórmula, allí para elegir la pregunta de un árbol de decisión",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arboles.ganancia_informacion",
+    "nombre": "Ganancia de información",
+    "capitulo": "Árboles de Decisión",
+    "descripcion": "Disminución de la entropía al dividir una muestra D según los valores de un atributo X: Gain(T, X) = E(T, D) − Σ_v p(v) E(T, D_v), donde la suma es la entropía media ponderada de las submuestras. ID3 elige en cada nodo el atributo de mayor ganancia.",
+    "pagina": "Arboles_de_Decision/index.html",
+    "ancla": "el_algoritmo_id3/aplicaci%C3%B3n_de_la_entrop%C3%ADa_id3"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_letra_que_sigue.informacion_mutua",
+    "nombre": "Información mutua",
+    "capitulo": "La letra que sigue",
+    "descripcion": "Lo que una cosa cuenta de otra: la duda que había menos la que queda. Es la misma en los dos sentidos.",
+    "pagina": "La_Letra_que_Sigue/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_falta_cuando_ya_se_sabe_algo"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "lo que un atributo dice de la clase",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "arboles.ganancia_informacion",
+    "nombre": "Ganancia de información",
+    "capitulo": "Árboles de Decisión",
+    "descripcion": "Disminución de la entropía al dividir una muestra D según los valores de un atributo X: Gain(T, X) = E(T, D) − Σ_v p(v) E(T, D_v), donde la suma es la entropía media ponderada de las submuestras. ID3 elige en cada nodo el atributo de mayor ganancia.",
+    "pagina": "Arboles_de_Decision/index.html",
+    "ancla": "el_algoritmo_id3/aplicaci%C3%B3n_de_la_entrop%C3%ADa_id3"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.agrupar",
+    "nombre": "Preguntar reparte la entropía",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "La entropía de un reparto es la de la primera pregunta más la media de lo que queda en cada lado.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_hay_que_partir_por_el_peso"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la pregunta que más duda quita",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.imposibilidad_acuerdo",
+    "nombre": "Imposibilidad del acuerdo con un canal que pierde mensajes",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Si cualquier mensaje se puede perder, ningún protocolo finito garantiza el acuerdo: en uno mínimo, el último mensaje no influye en ninguna decisión y se podría quitar. Añadir confirmaciones no da más seguridad: si alguien ataca, la probabilidad de que lo haga solo no cambia; solo se consigue que atacar sea cada vez menos probable.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "la_red_comunicarse_por_un_canal_imperfecto/el_problema_de_los_dos_generales"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "cuanto_cabe_en_un_cable.codificacion_canal",
+    "nombre": "Teorema de codificación del canal",
+    "capitulo": "Cuánto cabe en un cable",
+    "descripcion": "Por debajo de la capacidad se puede mandar con tan pocos errores como se quiera; por encima, casi todo sale mal.",
+    "pagina": "Cuanto_Cabe_en_un_Cable/index.html",
+    "ancla": "la_teor%C3%ADa/el_teorema"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "aquí el error se hace tan pequeño como se quiera; allí, nunca cero",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.independencia",
+    "nombre": "Independencia",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "X e Y son independientes si conocer una no cambia la creencia en la otra: P(X | Y) = P(X), o P(X, Y) = P(X) P(Y); permite descomponer la conjunta en tablas más pequeñas, pero es rara.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/independencia"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_secreto_perfecto.secreto_perfecto",
+    "nombre": "Secreto perfecto",
+    "capitulo": "Un secreto perfecto",
+    "descripcion": "Ver el cifrado no cambia nada de lo que se creía sobre el mensaje: la información mutua es cero.",
+    "pagina": "Un_Secreto_Perfecto/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_es_no_decir_nada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el mensaje y lo cifrado no saben nada uno de otro",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "matematicas.limite_central",
+    "nombre": "Ley de los grandes números y teorema central del límite",
+    "capitulo": "Fundamentos Matemáticos",
+    "descripcion": "La media de n repeticiones independientes de una variable se acerca a su esperanza al crecer n (ley de los grandes números) y se distribuye aproximadamente como una normal de desviación típica σ/√n, sea cual sea la distribución de la variable (teorema central del límite). Explica por qué funcionan las estimaciones por muestreo y por qué su error baja como 1/√n.",
+    "pagina": "Fundamentos_Matematicos/index.html",
+    "ancla": "probabilidad_y_estad%C3%ADstica/la_ley_de_los_grandes_n%C3%BAmeros_y_el_teorema_central_del_l%C3%ADmite"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "lo_que_no_se_puede_encoger.aep",
+    "nombre": "Lo que pasa casi siempre",
+    "capitulo": "Lo que no se puede encoger",
+    "descripcion": "Un mensaje largo tiene, casi con seguridad, una probabilidad cercana a 2 elevado a −nH.",
+    "pagina": "Lo_que_no_se_Puede_Encoger/index.html",
+    "ancla": "la_teor%C3%ADa/lo_t%C3%ADpico"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la sorpresa por letra es una media",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "agentes_llm.modelo_markov_lenguaje",
+    "nombre": "LLM de juguete: cadena de Markov de orden k",
+    "capitulo": "Agentes basados en LLM",
+    "descripcion": "Modelo de lenguaje en el que el estado son las últimas k palabras: p(x_t | x_<t) ≈ p(x_t | x_{t−k}, …, x_{t−1}), estimada contando en un texto qué palabra sigue a cada secuencia de k palabras (los n-gramas de Shannon). Con k pequeño genera texto sin sentido más allá de unas palabras; con k grande casi todos los contextos tienen una sola continuación y el modelo recita el texto de entrenamiento: contar no generaliza.",
+    "pagina": "Agentes_basados_en_LLM/index.html",
+    "ancla": "un_llm_visto_desde_fuera/un_llm_de_juguete"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_letra_que_sigue.entropia_letra",
+    "nombre": "Entropía por letra de un idioma",
+    "capitulo": "La letra que sigue",
+    "descripcion": "La duda que queda sobre la letra siguiente cuando se conocen todas las anteriores.",
+    "pagina": "La_Letra_que_Sigue/index.html",
+    "ancla": "la_teor%C3%ADa/un_n%C3%BAmero_para_todo_el_idioma"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los n-gramas con los que Shannon imitaba el inglés",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "agentes_llm.modelo_markov_lenguaje",
+    "nombre": "LLM de juguete: cadena de Markov de orden k",
+    "capitulo": "Agentes basados en LLM",
+    "descripcion": "Modelo de lenguaje en el que el estado son las últimas k palabras: p(x_t | x_<t) ≈ p(x_t | x_{t−k}, …, x_{t−1}), estimada contando en un texto qué palabra sigue a cada secuencia de k palabras (los n-gramas de Shannon). Con k pequeño genera texto sin sentido más allá de unas palabras; con k grande casi todos los contextos tienen una sola continuación y el modelo recita el texto de entrenamiento: contar no generaliza.",
+    "pagina": "Agentes_basados_en_LLM/index.html",
+    "ancla": "un_llm_visto_desde_fuera/un_llm_de_juguete"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_letra_que_sigue.prediccion_contexto",
+    "nombre": "Medir con lo ya visto engaña",
+    "capitulo": "La letra que sigue",
+    "descripcion": "Con contextos largos un modelo se sabe de memoria el texto con que aprendió. Solo vale medirlo con un texto nuevo.",
+    "pagina": "La_Letra_que_Sigue/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_contar_con_lo_que_ya_se_ha_visto"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "contar qué sigue a cada trozo, y recitar cuando el trozo es largo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "logica.p_vs_np",
+    "nombre": "Problema P = NP",
+    "capitulo": "Lógica Proposicional",
+    "descripcion": "Pregunta abierta sobre si todo problema cuya solución se verifica en tiempo polinomial (NP) puede también resolverse en tiempo polinomial (P); se cree que P ≠ NP.",
+    "pagina": "Logica_Proposicional/index.html",
+    "ancla": "l%C3%B3gica_proposicional/deducci%C3%B3n"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_candado_abierto.factorizar",
+    "nombre": "Separar un producto de primos",
+    "capitulo": "Un candado abierto",
+    "descripcion": "Encontrar los dos primos a partir de su producto. Quien lo haga abre el candado, y nadie sabe hacerlo deprisa.",
+    "pagina": "Un_Candado_Abierto/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_guarda_la_llave"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "separar es fácil de comprobar y no se sabe si es fácil de hacer",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "comunicacion.canal_imperfecto",
+    "nombre": "Red simulada: canal imperfecto",
+    "capitulo": "Comunicación entre Agentes",
+    "descripcion": "Simulación por instantes de una red con latencia aleatoria (los mensajes pueden llegar desordenados), pérdidas con una probabilidad fija y agentes caídos indistinguibles de los lentos; la bitácora se muestra como diagrama de secuencia.",
+    "pagina": "Comunicacion_entre_Agentes/index.html",
+    "ancla": "la_red_comunicarse_por_un_canal_imperfecto"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "cuanto_cabe_en_un_cable.canal_capacidad",
+    "nombre": "Canal y capacidad",
+    "capitulo": "Cuánto cabe en un cable",
+    "descripcion": "Un canal cambia lo que se manda con ciertas probabilidades; su capacidad es la mayor información mutua entre lo que entra y lo que sale.",
+    "pagina": "Cuanto_Cabe_en_un_Cable/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_deja_pasar_un_canal"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un canal que pierde mensajes, simulado",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "probabilidad.regla_bayes",
+    "nombre": "Regla de Bayes",
+    "capitulo": "Razonamiento Probabilístico",
+    "descripcion": "P(a | b) = P(b | a) P(a) / P(b): invierte el sentido del razonamiento y calcula probabilidades de diagnóstico, P(causa | efecto), a partir de las causales y de la probabilidad a priori de la causa.",
+    "pagina": "Razonamiento_Probabilistico/index.html",
+    "ancla": "el_lenguaje_de_la_probabilidad/la_regla_de_bayes"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_secreto_perfecto.cuaderno_perfecto",
+    "nombre": "El cuaderno es perfecto",
+    "capitulo": "Un secreto perfecto",
+    "descripcion": "Con un cuaderno de un solo uso, cualquier mensaje es igual de compatible con el cifrado que se ha visto.",
+    "pagina": "Un_Secreto_Perfecto/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_es_no_decir_nada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "ver lo cifrado no cambia lo que se creía",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "agentes_llm.token",
+    "nombre": "Token y vocabulario",
+    "capitulo": "Agentes basados en LLM",
+    "descripcion": "Unidad con la que trabaja un modelo de lenguaje: un trozo de texto de un vocabulario fijo de decenas a cientos de miles de elementos (palabras frecuentes, trozos de palabras, signos), construido antes de entrenar con algoritmos como la codificación por pares de bytes. Un texto es una secuencia de tokens; por eso al modelo le cuesta contar letras, y todo se mide (y se paga) en tokens.",
+    "pagina": "Agentes_basados_en_LLM/index.html",
+    "ancla": "un_llm_visto_desde_fuera/tokens_y_el_siguiente_token"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "lo_que_no_se_puede_encoger.lempel_ziv",
+    "nombre": "Compresión de Lempel y Ziv",
+    "capitulo": "Lo que no se puede encoger",
+    "descripcion": "Partir el texto en trozos nuevos, cada uno igual a otro anterior más una letra. Comprime sin saber nada del idioma, y a la larga llega a la entropía.",
+    "pagina": "Lo_que_no_se_Puede_Encoger/index.html",
+    "ancla": "la_teor%C3%ADa/aprender_por_el_camino"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un vocabulario de trozos que se repiten",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Inteligencia Artificial en Julia",
+    "id": "clustering.upgma",
+    "nombre": "UPGMA y distancia de Hamming",
+    "capitulo": "Clusterización",
+    "descripcion": "UPGMA es AGNES con conexión media, usado para construir árboles filogenéticos a partir de caracteres de presencia/ausencia comparados con la distancia de Hamming (número de caracteres en que difieren). Ilustra la diferencia entre agrupar por similitud global y reconstruir la historia evolutiva.",
+    "pagina": "Clustering/index.html",
+    "ancla": "algunos_representantes/agnes"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "encontrar_el_bit_estropeado.distancia_hamming",
+    "nombre": "Distancia de Hamming",
+    "capitulo": "Encontrar el bit estropeado",
+    "descripcion": "El número de lugares en que se diferencian dos palabras de la misma longitud.",
+    "pagina": "Encontrar_el_Bit_Estropeado/index.html",
+    "ancla": "la_teor%C3%ADa/estar_lejos"
+   },
+   "formas": [
+    "distancia de hamming"
+   ],
+   "por_que": "allí mide lo distintas que son dos especies",
+   "decision": "relacionado",
+   "a_mano": true
+  },
+  {
+   "a": {
     "libro": "Lógica Informática",
     "id": "lpo.compacidad",
     "nombre": "Teorema de compacidad",
@@ -7453,6 +7925,84 @@
    "formas": [],
    "a_mano": true,
    "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.cierre_congruencia",
+    "nombre": "Cierre por congruencia",
+    "capitulo": "Tableros Semánticos",
+    "descripcion": "Calcula qué términos son iguales a partir de las igualdades de una rama, y la cierra si obliga a s ≠ s o a dos átomos complementarios; equivale a las reglas de igualdad sin añadir fórmulas.",
+    "pagina": "TablerosSemanticosLPO/index.html",
+    "ancla": "tratamiento_de_la_igualdad"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_letra_del_dni.congruencia",
+    "nombre": "Mismo resto",
+    "capitulo": "La letra del DNI",
+    "descripcion": "Dos números son congruentes si dejan el mismo resto al dividirlos entre n. Se puede sumar y multiplicar con los restos.",
+    "pagina": "La_Letra_del_DNI/index.html",
+    "ancla": "la_teor%C3%ADa/restos"
+   },
+   "formas": [
+    "congruencia"
+   ],
+   "por_que": "allí es la igualdad entre términos, no entre restos",
+   "decision": "no",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.igualdad_ts",
+    "nombre": "Igualdad en tableros",
+    "capitulo": "Tableros Semánticos",
+    "descripcion": "Los axiomas de la igualdad (identidad y sustitución) se traducen en las reglas I₁ (t = t) e I₂ (sustituir iguales por iguales).",
+    "pagina": "TablerosSemanticosLPO/index.html",
+    "ancla": "tratamiento_de_la_igualdad"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_letra_del_dni.congruencia",
+    "nombre": "Mismo resto",
+    "capitulo": "La letra del DNI",
+    "descripcion": "Dos números son congruentes si dejan el mismo resto al dividirlos entre n. Se puede sumar y multiplicar con los restos.",
+    "pagina": "La_Letra_del_DNI/index.html",
+    "ancla": "la_teor%C3%ADa/restos"
+   },
+   "formas": [
+    "congruencia"
+   ],
+   "por_que": "allí es la igualdad entre términos, no entre restos",
+   "decision": "no",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Lógica Informática",
+    "id": "lpo.resolucion_no_restringida",
+    "nombre": "Resolución no restringida",
+    "capitulo": "Resolución",
+    "descripcion": "Resolución entre cláusulas con variables usando el UMG de los literales (y la factorización), sin instanciar con términos cerrados.",
+    "pagina": "ResolucionLPO/index.html",
+    "ancla": "resoluci%C3%B3n_no_restringida"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_candado_abierto.factorizar",
+    "nombre": "Separar un producto de primos",
+    "capitulo": "Un candado abierto",
+    "descripcion": "Encontrar los dos primos a partir de su producto. Quien lo haga abre el candado, y nadie sabe hacerlo deprisa.",
+    "pagina": "Un_Candado_Abierto/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_guarda_la_llave"
+   },
+   "formas": [
+    "factorizacion"
+   ],
+   "por_que": "allí se factoriza una cláusula, no un número",
+   "decision": "no",
+   "a_mano": true
   },
   {
    "a": {
@@ -9466,6 +10016,30 @@
   },
   {
    "a": {
+    "libro": "NetLogo",
+    "id": "familiarizandonos.numeros_pseudoaleatorios",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Familiarizándonos con NetLogo",
+    "descripcion": "Números generados por una función determinista a partir de una semilla, que parecen aleatorios; fijar la semilla hace reproducibles los experimentos. En NetLogo, random da un entero en [0,n) y random-float un decimal; un entero entre a y b es a + random (b - a + 1).",
+    "pagina": "Familiarizandonos/index.html",
+    "ancla": "centro_de_comandos/trabajando_con_n%C3%BAmeros_n%C3%BAmeros_aleatorios"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "una_maquina_de_fabricar_claves.pseudoaleatorio",
+    "nombre": "Generador pseudoaleatorio",
+    "capitulo": "Una máquina de fabricar claves",
+    "descripcion": "Una función que estira una clave corta en una lista que ningún programa rápido distingue de una sorteada.",
+    "pagina": "Una_Maquina_de_Fabricar_Claves/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_deber%C3%ADa_querer_decir_parecer_sorteado"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "allí basta con que parezcan aleatorios; aquí se exige que nadie los distinga",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
     "libro": "Introducción a la Inferencia Causal",
     "id": "modelos_causales_basados_en_grafos.cadenas_bifurcaciones_colisionadores",
     "nombre": "Cadenas, bifurcaciones y colisionadores",
@@ -9611,6 +10185,32 @@
    "a_mano": true,
    "por_que": "ni correlación es causa, ni su falta es independencia",
    "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Introducción a la Inferencia Causal",
+    "id": "aprendizaje_de_modelos_causales.tests_independencia_condicional",
+    "nombre": "Tests de independencia condicional",
+    "capitulo": "Aprendizaje de modelos causales",
+    "descripcion": "Contrastes de hipótesis cuya hipótesis nula es que dos variables son independientes dadas otras: chi-cuadrado y G² para variables categóricas, el test Z de Fisher sobre la correlación parcial para variables gaussianas y tests no paramétricos con kernels (HSIC, KCIT). Su elección depende de los datos y condiciona el resultado del descubrimiento.",
+    "pagina": "Aprendizaje_de_Modelos_Causales/index.html",
+    "ancla": "m%C3%A9todos_de_descubrimiento_causal/m%C3%A9todos_basados_en_independencia/tests_de_independencia_condicional"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_letra_que_sigue.informacion_mutua",
+    "nombre": "Información mutua",
+    "capitulo": "La letra que sigue",
+    "descripcion": "Lo que una cosa cuenta de otra: la duda que había menos la que queda. Es la misma en los dos sentidos.",
+    "pagina": "La_Letra_que_Sigue/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_falta_cuando_ya_se_sabe_algo"
+   },
+   "formas": [
+    "informacion mutua"
+   ],
+   "por_que": "vale cero justo cuando las dos cosas son independientes",
+   "decision": "relacionado",
+   "a_mano": true
   },
   {
    "a": {
@@ -9761,6 +10361,54 @@
    "por_que": "la misma traducción; aquí, además, rápida",
    "decision": "relacionado",
    "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "maquinas_de_turing.castor_afanoso",
+    "nombre": "Castor afanoso",
+    "capitulo": "Máquinas de Turing",
+    "descripcion": "Σ(n) es el mayor número de unos que deja en la cinta, empezando en blanco, una máquina de símbolos B y 1 con a lo sumo n estados con quíntuplas que para; la máquina que lo consigue es un castor afanoso, y S(n) es el mayor número de pasos antes de parar. Solo se conocen hasta n = 5: Σ(5) = 4 098 y S(5) = 47 176 870.",
+    "pagina": "Maquinas_de_Turing/index.html",
+    "ancla": "el_castor_afanoso"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "mas_alla_de_los_secretos.programa_mas_corto",
+    "nombre": "La información de un solo mensaje",
+    "capitulo": "Más allá de los secretos",
+    "descripcion": "La longitud del programa más corto que escribe un mensaje. No hay programa que la calcule siempre.",
+    "pagina": "Mas_Alla_de_los_Secretos/index.html",
+    "ancla": "el_programa_m%C3%A1s_corto"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "también habla de programas cortos, y tampoco se puede calcular",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Teoría de la Computabilidad",
+    "id": "conjuntos_re.problema_parada",
+    "nombre": "Problema de la parada",
+    "capitulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+    "descripcion": "HALT(x, y), que vale 1 si φ_y(x) está definida y 0 si no, no es computable: un programa que la usara para no parar justo cuando su propio índice para llega a una contradicción. Por tanto, el conjunto de la parada K = {n : φ_n(n)↓} no es recursivo.",
+    "pagina": "Conjuntos_RE/index.html",
+    "ancla": "el_problema_de_la_parada"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "mas_alla_de_los_secretos.programa_mas_corto",
+    "nombre": "La información de un solo mensaje",
+    "capitulo": "Más allá de los secretos",
+    "descripcion": "La longitud del programa más corto que escribe un mensaje. No hay programa que la calcule siempre.",
+    "pagina": "Mas_Alla_de_los_Secretos/index.html",
+    "ancla": "el_programa_m%C3%A1s_corto"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la razón de que no haya manera de calcularlo",
+   "decision": "relacionado"
   },
   {
    "a": {
@@ -10147,6 +10795,318 @@
   },
   {
    "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "descifrar_un_mensaje_al_azar.metropolis",
+    "nombre": "Algoritmo de Metropolis",
+    "capitulo": "Descifrar un mensaje al azar",
+    "descripcion": "Un paseo que visita cada estado en proporción a su peso, comparando solo el peso del siguiente con el del actual.",
+    "pagina": "Descifrar_un_Mensaje_al_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/el_m%C3%A9todo_de_metropolis"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_clave_que_se_repite.letra_que_casa",
+    "nombre": "La letra buena es la que más casa",
+    "capitulo": "La clave que se repite",
+    "descripcion": "Comparando las frecuencias de cada columna con las del idioma se encuentra cada letra de la clave por separado.",
+    "pagina": "La_Clave_que_se_Repite/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_letra_se_ha_sumado"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "otra manera de encontrar una clave: probar cambios al azar",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "olvidar_el_principio.cadena_markov",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "descripcion": "Una sucesión de estados en la que el siguiente depende solo del actual, según una matriz de probabilidades.",
+    "pagina": "Olvidar_el_Principio/index.html",
+    "ancla": "la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_letra_que_sigue.prediccion_contexto",
+    "nombre": "Medir con lo ya visto engaña",
+    "capitulo": "La letra que sigue",
+    "descripcion": "Con contextos largos un modelo se sabe de memoria el texto con que aprendió. Solo vale medirlo con un texto nuevo.",
+    "pagina": "La_Letra_que_Sigue/index.html",
+    "ancla": "verificar/romper_una_hip%C3%B3tesis_contar_con_lo_que_ya_se_ha_visto"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "un texto donde cada letra depende solo de las últimas",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "cumpleanos_repetidos.colision_huellas",
+    "nombre": "Colisión de huellas",
+    "capitulo": "Cumpleaños repetidos",
+    "descripcion": "Dos ficheros distintos con la misma huella aparecen con unos √d ficheros, y no con d.",
+    "pagina": "Cumpleanos_Repetidos/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_los_cumplea%C3%B1os/dos_ficheros_con_la_misma_huella"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_huella_de_un_fichero.choque_cumpleanos",
+    "nombre": "La trampa de los cumpleaños",
+    "capitulo": "La huella de un fichero",
+    "descripcion": "Entre N huellas posibles, hay dos iguales la mitad de las veces con solo 1.18·√N sorteos.",
+    "pagina": "La_Huella_de_un_Fichero/index.html",
+    "ancla": "la_teor%C3%ADa/la_trampa_de_los_cumplea%C3%B1os"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la misma cuenta, con ficheros en vez de personas",
+   "decision": "mismo"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "cumpleanos_repetidos.problema_cumpleanos",
+    "nombre": "El problema de los cumpleaños",
+    "capitulo": "Cumpleaños repetidos",
+    "descripcion": "La probabilidad de que coincidan al menos dos de n cumpleaños; con 23 personas pasa de la mitad.",
+    "pagina": "Cumpleanos_Repetidos/index.html",
+    "ancla": "la_teor%C3%ADa/el_teorema_de_los_cumplea%C3%B1os"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_huella_de_un_fichero.choque_cumpleanos",
+    "nombre": "La trampa de los cumpleaños",
+    "capitulo": "La huella de un fichero",
+    "descripcion": "Entre N huellas posibles, hay dos iguales la mitad de las veces con solo 1.18·√N sorteos.",
+    "pagina": "La_Huella_de_un_Fichero/index.html",
+    "ancla": "la_teor%C3%ADa/la_trampa_de_los_cumplea%C3%B1os"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "de dónde sale la raíz",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "cumpleanos_repetidos.regla_raiz_dias",
+    "nombre": "La regla de la raíz de los días",
+    "capitulo": "Cumpleaños repetidos",
+    "descripcion": "Las coincidencias se hacen probables con unas 1.18·√d personas, donde d es el número de días.",
+    "pagina": "Cumpleanos_Repetidos/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_veintitr%C3%A9s"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_candado_abierto.rho_pollard",
+    "nombre": "Método rho de Pollard",
+    "capitulo": "Un candado abierto",
+    "descripcion": "Encontrar un factor p en unos √p pasos, porque una lista que parece sorteada se repite pronto con restos de p.",
+    "pagina": "Un_Candado_Abierto/index.html",
+    "ancla": "la_teor%C3%ADa/separar_mejor_que_probando"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "lo que tarda en repetirse un resto",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "por_que_funciona_simular.ley_debil",
+    "nombre": "Ley débil de los grandes números",
+    "capitulo": "Por qué funciona simular",
+    "descripcion": "La media de muchas repeticiones independientes está cerca de la esperanza, con probabilidad tan alta como se quiera.",
+    "pagina": "Por_que_Funciona_Simular/index.html",
+    "ancla": "la_teor%C3%ADa/la_ley_d%C3%A9bil"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "lo_que_no_se_puede_encoger.aep",
+    "nombre": "Lo que pasa casi siempre",
+    "capitulo": "Lo que no se puede encoger",
+    "descripcion": "Un mensaje largo tiene, casi con seguridad, una probabilidad cercana a 2 elevado a −nH.",
+    "pagina": "Lo_que_no_se_Puede_Encoger/index.html",
+    "ancla": "la_teor%C3%ADa/lo_t%C3%ADpico"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la sorpresa por letra es una media",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "fabricar_azar.pseudoaleatorios",
+    "nombre": "Números pseudoaleatorios",
+    "capitulo": "Fabricar azar",
+    "descripcion": "Números que salen de una cuenta exacta y que parecen elegidos al azar.",
+    "pagina": "Fabricar_Azar/index.html",
+    "ancla": "experimentar"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "una_maquina_de_fabricar_claves.pseudoaleatorio",
+    "nombre": "Generador pseudoaleatorio",
+    "capitulo": "Una máquina de fabricar claves",
+    "descripcion": "Una función que estira una clave corta en una lista que ningún programa rápido distingue de una sorteada.",
+    "pagina": "Una_Maquina_de_Fabricar_Claves/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_deber%C3%ADa_querer_decir_parecer_sorteado"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "allí basta con que sirva para simular; aquí, que no se adivine",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "fabricar_azar.periodo_generador",
+    "nombre": "Período de un generador",
+    "capitulo": "Fabricar azar",
+    "descripcion": "Un generador con m estados se repite, como muy tarde, tras m números.",
+    "pagina": "Fabricar_Azar/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_no_puede_hacer_una_m%C3%A1quina"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "una_maquina_de_fabricar_claves.periodo_registro",
+    "nombre": "Período de un registro",
+    "capitulo": "Una máquina de fabricar claves",
+    "descripcion": "Un registro de longitud L se repite cada 2 elevado a L menos 1 bits como mucho, y entonces pasa por todos los grupos de L bits menos el de ceros.",
+    "pagina": "Una_Maquina_de_Fabricar_Claves/index.html",
+    "ancla": "la_teor%C3%ADa/cu%C3%A1nto_dura_sin_repetirse"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "cuánto dura una regla sin repetirse",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "preguntar_a_mil.respuesta_aleatorizada",
+    "nombre": "Respuesta aleatorizada",
+    "capitulo": "Preguntar a mil para saber de millones",
+    "descripcion": "Proteger una respuesta comprometida con una moneda, y despejar después la proporción verdadera.",
+    "pagina": "Preguntar_a_Mil/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_encuesta/preguntar_lo_que_nadie_quiere_contestar"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "que_hagan_falta_tres.sumar_partes",
+    "nombre": "Sumar sin enseñar",
+    "capitulo": "Que hagan falta tres",
+    "descripcion": "Las sumas de las partes de dos secretos son un reparto de la suma: se calcula sin destaparlos.",
+    "pagina": "Que_Hagan_Falta_Tres/index.html",
+    "ancla": "la_teor%C3%ADa/sumar_sin_ense%C3%B1ar"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "conocer el total sin conocer lo de cada persona",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.independencia",
+    "nombre": "Sucesos independientes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Saber que ha ocurrido uno no cambia la probabilidad del otro: P(A ∩ B) = P(A)·P(B).",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/independencia"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "que_hagan_falta_tres.reparto_perfecto",
+    "nombre": "Con menos partes, nada",
+    "capitulo": "Que hagan falta tres",
+    "descripcion": "Quien tiene una parte menos de las necesarias no sabe nada: por ellas pasa un polinomio para cada secreto.",
+    "pagina": "Que_Hagan_Falta_Tres/index.html",
+    "ancla": "la_teor%C3%ADa/el_reparto"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "con una parte menos, nada cambia",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.independencia",
+    "nombre": "Sucesos independientes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Saber que ha ocurrido uno no cambia la probabilidad del otro: P(A ∩ B) = P(A)·P(B).",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/independencia"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_secreto_perfecto.secreto_perfecto",
+    "nombre": "Secreto perfecto",
+    "capitulo": "Un secreto perfecto",
+    "descripcion": "Ver el cifrado no cambia nada de lo que se creía sobre el mensaje: la información mutua es cero.",
+    "pagina": "Un_Secreto_Perfecto/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_es_no_decir_nada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el mensaje y lo cifrado son independientes",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "un_positivo_que_casi_nunca_lo_es.bayes",
+    "nombre": "Teorema de Bayes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "descripcion": "Da la vuelta a una probabilidad condicionada: de cómo producen pistas las causas a qué causa hay tras una pista.",
+    "pagina": "Un_Positivo_que_Casi_Nunca_lo_Es/index.html",
+    "ancla": "la_teor%C3%ADa/partir_y_volver_juntar"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_secreto_perfecto.cuaderno_perfecto",
+    "nombre": "El cuaderno es perfecto",
+    "capitulo": "Un secreto perfecto",
+    "descripcion": "Con un cuaderno de un solo uso, cualquier mensaje es igual de compatible con el cifrado que se ha visto.",
+    "pagina": "Un_Secreto_Perfecto/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_es_no_decir_nada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una pista que no cambia nada",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Probabilidad con simulación",
+    "id": "fabricar_azar.moneda_justa",
+    "nombre": "Una moneda justa con una trucada",
+    "capitulo": "Fabricar azar",
+    "descripcion": "Tirar la moneda dos veces y decidir solo si salen distintas.",
+    "pagina": "Fabricar_Azar/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_f%C3%A1brica/una_moneda_justa_con_una_trucada"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_secreto_perfecto.cuaderno",
+    "nombre": "Cuaderno de un solo uso",
+    "capitulo": "Un secreto perfecto",
+    "descripcion": "Una clave sorteada, tan larga como el mensaje, que se suma una vez y se tira.",
+    "pagina": "Un_Secreto_Perfecto/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_es_no_decir_nada"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "los números del cuaderno se tienen que sortear bien",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
     "libro": "Algoritmos y complejidad",
     "id": "adivinar_un_numero.busqueda_en_respuesta",
     "nombre": "Buscar la respuesta por mitades",
@@ -10215,6 +11175,397 @@
    "formas": [],
    "a_mano": true,
    "por_que": "el mismo log 3 entre log 2",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "coger_lo_mejor_ahora.intercambio",
+    "nombre": "Argumento del intercambio",
+    "capitulo": "Coger lo mejor ahora",
+    "descripcion": "Demostrar que una regla voraz acierta, transformando sin empeorarla una solución perfecta en la nuestra.",
+    "pagina": "Coger_lo_Mejor_Ahora/index.html",
+    "ancla": "la_teor%C3%ADa/el_argumento_del_intercambio"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "escribir_con_menos.huffman",
+    "nombre": "Código de Huffman",
+    "capitulo": "Escribir con menos",
+    "descripcion": "Unir una y otra vez los dos símbolos menos probables: el código prefijo de menor longitud media.",
+    "pagina": "Escribir_con_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/el_mejor_de_todos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "la demostración cambia dos letras de sitio",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "adivinar_un_numero.busqueda_binaria",
+    "nombre": "Búsqueda binaria",
+    "capitulo": "Adivinar un número",
+    "descripcion": "Buscar en algo ordenado preguntando siempre por el de en medio, y descartando la mitad cada vez.",
+    "pagina": "Adivinar_un_Numero/index.html",
+    "ancla": "la_teor%C3%ADa/la_b%C3%BAsqueda_binaria"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.agrupar",
+    "nombre": "Preguntar reparte la entropía",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "La entropía de un reparto es la de la primera pregunta más la media de lo que queda en cada lado.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_hay_que_partir_por_el_peso"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "partir en dos mitades, aquí por el peso",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.certificado",
+    "nombre": "Certificado y comprobador",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "Una prueba corta de que la respuesta es sí, y el programa que la comprueba en tiempo polinómico.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/las_que_se_comprueban"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "demostrar_que_se_sabe.conocimiento_cero",
+    "nombre": "Conocimiento cero",
+    "capitulo": "Demostrar que se sabe",
+    "descripcion": "Una prueba no enseña nada si las conversaciones se pueden fabricar igual sin saber el secreto.",
+    "pagina": "Demostrar_que_se_Sabe/index.html",
+    "ancla": "la_teor%C3%ADa/la_cueva_con_potencias"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "demostrar que se tiene el certificado sin enseñarlo",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "coger_lo_mejor_ahora.codigo_huffman",
+    "nombre": "Código de Huffman",
+    "capitulo": "Coger lo mejor ahora",
+    "descripcion": "Codifica con menos bits las letras más frecuentes, uniendo siempre las dos menos frecuentes.",
+    "pagina": "Coger_lo_Mejor_Ahora/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_sala/escribir_con_menos_letras"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "escribir_con_menos.huffman",
+    "nombre": "Código de Huffman",
+    "capitulo": "Escribir con menos",
+    "descripcion": "Unir una y otra vez los dos símbolos menos probables: el código prefijo de menor longitud media.",
+    "pagina": "Escribir_con_Menos/index.html",
+    "ancla": "la_teor%C3%ADa/el_mejor_de_todos"
+   },
+   "formas": [
+    "codigo de huffman"
+   ],
+   "nombres": [
+    "codigo de huffman"
+   ],
+   "por_que": "el mismo algoritmo, allí como ejemplo de elegir siempre lo menor",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "facil_de_comprobar.p_np",
+    "nombre": "La pregunta P = NP",
+    "capitulo": "Fácil de comprobar",
+    "descripcion": "¿Todo lo que se comprueba deprisa se puede resolver deprisa? No se sabe.",
+    "pagina": "Facil_de_Comprobar/index.html",
+    "ancla": "la_teor%C3%ADa/la_pregunta"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "una_maquina_de_fabricar_claves.pseudoaleatorio",
+    "nombre": "Generador pseudoaleatorio",
+    "capitulo": "Una máquina de fabricar claves",
+    "descripcion": "Una función que estira una clave corta en una lista que ningún programa rápido distingue de una sorteada.",
+    "pagina": "Una_Maquina_de_Fabricar_Claves/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_deber%C3%ADa_querer_decir_parecer_sorteado"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "si P = NP no habría generadores",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "adivinar_un_numero.cota_inferior",
+    "nombre": "Límite inferior: nadie puede hacerlo con menos",
+    "capitulo": "Adivinar un número",
+    "descripcion": "Con k preguntas de sí o no se distinguen como mucho 2ᵏ casos, así que para n hacen falta log₂ n.",
+    "pagina": "Adivinar_un_Numero/index.html",
+    "ancla": "la_teor%C3%ADa/nadie_puede_hacerlo_con_menos"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "veinte_preguntas.minimo_preguntas",
+    "nombre": "El mínimo de preguntas",
+    "capitulo": "Veinte preguntas",
+    "descripcion": "Ninguna manera de preguntar acierta con menos preguntas de media que la entropía.",
+    "pagina": "Veinte_Preguntas/index.html",
+    "ancla": "la_teor%C3%ADa/nadie_puede_preguntar_menos"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "con todas las cosas iguales, la entropía es log₂ n",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.np_intermedios",
+    "nombre": "Ni fácil ni NP-completo",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Si P y NP son distintos, hay problemas de NP que no están en P y tampoco son NP-completos.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_los_disfraces/ni_una_cosa_ni_la_otra"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_candado_abierto.factorizar",
+    "nombre": "Separar un producto de primos",
+    "capitulo": "Un candado abierto",
+    "descripcion": "Encontrar los dos primos a partir de su producto. Quien lo haga abre el candado, y nadie sabe hacerlo deprisa.",
+    "pagina": "Un_Candado_Abierto/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_guarda_la_llave"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el ejemplo más famoso de problema que parece estar en medio",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "buscar_sin_mirarlo_todo.encuentro_medio",
+    "nombre": "Partir en dos mitades",
+    "capitulo": "Buscar sin mirarlo todo",
+    "descripcion": "Hacer las sumas de cada mitad y buscar las que se completan: 2^(n/2) en vez de 2ⁿ.",
+    "pagina": "Buscar_sin_Mirarlo_Todo/index.html",
+    "ancla": "la_teor%C3%ADa/partir_en_dos_mitades"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "ponerse_de_acuerdo_a_gritos.paso_salto",
+    "nombre": "Pasos pequeños, saltos grandes",
+    "capitulo": "Ponerse de acuerdo a gritos",
+    "descripcion": "Encontrar un logaritmo discreto con el doble de la raíz cuadrada del orden, apuntando otros tantos números.",
+    "pagina": "Ponerse_de_Acuerdo_a_Gritos/index.html",
+    "ancla": "la_teor%C3%ADa/el_mejor_atajo_que_cabe_en_unas_l%C3%ADneas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "dos mitades que se encuentran: la raíz del trabajo, a cambio de memoria",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "multiplicar_con_menos.potencia_rapida",
+    "nombre": "Potencia rápida",
+    "capitulo": "Multiplicar con menos",
+    "descripcion": "Eleva a n con unas 2·log₂ n multiplicaciones, elevando al cuadrado una y otra vez.",
+    "pagina": "Multiplicar_con_Menos/index.html",
+    "ancla": "m%C3%A1s_all%C3%A1_de_la_multiplicaci%C3%B3n/elevar_una_potencia"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "ponerse_de_acuerdo_a_gritos.elevar_deprisa",
+    "nombre": "Elevar al cuadrado una y otra vez",
+    "capitulo": "Ponerse de acuerdo a gritos",
+    "descripcion": "Calcular una potencia con restos en unos 2·log₂ del exponente productos.",
+    "pagina": "Ponerse_de_Acuerdo_a_Gritos/index.html",
+    "ancla": "la_teor%C3%ADa/el_acuerdo"
+   },
+   "formas": [
+    "exponenciacion rapida"
+   ],
+   "por_que": "elevar al cuadrado una y otra vez",
+   "decision": "mismo",
+   "a_mano": true
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "dudar_un_poco.prueba_fermat",
+    "nombre": "Prueba de Fermat",
+    "capitulo": "Dudar un poco",
+    "descripcion": "Si n es primo, aⁿ⁻¹ deja resto 1; hay compuestos, los de Carmichael, que casi siempre lo cumplen también.",
+    "pagina": "Dudar_un_Poco/index.html",
+    "ancla": "experimentar"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "ponerse_de_acuerdo_a_gritos.fermat_pequeno",
+    "nombre": "Pequeño teorema de Fermat",
+    "capitulo": "Ponerse de acuerdo a gritos",
+    "descripcion": "Si p es primo y a no es múltiplo suyo, a elevado a p − 1 deja resto 1.",
+    "pagina": "Ponerse_de_Acuerdo_a_Gritos/index.html",
+    "ancla": "la_teor%C3%ADa/dar_vueltas"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "el teorema convertido en una prueba para los primos",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "dudar_un_poco.miller_rabin",
+    "nombre": "Prueba de Miller y Rabin",
+    "capitulo": "Dudar un poco",
+    "descripcion": "Decide si un número es primo preguntando a testigos al azar: quien lo delata no se equivoca.",
+    "pagina": "Dudar_un_Poco/index.html",
+    "ancla": "la_teor%C3%ADa/la_prueba"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "un_candado_abierto.factorizar",
+    "nombre": "Separar un producto de primos",
+    "capitulo": "Un candado abierto",
+    "descripcion": "Encontrar los dos primos a partir de su producto. Quien lo haga abre el candado, y nadie sabe hacerlo deprisa.",
+    "pagina": "Un_Candado_Abierto/index.html",
+    "ancla": "la_teor%C3%ADa/lo_que_guarda_la_llave"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "saber que no es primo no dice cuáles son sus factores",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "el_mismo_problema_disfrazado.reduccion",
+    "nombre": "Reducción",
+    "capitulo": "El mismo problema, disfrazado",
+    "descripcion": "Traducir en tiempo polinómico los casos de un problema a casos de otro, conservando la respuesta.",
+    "pagina": "El_Mismo_Problema_Disfrazado/index.html",
+    "ancla": "la_teor%C3%ADa/reducir"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "una_maquina_de_fabricar_claves.reduccion_seguridad",
+    "nombre": "Romper esto sería romper aquello",
+    "capitulo": "Una máquina de fabricar claves",
+    "descripcion": "Se demuestra que un cifrado es seguro enseñando que quien lo rompa resolvería otro problema que se cree difícil.",
+    "pagina": "Una_Maquina_de_Fabricar_Claves/index.html",
+    "ancla": "la_teor%C3%ADa/qu%C3%A9_deber%C3%ADa_querer_decir_parecer_sorteado"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "usar lo que resuelve uno para resolver otro",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "dudar_un_poco.amplificacion",
+    "nombre": "Repetir para reducir el error",
+    "capitulo": "Dudar un poco",
+    "descripcion": "Repetir k veces una prueba con error por un lado p deja el error en pᵏ.",
+    "pagina": "Dudar_un_Poco/index.html",
+    "ancla": "la_teor%C3%ADa/repetir"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "demostrar_que_se_sabe.prueba_interactiva",
+    "nombre": "Convencer preguntando",
+    "capitulo": "Demostrar que se sabe",
+    "descripcion": "Quien duda pregunta después de que la otra persona haya elegido; quien no sabe acierta a veces, y nunca muchas seguidas.",
+    "pagina": "Demostrar_que_se_Sabe/index.html",
+    "ancla": "la_idea"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "repetir hasta que la suerte no sea creíble",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Algoritmos y complejidad",
+    "id": "encontrar_sin_buscar.tabla_dispersion",
+    "nombre": "Tabla de dispersión",
+    "capitulo": "Encontrar sin buscar",
+    "descripcion": "Guarda cada clave en el cajón que dice una función, y así la encuentra casi a la primera.",
+    "pagina": "Encontrar_sin_Buscar/index.html",
+    "ancla": "la_idea"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "la_huella_de_un_fichero.funcion_resumen",
+    "nombre": "Función resumen",
+    "capitulo": "La huella de un fichero",
+    "descripcion": "Convierte un texto cualquiera en unos pocos bits, su huella, de modo que nadie sepa encontrar dos con la misma.",
+    "pagina": "La_Huella_de_un_Fichero/index.html",
+    "ancla": "la_teor%C3%ADa/tres_cosas_que_se_le_piden"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "también resume, pero basta con que reparta bien",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "escribirlo_con_dos_letras.dinamica_simbolica",
+    "nombre": "Dinámica simbólica",
+    "capitulo": "Escribirlo con dos letras",
+    "descripcion": "Apuntar solo en qué mitad está la órbita en cada paso: a cada palabra le toca un intervalo, y a cada sucesión, un punto.",
+    "pagina": "Escribirlo_con_Dos_Letras/index.html",
+    "ancla": "la_teor%C3%ADa/una_regla_m%C3%A1s_f%C3%A1cil"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "lo_que_no_se_puede_encoger.mensajes_tipicos",
+    "nombre": "Mensajes típicos",
+    "capitulo": "Lo que no se puede encoger",
+    "descripcion": "Los mensajes cuya probabilidad está cerca de 2 elevado a −nH. Son unos 2 elevado a nH, y casi siempre sale uno de ellos.",
+    "pagina": "Lo_que_no_se_Puede_Encoger/index.html",
+    "ancla": "la_teor%C3%ADa/lo_t%C3%ADpico"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "listas de letras en vez de números",
+   "decision": "relacionado"
+  },
+  {
+   "a": {
+    "libro": "Sistemas dinámicos y caos",
+    "id": "azar_o_regla.sin_correlacion",
+    "nombre": "Sin correlación y sin azar",
+    "capitulo": "¿Azar o regla?",
+    "descripcion": "En la logística con r = 4 la correlación entre un valor y los siguientes es cero, aunque lo decida por completo.",
+    "pagina": "Azar_o_Regla/index.html",
+    "ancla": "la_teor%C3%ADa/por_qu%C3%A9_la_correlaci%C3%B3n_no_ve_nada"
+   },
+   "b": {
+    "libro": "Información y criptografía",
+    "id": "una_maquina_de_fabricar_claves.registro",
+    "nombre": "Registro con realimentación",
+    "capitulo": "Una máquina de fabricar claves",
+    "descripcion": "Una lista de bits en la que cada uno es la suma, sin llevar, de algunos de los anteriores.",
+    "pagina": "Una_Maquina_de_Fabricar_Claves/index.html",
+    "ancla": "la_teor%C3%ADa/cu%C3%A1nto_dura_sin_repetirse"
+   },
+   "formas": [],
+   "a_mano": true,
+   "por_que": "una regla sencilla que pasa por azar",
    "decision": "relacionado"
   }
  ]

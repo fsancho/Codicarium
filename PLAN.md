@@ -1387,6 +1387,10 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
       Claude, por encargo del autor: falta su lectura.
 - [x] (26-12-2026) *Sistemas dinámicos y caos*, hecho entero y publicado (décimo códice de la lista): 88 conceptos, 61 enlaces con los
   demás, cuatro itinerarios («Azar sin dados», «De golpe», «Hasta que se queda quieto», «El dibujo que hay en el caos»), dos
-  piezas en «Pruébalo» y un color más en la paleta. Falta la lectura del autor. Quedan como candidatos: Información y
-  criptografía; Grafos y redes; Decidir entre muchos.
+  piezas en «Pruébalo» y un color más en la paleta. Falta la lectura del autor.
+- [x] (26-12-2026) *Información y criptografía*, hecho entero y publicado (undécimo códice de la lista): 98 conceptos, 51 enlaces con
+  los demás (5 mismo, 46 relacionado), cuatro itinerarios («Cuánto cuesta adivinar», «Un secreto delante de todos», «Leer lo que no
+  es para ti», «Convencer sin enseñar»: son ya veintiséis), una figura (`hojas`) y un código (`registro`) en «Pruébalo», un ejemplo
+  del buscador y un color más en la paleta. Falta la lectura del autor. Quedan como candidatos: Grafos y redes; Decidir entre
+  muchos.
 - [x] (25-12-2026) El plan de trabajo para hacer un códice entero, con sus guiones: la skill `crear-un-codice` (`.claude/skills/`).

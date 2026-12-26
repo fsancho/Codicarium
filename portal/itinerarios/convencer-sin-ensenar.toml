@@ -1,0 +1,67 @@
+# portal/itinerarios/convencer-sin-ensenar.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Convencer sin enseñar"
+descripcion = "Comprobar suele ser más fácil que encontrar. De ahí salen cosas raras: convencerse con preguntas al azar, demostrar que se sabe algo sin decirlo y sumar unos datos que nadie enseña."
+para = "Quien se pregunta qué hace falta para fiarse de algo que no puede ver."
+trae = "Probabilidades sencillas y restos de dividir."
+orden = 26
+[en]
+titulo = "Convincing without showing"
+descripcion = "Checking is usually easier than finding. Strange things follow from that: being convinced by random questions, proving that you know something without saying it, and adding up data that nobody shows."
+para = "Anyone who wonders what it takes to trust something they cannot see."
+trae = "Simple probabilities and remainders."
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Fácil de comprobar"
+porque = "Un sudoku resuelto se comprueba en un minuto, y resolverlo puede costar una tarde. A lo que hay que enseñar para que cualquiera lo compruebe se le llama certificado."
+conceptos = ["facil_de_comprobar.certificado", "facil_de_comprobar.clase_np"]
+recordar = ["facil_de_comprobar.clase_p"]
+en = {titulo = "Easy to check", porque = "A solved sudoku takes a minute to check, and solving it may take an afternoon. What you have to show so that anyone can check it is called a certificate."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Convencerse con preguntas al azar"
+porque = "A veces ni siquiera hace falta comprobarlo todo. Una pregunta al azar descubre un fallo la mitad de las veces; con cuarenta preguntas, casi nunca se escapa."
+conceptos = ["dudar_un_poco.error_un_lado", "dudar_un_poco.amplificacion"]
+recordar = ["un_pivote_al_azar.dos_clases_azar"]
+en = {titulo = "Being convinced by random questions", porque = "Sometimes you do not even need to check everything. One random question catches a fault half the time; with forty questions, it hardly ever gets away."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "La cueva"
+porque = "Con preguntas al azar alguien puede convencer de que conoce una palabra secreta sin decir ni una letra. Lo difícil no es convencer: es no dejar nada más."
+conceptos = ["demostrar_que_se_sabe.prueba_interactiva", "demostrar_que_se_sabe.schnorr", "demostrar_que_se_sabe.conocimiento_cero"]
+recordar = ["ponerse_de_acuerdo_a_gritos.orden_elemento", "ponerse_de_acuerdo_a_gritos.logaritmo_discreto"]
+en = {titulo = "The cave", porque = "With random questions someone can convince you that they know a secret word without saying a single letter. The hard part is not convincing: it is leaving nothing else behind."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "Que pregunte una huella"
+porque = "Si la pregunta sale del propio mensaje, ya no hace falta que haya nadie delante. Eso es una firma, y la puede comprobar cualquiera."
+conceptos = ["demostrar_que_se_sabe.firma"]
+recordar = ["la_huella_de_un_fichero.funcion_resumen"]
+en = {titulo = "Let a fingerprint ask", porque = "If the question comes from the message itself, nobody needs to be there. That is a signature, and anyone can check it."}
+
+[[parada]]
+codice = "Probabilidad con simulación"
+titulo = "Contestar con una moneda"
+porque = "En una encuesta sobre algo delicado, una moneda decide si se contesta la verdad. Nadie sabe lo que ha hecho cada persona, y aun así se averigua cuántas son."
+conceptos = ["preguntar_a_mil.respuesta_aleatorizada"]
+recordar = ["un_positivo_que_casi_nunca_lo_es.probabilidad_total"]
+en = {titulo = "Answering with a coin", porque = "In a survey about something delicate, a coin decides whether you tell the truth. Nobody knows what each person did, and yet you find out how many there are."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "Tres de cinco"
+porque = "Un secreto se puede partir de modo que tres personas lo recuperen y dos no sepan nada. Las partes están hechas de una curva."
+conceptos = ["que_hagan_falta_tres.reparto_shamir", "que_hagan_falta_tres.reparto_perfecto"]
+recordar = ["una_mancha_en_el_codigo.interpolacion", "un_secreto_perfecto.secreto_perfecto"]
+en = {titulo = "Three out of five", porque = "A secret can be split so that three people can recover it and two know nothing. The parts are made from a curve."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "Sumar lo que nadie enseña"
+porque = "Con esas partes se puede sumar sin destapar: varias personas averiguan su sueldo medio y nadie dice el suyo. A diferencia de la encuesta, el resultado es exacto."
+conceptos = ["que_hagan_falta_tres.sumar_partes"]
+en = {titulo = "Adding what nobody shows", porque = "With those parts you can add without uncovering: several people find out their average salary and nobody tells theirs. Unlike the survey, the result is exact."}

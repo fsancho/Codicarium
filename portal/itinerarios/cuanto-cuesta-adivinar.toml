@@ -1,0 +1,71 @@
+# portal/itinerarios/cuanto-cuesta-adivinar.toml — un itinerario entre códices (pestaña Itinera). Qué es cada dato, en
+# portal/motor/itinerarios.jl. Para comprobarlo: julia --project=Julia/Servidor portal/motor/generar.jl --itinerarios
+titulo = "Cuánto cuesta adivinar"
+descripcion = "El juego de adivinar con preguntas de sí o no tiene dentro una medida. Con ella se ordenan búsquedas, se comprimen textos, se construyen árboles que deciden y se entiende qué hace una máquina que continúa una frase."
+para = "Quien quiere saber qué es la información y por qué aparece en sitios tan distintos."
+trae = "Probabilidades sencillas y saber qué es un logaritmo."
+orden = 23
+[en]
+titulo = "What guessing costs"
+descripcion = "The game of guessing with yes-or-no questions hides a measure. It is used to plan searches, compress texts and build trees that decide, and it explains what a machine that continues a sentence is doing."
+para = "Anyone who wants to know what information is, and why it turns up in such different places."
+trae = "Simple probabilities, and knowing what a logarithm is."
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Entre mil números"
+porque = "Con diez preguntas se encuentra un número entre mil, y nadie puede hacerlo con menos. La razón no tiene que ver con los números: es que diez respuestas de sí o no solo distinguen $1024$ casos."
+conceptos = ["adivinar_un_numero.busqueda_binaria", "adivinar_un_numero.cota_inferior"]
+recordar = ["adivinar_un_numero.coste_peor_caso"]
+en = {titulo = "One in a thousand", porque = "Ten questions find one number in a thousand, and nobody can do it with fewer. The reason has nothing to do with numbers: ten yes-or-no answers can only tell $1024$ cases apart."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "Cuando no todo es igual de probable"
+porque = "Si unas respuestas salen más que otras, conviene preguntar antes por ellas, y se gana. Cuánto se puede ganar lo dice un número, la entropía, y tampoco se puede bajar de él."
+conceptos = ["veinte_preguntas.gibbs", "veinte_preguntas.entropia", "veinte_preguntas.minimo_preguntas"]
+en = {titulo = "When some things are likelier", porque = "If some answers come up more than others, it pays to ask about them first. How much you can gain is given by one number, the entropy, and you cannot go below that either."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Una máquina que elige sus preguntas"
+porque = "Un árbol de decisión aprende de ejemplos qué preguntar primero. Elige siempre la pregunta que más duda quita, medida con la misma fórmula."
+conceptos = ["arboles.ganancia_informacion"]
+en = {titulo = "A machine that chooses its questions", porque = "A decision tree learns from examples what to ask first. It always picks the question that removes most doubt, measured with the same formula."}
+
+[[parada]]
+codice = "Algoritmos y complejidad"
+titulo = "Escribir en vez de preguntar"
+porque = "Las respuestas de sí y no son ceros y unos: una buena manera de preguntar es una buena manera de escribir. Este algoritmo encuentra la mejor, juntando siempre lo que menos sale."
+conceptos = ["coger_lo_mejor_ahora.codigo_huffman"]
+recordar = ["coger_lo_mejor_ahora.algoritmo_voraz"]
+en = {titulo = "Writing instead of asking", porque = "Yes and no are ones and zeros: a good way of asking is a good way of writing. This algorithm finds the best one, always joining what comes up least."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "La letra siguiente"
+porque = "En un texto, lo que ya se ha leído ayuda a adivinar lo que sigue. Shannon lo midió con un juego: al español le sobra más de la mitad de lo que se escribe."
+conceptos = ["la_letra_que_sigue.juego_shannon", "la_letra_que_sigue.redundancia"]
+en = {titulo = "The next letter", porque = "In a text, what you have already read helps you guess what comes next. Shannon measured it with a game: more than half of what we write is redundant."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "Continuar una frase contando"
+porque = "Si se cuenta qué palabra sigue a cada grupo de palabras, se puede escribir por su cuenta. Es el abuelo de los modelos de lenguaje, y enseña su primer peligro: recitar lo leído en vez de aprenderlo."
+conceptos = ["agentes_llm.modelo_markov_lenguaje"]
+recordar = ["probabilidad.cadena_markov", "generativas.modelo_lenguaje"]
+en = {titulo = "Carrying on a sentence by counting", porque = "Count which word follows each group of words, and you can let it write on its own. It is the grandparent of language models, and it shows their first danger: reciting what was read instead of learning it."}
+
+[[parada]]
+codice = "Información y criptografía"
+titulo = "Lo que se paga por creer otra cosa"
+porque = "Adivinar con una idea equivocada cuesta más preguntas, y la diferencia se puede medir. Es justo lo que se hace pequeño cuando se entrena una red."
+conceptos = ["veinte_preguntas.divergencia"]
+en = {titulo = "The price of believing something else", porque = "Guessing with the wrong idea costs more questions, and the difference can be measured. It is exactly what gets smaller when a network is trained."}
+
+[[parada]]
+codice = "Inteligencia Artificial en Julia"
+titulo = "La misma suma, al entrenar"
+porque = "Aquí está: la función que una red intenta bajar es la sorpresa media que se lleva con las respuestas buenas. Entrenar es aprender a sorprenderse menos."
+conceptos = ["redes.entropia_cruzada_categorica"]
+en = {titulo = "The same sum, when training", porque = "Here it is: the function a network tries to lower is its average surprise at the right answers. Training is learning to be less surprised."}

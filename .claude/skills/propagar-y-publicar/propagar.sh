@@ -12,7 +12,7 @@
 set -u
 RAIZ="$(cd "$(dirname "$0")/../../.." && pwd)"
 PADRE="$(dirname "$RAIZ")"
-CODICES="InteligenciaArtificial LogicaInformatica FYPI NetLogo IntroInferenciaCausal HowACodexIsMade TeoriaDeLaComputabilidad ProbabilidadConSimulacion AlgoritmosYComplejidad SistemasDinamicosYCaos"
+CODICES="InteligenciaArtificial LogicaInformatica FYPI NetLogo IntroInferenciaCausal HowACodexIsMade TeoriaDeLaComputabilidad ProbabilidadConSimulacion AlgoritmosYComplejidad SistemasDinamicosYCaos InformacionYCriptografia"
 cd "$RAIZ" || exit 1
 
 web_de() {  # la [web] url del libro.toml del códice (vacía si no tiene web)

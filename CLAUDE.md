@@ -54,6 +54,9 @@ Aquí vive el SISTEMA con el que Fernando Sancho Caparrini hace sus códices (li
   - *Sistemas dinámicos y caos*: `C:\Users\fsancho\Proyectos\SistemasDinamicosYCaos` (escrito como códice desde el
     principio, con la skill `crear-un-codice`; en la lista desde el 26-12-2026; fuentes en un repositorio privado y la web en
     otro público, `https://fsancho.github.io/Sistemas-dinamicos-y-caos/`).
+  - *Información y criptografía*: `C:\Users\fsancho\Proyectos\InformacionYCriptografia` (escrito como códice desde el
+    principio, con la skill `crear-un-codice`; en la lista desde el 26-12-2026; fuentes en un repositorio privado y la web en
+    otro público, `https://fsancho.github.io/Informacion-y-criptografia/`).
   Al propagar, SIEMPRE a todos los de esta lista.
   Al cambiar el sistema: probarlo aquí, `actualizar_sistema.jl <libro>` (la lista) en cada libro y, con permiso del
   autor, `--aplicar` (exige git limpio en el libro: si tiene trabajo a medias, se deja para más tarde).

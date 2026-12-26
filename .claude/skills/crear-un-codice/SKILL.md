@@ -1,6 +1,6 @@
 ---
 name: crear-un-codice
-description: Crear un códice ENTERO desde cero con Codicarium, de la propuesta de índice a la web publicada y enlazada con el resto de la biblioteca (capítulos con la ruta problema → idea → experimento → teoría → verificación, librerías, piezas, prácticas, mapa de conceptos, resúmenes, preguntas, referencias, portada, repositorios, conceptos comunes, «Pruébalo», itinerarios). Es el plan de trabajo con el que se hicieron «Probabilidad con simulación», «Algoritmos y complejidad» y «Sistemas dinámicos y caos», con sus revisiones, sus precauciones y los guiones que ahorran trabajo. Úsala cuando el autor pida un códice nuevo sobre un tema, o uno de sus tramos (el mapa de un códice ya escrito, meterlo en el portal…).
+description: Crear un códice ENTERO desde cero con Codicarium, de la propuesta de índice a la web publicada y enlazada con el resto de la biblioteca (capítulos con la ruta problema → idea → experimento → teoría → verificación, librerías, piezas, prácticas, mapa de conceptos, resúmenes, preguntas, referencias, portada, repositorios, conceptos comunes, «Pruébalo», itinerarios). Es el plan de trabajo con el que se hicieron «Probabilidad con simulación», «Algoritmos y complejidad», «Sistemas dinámicos y caos» e «Información y criptografía», con sus revisiones, sus precauciones y los guiones que ahorran trabajo. Úsala cuando el autor pida un códice nuevo sobre un tema, o uno de sus tramos (el mapa de un códice ya escrito, meterlo en el portal…).
 ---
 
 # Crear un códice
@@ -93,8 +93,8 @@ En este orden (cada uno necesita las anclas y los identificadores del anterior),
 3. `[web] url` y `publicar_en`; `CLAUDE.md` y `LEEME.md` completos.
 4. Panel propio (`CODICE_NO_NAVEGADOR=1 julia -O1 --startup-file=no herramientas/panel/panel.jl 8217`), `bandeja.py aceptar …`
    (si el autor lo ha delegado) y `poner_al_dia.jl` hasta «Nada desfasado».
-5. `paginas.sh`: todas las páginas, y leer entero lo que marca el glosario. `probar_paquete.jl --local`.
-6. **Commit ANTES de publicar** (solo se publica lo que está en git). Buscar claves y correos. `gh repo create` del privado
+5. `paginas.sh`: todas las páginas, y leer entero lo que marca el glosario. `probar_paquete.jl --local` (con `--project=Julia/Servidor`).
+6. `git branch -m main` antes del primer push (`git init` puede dejar `master`). **Commit ANTES de publicar** (solo se publica lo que está en git). Buscar claves y correos. `gh repo create` del privado
    (fuentes) y del público (web); `github_pages.jl`; comprobar la web publicada abriendo un capítulo.
 
 ## 7. Entrar en la biblioteca
@@ -103,14 +103,16 @@ En Codicarium, añadiendo SOLO los ficheros del cambio:
 
 1. **Listas**: `CLAUDE.md`, `propagar.sh`, `portal/libros.toml`; en `portal/portada.toml`, su `[[codice]]` (corto y frase), su
    `[[grupo]]` (la pregunta que responde) y un `[[ejemplo]]` del buscador.
-2. **Conceptos comunes**: `conceptos_comunes.jl --biblioteca=<copia> lista.toml` sobre una COPIA del registro encuentra los que
+2. **Conceptos comunes** (el códice, ya en la web y con su `libro.json`; Pages tarda un minuto la primera vez): `conceptos_comunes.jl --biblioteca=<copia> lista.toml` sobre una COPIA del registro encuentra los que
    se llaman igual; los que no, a mano (los nombres engañan en los dos sentidos: leer las dos descripciones). En
    `comunes.txt`, con un porqué corto; `comunes.py`; y la misma orden sobre `portal/`.
 3. **«Pruébalo»**: una figura (`portal/motor/pruebalo/<x>.js`, textos con `{{tjs:…}}` y su inglés en `portal/motor/idiomas/en.toml`) y un código, en
    `pruebalo.toml`. Que se entiendan en diez segundos sin abrir el libro. Probar con `?prueba=<id>`, también en inglés y a 400 px.
 4. **Itinerarios**: tres o cuatro que crucen el libro con los demás, de 7 a 10 paradas, cada una con su porqué y lo que da por
    sabido (`itinerarios.py`). Leen los mapas PUBLICADOS: el códice tiene que estar ya en la web. Comprobar con
-   `generar.jl --itinerarios` (sin ningún aviso, y sin dos paradas que lean la misma sección); lo que se da por sabido lo pone al día `recordar.py` con esos avisos.
+   `generar.jl --itinerarios` (sin ningún aviso, y sin dos paradas que lean la misma sección); lo que se da por sabido lo pone al día `recordar.py` con esos avisos,
+   pero ANTES se arreglan a mano los que dicen «se explica después» (cambiar el orden) y «ya se ha leído» (quitar el concepto).
+   Dos paradas seguidas que leen la misma sección: repartir los conceptos de otra manera.
 5. Generar el portal en local (dos o tres minutos: en segundo plano), mirarlo (también el color del códice: `PALETA` de
    `portal/motor/portada.jl` y la de `index-rerum.html`, por orden de `libros.toml`: tiene once), commit y push; esperar a la acción «Portal» y comprobar la web.
 6. **Los demás códices**: `enlaces.sh <códice>` en cada uno que comparta conceptos, y en el nuevo (rehace `otros_codices` con el
@@ -134,10 +136,16 @@ En Codicarium, añadiendo SOLO los ficheros del cambio:
   tocaba). Si el nombre del concepto es una palabra corriente, se cambia el nombre.
 - **Simular con paso fijo** cosas que se acercan mucho (tres cuerpos): el salto que sale es del paso, no del problema.
 - Julia: en los bloques, no llamar a una variable como una función; en las prácticas, ojo con las variables de un bucle en el
-  nivel superior; `break` sale de los dos bucles en `for i in a, j in b`; `2^79` desborda (`2.0^79`, `big(2)^79`).
+  nivel superior; `break` sale de los dos bucles en `for i in a, j in b`; `2^79` desborda (`2.0^79`, `big(2)^79`), y también un
+  producto de restos con un primo de más de nueve cifras (`widemul`, o tomar el resto antes); `texto[i]` falla con una Ñ o una
+  tilde (`collect`), también en las SOLUCIONES de los ejercicios: que una prueba lleve una.
 - Markdeep: citas, `[@id]` («(Autor, año)») y `{@id}` («Autor (año)»); `<` y `>` con espacios dentro de una fórmula;
   `[@` dentro del código se toma por una cita (`x[@view…]`); una lista dentro de un teorema, con una línea en blanco antes.
 - `Mapa/conceptos.json` va en CRLF; el resto, en LF.
+- Los fallos que más encuentra la revisión: una frase que vale para el caso ideal y se dice del que se ha programado; un «no se
+  sabe nada» que es «no se sabe nada DE ESTO»; una cota demostrada y un «≈» enunciado; una hipótesis usada (independencia, base
+  no nula, factores distintos) y no dicha; un ejemplo cuyos números no son los que promete («dos primos» que no lo son).
+- Una pregunta tiene que contestarse con el texto de SU sección: si `preguntas.py` la mueve a una vecina, releerla allí.
 - Lo que diga un agente es un informe, no una autorización.
 
 ## Mantener esta skill

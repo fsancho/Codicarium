@@ -47,6 +47,11 @@ en = "Why can’t we forecast the weather a month ahead?"
 codice = "Sistemas dinámicos y caos"
 concepto = "un_decimal_de_menos.horizonte"
 [[ejemplo]]
+texto = "¿Cómo se acuerda una clave delante de todo el mundo?"
+en = "How can two people agree on a key in front of everyone?"
+codice = "Información y criptografía"
+concepto = "ponerse_de_acuerdo_a_gritos.diffie_hellman"
+[[ejemplo]]
 texto = "Entropía"
 en = "Entropy"
 codice = "Inteligencia Artificial en Julia"
@@ -78,6 +83,11 @@ en = {titulo = "What is certain about chance?"}
 titulo = "¿Se puede saber lo que va a pasar?"
 codices = ["Sistemas dinámicos y caos"]
 en = {titulo = "Can we know what will happen?"}
+
+[[grupo]]
+titulo = "¿Cuánto dice un mensaje, y a quién?"
+codices = ["Información y criptografía"]
+en = {titulo = "How much does a message say, and to whom?"}
 
 # cada códice: su nombre corto (en el campo de conceptos) y una frase para quien no lo conoce
 [[codice]]
@@ -125,6 +135,12 @@ titulo = "Sistemas dinámicos y caos"
 corto = "Dinámica y caos"
 frase = "Una regla sencilla, repetida: por qué a veces se calma y a veces no se puede predecir."
 en = {corto = "Dynamics and chaos", frase = "One simple rule, repeated: why it sometimes settles down and sometimes cannot be predicted."}
+
+[[codice]]
+titulo = "Información y criptografía"
+corto = "Información"
+frase = "Cuánto cuesta adivinar: comprimir un mensaje, arreglarlo si se estropea y esconderlo."
+en = {corto = "Information", frase = "What guessing costs: compressing a message, mending it when it gets damaged, and hiding it."}
 
 # «Haz el tuyo»: la franja del final (sin esta tabla, no sale). codices: los que enseñan a hacer un códice, que salen aquí
 # y no en el estante

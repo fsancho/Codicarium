@@ -49,3 +49,6 @@ ficha = "https://fsancho.github.io/Algoritmos-y-complejidad/libro.json"
 
 [[libro]]
 ficha = "https://fsancho.github.io/Sistemas-dinamicos-y-caos/libro.json"
+
+[[libro]]
+ficha = "https://fsancho.github.io/Informacion-y-criptografia/libro.json"

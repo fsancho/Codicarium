@@ -80,8 +80,8 @@ puentes en el mapa.}}</p>
   #vec-info ul { padding-left: 1.1em; margin: .3em 0; }
   #vec-info li { margin: .3em 0; }
   .muestra { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: middle; margin: 0 .25em 0 .8em; }
-  table.matriz { border-collapse: collapse; margin: .6em 0 1.5em; font-size: .95em; }
-  table.matriz th, table.matriz td { border: 1px solid var(--borde); padding: .35em .7em; text-align: center; }
+  table.matriz { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: .6em 0 1.5em; font-size: .82em; line-height: 1.35; }
+  table.matriz th, table.matriz td { border: 1px solid var(--borde); padding: .35em .5em; text-align: center; }
   table.matriz th { background: var(--suave); font-weight: normal; color: var(--acento); }
   table.matriz td.diag { background: var(--papel); }
   table.matriz td.cero { color: #bbb; }
@@ -94,7 +94,7 @@ puentes en el mapa.}}</p>
   #pue-info ul { padding-left: 1.1em; margin: .3em 0; }
   #pue-todos { font: inherit; font-size: .9em; padding: .15em .7em; border: 1px solid var(--acento); border-radius: 12px;
                                       background: #fff; color: var(--acento); cursor: pointer; }
-  @media (max-width: 800px) { table.matriz { display: block; overflow-x: auto; max-width: 100%; font-size: .85em; } .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } #pue-grafo { height: 32em; } }
+  @media (max-width: 800px) { .vec-cuerpo { grid-template-columns: 1fr; } #vec-grafo { height: 24em; } #pue-grafo { height: 32em; } }
 </style>
 <script src="{{raiz}}cytoscape.min.js"></script>
 <script src="formulas.js?v={{version}}"></script>
@@ -109,7 +109,7 @@ puentes en el mapa.}}</p>
     const $ = id => document.getElementById(id);
     const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-    const COLORES = ['#1d3a5f', '#8b1e1e', '#a87415', '#3f6b4f', '#6d4a73', '#2f7486', '#8a4b2f', '#6f7a1f', '#a8436f', '#5b6470', '#5560b5']   /* (los de la portada: PALETA, portada.jl) */;
+    const COLORES = ['#1d3a5f', '#8b1e1e', '#a87415', '#3f6b4f', '#6d4a73', '#2f7486', '#8a4b2f', '#6f7a1f', '#a8436f', '#5560b5', '#5b6470', '#b8501c']   /* (los de la portada: PALETA, portada.jl) */;
     const FORMULAS = window.FORMULAS || {html: (s, llano) => esc(llano ?? s), dibujar() {}};      // (formulas.js; sin él, en texto corriente)
     const clave = (l, id) => l + '|' + id;
     const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);     // (los huecos de los textos: {n})

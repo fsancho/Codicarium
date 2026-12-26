@@ -518,3 +518,68 @@ for (let i = 0; i <= 150; i++) {
   }
   paint(row)
 }'''
+
+[[pieza]]
+id = "hojas"
+tipo = "figura"
+activa = true
+figura = "hojas"
+pestana = "Mueve una figura"
+subtitulo = "y mira qué cambia"
+texto = "Dos dibujos escondidos bajo ruido. Cada hoja, por separado, es un secreto perfecto: nadie puede sacar nada de ella. Pero se usó el mismo ruido dos veces. Arrastra una sobre la otra."
+codice = "Información y criptografía"
+concepto = "un_secreto_perfecto.reuso_cuaderno"
+enlace = "Por qué ocurre, en <i>Información y criptografía</i>"
+[pieza.en]
+pestana = "Move a figure"
+subtitulo = "and see what changes"
+texto = "Two drawings hidden under noise. Each sheet, on its own, is a perfect secret: nobody can get anything out of it. But the same noise was used twice. Drag one over the other."
+enlace = "Why it happens, in <i>Información y criptografía</i> (in Spanish)"
+
+[[pieza]]
+id = "registro"
+tipo = "codigo"
+activa = true
+pestana = "Cambia el código"
+subtitulo = "y vuelve a ejecutarlo"
+texto = "Cada cuadrito sale de sumar, sin llevar, dos de los anteriores. Con pocas casillas se ve la repetición. Con 23 parece echado a cara o cruz, y no lo es: con 46 cuadritos seguidos se adivina todo lo demás."
+codice = "Información y criptografía"
+concepto = "una_maquina_de_fabricar_claves.registro"
+enlace = "Cómo se adivina, en <i>Información y criptografía</i>"
+grupo_botones = "Casillas"
+botones = [{texto = "5", busca = 'casillas = .+', pon = "casillas = 5, otra = 2"}, {texto = "9", busca = 'casillas = .+', pon = "casillas = 9, otra = 4"}, {texto = "11", busca = 'casillas = .+', pon = "casillas = 11, otra = 2"}, {texto = "23", busca = 'casillas = .+', pon = "casillas = 23, otra = 5"}]
+fuente = '''
+const casillas = 5, otra = 2
+
+const bits = Array(casillas).fill(1)
+const ancho = 100, filas = 62
+
+for (let i = casillas; i < ancho*filas; i++) {
+  const a = bits[i - casillas]
+  const b = bits[i - otra]
+  bits.push(a ^ b)       // sumar sin llevar
+}
+
+for (let f = 0; f < filas; f++)
+  pinta(bits.slice(f*ancho, (f + 1)*ancho))'''
+[pieza.en]
+pestana = "Change the code"
+subtitulo = "and run it again"
+texto = "Each square comes from adding, without carrying, two of the earlier ones. With few cells you can see it repeat. With 23 it looks like tossing a coin, and it is not: 46 squares in a row are enough to guess all the rest."
+enlace = "How to guess it, in <i>Información y criptografía</i> (in Spanish)"
+grupo_botones = "Cells"
+botones = [{texto = "5", busca = 'cells = .+', pon = "cells = 5, other = 2"}, {texto = "9", busca = 'cells = .+', pon = "cells = 9, other = 4"}, {texto = "11", busca = 'cells = .+', pon = "cells = 11, other = 2"}, {texto = "23", busca = 'cells = .+', pon = "cells = 23, other = 5"}]
+fuente = '''
+const cells = 5, other = 2
+
+const bits = Array(cells).fill(1)
+const width = 100, rows = 62
+
+for (let i = cells; i < width*rows; i++) {
+  const a = bits[i - cells]
+  const b = bits[i - other]
+  bits.push(a ^ b)       // add without carrying
+}
+
+for (let r = 0; r < rows; r++)
+  paint(bits.slice(r*width, (r + 1)*width))'''
