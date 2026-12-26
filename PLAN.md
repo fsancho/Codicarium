@@ -1391,6 +1391,18 @@ lo pida; lo que salga, apuntado aquí, con la fecha y el códice donde se vio.
 - [x] (26-12-2026) *Información y criptografía*, hecho entero y publicado (undécimo códice de la lista): 98 conceptos, 51 enlaces con
   los demás (5 mismo, 46 relacionado), cuatro itinerarios («Cuánto cuesta adivinar», «Un secreto delante de todos», «Leer lo que no
   es para ti», «Convencer sin enseñar»: son ya veintiséis), una figura (`hojas`) y un código (`registro`) en «Pruébalo», un ejemplo
-  del buscador y un color más en la paleta. Falta la lectura del autor. Quedan como candidatos: Grafos y redes; Decidir entre
-  muchos.
+  del buscador y un color más en la paleta. Falta la lectura del autor. Los candidatos que quedan, en el punto siguiente.
+- [ ] (26-12-2026) **Los códices que vendrían después** (ideas de Claude, sin decidir por el autor). ANTES de empezar otro: lo que salga
+  de la lectura del autor, que está con *Probabilidad con simulación* y *Sistemas dinámicos y caos* para coordinar su visión con lo
+  escrito (la ruta fija, el tono, el nivel, la selección, los ejemplos); lo general, a la skill `crear-un-codice` y a los demás.
+  Orden propuesto:
+  1. *Decidir entre muchos*: sacar una decisión justa de lo que quiere cada uno (votaciones, Arrow, reparto justo, escaños, juegos
+     evolutivos). Nash, subastas, mecanismos y Shapley ya están en IA: se enlazan.
+  2. *Aprender de los datos* (estadística): qué se puede concluir de una muestra; los contrastes de hipótesis no los explica nadie.
+  3. *Álgebra lineal que se ve*: girar, estirar, proyectar; autovalores, SVD y componentes principales, desde el principio.
+  4. *Ondas y señales*: Fourier, sonido, imágenes y filtros; no hay nada en ningún mapa.
+  5. *Grafos y redes*: Euler, árboles recubridores, flujos, emparejamientos. El que más repetiría (IA, NetLogo, Probabilidad).
+  Más atrás: lenguajes y compiladores; optimización; computación cuántica (después de Álgebra lineal).
+  Además de códices: una puerta de entrada para quien no programa ni recuerda las matemáticas (un códice corto o un itinerario), y
+  traducir uno corto al inglés para ver si merece la pena.
 - [x] (25-12-2026) El plan de trabajo para hacer un códice entero, con sus guiones: la skill `crear-un-codice` (`.claude/skills/`).
