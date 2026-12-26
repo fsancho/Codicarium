@@ -70,10 +70,57 @@ function hasta_palabra(s, n)
 end
 
 """
+    en_anillo(ronda, central, radio) -> Matrix (3 × códices)
+
+El centro de cada códice: `central`, en medio; los de `ronda`, en ese orden, alrededor, cada uno con el arco que pide su
+radio.
+"""
+function en_anillo(ronda, central, radio)
+    centros = zeros(3, length(radio))
+    total = sum(radio[l] + 1.2 for l in ronda; init = 0.0)
+    angulo = 0.80π                                      # (el primero, abajo a la izquierda)
+    for (k, l) in enumerate(ronda)
+        paso = 2π * (radio[l] + 1.2) / total
+        k > 1 && (angulo += paso / 2)
+        d = max(radio[central] + radio[l] + 1.0, total / 2π * 1.7)
+        centros[:, l] = [d * cos(angulo), 0.92d * sin(angulo), 0.22d * (isodd(k) ? 1 : -1)]
+        angulo += paso / 2
+    end
+    return centros
+end
+
+"""
+    orden_del_anillo(orden, radio, comparten) -> Vector{Int}
+
+En qué orden van los códices alrededor del central (`orden[1]`): el que hace más cortas, en total, las líneas entre los que
+comparten conceptos. Se parte de uno grande y uno pequeño por turnos, y se cambian dos de sitio, o se le da la vuelta a un
+tramo, mientras mejore. El más grande de ellos se queda el primero: así el dibujo no gira al entrar un códice.
+"""
+function orden_del_anillo(orden, radio, comparten)
+    resto = orden[2:end]; ronda = Int[]
+    while !isempty(resto); push!(ronda, popfirst!(resto)); isempty(resto) || push!(ronda, pop!(resto)); end
+    function largo(r)
+        c = en_anillo(r, orden[1], radio)
+        return sum(comparten[a, b] * hypot(c[1, a] - c[1, b], c[2, a] - c[2, b]) for a in r, b in r if a < b; init = 0.0)
+    end
+    mejor = largo(ronda); mejora = true
+    while mejora
+        mejora = false
+        for i in 2:length(ronda)-1, j in i+1:length(ronda), vuelta in (false, true)
+            otra = copy(ronda)
+            vuelta ? reverse!(otra, i, j) : ((otra[i], otra[j]) = (otra[j], otra[i]))
+            l = largo(otra)
+            l < mejor - 1e-9 && ((ronda, mejor, mejora) = (otra, l, true))
+        end
+    end
+    return ronda
+end
+
+"""
     disposicion(libro, req, puentes) -> Vector{NTuple{3, Float64}}
 
 El sitio de cada concepto en el campo (en una bola de radio 1): el códice más grande en el centro y los demás
-alrededor, cada uno con el hueco que pide su tamaño; dentro, los requisitos atraen y los conceptos se separan. Siempre
+alrededor, cada uno con el hueco que pide su tamaño y cerca de los que más conceptos comparten con él; dentro, los requisitos atraen y los conceptos se separan. Siempre
 sale igual con los mismos mapas (el azar es propio: el de Julia cambia de una versión a otra).
 """
 function disposicion(libro::Vector{Int}, req::Vector{Vector{Tuple{Int, Bool}}}, puentes)
@@ -82,19 +129,9 @@ function disposicion(libro::Vector{Int}, req::Vector{Vector{Tuple{Int, Bool}}}, 
     nl = maximum(libro)
     radio = [0.42 * sqrt(count(==(l), libro)) + 0.6 for l in 1:nl]
     orden = sortperm(radio; rev = true)
-    centros = zeros(3, nl)
-    # (los de alrededor, uno grande y uno pequeño por turnos, para que quede equilibrado)
-    resto = orden[2:end]; ronda = Int[]
-    while !isempty(resto); push!(ronda, popfirst!(resto)); isempty(resto) || push!(ronda, pop!(resto)); end
-    total = sum(radio[l] + 1.2 for l in ronda; init = 0.0)
-    angulo = 0.80π                                      # (el primero, abajo a la izquierda)
-    for (k, l) in enumerate(ronda)
-        paso = 2π * (radio[l] + 1.2) / total
-        k > 1 && (angulo += paso / 2)
-        d = max(radio[orden[1]] + radio[l] + 1.0, total / 2π * 1.7)
-        centros[:, l] = [d * cos(angulo), 0.92d * sin(angulo), 0.22d * (isodd(k) ? 1 : -1)]
-        angulo += paso / 2
-    end
+    comparten = zeros(nl, nl)                            # (cuántos conceptos enlazan cada dos códices)
+    for (i, j, _) in puentes; a, b = libro[i], libro[j]; comparten[a, b] += 1; comparten[b, a] += 1; end
+    centros = en_anillo(orden_del_anillo(orden, radio, comparten), orden[1], radio)
     semilla = Ref(7)                                     # (un Ref: así `p` tiene tipo conocido y el bucle va deprisa)
     azar() = (semilla[] = semilla[] * 16807 % 2147483647; semilla[] / 2147483647 - 0.5)
     p = Float64[centros[k, libro[i]] + 1.2radio[libro[i]] * azar() for k in 1:3, i in 1:n]
