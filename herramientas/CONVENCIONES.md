@@ -76,7 +76,7 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
   skill `codice-figuras-y-piezas`, `md/piezas/GUIA.md` y `md/incrustados.js`. Una pieza, una línea sola; una página
   incrustada, un `<div class="incrustado" …>` en UNA línea. Tras poner o cambiar piezas, tarea «Comprobar las piezas
   interactivas». Una pieza PROPIA de un códice, en `md/libro/piezas/` (con `libroPiezas.crear`), declarada en
-  `[web] scripts`.
+  `[web] scripts`: se descarga solo en las páginas que la usan (el resto de `[web] scripts`, en todas).
 - **Citas**: `[@id]` → «(Autor, año)»; `[@id, cap. 7]`; `[@a; @b]`; `{@id}` → «Autor (año)». Al final del capítulo,
   `## Referencias` y `<div class="referencias" data-lecturas="id1,id2"></div>` (lecturas no citadas).
 - **Escollos de markdeep 2.01**:
@@ -98,6 +98,10 @@ traducción, `CONVENTIONS.md`). Si una convención cambia, se cambia AQUÍ, en e
   - (los párrafos que parecen un calendario —un año y luego «: »— ya los evita markdeep-plus).
 - markdeep 2 solo llama a UN `postRenderCallback`: los scripts de `md/` comparten `window.libroTrasDibujar`; nunca
   registres otro.
+- Los scripts de las páginas los carga `md/tema.js` SIN PARAR LA PÁGINA (el que no llega a tiempo se queda atrás): nada de
+  `document.write` en ellos, ni suponer que el documento se está leyendo aún; lo suyo, en `libroTrasDibujar`, que también
+  vale si llegan tarde. Uno nuevo del sistema, en `SCRIPTS_SISTEMA` o `SCRIPTS_LECTOR` de `tema.js`; al publicar, cada
+  lista se junta en un fichero (`publicar.jl`).
 - Lo que una página GUARDA DEL LECTOR va en `window.libroAlmacen` (`md/almacen.js`), nunca directamente en
   `localStorage`. Un botón más en el globo de la selección, con `window.libroAccionesSeleccion` (`md/asistente.js`),
   nunca otro globo; el texto seleccionado con sus fórmulas, con `window.libroTextoConFormulas(rango)`.

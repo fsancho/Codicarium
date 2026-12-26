@@ -125,6 +125,31 @@ function citation_cff(raiz)
 end
 
 """
+    apartar_piezas(raiz, scripts) -> (los que van en todas las páginas, (; comunes, propias))
+
+De los scripts propios del códice ([web] scripts), los de sus PIEZAS interactivas (los de md/libro/piezas/): `propias`, qué
+fichero trae cada pieza (por lo que registra: `libroPiezas.crear('nombre'` o `.registrar('nombre'`), y `comunes`, los que
+no registran ninguna (lo que comparten). Se piden al usarlas (md/piezas.js), no en todas las páginas. Si ninguno registra
+nada, no se aparta ninguno.
+"""
+function apartar_piezas(raiz, scripts)
+    comunes, propias, demas = String[], Pair{String, String}[], String[]
+    for s in scripts
+        f = joinpath(raiz, s)
+        if !startswith(s, "md/libro/piezas/") || !isfile(f)
+            push!(demas, s)
+            continue
+        end
+        # (sin sus comentarios: el de la cabecera suele llevar un ejemplo)
+        codigo = replace(read(f, String), r"/\*.*?\*/"s => "", r"^\s*//.*$"m => "")
+        nombres = unique(lowercase(m[2]) for m in eachmatch(r"\.(?:registrar|crear)\(\s*(['\"`])([^'\"`]+)\1", codigo))
+        isempty(nombres) ? push!(comunes, s) : append!(propias, [n => s for n in nombres])
+    end
+    isempty(propias) && return scripts, (; comunes = String[], propias)
+    return demas, (; comunes, propias)
+end
+
+"""
     lineas_esperadas(raiz) -> (cambios, afiliacion)
 
 Lo que tiene que haber: una lista de (fichero, patrón de la línea, línea que debe haber, qué es), y la afiliación (que
@@ -149,6 +174,7 @@ function lineas_esperadas(raiz)
     solo_servidor = filter(p -> !isempty(p[2]), [l => modulos(l) for (l, _) in lenguajes])
     lista(k) = [string(s) for s in (verdadero(dato(c, "web", k)) ? dato(c, "web", k) : []) if verdadero(s)]
     scripts, estilos = lista("scripts"), lista("estilos")
+    scripts, piezas = apartar_piezas(raiz, scripts)
     # ([web] edicion: el PDF y el EPUB del códice entero, en descargas/ —herramientas/edicion/edicion.jl—, que la portada
     # ofrece: md/descargas.js)
     descargas = [lowercase(f) for f in lista("edicion") if lowercase(f) in ("pdf", "epub")]
@@ -179,6 +205,9 @@ function lineas_esperadas(raiz)
     end
     linea_libro = "var LIBRO = {" * join(["$k: '$(js(v))'" for (k, v) in vcat(campos, opcionales)], ", ") *
                   (isempty(scripts) ? "" : ", scripts: [" * join(["'$(js(s))'" for s in scripts], ", ") * "]") *
+                  # (las piezas interactivas propias, que md/piezas.js pide solo en las páginas que las usan)
+                  (isempty(piezas.propias) ? "" : ", piezas: {comunes: [" * join(["'$(js(s))'" for s in piezas.comunes], ", ") * "], propias: {" *
+                      join(["'$(js(n))': '$(js(s))'" for (n, s) in piezas.propias], ", ") * "}}") *
                   (isempty(estilos) ? "" : ", estilos: [" * join(["'$(js(s))'" for s in estilos], ", ") * "]") *
                   (isempty(bibliotecas) ? "" : ", bibliotecas: [" * join(["'$(js(b))'" for b in bibliotecas], ", ") * "]") *
                   (isempty(descargas) ? "" : ", descargas: [" * join(["'$f'" for f in descargas], ", ") * "]") *

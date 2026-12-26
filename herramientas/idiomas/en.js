@@ -2481,6 +2481,7 @@
 "el paquete rehecho sigue siendo anterior al último commit de lo que lleva (¿la hora del ordenador?)": "the rebuilt package is still older than the last commit of what it contains (the computer's clock?)",
 "Rehaciendo el PDF y el EPUB del códice ({motivo})…": "Remaking the PDF and EPUB of the codex ({motivo})…",
 "no se han podido rehacer el PDF y el EPUB del códice: {error}": "could not remake the PDF and EPUB of the codex: {error}",
+"ALTO: md/tema.js no tiene la línea de JUNTOS: no se han podido juntar los scripts.": "STOP: md/tema.js does not have the JUNTOS line: the scripts could not be joined.",
 "ALTO: {carpeta} existe y no lo ha creado este script (no tiene {marca}): no se borra.": "STOP: {carpeta} exists and was not created by this script (it has no {marca}): it is not deleted.",
 "Publicación preparada en publicar/: {n} ficheros, {mb} MB": "Publication prepared in publicar/: {n} files, {mb} MB",
 "{n} ficheros  {mb} MB": "{n} files  {mb} MB",

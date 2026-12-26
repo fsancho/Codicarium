@@ -57,6 +57,33 @@ function git(raiz, args...)
 end
 
 """
+    juntar_scripts(destino)
+
+En la copia que se publica, los scripts del sistema en DOS ficheros, md/sistema.js y md/lector.js (las listas
+SCRIPTS_SISTEMA y SCRIPTS_LECTOR de md/tema.js; con el catálogo del idioma del códice delante), y su versión en JUNTOS de
+md/tema.js, para que las páginas los pidan: por la red, 26 ficheros sueltos tardan mucho más que dos. Los sueltos se
+quedan (los usan otras páginas: el mapa, un curso).
+"""
+function juntar_scripts(destino)
+    md = joinpath(destino, "md")
+    tema = read(joinpath(md, "tema.js"), String)
+    lista(n) = [string(m[1]) for m in eachmatch(r"'([^']+)'", match(Regex("var $n = \\[(.*?)\\];"), tema)[1])]
+    # (cada uno en su «try»: si uno falla, los demás siguen, como cuando van sueltos)
+    juntos(fs) = join(["/* $f */\ntry {\n" * read(joinpath(md, f), String) * "\n} catch (e) { console.error(e); }\n" for f in fs])
+    sistema = lista("SCRIPTS_SISTEMA")
+    idioma = match(r"^var LIBRO = .*?\bidioma: '([a-z]+)"m, tema)
+    catalogo = idioma === nothing ? "" : "idiomas/$(idioma[1]).js"
+    isfile(joinpath(md, catalogo)) && pushfirst!(sistema, catalogo)
+    sistema = "if (!window.libroSistemaCargado) { window.libroSistemaCargado = true;\n" * juntos(sistema) * "}\n"
+    lector = juntos(lista("SCRIPTS_LECTOR"))
+    write(joinpath(md, "sistema.js"), sistema)
+    write(joinpath(md, "lector.js"), lector)
+    nuevo = replace(tema, "var JUNTOS = '';" => "var JUNTOS = '$(string(hash(sistema * lector); base = 16))';")
+    nuevo == tema && throw(Alto(ta("ALTO: md/tema.js no tiene la línea de JUNTOS: no se han podido juntar los scripts.")))
+    write(joinpath(md, "tema.js"), nuevo)
+end
+
+"""
     publicar(raiz = RAIZ_SISTEMA; zip = false, io = stdout)
 
 Prepara publicar/ (y publicar.zip con `zip`) y cuenta en `io` lo copiado y los avisos; antes, rehace el paquete de
@@ -150,6 +177,7 @@ function publicar(raiz = RAIZ_SISTEMA; zip::Bool = false, io = stdout, subir_a_m
         por_carpeta[carpeta] = (n + 1, t + tam)
         total += tam
     end
+    juntar_scripts(destino_dir)
     println(io, ta("Publicación preparada en publicar/: {n} ficheros, {mb} MB"; n = length(publica) + length(paquete), mb = @sprintf("%.1f", total / 1e6)))
     for carpeta in sort(collect(keys(por_carpeta)))
         n, t = por_carpeta[carpeta]

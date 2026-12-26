@@ -44,7 +44,7 @@ Lo que un libro puede cambiar sin tocar el sistema:
 | Carpetas del código | `libro.toml`, `[codigo]` | `carpeta_codigo`; en el navegador, `window.LIBRO.librerias` |
 | **Aspecto: estilos propios** | `libro.toml`, `[web] estilos = ["md/libro/estilo.css"]` | `md/tema.js` los carga en todas las páginas, DESPUÉS de `newsmag2.css`: pueden redefinir las variables de `:root` (colores, anchos, letras) o cualquier regla. NUEVO (29-11-2026) |
 | **Aspecto: color de acento** | `libro.toml`, `[estilo] acento` y `acento_suave` (página «Configuración») | `aplicar.jl` → `var LIBRO` (las páginas) y el `<style>` de `Mapa/index.html` (el mapa no carga `tema.js`). NUEVO (29-11-2026) |
-| Scripts propios en las páginas | `libro.toml`, `[web] scripts` | `md/tema.js`, tras los del sistema y antes de markdeep |
+| Scripts propios en las páginas | `libro.toml`, `[web] scripts` | `md/tema.js`, tras los del sistema y antes de markdeep; las piezas de `md/libro/piezas/`, `md/piezas.js`, solo en las páginas que las usan |
 | Ficheros propios de las páginas (scripts, estilos, letras, imágenes de otro proyecto) | la carpeta `md/libro/` (excluida en `sistema.toml`) | se citan desde `[web] scripts` y `[web] estilos`. NUEVO (29-11-2026) |
 | Opciones de una página concreta | antes de `tema.js`: `markdeepOptions`, `markdeepPlusOptions`, `libroLive` | markdeep y los scripts de `md/` |
 | Modelos de lenguaje de cada herramienta, descripción para el asistente | `libro.toml`, `[modelos]` y `[asistente]` | las herramientas y el asistente |
@@ -61,7 +61,7 @@ Lo que un libro puede cambiar sin tocar el sistema:
 
 Dentro del sistema:
 - **Estilo:** `newsmag2.css`, el estilo de las páginas, con las variables del libro en `:root`. Su complemento es `index.css` (portada y cursos), más los CSS de cada componente: `ejecutable`, `ayuda`, `asistente` y `autoevaluacion`. Todos usan `var(--acento)`, sin colores fijos desde el 29-11-2026.
-- **Scripts:** `tema.js` (el tema, que los carga todos), `markdeep-plus.js`, `ejecutable.js`, `ayuda.js`, `cursos.js`, `plegables.js`, `movil.js`, `creditos.js`, `referencias.js`, `asistente.js` y `autoevaluacion.js`.
+- **Scripts:** `tema.js` (el tema, que los carga todos, sin parar la página; al publicar, juntos en `sistema.js` y `lector.js`), `markdeep-plus.js`, `ejecutable.js`, `ayuda.js`, `cursos.js`, `plegables.js`, `movil.js`, `creditos.js`, `referencias.js`, `asistente.js` y `autoevaluacion.js`.
 - **Copias de terceros:** `markdeep2.min.js`, `cytoscape.min.js` y `plotly.min.js`.
 
 **`Mapa/`: el motor del mapa y de los cursos montados.**

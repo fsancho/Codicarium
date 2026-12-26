@@ -79,7 +79,8 @@ propagated to the codices.
 - **Figures to play with** (`:::widget` widgets, JavaScript canvases, Julia figures, embedded pages): skill
   `codice-figuras-y-piezas`, `md/piezas/GUIA.en.md` and `md/incrustados.js`. A widget, a line alone; an embedded page,
   a `<div class="incrustado" …>` on ONE line. After adding or changing widgets, task «Check the interactive widgets». A
-  codex's OWN widget, in `md/libro/piezas/` (with `libroPiezas.crear`), declared in `[web] scripts`.
+  codex's OWN widget, in `md/libro/piezas/` (with `libroPiezas.crear`), declared in `[web] scripts`: it is downloaded only
+  in the pages that use it (the rest of `[web] scripts`, in all of them).
 - **Citations**: `[@id]` → «(Author, year)»; `[@id, ch. 7]`; `[@a; @b]`; `{@id}` → «Author (year)». At the end of
   the chapter, `## References` and `<div class="referencias" data-lecturas="id1,id2"></div>` (readings not cited).
 - **Pitfalls of markdeep 2.01**:
@@ -100,6 +101,10 @@ propagated to the codices.
   - (paragraphs that look like a schedule —a year and then «: »— are already avoided by markdeep-plus).
 - markdeep 2 calls only ONE `postRenderCallback`: the scripts of `md/` share `window.libroTrasDibujar`; never register
   another.
+- The scripts of the pages are loaded by `md/tema.js` WITHOUT STOPPING THE PAGE (one that does not arrive in time is left
+  behind): no `document.write` in them, nor assuming that the document is still being read; their work, in
+  `libroTrasDibujar`, which also works if they arrive late. A new one of the system, in `SCRIPTS_SISTEMA` or
+  `SCRIPTS_LECTOR` of `tema.js`; when publishing, each list is joined into one file (`publicar.jl`).
 - What a page SAVES FOR THE READER goes in `window.libroAlmacen` (`md/almacen.js`), never directly in `localStorage`.
   One more button in the selection bubble, with `window.libroAccionesSeleccion` (`md/asistente.js`), never another
   bubble; the selected text with its formulas, with `window.libroTextoConFormulas(range)`.
